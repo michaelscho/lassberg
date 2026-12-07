@@ -8,16 +8,17 @@
  *      context IS the deliverable.
  *   5. LLM-orchestrated research chat (user-supplied key): agent.js runs the full GraphRAG
  *      agent loop - the LLM formulates semantic + SPARQL + graph queries itself and
- *      synthesizes a cited answer; llm-providers.js supports SAIA/Anthropic/OpenAI/Gemini.
- *      The retrieval-only pipeline above stays as the keyless path, with a copy-prompt
- *      fallback (needed for SAIA, whose API currently rejects browser CORS preflights).
+ *      synthesizes a cited answer; llm-providers.js supports Anthropic, OpenAI, Gemini, a
+ *      local Ollama and any OpenAI-compatible endpoint. The settings panel tests the
+ *      connection and fills the model dropdown from the provider's model list.
+ *      The retrieval-only pipeline above stays as the keyless path.
  */
 import { buildIndex, correspondenceContext, sharedMentions } from "./graph-core.js";
 import { search } from "./search.js";
 // agent.js imports loadGraphIndex from this module in turn - a benign cycle, since both
 // modules only reference each other's exports at call time, never during module evaluation.
 import { runAgent } from "./agent.js";
-import { PROVIDERS, listModels } from "./llm-providers.js";
+import { ENDPOINT_PRESETS, PROVIDERS, explainError, normalizeEndpoint, testConnection } from "./llm-providers.js";
 import { renderMarkdown } from "./md.js";
 
 let graphIndexCache = null;
@@ -94,7 +95,7 @@ function renderContext(contextResult, container) {
   }
 }
 
-// --- optional LLM step (SAIA / any OpenAI-compatible endpoint) --------------------------------
+// --- optional LLM step (copy-prompt for any chat model) --------------------------------
 
 const MAX_TEXT_CHARS = 2500; // per letter, keeps 15-letter contexts well inside typical limits
 
@@ -147,104 +148,215 @@ function chatBubble(role, text) {
 }
 
 function initAgentChat() {
-  const providerSelect = document.getElementById("agent-provider");
-  const keyInput = document.getElementById("agent-key");
-  const modelInput = document.getElementById("agent-model");
-  const endpointInput = document.getElementById("agent-endpoint");
-  const providerNote = document.getElementById("agent-provider-note");
-  const log = document.getElementById("agent-log");
-  const form = document.getElementById("agent-form");
-  const input = document.getElementById("agent-input");
-  const send = document.getElementById("agent-send");
+  const $ = (id) => document.getElementById(id);
+  const providerSelect = $("agent-provider");
   if (!providerSelect) return;
+  const keyInput = $("agent-key");
+  const keyToggle = $("agent-key-toggle");
+  const keyLink = $("agent-key-link");
+  const modelSelect = $("agent-model-select");
+  const modelInput = $("agent-model");
+  const endpointInput = $("agent-endpoint");
+  const endpointRow = $("agent-endpoint-row");
+  const providerNote = $("agent-provider-note");
+  const connStatus = $("agent-conn-status");
+  const settings = $("llm-settings");
+  const dot = $("llm-dot");
+  const summary = $("llm-summary");
+  const testBtn = $("agent-test-btn");
+  const forgetBtn = $("agent-forget-btn");
+  const log = $("agent-log");
+  const form = $("agent-form");
+  const input = $("agent-input");
+  const send = $("agent-send");
+  const stop = $("agent-stop");
+  const clear = $("agent-clear");
+  const OTHER = "__other__";
 
-  for (const [id, p] of Object.entries(PROVIDERS)) {
-    const opt = document.createElement("option");
-    opt.value = id;
-    opt.textContent = p.label;
-    providerSelect.appendChild(opt);
+  const store = {
+    get: (name, provider = providerSelect.value) => localStorage.getItem(`llm_${name}_${provider}`) || "",
+    set: (name, value, provider = providerSelect.value) => {
+      if (value) localStorage.setItem(`llm_${name}_${provider}`, value);
+      else localStorage.removeItem(`llm_${name}_${provider}`);
+    },
+  };
+  const provider = () => PROVIDERS[providerSelect.value];
+  const currentModel = () => (modelSelect.value === OTHER ? modelInput.value.trim() : modelSelect.value);
+  const currentConfig = () => ({
+    provider: providerSelect.value,
+    key: keyInput.value.trim(),
+    model: currentModel(),
+    endpoint: normalizeEndpoint(provider().editableEndpoint ? endpointInput.value : provider().endpoint),
+  });
+
+  for (const [id, p] of Object.entries(PROVIDERS)) providerSelect.add(new Option(p.label, id));
+  const presets = $("agent-endpoint-presets");
+  for (const preset of ENDPOINT_PRESETS) presets.appendChild(new Option(preset.label, preset.url));
+
+  let listed = false; // model list loaded with the current key/endpoint in this session
+
+  /** state: idle | busy | ok | choose | error */
+  function setStatus(state, text) {
+    dot.dataset.state = state;
+    connStatus.dataset.state = state;
+    connStatus.textContent = text || "";
+    const model = currentModel();
+    summary.textContent = {
+      ok: `${provider().label} · ${model} · connected`,
+      error: `${provider().label} · connection failed`,
+      busy: `${provider().label} · testing…`,
+      choose: `${provider().label} · key works · choose a model`,
+      idle: `${provider().label}${model ? ` · ${model}` : ""} · not tested`,
+    }[state];
   }
 
-  function applyProvider(fromStorage) {
-    const p = PROVIDERS[providerSelect.value];
-    providerNote.textContent = p.note || "";
-    keyInput.value = localStorage.getItem(`llm_key_${providerSelect.value}`) || "";
-    if (fromStorage) {
-      modelInput.value = localStorage.getItem(`llm_model_${providerSelect.value}`) || p.defaultModel;
-      endpointInput.value = localStorage.getItem(`llm_endpoint_${providerSelect.value}`) || p.endpoint;
-    } else {
-      modelInput.value = p.defaultModel;
-      endpointInput.value = p.endpoint;
+  /** Fills the model dropdown from a list of {id, label}; keeps a manual entry reachable. */
+  function fillModels(models, selected) {
+    modelSelect.textContent = "";
+    if (!selected) {
+      modelSelect.add(new Option(models.length ? "choose a model…" : "click “Test connection” to load models", ""));
     }
+    for (const m of models) modelSelect.add(new Option(m.label, m.id));
+    if (selected && !models.some((m) => m.id === selected)) modelSelect.add(new Option(selected, selected));
+    modelSelect.add(new Option("Other (type a model ID)…", OTHER));
+    modelSelect.value = selected || "";
+    modelInput.hidden = true;
   }
 
-  providerSelect.value = localStorage.getItem("llm_provider") || "anthropic";
-  applyProvider(true);
+  function applyProvider() {
+    const p = provider();
+    keyInput.value = store.get("key");
+    keyInput.placeholder = p.keyHint || "API key";
+    keyInput.type = "password";
+    keyToggle.textContent = "show";
+    keyLink.hidden = !p.keyUrl;
+    if (p.keyUrl) keyLink.href = p.keyUrl;
+    endpointRow.hidden = !p.editableEndpoint;
+    endpointInput.value = store.get("endpoint") || p.endpoint;
+    providerNote.textContent = p.note || "";
+    let cached = [];
+    try { cached = JSON.parse(store.get("models") || "[]"); } catch { /* ignore a corrupt cache */ }
+    fillModels(cached, store.get("model"));
+    listed = false;
+    setStatus("idle", "");
+  }
+
+  const storedProvider = localStorage.getItem("llm_provider");
+  providerSelect.value = PROVIDERS[storedProvider] ? storedProvider : "anthropic"; // e.g. the removed "saia"
+  applyProvider();
+
   providerSelect.addEventListener("change", () => {
     localStorage.setItem("llm_provider", providerSelect.value);
-    applyProvider(true);
+    applyProvider();
+    settings.open = true;
   });
-  keyInput.addEventListener("change", () => localStorage.setItem(`llm_key_${providerSelect.value}`, keyInput.value.trim()));
-  modelInput.addEventListener("change", () => localStorage.setItem(`llm_model_${providerSelect.value}`, modelInput.value.trim()));
-  endpointInput.addEventListener("change", () => localStorage.setItem(`llm_endpoint_${providerSelect.value}`, endpointInput.value.trim()));
+  keyInput.addEventListener("input", () => { store.set("key", keyInput.value.trim()); listed = false; setStatus("idle", ""); });
+  endpointInput.addEventListener("change", () => {
+    endpointInput.value = normalizeEndpoint(endpointInput.value);
+    store.set("endpoint", endpointInput.value);
+    store.set("models", ""); // another server, another model list
+    fillModels([], "");
+    listed = false;
+    setStatus("idle", "");
+  });
+  // Choosing a model after the list was loaded checks that model right away.
+  modelSelect.addEventListener("change", () => {
+    modelInput.hidden = modelSelect.value !== OTHER;
+    if (modelSelect.value === OTHER) { modelInput.focus(); setStatus("idle", ""); return; }
+    store.set("model", modelSelect.value);
+    if (listed && modelSelect.value) runTest();
+    else setStatus("idle", "");
+  });
+  modelInput.addEventListener("change", () => {
+    store.set("model", modelInput.value.trim());
+    if (listed && modelInput.value.trim()) runTest();
+    else setStatus("idle", "");
+  });
+  keyToggle.addEventListener("click", () => {
+    const show = keyInput.type === "password";
+    keyInput.type = show ? "text" : "password";
+    keyToggle.textContent = show ? "hide" : "show";
+  });
+  forgetBtn.addEventListener("click", () => {
+    for (const name of ["key", "model", "endpoint", "models"]) store.set(name, "");
+    applyProvider();
+    setStatus("idle", "Stored key and settings for this provider were deleted from this browser.");
+  });
 
-  // fetch the models actually available for this key -> autocomplete on the model field,
-  // so nobody has to guess model IDs (a wrong ID is a 404 from the provider)
-  const modelsBtn = document.getElementById("agent-models-btn");
-  const modelList = document.getElementById("agent-model-list");
-  modelsBtn?.addEventListener("click", async () => {
-    const key = keyInput.value.trim();
-    if (!key) { providerNote.textContent = "Enter an API key first, then fetch the model list."; return; }
-    modelsBtn.disabled = true;
-    providerNote.textContent = "Fetching available models…";
+  async function runTest() {
+    const config = currentConfig();
+    testBtn.disabled = true;
+    setStatus("busy", config.model ? `Testing ${config.model}…` : "Loading the model list…");
     try {
-      const models = await listModels({
-        provider: providerSelect.value,
-        endpoint: endpointInput.value.trim(),
-        key,
-      });
-      modelList.textContent = "";
-      for (const id of models) {
-        const opt = document.createElement("option");
-        opt.value = id;
-        modelList.appendChild(opt);
+      const result = await testConnection(config);
+      listed = true;
+      if (result.models.length) {
+        store.set("models", JSON.stringify(result.models));
+        if (modelSelect.value !== OTHER) fillModels(result.models, result.model);
       }
-      providerNote.textContent = `${models.length} models available — the model field now autocompletes (clear it and click to browse).`;
+      const count = result.models.length
+        ? `${result.models.length} models available.`
+        : "The endpoint offers no model list.";
+      if (result.tested) {
+        setStatus("ok", `Connected. ${count} ${result.model} answered in ${(result.ms / 1000).toFixed(1)} s.`);
+        settings.open = false;
+      } else {
+        setStatus("choose", `Key and endpoint work. ${count} Choose a model, it is tested as soon as you select it.`);
+        settings.open = true;
+        modelSelect.focus();
+      }
     } catch (err) {
-      providerNote.textContent = `Could not list models: ${err.message}`;
+      setStatus("error", explainError(err, config));
+      settings.open = true;
     } finally {
-      modelsBtn.disabled = false;
+      testBtn.disabled = false;
     }
-  });
+  }
+  testBtn.addEventListener("click", runTest);
 
-  const history = []; // prior Q&A pairs, passed back to the model each turn
+  let history = []; // prior Q&A pairs, passed back to the model each turn
+  let abort = null;
+
+  stop.addEventListener("click", () => abort?.abort());
+  clear.addEventListener("click", () => {
+    abort?.abort();
+    history = [];
+    log.textContent = "";
+    log.hidden = true;
+    clear.hidden = true;
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const question = input.value.trim();
-    if (!question) return;
-    const key = keyInput.value.trim();
-    if (!key) {
-      providerNote.textContent = "Please enter an API key for the selected provider first.";
+    if (!question || abort) return;
+    const llmConfig = currentConfig();
+    if ((!llmConfig.key && !provider().keyOptional) || !llmConfig.model || !llmConfig.endpoint) {
+      settings.open = true;
+      setStatus("error", !llmConfig.model
+        ? "Choose a model first. “Test connection” loads the models your key can use."
+        : !llmConfig.endpoint ? "Enter the base URL of the endpoint first."
+        : `Enter an API key for ${provider().label} first.`);
       return;
     }
+    abort = new AbortController();
+    llmConfig.signal = abort.signal;
     input.value = "";
     send.disabled = true;
+    stop.hidden = false;
+    clear.hidden = false;
     log.hidden = false;
     await loadLetterPageIds(); // so answer citations can link to existing letter pages
     log.appendChild(chatBubble("user", question));
 
     const trace = document.createElement("div");
     trace.className = "agent-trace";
+    const working = document.createElement("div");
+    working.className = "agent-step agent-working";
+    working.textContent = `${llmConfig.model} is working…`;
+    trace.appendChild(working);
     log.appendChild(trace);
     log.scrollTop = log.scrollHeight;
-
-    const llmConfig = {
-      provider: providerSelect.value,
-      key,
-      model: modelInput.value.trim(),
-      endpoint: endpointInput.value.trim(),
-    };
 
     try {
       for await (const event of runAgent(question, history, llmConfig)) {
@@ -252,29 +364,29 @@ function initAgentChat() {
           const step = document.createElement("div");
           step.className = "agent-step";
           step.textContent = `→ ${event.name}(${JSON.stringify(event.args)})`;
-          trace.appendChild(step);
+          trace.insertBefore(step, working);
         } else if (event.type === "tool_result") {
-          const last = trace.lastElementChild;
+          const last = working.previousElementSibling;
           if (last) last.textContent += `  ✓ ${event.preview.length < event.size ? event.preview + "…" : event.preview}`;
         } else if (event.type === "answer") {
           log.appendChild(chatBubble("assistant", event.text));
           history.push({ role: "user", content: question });
           history.push({ role: "assistant", content: event.text });
         } else if (event.type === "error") {
-          let msg = `Error: ${event.message}`;
-          if (llmConfig.provider === "saia" && /failed to fetch/i.test(event.message)) {
-            msg += " — SAIA's API currently rejects browser CORS preflights; use the copy-prompt " +
-                   "path below, another provider, or a proxy endpoint.";
-          } else if (/404|not found|NOT_FOUND/i.test(event.message)) {
-            msg += " — the model ID probably doesn't exist. Use the ↻ button next to the model " +
-                   "field to fetch the models available for your key.";
+          const aborted = event.error?.kind === "aborted";
+          log.appendChild(chatBubble("error", aborted ? "Stopped." : explainError(event.error ?? event, llmConfig)));
+          if (!aborted && ["auth", "network", "not_found", "config"].includes(event.error?.kind)) {
+            setStatus("error", explainError(event.error, llmConfig));
+            settings.open = true;
           }
-          log.appendChild(chatBubble("error", msg));
         }
         log.scrollTop = log.scrollHeight;
       }
     } finally {
+      working.remove();
+      abort = null;
       send.disabled = false;
+      stop.hidden = true;
     }
   });
 }

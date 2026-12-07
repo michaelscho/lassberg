@@ -452,6 +452,20 @@ def parse_corresp_action(action: etree._Element | None) -> dict:
 TRANSCRIPTION_TYPES = {"original", "print"}
 EXCLUDE_INLINE_TAGS = {tei("fw"), tei("add")}
 
+# Words the writer split at a line end ("Zurük=" <lb/> "kunft", "ver-" <lb/> "dient") are joined
+# again for search/embedding text. "=" and "¬" always mark such a split; "-" only counts when the
+# next line starts lower-case and not with und/oder ("Vor- <lb/> und Nachname" stays apart).
+# Same rule in src/build_search_index.py and scripts/parse_tei.py - change them together.
+LB_MARK = "\x00"
+_LINE_SPLIT_RX = re.compile(
+    r"(?<=[^\W\d_])(?:[=¬]\s*\x00\s*[=¬-]?\s*(?=[^\W\d_])"
+    r"|-\s*\x00\s*[=-]?\s*(?!(?:und|oder|u\.)\b)(?=[a-zäöüß]))")
+
+
+def join_line_splits(text: str) -> str:
+    return _LINE_SPLIT_RX.sub("", text).replace(LB_MARK, " ")
+
+
 
 def extract_div_text(div: etree._Element) -> str:
     """Text content of a <div>, excluding <fw>/<add> (archival apparatus, not letter content)."""
@@ -460,6 +474,8 @@ def extract_div_text(div: etree._Element) -> str:
     def walk(el):
         if el.tag in EXCLUDE_INLINE_TAGS:
             return
+        if el.tag == tei("lb"):
+            parts.append(LB_MARK)
         if el.text:
             parts.append(el.text)
         for child in el:
@@ -468,7 +484,7 @@ def extract_div_text(div: etree._Element) -> str:
                 parts.append(child.tail)
 
     walk(div)
-    return norm_ws("".join(parts))
+    return norm_ws(join_line_splits("".join(parts)))
 
 
 def parse_mentions(corresp_desc: etree._Element | None) -> dict:

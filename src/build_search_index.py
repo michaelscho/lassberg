@@ -42,10 +42,39 @@ def text_of(el):
     return " ".join(el.itertext()).strip() if el is not None else ""
 
 
+# Words the writer split at a line end ("Zurük=" <lb/> "kunft", "ver-" <lb/> "dient") are joined
+# again for search/embedding text. "=" and "¬" always mark such a split; "-" only counts when the
+# next line starts lower-case and not with und/oder ("Vor- <lb/> und Nachname" stays apart).
+# Same rule in src/build_search_index.py and scripts/parse_tei.py - change them together.
+LB_MARK = "\x00"
+_LINE_SPLIT_RX = re.compile(
+    r"(?<=[^\W\d_])(?:[=¬]\s*\x00\s*[=¬-]?\s*(?=[^\W\d_])"
+    r"|-\s*\x00\s*[=-]?\s*(?!(?:und|oder|u\.)\b)(?=[a-zäöüß]))")
+
+
+def join_line_splits(text: str) -> str:
+    return _LINE_SPLIT_RX.sub("", text).replace(LB_MARK, " ")
+
+
 def strip_tags_text(el):
     if el is None:
         return ""
-    return re.sub(r"\s+", " ", " ".join(el.itertext())).strip()
+    parts = []
+
+    def walk(node):
+        if not isinstance(node.tag, str):  # comment / processing instruction
+            return
+        if node.tag == "{http://www.tei-c.org/ns/1.0}lb":
+            parts.append(LB_MARK)
+        if node.text:
+            parts.append(node.text)
+        for child in node:
+            walk(child)
+            if child.tail:
+                parts.append(child.tail)
+
+    walk(el)
+    return re.sub(r"\s+", " ", join_line_splits(" ".join(parts))).strip()
 
 
 def load_letters_register():

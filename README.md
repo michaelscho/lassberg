@@ -37,10 +37,10 @@ sending and mentioned places, historical persons, contemporary persons, and work
 discuss), semantic search over the full texts, graph exploration with a SPARQL console, and
 GraphRAG retrieval, all running client-side. The GraphRAG tab has two modes: a keyless
 retrieval-only pipeline, and an LLM-orchestrated research chat with a user-supplied API key
-(Anthropic, OpenAI, Google Gemini, SAIA, or any OpenAI-compatible endpoint) the model itself
+(Anthropic, OpenAI, Google Gemini, a local Ollama, or any OpenAI-compatible endpoint). The model itself
 formulates semantic queries, writes SPARQL against the edition RDF, traverses the knowledge
 graph, reads letters, and synthesizes a cited answer with every tool call being shown as a visible
-trace. Keys stay in the browser. (Note: SAIA's API currently rejects browser CORS preflights.) The persons and places registers link each
+trace. Keys stay in the browser. A "Test connection" button checks key and endpoint and fills the model list. The persons and places registers link each
 entry into the graph view.
 
 The register and letter pages are generated from the TEI sources with the XSLT stylesheets in

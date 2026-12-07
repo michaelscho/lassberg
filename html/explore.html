@@ -207,51 +207,79 @@
                 
 
                 <section class="agent-chat" id="agent-chat">
-                    <h3>Experimental: LLM-orchestrated GraphRAG Research chat</h3>
-                    <p class="status">Here, research is driven by an LLM: it formulates semantic
+                    <h3>Research chat <span class="badge bg-secondary">experimental</span></h3>
+                    <p class="status">An LLM of your choice does the research: it formulates semantic
                         queries, writes SPARQL against the edition RDF, traverses the knowledge graph,
-                        reads letters, and synthesizes a cited answer. Every step is shown in the output documenting how the answer was produced. 
-                        Your API key is stored in your
-                        browser only and sent only to the provider you select. (SAIA API currently not working from Browser.) For local use, see MCP server on <a href="https://github.com/michaelscho/lassberg">GitHub</a>.</p>
-                    <div class="llm-settings-grid">
-                        <label>Provider
-                            <select id="agent-provider"></select>
-                        </label>
-                        <label>API key
-                            <input type="password" id="agent-key" placeholder="API key">
-                        </label>
-                        <label>Model
-                            <span class="model-row">
-                                <input type="text" id="agent-model" list="agent-model-list">
-                                <button type="button" id="agent-models-btn"
-                                    title="Fetch the models available for this key">&#8635;</button>
-                            </span>
-                            <datalist id="agent-model-list"></datalist>
-                        </label>
-                        <label>Endpoint (base URL)
-                            <input type="text" id="agent-endpoint">
-                        </label>
-                    </div>
-                    <p class="status" id="agent-provider-note"></p>
+                        reads letters and writes a cited answer. Every step is shown, so you can see how
+                        the answer was produced. Most full texts are unchecked machine transcriptions,
+                        so verify quotations on the letter page.</p>
+
+                    <details class="llm-settings" id="llm-settings" open>
+                        <summary>
+                            <span class="llm-dot" id="llm-dot" data-state="idle"></span>
+                            <span id="llm-summary">LLM connection: not tested</span>
+                        </summary>
+                        <div class="llm-settings-grid">
+                            <label for="agent-provider">Provider
+                                <select id="agent-provider"></select>
+                            </label>
+                            <label for="agent-endpoint" id="agent-endpoint-row">Base URL
+                                <input type="url" id="agent-endpoint" list="agent-endpoint-presets"
+                                    placeholder="https://…/v1" autocomplete="off" spellcheck="false">
+                                <datalist id="agent-endpoint-presets"></datalist>
+                            </label>
+                            <label for="agent-key">API key
+                                <span class="input-row">
+                                    <input type="password" id="agent-key" autocomplete="off" spellcheck="false">
+                                    <button type="button" id="agent-key-toggle" title="Show or hide the key"
+                                        aria-label="Show or hide the key">show</button>
+                                </span>
+                            </label>
+                            <label for="agent-model-select">Model
+                                <select id="agent-model-select"></select>
+                                <input type="text" id="agent-model" placeholder="model ID" autocomplete="off"
+                                    spellcheck="false" hidden>
+                            </label>
+                        </div>
+                        <div class="llm-actions">
+                            <button type="button" class="primary" id="agent-test-btn">Test connection</button>
+                            <button type="button" id="agent-forget-btn"
+                                title="Delete the stored key and settings for this provider from this browser">Forget key</button>
+                            <a id="agent-key-link" target="_blank" rel="noopener noreferrer" hidden>Get a key</a>
+                        </div>
+                        <p class="llm-result" id="agent-conn-status" role="status" aria-live="polite"></p>
+                        <p class="status" id="agent-provider-note"></p>
+                        <p class="status">The key is stored in this browser only (localStorage) and is sent
+                            only to the provider you select. "Test connection" loads the models your key
+                            can use. Once you choose a model, one short test message is sent to it. For local use
+                            without a browser, see the MCP server on
+                            <a href="https://github.com/michaelscho/lassberg">GitHub</a>.</p>
+                    </details>
+
                     <div id="agent-log" class="chat-log" hidden></div>
                     <form id="agent-form" class="search-box">
                         <input type="text" id="agent-input"
                             placeholder="e.g. Mit wem diskutierte Laßberg den Ankauf von Handschriften, und in welchen Briefen?">
                         <button type="submit" class="primary" id="agent-send">Ask</button>
+                        <button type="button" id="agent-stop" hidden>Stop</button>
+                        <button type="button" id="agent-clear" title="Clear the conversation" hidden>New chat</button>
                     </form>
                     <p class="status">Semantic search inside the chat uses whichever embedding model is
                         selected in the Search tab (one-time download on first use for local models, or
                         the HF-API option set there).</p>
                 </section>
 
-                <p class="status">Combines embedding search with graph expansion (shared mentions, correspondence
-                    context) into a transparent, citable research context. Retrieval-only: no LLM is called and no
-                    API key is needed.</p>
-                <form id="graphrag-form" class="search-box">
-                    <input type="text" id="graphrag-input" placeholder="e.g. letters about manuscripts and the Tristan">
-                    <button type="submit" class="primary" id="graphrag-button">Research</button>
-                </form>
-                <p class="status" id="graphrag-status"></p>
+                <section class="agent-chat">
+                    <h3>Retrieval without an LLM</h3>
+                    <p class="status">Combines embedding search with graph expansion (shared mentions, correspondence
+                        context) into a transparent, citable research context. No LLM is called and no
+                        API key is needed.</p>
+                    <form id="graphrag-form" class="search-box">
+                        <input type="text" id="graphrag-input" placeholder="e.g. letters about manuscripts and the Tristan">
+                        <button type="submit" class="primary" id="graphrag-button">Research</button>
+                    </form>
+                    <p class="status" id="graphrag-status"></p>
+                </section>
 
                 <div id="graphrag-results"></div>
 

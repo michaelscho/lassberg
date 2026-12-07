@@ -5,8 +5,9 @@
  * answer. Runs entirely in the browser against the same static artifacts as the rest of the
  * Explore page; the only network calls are to the user's chosen LLM API (llm-providers.js).
  *
- * Protocol: provider-agnostic JSON actions (works with SAIA's open models as well as
- * Anthropic/OpenAI/Gemini, without three different native tool-calling wire formats).
+ * Protocol: provider-agnostic JSON actions (works with open models behind any
+ * OpenAI-compatible endpoint as well as Anthropic/OpenAI/Gemini, without three different
+ * native tool-calling wire formats).
  * Each assistant turn must be one JSON object: {"tool": name, "args": {...}} or
  * {"answer": "..."}; tool results are fed back as user messages. runAgent() is an async
  * generator so the UI can render each step as it happens - the visible tool trace is the
@@ -21,6 +22,17 @@ import { chat } from "./llm-providers.js";
 import { findManuscripts, getManuscript } from "./manuscripts.js";
 
 const MAX_STEPS = 8;
+// keep in sync with scripts/export_rdf.py and the SPARQL reference in SYSTEM_PROMPT
+const SPARQL_PREFIXES = {
+  csvoc: "https://lod.academy/correspsearch/vocab/terms#",
+  voc: "https://michaelscho.github.io/lassberg/vocab/",
+  schema1: "http://schema.org/",
+  schema: "http://schema.org/",
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#",
+  rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  owl: "http://www.w3.org/2002/07/owl#",
+  xsd: "http://www.w3.org/2001/XMLSchema#",
+};
 const MAX_TEXT_CHARS = 3000;
 
 // --- tools -----------------------------------------------------------------------------------
@@ -160,7 +172,15 @@ const TOOLS = {
     doc: 'sparql {"query": string} - SPARQL over the edition RDF (all 3,268 letters). Use for exact/structural questions: counts, letters per year, everything sent by X, all letters mentioning Y.',
     required: ["query"],
     run: async ({ query }) => {
-      const rows = await runSparql(String(query), { maxRows: 40 });
+      // smaller models often forget the PREFIX lines - declare every known prefix the query
+      // uses but does not define, instead of burning tool calls on "Prefix not found"
+      let q = String(query);
+      for (const [prefix, iri] of Object.entries(SPARQL_PREFIXES)) {
+        const used = new RegExp(`(^|[^\\w<])${prefix}:[A-Za-z_]`).test(q);
+        const declared = new RegExp(`PREFIX\\s+${prefix}:`, "i").test(q);
+        if (used && !declared) q = `PREFIX ${prefix}: <${iri}>\n${q}`;
+      }
+      const rows = await runSparql(q, { maxRows: 40 });
       if (rows === true || rows === false) return { ask: rows };
       return rows.length ? rows : "empty result - check URIs and vocabulary against the examples in your instructions";
     },
@@ -169,11 +189,12 @@ const TOOLS = {
 
 // --- system prompt ---------------------------------------------------------------------------
 
-const SYSTEM_PROMPT = `You are the research agent of the digital edition of Joseph von Lassberg's correspondence (1770-1855). Corpus: 3,268 letters catalogued with full metadata; a growing subset of them (currently a few hundred) additionally has full text and linked entities - semantic_search/get_letter only cover that subset. Every letter involves Lassberg himself - his ID is lassberg-correspondent-0373, so to find a correspondence you only need to query for the OTHER person's ID (never guess IDs; resolve them with lookup_entity). ID schemes: letters lassberg-letter-NNNN, persons lassberg-correspondent-NNNN, places lassberg-place-NNNN, works lassberg-literature-NNNN, manuscripts lassberg-witness-NNNN (registered manuscripts, linked to the Handschriftenportal via voc:hspId; use find_manuscript/get_manuscript).
+const SYSTEM_PROMPT = `You are the research agent of the digital edition of Joseph von Lassberg's correspondence (1770-1855). Corpus: 3,268 letters catalogued with full metadata; a growing subset of them (about 1,100) additionally has full text - semantic_search/get_letter only cover that subset. Most of these full texts are unchecked machine transcriptions without entity markup (publication status preview_transcription); only a few hundred are edited and have linked entities. When an answer rests on an unchecked text, say so. Every letter involves Lassberg himself - his ID is lassberg-correspondent-0373, so to find a correspondence you only need to query for the OTHER person's ID (never guess IDs; resolve them with lookup_entity). ID schemes: letters lassberg-letter-NNNN, persons lassberg-correspondent-NNNN, places lassberg-place-NNNN, works lassberg-literature-NNNN, manuscripts lassberg-witness-NNNN (registered manuscripts, linked to the Handschriftenportal via voc:hspId; use find_manuscript/get_manuscript).
 
 You answer questions by orchestrating tools over the edition's embeddings, knowledge graph, and RDF store. On EVERY turn reply with EXACTLY ONE JSON object and nothing else (no prose, no code fences):
   {"tool": "<name>", "args": {...}}   to call a tool
   {"answer": "<final answer>"}        when you can answer
+The reply must be valid JSON: inside a string write line breaks as \\n and never use a bare " character. For quotations use typographic quotes (\u201e\u2026\u201c or \u00bb\u2026\u00ab), not ASCII double quotes. The answer may use Markdown (paragraphs, lists, **bold**).
 
 Tools:
 ${Object.values(TOOLS).map((t) => "- " + t.doc).join("\n")}
@@ -189,6 +210,8 @@ IMPORTANT: ?date is a typed xsd:date literal - always wrap in STR() for string o
 Entities: rdfs:label "..." ; owl:sameAs <GND/Wikidata URI>. Manuscripts (witness): a schema1:ArchiveComponent ; <https://michaelscho.github.io/lassberg/vocab/hspId> "HSP-..." ; rdfs:seeAlso <HSP portal URL> ; letters mention them via csvoc:mentions. HSP data is a snapshot (fetched_at); descriptions without a free licence are only cited and linked.
 Example - all letters sent by a person in 1830:
 SELECT ?letter ?date WHERE { ?letter csvoc:hasCorrespAction ?a . ?a a csvoc:Sent ; csvoc:hasParticipant <https://michaelscho.github.io/lassberg/person/lassberg-correspondent-0179> ; csvoc:hasTimespan ?ts . ?ts csvoc:startsOn ?date . FILTER(STRSTARTS(STR(?date), "1830")) }
+Example - how many letters Lassberg sent TO a person (sender on the Sent action, recipient on the Received action; an aggregate always needs "AS ?name" inside parentheses):
+SELECT (COUNT(DISTINCT ?letter) AS ?n) WHERE { ?letter csvoc:hasCorrespAction ?s , ?r . ?s a csvoc:Sent ; csvoc:hasParticipant <https://michaelscho.github.io/lassberg/person/lassberg-correspondent-0373> . ?r a csvoc:Received ; csvoc:hasParticipant <https://michaelscho.github.io/lassberg/person/lassberg-correspondent-0179> }
 
 Method - combine BOTH evidence layers, that is the point of this system:
 1. Resolve names with lookup_entity first (never guess IDs).
@@ -222,8 +245,31 @@ function normalizeAction(action) {
   return action;
 }
 
+/**
+ * Rescues {"answer": "..."} replies that are not valid JSON. The usual cause is German
+ * quotation: the model opens with \u201e and closes with a plain ASCII quote, which ends the
+ * JSON string early. Returns the answer text, or null if the reply is not an answer object.
+ */
+function lenientAnswer(t) {
+  const m = t.match(/^\{\s*"answer"\s*:\s*"([\s\S]*)$/);
+  if (!m) return null;
+  const body = m[1].replace(/"\s*\}?\s*$/, ""); // closing quote and brace, if the reply was not cut off
+  return body.replace(/\\(u[0-9a-fA-F]{4}|.)/g, (_, e) => {
+    if (e[0] === "u") return String.fromCharCode(parseInt(e.slice(1), 16));
+    return { n: "\n", t: "\t", r: "" }[e] ?? e; // \" -> ", \\ -> \
+  });
+}
+
 function parseAction(text) {
   let t = String(text || "").trim();
+  const wholeFence = t.match(/^```(?:json)?\s*([\s\S]*?)```$/);
+  if (wholeFence) t = wholeFence[1].trim();
+  try {
+    const whole = JSON.parse(t);
+    if (whole && typeof whole === "object" && !Array.isArray(whole)) return whole;
+  } catch { /* not plain JSON - try the tolerant paths below */ }
+  const rescued = lenientAnswer(t);
+  if (rescued !== null) return { answer: rescued };
   const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (fence) t = fence[1].trim();
   const start = t.indexOf("{");
@@ -271,7 +317,7 @@ export async function* runAgent(question, history, llmConfig) {
     try {
       reply = await chat(messages, llmConfig);
     } catch (err) {
-      yield { type: "error", message: err.message };
+      yield { type: "error", message: err.message, error: err };
       return;
     }
     messages.push({ role: "assistant", content: reply });
@@ -302,6 +348,10 @@ export async function* runAgent(question, history, llmConfig) {
       continue;
     }
 
+    if (llmConfig.signal?.aborted) {
+      yield { type: "error", message: "Stopped.", error: { kind: "aborted" } };
+      return;
+    }
     yield { type: "tool_call", name: action.tool, args };
     let result;
     try {
