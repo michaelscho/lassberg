@@ -1,0 +1,314 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Franz Viktor Pfeiffer an Joseph von Laßberg (12.06.1841).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11502 (HS00848999)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2711</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochwolgeborner herr,
+                           <br>verehrtester herr baron!
+                           <br>Verzeihen Sie, daß ich mir abermals die freiheit
+                           <br>nehme, Sie mit einigen zeilen zu belästigen, deren
+                           <br>inhalt noch überdies eine bitte ausmacht.
+                           <br>Seit meiner rückkunft von Wien beschäftige ich
+                           <br>mich ausschließlich mit einer kritischen aus-
+                           <br>gabe von Rudolf's Barlââm u. Josaphât (der zum
+                           <br>theil meine kreuz- und queerfahrt galt) und die
+                           <br>bis zu ende dieses jahrs im drucke erscheinen wird.
+                           <br>außer der Ihrigen stehen mir noch 5 andere, eben-
+                           <br>falls alte gute handschriften, nebst mehren grö-
+                           <br>ßern und kleinern bruchstücken zu gebote, so daß
+                           <br>ich wol hoffen darf, mit diesem gewiß bedeuten-
+                           <br>den baugeräthe etwas tüchtiges und gerechten an-
+                           <br>forderungen entsprechendes geben zu können.
+                           <br>Nichtsdestoweniger wären mir neue unbekannte
+                           <br>quellen sehr willkommen, die, wenn auch noch so
+                           <br>geringen umfanges, und vielleicht wenig neues
+                           <br>wichtiges bietend, doch hie und da zur bestätigung
+                           <br>des schon vorhandenen dienen könnten, und also
+                           <br>immerhin zur sicherlegung des grund- u. aufbaues
+                           <br>wesentlich beizutragen geeignet sind.</p>
+                        
+                        <p>
+                           <br>Ich erinnere mich, daſs Sie während meines
+                           <br>gastbesuches auf der alten Dagobertsburg die äuſser-
+                           <br>ung hinwarfen, Sie besäſsen ebenfalls einige
+                           <br>bruchstücke dieses gedichtes, könnten aber die-
+                           <br>selben, als wahrscheinlich noch eingepackt,
+                           <br>nicht auffinden. sollte dieses Ihnen inzwischen
+                           <br>gelungen sein, so würden Sie mir einen groſsen
+                           <br>gefallen erweisen, wenn Sie die güte häten,
+                           <br>mir dieselben (durch Maſsmann) auf kurze zeit
+                           <br>mittheilen zu wollen. vielleicht finden Sie
+                           <br>zugleich gelegenheit, mir einige nähere nach-
+                           <br>richten über Rudolf, die Sie gewiſs in Ihrem treff-
+                           <br>lichen dichterbuche zusammengestellt haben,
+                           <br>geben zu können, was mir freilich noch lieber
+                           <br>wäre, als das erste, indem was wir über R.
+                           <br>wissen, gar zu ärmlich und spärlich ist.
+                           <br>Möge ich Ihnen, verehrtester herr baron, nicht
+                           <br>als ein zudringlicher erscheinen, daſs ich Ihre
+                           <br>güte so sehr in anspruch zu nehmen wage,
+                           <br>allein nur das freundliche wolwollen und der
+                           <br>ächt altdeutsche edelsinn, womit Sie jedem, dem
+                           <br>es mit der wissenschaft ernst ist, Ihre geistigen
+                           <br>wie gelehrten schätze (gelehrsamkeit wie handschrif-
+                           <br>ten) zu erschlieſsen gewöhnt sind, ermuthigt
+                           <br>mich, Sie mit meinen bitten anzugehen.</p>
+                        
+                        <p>
+                           <br>Um einstweilen nicht mit leeren händen vor Ihnen
+                           <br>zu erscheinen, lege ich die abschrift zweier in einer
+                           <br>hiesigen hs. stehenden lügenmärchen bei, die auch
+                           <br>in Ihrem liedersaale abgedruckt sind, und die Sie
+                           <br>näher kennen zu lernen früher den wunsch
+                           <br>äußerten. ich vermuthe, daß beide gedichte von
+                           <br>dem von Beringen (von welchem Sie im 2. bande
+                           <br>Ihres liedersaales kunde gaben) herrühren, deßen
+                           <br>lieder unmittelbar darauf folgen und innerlich
+                           <br>wie äußerlich damit in verwandschaft stehen,
+                           <br>worüber Sie, wenn ich Ihnen diese letztern, die bei
+                           <br>Hagen fehlen, später übersenden werde, selbst ur-
+                           <br>theilen können.
+                           <br>Die zweite beilage enthält eine mir dieser
+                           <br>tage zu gesicht gekommene beurtheilung der
+                           <br>gedichte Ihrer schwägerin, die ich derselben zu-
+                           <br>zustellen bitte. sollte sie vielleicht schon kunde
+                           <br>davon haben, so thut es mir leid zu spät gekom-
+                           <br>men zu sein, tröste mich jedoch mit der über-
+                           <br>zeugung, daß sich etwas angenehmes wol zwei-
+                           <br>mal lesen laße.
+                           <br>Dieser tage ist freund Maßmann mit
+                           <br>der geburt eines mädchens erfreut worden. Sie kön-
+                           <br>nen sich leicht denken, wie groß der jubel war,
+                           <br>nachdem lauter buben (7 an der zahl) vorgegangen.</p>
+                        
+                        <p>
+                           <br>Verzeihen sie, daß ich Ihre geduld so lange
+                           <br>in anspruch genommen, und vor allem, nehmen
+                           <br>sie meine bitte nicht ungünstig auf.
+                           <br>Mit herzlichen grüßen an Ihre verehrte frau
+                           <br>gemâlin und die beiden lieben Hilden (die wol
+                           <br>recht groß geworden und frisch und munter sind?)
+                           <br>verharre ich
+                           <br>Euer hochwolgeborn
+                           <br>verehrungsvollst ergebener
+                           <br>Franz Pfeiffer
+                           <br>(Theresienstraße no 37/4).
+                           <br>München 12/6 41.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochwolgeborner herr,
+                           verehrtester herr baron!
+                           Verzeihen Sie, daß ich mir abermals die freiheit
+                           nehme, Sie mit einigen zeilen zu belästigen, deren
+                           inhalt noch überdies eine bitte ausmacht.
+                           Seit meiner rückkunft von Wien beschäftige ich
+                           mich ausschließlich mit einer kritischen aus-
+                           gabe von Rudolf's Barlââm u. Josaphât (der zum
+                           theil meine kreuz- und queerfahrt galt) und die
+                           bis zu ende dieses jahrs im drucke erscheinen wird.
+                           außer der Ihrigen stehen mir noch 5 andere, eben-
+                           falls alte gute handschriften, nebst mehren grö-
+                           ßern und kleinern bruchstücken zu gebote, so daß
+                           ich wol hoffen darf, mit diesem gewiß bedeuten-
+                           den baugeräthe etwas tüchtiges und gerechten an-
+                           forderungen entsprechendes geben zu können.
+                           Nichtsdestoweniger wären mir neue unbekannte
+                           quellen sehr willkommen, die, wenn auch noch so
+                           geringen umfanges, und vielleicht wenig neues
+                           wichtiges bietend, doch hie und da zur bestätigung
+                           des schon vorhandenen dienen könnten, und also
+                           immerhin zur sicherlegung des grund- u. aufbaues
+                           wesentlich beizutragen geeignet sind.</p>
+                        
+                        <p>
+                           Ich erinnere mich, daſs Sie während meines
+                           gastbesuches auf der alten Dagobertsburg die äuſser-
+                           ung hinwarfen, Sie besäſsen ebenfalls einige
+                           bruchstücke dieses gedichtes, könnten aber die-
+                           selben, als wahrscheinlich noch eingepackt,
+                           nicht auffinden. sollte dieses Ihnen inzwischen
+                           gelungen sein, so würden Sie mir einen groſsen
+                           gefallen erweisen, wenn Sie die güte häten,
+                           mir dieselben (durch Maſsmann) auf kurze zeit
+                           mittheilen zu wollen. vielleicht finden Sie
+                           zugleich gelegenheit, mir einige nähere nach-
+                           richten über Rudolf, die Sie gewiſs in Ihrem treff-
+                           lichen dichterbuche zusammengestellt haben,
+                           geben zu können, was mir freilich noch lieber
+                           wäre, als das erste, indem was wir über R.
+                           wissen, gar zu ärmlich und spärlich ist.
+                           Möge ich Ihnen, verehrtester herr baron, nicht
+                           als ein zudringlicher erscheinen, daſs ich Ihre
+                           güte so sehr in anspruch zu nehmen wage,
+                           allein nur das freundliche wolwollen und der
+                           ächt altdeutsche edelsinn, womit Sie jedem, dem
+                           es mit der wissenschaft ernst ist, Ihre geistigen
+                           wie gelehrten schätze (gelehrsamkeit wie handschrif-
+                           ten) zu erschlieſsen gewöhnt sind, ermuthigt
+                           mich, Sie mit meinen bitten anzugehen.</p>
+                        
+                        <p>
+                           Um einstweilen nicht mit leeren händen vor Ihnen
+                           zu erscheinen, lege ich die abschrift zweier in einer
+                           hiesigen hs. stehenden lügenmärchen bei, die auch
+                           in Ihrem liedersaale abgedruckt sind, und die Sie
+                           näher kennen zu lernen früher den wunsch
+                           äußerten. ich vermuthe, daß beide gedichte von
+                           dem von Beringen (von welchem Sie im 2. bande
+                           Ihres liedersaales kunde gaben) herrühren, deßen
+                           lieder unmittelbar darauf folgen und innerlich
+                           wie äußerlich damit in verwandschaft stehen,
+                           worüber Sie, wenn ich Ihnen diese letztern, die bei
+                           Hagen fehlen, später übersenden werde, selbst ur-
+                           theilen können.
+                           Die zweite beilage enthält eine mir dieser
+                           tage zu gesicht gekommene beurtheilung der
+                           gedichte Ihrer schwägerin, die ich derselben zu-
+                           zustellen bitte. sollte sie vielleicht schon kunde
+                           davon haben, so thut es mir leid zu spät gekom-
+                           men zu sein, tröste mich jedoch mit der über-
+                           zeugung, daß sich etwas angenehmes wol zwei-
+                           mal lesen laße.
+                           Dieser tage ist freund Maßmann mit
+                           der geburt eines mädchens erfreut worden. Sie kön-
+                           nen sich leicht denken, wie groß der jubel war,
+                           nachdem lauter buben (7 an der zahl) vorgegangen.</p>
+                        
+                        <p>
+                           Verzeihen sie, daß ich Ihre geduld so lange
+                           in anspruch genommen, und vor allem, nehmen
+                           sie meine bitte nicht ungünstig auf.
+                           Mit herzlichen grüßen an Ihre verehrte frau
+                           gemâlin und die beiden lieben Hilden (die wol
+                           recht groß geworden und frisch und munter sind?)
+                           verharre ich
+                           Euer hochwolgeborn
+                           verehrungsvollst ergebener
+                           Franz Pfeiffer
+                           (Theresienstraße no 37/4).
+                           München 12/6 41.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.139722,11.574444], label: "München", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

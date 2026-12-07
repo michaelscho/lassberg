@@ -1,0 +1,261 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Melchior Kirchhofer an Joseph von Laßberg (21.12.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1636</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2104</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1636/">https://dl.ub.uni-freiburg.de/diglit/autogr1636/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Eur Hochwolgeborn
+                           <br>danke ich recht sehr für die Uebersendung der Mörin, die ich Ihnen bald
+                           <br>unversehrt zurüksenden werde. Des Herausgebers Adelphi Beschreibung der
+                           <br>Liebe in der Zueignung ist wahrhaft erhaben. Da die Zueignung 1512 da-
+                           <br>tirt ist und das Buch viel später gedrukt wurde, so ist wohl eine frühere
+                           <br>Ausgabe vorhanden oder verhält sich die Sache anders?
+                           <br>Ich bin sehr begierig die Reichenauer Chronik sowohl als das Wappen-
+                           <br>buch einmal zu sehen. Jene wird wichtiger, da es wohl lange anstehen
+                           <br>wird bis man aus Reichenauer Archiven wieder etwas wird schöpfen können.
+                           <br>Die Bemühung des Nordens um die südlichen Produkte ist der alte
+                           <br>Zug von Norden nach Süden und ich will nicht sagen südliche Bequem-
+                           <br>lichkeit sondern behagliches Zuschauen derer, die an den Quellen sizen oft
+                           <br>nur um sich daran zu laben.
+                           <br>Was ich mache? Ich suche gegenwärtig wie die Hühner Körner auf
+                           <br>dem Mißt. Man warf manches in unserm Kloster Aller Heiligen weg, das ich
+                           <br>nun durchgehe. So habe ich schon mehre Urkunden Bücherdekken entrißen
+                           <br>und wenn bisher nichts wichtiges doch manches gefunden, das Aufschluß über
+                           <br>das Innre des Klosters gibt. Gern hätte ich diesen Winter mehrers gesam-
+                           <br>let zur Beleüchtung der Geschicht meiner Vaterstadt und Umgegend aber
+                           <br>die Rheinauer haben mir die Mittheilung abgeschlagen, da sie doch zu
+                           <br>ihren Mscr. auch nur durch Mittheilung gekommen sind und dort niemand
+                           <br>dieselben benüzt.</p>
+                        
+                        <p>
+                           <br>Ob Walchner wohl die Herausgabe der Episc. Const. wohl zu Stande brin-
+                           <br>gen wird? Das Unternehmen mag etwas kostspielig seyn. Kan man die
+                           <br>frühern Bände noch haben und wie theuer? Diesen Abend als ich von
+                           <br>meinem Filial nach Hause kam traf ich seine Geschichte von Zell an. Auf
+                           <br>dem Wege hatte ich zufällig einen Begleiter aus der Nachbarschaft aus
+                           <br>deßen Reden ich merkte, daß Walchner durch Otto v. Sonnenberg etc mit
+                           <br>einer gewißen Claße es verdorben hat. In acht Tagen hoffe ich Ihnen
+                           <br>das Neujahrstück senden zu können. Achtungsvoll Ew Hochwgb. ergebster
+                           <br>Kirchhofer.
+                           <br>Stein d. 21. XII. 25.</p>
+                        
+                        <p>
+                           <br>8
+                           <br>Freiherrn
+                           <br>Lassberg
+                           <br>auf der Mersburg
+                           <br>am Bodensee.
+                           <br>Herrn
+                           <br>1841
+                           <br>Juny
+                           <br>Meersburg
+                           <br>Lassberg
+                           <br>Pfanner hat eines
+                           <br>abgelegt
+                           <br>mit einem Sohn
+                           <br>mit Tochter.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwolgeboren
+                           <br>Herrn Freiherrn Joseph von Laßberg
+                           <br>in
+                           <br>Constanz.
+                           <br>Hirt
+                           <br>Enne
+                           <br>Meußebach
+                           <br>Lachmann
+                           <br>Arnim.
+                           <br>Wyss
+                           <br>Malvina Vater
+                           <br>Malvina Sohn.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Eur Hochwolgeborn
+                           danke ich recht sehr für die Uebersendung der Mörin, die ich Ihnen bald
+                           unversehrt zurüksenden werde. Des Herausgebers Adelphi Beschreibung der
+                           Liebe in der Zueignung ist wahrhaft erhaben. Da die Zueignung 1512 da-
+                           tirt ist und das Buch viel später gedrukt wurde, so ist wohl eine frühere
+                           Ausgabe vorhanden oder verhält sich die Sache anders?
+                           Ich bin sehr begierig die Reichenauer Chronik sowohl als das Wappen-
+                           buch einmal zu sehen. Jene wird wichtiger, da es wohl lange anstehen
+                           wird bis man aus Reichenauer Archiven wieder etwas wird schöpfen können.
+                           Die Bemühung des Nordens um die südlichen Produkte ist der alte
+                           Zug von Norden nach Süden und ich will nicht sagen südliche Bequem-
+                           lichkeit sondern behagliches Zuschauen derer, die an den Quellen sizen oft
+                           nur um sich daran zu laben.
+                           Was ich mache? Ich suche gegenwärtig wie die Hühner Körner auf
+                           dem Mißt. Man warf manches in unserm Kloster Aller Heiligen weg, das ich
+                           nun durchgehe. So habe ich schon mehre Urkunden Bücherdekken entrißen
+                           und wenn bisher nichts wichtiges doch manches gefunden, das Aufschluß über
+                           das Innre des Klosters gibt. Gern hätte ich diesen Winter mehrers gesam-
+                           let zur Beleüchtung der Geschicht meiner Vaterstadt und Umgegend aber
+                           die Rheinauer haben mir die Mittheilung abgeschlagen, da sie doch zu
+                           ihren Mscr. auch nur durch Mittheilung gekommen sind und dort niemand
+                           dieselben benüzt.</p>
+                        
+                        <p>
+                           Ob Walchner wohl die Herausgabe der Episc. Const. wohl zu Stande brin-
+                           gen wird? Das Unternehmen mag etwas kostspielig seyn. Kan man die
+                           frühern Bände noch haben und wie theuer? Diesen Abend als ich von
+                           meinem Filial nach Hause kam traf ich seine Geschichte von Zell an. Auf
+                           dem Wege hatte ich zufällig einen Begleiter aus der Nachbarschaft aus
+                           deßen Reden ich merkte, daß Walchner durch Otto v. Sonnenberg etc mit
+                           einer gewißen Claße es verdorben hat. In acht Tagen hoffe ich Ihnen
+                           das Neujahrstück senden zu können. Achtungsvoll Ew Hochwgb. ergebster
+                           Kirchhofer.
+                           Stein d. 21. XII. 25.</p>
+                        
+                        <p>
+                           8
+                           Freiherrn
+                           Lassberg
+                           auf der Mersburg
+                           am Bodensee.
+                           Herrn
+                           1841
+                           Juny
+                           Meersburg
+                           Lassberg
+                           Pfanner hat eines
+                           abgelegt
+                           mit einem Sohn
+                           mit Tochter.</p>
+                        
+                        <p>
+                           Sr. Hochwolgeboren
+                           Herrn Freiherrn Joseph von Laßberg
+                           in
+                           Constanz.
+                           Hirt
+                           Enne
+                           Meußebach
+                           Lachmann
+                           Arnim.
+                           Wyss
+                           Malvina Vater
+                           Malvina Sohn.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.659444,8.859167], label: "Stein", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,407 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Caspar Zellweger (21.01.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Trogen, Kantonsbibliothek Appenzell A.Rh., Fa Zellweger 40/C 01, Bd. 4, S. 1240-1243</p>
+                        <p><strong>Registernummer (Laßberg): </strong>13</p>
+                        <p><strong>Registernummer (Harris): </strong>493</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 62-65/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>iij. No 85.
+                           <br>Konstanz am 21 Januer 1825.
+                           <br>1240.
+                           <br>Jos: von Laßberg
+                           <br>beant. 29. d
+                           <br>Vereretester Freund!
+                           <br>Mit Vergnügen ersehe ich aus Irem gestern erhaltenen Schreiben
+                           <br>vom 18. dieses Ir Wolbefinden und mit dankbarer Empfindung, die Fortdauer der wol=
+                           <br>wollenden Gesinnungen für mich, welche ich von ganzem Herzen zu verdienen und zu
+                           <br>erwiederen trachte. Für viele Menschen ist ein neues Jar angebrochen, und mit im
+                           <br>neue Wünsche, neue Hofnungen, neue Plane: für mich nicht; denn jedes Jar ist mir
+                           <br>nur eine Fortsezung schmerzlicher Trennung; ich habe aber im Vertrauen auf die
+                           <br>Weisheit der Vorsehung, den Mut wieder gewonnen, das Leben zu ertragen und so mit
+                           mag
+                           <br>es gut sein.
+                           <br>Daß Inen mein verertester Freund! meine Vorrede gefallen, freuet mich innig;
+                           <br>denn solchen Männern zu gefallen, ist ja der einzige erlaubte Lon, nach dem ein
+                           <br>Mann streben soll: hingegen wäre mir Tadel und Zurechtweisung eben so lieb, ja
+                           <br>vielleicht noch willkommener gewesen; denn ich bin mir nicht nur mancher Unvoll=
+                           <br>kommenheiten; sondern auch einiger Irrtümer bei dieser Arbeit bewusst worden;
+                           <br>leider, als es schon zu spät ware, dieselben zu verbesseren. So habe ich z. B. den
+                           <br>Minnesänger Meinloho von Sevelingen seit deme in den Regestis rerum boicarum
+                           <br>des Ritters v. Lang. Tom II. in einer Urkunde von 1240 gefunden, vor welcher meine
+                           <br>Animadversion wegen des Ortes Sevelen bei Wartau, zusamenfällt. u. s. w. –
+                           <br>Hier mein Vereretester! sende ich Inen nun ein vollständiges Exemplar des IIten
+                           <br>Bandes von dem Liedersaal, den v. Arx in seiner Vorrede zur ReimChronik des
+                           <br>Appenzeller Krieges! Bildersaal nennt. Er ist reicher an guten Stüken als dr Este.
+                           <br>Heute hat man den ersten Correctur Bogen des III Bandes gebracht, und ich hoffe
+                           <br>daß es damit nun rasch vorwärts gehen werde.</p>
+                        
+                        <p>
+                           <br>1241.
+                           <br>Die neue Frage über die beiden alemann. Burkharde, möchte ich, obschon ich längst
+                           <br>eine Meinung hirüber habe, doch nicht gerne absolute beantworten, ehe ich nicht zu
+                           Hause noch
+                           <br>einmal die Quellen nach geschlagen habe. Darin bin ich mit Inen ganz einverstanden,
+                           daß
+                           <br>Hermann der Lame in alemannischen Dingen mer Glauben verdiene als Ekkehard.
+                           <br>Statt B. Dux et Marchio Rhätiae, würde ich: B. Dux Alemanniae et Marchio Rhätiae lesen;
+                           <br>denn Unter Rhätien gehörte damal freilich zu Alemannien.
+                           <br>Die K. Kammerboten, welche wenn etwas gegen d. Kaiser z. unternemen war, sich bald
+                           auch
+                           <br>mit den teutschen Fürsten zu vereinigen wussten; mussten dem Ersteren allerdings ser
+                           lästig
+                           <br>werden, so bald ire Tendenz: aus Beamten Fürsten zu werden, sich offenbarte: auf dr
+                           andern
+                           <br>Seite, war der Wunsch dr teutschen Reichsstände: das bedeutende Herzogtum, statt mit
+                           <br>fränkischen Edelleuten als Verwesern, mit Iresgleichen aus teutschem Dynasten Stamme,
+                           <br>besezt zu sehen, ganz natürlich, und so mag beides zusamengeholfen haben, dieses Amt
+                           <br>aufheben zu machen. Die Hinrichtung Erchanger und Bertholds ausschliessend, als Strafe
+                           für
+                           <br>den an Bischf Salomon III begangenen Frevel ansehen wollen; hiesse die Nebensache
+                           zur Haupt=
+                           <br>sache machen; was man dem Mönch wol verzeihen könnte: allein Sie wurden durch ein
+                           förm=
+                           <br>liches Austregal Gericht verurteilt; weil Sie in wiederholtem u. offenbarem Aufstande
+                           gegen
+                           <br>Kaiser und Reich waren.
+                           <br>Das Glossarium Salomonis, von welchem hier eine Handschrift im Dome lag, und das
+                           <br>wol mit mer Rechte seinem Freunde u. Lerer Iso zugeschrieben werden dürfte, war eine
+                           Art
+                           <br>Encyclopedie und giebt allerdings kein ser erfreuliches Specimen über das Wissen jener
+                           Zeit:
+                           <br>daß aber darin Ostindien als jenseits des Kaukasus liegend angegeben wird, scheint
+                           mir
+                           <br>nicht so groß gefelet; denn eigentlich ist der Emaus an dessen Fuß das alte Indien
+                           beginnt,</p>
+                        
+                        <p>
+                           <br>1242.
+                           <br>nichts anderes als ein Fortsaz der Kaukasischen Gebirgskette, und wir müßen doch hier
+                           billig
+                           <br>das Indien der Alten und nicht unsere neuere Geographie im Auge behalten.
+                           <br>Ich laße Hrn v. Raumer gerne als einem Manne, der seine Aufgabe mit Lust und Liebe
+                           gelöset hat,
+                           <br>Gerechtigkeit wiederfaren; aber solche Unterlassungs Sünden, wie z. B. das nicht aufsuchen
+                           von
+                           <br>Conradins Grabschrift in S. Madonna de' Carmi z. Neapel, sind doch kaum zu verzeihen.
+                           <br>Hottingers Arbeit, die ich mit hieher genommen u. mit vieler Freude u. Aufmerksamkeit
+                           gelesen
+                           <br>habe, ist ein Werk von bleibendem Werte, ein näheres und detaillirteres Urteil hierüber
+                           werde
+                           <br>ich mir erst erlauben, wenn ich die Reform: bis zu irem Ende gelesen habe.
+                           <br>Was Sie mir von dem jungen Graven v. Brandis sagen, erfreuet mich über die Maßen.
+                           <br>Sein Friedel mit dr leeren Tasche, hat bei mir d. schönsten Hofnungen erwekt und ich
+                           ver=
+                           <br>neme mit warem Vergnügen, daß er sich an die Geschichte der Graven v. Werdenberg machen
+                           <br>will; es wird immer Etwas gutes heraus kommen; obschon ich zweifeln muß, ob es je
+                           möglich
+                           <br>werden wird Etwas vollständiges zu wege zu bringen. Die besten Werdenberg. Urkunden,
+                           <br>die weiße Fane betreffend, sind in d. Schloß zu Sigmaringen, welches der Schwed Feld=
+                           <br>marschall G. Horn samt dem Städtchen anzünden ließ, verbrannt, und diejenigen von
+                           dr
+                           <br>roten Fane, sind wol warscheinlich mit, nach dem Tode des lezten Graven Ernest, nach
+                           <br>Wien gekommen. Wissen Sie, wo dieser Gr. Clemens v. Brandis sich gegenwärtig auf=
+                           <br>hält? so bitte ich mir es kund zu geben; ich wünschte ser seine persönliche Bekanntschaft
+                           <br>zu machen; und so bald ich wieder zu Hause komme, werde ich den v. Sch v. Mülinen
+                           erhaltenen
+                           <br>Werdenberg: Stammbaum, aufsuchen, zweifle aber ob es d. Gr Brandis besser gelingen
+                           wird
+                           <br>als mir, einige ganz unleserliche Stellen zu entziffern; ich habe Verzicht darauf
+                           getan.</p>
+                        
+                        <p>
+                           <br>1243.
+                           <br>Ich habe hier Acten eines Prozesses aufgefunden, welchen die Stadt: 1358 gegen Heinrich
+                           von
+                           <br>Brandiß jren Bischof /: zuvor Abt zu Einsiedlen :/ vor dem Papste gefüret hat. Diese
+                           <br>Acten enthalten zwar ser unlöbliche, aber höchst interessante Notizen über das Leben
+                           dieses
+                           <br>geistlichen Fürsten. Auch habe ich hier eine Papier Handschrift von 1343 aufgefunden,
+                           welche
+                           <br>ein vollständiges Verzeichniß, der damal aus etwa 200 Bänden bestehenden Dom Cappitelschen
+                           Biblio-
+                           <br>thek und aller vorhandenen Kirchenschäze enthält und daher für Kunst sowol als Literar
+                           Geschichte
+                           <br>wichtig ist: allein, unbegreiflich bleibt mir, wie diese 200 Codices verschwinden
+                           konnten, one daß
+                           <br>auch nur in der Sage eine Spur davon übrig gebleiben ist!!! – O Monachi – Stomachi!
+                           <br>Für die mitgeteilten Zachischen Hefte sage ich Inen vereretester Freund! verbindlichsten
+                           Dank;
+                           <br>Kruse send ich Inen zurük; weil ich in selbst habe. Ittner, welcher Ire freundschaftliche
+                           Erinnerung
+                           <br>auf das Herzlichste erwiedert, gab mir inliegende Geschichte von Pfullendorf, wovon
+                           er 2 Exempl.
+                           <br>bekam, um sie Inen in Seinem Namen zu übermachen. Seine Gesundheit ist gut; aber der
+                           Geist
+                           <br>fängt an zu alteren. Die von Inen erwänte Handschrift der Nonnen z. Inzighofen, enthält
+                           <br>durchaus nichts, was für die Appenzeller Geschichte zu brauchen wäre, sonst hätte
+                           ich Sie Inen schon
+                           <br>gesendet. Die guten Nachrichten welche Sie mir von unserm lieben Gr. v. Mülinen geben,
+                           <br>erfreuen mich ungemein, ich danke Inen dafür! und nun Gott befolen, mein Verereter
+                           <br>Freund! mögen Sie im Neuen Jare wie im alten immer mit freundschaftlichen Wolwollen
+                           <br>zugetan sein
+                           <br>Irem
+                           <br>ergebensten
+                           <br>J v Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           iij. No 85.
+                           Konstanz am 21 Januer 1825.
+                           1240.
+                           Jos: von Laßberg
+                           beant. 29. d
+                           Vereretester Freund!
+                           Mit Vergnügen ersehe ich aus Irem gestern erhaltenen Schreiben
+                           vom 18. dieses Ir Wolbefinden und mit dankbarer Empfindung, die Fortdauer der wol=
+                           wollenden Gesinnungen für mich, welche ich von ganzem Herzen zu verdienen und zu
+                           erwiederen trachte. Für viele Menschen ist ein neues Jar angebrochen, und mit im
+                           neue Wünsche, neue Hofnungen, neue Plane: für mich nicht; denn jedes Jar ist mir
+                           nur eine Fortsezung schmerzlicher Trennung; ich habe aber im Vertrauen auf die
+                           Weisheit der Vorsehung, den Mut wieder gewonnen, das Leben zu ertragen und so mit
+                           mag
+                           es gut sein.
+                           Daß Inen mein verertester Freund! meine Vorrede gefallen, freuet mich innig;
+                           denn solchen Männern zu gefallen, ist ja der einzige erlaubte Lon, nach dem ein
+                           Mann streben soll: hingegen wäre mir Tadel und Zurechtweisung eben so lieb, ja
+                           vielleicht noch willkommener gewesen; denn ich bin mir nicht nur mancher Unvoll=
+                           kommenheiten; sondern auch einiger Irrtümer bei dieser Arbeit bewusst worden;
+                           leider, als es schon zu spät ware, dieselben zu verbesseren. So habe ich z. B. den
+                           Minnesänger Meinloho von Sevelingen seit deme in den Regestis rerum boicarum
+                           des Ritters v. Lang. Tom II. in einer Urkunde von 1240 gefunden, vor welcher meine
+                           Animadversion wegen des Ortes Sevelen bei Wartau, zusamenfällt. u. s. w. –
+                           Hier mein Vereretester! sende ich Inen nun ein vollständiges Exemplar des IIten
+                           Bandes von dem Liedersaal, den v. Arx in seiner Vorrede zur ReimChronik des
+                           Appenzeller Krieges! Bildersaal nennt. Er ist reicher an guten Stüken als dr Este.
+                           Heute hat man den ersten Correctur Bogen des III Bandes gebracht, und ich hoffe
+                           daß es damit nun rasch vorwärts gehen werde.</p>
+                        
+                        <p>
+                           1241.
+                           Die neue Frage über die beiden alemann. Burkharde, möchte ich, obschon ich längst
+                           eine Meinung hirüber habe, doch nicht gerne absolute beantworten, ehe ich nicht zu
+                           Hause noch
+                           einmal die Quellen nach geschlagen habe. Darin bin ich mit Inen ganz einverstanden,
+                           daß
+                           Hermann der Lame in alemannischen Dingen mer Glauben verdiene als Ekkehard.
+                           Statt B. Dux et Marchio Rhätiae, würde ich: B. Dux Alemanniae et Marchio Rhätiae lesen;
+                           denn Unter Rhätien gehörte damal freilich zu Alemannien.
+                           Die K. Kammerboten, welche wenn etwas gegen d. Kaiser z. unternemen war, sich bald
+                           auch
+                           mit den teutschen Fürsten zu vereinigen wussten; mussten dem Ersteren allerdings ser
+                           lästig
+                           werden, so bald ire Tendenz: aus Beamten Fürsten zu werden, sich offenbarte: auf dr
+                           andern
+                           Seite, war der Wunsch dr teutschen Reichsstände: das bedeutende Herzogtum, statt mit
+                           fränkischen Edelleuten als Verwesern, mit Iresgleichen aus teutschem Dynasten Stamme,
+                           besezt zu sehen, ganz natürlich, und so mag beides zusamengeholfen haben, dieses Amt
+                           aufheben zu machen. Die Hinrichtung Erchanger und Bertholds ausschliessend, als Strafe
+                           für
+                           den an Bischf Salomon III begangenen Frevel ansehen wollen; hiesse die Nebensache
+                           zur Haupt=
+                           sache machen; was man dem Mönch wol verzeihen könnte: allein Sie wurden durch ein
+                           förm=
+                           liches Austregal Gericht verurteilt; weil Sie in wiederholtem u. offenbarem Aufstande
+                           gegen
+                           Kaiser und Reich waren.
+                           Das Glossarium Salomonis, von welchem hier eine Handschrift im Dome lag, und das
+                           wol mit mer Rechte seinem Freunde u. Lerer Iso zugeschrieben werden dürfte, war eine
+                           Art
+                           Encyclopedie und giebt allerdings kein ser erfreuliches Specimen über das Wissen jener
+                           Zeit:
+                           daß aber darin Ostindien als jenseits des Kaukasus liegend angegeben wird, scheint
+                           mir
+                           nicht so groß gefelet; denn eigentlich ist der Emaus an dessen Fuß das alte Indien
+                           beginnt,</p>
+                        
+                        <p>
+                           1242.
+                           nichts anderes als ein Fortsaz der Kaukasischen Gebirgskette, und wir müßen doch hier
+                           billig
+                           das Indien der Alten und nicht unsere neuere Geographie im Auge behalten.
+                           Ich laße Hrn v. Raumer gerne als einem Manne, der seine Aufgabe mit Lust und Liebe
+                           gelöset hat,
+                           Gerechtigkeit wiederfaren; aber solche Unterlassungs Sünden, wie z. B. das nicht aufsuchen
+                           von
+                           Conradins Grabschrift in S. Madonna de' Carmi z. Neapel, sind doch kaum zu verzeihen.
+                           Hottingers Arbeit, die ich mit hieher genommen u. mit vieler Freude u. Aufmerksamkeit
+                           gelesen
+                           habe, ist ein Werk von bleibendem Werte, ein näheres und detaillirteres Urteil hierüber
+                           werde
+                           ich mir erst erlauben, wenn ich die Reform: bis zu irem Ende gelesen habe.
+                           Was Sie mir von dem jungen Graven v. Brandis sagen, erfreuet mich über die Maßen.
+                           Sein Friedel mit dr leeren Tasche, hat bei mir d. schönsten Hofnungen erwekt und ich
+                           ver=
+                           neme mit warem Vergnügen, daß er sich an die Geschichte der Graven v. Werdenberg machen
+                           will; es wird immer Etwas gutes heraus kommen; obschon ich zweifeln muß, ob es je
+                           möglich
+                           werden wird Etwas vollständiges zu wege zu bringen. Die besten Werdenberg. Urkunden,
+                           die weiße Fane betreffend, sind in d. Schloß zu Sigmaringen, welches der Schwed Feld=
+                           marschall G. Horn samt dem Städtchen anzünden ließ, verbrannt, und diejenigen von
+                           dr
+                           roten Fane, sind wol warscheinlich mit, nach dem Tode des lezten Graven Ernest, nach
+                           Wien gekommen. Wissen Sie, wo dieser Gr. Clemens v. Brandis sich gegenwärtig auf=
+                           hält? so bitte ich mir es kund zu geben; ich wünschte ser seine persönliche Bekanntschaft
+                           zu machen; und so bald ich wieder zu Hause komme, werde ich den v. Sch v. Mülinen
+                           erhaltenen
+                           Werdenberg: Stammbaum, aufsuchen, zweifle aber ob es d. Gr Brandis besser gelingen
+                           wird
+                           als mir, einige ganz unleserliche Stellen zu entziffern; ich habe Verzicht darauf
+                           getan.</p>
+                        
+                        <p>
+                           1243.
+                           Ich habe hier Acten eines Prozesses aufgefunden, welchen die Stadt: 1358 gegen Heinrich
+                           von
+                           Brandiß jren Bischof /: zuvor Abt zu Einsiedlen :/ vor dem Papste gefüret hat. Diese
+                           Acten enthalten zwar ser unlöbliche, aber höchst interessante Notizen über das Leben
+                           dieses
+                           geistlichen Fürsten. Auch habe ich hier eine Papier Handschrift von 1343 aufgefunden,
+                           welche
+                           ein vollständiges Verzeichniß, der damal aus etwa 200 Bänden bestehenden Dom Cappitelschen
+                           Biblio-
+                           thek und aller vorhandenen Kirchenschäze enthält und daher für Kunst sowol als Literar
+                           Geschichte
+                           wichtig ist: allein, unbegreiflich bleibt mir, wie diese 200 Codices verschwinden
+                           konnten, one daß
+                           auch nur in der Sage eine Spur davon übrig gebleiben ist!!! – O Monachi – Stomachi!
+                           Für die mitgeteilten Zachischen Hefte sage ich Inen vereretester Freund! verbindlichsten
+                           Dank;
+                           Kruse send ich Inen zurük; weil ich in selbst habe. Ittner, welcher Ire freundschaftliche
+                           Erinnerung
+                           auf das Herzlichste erwiedert, gab mir inliegende Geschichte von Pfullendorf, wovon
+                           er 2 Exempl.
+                           bekam, um sie Inen in Seinem Namen zu übermachen. Seine Gesundheit ist gut; aber der
+                           Geist
+                           fängt an zu alteren. Die von Inen erwänte Handschrift der Nonnen z. Inzighofen, enthält
+                           durchaus nichts, was für die Appenzeller Geschichte zu brauchen wäre, sonst hätte
+                           ich Sie Inen schon
+                           gesendet. Die guten Nachrichten welche Sie mir von unserm lieben Gr. v. Mülinen geben,
+                           erfreuen mich ungemein, ich danke Inen dafür! und nun Gott befolen, mein Verereter
+                           Freund! mögen Sie im Neuen Jare wie im alten immer mit freundschaftlichen Wolwollen
+                           zugetan sein
+                           Irem
+                           ergebensten
+                           J v Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.66666667,9.18333333], label: "Konstanz", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

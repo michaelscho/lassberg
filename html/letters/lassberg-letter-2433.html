@@ -1,0 +1,287 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Franz Viktor Pfeiffer (16.06.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.qt.407,5</p>
+                        <p><strong>Registernummer (Laßberg): </strong>86</p>
+                        <p><strong>Registernummer (Harris): </strong>1227</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.digitale-sammlungen.de/en/view/bsb10620870?page=1">Franz Pfeiffer (Hg.), Briefwechsel zwischen Joseph Freiherrn von Laßberg und Ludwig
+                              Uhland. Wien 1870, S. 285</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>86.
+                           <br>Auf der alten Meersburg am 16 Junÿ. 1843.
+                           <br>5.
+                           <br>Bester Herr Pfeiffer!
+                           <br>Der Codex des Habsburgs: Urbars ist nun wieder hier und ich würde
+                           <br>Inen denselben schon heute geschikt haben, wenn ich nicht vor wenigen
+                           <br>tagen aus Luzern eine nachricht erhalten haette, welche mich veranlasset
+                           <br>zuvor bei Inen eine anfrage zu machen.
+                           <br>Herr Prof: Eutÿchius Kopp daselbst, las in der allgemeinen Zeitung, daß
+                           <br>unter anderem, der literars: Verein zu Stuttgart im sinne habe, das fragl:
+                           <br>Habsburgs: Urbar herauszugeben. da er nun natürlicher weise voraus-
+                           <br>sezzen musste, daß gedachter verein, hiezu vorlaeufig meine beistimmung
+                           <br>eingeholt habe; denn, was wollte mann, one meine handschrift, herausgeben?! –
+                           <br>so schrieb er dahin und erbot sich, nicht nur die herausgabe zu besorgen;
+                           <br>sondern auch die noch hier und da in der Schweiz zerstreuten fragmente der
+                           <br>in meinem codex betraechtliche hiatus verursachenden urschrift, zu sammelen
+                           <br>und dem werke einzuverleiben. gewiß koennte diese arbeit in keine bessre
+                           <br>haende fallen, als in die des H: Prof: Kopp! und wie ich verneme hat der
+                           <br>literar: verein dies anerbieten angenommen, auch seitdeme Prof: Kopp mich
+                           <br>um abgabe meiner handschrift angegangen. Nun koennen Sie leicht
+                           <br>denken, daß ich hiedurch in verlegenheit gesezzt bin; denn da Sie
+                           <br>schon früher mir schrieben, daß Sie die redaction der fragl: ausgabe
+                           <br>uebernommen haben, und der literarsche verein sich dieshalb mit mir
+                           <br>Cod. hist. 4° 407, 5
+                           <br>1</p>
+                        
+                        <p>
+                           <br>niemal in unmittelbares einvernemen gesezzt hat; so kann ich auch
+                           <br>nicht wißen, an welchen der beiden herausgeber ich nun den Codex
+                           <br>abgeben soll? – koennen Sie mein hochgeachteter freund! mich
+                           <br>hierüber endlich ins klare bringen; so werden Sie mich verbinden.
+                           <br>am 7 Juny 1843.
+                           <br>Ich wurde durch einen besuch von verwandten meiner frau aus Westphalen,
+                           <br>unterbrochen und vom schreibtische abgehalten, die erst gestern weiter in die
+                           <br>Schweiz abgereißt sind. Herr Gevatter Maßmann ist one sang und klang
+                           <br>und one von seinen südteutschen freunden abschied zu nemen, nach den
+                           <br>nordischen Turnplazen abgereiset. moege es im wol gehen! und er in
+                           <br>seinem alten vaterlande die gewünschte zufriedenheit finden! –
+                           <br>Ich habe nun auch den Eraclius ganz und mit großer aufmerksamkeit,
+                           <br>gelesen. (Sie schrieben mir einst: "bald werden Sie erfaren, was für eine
+                           <br>" große arbeit Hr. Prof. Maßmann und ich zuwege gebracht haben.")
+                           <br>ia, es ist ein gutes und großes stük arbeit; aber unter den 4 von im in
+                           <br>dem vorworte angefürten maennern, denen er "große gefälligkeiten für
+                           <br>" dies werk zu danken hat" habe ich Iren namen ser ungern vermißt;
+                           <br>denn ich kann nicht zweifeln, daß Ir fleiß und Ire taetigkeit wol
+                           <br>einen größern zu diesem werke geschafft hat als die von im genannten.
+                           <br>ich habe auch gar keinen glauben an die Maßmannsche behauptung, daß</p>
+                        
+                        <p>
+                           <br>bischof Otto von Freysingen der verf: des teutschen gedichtes seie. unmoeg-
+                           <br>lich haette ein bischof die bulschaft zwischen Athenais und Parides also
+                           <br>beschrieben; am aller wenigsten ein teutscher des XII. iarhunderts; aber
+                           <br>auch das glaube ich nicht, daß das ged: aus dem XII. iarh: seie. die
+                           <br>sprache ist ia offenbar eine des XIII.ten Das Reimbuch halte ich für
+                           <br>eine ganz überflüssige arbeit; es kann niemanden nuzzen, als einem
+                           <br>schüler: besser waere ein glossar der woerter und ausdrüke gewesen, die dem
+                           <br>verf. des Eraclius vor andern dichtern seiner zeit eigen sind. auch einige
+                           <br>allotria finde ich darinne, wie ich glaube, zu vergroeßerung des werkes
+                           <br>und auch des honorares. allein, dies alles sind keine wesentliche feler.
+                           <br>es bleibt dennoch eine gute und große arbeit, und selten ist noch ein alt-
+                           <br>teutsches gedicht mit so reichem apparate ausgestattet erschienen. die vielen
+                           <br>drukfeler sind freilich der entfernung vom drukorte zuzuschreiben,
+                           <br>allein, es sind auch schreibfeler darunter, die nicht zu entschuldigen sind.
+                           <br>Von Barlaam &amp; Josaphat sage ich nichts und denke dabei,
+                           <br>was mir einmal Schmeller auf anfrage nach dem II. teile seines
+                           <br>bairischen wörterbuches geantwortet hat: „er wird wol erscheinen,
+                           <br>„wenn er fertig ist.“ und damit, von uns allen gegrüsset und
+                           <br>Gott befolen! von
+                           <br>Irem
+                           <br>ergebensten
+                           <br>JvLaßberg.
+                           <br>Grüsse an alle Stuttgarter freunde.</p>
+                        
+                        <p>
+                           <br>Seiner Wolgeboren
+                           <br>Herren Franz Pfeiffer zu
+                           <br>Sophien Strasse Nro 10. Stuttgart</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           86.
+                           Auf der alten Meersburg am 16 Junÿ. 1843.
+                           5.
+                           Bester Herr Pfeiffer!
+                           Der Codex des Habsburgs: Urbars ist nun wieder hier und ich würde
+                           Inen denselben schon heute geschikt haben, wenn ich nicht vor wenigen
+                           tagen aus Luzern eine nachricht erhalten haette, welche mich veranlasset
+                           zuvor bei Inen eine anfrage zu machen.
+                           Herr Prof: Eutÿchius Kopp daselbst, las in der allgemeinen Zeitung, daß
+                           unter anderem, der literars: Verein zu Stuttgart im sinne habe, das fragl:
+                           Habsburgs: Urbar herauszugeben. da er nun natürlicher weise voraus-
+                           sezzen musste, daß gedachter verein, hiezu vorlaeufig meine beistimmung
+                           eingeholt habe; denn, was wollte mann, one meine handschrift, herausgeben?! –
+                           so schrieb er dahin und erbot sich, nicht nur die herausgabe zu besorgen;
+                           sondern auch die noch hier und da in der Schweiz zerstreuten fragmente der
+                           in meinem codex betraechtliche hiatus verursachenden urschrift, zu sammelen
+                           und dem werke einzuverleiben. gewiß koennte diese arbeit in keine bessre
+                           haende fallen, als in die des H: Prof: Kopp! und wie ich verneme hat der
+                           literar: verein dies anerbieten angenommen, auch seitdeme Prof: Kopp mich
+                           um abgabe meiner handschrift angegangen. Nun koennen Sie leicht
+                           denken, daß ich hiedurch in verlegenheit gesezzt bin; denn da Sie
+                           schon früher mir schrieben, daß Sie die redaction der fragl: ausgabe
+                           uebernommen haben, und der literarsche verein sich dieshalb mit mir
+                           Cod. hist. 4° 407, 5
+                           1</p>
+                        
+                        <p>
+                           niemal in unmittelbares einvernemen gesezzt hat; so kann ich auch
+                           nicht wißen, an welchen der beiden herausgeber ich nun den Codex
+                           abgeben soll? – koennen Sie mein hochgeachteter freund! mich
+                           hierüber endlich ins klare bringen; so werden Sie mich verbinden.
+                           am 7 Juny 1843.
+                           Ich wurde durch einen besuch von verwandten meiner frau aus Westphalen,
+                           unterbrochen und vom schreibtische abgehalten, die erst gestern weiter in die
+                           Schweiz abgereißt sind. Herr Gevatter Maßmann ist one sang und klang
+                           und one von seinen südteutschen freunden abschied zu nemen, nach den
+                           nordischen Turnplazen abgereiset. moege es im wol gehen! und er in
+                           seinem alten vaterlande die gewünschte zufriedenheit finden! –
+                           Ich habe nun auch den Eraclius ganz und mit großer aufmerksamkeit,
+                           gelesen. (Sie schrieben mir einst: "bald werden Sie erfaren, was für eine
+                           " große arbeit Hr. Prof. Maßmann und ich zuwege gebracht haben.")
+                           ia, es ist ein gutes und großes stük arbeit; aber unter den 4 von im in
+                           dem vorworte angefürten maennern, denen er "große gefälligkeiten für
+                           " dies werk zu danken hat" habe ich Iren namen ser ungern vermißt;
+                           denn ich kann nicht zweifeln, daß Ir fleiß und Ire taetigkeit wol
+                           einen größern zu diesem werke geschafft hat als die von im genannten.
+                           ich habe auch gar keinen glauben an die Maßmannsche behauptung, daß</p>
+                        
+                        <p>
+                           bischof Otto von Freysingen der verf: des teutschen gedichtes seie. unmoeg-
+                           lich haette ein bischof die bulschaft zwischen Athenais und Parides also
+                           beschrieben; am aller wenigsten ein teutscher des XII. iarhunderts; aber
+                           auch das glaube ich nicht, daß das ged: aus dem XII. iarh: seie. die
+                           sprache ist ia offenbar eine des XIII.ten Das Reimbuch halte ich für
+                           eine ganz überflüssige arbeit; es kann niemanden nuzzen, als einem
+                           schüler: besser waere ein glossar der woerter und ausdrüke gewesen, die dem
+                           verf. des Eraclius vor andern dichtern seiner zeit eigen sind. auch einige
+                           allotria finde ich darinne, wie ich glaube, zu vergroeßerung des werkes
+                           und auch des honorares. allein, dies alles sind keine wesentliche feler.
+                           es bleibt dennoch eine gute und große arbeit, und selten ist noch ein alt-
+                           teutsches gedicht mit so reichem apparate ausgestattet erschienen. die vielen
+                           drukfeler sind freilich der entfernung vom drukorte zuzuschreiben,
+                           allein, es sind auch schreibfeler darunter, die nicht zu entschuldigen sind.
+                           Von Barlaam &amp; Josaphat sage ich nichts und denke dabei,
+                           was mir einmal Schmeller auf anfrage nach dem II. teile seines
+                           bairischen wörterbuches geantwortet hat: „er wird wol erscheinen,
+                           „wenn er fertig ist.“ und damit, von uns allen gegrüsset und
+                           Gott befolen! von
+                           Irem
+                           ergebensten
+                           JvLaßberg.
+                           Grüsse an alle Stuttgarter freunde.</p>
+                        
+                        <p>
+                           Seiner Wolgeboren
+                           Herren Franz Pfeiffer zu
+                           Sophien Strasse Nro 10. Stuttgart</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

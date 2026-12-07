@@ -1,0 +1,387 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (22.01.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1835</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 3-6</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten den 30.t Januar 1820.
+                           <br>Hochwohlgeborner Herr!
+                           <br>Sie äußeren mit Ihrem verehrtesten Brief vom 16. Dieß
+                           <br>so viele Güte, daß ich mich bewogen finde, allervoederst –
+                           <br>Ewr: Hochwohlgeboren meinen verbindlichsten Dank zu
+                           <br>bezeugen, vorzüglich auch über die Nachricht daß in Bregenz
+                           <br>Herr Abbé von Weizenegg sich mit Nachforschungen beschäftige
+                           <br>über die Geschichte Vorarlbergs und deß Hauses Montfort.
+                           <br>Jch habe ungesäumt unter Dero hohen Auspizien ihm –
+                           <br>Fragen vorgelegt, über die Zeit der Erbauung der bestehenden
+                           <br>oder ruinirten Schlößern, über die Gränzen Rhätiens im
+                           <br>9ten Jahrhundert oder früher gegen Trogen, ob keine Kunde
+                           <br>von Trogen oder seinen alten Beherrschern, keine alten
+                           <br>geschriebnen Chroniken von den Gefechten, dem Treiben
+                           <br>der Appenzeller im XVten Jahrhundert, keine details
+                           <br>der Gesandtschaft deß Grafen von Ems 1403 deß östreichischen
+                           <br>Hofs 1442., das Haupt-Jnstrument deß Bundes ob dem
+                           <br>See, zu finden seyen?
+                           <br>Es ergiebt sich deutlich aus Documenten, daß das
+                           <br>Appenzeller-Land im 9ten Jahrhundert aus vier fremdartigen
+                           <br>Theilen bestand. Die Gegend von Herrißau, Waldstatt,
+                           <br>Schwellbrunn gehörte Edlen, und war vor Gallus Zeiten
+                           <br>ganz in dem Lehens-System einverleibt, wovon viele Zeugen
+                           <br>auch noch in dem Sprach-Gebrauch aufzuzählen sind.
+                           <br>dort standen die Schlößer Rosenberg, Schwänberg, Urstein,
+                           <br>der jezige Kirchenthurn von Herrißau, alle von gleicher
+                           <br>Bau-Art ähnlich der, deß Schloßes Rheineck, der alten
+                           <br>Thürmen in der Stadt und an den Stadt-Mauren Zürichs,
+                           <br>von welch Letzteren die Chroniken uns sagen, daß sie
+                           <br>Ao: 880 erbaut wurden. Das Schloß Mamertshofen zeiget
+                           <br>die nehmliche Bau-Art in der Kindheit, das Schloß Habsburg,
+                           <br>der Kirchthurm zu Appenzell die im 11ten Jahrhundert –
+                           <br>gebaut wurden, eine vervollkommnetere Bau-Art.</p>
+                        
+                        <p>
+                           <br>Kennten
+                           <br>Kenten wir nun mit historischer Gewißheit, die Epoche der
+                           <br>Erbauung von Schlößern nehmlicher Bau-Art, so könten
+                           <br>wir beym Abgang schriftlicher Documente, die steinernen
+                           <br>benuzen, um das Alter jener Bevölkerung, jener Einrichtung
+                           <br>zu erfahren. Schenkungen von zweyen von Schwänberg
+                           <br>an das Kloster von 820 geben zwar Anzeigen deßen Alters -
+                           <br>aber da damahls noch keine Geschlechter waren, im Document
+                           <br>nur von Schwänberg nicht aber von Castrum die Rede ist,
+                           <br>so ist es nur ein halber Beweis.
+                           <br>Appenzell, Hundwyl (vielleicht Urnäsch:) Gaiß u: Teufen
+                           <br>gehörten zur Vogtey St: Gallen, waren vor Altem ein -
+                           <br>Kammer - Gut, und derjenige Theil welcher dem Kloster
+                           <br>solle geschenkt worden seyn.
+                           <br>Lutzenberg, Heyden und Wolfhalden gewiß, wahrscheinlich
+                           <br>auch Walzenhausen, Reuthi und Oberegg, gehörten -
+                           <br>grösten Theil zum Rheinthal, folglich vor Altem zu
+                           <br>Rhätien und dem Hause Montfort. Ob über diese -
+                           <br>Gränzen etwas zu finden, wäre wichtig. In den Ansprachen
+                           <br>deß Grafs Friedrichs von Toggenburg, finde ich deutlich
+                           <br>was zu Rheinegg gehörte.
+                           <br>Rood
+                           <br>Was war die alte Rood Trogen? Wem gehörte sie an.
+                           <br>Die alten Chroniken sagen, den Freyherrn von Trogen.
+                           <br>Bis jezt fand ich folgende sichere Data.
+                           <br>Ein Konventual von Trogen, in einem Jahrzeiten Buch
+                           <br>von St: Laurenz, mit Her Heinrich von Trogen.
+                           <br>Ein bald 90 jähriger Mann zeigte mir die Stelle,
+                           <br>wo man beym Aufsuchen eines Stein-Bruchs Gemäuer
+                           <br>fand, ohngefehr in der Gegend wo die Tradition das
+                           <br>Schloß der Freyherrn von Trogen hinstellt.
+                           <br>Ein Verzeichniß wo die Priester für die Kirche den
+                           <br>Haber - Zehenden einziehen musten, lehrt daß die -
+                           <br>Gegend um das Schloß die mehrst bewohnte war. Roode
+                           <br>Die Loskäufe von Trogen zeigen an, daß diese Roode
+                           <br>bey weitem nicht in dem Verhältniß standen mit dem
+                           <br>Kloster wie Andere R: Roden
+                           <br>Aber alles das erhellet sein Verhältniß noch nicht,
+                           <br>+ Loskäufe</p>
+                        
+                        <p>
+                           <br>selbst das, daß Trogen eine abgesonderte Reichs-Steuer bezahlte,
+                           <br>beweißt zwar sein eigenes Verhältniß, nicht aber wie es war.
+                           <br>Nun vermuthete ich daß vielleicht in den Schriften deß Hauses
+                           <br>Montfort darüber einige Auskunft zu finden seyn möchte, da
+                           <br>dieses als Besitzer deß Rheinthals Anstößer war.
+                           <br>Noch ein Punkt wäre mir interessant zu erörteren, ohne
+                           <br>Hoffnung es in der Schweyz thun zu können.
+                           <br>Durch welche Verhältniße der schwäbische Städte Bund
+                           <br>bewogen wurde 1377# einen Theil deß Appenzellerlandes in seinen
+                           <br>Bund aufzunehmen. War nur St. Gallen Schuld daran, oder
+                           <br>waren es Waffen-Thaten, da aus dem Jahrzeiten-Buch erhellet,
+                           <br>daß auch Appenzeller Anno 1372 bis bey der Schlacht zu alt Hein bey
+                           <br>Ulm+ waren, welche der Städte-Bund gegen den Graf Eberhard
+                           <br>von Wirtemberg lieferte.
+                           <br>Solche Sachen wären wohl noch Viele zu erörteren, und –
+                           <br>allerdings wären Aufschlüße darüber von einem Mann sehr
+                           <br>wichtig, der durch seinen Wahl-Spruch schon beweiset, daß
+                           <br>Er den wahren Geist, die erste Erforderniß deß Geschichtschreibers
+                           <br>„Wahrheit, aufgefaßet habe; ein Beweggrund für mich mehr
+                           <br>in Documenten selbst als in den Geschichtschreibern die
+                           <br>Wahrheit aufzusuchen, ohne jedoch die erprüft wahrhaften
+                           <br>Geschichtschreiber wie unser Tschudi unbenuzt zu laßen.
+                           <br>Da Ew: Hochwolgebohren so nahe bey unseren
+                           <br>Bergen sich aufhalten, möchte vielleicht die Lands Gemeinde
+                           <br>am ersten Sonntag May's Sie erinnern an die alte Sitte
+                           <br>der Teutschen, wo das Volk durch Emporheben der rechten
+                           <br>Hand gen Himmel, die Königs-Wahl bestätigte. Mir
+                           <br>würde es zum grösten Vergnügen gereichen bey diesem
+                           <br>Anlaas die Ehre zu haben, die persöhnliche Bekantschaft
+                           <br>Ew: Hochgeboren zu machen.
+                           <br>Verzeyhen Sie die Eilfertigkeit dieses Briefes,
+                           <br>den ich mir nicht erlauben wollte auf gelegnere Zeit
+                           <br>(# der Bunds brief ist vom 4 July 1376 - unter den 14 zuerst beigetretenen Städten
+                           <br>war auch S. Gallen.)
+                           <br>(+ am 4. April 1372. /: Grav Ulrich v. Helfenstein /:damals gefang zu Ramstein :/
+                           war Haupt-
+                           <br>mann der schwäb. Städte, an seiner Stelle fürte an Heinrich Besserer v. Ulm und
+                           <br>blieb in dieser Schlacht. Ulm fürte das Regiment unter den Stätten.)</p>
+                        
+                        <p>
+                           <br>zu schreiben, zu versparen, weil mir daran gelegen
+                           <br>war, bald Ihnen meinen warmen Dank zu-
+                           <br>bezeugen, für die gütige Aufnahme meiner Anfrage,
+                           <br>und Ew: Hochwohlgeboren der vollkommensten
+                           <br>Hochachtung zu versichern, mit welcher ich mir die
+                           <br>Ehre gebe mich zu zeichnen
+                           <br>Ew: Hochwohlgeboren!
+                           <br>Trogen d: 22. Jänner
+                           <br>1820
+                           <br>gehorsamster Diener
+                           <br>Joh: Kasp: Zellweger</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten den 30.t Januar 1820.
+                           Hochwohlgeborner Herr!
+                           Sie äußeren mit Ihrem verehrtesten Brief vom 16. Dieß
+                           so viele Güte, daß ich mich bewogen finde, allervoederst –
+                           Ewr: Hochwohlgeboren meinen verbindlichsten Dank zu
+                           bezeugen, vorzüglich auch über die Nachricht daß in Bregenz
+                           Herr Abbé von Weizenegg sich mit Nachforschungen beschäftige
+                           über die Geschichte Vorarlbergs und deß Hauses Montfort.
+                           Jch habe ungesäumt unter Dero hohen Auspizien ihm –
+                           Fragen vorgelegt, über die Zeit der Erbauung der bestehenden
+                           oder ruinirten Schlößern, über die Gränzen Rhätiens im
+                           9ten Jahrhundert oder früher gegen Trogen, ob keine Kunde
+                           von Trogen oder seinen alten Beherrschern, keine alten
+                           geschriebnen Chroniken von den Gefechten, dem Treiben
+                           der Appenzeller im XVten Jahrhundert, keine details
+                           der Gesandtschaft deß Grafen von Ems 1403 deß östreichischen
+                           Hofs 1442., das Haupt-Jnstrument deß Bundes ob dem
+                           See, zu finden seyen?
+                           Es ergiebt sich deutlich aus Documenten, daß das
+                           Appenzeller-Land im 9ten Jahrhundert aus vier fremdartigen
+                           Theilen bestand. Die Gegend von Herrißau, Waldstatt,
+                           Schwellbrunn gehörte Edlen, und war vor Gallus Zeiten
+                           ganz in dem Lehens-System einverleibt, wovon viele Zeugen
+                           auch noch in dem Sprach-Gebrauch aufzuzählen sind.
+                           dort standen die Schlößer Rosenberg, Schwänberg, Urstein,
+                           der jezige Kirchenthurn von Herrißau, alle von gleicher
+                           Bau-Art ähnlich der, deß Schloßes Rheineck, der alten
+                           Thürmen in der Stadt und an den Stadt-Mauren Zürichs,
+                           von welch Letzteren die Chroniken uns sagen, daß sie
+                           Ao: 880 erbaut wurden. Das Schloß Mamertshofen zeiget
+                           die nehmliche Bau-Art in der Kindheit, das Schloß Habsburg,
+                           der Kirchthurm zu Appenzell die im 11ten Jahrhundert –
+                           gebaut wurden, eine vervollkommnetere Bau-Art.</p>
+                        
+                        <p>
+                           Kennten
+                           Kenten wir nun mit historischer Gewißheit, die Epoche der
+                           Erbauung von Schlößern nehmlicher Bau-Art, so könten
+                           wir beym Abgang schriftlicher Documente, die steinernen
+                           benuzen, um das Alter jener Bevölkerung, jener Einrichtung
+                           zu erfahren. Schenkungen von zweyen von Schwänberg
+                           an das Kloster von 820 geben zwar Anzeigen deßen Alters -
+                           aber da damahls noch keine Geschlechter waren, im Document
+                           nur von Schwänberg nicht aber von Castrum die Rede ist,
+                           so ist es nur ein halber Beweis.
+                           Appenzell, Hundwyl (vielleicht Urnäsch:) Gaiß u: Teufen
+                           gehörten zur Vogtey St: Gallen, waren vor Altem ein -
+                           Kammer - Gut, und derjenige Theil welcher dem Kloster
+                           solle geschenkt worden seyn.
+                           Lutzenberg, Heyden und Wolfhalden gewiß, wahrscheinlich
+                           auch Walzenhausen, Reuthi und Oberegg, gehörten -
+                           grösten Theil zum Rheinthal, folglich vor Altem zu
+                           Rhätien und dem Hause Montfort. Ob über diese -
+                           Gränzen etwas zu finden, wäre wichtig. In den Ansprachen
+                           deß Grafs Friedrichs von Toggenburg, finde ich deutlich
+                           was zu Rheinegg gehörte.
+                           Rood
+                           Was war die alte Rood Trogen? Wem gehörte sie an.
+                           Die alten Chroniken sagen, den Freyherrn von Trogen.
+                           Bis jezt fand ich folgende sichere Data.
+                           Ein Konventual von Trogen, in einem Jahrzeiten Buch
+                           von St: Laurenz, mit Her Heinrich von Trogen.
+                           Ein bald 90 jähriger Mann zeigte mir die Stelle,
+                           wo man beym Aufsuchen eines Stein-Bruchs Gemäuer
+                           fand, ohngefehr in der Gegend wo die Tradition das
+                           Schloß der Freyherrn von Trogen hinstellt.
+                           Ein Verzeichniß wo die Priester für die Kirche den
+                           Haber - Zehenden einziehen musten, lehrt daß die -
+                           Gegend um das Schloß die mehrst bewohnte war. Roode
+                           Die Loskäufe von Trogen zeigen an, daß diese Roode
+                           bey weitem nicht in dem Verhältniß standen mit dem
+                           Kloster wie Andere R: Roden
+                           Aber alles das erhellet sein Verhältniß noch nicht,
+                           + Loskäufe</p>
+                        
+                        <p>
+                           selbst das, daß Trogen eine abgesonderte Reichs-Steuer bezahlte,
+                           beweißt zwar sein eigenes Verhältniß, nicht aber wie es war.
+                           Nun vermuthete ich daß vielleicht in den Schriften deß Hauses
+                           Montfort darüber einige Auskunft zu finden seyn möchte, da
+                           dieses als Besitzer deß Rheinthals Anstößer war.
+                           Noch ein Punkt wäre mir interessant zu erörteren, ohne
+                           Hoffnung es in der Schweyz thun zu können.
+                           Durch welche Verhältniße der schwäbische Städte Bund
+                           bewogen wurde 1377# einen Theil deß Appenzellerlandes in seinen
+                           Bund aufzunehmen. War nur St. Gallen Schuld daran, oder
+                           waren es Waffen-Thaten, da aus dem Jahrzeiten-Buch erhellet,
+                           daß auch Appenzeller Anno 1372 bis bey der Schlacht zu alt Hein bey
+                           Ulm+ waren, welche der Städte-Bund gegen den Graf Eberhard
+                           von Wirtemberg lieferte.
+                           Solche Sachen wären wohl noch Viele zu erörteren, und –
+                           allerdings wären Aufschlüße darüber von einem Mann sehr
+                           wichtig, der durch seinen Wahl-Spruch schon beweiset, daß
+                           Er den wahren Geist, die erste Erforderniß deß Geschichtschreibers
+                           „Wahrheit, aufgefaßet habe; ein Beweggrund für mich mehr
+                           in Documenten selbst als in den Geschichtschreibern die
+                           Wahrheit aufzusuchen, ohne jedoch die erprüft wahrhaften
+                           Geschichtschreiber wie unser Tschudi unbenuzt zu laßen.
+                           Da Ew: Hochwolgebohren so nahe bey unseren
+                           Bergen sich aufhalten, möchte vielleicht die Lands Gemeinde
+                           am ersten Sonntag May's Sie erinnern an die alte Sitte
+                           der Teutschen, wo das Volk durch Emporheben der rechten
+                           Hand gen Himmel, die Königs-Wahl bestätigte. Mir
+                           würde es zum grösten Vergnügen gereichen bey diesem
+                           Anlaas die Ehre zu haben, die persöhnliche Bekantschaft
+                           Ew: Hochgeboren zu machen.
+                           Verzeyhen Sie die Eilfertigkeit dieses Briefes,
+                           den ich mir nicht erlauben wollte auf gelegnere Zeit
+                           (# der Bunds brief ist vom 4 July 1376 - unter den 14 zuerst beigetretenen Städten
+                           war auch S. Gallen.)
+                           (+ am 4. April 1372. /: Grav Ulrich v. Helfenstein /:damals gefang zu Ramstein :/
+                           war Haupt-
+                           mann der schwäb. Städte, an seiner Stelle fürte an Heinrich Besserer v. Ulm und
+                           blieb in dieser Schlacht. Ulm fürte das Regiment unter den Stätten.)</p>
+                        
+                        <p>
+                           zu schreiben, zu versparen, weil mir daran gelegen
+                           war, bald Ihnen meinen warmen Dank zu-
+                           bezeugen, für die gütige Aufnahme meiner Anfrage,
+                           und Ew: Hochwohlgeboren der vollkommensten
+                           Hochachtung zu versichern, mit welcher ich mir die
+                           Ehre gebe mich zu zeichnen
+                           Ew: Hochwohlgeboren!
+                           Trogen d: 22. Jänner
+                           1820
+                           gehorsamster Diener
+                           Joh: Kasp: Zellweger</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

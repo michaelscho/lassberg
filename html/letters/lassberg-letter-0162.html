@@ -1,0 +1,365 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (25.06.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>99</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0162">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0162</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Samstag d. 25 Junius 1808. Mittags 1/2 11 uhr
+                           <br>Warhaftig geliebte Colma, mein holdes, einziges Leben! du
+                           <br>überschüttest deinen Salgar mit deiner süssen huld!
+                           <br>diesen augenblik kömmt Burg mit deinen theuren Zeilen
+                           <br>v. Gestern, gestern Mittags erhielt ich d. die Post dein
+                           <br>erstes und nach mittag d. einen Boten v. Süssen dein zwei=
+                           <br>tes Schreiben. Oh angebethete Seele! du bist nichts als
+                           <br>gediegene, reine Liebe! du lebst nur in mir, wie ich
+                           <br>nur in d. Bewustsein deiner Liebe lebe. Süsse,
+                           <br>einzig beseligende Existenz! deine Rosenblätter habe
+                           <br>ich sogleich an mein sich unaussprechlich nach dir
+                           <br>sehnendes herz gelegt, und ich fühle, wie sein Pochen
+                           <br>ihnen alle freundlichen Grüsse zurük giebt, die mit
+                           <br>dem Klopfen des deinigen, in sie übergiengen!</p>
+                        
+                        <p>
+                           <br>Gerne würde ich dir einen Jesmin Stok schiken:
+                           <br>allein hier ist im ganzen Orte nichts dergleichen,
+                           <br>ich will aber in der ganzen Nachbarschaft nach=
+                           <br>forschen. V. Salem solltest du zuerst einen be=
+                           <br>kommen können. Indessen sende ich dir einige
+                           <br>Erdbeeren und Kirschen aus d. hiesigen Hofgarten,
+                           <br>mögen sie dir schmeken; ich habe auch einige davon
+                           <br>gegessen.
+                           <br>Unaussprechlich glüklich hast du mich durch
+                           <br>deine Äusserung gemacht, daß die Ruhe deiner Seele
+                           <br>wieder hergestellt, und dein Geist zu Geschäften auf=
+                           <br>gelegt ist. O meine Angebetete! so bist du deiner, so
+                           <br>bist du meiner werth und wenn meine Liebe je noch</p>
+                        
+                        <p>
+                           <br>Ich seze mich alle Morgen um 6 zum diktiren an den
+                           <br>Schreibtisch u. arbeite ununterbrochen bis Mittags, von
+                           <br>2 Uhr nach Mittags bis 6 Uhr eben so; dann gehe ich
+                           <br>in das Bräuhaus wo die Gentlemens v. hier sich ver=
+                           <br>sammeln, spiele eine Parthie Schach, abend um 8 Uhr
+                           <br>zum Nacht Essen, und dann in mein Zimmer wo ich
+                           <br>immer noch eine Menge mit einer gewissen abwesenden
+                           <br>Person z. sprechen habe, und oft kindisch bin, wie
+                           <br>es einem Liebenden v. 17 Jaren kaum verziehen würde.
+                           <br>Oh lass uns Kinder sein, lass uns Kinder bleiben in unserer
+                           <br>Liebe! diese unschuldigen Freuden trüben ja keines
+                           <br>Menschen Tage, und senken Trost und Heiterkeit in</p>
+                        
+                        <p>
+                           <br>das ungenügsame herz deines Salgars.
+                           <br>Morgen will mich mein College kayser verlassen,
+                           <br>der Fürst ist schon in Dischingen, er muss also eilen
+                           <br>z. referiren, und ich soll indessen die Beschlüsse dr
+                           <br>Comission ausfüren, also vor Mittwoch ist an keine
+                           <br>Abreise zudenken, ich denke also du schikest mir
+                           <br>den alten Grenadier noch dienstags z. abschiede.
+                           <br>Ach, was für ein haessliches Wort habe ich ausge=
+                           <br>sprochen! nein, meine Colma! abschied kann bei uns
+                           <br>keiner statt finden, die Trennung sei v. langer oder
+                           <br>kurzer dauer, wir bleiben vereint, ewig vereint und es
+                           <br>vergeht kein Tag an dem ich nicht das dasein deiner</p>
+                        
+                        <p>
+                           <br>holden Seele fühle. Ich nehme mir vor diesen abend
+                           <br>nach tische deine lieben, lieblichen Briefe z. beantworten,
+                           <br>ich schike es dann an Aichner. Montags schreibe ich
+                           <br>dir durch d. Post, durch welche ich, v. Geschäften ver-
+                           <br>hindert, noch nicht schreiben konnte, und Diensttags
+                           <br>durch deinen Boten. Wenn es schiklich angeht; so suche
+                           <br>die Bekanntschaft der Prinzessin Friederich v. Baden,
+                           <br>ich habe ihren Geist und ihr Herz, sehr rühmen gehört,
+                           <br>und es kann Wenigstens deinem Carl nüzlich werden.
+                           <br>Man sagt: Prinz Ludwig dörfe aus seiner Verbannung
+                           <br>zurükkehren, warscheinlich kam sein Bruder ihn
+                           <br>abzuholen. Dufragst mich nach meiner gesundheit,</p>
+                        
+                        <p>
+                           <br>du Gute! sie ist im besten zustande, es fehlt mir
+                           <br>nur an der nötigen Bewegung, ich werde wol nächstens
+                           <br>einen Spazierritt wohin machen müßen – billigst
+                           <br>du das? – he?
+                           <br>Wen ich ein neidischer, selbstsüchtiger, eitler Mensch wäre;
+                           <br>so würde ich klagen, daß du auf unserm Rittersitze
+                           <br>einem andern als mir erlaubst Anlagen z. machen: allein,
+                           <br>ich freue mich herzlich H. Quelle z. sehen, die Quelle,
+                           <br>an der ich 12 jare lang nie vorbei gieng, ohne daraus
+                           <br>z. trinken und der Najade ein freundliches, habe dank!
+                           <br>zuzulispeln. Wenn diese Rosenblätter sprechen könnten,
+                           <br>sie würden dir allerlei närrisches Zeug v. deinem Salgar
+                           <br>erzälen, aber das weiß ich gewiß, daß sie dir zurufen werden:
+                           <br>du bist geliebt, wie kein Weib der Erde. fare well!</p>
+                        
+                        <p>
+                           <br>eines Zuwachses fähig war, so hat dies erhebende
+                           <br>Bewustsein ihn ihr gegeben. Dann Theuerste! wenn
+                           <br>auch deine Pflichten mit deinem Gefüle gleichen Schritt
+                           <br>gehen, wenn du nicht blos lieben, auch wollen, wirken
+                           <br>und handeln kannst, dann bist du das Weib, das Einzige,
+                           <br>vor dem ich anbetend niederfalle, dem ich flehend
+                           <br>zurufe: Liebe mich ewig mit deiner veredelten,
+                           <br>grosen Liebe; dann bin ich weniger als du, und doch
+                           <br>glücklicher, denn ich bin v. der Würdigsten geliebt.
+                           <br>Glaube mir, es hat mich oft tief betrübt, zu sehen
+                           <br>mit welcher Gleichgiltigkeit du deine Geschäfte triebst,
+                           <br>es war noch der einzige, in der tiefsten Falte meines
+                           <br>Herzens verborgene Wunsch, daß es anders werden möge,</p>
+                        
+                        <p>
+                           <br>er ist erhört, ich jauchze und sinke in der Wonne
+                           <br>der reinsten Empfindung zu deinen Füssen, du
+                           <br>anbethungswürdige! – O bleibe dabei, steige nicht
+                           <br>wieder herab v. der Stufe auf der du stehen sollst vor
+                           <br>allen Weibern der Erde.
+                           <br>Ich möchte dir gerne so viel schreiben, so wenig deiner
+                           <br>grosmütigen Feder schuldig bleiben: aber der Bote will
+                           <br>durch aus um 12 Uhr fort, um heute noch auf deiner
+                           <br>Burg einzutreffen, ich kann und will ihn auch
+                           <br>nicht aufhalten, damit diese Zeilen in denen ich
+                           <br>alle Ergüsse meines herzens ausdrüken möchte,
+                           <br>diese Nacht noch an deinem himmlischen herzen
+                           <br>ruhen mögen. Nicht war Liebchen! das werden sie?</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Samstag d. 25 Junius 1808. Mittags 1/2 11 uhr
+                           Warhaftig geliebte Colma, mein holdes, einziges Leben! du
+                           überschüttest deinen Salgar mit deiner süssen huld!
+                           diesen augenblik kömmt Burg mit deinen theuren Zeilen
+                           v. Gestern, gestern Mittags erhielt ich d. die Post dein
+                           erstes und nach mittag d. einen Boten v. Süssen dein zwei=
+                           tes Schreiben. Oh angebethete Seele! du bist nichts als
+                           gediegene, reine Liebe! du lebst nur in mir, wie ich
+                           nur in d. Bewustsein deiner Liebe lebe. Süsse,
+                           einzig beseligende Existenz! deine Rosenblätter habe
+                           ich sogleich an mein sich unaussprechlich nach dir
+                           sehnendes herz gelegt, und ich fühle, wie sein Pochen
+                           ihnen alle freundlichen Grüsse zurük giebt, die mit
+                           dem Klopfen des deinigen, in sie übergiengen!</p>
+                        
+                        <p>
+                           Gerne würde ich dir einen Jesmin Stok schiken:
+                           allein hier ist im ganzen Orte nichts dergleichen,
+                           ich will aber in der ganzen Nachbarschaft nach=
+                           forschen. V. Salem solltest du zuerst einen be=
+                           kommen können. Indessen sende ich dir einige
+                           Erdbeeren und Kirschen aus d. hiesigen Hofgarten,
+                           mögen sie dir schmeken; ich habe auch einige davon
+                           gegessen.
+                           Unaussprechlich glüklich hast du mich durch
+                           deine Äusserung gemacht, daß die Ruhe deiner Seele
+                           wieder hergestellt, und dein Geist zu Geschäften auf=
+                           gelegt ist. O meine Angebetete! so bist du deiner, so
+                           bist du meiner werth und wenn meine Liebe je noch</p>
+                        
+                        <p>
+                           Ich seze mich alle Morgen um 6 zum diktiren an den
+                           Schreibtisch u. arbeite ununterbrochen bis Mittags, von
+                           2 Uhr nach Mittags bis 6 Uhr eben so; dann gehe ich
+                           in das Bräuhaus wo die Gentlemens v. hier sich ver=
+                           sammeln, spiele eine Parthie Schach, abend um 8 Uhr
+                           zum Nacht Essen, und dann in mein Zimmer wo ich
+                           immer noch eine Menge mit einer gewissen abwesenden
+                           Person z. sprechen habe, und oft kindisch bin, wie
+                           es einem Liebenden v. 17 Jaren kaum verziehen würde.
+                           Oh lass uns Kinder sein, lass uns Kinder bleiben in unserer
+                           Liebe! diese unschuldigen Freuden trüben ja keines
+                           Menschen Tage, und senken Trost und Heiterkeit in</p>
+                        
+                        <p>
+                           das ungenügsame herz deines Salgars.
+                           Morgen will mich mein College kayser verlassen,
+                           der Fürst ist schon in Dischingen, er muss also eilen
+                           z. referiren, und ich soll indessen die Beschlüsse dr
+                           Comission ausfüren, also vor Mittwoch ist an keine
+                           Abreise zudenken, ich denke also du schikest mir
+                           den alten Grenadier noch dienstags z. abschiede.
+                           Ach, was für ein haessliches Wort habe ich ausge=
+                           sprochen! nein, meine Colma! abschied kann bei uns
+                           keiner statt finden, die Trennung sei v. langer oder
+                           kurzer dauer, wir bleiben vereint, ewig vereint und es
+                           vergeht kein Tag an dem ich nicht das dasein deiner</p>
+                        
+                        <p>
+                           holden Seele fühle. Ich nehme mir vor diesen abend
+                           nach tische deine lieben, lieblichen Briefe z. beantworten,
+                           ich schike es dann an Aichner. Montags schreibe ich
+                           dir durch d. Post, durch welche ich, v. Geschäften ver-
+                           hindert, noch nicht schreiben konnte, und Diensttags
+                           durch deinen Boten. Wenn es schiklich angeht; so suche
+                           die Bekanntschaft der Prinzessin Friederich v. Baden,
+                           ich habe ihren Geist und ihr Herz, sehr rühmen gehört,
+                           und es kann Wenigstens deinem Carl nüzlich werden.
+                           Man sagt: Prinz Ludwig dörfe aus seiner Verbannung
+                           zurükkehren, warscheinlich kam sein Bruder ihn
+                           abzuholen. Dufragst mich nach meiner gesundheit,</p>
+                        
+                        <p>
+                           du Gute! sie ist im besten zustande, es fehlt mir
+                           nur an der nötigen Bewegung, ich werde wol nächstens
+                           einen Spazierritt wohin machen müßen – billigst
+                           du das? – he?
+                           Wen ich ein neidischer, selbstsüchtiger, eitler Mensch wäre;
+                           so würde ich klagen, daß du auf unserm Rittersitze
+                           einem andern als mir erlaubst Anlagen z. machen: allein,
+                           ich freue mich herzlich H. Quelle z. sehen, die Quelle,
+                           an der ich 12 jare lang nie vorbei gieng, ohne daraus
+                           z. trinken und der Najade ein freundliches, habe dank!
+                           zuzulispeln. Wenn diese Rosenblätter sprechen könnten,
+                           sie würden dir allerlei närrisches Zeug v. deinem Salgar
+                           erzälen, aber das weiß ich gewiß, daß sie dir zurufen werden:
+                           du bist geliebt, wie kein Weib der Erde. fare well!</p>
+                        
+                        <p>
+                           eines Zuwachses fähig war, so hat dies erhebende
+                           Bewustsein ihn ihr gegeben. Dann Theuerste! wenn
+                           auch deine Pflichten mit deinem Gefüle gleichen Schritt
+                           gehen, wenn du nicht blos lieben, auch wollen, wirken
+                           und handeln kannst, dann bist du das Weib, das Einzige,
+                           vor dem ich anbetend niederfalle, dem ich flehend
+                           zurufe: Liebe mich ewig mit deiner veredelten,
+                           grosen Liebe; dann bin ich weniger als du, und doch
+                           glücklicher, denn ich bin v. der Würdigsten geliebt.
+                           Glaube mir, es hat mich oft tief betrübt, zu sehen
+                           mit welcher Gleichgiltigkeit du deine Geschäfte triebst,
+                           es war noch der einzige, in der tiefsten Falte meines
+                           Herzens verborgene Wunsch, daß es anders werden möge,</p>
+                        
+                        <p>
+                           er ist erhört, ich jauchze und sinke in der Wonne
+                           der reinsten Empfindung zu deinen Füssen, du
+                           anbethungswürdige! – O bleibe dabei, steige nicht
+                           wieder herab v. der Stufe auf der du stehen sollst vor
+                           allen Weibern der Erde.
+                           Ich möchte dir gerne so viel schreiben, so wenig deiner
+                           grosmütigen Feder schuldig bleiben: aber der Bote will
+                           durch aus um 12 Uhr fort, um heute noch auf deiner
+                           Burg einzutreffen, ich kann und will ihn auch
+                           nicht aufhalten, damit diese Zeilen in denen ich
+                           alle Ergüsse meines herzens ausdrüken möchte,
+                           diese Nacht noch an deinem himmlischen herzen
+                           ruhen mögen. Nicht war Liebchen! das werden sie?</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,355 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (12.10.1805).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>10/104</p>
+                        <p><strong>Registernummer (Harris): </strong>40</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0081">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0081</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>104.
+                           <br>D. den 12. Octbre 1805.
+                           <br>Deinen Brief v. 27 Sept: erhielt ich den 10. Dieses, und gestern blieben die Posten
+                           <br>aus Österreich und Böhmen z. ersten male gänzlich aus; sie gehen zwar noch
+                           <br>v. hier ab: aber da die Franzosen die Donau bei Donauwert passirt haben
+                           <br>und in diesem Augenblike warscheinlich schon über Augsburg hinaus sind;
+                           <br>so wage ich es nicht diesen Brief abzusenden, und will, wenn bis nächsten
+                           <br>Mittwochen keine Änderung vorfaellt, suchen dir ihn über Frankfurt
+                           <br>und Dresden z. übermachen.
+                           <br>Wenn du mich nicht töden willst Einziggeliebte; so musst du dich z. fassen,
+                           <br>dem eisernen Schiksale nachzugeben, wieder ruhig z. werden und dich z.
+                           <br>erhalten suchen. Ja Elise! du must mich vergessen lernen! es ist
+                           <br>nun einmal ausgesprochen das entsezliche Wort, mit dem ich seit
+                           <br>Zwei Tagen gerungen, und nun lass uns denken: eine unerbittliche Gott-
+                           <br>heit habe es gesprochen, die sich weder durch Thränen noch Seufzer bewegen
+                           <br>lässt. Deine Klagen Theuerste! zerreissen mein Herz, ich kann mich nie
+                           <br>zufrieden geben, so lang ich dich in der düstern Stimmung weis, die aus allen
+                           <br>deinen Zeilen hervorgeht, gewiss Elise! ich kann nicht leben, eh ich dich
+                           <br>nicht wieder ruhig, zufrieden, heiter, kurz dir selbst zurükgegeben weis.
+                           <br>Um mich sei unbekümmert, ich habe Muth mit dem Schiksal zu ringen,
+                           <br>das in Jarelangem Kampfe meinem Herzen nichts abgewinnen konnte.
+                           <br>Seit ich lebe habe ich vergebens ein Herz wie deines gesucht; sollte
+                           <br>ich darum unglüklicher sein; weil ich es fand und besas? glaube Theure!
+                           <br>das ich glüklich bin, wenn ich höre das Friede und Heiterkeit in deine
+                           <br>Brust zurükgekehrt sind, aber auch nicht eher. Um meinetwillen also,
+                           <br>wenn du willst, um meinetwillen vergiss mich, und gewiss, sobald du</p>
+                        
+                        <p>
+                           <br>dich einmal v. der Notwendigkeit überzeugt haben wirst, wirst du auch
+                           <br>nach und nach die Möglichkeit im HinterGrunde erbliken, und wenn
+                           <br>du anfängst ruhiger der Sache nachzudenken; so findest du auch,
+                           <br>daß es leichter ist als du selbst je gedacht haettest, ja, wenn du mich
+                           <br>ganz kenntest Elise! /:jezt nimm das gröste Opfer das ich geben kann!:/
+                           <br>wenn du mich ganz kenntest; so würdest du vielleicht bereuen dein engel-
+                           <br>reines Herz an einen Menschen verschenkt zu haben, der dessen
+                           <br>nie wert war. Erschien ich dir liebenswürdig, so war es vielleicht mein
+                           <br>Bestreben dir zu gefallen, das mir einen andern Schein gab, o ich bin es
+                           <br>nicht, die Menschen haben mir nichts als ein Herz gelassen, bei
+                           <br>jedem Schlage desselben fühle ich, daß ich es nur zur Qual in meinem
+                           <br>Busen trage. Die weise Hand der Vorsicht hat die Pfade unseres Lebens
+                           <br>weit v. einander entfernt gezeichnet; sei froh daß unübersteigliche
+                           <br>Hindernisse unsre Vereinigung unmöglich machen, du wärest durch
+                           <br>mich nie glüklich geworden, meine Heftigkeit und deine himmlische
+                           <br>Sanftmuth, mein unerschütterlicher Eigensinn, mein uermessliches Gefühl,
+                           <br>ach, Elise! was soll ich dir noch alles v. mir sagen, um dich z. überzeugen
+                           <br>daß du mich vergessen musst und kannst, ja es ist vorbei du musst,
+                           <br>um deinetwillen, um deines Kindes willen, um der Welt um deines Volkes
+                           <br>willen, es kann, es darf nicht so bleiben und ich würde am Ende so
+                           <br>viele tolle Streiche machen, daß du dich meiner schaemen und deine
+                           <br>Liebe als eine Verirrung verfluchen müsstest. Theure, unaussprechlich
+                           <br>Geliebte! ich wäre im Stande lasterhaft zu werden, um dir deine ver-
+                           <br>lorne Ruhe wiederzugeben! – Nichtwahr Elise! du wirst mich
+                           <br>vergessen und wieder ruhig werden? verbanne Alles aus deinen</p>
+                        
+                        <p>
+                           <br>Augen was dich an den Unglüklichen erinnert, der dir deinen innern
+                           <br>Frieden stahl, Zerreisse, verbrenne die unseligen Zeilen einer hand,
+                           <br>die nie wert war dich z umfangen, sende auch meine Schwester
+                           <br>wieder mit R. zurük; denn ihre GesichtsZüge erinnern an mich,
+                           <br>zernichte alles, was nur in der entferntesten Beziehung auf mich ist,
+                           <br>nur noch einmal Elise! schreib mir: daß du daran bist mich zu ver-
+                           <br>gessen und dann soll mein Auge nie wieder die Züge jener Hand er-
+                           <br>bliken, die dann nicht mehr v. dem Pochen eines empörten Herzens
+                           <br>zurükgestossen werde. Unaufhörlich sehe ich dich blaß, gram-
+                           <br>voll, unruhig, seufzend vor meinen Augen, deine schönen Augen, der
+                           <br>Spiegel deiner schönern Seele sind trübe zur Erde gesenkt, die deinigen
+                           <br>sind um deine stille Trauer bekümmert und du darfst die Quelle deines
+                           <br>Kummers nicht nennen, deine Schwermut erregt Aufsehen, Alles
+                           <br>ist voll Banger Besorgniss um deine Gesundheit, du bist unglüklich und
+                           <br>machst Unglükliche um dich herum, und an allem dem bin ich
+                           <br>Elender schuld! O Elise! dies Bild verfolgt mich Tag und Nacht
+                           <br>und ich leide die Pein eines Verdammten, mit dem Bewustsein der
+                           <br>reinsten Liebe. So glaubte ich nicht daß es kommen würde als
+                           <br>du mir versprachst, ruhig an mich zu denken und im Gefüle
+                           <br>unserer Anspruchslosen Liebe glüklich zu sein; ich fühlte Muth
+                           <br>in mir die zwei schreklichen Jare auszuharren und dann meinen
+                           <br>Lohn in einem deiner süssen, unaussprechlich seligmachenden
+                           <br>Blike zu finden, was hätte ich nicht um einen solchen Lohn
+                           <br>gethan und gelitten? – allein, du musstest die unseligen
+                           <br>Briefe an meine Schwester lesen und aus meinen Leiden, Stof
+                           <br>für die deinigen schöpfen. Vergiss mich Elise! vergiss mich</p>
+                        
+                        <p>
+                           <br>10
+                           <br>oder ich werde dich noch zwingen müssen mich zu hassen.
+                           <br>Grosser Gott! was muß, was kann ich thun, um meiner ange=
+                           <br>betheten Elise ihre Ruhe wieder zu geben, o nur einen Stral von
+                           <br>Licht in diese fürchterliche Finsterniss! werde ich am Ende noch
+                           <br>lügen, dir sagen müssen: daß ich dich vergessen habe, um dich
+                           <br>zu gleichem zu bewegen!
+                           <br>Verzeih Elise! verzeih, was ich schrieb, denke das es sein muss,
+                           <br>und daß ich nicht leben kann, wenn ich dich dort unglüklich
+                           <br>und durch mich unglüklich weiss. Nimm einen Entschluss
+                           <br>Theure! nimm ihn und lass mich wissen, daß du deine Ruhe
+                           <br>wieder gefunden hast; dankend will ich dann meine Hände
+                           <br>zum Himmel aufheben und hienieden um nichts mehr flehn,
+                           <br>nur an dich Theure! habe ich noch eine Bitte, es ist die erste,
+                           <br>sie sei auch die lezte die du mir gewährest: Dein Bild,
+                           <br>fürchte nichts Ewiggeliebte! keines menschen, Aug, ausser dem
+                           <br>meinigen soll es sehen, ich weiss was ich sage; aber ich ver=
+                           <br>spreche nichts als was ich halten kann. Durch R h mnn
+                           <br>Koenntest du mir es schiken, o nur dies einzige Gut wünsche
+                           <br>ich noch zubesizen, es soll mir ein Beweis sein daß du mir
+                           <br>nicht zürnest und einst, wenn mein herz aufgehört hat
+                           <br>dem deinigen entgegen zupochen, aber nicht dich unaussprechlich
+                           <br>z. lieben, dann erhaltest du es aus vertrauten Haenden wieder
+                           <br>zurük. Jezt Elise! lebe wol, ich kann nicht mehr, —
+                           <br>ich würde meiner Pflicht gegen dich untreu werden, wenn
+                           <br>ich meinem Herzen nur noch einen augenblik erlaubte
+                           <br>die Feder zu führen. Lebe wol und sei glüklich, nur in
+                           <br>diesem Bewustsein kann ich leben.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           104.
+                           D. den 12. Octbre 1805.
+                           Deinen Brief v. 27 Sept: erhielt ich den 10. Dieses, und gestern blieben die Posten
+                           aus Österreich und Böhmen z. ersten male gänzlich aus; sie gehen zwar noch
+                           v. hier ab: aber da die Franzosen die Donau bei Donauwert passirt haben
+                           und in diesem Augenblike warscheinlich schon über Augsburg hinaus sind;
+                           so wage ich es nicht diesen Brief abzusenden, und will, wenn bis nächsten
+                           Mittwochen keine Änderung vorfaellt, suchen dir ihn über Frankfurt
+                           und Dresden z. übermachen.
+                           Wenn du mich nicht töden willst Einziggeliebte; so musst du dich z. fassen,
+                           dem eisernen Schiksale nachzugeben, wieder ruhig z. werden und dich z.
+                           erhalten suchen. Ja Elise! du must mich vergessen lernen! es ist
+                           nun einmal ausgesprochen das entsezliche Wort, mit dem ich seit
+                           Zwei Tagen gerungen, und nun lass uns denken: eine unerbittliche Gott-
+                           heit habe es gesprochen, die sich weder durch Thränen noch Seufzer bewegen
+                           lässt. Deine Klagen Theuerste! zerreissen mein Herz, ich kann mich nie
+                           zufrieden geben, so lang ich dich in der düstern Stimmung weis, die aus allen
+                           deinen Zeilen hervorgeht, gewiss Elise! ich kann nicht leben, eh ich dich
+                           nicht wieder ruhig, zufrieden, heiter, kurz dir selbst zurükgegeben weis.
+                           Um mich sei unbekümmert, ich habe Muth mit dem Schiksal zu ringen,
+                           das in Jarelangem Kampfe meinem Herzen nichts abgewinnen konnte.
+                           Seit ich lebe habe ich vergebens ein Herz wie deines gesucht; sollte
+                           ich darum unglüklicher sein; weil ich es fand und besas? glaube Theure!
+                           das ich glüklich bin, wenn ich höre das Friede und Heiterkeit in deine
+                           Brust zurükgekehrt sind, aber auch nicht eher. Um meinetwillen also,
+                           wenn du willst, um meinetwillen vergiss mich, und gewiss, sobald du</p>
+                        
+                        <p>
+                           dich einmal v. der Notwendigkeit überzeugt haben wirst, wirst du auch
+                           nach und nach die Möglichkeit im HinterGrunde erbliken, und wenn
+                           du anfängst ruhiger der Sache nachzudenken; so findest du auch,
+                           daß es leichter ist als du selbst je gedacht haettest, ja, wenn du mich
+                           ganz kenntest Elise! /:jezt nimm das gröste Opfer das ich geben kann!:/
+                           wenn du mich ganz kenntest; so würdest du vielleicht bereuen dein engel-
+                           reines Herz an einen Menschen verschenkt zu haben, der dessen
+                           nie wert war. Erschien ich dir liebenswürdig, so war es vielleicht mein
+                           Bestreben dir zu gefallen, das mir einen andern Schein gab, o ich bin es
+                           nicht, die Menschen haben mir nichts als ein Herz gelassen, bei
+                           jedem Schlage desselben fühle ich, daß ich es nur zur Qual in meinem
+                           Busen trage. Die weise Hand der Vorsicht hat die Pfade unseres Lebens
+                           weit v. einander entfernt gezeichnet; sei froh daß unübersteigliche
+                           Hindernisse unsre Vereinigung unmöglich machen, du wärest durch
+                           mich nie glüklich geworden, meine Heftigkeit und deine himmlische
+                           Sanftmuth, mein unerschütterlicher Eigensinn, mein uermessliches Gefühl,
+                           ach, Elise! was soll ich dir noch alles v. mir sagen, um dich z. überzeugen
+                           daß du mich vergessen musst und kannst, ja es ist vorbei du musst,
+                           um deinetwillen, um deines Kindes willen, um der Welt um deines Volkes
+                           willen, es kann, es darf nicht so bleiben und ich würde am Ende so
+                           viele tolle Streiche machen, daß du dich meiner schaemen und deine
+                           Liebe als eine Verirrung verfluchen müsstest. Theure, unaussprechlich
+                           Geliebte! ich wäre im Stande lasterhaft zu werden, um dir deine ver-
+                           lorne Ruhe wiederzugeben! – Nichtwahr Elise! du wirst mich
+                           vergessen und wieder ruhig werden? verbanne Alles aus deinen</p>
+                        
+                        <p>
+                           Augen was dich an den Unglüklichen erinnert, der dir deinen innern
+                           Frieden stahl, Zerreisse, verbrenne die unseligen Zeilen einer hand,
+                           die nie wert war dich z umfangen, sende auch meine Schwester
+                           wieder mit R. zurük; denn ihre GesichtsZüge erinnern an mich,
+                           zernichte alles, was nur in der entferntesten Beziehung auf mich ist,
+                           nur noch einmal Elise! schreib mir: daß du daran bist mich zu ver-
+                           gessen und dann soll mein Auge nie wieder die Züge jener Hand er-
+                           bliken, die dann nicht mehr v. dem Pochen eines empörten Herzens
+                           zurükgestossen werde. Unaufhörlich sehe ich dich blaß, gram-
+                           voll, unruhig, seufzend vor meinen Augen, deine schönen Augen, der
+                           Spiegel deiner schönern Seele sind trübe zur Erde gesenkt, die deinigen
+                           sind um deine stille Trauer bekümmert und du darfst die Quelle deines
+                           Kummers nicht nennen, deine Schwermut erregt Aufsehen, Alles
+                           ist voll Banger Besorgniss um deine Gesundheit, du bist unglüklich und
+                           machst Unglükliche um dich herum, und an allem dem bin ich
+                           Elender schuld! O Elise! dies Bild verfolgt mich Tag und Nacht
+                           und ich leide die Pein eines Verdammten, mit dem Bewustsein der
+                           reinsten Liebe. So glaubte ich nicht daß es kommen würde als
+                           du mir versprachst, ruhig an mich zu denken und im Gefüle
+                           unserer Anspruchslosen Liebe glüklich zu sein; ich fühlte Muth
+                           in mir die zwei schreklichen Jare auszuharren und dann meinen
+                           Lohn in einem deiner süssen, unaussprechlich seligmachenden
+                           Blike zu finden, was hätte ich nicht um einen solchen Lohn
+                           gethan und gelitten? – allein, du musstest die unseligen
+                           Briefe an meine Schwester lesen und aus meinen Leiden, Stof
+                           für die deinigen schöpfen. Vergiss mich Elise! vergiss mich</p>
+                        
+                        <p>
+                           10
+                           oder ich werde dich noch zwingen müssen mich zu hassen.
+                           Grosser Gott! was muß, was kann ich thun, um meiner ange=
+                           betheten Elise ihre Ruhe wieder zu geben, o nur einen Stral von
+                           Licht in diese fürchterliche Finsterniss! werde ich am Ende noch
+                           lügen, dir sagen müssen: daß ich dich vergessen habe, um dich
+                           zu gleichem zu bewegen!
+                           Verzeih Elise! verzeih, was ich schrieb, denke das es sein muss,
+                           und daß ich nicht leben kann, wenn ich dich dort unglüklich
+                           und durch mich unglüklich weiss. Nimm einen Entschluss
+                           Theure! nimm ihn und lass mich wissen, daß du deine Ruhe
+                           wieder gefunden hast; dankend will ich dann meine Hände
+                           zum Himmel aufheben und hienieden um nichts mehr flehn,
+                           nur an dich Theure! habe ich noch eine Bitte, es ist die erste,
+                           sie sei auch die lezte die du mir gewährest: Dein Bild,
+                           fürchte nichts Ewiggeliebte! keines menschen, Aug, ausser dem
+                           meinigen soll es sehen, ich weiss was ich sage; aber ich ver=
+                           spreche nichts als was ich halten kann. Durch R h mnn
+                           Koenntest du mir es schiken, o nur dies einzige Gut wünsche
+                           ich noch zubesizen, es soll mir ein Beweis sein daß du mir
+                           nicht zürnest und einst, wenn mein herz aufgehört hat
+                           dem deinigen entgegen zupochen, aber nicht dich unaussprechlich
+                           z. lieben, dann erhaltest du es aus vertrauten Haenden wieder
+                           zurük. Jezt Elise! lebe wol, ich kann nicht mehr, —
+                           ich würde meiner Pflicht gegen dich untreu werden, wenn
+                           ich meinem Herzen nur noch einen augenblik erlaubte
+                           die Feder zu führen. Lebe wol und sei glüklich, nur in
+                           diesem Bewustsein kann ich leben.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

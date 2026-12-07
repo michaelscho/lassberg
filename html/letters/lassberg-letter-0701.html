@@ -1,0 +1,437 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (07.02.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1895</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 22/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochwoledelgeborner!
+                           <br>Hoch verehrtester Herr!
+                           <br>Meine Feder ist viel zu schwach, Ihnen zu schildern wie
+                           <br>lebhaft meine Frau und ich Antheil nehmen, an den Leiden
+                           <br>der liebenswürdigsten aller Fürstinnen, und nur damit trösten
+                           <br>wir uns, daß den Guten alles zum Besten dienet, und die
+                           <br>körperlichen Leiden oft dazu dienen, unserem Ich eine größere
+                           <br>Vollkommenheit zu geben. Möge diese edle Frau, bald
+                           <br>wieder ihre vorige Kräfte erhalten, und ihr Leben ungetrübt
+                           <br>bleiben, durch die, dem Irdischen anhängenden Trübsalen!
+                           <br>Auch meine Frau und ich, erlitten ein ähnliches
+                           <br>Schicksal; wir Beede lagen zu gleicher Zeit krank, und –
+                           <br>während wir anfiengen zu genesen, erwarteten wir
+                           <br>täglich die Nachricht deß Hinscheides unsers lieben Sohnes –
+                           <br>Johanes, der aber nun Gott Lob außer Gefahr ist, aber
+                           <br>wie die Ärzte andeuten, seine Lieblings-Beschäftigung die
+                           <br>Alpen-Wirthschaft wohl wird aufgeben müßen, welches
+                           <br>für ihn recht schmerzhaft wäre, da durch seine angestrengte
+                           <br>Sorge, seine Güter und Alpen das Muster in der Umgegend
+                           <br>sind, und sein Vieh eine neue Race bildet, die Schweyzer
+                           <br>Race appenzellrisch nationalisirt, und so von seiner Schöpfung
+                           <br>sich trennen zu müßen thut wehe, doch es ist der Welt Lauf
+                           <br>daß wir die Vergänglichkeit alles Irdischen kennen lernen,
+                           <br>damit wir das Bleibende suchend.
+                           <br>Bezeugen Sie gütigst, der geistreichen und gütigen
+                           <br>Fürstin, daß meine Frau und ich sehr dankbar sind, für ihr
+                           <br>prächtiges Geschenk, vorzüglich aber für ihr gütiges Andenken
+                           <br>und die liebevolle Einladung. Um Lust zu erwecken davon
+                           <br>Gebrauch zu machen, braucht es nichts als die Bekantschaft der
+                           <br>Fürstinn, aber der Ausführung der liebsten Vorsätze, stellen sich
+                           <br>so oft Hinderniße in den Weg, daß auf die Zukunft sich nur
+                           <br>angenehme Träume, keine Pläne machen laßen.
+                           <br>Erlauben Sie mir gutmeynend Sie mit einem Stärkungs-
+                           <br>Mittel bekant zu machen, wovon nicht nur ich den wohlthätigsten
+                           <br>Einfluß verspühre, sondern auch in Hofwil bey schwächlichen Kindern,</p>
+                        
+                        <p>
+                           <br>mit dem grösten Erfolg benutzt wird: Es besteht einzig darin,
+                           <br>Abends 2 bis 3. Stund vor schlafen gehen, anstatt deß Thees oder Kafeed
+                           <br>ein wenig warmen oder kalten Braten mit einem halben Glas -
+                           <br>Wein, und Nachts nur Suppe zu genießen.
+                           <br>Wie Sie leicht denken, hat meine Krankheit in meinen litterarischen
+                           <br>Arbeiten eine Stöhrung hervorgebracht, indeßen wenn ich Brüllisauers
+                           <br>Chronicon Monast: S. Galli und noch ein paar Necrologia excerpirt haben
+                           <br>werde, so ist dann mein Forschen im St. Gallischen Archiv beendiget,
+                           <br>und kann ich dann nach Zürich gehen, sie dort fortzusetzen, nachdem
+                           <br>ich jedoch vorher die data meiner Urkunden werde verifizirt haben,
+                           <br>eine eben so geistlose als anstrengende Arbeit. Ich sehne mich
+                           <br>sehr darnach, weil jener Zeitpunkt hoffentlich mich zu Ihnen
+                           <br>führen soll, wenn meine Gegenwart Euer Hochwolgeboren
+                           <br>dann nicht ungelegen komt, worüber zu erkundigen, ich mir -
+                           <br>vorher die Ehre geben werde.
+                           <br>Wenn nicht unüberwindliche Hinderniße eintretten,
+                           <br>so werde ich mir dann die Ehre geben, Ihnen einen kleinen -
+                           <br>Beytrag zu Ihrer Zeitschrift zu lieferen, bitte Sie aber mir
+                           <br>noch vorher zu sagen, ob nach dem Plan derselbigen die Documen
+                           <br>worauf die zu liefernde Geschichte sich gründet, beßer in -
+                           <br>extenso oder Auszugs weise in der Geschichte verwebt, angeführt
+                           <br>werden.
+                           <br>Die Geschichte, die ich Ihnen zu lieferen gedenke, betrift
+                           <br>Graf Albrecht von Montfort Werdenberg, wahrscheinlich die erste
+                           <br>Gründung der Vor-Arlbergischen Landstände von 1391.
+                           <br>Ich bin zwar schüchtern, etwas dem Druck zu übergeben
+                           <br>aber sobald Ihnen etwas angenehmes ist, so will ich mich überwinden.
+                           <br>Mehrere Arbeiten als höchstens jährlich Eine, darf ich nicht -
+                           <br>versprechen, bis ich mit meiner Appenzeller-Geschichte im Reinen
+                           <br>bin; da ich schon früher H. Prof: Wyß versprochen habe, in den
+                           <br>Geschichtsforscher dann und wann, eine kritische Abhandlung zu
+                           <br>lieferen, die zu meiner Geschichte gehört, da ich mir vorgenohmen
+                           <br>habe, jede meiner Meinungen, die von Andern abweicht, in
+                           <br>der Geschichte selbst nur anzuführen, aber für mich jede zu -
+                           <br>begründen, und Einige davon zur Beurtheilung dem Publicum
+                           <br>zu übergeben. 1) So habe ich unlängst ihm meine Erklärung
+                           <br>deß Wortes „Wun und Weyd“ zugeschikt, ihm überlaßend, sie
+                           <br>aufzunehmen oder nicht. Meine Meinung ist, daß Wun, wenn</p>
+                        
+                        <p>
+                           <br>es in Verbindung mit Weide steht, das Recht bedeute, zum Behuf der Nutzung
+                           <br>der Weide, in dem Wald, der dazu gehört, zu holzen
+                           <br>Meine Meinung gründet sich auf Documente, deren ich zum Behuf dieser
+                           <br>Untersuchung über die 1000 durchsucht habe.
+                           <br>Sie haben die Güte mir Ihre Verwendung zu anerbieten, um von Ulm
+                           <br>mir die mangelnde Auskunft zu verschaffen. Über das Verhältniß von
+                           <br>Appenzell mit den Reichs-Städten mangelt mir gar Vieles. zB.
+                           <br>1o.) Sind 1372 die Appenzeller die bey der Schlacht von alt Hain bey Ulm fochten,
+                           Söldner
+                           <br>von St. Gallen, oder Hilfs-Truppen gewesen?
+                           <br>Der Tag der Schlacht ist in dem Jahrzeiten-Buch der St. Lorenzen Kirch in St: Gallen
+                           <br>bezeichnet (Sonntags Buchstabe c b. VII. Idus Aprillis) welches mit dem 7. Aprill
+                           übereinstimt,
+                           <br>während andere Nachrichten d: 4. Aprill Sonntags angeben. Welches ist richtig?
+                           <br>2o.) Besitze ich die Urkunde von 1377 deß Beytrittes der Appenzeller zu dem Städte-
+                           <br>Bund, aber die Urkunde deß Städte-Bundes selbst, von 1377 mangelt mir, und
+                           <br>wäre es mir lieb sie zu erhalten.
+                           <br>3o.) Welche Ursachen vermochten die Städte die Ländchen Appenzell, Hundwil, Urnäsch
+                           <br>und Teufen in ihren Bund aufzunehmen? Waren es die St. Galler oder
+                           <br>diese Ländchen selbst die sich darum bewarben? und kennet man die
+                           <br>Namen der Abgeordneten dieser Ländchen, die Gründe welche sie
+                           <br>vorbrachten?
+                           <br>4o.) Welche Beweggründe vermochten die Städte 1378 den Appenzellern einen
+                           <br>Modus vivendi vorzuschreiben? Wer von Appenzell besorgte diese Angelegenh.?
+                           <br>5o.) Ao. 1379 d: 16. 9bris. thaten die Städte in ihrer Versammlung zu Buchhorn 2.
+                           Sprüche
+                           <br>zwischen dem Abt und den Appenzellern. Sind die Namen der Abgeordneten
+                           <br>dieser letztern und ihre angeführten Gründe, so wie die Gegengründe deß
+                           <br>Abts bekannt?
+                           <br>6o.) Die nehmlichen Fragen über den Spruch der Reichsstätte zu Ravensburg 1401 d:
+                           27. Juni
+                           <br>und d: 10. August
+                           <br>7o.) Die nehmlichen Fragen über die Sprüche d. 9. 9bris. u: 21. 8bris. (letzteres
+                           in Constanz) 1402.
+                           <br>8o.) Haben die Städte den Appenzellern 1402 als sie dem Abbt Hilfe leisteten, den
+                           Bund
+                           <br>aufgesagt oder wann und wie, wurde Appenzell aus dem Städte Bund ausgeschloßen?
+                           <br>9o.) Hat man die Absag-Briefe der Städte an Appenzell, und wie lauten sie?
+                           <br>10o.) Aus dem Frieden welche die Städte Ulm, Biberach und Zürich d: 23. Aprill 1404
+                           <br>stifteten, zwischen den Stätten Constanz, Überlingen Memingen, Ravensburg,
+                           <br>Lindau, St. Gallen, Wangen, Buchhorn, Kempten, Isni, Leutkirch und den
+                           <br>Appenzellern sollte man beynahe vermuthen es wären die Appenz: aus dem
+                           <br>Städte-Bund noch nicht ausgeschloßen gewesen? Wo wurde dieser Friede
+                           <br>geschloßen und wer war von den interessirten Parthien dabey?
+                           <br>11o.) Wurden die viele Sprüche welche Ulm, Biberach u: Zürich 1404 d: 9. Julius thaten
+                           zwischen
+                           <br>der Statt St: Gallen und Appenzell, in St: Gallen gethan und hat man gar keine
+                           <br>Spuhr wer damals Landamman von Appenzell war? Ersteres vermuthe ich, weil
+                           <br>nur ein einziger Schiedrichter und zwar Meyer von Zürich das Siegel bey sich hatte,
+                           <br>von letzterem habe keine Spuhr
+                           <br>Wenn nun über dieses einzige Verhältniß mir noch so Vieles zu
+                           <br>wißen aussteht, so werden Sie sich leicht vorstellen, wie viele Lücken meine
+                           <br>Geschichte haben werde, unerachtet meiner thätigsten Forschungen.</p>
+                        
+                        <p>
+                           <br>Mit inniger Freude vernehme, wie Ihre Arbeiten vorrüken,
+                           <br>und aus dem Journal für Geschichts-Kunde, daß Sie über dieß noch
+                           <br>die Bearbeitung eines Werkes übernohmen haben, für die große
+                           <br>Geschichtsforschende Gesellschaft. Wahrlich, der beste Beweis
+                           <br>der blühendsten, kraftvollsten Gesundheit, und einer Thätigkeit,
+                           <br>die Sie sehr ehret.
+                           <br>Wer wird wohl die Zeitschrift redigiren, welche Sie und
+                           <br>Ihre Freunde dem Publicum übergeben wollen? Doch nicht
+                           <br>ettwa Sie selbst, diese mühsame Besorgung noch übernehmen?
+                           <br>Das hier gestiftete Institut hat nun begonnen, und findet
+                           <br>weit über meine Erwartung im Land Beyfall. Schon sind 19
+                           <br>Appenzeller-Zöglinge in demselbigen, und noch Mehrere sind
+                           <br>angesagt. Ich hofe aber es werde dem Zutrauen auch entsprechen
+                           <br>da die Lehrer in jeder Hinsicht vortreffliche Männer sind.
+                           <br>Mit vollkommenster Hochachtung
+                           <br>Euer Hochwoledelgeboren!
+                           <br>Trogen d. 7. Febb.
+                           <br>1821
+                           <br>gehorsamer Diener
+                           <br>Joh: Casp. Zellweger</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochwoledelgeborner!
+                           Hoch verehrtester Herr!
+                           Meine Feder ist viel zu schwach, Ihnen zu schildern wie
+                           lebhaft meine Frau und ich Antheil nehmen, an den Leiden
+                           der liebenswürdigsten aller Fürstinnen, und nur damit trösten
+                           wir uns, daß den Guten alles zum Besten dienet, und die
+                           körperlichen Leiden oft dazu dienen, unserem Ich eine größere
+                           Vollkommenheit zu geben. Möge diese edle Frau, bald
+                           wieder ihre vorige Kräfte erhalten, und ihr Leben ungetrübt
+                           bleiben, durch die, dem Irdischen anhängenden Trübsalen!
+                           Auch meine Frau und ich, erlitten ein ähnliches
+                           Schicksal; wir Beede lagen zu gleicher Zeit krank, und –
+                           während wir anfiengen zu genesen, erwarteten wir
+                           täglich die Nachricht deß Hinscheides unsers lieben Sohnes –
+                           Johanes, der aber nun Gott Lob außer Gefahr ist, aber
+                           wie die Ärzte andeuten, seine Lieblings-Beschäftigung die
+                           Alpen-Wirthschaft wohl wird aufgeben müßen, welches
+                           für ihn recht schmerzhaft wäre, da durch seine angestrengte
+                           Sorge, seine Güter und Alpen das Muster in der Umgegend
+                           sind, und sein Vieh eine neue Race bildet, die Schweyzer
+                           Race appenzellrisch nationalisirt, und so von seiner Schöpfung
+                           sich trennen zu müßen thut wehe, doch es ist der Welt Lauf
+                           daß wir die Vergänglichkeit alles Irdischen kennen lernen,
+                           damit wir das Bleibende suchend.
+                           Bezeugen Sie gütigst, der geistreichen und gütigen
+                           Fürstin, daß meine Frau und ich sehr dankbar sind, für ihr
+                           prächtiges Geschenk, vorzüglich aber für ihr gütiges Andenken
+                           und die liebevolle Einladung. Um Lust zu erwecken davon
+                           Gebrauch zu machen, braucht es nichts als die Bekantschaft der
+                           Fürstinn, aber der Ausführung der liebsten Vorsätze, stellen sich
+                           so oft Hinderniße in den Weg, daß auf die Zukunft sich nur
+                           angenehme Träume, keine Pläne machen laßen.
+                           Erlauben Sie mir gutmeynend Sie mit einem Stärkungs-
+                           Mittel bekant zu machen, wovon nicht nur ich den wohlthätigsten
+                           Einfluß verspühre, sondern auch in Hofwil bey schwächlichen Kindern,</p>
+                        
+                        <p>
+                           mit dem grösten Erfolg benutzt wird: Es besteht einzig darin,
+                           Abends 2 bis 3. Stund vor schlafen gehen, anstatt deß Thees oder Kafeed
+                           ein wenig warmen oder kalten Braten mit einem halben Glas -
+                           Wein, und Nachts nur Suppe zu genießen.
+                           Wie Sie leicht denken, hat meine Krankheit in meinen litterarischen
+                           Arbeiten eine Stöhrung hervorgebracht, indeßen wenn ich Brüllisauers
+                           Chronicon Monast: S. Galli und noch ein paar Necrologia excerpirt haben
+                           werde, so ist dann mein Forschen im St. Gallischen Archiv beendiget,
+                           und kann ich dann nach Zürich gehen, sie dort fortzusetzen, nachdem
+                           ich jedoch vorher die data meiner Urkunden werde verifizirt haben,
+                           eine eben so geistlose als anstrengende Arbeit. Ich sehne mich
+                           sehr darnach, weil jener Zeitpunkt hoffentlich mich zu Ihnen
+                           führen soll, wenn meine Gegenwart Euer Hochwolgeboren
+                           dann nicht ungelegen komt, worüber zu erkundigen, ich mir -
+                           vorher die Ehre geben werde.
+                           Wenn nicht unüberwindliche Hinderniße eintretten,
+                           so werde ich mir dann die Ehre geben, Ihnen einen kleinen -
+                           Beytrag zu Ihrer Zeitschrift zu lieferen, bitte Sie aber mir
+                           noch vorher zu sagen, ob nach dem Plan derselbigen die Documen
+                           worauf die zu liefernde Geschichte sich gründet, beßer in -
+                           extenso oder Auszugs weise in der Geschichte verwebt, angeführt
+                           werden.
+                           Die Geschichte, die ich Ihnen zu lieferen gedenke, betrift
+                           Graf Albrecht von Montfort Werdenberg, wahrscheinlich die erste
+                           Gründung der Vor-Arlbergischen Landstände von 1391.
+                           Ich bin zwar schüchtern, etwas dem Druck zu übergeben
+                           aber sobald Ihnen etwas angenehmes ist, so will ich mich überwinden.
+                           Mehrere Arbeiten als höchstens jährlich Eine, darf ich nicht -
+                           versprechen, bis ich mit meiner Appenzeller-Geschichte im Reinen
+                           bin; da ich schon früher H. Prof: Wyß versprochen habe, in den
+                           Geschichtsforscher dann und wann, eine kritische Abhandlung zu
+                           lieferen, die zu meiner Geschichte gehört, da ich mir vorgenohmen
+                           habe, jede meiner Meinungen, die von Andern abweicht, in
+                           der Geschichte selbst nur anzuführen, aber für mich jede zu -
+                           begründen, und Einige davon zur Beurtheilung dem Publicum
+                           zu übergeben. 1) So habe ich unlängst ihm meine Erklärung
+                           deß Wortes „Wun und Weyd“ zugeschikt, ihm überlaßend, sie
+                           aufzunehmen oder nicht. Meine Meinung ist, daß Wun, wenn</p>
+                        
+                        <p>
+                           es in Verbindung mit Weide steht, das Recht bedeute, zum Behuf der Nutzung
+                           der Weide, in dem Wald, der dazu gehört, zu holzen
+                           Meine Meinung gründet sich auf Documente, deren ich zum Behuf dieser
+                           Untersuchung über die 1000 durchsucht habe.
+                           Sie haben die Güte mir Ihre Verwendung zu anerbieten, um von Ulm
+                           mir die mangelnde Auskunft zu verschaffen. Über das Verhältniß von
+                           Appenzell mit den Reichs-Städten mangelt mir gar Vieles. zB.
+                           1o.) Sind 1372 die Appenzeller die bey der Schlacht von alt Hain bey Ulm fochten,
+                           Söldner
+                           von St. Gallen, oder Hilfs-Truppen gewesen?
+                           Der Tag der Schlacht ist in dem Jahrzeiten-Buch der St. Lorenzen Kirch in St: Gallen
+                           bezeichnet (Sonntags Buchstabe c b. VII. Idus Aprillis) welches mit dem 7. Aprill
+                           übereinstimt,
+                           während andere Nachrichten d: 4. Aprill Sonntags angeben. Welches ist richtig?
+                           2o.) Besitze ich die Urkunde von 1377 deß Beytrittes der Appenzeller zu dem Städte-
+                           Bund, aber die Urkunde deß Städte-Bundes selbst, von 1377 mangelt mir, und
+                           wäre es mir lieb sie zu erhalten.
+                           3o.) Welche Ursachen vermochten die Städte die Ländchen Appenzell, Hundwil, Urnäsch
+                           und Teufen in ihren Bund aufzunehmen? Waren es die St. Galler oder
+                           diese Ländchen selbst die sich darum bewarben? und kennet man die
+                           Namen der Abgeordneten dieser Ländchen, die Gründe welche sie
+                           vorbrachten?
+                           4o.) Welche Beweggründe vermochten die Städte 1378 den Appenzellern einen
+                           Modus vivendi vorzuschreiben? Wer von Appenzell besorgte diese Angelegenh.?
+                           5o.) Ao. 1379 d: 16. 9bris. thaten die Städte in ihrer Versammlung zu Buchhorn 2.
+                           Sprüche
+                           zwischen dem Abt und den Appenzellern. Sind die Namen der Abgeordneten
+                           dieser letztern und ihre angeführten Gründe, so wie die Gegengründe deß
+                           Abts bekannt?
+                           6o.) Die nehmlichen Fragen über den Spruch der Reichsstätte zu Ravensburg 1401 d:
+                           27. Juni
+                           und d: 10. August
+                           7o.) Die nehmlichen Fragen über die Sprüche d. 9. 9bris. u: 21. 8bris. (letzteres
+                           in Constanz) 1402.
+                           8o.) Haben die Städte den Appenzellern 1402 als sie dem Abbt Hilfe leisteten, den
+                           Bund
+                           aufgesagt oder wann und wie, wurde Appenzell aus dem Städte Bund ausgeschloßen?
+                           9o.) Hat man die Absag-Briefe der Städte an Appenzell, und wie lauten sie?
+                           10o.) Aus dem Frieden welche die Städte Ulm, Biberach und Zürich d: 23. Aprill 1404
+                           stifteten, zwischen den Stätten Constanz, Überlingen Memingen, Ravensburg,
+                           Lindau, St. Gallen, Wangen, Buchhorn, Kempten, Isni, Leutkirch und den
+                           Appenzellern sollte man beynahe vermuthen es wären die Appenz: aus dem
+                           Städte-Bund noch nicht ausgeschloßen gewesen? Wo wurde dieser Friede
+                           geschloßen und wer war von den interessirten Parthien dabey?
+                           11o.) Wurden die viele Sprüche welche Ulm, Biberach u: Zürich 1404 d: 9. Julius thaten
+                           zwischen
+                           der Statt St: Gallen und Appenzell, in St: Gallen gethan und hat man gar keine
+                           Spuhr wer damals Landamman von Appenzell war? Ersteres vermuthe ich, weil
+                           nur ein einziger Schiedrichter und zwar Meyer von Zürich das Siegel bey sich hatte,
+                           von letzterem habe keine Spuhr
+                           Wenn nun über dieses einzige Verhältniß mir noch so Vieles zu
+                           wißen aussteht, so werden Sie sich leicht vorstellen, wie viele Lücken meine
+                           Geschichte haben werde, unerachtet meiner thätigsten Forschungen.</p>
+                        
+                        <p>
+                           Mit inniger Freude vernehme, wie Ihre Arbeiten vorrüken,
+                           und aus dem Journal für Geschichts-Kunde, daß Sie über dieß noch
+                           die Bearbeitung eines Werkes übernohmen haben, für die große
+                           Geschichtsforschende Gesellschaft. Wahrlich, der beste Beweis
+                           der blühendsten, kraftvollsten Gesundheit, und einer Thätigkeit,
+                           die Sie sehr ehret.
+                           Wer wird wohl die Zeitschrift redigiren, welche Sie und
+                           Ihre Freunde dem Publicum übergeben wollen? Doch nicht
+                           ettwa Sie selbst, diese mühsame Besorgung noch übernehmen?
+                           Das hier gestiftete Institut hat nun begonnen, und findet
+                           weit über meine Erwartung im Land Beyfall. Schon sind 19
+                           Appenzeller-Zöglinge in demselbigen, und noch Mehrere sind
+                           angesagt. Ich hofe aber es werde dem Zutrauen auch entsprechen
+                           da die Lehrer in jeder Hinsicht vortreffliche Männer sind.
+                           Mit vollkommenster Hochachtung
+                           Euer Hochwoledelgeboren!
+                           Trogen d. 7. Febb.
+                           1821
+                           gehorsamer Diener
+                           Joh: Casp. Zellweger</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

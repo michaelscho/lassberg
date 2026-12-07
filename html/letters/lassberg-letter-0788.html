@@ -1,0 +1,257 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Heinrich Tanner (03.07.1822).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0002, Band 1, 1</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>410</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 102/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Heiligenberg am 3. July 1822.
+                           <br>1.,
+                           <br>ir wollen, mein bester Tannerus! keine Komplimente mit einander machn,
+                           <br>die edle Zeit nicht mit sinnleerem Wort Schalle verderben. Lassen wir also
+                           <br>ftig alle sogenannte Titulaturen weg!
+                           <br>ß ich Ihr Schreiben vom 20. Juny erst heute erhalte, ist nicht meine
+                           <br>uld; ich eile aber Sie freundlich zu bitten, die angezeigten beidn Gold-
+                           <br>ünzen: Claudius /: Aug: Div: Fil: :/ und Nero, für den angegebenen
+                           <br>reiß von Zwei Ldrs, ds Stk für mich z. kauffen u. mir nach Egnach
+                           <br>sendn v. wo ich Ihnen den Betrag also gleich dankbar übermachen
+                           <br>erde; so bleiben d. Münzen doch in dr Schweiz! –
+                           <br>da ich aus dem Inhalte Ihrer Zeilen schließen darf daß Ihnen ds
+                           <br>bersandte alte Bild Vergnügen gemacht hat; so scheint mir wieder
+                           <br>in mal Etwas gelungen z. sein, was mir besondere Freude
+                           <br>acht.
+                           <br>Die beste u. liebenswürdigste aller Fürstinnen, war sehr
+                           <br>erührt über Ihre Erinnerung u. tragt mir auf Sie freundlich
+                           <br>von ihr zu grüßen. Ihre Gesundheit hat sich, dem Himmel sei dank!
+                           <br>seit unserer abreise aus Arau zunehmend gut erhalten. auf dn 15.t
+                           <br>dises wollen wir in dem Heilbade z. Pfäbers eintreffen ud hoffen
+                           <br>hiedurch eine dauerhafte Befestigung derselbn z. erhalten.
+                           <br>Ingenium!</p>
+                        
+                        <p>
+                           <br>Ich bin seit 14 Tagen hier bei der guten Fürstin zu Gaste; alle
+                           <br>kinder, Enkel u. Geschwister sind, seit unserer ankunft v. Arau
+                           <br>um sie versammelt u. es geht hier so laut u. lustig zu als
+                           <br>am Hofe ds Königs Artus zu Karidol. Der junge Fürst ihr S
+                           <br>dem ich sagte dß Sie mir geschrieben, läßt Sie gleichfalls grü
+                           <br>Im Fache der Theotisca habe ich Ihnen nicht viel Neues z. beric
+                           <br>doch habe ich lezthin in Constanz eine im xiv. J. H. geschriebene
+                           <br>Legende dr Heil: Katharina in teutschen versen gekauft, welc
+                           <br>nicht übel ist. Ich war diese Zeit über stets auf meinem Gu
+                           <br>in Bewegung u. habe nicht viel arbeiten können, doch ist wenig
+                           <br>der Waltharius inzwischen beendiget worden.
+                           <br>In Pfävers will ich an meinem 3.n Band ds Liedersaals arbei
+                           <br>deßen beendigung ich noch im Laufe dieses Jares z. stande z.
+                           <br>wünsche.
+                           <br>Grüßen Sie mir alle Straßen, Fußpfade, berge, W
+                           <br>u. Felder ds schönen Argaues, die wir zusammen durchwande
+                           <br>haben, grüßen Sie auch den guten H. Goll v. mir u. geben
+                           <br>Sie auch v. Zeit z. Zeit kunde Ires befindens u. Wirken
+                           <br>Ihrem
+                           <br>ergebensten
+                           <br>J. v. Laßberg</p>
+                        
+                        <p>
+                           <br>Wolgeborner Herr!
+                           <br>en Tessoras welche mir Hr Fürsprech
+                           <br>a ich gerade ausgegangen war und
+                           <br>nicht ds Vergnügen seiner persönl:
+                           <br>henke ist mir der Apodiktische beweiß, dß
+                           <br>unglüklichen immer noch der beste Trost,
+                           <br>nichts v. dem erschreklichen Ereigniß,
+                           <br>sten der Menschen gemacht hat;
+                           <br>de, versezt mich in den schmerzlichsten
+                           <br>ich size in der Nacht ds Todes!
+                           <br>Fürstenberg nach Donaueschingen,
+                           <br>nen zu verlangen, und ersuchte
+                           <br>es gerade an Sie zu übermach.
+                           <br>zen leben u. Sie wißen, daß in
+                           <br>Ingenium!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Heiligenberg am 3. July 1822.
+                           1.,
+                           ir wollen, mein bester Tannerus! keine Komplimente mit einander machn,
+                           die edle Zeit nicht mit sinnleerem Wort Schalle verderben. Lassen wir also
+                           ftig alle sogenannte Titulaturen weg!
+                           ß ich Ihr Schreiben vom 20. Juny erst heute erhalte, ist nicht meine
+                           uld; ich eile aber Sie freundlich zu bitten, die angezeigten beidn Gold-
+                           ünzen: Claudius /: Aug: Div: Fil: :/ und Nero, für den angegebenen
+                           reiß von Zwei Ldrs, ds Stk für mich z. kauffen u. mir nach Egnach
+                           sendn v. wo ich Ihnen den Betrag also gleich dankbar übermachen
+                           erde; so bleiben d. Münzen doch in dr Schweiz! –
+                           da ich aus dem Inhalte Ihrer Zeilen schließen darf daß Ihnen ds
+                           bersandte alte Bild Vergnügen gemacht hat; so scheint mir wieder
+                           in mal Etwas gelungen z. sein, was mir besondere Freude
+                           acht.
+                           Die beste u. liebenswürdigste aller Fürstinnen, war sehr
+                           erührt über Ihre Erinnerung u. tragt mir auf Sie freundlich
+                           von ihr zu grüßen. Ihre Gesundheit hat sich, dem Himmel sei dank!
+                           seit unserer abreise aus Arau zunehmend gut erhalten. auf dn 15.t
+                           dises wollen wir in dem Heilbade z. Pfäbers eintreffen ud hoffen
+                           hiedurch eine dauerhafte Befestigung derselbn z. erhalten.
+                           Ingenium!</p>
+                        
+                        <p>
+                           Ich bin seit 14 Tagen hier bei der guten Fürstin zu Gaste; alle
+                           kinder, Enkel u. Geschwister sind, seit unserer ankunft v. Arau
+                           um sie versammelt u. es geht hier so laut u. lustig zu als
+                           am Hofe ds Königs Artus zu Karidol. Der junge Fürst ihr S
+                           dem ich sagte dß Sie mir geschrieben, läßt Sie gleichfalls grü
+                           Im Fache der Theotisca habe ich Ihnen nicht viel Neues z. beric
+                           doch habe ich lezthin in Constanz eine im xiv. J. H. geschriebene
+                           Legende dr Heil: Katharina in teutschen versen gekauft, welc
+                           nicht übel ist. Ich war diese Zeit über stets auf meinem Gu
+                           in Bewegung u. habe nicht viel arbeiten können, doch ist wenig
+                           der Waltharius inzwischen beendiget worden.
+                           In Pfävers will ich an meinem 3.n Band ds Liedersaals arbei
+                           deßen beendigung ich noch im Laufe dieses Jares z. stande z.
+                           wünsche.
+                           Grüßen Sie mir alle Straßen, Fußpfade, berge, W
+                           u. Felder ds schönen Argaues, die wir zusammen durchwande
+                           haben, grüßen Sie auch den guten H. Goll v. mir u. geben
+                           Sie auch v. Zeit z. Zeit kunde Ires befindens u. Wirken
+                           Ihrem
+                           ergebensten
+                           J. v. Laßberg</p>
+                        
+                        <p>
+                           Wolgeborner Herr!
+                           en Tessoras welche mir Hr Fürsprech
+                           a ich gerade ausgegangen war und
+                           nicht ds Vergnügen seiner persönl:
+                           henke ist mir der Apodiktische beweiß, dß
+                           unglüklichen immer noch der beste Trost,
+                           nichts v. dem erschreklichen Ereigniß,
+                           sten der Menschen gemacht hat;
+                           de, versezt mich in den schmerzlichsten
+                           ich size in der Nacht ds Todes!
+                           Fürstenberg nach Donaueschingen,
+                           nen zu verlangen, und ersuchte
+                           es gerade an Sie zu übermach.
+                           zen leben u. Sie wißen, daß in
+                           Ingenium!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

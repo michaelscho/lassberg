@@ -1,0 +1,422 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (28.06.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, </p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>n/a</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Den 26 Junius abends 5 Uhr.
+                           <br>Diesen Augenblik kömmt W. Burg - tausend Dank teures
+                           <br>trautes Weib! daß du mir so pünktlich geschrieben hast:
+                           <br>aber mit Aichner könnte ich recht feindlich zanken daß er
+                           <br>dir meinen Brief v. Gestern, nicht heute in aller Frühe gesandt
+                           <br>hat. Ich bat ihn doch darum! wenn du nur Burg eine Stunde
+                           <br>später abgeschikt hättest, so wäre der Bote v. Süssen mittler Weile
+                           <br>gekommen, und ich hätte keinen so schwermütigen Brief v. dir
+                           <br>erhalten. Arme Betty! du bist so trübe; du bist nicht mehr
+                           <br>wie du in deinem lezten Briefe warst, und du möchtest mir
+                           <br>deine Trauer verhelen – als ob das möglich wäre! nein
+                           <br>mein geliebtes Leben, das ist nun und nimmer möglich, mir
+                           <br>eine deiner Empfindungen z. verbergen, so bald du mir auch nur
+                           <br>wenige Worte schreibst, wäre es auch aus der größten Entfernung.
+                           <br>In meinem Herzen liegt der Stimhammer deiner Seele, der
+                           <br>leiseste Anklang verrät mir deine Stimmung. Ach, wenn
+                           <br>doch nur mein Brief vor abgang des deinigen angekommen
+                           <br>wäre; so würde ich Jubel und Freuden Ergiessungen
+                           <br>meiner bessern Seele, zu lesen haben! – aber jezt mußt</p>
+                        
+                        <p>
+                           <br>du ja beruhiget, und in süsser Erwartung meiner
+                           <br>Ankunft sein; ich sehe aber schon daß es vor Freitag
+                           <br>nicht sein kann, willst du mich also recht glüklich
+                           <br>machen, und den bittern Eindruk deines heutigenbriefes
+                           <br>durch einen süssern verwischen, auf daß du keine Falte
+                           <br>mehr auf meiner Stirne entdekest, wenn ich komme;
+                           <br>so schike mir bis Donnerstags früh noch einen Brief nach
+                           <br>Süessen, ich will A. schreiben, mir gleich nach Tische
+                           <br>seinen Wagen z. schiken, und dann sendet er mir ihn
+                           <br>d. seinen Kutscher herüber, Freitag abends Liebchen! bin
+                           <br>ich dann bei dir, und nur bei dir. So sei es also unver=
+                           <br>änderlich, selbst wenn ein ganzer Regen v. Mondsteinen
+                           <br>herabströmte, vestgesezt. Du sendest Donnerstags in aller
+                           <br>frühe einen Boten n. Süssen, und Nachmittags weiß ich,
+                           <br>dann schon, ob du mit meinem gestrigen Briefe zu=
+                           <br>friedenbist. Iuhe! wie will ich springen, wenn ich
+                           <br>höre, daß sich die 3 Falten zwischen den schönen Augen=
+                           <br>brauen wieder entfernt haben! —</p>
+                        
+                        <p>
+                           <br>Nun nimmst du gar vom Wetter Stof zu unangenehmen Ver=
+                           <br>gleichungen, Erinnerungen und Klagen her. In Warheit
+                           <br>Weibchen! heute bist du 0 humor! laß uns ein Bisschen v.
+                           <br>unserer Freundin Seppy sprechen! – ich habe ihr noch
+                           <br>nicht geschrieben; weil ich ihr wirklich nicht schreiben konnte;
+                           <br>ich bitte dich, vertrit mich bei ihr! über das Geträtsche in Seg.
+                           <br>möchte ich mich nicht ärgern, das mußt d. in den Topf thun
+                           <br>in d. die Römer die schwarzen Steine hinein warfen, um die
+                           <br>verworfnen Tage z. bezeichnen, das allein ist wahr und allzeit, u.
+                           <br>überall wahr, was du sagtest: „man muß nur immer für
+                           <br>„die Ruhe des eignen Bewustseins Gutes thun, und v. den
+                           <br>„Menschen nichts dafür fordern.„ Goldne Betty! ich glaube,
+                           <br>man muß nicht einmal Etwas dafür v. ihnen erwarten.
+                           <br>Du dankest mir, du Holde! daß ich dir so oft und viel schreibe;
+                           <br>Närrchen, süsses! hast du denn vergessen, daß es für mich
+                           <br>neben athmen und Essen, in der Entfernung v. dir das erste
+                           <br>Bedürfniß ist, und daß ich allen Genuß – den himmlischen
+                           <br>genuß Dir Engel! Freude z. machen, und kein Verdienst</p>
+                        
+                        <p>
+                           <br>dabei habe. Manches Stündchen habe ich meinen hohen
+                           <br>Comittenten dazu schon gestolen, das gestehe ich: allein,
+                           <br>der Hr. Neveu kann dir doch in Warheit kein wolfeileres
+                           <br>Geschenk machen, und das dir zugleich angenehmer wäre,
+                           <br>spricht ganz leise eine Stimme hinter mir. Bist du
+                           <br>schon wieder auf dem Saum der Nebel v. deinem Baume
+                           <br>herüber geflohen, aber nun sollst du gestraft werden,
+                           <br>ich hole ein gewisses Porträtchen, aus einer gewissen
+                           <br>roten Tasche, und tausend heisse Küsse der Liebe, meiner
+                           <br>Liebe, soll es empfangen das holde Bild, und zwar in
+                           <br>deiner unsichtbaren Gegenwart, du leise Stimme!
+                           <br>Bin ich nicht ein Kind, du holde Einzige! aber ein glükliches
+                           <br>Kind; denn Du liebest mich, liebest mich mit deiner zarten,
+                           <br>allmächtigen, über Alles erhebenden Liebe, und so bin ich denn
+                           <br>auch ein verzogenes Kind, gewönt daß das höchste, seligste ihm
+                           <br>gelinget; Denn ich habe gefunden, was noch keiner fand -
+                           <br>ein treues, frommes, unaussprechlich liebenswürdiges, das
+                           <br>mich mit seiner ganzen Kraft, einzig um meiner selbst willen
+                           <br>liebt. Wie ich heute in d. Zeitungen lese, hat Napoleon wieder</p>
+                        
+                        <p>
+                           <br>einen König gemacht. O du armseliger Welt Eroberer, kannst
+                           <br>unter den Millionen, die du unter dein Schwert gebeugt hast;
+                           <br>denn, mit dem Schwerte und durch das Schwert regiert er ja,
+                           <br>wie das,
+                           <br>kannst du auch Ein Herz dein nennen, das mein, ganz und einzig
+                           <br>mein ist, nur mein sein will. O Betty! dieser Gedanke,
+                           <br>dies Bewußtsein allein, reicht hin mich über alles Unglük
+                           <br>was ds Schiksal noch auf mein Haupt häufen kann, zu
+                           <br>erheben, und alle Thronen der Erde dünken mich erbärmlich,
+                           <br>gegenden, welchen du Einzige! mir in deinem Busen einge=
+                           <br>räumet hast. Ach, ich möchte in diesem Augenblike
+                           <br>das ganze MenschenGeschlecht umarmen, und ihm sagen,
+                           <br>daß du Herrliche! mein bist. Freitags, Süsse Holde! wieder=
+                           <br>hole ich dann dir unter tausend heissen Liebes Küssen, daß
+                           <br>auch ich dein, nur dein, ewig dein bin, und in meinen
+                           <br>Armen sollst du rufen, ja er liebt mich wie ich geliebt
+                           <br>sein will, wie ich ihn liebe. Fromme Engel der Liebe
+                           <br>sollen diese Nacht dein Lager umschweben, und Süsse
+                           <br>Träume dir die Sehnsucht deines Salgar vergegenwärtigen!
+                           <br>Ich umarme dich mit dem heiligen Kusse!</p>
+                        
+                        <p>
+                           <br>[unlesbar]</p>
+                        
+                        <p>
+                           <br>Es kann sein, daß ein Hase oder ein Reh die Blumen, die du
+                           <br>am Fusse unseres Baumes pflanztest, abgefressen haben:
+                           <br>allein, es ist eben so wol möglich, daß dir jemand aus
+                           <br>Neugierde nachschlich, und wenn der Busch um den
+                           <br>Baum nicht mehr so dicht ist, wenn man v. den Bäumen
+                           <br>der Freundschaft aus, die Kränze an unsrer Buche sehen
+                           <br>kann, wie d. mir einst schriebst; so zweifle nur nicht daß d.
+                           <br>entdekt bist, und thue alle Kränze und Blumen hinweg.
+                           <br>Es sind Leute in H. die immer ein Geschichtchen z. schreiben
+                           <br>haben müssen, u. haben sie keines; so wird flugs aus
+                           <br>allerlei Daten ein Stükchen zu sammen gesezt. –
+                           <br>Ich nehme dir die Aeusserung deines Wunsches, noch ein=
+                           <br>mal n. Heiligen z. kommen θ übel, du Liebliche! denn
+                           <br>ich erhielt sie ja erst, als ich dir meine nahe Ankunft
+                           <br>schon verkündet hatte, und mein Verdienst, das d. mir mit
+                           <br>wenigstens tausend Küssen ablonen sollst, wird dadurch θ
+                           <br>geschmälert. Siehst d.! beim Lesen der Stelle: ich weiß
+                           <br>„nicht ob es meine Hofnung ist, d. ich Ahndung nenne:</p>
+                        
+                        <p>
+                           <br>„aber mir ist als würde ich heute noch süsse Worte v. dir
+                           <br>„lesen.“ trat mir wirklich die Feuchtigkeit in die aug-
+                           <br>ich sah dich in diesem augenblike, mit welch einer
+                           <br>wehmütigen Miene d. das schriebst, und hätte dir nur
+                           <br>gleich um d. hals fallen und danken mögen für deine
+                           <br>Ahndung, d. meinem herzen so volle Gerechtigkeit wiederfaren
+                           <br>ließ. Deine Ahndung ist einen Tag später in Erfüllung gegang,
+                           <br>weil ich deinen Brief auch einen Tag später erhielt, als wir
+                           <br>beide hoften. Neuen Dank, du Einzige! für
+                           <br>dein zartes, liebliches Nebellied, wir haben hier keine Nebel,
+                           <br>aber alle Tage Regen, so daß ich schon einmal mußte ein=
+                           <br>heizen lassen: aber freitag hofe ich die Sonne wieder zu
+                           <br>sehen, meine Sonne, die oft mitten in der dunkelsten Nacht,
+                           <br>mir die Tage meines Lebens erhellt.
+                           <br>Das was du heute an deinem Briefe schriebst, du liebes Lieb=
+                           <br>chen! ist gar nicht brav und deiner gar nicht mehr wert,
+                           <br>muß man denn das Kindchen gleich mit dem Bade ausschütten?
+                           <br>„Das arme Kindlein, das!
+                           <br>„Es wäre warlich schade!„</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Den 26 Junius abends 5 Uhr.
+                           Diesen Augenblik kömmt W. Burg - tausend Dank teures
+                           trautes Weib! daß du mir so pünktlich geschrieben hast:
+                           aber mit Aichner könnte ich recht feindlich zanken daß er
+                           dir meinen Brief v. Gestern, nicht heute in aller Frühe gesandt
+                           hat. Ich bat ihn doch darum! wenn du nur Burg eine Stunde
+                           später abgeschikt hättest, so wäre der Bote v. Süssen mittler Weile
+                           gekommen, und ich hätte keinen so schwermütigen Brief v. dir
+                           erhalten. Arme Betty! du bist so trübe; du bist nicht mehr
+                           wie du in deinem lezten Briefe warst, und du möchtest mir
+                           deine Trauer verhelen – als ob das möglich wäre! nein
+                           mein geliebtes Leben, das ist nun und nimmer möglich, mir
+                           eine deiner Empfindungen z. verbergen, so bald du mir auch nur
+                           wenige Worte schreibst, wäre es auch aus der größten Entfernung.
+                           In meinem Herzen liegt der Stimhammer deiner Seele, der
+                           leiseste Anklang verrät mir deine Stimmung. Ach, wenn
+                           doch nur mein Brief vor abgang des deinigen angekommen
+                           wäre; so würde ich Jubel und Freuden Ergiessungen
+                           meiner bessern Seele, zu lesen haben! – aber jezt mußt</p>
+                        
+                        <p>
+                           du ja beruhiget, und in süsser Erwartung meiner
+                           Ankunft sein; ich sehe aber schon daß es vor Freitag
+                           nicht sein kann, willst du mich also recht glüklich
+                           machen, und den bittern Eindruk deines heutigenbriefes
+                           durch einen süssern verwischen, auf daß du keine Falte
+                           mehr auf meiner Stirne entdekest, wenn ich komme;
+                           so schike mir bis Donnerstags früh noch einen Brief nach
+                           Süessen, ich will A. schreiben, mir gleich nach Tische
+                           seinen Wagen z. schiken, und dann sendet er mir ihn
+                           d. seinen Kutscher herüber, Freitag abends Liebchen! bin
+                           ich dann bei dir, und nur bei dir. So sei es also unver=
+                           änderlich, selbst wenn ein ganzer Regen v. Mondsteinen
+                           herabströmte, vestgesezt. Du sendest Donnerstags in aller
+                           frühe einen Boten n. Süssen, und Nachmittags weiß ich,
+                           dann schon, ob du mit meinem gestrigen Briefe zu=
+                           friedenbist. Iuhe! wie will ich springen, wenn ich
+                           höre, daß sich die 3 Falten zwischen den schönen Augen=
+                           brauen wieder entfernt haben! —</p>
+                        
+                        <p>
+                           Nun nimmst du gar vom Wetter Stof zu unangenehmen Ver=
+                           gleichungen, Erinnerungen und Klagen her. In Warheit
+                           Weibchen! heute bist du 0 humor! laß uns ein Bisschen v.
+                           unserer Freundin Seppy sprechen! – ich habe ihr noch
+                           nicht geschrieben; weil ich ihr wirklich nicht schreiben konnte;
+                           ich bitte dich, vertrit mich bei ihr! über das Geträtsche in Seg.
+                           möchte ich mich nicht ärgern, das mußt d. in den Topf thun
+                           in d. die Römer die schwarzen Steine hinein warfen, um die
+                           verworfnen Tage z. bezeichnen, das allein ist wahr und allzeit, u.
+                           überall wahr, was du sagtest: „man muß nur immer für
+                           „die Ruhe des eignen Bewustseins Gutes thun, und v. den
+                           „Menschen nichts dafür fordern.„ Goldne Betty! ich glaube,
+                           man muß nicht einmal Etwas dafür v. ihnen erwarten.
+                           Du dankest mir, du Holde! daß ich dir so oft und viel schreibe;
+                           Närrchen, süsses! hast du denn vergessen, daß es für mich
+                           neben athmen und Essen, in der Entfernung v. dir das erste
+                           Bedürfniß ist, und daß ich allen Genuß – den himmlischen
+                           genuß Dir Engel! Freude z. machen, und kein Verdienst</p>
+                        
+                        <p>
+                           dabei habe. Manches Stündchen habe ich meinen hohen
+                           Comittenten dazu schon gestolen, das gestehe ich: allein,
+                           der Hr. Neveu kann dir doch in Warheit kein wolfeileres
+                           Geschenk machen, und das dir zugleich angenehmer wäre,
+                           spricht ganz leise eine Stimme hinter mir. Bist du
+                           schon wieder auf dem Saum der Nebel v. deinem Baume
+                           herüber geflohen, aber nun sollst du gestraft werden,
+                           ich hole ein gewisses Porträtchen, aus einer gewissen
+                           roten Tasche, und tausend heisse Küsse der Liebe, meiner
+                           Liebe, soll es empfangen das holde Bild, und zwar in
+                           deiner unsichtbaren Gegenwart, du leise Stimme!
+                           Bin ich nicht ein Kind, du holde Einzige! aber ein glükliches
+                           Kind; denn Du liebest mich, liebest mich mit deiner zarten,
+                           allmächtigen, über Alles erhebenden Liebe, und so bin ich denn
+                           auch ein verzogenes Kind, gewönt daß das höchste, seligste ihm
+                           gelinget; Denn ich habe gefunden, was noch keiner fand -
+                           ein treues, frommes, unaussprechlich liebenswürdiges, das
+                           mich mit seiner ganzen Kraft, einzig um meiner selbst willen
+                           liebt. Wie ich heute in d. Zeitungen lese, hat Napoleon wieder</p>
+                        
+                        <p>
+                           einen König gemacht. O du armseliger Welt Eroberer, kannst
+                           unter den Millionen, die du unter dein Schwert gebeugt hast;
+                           denn, mit dem Schwerte und durch das Schwert regiert er ja,
+                           wie das,
+                           kannst du auch Ein Herz dein nennen, das mein, ganz und einzig
+                           mein ist, nur mein sein will. O Betty! dieser Gedanke,
+                           dies Bewußtsein allein, reicht hin mich über alles Unglük
+                           was ds Schiksal noch auf mein Haupt häufen kann, zu
+                           erheben, und alle Thronen der Erde dünken mich erbärmlich,
+                           gegenden, welchen du Einzige! mir in deinem Busen einge=
+                           räumet hast. Ach, ich möchte in diesem Augenblike
+                           das ganze MenschenGeschlecht umarmen, und ihm sagen,
+                           daß du Herrliche! mein bist. Freitags, Süsse Holde! wieder=
+                           hole ich dann dir unter tausend heissen Liebes Küssen, daß
+                           auch ich dein, nur dein, ewig dein bin, und in meinen
+                           Armen sollst du rufen, ja er liebt mich wie ich geliebt
+                           sein will, wie ich ihn liebe. Fromme Engel der Liebe
+                           sollen diese Nacht dein Lager umschweben, und Süsse
+                           Träume dir die Sehnsucht deines Salgar vergegenwärtigen!
+                           Ich umarme dich mit dem heiligen Kusse!</p>
+                        
+                        <p>
+                           [unlesbar]</p>
+                        
+                        <p>
+                           Es kann sein, daß ein Hase oder ein Reh die Blumen, die du
+                           am Fusse unseres Baumes pflanztest, abgefressen haben:
+                           allein, es ist eben so wol möglich, daß dir jemand aus
+                           Neugierde nachschlich, und wenn der Busch um den
+                           Baum nicht mehr so dicht ist, wenn man v. den Bäumen
+                           der Freundschaft aus, die Kränze an unsrer Buche sehen
+                           kann, wie d. mir einst schriebst; so zweifle nur nicht daß d.
+                           entdekt bist, und thue alle Kränze und Blumen hinweg.
+                           Es sind Leute in H. die immer ein Geschichtchen z. schreiben
+                           haben müssen, u. haben sie keines; so wird flugs aus
+                           allerlei Daten ein Stükchen zu sammen gesezt. –
+                           Ich nehme dir die Aeusserung deines Wunsches, noch ein=
+                           mal n. Heiligen z. kommen θ übel, du Liebliche! denn
+                           ich erhielt sie ja erst, als ich dir meine nahe Ankunft
+                           schon verkündet hatte, und mein Verdienst, das d. mir mit
+                           wenigstens tausend Küssen ablonen sollst, wird dadurch θ
+                           geschmälert. Siehst d.! beim Lesen der Stelle: ich weiß
+                           „nicht ob es meine Hofnung ist, d. ich Ahndung nenne:</p>
+                        
+                        <p>
+                           „aber mir ist als würde ich heute noch süsse Worte v. dir
+                           „lesen.“ trat mir wirklich die Feuchtigkeit in die aug-
+                           ich sah dich in diesem augenblike, mit welch einer
+                           wehmütigen Miene d. das schriebst, und hätte dir nur
+                           gleich um d. hals fallen und danken mögen für deine
+                           Ahndung, d. meinem herzen so volle Gerechtigkeit wiederfaren
+                           ließ. Deine Ahndung ist einen Tag später in Erfüllung gegang,
+                           weil ich deinen Brief auch einen Tag später erhielt, als wir
+                           beide hoften. Neuen Dank, du Einzige! für
+                           dein zartes, liebliches Nebellied, wir haben hier keine Nebel,
+                           aber alle Tage Regen, so daß ich schon einmal mußte ein=
+                           heizen lassen: aber freitag hofe ich die Sonne wieder zu
+                           sehen, meine Sonne, die oft mitten in der dunkelsten Nacht,
+                           mir die Tage meines Lebens erhellt.
+                           Das was du heute an deinem Briefe schriebst, du liebes Lieb=
+                           chen! ist gar nicht brav und deiner gar nicht mehr wert,
+                           muß man denn das Kindchen gleich mit dem Bade ausschütten?
+                           „Das arme Kindlein, das!
+                           „Es wäre warlich schade!„</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

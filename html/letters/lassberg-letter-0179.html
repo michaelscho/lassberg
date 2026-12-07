@@ -1,0 +1,349 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (13.08.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>3/</p>
+                        <p><strong>Registernummer (Harris): </strong>115</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0179">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0179</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No 3. den 13 August 1808.
+                           <br>Du mußt in einer abscheulichen Laune gewesen sein, meine
+                           <br>Colma! als du deinen Brief No 3 an mich schriebst und ob=
+                           <br>schon dieselbe, oder vielmehr ihre Ausbrüche, nicht gegen
+                           <br>mich gerichtet waren; so kann ich doch nicht umhin
+                           <br>den armen Souverain v. ganzem Herzen zu bedauren; denn
+                           <br>du magst sagen was du willst; so behaupte ich doch
+                           <br>vest und kühn, daß sein kleines flatterhaftes Herz, an
+                           <br>deinen schönen Augen schon längst die Flügel versengt hat,
+                           <br>und daß die Reise auf die Feen Burg nichts anders als ein
+                           <br>strategischer Versuch war, den Feind zu überraschen;
+                           <br>denn der Mann ist Feldmarschall Leutenant.</p>
+                        
+                        <p>
+                           <br>Den Besuch in H: würde ich doch nicht so geradezu ab=
+                           <br>schlagen, einmal hattest du ihn schon zugesagt und
+                           <br>dann ist dieser Principe eben auch einmal ein Mann,
+                           <br>den man aus der näml: Ursache bei guter Laune
+                           <br>erhalten muß, aus welcher jenes gute alte Weibchen neben
+                           <br>dem Engel Michaël, auch dem Drachen eine Wachskerze an=
+                           <br>zündete.
+                           <br>Es wäre eben so gut gewesen wenndu mir den Brief
+                           <br>eines Arabischen Emirs, oder türkischen Ulema's gesandt
+                           <br>hättest, als jenen des Signor Conte M.; denner war mir
+                           <br>ganz unverständlich, und was mich am meisten darinn</p>
+                        
+                        <p>
+                           <br>interessirte, das Motiv Ihrer schnellen Abreise nach D.,
+                           <br>konnte ich weder durch die Hilfe der Cabala, noch durch
+                           <br>meinen schlichten Schwarz wälder Verstand entziffern, das
+                           <br>fatalste ist daß unser süsser Plan die Thalleute zu sehen für
+                           <br>diesmal darüber in Trümmern gieng: allein, da du meinem
+                           <br>Rate: absolut die Zeit der Retour wenigstens 10 Tage voraus
+                           <br>zu wissen und den Ort der Zusamenkunft durch aus in der
+                           <br>Schweiz zubestimmen, nicht folgtest, konnte es nicht
+                           <br>anders kommen. Überhaupt wirst Du in diesen Briefen
+                           <br>so Cavalièrement traitirt, daß ich imer zu dem zu=
+                           <br>rükkehre, was ich dir schon in Eßlingen gesagt habe:</p>
+                        
+                        <p>
+                           <br>diese Menschen lieben nichts als sich selbst. Nun ist es
+                           <br>gleichgiltig, ob du mit Ihr nach D. gehest - ja vielleicht,
+                           <br>wenn dir meine Idée gefällt, könntest du diesen Anlas
+                           <br>benuzen Rosinen zu sehen! du bestimmst ihr einen Tag
+                           <br>an dem Sie über Schafhausen, Stokach, Pfullendorf,
+                           <br>Altshausen und Aulendorf nach Bieberach auf die
+                           <br>Krone kommen soll, du gehst in deinem rükweg
+                           <br>v. Dischingen, über Ulm, und Laupheim, dahin /: nur
+                           <br>nicht über Riedlingen :/ du sagst du wollest einen neuen
+                           <br>Weg nehmen. In Bieberach trifst du Abends ein, und
+                           <br>findest wie durch Zufall eine alte Bekannte aus der</p>
+                        
+                        <p>
+                           <br>5
+                           <br>schwiz – du nennst Sie Madame du Moulin – v. Bon-
+                           <br>stetten; oder wie du willst – Sie ist mit einem Mädchen,
+                           <br>und 2 Kindern da, sie must aber v. Schafhausen aus
+                           <br>Post nehmen – zu hause sagt Sie, sie gehe einen
+                           <br>Verwandten bei Augsburg besuchen. Ihr bleibet te
+                           <br>die Nacht beisamen, Sie hält sich dir zu gefallen
+                           <br>einen Tag in Bieberach auf – ihr faret den andern
+                           <br>Tag zu samen den schönen Garten zu sehen nach
+                           <br>Warthausen und kommet auf d. Abend zurük, den
+                           <br>folgenden Tag gehst du über Aulendorf und Sie über
+                           <br>Sulgau und Mengen, Möskirch, stokach etc
+                           <br>nach Schafhausen zurük. Du könntest die Cres=</p>
+                        
+                        <p>
+                           <br>zens und einen Bedienten der nicht mit dir in der Schweiz
+                           <br>war, mit nehmen und in Biberach lassen. Ich sehe
+                           <br>nicht ein wie diese Sache felschlagen kann, wenn man
+                           <br>sich v. Beiden Seiten nicht verratet – das Mädchen
+                           <br>welches Rosine mit nimt müßste sehr wol unterrichtet,
+                           <br>und deinen Leuten v. Ulm aus verboten werden zu
+                           <br>sagen wer du bist. Ich schreibe diesen Plan morgen
+                           <br>an Lutter – da ich ihm aber d. Tag nicht bestimmen kan
+                           <br>so nüzt das nichts, du müßstest also den Brief, worin
+                           <br>du die Bestellung machst, an H. Mejer in Constanz
+                           <br>einschliessen mit der Bitte ihn per Estafette nach
+                           <br>Zürch zu senden damit er v. dort gleich fort kömmt.</p>
+                        
+                        <p>
+                           <br>kannst du 2 Tage vermisen, so könnt ihr den 2t Tag
+                           <br>eine Spazierfart machen, um das Kloster Ochsenhausen
+                           <br>zu sehen, das nur eine Stazion v. Bieberach gelegen ist.
+                           <br>Ich bitte dich, mache die Sache klug, da mit deine Leute
+                           <br>nichts merken; denn ganz ohne Bedienung kannst du
+                           <br>ein mal nicht gehen, das würde Aufsehen erregen.
+                           <br>O wie will ich jubeln, wenn das Alles ausgefürt wird -
+                           <br>du mußt eher einen oder 2 Tage länger in Dischingen zu bring
+                           <br>da mit Rosine, ein par Tage zeit hat, nach Empfang
+                           <br>deines Briefes sich zur reise zu richten. Gut wäre es
+                           <br>wen̄ du ihr das reise Geld schiken könntest; aber das
+                           <br>geht nicht an, sie muß es also in Zofingen aufnehmen.</p>
+                        
+                        <p>
+                           <br>Ich gebe dir nichts an Sie und Ihre Begleitung auf –
+                           <br>dein Herz, mein Herz wird schon alles ausrichten! O
+                           <br>Colma! Ich werde dich und Euch unsichtbar um=
+                           <br>schweben und wen̄ ich den Tag weiß, in stillem innig
+                           <br>Gebeth ihn zubringen; ja Colma! in Gebeth; denn
+                           <br>welches Fest könnte mir wol heiliger sein, als der Tag
+                           <br>an dem einer deiner höchsten Wünsche erfüllt wird.
+                           <br>Ich sage nicht, gedenket mein – denn wie könntest du
+                           <br>selig sein ohne mein zu gedenken. Gott segne
+                           <br>dich und ihn mit seinem besten Segen, und lasse
+                           <br>Alles so gelingen, wie ich es wünsche – dann
+                           <br>musst du mir in deinem Kämmerlein recht viel er=
+                           <br>zälen. Lebe wohl, der Engel der Liebe mit dir!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No 3. den 13 August 1808.
+                           Du mußt in einer abscheulichen Laune gewesen sein, meine
+                           Colma! als du deinen Brief No 3 an mich schriebst und ob=
+                           schon dieselbe, oder vielmehr ihre Ausbrüche, nicht gegen
+                           mich gerichtet waren; so kann ich doch nicht umhin
+                           den armen Souverain v. ganzem Herzen zu bedauren; denn
+                           du magst sagen was du willst; so behaupte ich doch
+                           vest und kühn, daß sein kleines flatterhaftes Herz, an
+                           deinen schönen Augen schon längst die Flügel versengt hat,
+                           und daß die Reise auf die Feen Burg nichts anders als ein
+                           strategischer Versuch war, den Feind zu überraschen;
+                           denn der Mann ist Feldmarschall Leutenant.</p>
+                        
+                        <p>
+                           Den Besuch in H: würde ich doch nicht so geradezu ab=
+                           schlagen, einmal hattest du ihn schon zugesagt und
+                           dann ist dieser Principe eben auch einmal ein Mann,
+                           den man aus der näml: Ursache bei guter Laune
+                           erhalten muß, aus welcher jenes gute alte Weibchen neben
+                           dem Engel Michaël, auch dem Drachen eine Wachskerze an=
+                           zündete.
+                           Es wäre eben so gut gewesen wenndu mir den Brief
+                           eines Arabischen Emirs, oder türkischen Ulema's gesandt
+                           hättest, als jenen des Signor Conte M.; denner war mir
+                           ganz unverständlich, und was mich am meisten darinn</p>
+                        
+                        <p>
+                           interessirte, das Motiv Ihrer schnellen Abreise nach D.,
+                           konnte ich weder durch die Hilfe der Cabala, noch durch
+                           meinen schlichten Schwarz wälder Verstand entziffern, das
+                           fatalste ist daß unser süsser Plan die Thalleute zu sehen für
+                           diesmal darüber in Trümmern gieng: allein, da du meinem
+                           Rate: absolut die Zeit der Retour wenigstens 10 Tage voraus
+                           zu wissen und den Ort der Zusamenkunft durch aus in der
+                           Schweiz zubestimmen, nicht folgtest, konnte es nicht
+                           anders kommen. Überhaupt wirst Du in diesen Briefen
+                           so Cavalièrement traitirt, daß ich imer zu dem zu=
+                           rükkehre, was ich dir schon in Eßlingen gesagt habe:</p>
+                        
+                        <p>
+                           diese Menschen lieben nichts als sich selbst. Nun ist es
+                           gleichgiltig, ob du mit Ihr nach D. gehest - ja vielleicht,
+                           wenn dir meine Idée gefällt, könntest du diesen Anlas
+                           benuzen Rosinen zu sehen! du bestimmst ihr einen Tag
+                           an dem Sie über Schafhausen, Stokach, Pfullendorf,
+                           Altshausen und Aulendorf nach Bieberach auf die
+                           Krone kommen soll, du gehst in deinem rükweg
+                           v. Dischingen, über Ulm, und Laupheim, dahin /: nur
+                           nicht über Riedlingen :/ du sagst du wollest einen neuen
+                           Weg nehmen. In Bieberach trifst du Abends ein, und
+                           findest wie durch Zufall eine alte Bekannte aus der</p>
+                        
+                        <p>
+                           5
+                           schwiz – du nennst Sie Madame du Moulin – v. Bon-
+                           stetten; oder wie du willst – Sie ist mit einem Mädchen,
+                           und 2 Kindern da, sie must aber v. Schafhausen aus
+                           Post nehmen – zu hause sagt Sie, sie gehe einen
+                           Verwandten bei Augsburg besuchen. Ihr bleibet te
+                           die Nacht beisamen, Sie hält sich dir zu gefallen
+                           einen Tag in Bieberach auf – ihr faret den andern
+                           Tag zu samen den schönen Garten zu sehen nach
+                           Warthausen und kommet auf d. Abend zurük, den
+                           folgenden Tag gehst du über Aulendorf und Sie über
+                           Sulgau und Mengen, Möskirch, stokach etc
+                           nach Schafhausen zurük. Du könntest die Cres=</p>
+                        
+                        <p>
+                           zens und einen Bedienten der nicht mit dir in der Schweiz
+                           war, mit nehmen und in Biberach lassen. Ich sehe
+                           nicht ein wie diese Sache felschlagen kann, wenn man
+                           sich v. Beiden Seiten nicht verratet – das Mädchen
+                           welches Rosine mit nimt müßste sehr wol unterrichtet,
+                           und deinen Leuten v. Ulm aus verboten werden zu
+                           sagen wer du bist. Ich schreibe diesen Plan morgen
+                           an Lutter – da ich ihm aber d. Tag nicht bestimmen kan
+                           so nüzt das nichts, du müßstest also den Brief, worin
+                           du die Bestellung machst, an H. Mejer in Constanz
+                           einschliessen mit der Bitte ihn per Estafette nach
+                           Zürch zu senden damit er v. dort gleich fort kömmt.</p>
+                        
+                        <p>
+                           kannst du 2 Tage vermisen, so könnt ihr den 2t Tag
+                           eine Spazierfart machen, um das Kloster Ochsenhausen
+                           zu sehen, das nur eine Stazion v. Bieberach gelegen ist.
+                           Ich bitte dich, mache die Sache klug, da mit deine Leute
+                           nichts merken; denn ganz ohne Bedienung kannst du
+                           ein mal nicht gehen, das würde Aufsehen erregen.
+                           O wie will ich jubeln, wenn das Alles ausgefürt wird -
+                           du mußt eher einen oder 2 Tage länger in Dischingen zu bring
+                           da mit Rosine, ein par Tage zeit hat, nach Empfang
+                           deines Briefes sich zur reise zu richten. Gut wäre es
+                           wen̄ du ihr das reise Geld schiken könntest; aber das
+                           geht nicht an, sie muß es also in Zofingen aufnehmen.</p>
+                        
+                        <p>
+                           Ich gebe dir nichts an Sie und Ihre Begleitung auf –
+                           dein Herz, mein Herz wird schon alles ausrichten! O
+                           Colma! Ich werde dich und Euch unsichtbar um=
+                           schweben und wen̄ ich den Tag weiß, in stillem innig
+                           Gebeth ihn zubringen; ja Colma! in Gebeth; denn
+                           welches Fest könnte mir wol heiliger sein, als der Tag
+                           an dem einer deiner höchsten Wünsche erfüllt wird.
+                           Ich sage nicht, gedenket mein – denn wie könntest du
+                           selig sein ohne mein zu gedenken. Gott segne
+                           dich und ihn mit seinem besten Segen, und lasse
+                           Alles so gelingen, wie ich es wünsche – dann
+                           musst du mir in deinem Kämmerlein recht viel er=
+                           zälen. Lebe wohl, der Engel der Liebe mit dir!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

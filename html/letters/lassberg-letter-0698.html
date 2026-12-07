@@ -1,0 +1,238 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Georg Escher vom Berg (02.02.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, FA Escher vL 140.174</p>
+                        <p><strong>Registernummer (Laßberg): </strong>56</p>
+                        <p><strong>Registernummer (Harris): </strong>376</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>56.
+                           <br>Verehrter Freund!
+                           <br>2 Feb. 21.
+                           <br>Zum Neuen Jare, so wie zu allen Jaren
+                           <br>die wir zusamen noch auf diesem ErdenRunde herumkugeln u. kollern
+                           <br>sollen, wünsche ich Ihnen u. den Ihrigen herzlich, Glük, Geduld und
+                           <br>Gesundheit! Hier folgen 12 Fasanen, 6 davon schiket die beste
+                           <br>und liebens würdigste aller Fürstinnen der Mamma Muhle u. der
+                           <br>Frau Generalin Pichler, die 6 andern sende ich Ihrem lieben
+                           <br>guten Nachbar Martin Ustery u. H. Inspector Horner, welche sich darein
+                           <br>theilen mögen. Ich muste sie schon zusamen paken laßen, sonst hätte es gar zu
+                           <br>viele Pakete gegeben; nehmen Sie es doch nicht übel, dß ich Sie zum
+                           <br>Comissionair mache! Soviel nun vom neuen Jare! vom Alten
+                           <br>hätte ich auch noch Etwas nachzuholen, daß Sie nemlich mein Freund!
+                           <br>mich so lange one Nachrichten von Ihnen u. der lieben Ihrigen
+                           <br>befinden gelaßen haben! ich will aber dieß hinder mich werfen; oder,
+                           <br>wie man in Wirtemberg sagt, in den Landschaden rechnen; in der
+                           <br>Hofnung heuer desto öfter gute Nachrichten v. Ihnen zu hören.</p>
+                        
+                        <p>
+                           <br>Vor drei Wochen wurde unsere beste Fürstin, von einem hier herumreisenden
+                           <br>Katharrfieber, welches in vielen Häusern einkehrt, auch heimgesucht,
+                           <br>und zwar auf eine so unhöfliche weise, daß ich einen ganzen Tag recht
+                           <br>sehr in Sorgen war; es hatte sich in den Magen einquartirt u. ließ
+                           <br>sich nur durch heftige Mittel vertreiben. Nun geht es zwar wieder beßer
+                           <br>aber die Kräften wollen noch nicht wieder kommen. Ich soll von meiner
+                           <br>durchl. Kranken Ihnen allen eine Menge freundlicher Grüße ausrichten,
+                           <br>u. dß sie sicher hoffe sie den kommenden Sommer zu sehen. Unser alter
+                           <br>Freund Ittner besucht mich seit einiger Zeit selten mehr; er fürchtet dn
+                           <br>Winter u. seinen Einfluß auf seine Brust, welche manchmal von
+                           <br>sehr schmerzlich Krämpfen heimgesucht wird. Was mich betrift; so be-
+                           <br>finde ich mich beßer als noch keinen Winter u. erwarte, unerachtet ich
+                           <br>unter meinen alten Handschriften noch keine Langeweile empfinde, den Frü-
+                           <br>ling mit großer Freude; weil ich da allerhand zu pflanzen gedenke; überhaupt
+                           <br>müßen Sie mit allen den Ihrigen notwendig künftigen Früling oder spätestens
+                           <br>Sommers wieder nach Eppishausen kommen, um zu sehen, wie ich alles</p>
+                        
+                        <p>
+                           <br>hier viel mehr wandelbar gemacht habe, als es war und sich mit mir dieses schönen
+                           <br>Winkels der Erde zu freuen. Ich meines Ortes kenne nichts beseligenderes als sich
+                           <br>in Gesellschaft guter Menschen zu freuen. Leben Sie wol u. vergessen Sie nicht
+                           <br>ganz, in Ihrer geräuschvollen Stadt
+                           <br>Ihres
+                           <br>gehorsamen Dieners u. Freundes
+                           <br>Joseph v Laßberg
+                           <br>NS. Wenn Ihr Herr Sohn, dem ich mich vielmals empfele den Jargang 1820 von Akkermanns
+                           <br>Repertory auf kurze Zeit mißen kann; so würde er wie ich glaube durch Uebersendung
+                           <br>deßelben unserer guten Fürstin viel Vergnügen machen. Man dürfte es nur dem
+                           <br>wochentlichen Arboner Boten unter meiner Addreße mitgeben. Vale!
+                           <br>Eppishaus an Liechtmeße. 1821. NB. Heute schien die Sonne dem
+                           <br>Priester auf den Altar; wir Jäger sagen, daß dann der Bär noch
+                           <br>auf 40 Tage in seine Höle zurükkehrt; also späten Früling werden
+                           <br>wir heuer bekommen.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           56.
+                           Verehrter Freund!
+                           2 Feb. 21.
+                           Zum Neuen Jare, so wie zu allen Jaren
+                           die wir zusamen noch auf diesem ErdenRunde herumkugeln u. kollern
+                           sollen, wünsche ich Ihnen u. den Ihrigen herzlich, Glük, Geduld und
+                           Gesundheit! Hier folgen 12 Fasanen, 6 davon schiket die beste
+                           und liebens würdigste aller Fürstinnen der Mamma Muhle u. der
+                           Frau Generalin Pichler, die 6 andern sende ich Ihrem lieben
+                           guten Nachbar Martin Ustery u. H. Inspector Horner, welche sich darein
+                           theilen mögen. Ich muste sie schon zusamen paken laßen, sonst hätte es gar zu
+                           viele Pakete gegeben; nehmen Sie es doch nicht übel, dß ich Sie zum
+                           Comissionair mache! Soviel nun vom neuen Jare! vom Alten
+                           hätte ich auch noch Etwas nachzuholen, daß Sie nemlich mein Freund!
+                           mich so lange one Nachrichten von Ihnen u. der lieben Ihrigen
+                           befinden gelaßen haben! ich will aber dieß hinder mich werfen; oder,
+                           wie man in Wirtemberg sagt, in den Landschaden rechnen; in der
+                           Hofnung heuer desto öfter gute Nachrichten v. Ihnen zu hören.</p>
+                        
+                        <p>
+                           Vor drei Wochen wurde unsere beste Fürstin, von einem hier herumreisenden
+                           Katharrfieber, welches in vielen Häusern einkehrt, auch heimgesucht,
+                           und zwar auf eine so unhöfliche weise, daß ich einen ganzen Tag recht
+                           sehr in Sorgen war; es hatte sich in den Magen einquartirt u. ließ
+                           sich nur durch heftige Mittel vertreiben. Nun geht es zwar wieder beßer
+                           aber die Kräften wollen noch nicht wieder kommen. Ich soll von meiner
+                           durchl. Kranken Ihnen allen eine Menge freundlicher Grüße ausrichten,
+                           u. dß sie sicher hoffe sie den kommenden Sommer zu sehen. Unser alter
+                           Freund Ittner besucht mich seit einiger Zeit selten mehr; er fürchtet dn
+                           Winter u. seinen Einfluß auf seine Brust, welche manchmal von
+                           sehr schmerzlich Krämpfen heimgesucht wird. Was mich betrift; so be-
+                           finde ich mich beßer als noch keinen Winter u. erwarte, unerachtet ich
+                           unter meinen alten Handschriften noch keine Langeweile empfinde, den Frü-
+                           ling mit großer Freude; weil ich da allerhand zu pflanzen gedenke; überhaupt
+                           müßen Sie mit allen den Ihrigen notwendig künftigen Früling oder spätestens
+                           Sommers wieder nach Eppishausen kommen, um zu sehen, wie ich alles</p>
+                        
+                        <p>
+                           hier viel mehr wandelbar gemacht habe, als es war und sich mit mir dieses schönen
+                           Winkels der Erde zu freuen. Ich meines Ortes kenne nichts beseligenderes als sich
+                           in Gesellschaft guter Menschen zu freuen. Leben Sie wol u. vergessen Sie nicht
+                           ganz, in Ihrer geräuschvollen Stadt
+                           Ihres
+                           gehorsamen Dieners u. Freundes
+                           Joseph v Laßberg
+                           NS. Wenn Ihr Herr Sohn, dem ich mich vielmals empfele den Jargang 1820 von Akkermanns
+                           Repertory auf kurze Zeit mißen kann; so würde er wie ich glaube durch Uebersendung
+                           deßelben unserer guten Fürstin viel Vergnügen machen. Man dürfte es nur dem
+                           wochentlichen Arboner Boten unter meiner Addreße mitgeben. Vale!
+                           Eppishaus an Liechtmeße. 1821. NB. Heute schien die Sonne dem
+                           Priester auf den Altar; wir Jäger sagen, daß dann der Bär noch
+                           auf 40 Tage in seine Höle zurükkehrt; also späten Früling werden
+                           wir heuer bekommen.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

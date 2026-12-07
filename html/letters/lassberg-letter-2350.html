@@ -1,0 +1,362 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Albert Lucian Constans Schott an Joseph von Laßberg (25.07.1842).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11473 (HS00894024)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2761</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stuttgart, 25 Juli 1842.
+                           <br>Hochwolgeborener Herr Baron!
+                           <br>Ich bin von Ihrer gastlichen Pforte weg mit
+                           <br>außerordentlicher Schnelle d. h. in 1 ½ Stunden nach Fridrichshafen ge-
+                           <br>langt, da ich dem Knecht wegen seines langen Zögerns Vorwürfe
+                           <br>gemacht und mit dem Verfehlen des Eilwagens gedroht hatte. Aber auch
+                           <br>das Dampfboot zögerte und so blieb mir Zeit genug dem geliebten See
+                           <br>ein umständliches, andächtiges Lebewohl zu sagen. Ich habe ihn nicht mehr
+                           <br>in heitrer Ruhe gesehen, stürmisch brandete sein Wasser in langen Well-
+                           <br>en an die Mauern des alten Klostergartens von Hofen und die Nebel,
+                           <br>die selbst den Fuß des Gebirges bei Bregenz verhüllten, spiegelten mir
+                           <br>das Bild des Meeres vor. Indessen hat sich das Bild einer sanften, spiegel-
+                           <br>glatten Bläue viel zu tief in mein Gedächtnis geprägt, als daß diese
+                           <br>letzte Erinnerung überwiegen sollte und alle Gedanken an den unver-
+                           <br>gleichlichen Aufenthalt, den Ihre Güte mir verschafft hat, sind heitrer Art.
+                           <br>Nehmen Sie meinen aufrichtigen Dank dafür und die Versicherung
+                           <br>daß ich ganz zufrieden bin, wenn meine Anwesenheit unter Ihrem Dach
+                           <br>Ihnen nur zum zehnten Theil so viel Freude gemacht hat, als mir.
+                           <br>Hier habe ich nun Gott sei Dank Alles im besten Wohlsein ge-
+                           <br>troffen: meine Frau nach guter deutscher Weise erfreut, daß sie nicht
+                           <br>mehr Witwe und daß sie gleichsam der Welt wieder gegeben ist, mei-
+                           <br>ne Kinder fröhlich gediehen und froh, daß der Vater verspricht, er
+                           <br>wolle nun nicht wieder fortgehn; das Kleinste in seinem Bettchen vor
+                           <br>Lust krähend und mit dem fremdgewordenen Gesichte schon wieder
+                           <br>vertraut geworden.
+                           <br>Minder angenehm will sich die nächste Zukunft darstellen, da unmittel-
+                           <br>bar in den Wiederanfang der unerbittlichen Schulpflichten das zerstörende
+                           <br>den Musen und Grazien feindliche Geschäft des Auszugs fällt. Ich darf
+                           <br>beinah hoffen, daß die werthen westfälisch-meersburgischen Gäste die klein-
+                           <br>Nachschrift Abends ½ 6 Uhr
+                           <br>Eben kömt Reuchlin um dich an, er hat meinen Brief nicht mehr bekommen,
+                           <br>hätte aber doch auf keinen Fall am Sontag weggehen können; er bedauert
+                           <br>aufrichtig daß ihm und Frl. Kläre die Freude genommen wird, seine Freundin
+                           <br>wieder zu sehen; doch wird er wo möglich am Fuße des Lichtensteins Notiz davon geht
+                           zunächst bei Tübingen
+                           <br>vorbei u. die Reig hin-
+                           <br>auf den Begleiter machen.</p>
+                        
+                        <p>
+                           <br>Gartenwohnung in der Königsstraße, die uns seit einem Jahre beherbergt,
+                           <br>noch unbeeinträchtigt werden keñen lernen, deñ bei diesen städtischen
+                           <br>Umzügen hängt im̃er so eins am andern und in der Regel küm̃ert sich
+                           <br>der Ausziehende so wenig um den Nachfolger, daß man nur schwer zu
+                           <br>seinem Rechte gelangt u. in der Regel erst 8-14 Tage nach dem anbe=
+                           <br>raumten Ziel an den Anfang des leidigen Geschäftes denken darf. Wie
+                           <br>glücklich muß man doch unter solchen Constellationen diejenigen prei-
+                           <br>sen, die gleich Ihnen Jahr aus Jahr ein in weiten Räumen für sich
+                           <br>und noch für zahlreiche Gäste Raum haben; es läßt sich schwer beschreiben
+                           <br>wie uns in den hiesigen Verhältnissen eine der schönsten Freuden, die der
+                           <br>Gastfreundschaft erschwert, meist sogar verboten ist.
+                           <br>Den Brief an Reuchlin habe ich auf der Post, auf der ich Tübingen zu=
+                           <br>nächst war, abgegeben, so daß derselbe jetzt in seinen Händen sein wird. Ich
+                           <br>bitte den Damen, falls Gegenwärtiges sie noch trifft, zu sagen daß Reuch-
+                           <br>lin meinem Auftrag ohne Zweifel nachkom̃t, deñ ein Brief von ihm, ge=
+                           <br>schrieben eh er den meinen erhalten hatte, kündete mir auf heute seinen
+                           <br>Besuch an u. nun ist die festgesetzte Stunde längst verstrichen, so daß ich
+                           <br>vermuthen muß, er habe die Bestellung noch vor seiner Abreise bekom̃en
+                           <br>und den beabsichtigten Ausflug hieher deswegen verschoben.
+                           <br>Von den Grüßen, die Sie mir nach Belieben an Bekañte auszutheilen
+                           <br>erlaubt haben, sind bis jetzt nur die an Pfeiffer bestellt. Er ist gestern bei
+                           <br>mir gewesen mit einem gewissen Hrn. Roth, einem ganz jungen Mañ,
+                           <br>Lehrer in Frankfurt. Pf's Gesicht war verklärt wie im̃er weñ er einen
+                           <br>neuen altdeutschen Kämpen oder auch nur einen Plan, eine Entdeckung
+                           <br>auf diesem Gebiete vorbringt, deñ Roth wird demnächst den Schwanritt=
+                           <br>er herausgeben, reist gegenwärtig für eine Ausgabe des kleinen Ro=
+                           <br>sengartens und ist überhaupt ein eifriger Parteigänger.
+                           <br>Das Urkundenbuch für Stälin habe ich nebst der Anfrage die Sie mir
+                           <br>im Büchersaal in die Feder sprachen, sogleich nach meiner Ankunft selbst
+                           <br>abgegeben, es liegt nun iñerhalb der sichern Wände von Stälins Arbeits=
+                           <br>zim̃er, des Herrn wartend, der durch die Krankheit seiner Mutter seit</p>
+                        
+                        <p>
+                           <br>längerer Zeit von hier ferne gehalten wird; ich habe es dem Diener
+                           <br>aufs Gewissen gebunden. Freund Kausler weilt noch im̄er hier, weil der
+                           <br>schleppende Geschäftsgang an dem unsre Schreiber so herzin̄ige Freude hab=
+                           <br>en seine Sendung nach München wo er Urkunden für die wirtembg.
+                           <br>Geschichte einsehen soll, noch im̄er nicht zu Stande gebracht hat.
+                           <br>Die westfälischen Volkslieder die ich aus dem Mund Ihrer Fräulein
+                           <br>Schwägerin für Uhland niedergeschrieben habe, sind zum Theil schon in
+                           <br>Tübingen; ich höre nun aber daß der Meister vor 8 Tagen auf einer
+                           <br>Reise nach Schweden hier durchgekom̄en ist.
+                           <br>Das Gerücht als sei ich an Menzels Stelle zum Herausgeber des
+                           <br>Literaturblattes ernan̄t, ist, wie ich nun weiß, auch in Nebensachen die
+                           <br>reinste Erfindung, indem Menzel gar nicht ans Abtreten denkt, so sehr
+                           <br>auch das junge Deutschland seit langer Zeit durch allerlei Künste be=
+                           <br>müht ist, sich dieser einflußreichen Stelle zu bemächtigen. Wollen Sie
+                           <br>mir dessen ungeachtet das Zutrauen hinsichtlich Ihres Ötingers schenk=
+                           <br>en, so werde ich demselben rasch entsprechen kön̄en, da ich beim Lite
+                           <br>raturblatt einen Theil des Referats für altdeutsche Sachen habe.
+                           <br>Über meine Deutschen Colonien sind mir schon einige theils b[e=]
+                           <br>lehrende, theils lobende Anzeigen zugekom̄en: im deutschen Boten au[s]
+                           <br>der Schweiz, in der Allg. Lit. Z. von Halle (vom Celticus Diefenbach)
+                           <br>in Menzels Literaturblatt, in den gel. Anzeigen der bayer. Akademie,
+                           <br>letztre da sie von Schmeller und von ihm mit einem sehr freundlichen
+                           <br>Schreiben begleitet ist, natürlich die willkom̄enste. Seine Cimbern arbeiten
+                           <br>auf seine Anregung jetzt an einem Wörterbuch ihrer Sprache. Er klagt
+                           <br>über vornehme Gleichgültigkeit gegen seine Bemühungen, was nieder=
+                           <br>schlagend auf ihn zu wirken scheint. Um so mehr freut mich die aufrichtige
+                           <br>Anerken̄ung die ich ihm hier u. sonst laut gezollt habe u. die doch seiner
+                           <br>Sache einiges nützen kan̄.
+                           <br>Nun ist die Abendstunde herangekom̄en, wo ich an der Post vorbei in
+                           <br>meinen lieben Garten gehe. Ich sehe die freundliche Hausfrau der Meers=
+                           <br>burg mit Hut u. Blum̄entopf das Gleiche thun u. bitte um eine freund=
+                           <br>liche Nen̄ung meines Namens. Den guten Kindern meine besten Grüße.
+                           <br>Gehaben Sie sich wol u. bleiben Sie stäts gewogen
+                           <br>Ihrem ganz ergebenen Albert Schott</p>
+                        
+                        <p>
+                           <br>Seiner Hochwolgeboren
+                           <br>Freiherrn von Laßberg
+                           <br>zu
+                           <br>Meersburg
+                           <br>am Bodensee
+                           <br>fr.
+                           <br>Nachschrift Abends 1/2 6 Uhr</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stuttgart, 25 Juli 1842.
+                           Hochwolgeborener Herr Baron!
+                           Ich bin von Ihrer gastlichen Pforte weg mit
+                           außerordentlicher Schnelle d. h. in 1 ½ Stunden nach Fridrichshafen ge-
+                           langt, da ich dem Knecht wegen seines langen Zögerns Vorwürfe
+                           gemacht und mit dem Verfehlen des Eilwagens gedroht hatte. Aber auch
+                           das Dampfboot zögerte und so blieb mir Zeit genug dem geliebten See
+                           ein umständliches, andächtiges Lebewohl zu sagen. Ich habe ihn nicht mehr
+                           in heitrer Ruhe gesehen, stürmisch brandete sein Wasser in langen Well-
+                           en an die Mauern des alten Klostergartens von Hofen und die Nebel,
+                           die selbst den Fuß des Gebirges bei Bregenz verhüllten, spiegelten mir
+                           das Bild des Meeres vor. Indessen hat sich das Bild einer sanften, spiegel-
+                           glatten Bläue viel zu tief in mein Gedächtnis geprägt, als daß diese
+                           letzte Erinnerung überwiegen sollte und alle Gedanken an den unver-
+                           gleichlichen Aufenthalt, den Ihre Güte mir verschafft hat, sind heitrer Art.
+                           Nehmen Sie meinen aufrichtigen Dank dafür und die Versicherung
+                           daß ich ganz zufrieden bin, wenn meine Anwesenheit unter Ihrem Dach
+                           Ihnen nur zum zehnten Theil so viel Freude gemacht hat, als mir.
+                           Hier habe ich nun Gott sei Dank Alles im besten Wohlsein ge-
+                           troffen: meine Frau nach guter deutscher Weise erfreut, daß sie nicht
+                           mehr Witwe und daß sie gleichsam der Welt wieder gegeben ist, mei-
+                           ne Kinder fröhlich gediehen und froh, daß der Vater verspricht, er
+                           wolle nun nicht wieder fortgehn; das Kleinste in seinem Bettchen vor
+                           Lust krähend und mit dem fremdgewordenen Gesichte schon wieder
+                           vertraut geworden.
+                           Minder angenehm will sich die nächste Zukunft darstellen, da unmittel-
+                           bar in den Wiederanfang der unerbittlichen Schulpflichten das zerstörende
+                           den Musen und Grazien feindliche Geschäft des Auszugs fällt. Ich darf
+                           beinah hoffen, daß die werthen westfälisch-meersburgischen Gäste die klein-
+                           Nachschrift Abends ½ 6 Uhr
+                           Eben kömt Reuchlin um dich an, er hat meinen Brief nicht mehr bekommen,
+                           hätte aber doch auf keinen Fall am Sontag weggehen können; er bedauert
+                           aufrichtig daß ihm und Frl. Kläre die Freude genommen wird, seine Freundin
+                           wieder zu sehen; doch wird er wo möglich am Fuße des Lichtensteins Notiz davon geht
+                           zunächst bei Tübingen
+                           vorbei u. die Reig hin-
+                           auf den Begleiter machen.</p>
+                        
+                        <p>
+                           Gartenwohnung in der Königsstraße, die uns seit einem Jahre beherbergt,
+                           noch unbeeinträchtigt werden keñen lernen, deñ bei diesen städtischen
+                           Umzügen hängt im̃er so eins am andern und in der Regel küm̃ert sich
+                           der Ausziehende so wenig um den Nachfolger, daß man nur schwer zu
+                           seinem Rechte gelangt u. in der Regel erst 8-14 Tage nach dem anbe=
+                           raumten Ziel an den Anfang des leidigen Geschäftes denken darf. Wie
+                           glücklich muß man doch unter solchen Constellationen diejenigen prei-
+                           sen, die gleich Ihnen Jahr aus Jahr ein in weiten Räumen für sich
+                           und noch für zahlreiche Gäste Raum haben; es läßt sich schwer beschreiben
+                           wie uns in den hiesigen Verhältnissen eine der schönsten Freuden, die der
+                           Gastfreundschaft erschwert, meist sogar verboten ist.
+                           Den Brief an Reuchlin habe ich auf der Post, auf der ich Tübingen zu=
+                           nächst war, abgegeben, so daß derselbe jetzt in seinen Händen sein wird. Ich
+                           bitte den Damen, falls Gegenwärtiges sie noch trifft, zu sagen daß Reuch-
+                           lin meinem Auftrag ohne Zweifel nachkom̃t, deñ ein Brief von ihm, ge=
+                           schrieben eh er den meinen erhalten hatte, kündete mir auf heute seinen
+                           Besuch an u. nun ist die festgesetzte Stunde längst verstrichen, so daß ich
+                           vermuthen muß, er habe die Bestellung noch vor seiner Abreise bekom̃en
+                           und den beabsichtigten Ausflug hieher deswegen verschoben.
+                           Von den Grüßen, die Sie mir nach Belieben an Bekañte auszutheilen
+                           erlaubt haben, sind bis jetzt nur die an Pfeiffer bestellt. Er ist gestern bei
+                           mir gewesen mit einem gewissen Hrn. Roth, einem ganz jungen Mañ,
+                           Lehrer in Frankfurt. Pf's Gesicht war verklärt wie im̃er weñ er einen
+                           neuen altdeutschen Kämpen oder auch nur einen Plan, eine Entdeckung
+                           auf diesem Gebiete vorbringt, deñ Roth wird demnächst den Schwanritt=
+                           er herausgeben, reist gegenwärtig für eine Ausgabe des kleinen Ro=
+                           sengartens und ist überhaupt ein eifriger Parteigänger.
+                           Das Urkundenbuch für Stälin habe ich nebst der Anfrage die Sie mir
+                           im Büchersaal in die Feder sprachen, sogleich nach meiner Ankunft selbst
+                           abgegeben, es liegt nun iñerhalb der sichern Wände von Stälins Arbeits=
+                           zim̃er, des Herrn wartend, der durch die Krankheit seiner Mutter seit</p>
+                        
+                        <p>
+                           längerer Zeit von hier ferne gehalten wird; ich habe es dem Diener
+                           aufs Gewissen gebunden. Freund Kausler weilt noch im̄er hier, weil der
+                           schleppende Geschäftsgang an dem unsre Schreiber so herzin̄ige Freude hab=
+                           en seine Sendung nach München wo er Urkunden für die wirtembg.
+                           Geschichte einsehen soll, noch im̄er nicht zu Stande gebracht hat.
+                           Die westfälischen Volkslieder die ich aus dem Mund Ihrer Fräulein
+                           Schwägerin für Uhland niedergeschrieben habe, sind zum Theil schon in
+                           Tübingen; ich höre nun aber daß der Meister vor 8 Tagen auf einer
+                           Reise nach Schweden hier durchgekom̄en ist.
+                           Das Gerücht als sei ich an Menzels Stelle zum Herausgeber des
+                           Literaturblattes ernan̄t, ist, wie ich nun weiß, auch in Nebensachen die
+                           reinste Erfindung, indem Menzel gar nicht ans Abtreten denkt, so sehr
+                           auch das junge Deutschland seit langer Zeit durch allerlei Künste be=
+                           müht ist, sich dieser einflußreichen Stelle zu bemächtigen. Wollen Sie
+                           mir dessen ungeachtet das Zutrauen hinsichtlich Ihres Ötingers schenk=
+                           en, so werde ich demselben rasch entsprechen kön̄en, da ich beim Lite
+                           raturblatt einen Theil des Referats für altdeutsche Sachen habe.
+                           Über meine Deutschen Colonien sind mir schon einige theils b[e=]
+                           lehrende, theils lobende Anzeigen zugekom̄en: im deutschen Boten au[s]
+                           der Schweiz, in der Allg. Lit. Z. von Halle (vom Celticus Diefenbach)
+                           in Menzels Literaturblatt, in den gel. Anzeigen der bayer. Akademie,
+                           letztre da sie von Schmeller und von ihm mit einem sehr freundlichen
+                           Schreiben begleitet ist, natürlich die willkom̄enste. Seine Cimbern arbeiten
+                           auf seine Anregung jetzt an einem Wörterbuch ihrer Sprache. Er klagt
+                           über vornehme Gleichgültigkeit gegen seine Bemühungen, was nieder=
+                           schlagend auf ihn zu wirken scheint. Um so mehr freut mich die aufrichtige
+                           Anerken̄ung die ich ihm hier u. sonst laut gezollt habe u. die doch seiner
+                           Sache einiges nützen kan̄.
+                           Nun ist die Abendstunde herangekom̄en, wo ich an der Post vorbei in
+                           meinen lieben Garten gehe. Ich sehe die freundliche Hausfrau der Meers=
+                           burg mit Hut u. Blum̄entopf das Gleiche thun u. bitte um eine freund=
+                           liche Nen̄ung meines Namens. Den guten Kindern meine besten Grüße.
+                           Gehaben Sie sich wol u. bleiben Sie stäts gewogen
+                           Ihrem ganz ergebenen Albert Schott</p>
+                        
+                        <p>
+                           Seiner Hochwolgeboren
+                           Freiherrn von Laßberg
+                           zu
+                           Meersburg
+                           am Bodensee
+                           fr.
+                           Nachschrift Abends 1/2 6 Uhr</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

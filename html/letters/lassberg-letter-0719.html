@@ -1,0 +1,244 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (07.05.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>212</p>
+                        <p><strong>Registernummer (Harris): </strong>386</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>212.
+                           <br>1821. 7tn May.
+                           <br>Freyherr. von. Laßberg
+                           <br>Euer Exzellenz
+                           <br>Soll ich das Fraulein von Seethal empfelen, welche
+                           <br>mehrere Jare hindurch bei meiner verehrungswürdigen Nachbarin, der verstorbenen
+                           <br>Frau Oberstin von Muralt zu bettlishausen im Hause war, und sich nach den einstimmigen
+                           <br>Zeugnißen aller Freunde u. Bekannten dieser liebenswürdigen dame, viele
+                           <br>und große Verdienste um dieselbe erworben hat. Ich weiß nicht warum die
+                           <br>gute Fraulein v. Sethal sich einbildet, daß meine Empfelung ihr bei Euerer
+                           <br>Exzellenz nüzlich sein könnte; ich habe sie versichert, daß ich kaum dem Namen
+                           <br>nach Hochdenselben bekannt zu sein, ds. Glük habe: allein ich kann einem so
+                           <br>achtungswürdigen Frauenzimmer, selbst auf Gefar in den Augen Euerer
+                           <br>Exzellenz zudringlich zu erscheinen, die Erfüllung eines durch unverdientes
+                           <br>Schiksal abgenoetigden Wunsches nicht versagen u. hoffe zu der bekannten</p>
+                        
+                        <p>
+                           <br>Menschenfreundlichkeit Euerer Exzellenz! daß Dieselben mir dieses Emfelungsschreiben
+                           <br>zu gute halten werden. Frln. v. Seethal wünscht wieder in eine kleine u. stille
+                           <br>Famille auf dem Lande aufgenommen zu werden, um einer nicht allzu ausgedehnten
+                           <br>Hauswirtschaft vorzustehen: können Euere Exzellenz ihr hiezu beförderlich sein; so
+                           <br>darf ich als Mann v. Ehre versichern, dß Ihre Protection keiner Unwürdigen
+                           <br>zu Teil wird.
+                           <br>Seit einem Jare als ich die Ehre hatte Euerer Exzellenz den Ersten
+                           <br>Band meines Liedersaales zu übermachen, habe ich meine Handschrift ds
+                           <br>Nibelungen Liedes herausgegeben, u. an einem weiteren Bande ds Liedersaales,
+                           <br>ist diesen Winter gegen der Hälfte gedrukt worden. Zu dem Nibelg. Liede
+                           <br>bin ich noch die Vorrede schuldig, welche ich den ganzen Winter hindurch an der
+                           <br>Gicht u. vorzüglich am rechten Arm leidend, nicht vollenden konnte, was nun aber
+                           <br>demnächst geschehen wird. Da Euere Exzellenz meinen ersten Beitrag zur
+                           <br>zur teutschen Literatur ds Mittelalters so gütig und nachsichts voll aufgenommen,
+                           <br>so werde ich dadurch ermutigt, mir die Freiheit nehmen, Ihnen auch die Fortsezung
+                           <br>so wie sie vollendet werden zu übermachen.
+                           <br>Was Euere Exzellenz die Güte hatten, mir hinsichtlich ds
+                           <br>Apologendichters Ulrich Boner zu schreiben, ist one Zweifel höchst wichtig für
+                           <br>die Sammler biographischer Nachrichten der alten teutschen Dichter: allein,
+                           <br>das angebliche Alter der von Bodmer angefürten zürcher Handschrift dieser
+                           <br>Fabeln, scheint der Mitte ds XIV Jarhunderts in welcher, nach Euerer Exzellenz
+                           <br>Angabe Ulrich Boner noch gelebt haben soll, offenbar entgegen zu stehen,</p>
+                        
+                        <p>
+                           <br>und die Sprache dieser Gedichte, gehört wol one Zweifel dem XIII J: H: an, so
+                           <br>wie man auch den Ritter v. Ringgenberg allgemein für einen Sänger dieses
+                           <br>leztgenannten ZeitRaumes hält. dies scheint mir nicht aus zu schließen, dß der
+                           <br>Fabeldichter ein berner gewesen u. Ulrich Boner geheißen haben mag.
+                           <br>Ich habe auch einen alten dichter, u. ehmaligen bewoner von Eppishausen ent-
+                           <br>dekt! Es ist Conrad v. Helmsdorf, welchen Goldast in Paraeneticis anfürrt; er
+                           <br>schrieb ungefär um die Mitte ds XIII. J. H. eine Biblia abbreviata oder Reimbibel
+                           <br>Eine Handschrift habe ich noch nicht auftreiben können; aber sicher stekt noch irgendwo
+                           <br>in einem schweizerischen Kloster eine solche. Vielleicht war er der Continuator von
+                           <br>Rudolph v. Emps. Genehmigen Euer Exzellenz den Ausdruk der voll=
+                           <br>kommensten Verehrung mit welcher ich die Ehre habe zu verharren
+                           <br>Euerer Exzellenz!
+                           <br>Eppishaus am 7 t May 1821.
+                           <br>ganzgehorsamster diener
+                           <br>Joseph v. Laßberg Freiherr</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           212.
+                           1821. 7tn May.
+                           Freyherr. von. Laßberg
+                           Euer Exzellenz
+                           Soll ich das Fraulein von Seethal empfelen, welche
+                           mehrere Jare hindurch bei meiner verehrungswürdigen Nachbarin, der verstorbenen
+                           Frau Oberstin von Muralt zu bettlishausen im Hause war, und sich nach den einstimmigen
+                           Zeugnißen aller Freunde u. Bekannten dieser liebenswürdigen dame, viele
+                           und große Verdienste um dieselbe erworben hat. Ich weiß nicht warum die
+                           gute Fraulein v. Sethal sich einbildet, daß meine Empfelung ihr bei Euerer
+                           Exzellenz nüzlich sein könnte; ich habe sie versichert, daß ich kaum dem Namen
+                           nach Hochdenselben bekannt zu sein, ds. Glük habe: allein ich kann einem so
+                           achtungswürdigen Frauenzimmer, selbst auf Gefar in den Augen Euerer
+                           Exzellenz zudringlich zu erscheinen, die Erfüllung eines durch unverdientes
+                           Schiksal abgenoetigden Wunsches nicht versagen u. hoffe zu der bekannten</p>
+                        
+                        <p>
+                           Menschenfreundlichkeit Euerer Exzellenz! daß Dieselben mir dieses Emfelungsschreiben
+                           zu gute halten werden. Frln. v. Seethal wünscht wieder in eine kleine u. stille
+                           Famille auf dem Lande aufgenommen zu werden, um einer nicht allzu ausgedehnten
+                           Hauswirtschaft vorzustehen: können Euere Exzellenz ihr hiezu beförderlich sein; so
+                           darf ich als Mann v. Ehre versichern, dß Ihre Protection keiner Unwürdigen
+                           zu Teil wird.
+                           Seit einem Jare als ich die Ehre hatte Euerer Exzellenz den Ersten
+                           Band meines Liedersaales zu übermachen, habe ich meine Handschrift ds
+                           Nibelungen Liedes herausgegeben, u. an einem weiteren Bande ds Liedersaales,
+                           ist diesen Winter gegen der Hälfte gedrukt worden. Zu dem Nibelg. Liede
+                           bin ich noch die Vorrede schuldig, welche ich den ganzen Winter hindurch an der
+                           Gicht u. vorzüglich am rechten Arm leidend, nicht vollenden konnte, was nun aber
+                           demnächst geschehen wird. Da Euere Exzellenz meinen ersten Beitrag zur
+                           zur teutschen Literatur ds Mittelalters so gütig und nachsichts voll aufgenommen,
+                           so werde ich dadurch ermutigt, mir die Freiheit nehmen, Ihnen auch die Fortsezung
+                           so wie sie vollendet werden zu übermachen.
+                           Was Euere Exzellenz die Güte hatten, mir hinsichtlich ds
+                           Apologendichters Ulrich Boner zu schreiben, ist one Zweifel höchst wichtig für
+                           die Sammler biographischer Nachrichten der alten teutschen Dichter: allein,
+                           das angebliche Alter der von Bodmer angefürten zürcher Handschrift dieser
+                           Fabeln, scheint der Mitte ds XIV Jarhunderts in welcher, nach Euerer Exzellenz
+                           Angabe Ulrich Boner noch gelebt haben soll, offenbar entgegen zu stehen,</p>
+                        
+                        <p>
+                           und die Sprache dieser Gedichte, gehört wol one Zweifel dem XIII J: H: an, so
+                           wie man auch den Ritter v. Ringgenberg allgemein für einen Sänger dieses
+                           leztgenannten ZeitRaumes hält. dies scheint mir nicht aus zu schließen, dß der
+                           Fabeldichter ein berner gewesen u. Ulrich Boner geheißen haben mag.
+                           Ich habe auch einen alten dichter, u. ehmaligen bewoner von Eppishausen ent-
+                           dekt! Es ist Conrad v. Helmsdorf, welchen Goldast in Paraeneticis anfürrt; er
+                           schrieb ungefär um die Mitte ds XIII. J. H. eine Biblia abbreviata oder Reimbibel
+                           Eine Handschrift habe ich noch nicht auftreiben können; aber sicher stekt noch irgendwo
+                           in einem schweizerischen Kloster eine solche. Vielleicht war er der Continuator von
+                           Rudolph v. Emps. Genehmigen Euer Exzellenz den Ausdruk der voll=
+                           kommensten Verehrung mit welcher ich die Ehre habe zu verharren
+                           Euerer Exzellenz!
+                           Eppishaus am 7 t May 1821.
+                           ganzgehorsamster diener
+                           Joseph v. Laßberg Freiherr</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

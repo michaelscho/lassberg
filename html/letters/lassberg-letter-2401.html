@@ -1,0 +1,258 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an August Ludwig Reyscher (07.02.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.fol.767,XII,1 ; Cod.hist.fol.767,XIII</p>
+                        <p><strong>Registernummer (Laßberg): </strong>13</p>
+                        <p><strong>Registernummer (Harris): </strong>1207</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>13.
+                           <br>Cod. hist. fol. 767 / XIII, 1
+                           <br>7. fb. 43.
+                           <br>Vererter Herr und Freund!
+                           <br>Mit dem verbindlichsten danke für die gütige mitteilung, sende ich hier das 1.te heft
+                           des
+                           <br>VII. bandes der Zeitschrift für Deutsches Recht etc. zurük. ich mochte wol, da ich
+                           von meinem
+                           <br>briefe an Sie keine abschrift behalten habe, wenn dies heft auch einzeln zu kaufen
+                           waere, ein exemplar
+                           <br>desselben bekommen und würde Inen verbunden sein, wenn Sie mir ein solches ver-
+                           <br>schaffen koennten.
+                           <br>Hier folgt auch nach Irem wunsche das alte Habsburgische Urbar, das ich erst
+                           <br>vorige woche, von einer reise, welche es ins ausland gemacht hatte, zurukerhalten
+                           habe;
+                           <br>sonst haetten Sie es umgehend nach empfang Ires schreibens vom 11. Jan. l. Js erhalten.
+                           <br>Die handschrift ist historisch wichtig und da herr Rektor Aebi in Arau in dem
+                           <br>beiliegenden Programme aeussert, daß er sich vorgenommen, das ganze herzustellen,
+                           <br>d. i. herauszugeben, so würde ich im dieselbe mit vergnügen zum gebrauche
+                           <br>überlassen haben; allein seit 2 iaren ließ er nichts mer hierüber verlauten.
+                           <br>Alte urbarien hat auch der St. Florianer Chorherr Chmel /: vorsteher des kaiserl:
+                           <br>familienarchives zu Wien :/ in seinem Oesterreich: geschichtsforscher abdruken
+                           <br>lassen. Mein Exemplar soll einmal dem archive zu Zürich angehoert haben, und
+                           <br>hat, wie zu sehen, schon den zweiten band; denn, da die Schweizer /: 1415. :/ sich,
+                           <br>nach eroberung des Steins zu Baden, in die blaetter desselben teilten, fielen wol
+                           <br>die übrigen blaetter, one haft, ausein ander. wie es in die haende des zu Stokach
+                           <br>1</p>
+                        
+                        <p>
+                           <br>verstorbenen H. Hofrat von Tcheppe gekommen, blieb mir unbekannt; ich
+                           <br>kaufte es von seinen erben, die mir hierüber keine auskunft geben konnten.
+                           <br>Was soll ich Inen, vererter Herr und Freund! über den großen, vielleicht unersezlichen
+                           <br>verlurst sagen, der Sie betroffen hat?! auch ich habe dergleichen vor beinahe dreißig
+                           iaren erfaren,
+                           <br>die mutter ienes Friz, den Sie kannten, wartete in waerend er 18 13/14 am Nervenfieber
+                           lag, und starb
+                           <br>an derselben krankheit gerade als das neunzehende iar unserer ehe sich schloß. Sie
+                           denken wol, daß ich
+                           <br>dasselbe empfand, was Sie, und daß ich daher auch einen maßstab für Iren schmerz habe,
+                           dessen
+                           <br>tiefe ich schon daraus ermeße, daß Sie nicht viel worte davon machen. Der liebe Gott,
+                           der mir
+                           <br>dies leiden auferlegte, gab mir auch die Kraft es zu tragen, und erst nach zwanzig
+                           iaren meines
+                           <br>wittwer standes konnte ich mich entschließen wieder zu heuraten. ich neme eben so
+                           aufrichtigen
+                           <br>als herzlichen anteil, an Irem verlurste und wünsche, daß der lenker aller menschlichen
+                           schiksale
+                           <br>Inen, zuerst ruhe und überwindung des schmerzes, und dann neuen lebensmut gewaeren
+                           moege.
+                           <br>Da ich veraenderung der luft und anschauung schoener gegenden, durch selbsterfarung
+                           als eine wirksame
+                           <br>arznei für verwundete herzen, kennen gelernt habe; so lade ich Sie ein, in den Osterferien
+                           Ire
+                           <br>kinder zu uns zu bringen; sie sollen dann mit den unseren froelich sein, und erfaren,
+                           daß Schwaben=
+                           <br>herzen am bodensee und am Nekar gleich warm schlagen. Meine frau grüßet Sie mit mir
+                           und
+                           <br>wir bitten auch unsern lieben Uhland und seine frau aufs herzlichste von uns zu grüßen.
+                           <br>Meersburg am 7.) Hornungs. 1843. Ir
+                           <br>verbundener freund und diener
+                           <br>Joseph von Laßberg.
+                           <br>Ich neme mir die freiheit Inen auch ein büchlein an H. Prof Tafel=Tafel beizuschließen.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           13.
+                           Cod. hist. fol. 767 / XIII, 1
+                           7. fb. 43.
+                           Vererter Herr und Freund!
+                           Mit dem verbindlichsten danke für die gütige mitteilung, sende ich hier das 1.te heft
+                           des
+                           VII. bandes der Zeitschrift für Deutsches Recht etc. zurük. ich mochte wol, da ich
+                           von meinem
+                           briefe an Sie keine abschrift behalten habe, wenn dies heft auch einzeln zu kaufen
+                           waere, ein exemplar
+                           desselben bekommen und würde Inen verbunden sein, wenn Sie mir ein solches ver-
+                           schaffen koennten.
+                           Hier folgt auch nach Irem wunsche das alte Habsburgische Urbar, das ich erst
+                           vorige woche, von einer reise, welche es ins ausland gemacht hatte, zurukerhalten
+                           habe;
+                           sonst haetten Sie es umgehend nach empfang Ires schreibens vom 11. Jan. l. Js erhalten.
+                           Die handschrift ist historisch wichtig und da herr Rektor Aebi in Arau in dem
+                           beiliegenden Programme aeussert, daß er sich vorgenommen, das ganze herzustellen,
+                           d. i. herauszugeben, so würde ich im dieselbe mit vergnügen zum gebrauche
+                           überlassen haben; allein seit 2 iaren ließ er nichts mer hierüber verlauten.
+                           Alte urbarien hat auch der St. Florianer Chorherr Chmel /: vorsteher des kaiserl:
+                           familienarchives zu Wien :/ in seinem Oesterreich: geschichtsforscher abdruken
+                           lassen. Mein Exemplar soll einmal dem archive zu Zürich angehoert haben, und
+                           hat, wie zu sehen, schon den zweiten band; denn, da die Schweizer /: 1415. :/ sich,
+                           nach eroberung des Steins zu Baden, in die blaetter desselben teilten, fielen wol
+                           die übrigen blaetter, one haft, ausein ander. wie es in die haende des zu Stokach
+                           1</p>
+                        
+                        <p>
+                           verstorbenen H. Hofrat von Tcheppe gekommen, blieb mir unbekannt; ich
+                           kaufte es von seinen erben, die mir hierüber keine auskunft geben konnten.
+                           Was soll ich Inen, vererter Herr und Freund! über den großen, vielleicht unersezlichen
+                           verlurst sagen, der Sie betroffen hat?! auch ich habe dergleichen vor beinahe dreißig
+                           iaren erfaren,
+                           die mutter ienes Friz, den Sie kannten, wartete in waerend er 18 13/14 am Nervenfieber
+                           lag, und starb
+                           an derselben krankheit gerade als das neunzehende iar unserer ehe sich schloß. Sie
+                           denken wol, daß ich
+                           dasselbe empfand, was Sie, und daß ich daher auch einen maßstab für Iren schmerz habe,
+                           dessen
+                           tiefe ich schon daraus ermeße, daß Sie nicht viel worte davon machen. Der liebe Gott,
+                           der mir
+                           dies leiden auferlegte, gab mir auch die Kraft es zu tragen, und erst nach zwanzig
+                           iaren meines
+                           wittwer standes konnte ich mich entschließen wieder zu heuraten. ich neme eben so
+                           aufrichtigen
+                           als herzlichen anteil, an Irem verlurste und wünsche, daß der lenker aller menschlichen
+                           schiksale
+                           Inen, zuerst ruhe und überwindung des schmerzes, und dann neuen lebensmut gewaeren
+                           moege.
+                           Da ich veraenderung der luft und anschauung schoener gegenden, durch selbsterfarung
+                           als eine wirksame
+                           arznei für verwundete herzen, kennen gelernt habe; so lade ich Sie ein, in den Osterferien
+                           Ire
+                           kinder zu uns zu bringen; sie sollen dann mit den unseren froelich sein, und erfaren,
+                           daß Schwaben=
+                           herzen am bodensee und am Nekar gleich warm schlagen. Meine frau grüßet Sie mit mir
+                           und
+                           wir bitten auch unsern lieben Uhland und seine frau aufs herzlichste von uns zu grüßen.
+                           Meersburg am 7.) Hornungs. 1843. Ir
+                           verbundener freund und diener
+                           Joseph von Laßberg.
+                           Ich neme mir die freiheit Inen auch ein büchlein an H. Prof Tafel=Tafel beizuschließen.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

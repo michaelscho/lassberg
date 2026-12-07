@@ -1,0 +1,264 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Rudolf Wyss (16.08.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.106</p>
+                        <p><strong>Registernummer (Laßberg): </strong>159</p>
+                        <p><strong>Registernummer (Harris): </strong>477</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>159
+                           <br>Hochvererter Herr!
+                           <br>Wie soll ich Inen meinen Dank genug aus-
+                           <br>drüken, für die viele und große Güte u. Gefälligkeit, mit welcher Sie
+                           <br>fortwärend mir Beweise Ires schäzbaren Wolwollens geben!
+                           <br>Gewiß, jeder Anlaß dieselben zu erwiedern soll v. mir mit Freude ergriffen
+                           <br>werden! Das Schlimmste ist, daß meine Schuld gegen Sie sich immer
+                           <br>vergrössert und ich noch nicht aufhören kann Ire Güte für mich in Anspruch
+                           <br>zu nemen! Ich muß Sie verertester Herr Professor ersuchen dießmal mein
+                           <br>Zal- u. Sekel-Meister in Bern zu sein und da Sie mir in Irem lezten
+                           <br>Schreiben schon vorläuffig d. Erlaubniß hiezu erteilten; so bin ich so frei
+                           <br>Inen hier 108 Reichsgulden zu übermachen, aus welchen ich den Antiquar,
+                           <br>den Kupferstecher und d. Buchhändler, leztern für den Geschichtsforscher
+                           <br>und die Schweizr: Altertümer, zu befriedigen bitte.
+                           <br>Über die Arbeit des Hr. Burgdorfer hätte ich Einiges zu sagen: allein, da man
+                           <br>zu geschehenen u. nicht mer zu ändernden Sachen das Beste reden muß; so
+                           <br>will ich im gerne meine Kritik erlassen; um so mer, als sein Kupfer noch
+                           <br>immer mit Eren neben dem des ersten Bandes stehen darf. Gestern habe ich
+                           <br>meine dreissig Dichter, welche ich in dr Vorrede zum II Bande des Liedersaals
+                           <br>auftreten lasse, beendiget und den lezten Bogen in die Drukerei gesendet;</p>
+                        
+                        <p>
+                           <br>es ermangeln also nur noch die Abdrüke der Kupferplatte, um deren Besorgung
+                           <br>in der Zal von 600 Stüken ich Euer Wolgeboren anmit bitte; ich
+                           <br>wünschte, daß die 200 besten besonders gelegt würden. Recht ser werde ich
+                           <br>Ihnen für diesen neuen Freundschafts dienst verbunden sein.
+                           <br>Gerne möchte ich Inen zu den schweizerischen Altertümern einige Beiträge
+                           <br>liefern, wenn mir in meiner Umgebung irgend ein malerischer Gegenstand bekannt
+                           <br>wäre und ich in meiner Nachbarschaft einen geschikten Zeichner kennte. Ersteres
+                           <br>wäre noch eher aufzufinden als Lezterer. Z: B: die alte Burg zu Arbon; oder
+                           <br>jene zu Frauenfeld, offenbar die ältesten Baudenkmale unserer Gegend und
+                           <br>sicher spätestens aus dem karolingischen Zeitraume. Unter den Burgen des Rhein-
+                           <br>Tales sind manche von höchst malerischer Ansicht: allein, selbst in St. Gallen ist
+                           <br>meines Wissens kein tüchtiger Zeichner. In der dortigen Bibliotheke sind
+                           <br>in einigen Codicibus ser interessante Gemälde v. denen ich getreue Umrisse
+                           <br>besize; könnten Inen diese dienen, so würde ich mit Vergnügen einen Text dazu
+                           <br>machen. Ich glaube Inen schon ein mal gesagt zu haben, daß ich längst den
+                           <br>Gedanken mit mir herum trage, die Sänger Burgen der Schweiz mit einer
+                           <br>beschreibenden, historischen Begleitung, u. Hinzufügung der Wappen, heraus
+                           <br>zu geben: aber biß nun habe ich noch keinen Mann auffinden können der meinen
+                           <br>Forderungen in Artistischer Hinsicht hierin genügen könnte.
+                           <br>Ich habe vorigen Monat die Θανατοφόρια meiner verklärten, ewig beweinten Ge-
+                           <br>bieterin in Heiligenberg zum zweiten male begangen und hernach in der Um-
+                           <br>gegend mich ein wenig herumgetrieben; meine Bemühungen waren nicht
+                           <br>ganz Erfolglos u. ich habe meine Collectanien doch mit einigen histor: und
+                           <br>archaeologe Notizen bereichert: aber das alles können Sie freilich in Ire
+                           <br>schweizer: Altertümer nicht aufnemen. Ich sollte meinen daß es Inen an
+                           <br>Stof zu Fortsezung dieses begonnenen Werkes nicht mangeln wird, wenn man
+                           <br>einigen Aufwand dafür nicht scheuen will.
+                           <br>Emphelen Sie mich gelegenheitlich dem würdigen Herrn Schultheißen v. Mülinen,
+                           <br>dessen Rede bei Eröffnung der Tagsazung ich mit eben so viel Rürung als Trauer
+                           <br>gelesen habe, da sie mir eine eigentliche Abschiedsrede zu sein schien.
+                           <br>Unter Widerholung meines herzlichsten Dankes, habe ich die Ere mit
+                           <br>vollkommenster Hochachtung zu verharren
+                           <br>Euer Wolgeboren!
+                           <br>Eppishausen am 16 August. 1824.
+                           <br>gehorsamst verbundener Diener
+                           <br>J. v Laßberg.
+                           <br>Die alten kleinen bilder aus gebrannter Erde, welche Sie bei dem Antiquar Castell
+                           in
+                           <br>Constanz sahen, sind zum Teil noch da, aber nicht mehr zu kauffen, da der</p>
+                        
+                        <p>
+                           <br>Mann ein sogenanntes Kunst Cabinet errichtet hat, welches er für Geld
+                           <br>sehen läßt. Auch sind sie, so viel ich weiß, nicht in Graubündten, sondern
+                           <br>in Salzburg ausgegraben worden.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           159
+                           Hochvererter Herr!
+                           Wie soll ich Inen meinen Dank genug aus-
+                           drüken, für die viele und große Güte u. Gefälligkeit, mit welcher Sie
+                           fortwärend mir Beweise Ires schäzbaren Wolwollens geben!
+                           Gewiß, jeder Anlaß dieselben zu erwiedern soll v. mir mit Freude ergriffen
+                           werden! Das Schlimmste ist, daß meine Schuld gegen Sie sich immer
+                           vergrössert und ich noch nicht aufhören kann Ire Güte für mich in Anspruch
+                           zu nemen! Ich muß Sie verertester Herr Professor ersuchen dießmal mein
+                           Zal- u. Sekel-Meister in Bern zu sein und da Sie mir in Irem lezten
+                           Schreiben schon vorläuffig d. Erlaubniß hiezu erteilten; so bin ich so frei
+                           Inen hier 108 Reichsgulden zu übermachen, aus welchen ich den Antiquar,
+                           den Kupferstecher und d. Buchhändler, leztern für den Geschichtsforscher
+                           und die Schweizr: Altertümer, zu befriedigen bitte.
+                           Über die Arbeit des Hr. Burgdorfer hätte ich Einiges zu sagen: allein, da man
+                           zu geschehenen u. nicht mer zu ändernden Sachen das Beste reden muß; so
+                           will ich im gerne meine Kritik erlassen; um so mer, als sein Kupfer noch
+                           immer mit Eren neben dem des ersten Bandes stehen darf. Gestern habe ich
+                           meine dreissig Dichter, welche ich in dr Vorrede zum II Bande des Liedersaals
+                           auftreten lasse, beendiget und den lezten Bogen in die Drukerei gesendet;</p>
+                        
+                        <p>
+                           es ermangeln also nur noch die Abdrüke der Kupferplatte, um deren Besorgung
+                           in der Zal von 600 Stüken ich Euer Wolgeboren anmit bitte; ich
+                           wünschte, daß die 200 besten besonders gelegt würden. Recht ser werde ich
+                           Ihnen für diesen neuen Freundschafts dienst verbunden sein.
+                           Gerne möchte ich Inen zu den schweizerischen Altertümern einige Beiträge
+                           liefern, wenn mir in meiner Umgebung irgend ein malerischer Gegenstand bekannt
+                           wäre und ich in meiner Nachbarschaft einen geschikten Zeichner kennte. Ersteres
+                           wäre noch eher aufzufinden als Lezterer. Z: B: die alte Burg zu Arbon; oder
+                           jene zu Frauenfeld, offenbar die ältesten Baudenkmale unserer Gegend und
+                           sicher spätestens aus dem karolingischen Zeitraume. Unter den Burgen des Rhein-
+                           Tales sind manche von höchst malerischer Ansicht: allein, selbst in St. Gallen ist
+                           meines Wissens kein tüchtiger Zeichner. In der dortigen Bibliotheke sind
+                           in einigen Codicibus ser interessante Gemälde v. denen ich getreue Umrisse
+                           besize; könnten Inen diese dienen, so würde ich mit Vergnügen einen Text dazu
+                           machen. Ich glaube Inen schon ein mal gesagt zu haben, daß ich längst den
+                           Gedanken mit mir herum trage, die Sänger Burgen der Schweiz mit einer
+                           beschreibenden, historischen Begleitung, u. Hinzufügung der Wappen, heraus
+                           zu geben: aber biß nun habe ich noch keinen Mann auffinden können der meinen
+                           Forderungen in Artistischer Hinsicht hierin genügen könnte.
+                           Ich habe vorigen Monat die Θανατοφόρια meiner verklärten, ewig beweinten Ge-
+                           bieterin in Heiligenberg zum zweiten male begangen und hernach in der Um-
+                           gegend mich ein wenig herumgetrieben; meine Bemühungen waren nicht
+                           ganz Erfolglos u. ich habe meine Collectanien doch mit einigen histor: und
+                           archaeologe Notizen bereichert: aber das alles können Sie freilich in Ire
+                           schweizer: Altertümer nicht aufnemen. Ich sollte meinen daß es Inen an
+                           Stof zu Fortsezung dieses begonnenen Werkes nicht mangeln wird, wenn man
+                           einigen Aufwand dafür nicht scheuen will.
+                           Emphelen Sie mich gelegenheitlich dem würdigen Herrn Schultheißen v. Mülinen,
+                           dessen Rede bei Eröffnung der Tagsazung ich mit eben so viel Rürung als Trauer
+                           gelesen habe, da sie mir eine eigentliche Abschiedsrede zu sein schien.
+                           Unter Widerholung meines herzlichsten Dankes, habe ich die Ere mit
+                           vollkommenster Hochachtung zu verharren
+                           Euer Wolgeboren!
+                           Eppishausen am 16 August. 1824.
+                           gehorsamst verbundener Diener
+                           J. v Laßberg.
+                           Die alten kleinen bilder aus gebrannter Erde, welche Sie bei dem Antiquar Castell
+                           in
+                           Constanz sahen, sind zum Teil noch da, aber nicht mehr zu kauffen, da der</p>
+                        
+                        <p>
+                           Mann ein sogenanntes Kunst Cabinet errichtet hat, welches er für Geld
+                           sehen läßt. Auch sind sie, so viel ich weiß, nicht in Graubündten, sondern
+                           in Salzburg ausgegraben worden.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

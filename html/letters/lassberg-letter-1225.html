@@ -1,0 +1,312 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (26.03.1828).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11440 (HS00900336)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2206</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Poststempel 1828
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Hoch zuverehrender Freund!
+                           <br>Jubelnd brachte mir vor 4 Tagen meine liebe Haus=
+                           <br>frau Sophie Ihren Brief vors Bette, auf dem mich
+                           <br>eine kleine Unpäßlichkeit hielt. Obwohl derselbe
+                           <br>(ich begreife nicht wie) fünf Wochen alt und überdieß
+                           <br>eigentlich an Uhland, dessen langes Schweigen er be-
+                           <br>schämt, gerichtet war, so erfüllte er mich doch mit Freude,
+                           <br>weil ich seit dem August vorigen Jahres gar nichts
+                           <br>mehr von Ihnen wußte, und auf meinen unbe-
+                           <br>deutenden Brief vom October auch wirklich keine
+                           <br>Antwort zu hoffen hatte.
+                           <br>Mit herzlichem Bedauern las ich mit meiner
+                           <br>Frau daß auch Ihnen der Winter nicht ganz ohne An=
+                           <br>fechtung vorübergegangen; um so mehr ergötzte ich mich
+                           <br>an den festen und muntern Schriftzügen, mit welchen
+                           <br>Ihr Brief, der bereits als Saatkorn bei Uhland liegt, *)
+                           <br>schließt, und hoffe zuversichtlich, daß diese Zeilen
+                           <br>Sie ganz wohl und heiter dem Frühling auf Ihrer schönen
+                           <br>Villa entgegengehend antreffen werden.
+                           <br>*) auch mich den Layen hat Ihr Fund sehr interessirt
+                           <br>und gefreut. — Haben Sie Maßmanns Händel
+                           <br>mit Hoffmann v. Fallersleben in den H. Jahrbüchern
+                           <br>auch recht erbaut?</p>
+                        
+                        <p>
+                           <br>Mich hat der Winter auch nicht unverschont ge-
+                           <br>laßen; erst wandelte mich in Folge einer Erkältung
+                           <br>eine Art Brustkrampf an, der mich recht krank
+                           <br>machte und dan quälte mich sechs Wochen lang
+                           <br>ein fieberhafter Schnupfen.
+                           <br>Unsrem l. Uhland ist der Winter unter
+                           <br>unangenehmem, vergeblichem Harren wegen seiner
+                           <br>Tübinger Angelegenheit hingegangen. Dies machte
+                           <br>ihn oft stum, auch gegen Sie hat es ihn, wie er
+                           <br>oft schmerzlich bekante, schweigsam gemacht. Jezt
+                           <br>scheint es leider entschieden, daß man ihn nicht
+                           <br>dazu macht; was mir nicht für mich, aber für
+                           <br>Ihn, doch noch viel mehr für Tübingen leid thut.
+                           <br>Auch seine Studien sind natürlich durch das ewige
+                           <br>Warten unterbrochen worden. Seine Wohnung mußte
+                           <br>er auch ändern und hat nun die nächste, beste
+                           <br>wählen müßen.
+                           <br>So lang ich gesund war, fand ich mich diesen Winter
+                           <br>durch mein Amt, durch unsre class. Bibliothek,
+                           <br>durch Sichtung meiner Gedichte und durch Herrn
+                           <br>Lutzes schweizerischer Burgermeister vielfach be-
+                           <br>schäftigt. Vom Leztern wird auf Ostern der
+                           <br>erste Band erscheinen; ich lege Ihnen vom Bei-</p>
+                        
+                        <p>
+                           <br>legte meiner Arbeit eine Probe bei. Von den Aufsäzen
+                           <br>schienen mir die von Hottinger, Stadlin in Zug, Escher in Zürch,
+                           <br>Notar Burgener in Thun die gründlichsten.
+                           <br>Zwei schmerzliche Schläge haben mich in meinen ge-
+                           <br>selligen Verhältnißen getroffen; des edlen Griechen-
+                           <br>liederdichters Wilhelm Müllers Tod, der 10 Tage
+                           <br>mit seiner Frau unter meinem Dache zubrachte, herz-
+                           <br>liche Freundschaft mit uns schloß und 4 Tage nach
+                           <br>seiner Ankunft in Deßau plözlich um Mitternacht an
+                           <br>einem Nervenschlage starb, und der Tod unsers
+                           <br>Landsmanns Wilhelms Hauff, der ein ausgezeichnetes
+                           <br>Romanentalent moderner Art besaß und ein
+                           <br>guter Bekannter unsres Hauses war.
+                           <br>Meine vier Kinder blühen, Gott sey Dank, bei
+                           <br>meinem Christoph steht Herr Baron von Laßberg,
+                           <br>dem zu lieb er Schlaf und Bette verließ, noch
+                           <br>im lebhaftesten Andenken. –
+                           <br>Mein
+                           <br>der Bodensee hat einen Lobredner in
+                           <br>den Heidelb. Jahrbüchern gefunden, von dem ich
+                           <br>leider nichts Neues gelernt habe. Wie tausendmal
+                           <br>mehr werth ist doch belehrender Tadel, als das wohl-
+                           <br>wollendste Lob. Aber es ist schwerer tadeln, als loben.
+                           <br>Ich schließe unter innigem Danke für Ihr
+                           <br>gütiges Andenken, hochverehrter Gönner und Freund!
+                           <br>und bin mit warmem Ausdrucke dankbarer
+                           <br>Verehrung u. [unlesbar], von den sich meine Sophie
+                           <br>anschließt, Ihr ergebenster
+                           <br>G. Schwab.</p>
+                        
+                        <p>
+                           <br>Seiner Hochwohlgeboren
+                           <br>dem Herrn Baron von Laßberg
+                           <br>Geheimen Rath, F. F. Kämrer
+                           <br>etc. etc.
+                           <br>auf
+                           <br>Eppishausen
+                           <br>im Thurgau
+                           <br>über Constanz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Poststempel 1828
+                           Innigst verehrter Herr Baron!
+                           Hoch zuverehrender Freund!
+                           Jubelnd brachte mir vor 4 Tagen meine liebe Haus=
+                           frau Sophie Ihren Brief vors Bette, auf dem mich
+                           eine kleine Unpäßlichkeit hielt. Obwohl derselbe
+                           (ich begreife nicht wie) fünf Wochen alt und überdieß
+                           eigentlich an Uhland, dessen langes Schweigen er be-
+                           schämt, gerichtet war, so erfüllte er mich doch mit Freude,
+                           weil ich seit dem August vorigen Jahres gar nichts
+                           mehr von Ihnen wußte, und auf meinen unbe-
+                           deutenden Brief vom October auch wirklich keine
+                           Antwort zu hoffen hatte.
+                           Mit herzlichem Bedauern las ich mit meiner
+                           Frau daß auch Ihnen der Winter nicht ganz ohne An=
+                           fechtung vorübergegangen; um so mehr ergötzte ich mich
+                           an den festen und muntern Schriftzügen, mit welchen
+                           Ihr Brief, der bereits als Saatkorn bei Uhland liegt, *)
+                           schließt, und hoffe zuversichtlich, daß diese Zeilen
+                           Sie ganz wohl und heiter dem Frühling auf Ihrer schönen
+                           Villa entgegengehend antreffen werden.
+                           *) auch mich den Layen hat Ihr Fund sehr interessirt
+                           und gefreut. — Haben Sie Maßmanns Händel
+                           mit Hoffmann v. Fallersleben in den H. Jahrbüchern
+                           auch recht erbaut?</p>
+                        
+                        <p>
+                           Mich hat der Winter auch nicht unverschont ge-
+                           laßen; erst wandelte mich in Folge einer Erkältung
+                           eine Art Brustkrampf an, der mich recht krank
+                           machte und dan quälte mich sechs Wochen lang
+                           ein fieberhafter Schnupfen.
+                           Unsrem l. Uhland ist der Winter unter
+                           unangenehmem, vergeblichem Harren wegen seiner
+                           Tübinger Angelegenheit hingegangen. Dies machte
+                           ihn oft stum, auch gegen Sie hat es ihn, wie er
+                           oft schmerzlich bekante, schweigsam gemacht. Jezt
+                           scheint es leider entschieden, daß man ihn nicht
+                           dazu macht; was mir nicht für mich, aber für
+                           Ihn, doch noch viel mehr für Tübingen leid thut.
+                           Auch seine Studien sind natürlich durch das ewige
+                           Warten unterbrochen worden. Seine Wohnung mußte
+                           er auch ändern und hat nun die nächste, beste
+                           wählen müßen.
+                           So lang ich gesund war, fand ich mich diesen Winter
+                           durch mein Amt, durch unsre class. Bibliothek,
+                           durch Sichtung meiner Gedichte und durch Herrn
+                           Lutzes schweizerischer Burgermeister vielfach be-
+                           schäftigt. Vom Leztern wird auf Ostern der
+                           erste Band erscheinen; ich lege Ihnen vom Bei-</p>
+                        
+                        <p>
+                           legte meiner Arbeit eine Probe bei. Von den Aufsäzen
+                           schienen mir die von Hottinger, Stadlin in Zug, Escher in Zürch,
+                           Notar Burgener in Thun die gründlichsten.
+                           Zwei schmerzliche Schläge haben mich in meinen ge-
+                           selligen Verhältnißen getroffen; des edlen Griechen-
+                           liederdichters Wilhelm Müllers Tod, der 10 Tage
+                           mit seiner Frau unter meinem Dache zubrachte, herz-
+                           liche Freundschaft mit uns schloß und 4 Tage nach
+                           seiner Ankunft in Deßau plözlich um Mitternacht an
+                           einem Nervenschlage starb, und der Tod unsers
+                           Landsmanns Wilhelms Hauff, der ein ausgezeichnetes
+                           Romanentalent moderner Art besaß und ein
+                           guter Bekannter unsres Hauses war.
+                           Meine vier Kinder blühen, Gott sey Dank, bei
+                           meinem Christoph steht Herr Baron von Laßberg,
+                           dem zu lieb er Schlaf und Bette verließ, noch
+                           im lebhaftesten Andenken. –
+                           Mein
+                           der Bodensee hat einen Lobredner in
+                           den Heidelb. Jahrbüchern gefunden, von dem ich
+                           leider nichts Neues gelernt habe. Wie tausendmal
+                           mehr werth ist doch belehrender Tadel, als das wohl-
+                           wollendste Lob. Aber es ist schwerer tadeln, als loben.
+                           Ich schließe unter innigem Danke für Ihr
+                           gütiges Andenken, hochverehrter Gönner und Freund!
+                           und bin mit warmem Ausdrucke dankbarer
+                           Verehrung u. [unlesbar], von den sich meine Sophie
+                           anschließt, Ihr ergebenster
+                           G. Schwab.</p>
+                        
+                        <p>
+                           Seiner Hochwohlgeboren
+                           dem Herrn Baron von Laßberg
+                           Geheimen Rath, F. F. Kämrer
+                           etc. etc.
+                           auf
+                           Eppishausen
+                           im Thurgau
+                           über Constanz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

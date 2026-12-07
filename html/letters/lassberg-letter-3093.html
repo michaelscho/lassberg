@@ -1,0 +1,497 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Justinus Kerner (10.01.1855).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Kerner, Zug.-Nr. KN 3970 (HS00787922)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1520</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=WUk4AQAAIAAJ">Theobald Kerner, Justinus Kerners Briefwechsel mit seinen Freunden. Bd. 2. Stuttgart/Leipzig
+                              1897, S. 429-33/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>6
+                           <br>Schillermuseum
+                           <br>Marbach a. N.
+                           <br>Meersburg d. 10 Januar 55.
+                           <br>Herzlieber Freund Justinus!
+                           <br>Als Sie und ihre liebe Maria die alte Burg verlassen
+                           <br>hatten, trat ich in Ihre Zimmer, und sah mich da um, aber
+                           <br>ich sah nichts mehr. Vielleicht daß ein Lüftchen, welches
+                           <br>an Ihren Angesichtern vorüberfliegend, sich noch da auf-
+                           <br>hielt und in den Strom meines Athemzuges fiel: ich schloß
+                           <br>die Augen, und Sie standen Beide wieder vor mir. Aber
+                           <br>das half nichts, ich mußte doch allein bleiben. Den ganzen
+                           <br>Tag gingen Sie mir ab, es war mir etwas abhanden ge-
+                           <br>kommen, was schon angefangen hatte zu meinen Lebensbe-
+                           <br>dürfnissen zu gehören. Des Abends im Bette dankte ich
+                           <br>meinem Gotte, daß er mich in so spätem Alter gewürdigt
+                           <br>hat die Freundschaft eines solchen Mannes zu erwerben.
+                           <br>Mit 85 Jahren schließt man sonst keine Freundschaften mehr
+                           <br>und diese Erscheinung bleibt eine Anomalie in meinem
+                           <br>einzelnen, wie im allgemeinen Seelenleben.
+                           <br>Gott segne Sie dafür und schenke Ihnen schöne Tage!</p>
+                        
+                        <p>
+                           <br>Schon den folgenden Tag kam eine Kutsche voll Besuche aus
+                           <br>Friedrichshafen hier angerumpelt. Ein, wie es schien,
+                           <br>verdroßener Kriegsrath, und ein feiner wohlberedteter
+                           <br>Pastor, aus der alten Reichsstadt Buchhorn, welche im
+                           <br>Mittelalter für ein schwäbisches Kalenburg galt, und
+                           <br>wovon viele lächerliche Anekdoten auf uns gekommen sind.
+                           <br>Sie brachten ihre Frauen mit, die sich mit den Meinigen un-
+                           <br>terhielten. Als sie Abends wieder weggefahren waren,
+                           <br>befiel mich eine Wehmuth; ich hatte den Schlagschatten
+                           <br>desjenigen gesehen, was mir entflohen war.
+                           <br>Gleich darauf kam Ihr Sohn Theobald mit seiner schönen Frau
+                           <br>von seiner Reise in die Schweiz zu uns. Ein paar blitzende
+                           <br>geistreiche Augen trägt der Mann, die mich an seine Mutter
+                           <br>erinnerten. Eine 3 stündige Bekanntschaft giebt kein Urtheil.
+                           <br>Die Frau, eine nordische Schönheit hat einen schönern Mund
+                           <br>als ich je gesehen. Glüklich der Mann, der ihn küssen darf!
+                           <br>Nun fing aber ein wahrer Sprühregen von Gästen und Be-
+                           <br>suchern an, deren Namen ich Ihnen nicht nennen werde, weil
+                           <br>es zu lang wäre. Darunter doch den Fürsten Pükler-Mus-
+                           <br>kau, qui multorum hominum vidit, mores et urbes.</p>
+                        
+                        <p>
+                           <br>Er kam gleich Nachmittags, und ich führte ihn in meinen
+                           <br>Büchersaal, wo wir in dem runden Thurme einen Be-
+                           <br>cher Wein zusammen leerten. Er erzählte mir daß er
+                           <br>von dem Markgrafen Rüdiger von Bechelarn im Nibe-
+                           <br>lungenliede abstamme; denn Bechlarn und Pükler
+                           <br>seien identisch. Ich verneigte mich. Er wolle, sagte er,
+                           <br>sich am Bodensee einen Siz kaufen, und habe deshalb
+                           <br>das neue Schloß dahier besehen. Beim Abschied versprach
+                           <br>er wieder zu mir zu kommen. Ein schöner wohlgewachse-
+                           <br>ner Mann, von mittlerer Größe, der für seine 60 Jah-
+                           <br>re ausserordentlich jung aussieht, edle und geistreiche
+                           <br>Züge trägt, im Gespräch freundlich mittheilend wird.
+                           <br>Auf die Frage: ob es wahr seie, daß er, wie ich einst in
+                           <br>Zeitungen gelesen: seinen Hofgärtner von Muskau
+                           <br>nach Ithaka gesandt habe, um da einen englischen Park
+                           <br>anzulegen? war die Antwort: es sei nicht wahr; aber
+                           <br>in Griechenland habe er einmal eine so wunderschöne u.
+                           <br>große Platane gefunden, daß er beschlossen habe, ein
+                           <br>Haus da zu bauen: das sei aber nachher unterblieben.</p>
+                        
+                        <p>
+                           <br>4
+                           <br>Ich halte ihn für einen großen Egoisten; der aber
+                           <br>mit sich selbst nicht ganz einig ist: mit den Jahren
+                           <br>wird diese Unentschlossenheit noch zunehmen.
+                           <br>Nun kam Ihre Kiste mit Geschenken an: multorum
+                           <br>Camelorum onus! Vater Mutter und beide Kinder
+                           <br>waren reichlich bedacht. Schöne, kostbare, merkwürdige
+                           <br>und niedliche Sachen; die beschriebenen Palmblätter
+                           <br>sind kostbare Reste eines wahrscheinlich religiösen
+                           <br>Buches, nicht in Sanskritt sondern wahrscheinlich in
+                           <br>Telukü geschrieben; das ist ein schönes Paradepferd
+                           <br>für meinen Büchersaal. Die kleine Windsängerin
+                           <br>von Weinsberg hat mir noch nicht gesungen meine
+                           <br>Weiber die sie in unserm Speisezimmer im Thurm
+                           <br>aufgehängt haben loben ihre Stimme. Der Lichtschirm
+                           <br>ist sehr zierlich und dabei schön gemahlt, er wird öfter
+                           <br>gebraucht und erweckt Erinnerungen und Sehnsucht,
+                           <br>unter einem Fenster sehe ich Leute stehen die gegen
+                           <br>mich schauen, Gott grüße sie! Die Bücher, die Schriften
+                           <br>und alles Andre sind schön und gut. Tausend Dank! und
+                           <br>Gott vergelt es! es macht mir täglich Freude.</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>Es kamen gelehrte und ungelehrte Leute aus
+                           <br>allerlei Ländern, curiosa hier zu sehen und so ging
+                           <br>es mit der Durchwanderung bis zum 11 ten November
+                           <br>fort, wo der Frost die Leute abhielt. Es kam auch mein
+                           <br>Sohn Carl, inveteratus miles, bello fractus, aus Böhmen zu
+                           <br>uns und erholte sich sichtbar im Einathmen der vaterlän-
+                           <br>dischen Luft. Nachdem kam mein Vetter Max Laßberg
+                           <br>aus Detmold mit seiner Frau, geborenen von Stein, und
+                           <br>fünf Kindern; seine Schwester Frau von Bernhard geborne
+                           <br>Laßberg auch mit drei Kindern; so daß ich mehrere
+                           <br>mal mit dreizehn Laßberg und mehreren Andern
+                           <br>Verwandten zu Tische saß. Eine Freude, die weder mein
+                           <br>Vater noch mein Grosvater je erlebt haben; Letztrer
+                           <br>aber wohl erleben konnte, da er zwanzig Geschwister
+                           <br>hatte; allein sie wurden zu früh aus dem Vaterhause
+                           <br>zerstreut. Sie können denken lieber Freund! wie sehr
+                           <br>mich alles dieses von Morgen bis Abend beschäftigt hat,
+                           <br>und dabei nicht an ein ordentliches schreiben zu gelan-
+                           <br>gen war. Meine desfalls gemachten Versuche schlu-
+                           <br>gen alle fehl; Jezt kam die schrekliche und traurige
+                           <br>Zeit in der ich noch lebe wenn das leben heißt,</p>
+                        
+                        <p>
+                           <br>am 24ten October erhielten wir die Nachricht daß mein
+                           <br>gütiger Gebieter, edler Freund und großmüthiger
+                           <br>Wohlthäter der Fürst Carl Egon zu Fürstenberg zu Ischl
+                           <br>im Bade gestorben sei. diese Nachricht erschütterte mich
+                           <br>so daß man mich zu Bette bringen mußte. Bald stellte
+                           <br>sich ein heftiges Fieber ein welches, doch ohne Delirium
+                           <br>durch mehrere Tage anhielt, doch endlich bemeistert
+                           <br>wurde. Seit dieser Zeit liege ich wie ein Klotz zu Bette
+                           <br>und kann mich fast nicht rühren und nicht wenden nicht
+                           <br>stehen und nicht gehen; Kurz ohne fremde Hülfe kann ich
+                           <br>nichts verrichten. Das schreiben noch mein einziger
+                           <br>Trost, hat wie Sie sehen, ganz aufgehört, mit dem mir
+                           <br>gleich wichtigem lesen geht es um kein Haar beßer.
+                           <br>am 7ten Januar habe ich aufgehört zu lesen, und
+                           <br>halte mir jetzt einen Vorleser der mir täglich den
+                           <br>Inhalt der Zeitungen überliefert.
+                           <br>So steht es nun mein theurer Freund! bei mir! mein
+                           <br>physisches Befinden ist so daß mich Eßen und Trinken an-
+                           <br>eckeln, und ich mir Gewalt anthun muß, um Nahrung
+                           <br>zu mir zu nehmen. dabei ein unaufhörlicher Husten;
+                           <br>ich kann zwanzig bis dreißig mal ke ke ke machen</p>
+                        
+                        <p>
+                           <br>bis ich einen Flocken zähen Schleim heraufbringe: ex
+                           <br>superabundante kam dann noch das nodosum podagra
+                           <br>hinzu das mir in beiden Fersen sitzt und schmerzt,
+                           <br>in meinem Leben fühlte ich keine Spur davon, Sie
+                           <br>sehen ich scheine bestimmt zu sein meine Lebenskraft
+                           <br>bis zur Neige aufzuzehren. Aber, Gott sei Dank!
+                           <br>bin ich bei diesen gewiß nicht geringen Leiden
+                           <br>gewiß nichts weniger als muthlos geworden: ich
+                           <br>finde das, was gekommen ist ganz naturgemäß, und
+                           <br>folglich nothwendig, ich tröste mich darüber wie man
+                           <br>sich über das schlechte Wetter tröstet. mit falschen
+                           <br>Hoffnungen einer Genesung mache ich mir keine Illu-
+                           <br>sion; aber ich bin entschloßen auszuhalten mit
+                           <br>männlicher Resignation so lange mir der liebe Gott
+                           <br>die Geistesgegenwart die er mir bisher erwiesen,
+                           <br>nicht entzieht. et si natura spiritum repetet, testatus
+                           <br>exibo: bona studia me amasse, bonam conscientiam,
+                           <br>nullius libertatem per me imminutam fuisse; minime
+                           <br>meam. Dies ist der einzige Ruhm nach dem ich
+                           <br>strebe und er soll nur in der Brust meiner
+                           <br>Freunde leben und nur so lange als diese schlagen
+                           <br>wird. Das habe ich schon oft gesagt, und es ist wahr</p>
+                        
+                        <p>
+                           <br>daß digito monstrari und das dicier hic est, haben
+                           <br>meine Pulse kaum in der Schule schneller schlagen
+                           <br>gemacht, und Reichthum habe ich nie für einen Lebens-
+                           <br>zweck gehalten. Nun lebet Alle wohl, Ihr Lieben alten
+                           <br>und jungen, gesunden und kranken Weinsberger, Gott
+                           <br>helfe euch! Laßen Sie mich liebster Justinus! bald nur
+                           <br>durch wenig Zeilen und die Hand Ihrer Tochter wißen
+                           <br>wie es Ihnen geht. Freundesworte sind wie Goldsand,
+                           <br>auch das kleinste Körnchen hat seinen Werth, sagt
+                           <br>der Perser Sady, und dergleichen Kunden sind Arznei
+                           <br>für mein Herz. Daß wir Alle aufs herzlichste grüßen
+                           <br>versteht sich so sehr von selbst daß es nicht mehr er-
+                           <br>wähnt zu werden verdiente. Uhland hat mich mit
+                           <br>einem mir höchst merkwürdigen Buch von den Pfalzgrafen
+                           <br>von Tübingen beschenkt. Der Tod des Grafen Hansel Mailath
+                           <br>hat mich tief betrübt; wir wurden Freunde während des Kongreßes
+                           <br>in Wien, und blieben es bis anhero; er hat mir wesentliche Be-
+                           <br>weise wahrer Freundschaft gegeben, und mir eine eigenhändi-
+                           <br>ge Abschrift eines großen Gedichtes auf Carl den Großen, aus
+                           <br>einer Clausenburger Handschrift geschenkt. explicit 12ten Jänner
+                           <br>1855.
+                           <br>Joseph von Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           6
+                           Schillermuseum
+                           Marbach a. N.
+                           Meersburg d. 10 Januar 55.
+                           Herzlieber Freund Justinus!
+                           Als Sie und ihre liebe Maria die alte Burg verlassen
+                           hatten, trat ich in Ihre Zimmer, und sah mich da um, aber
+                           ich sah nichts mehr. Vielleicht daß ein Lüftchen, welches
+                           an Ihren Angesichtern vorüberfliegend, sich noch da auf-
+                           hielt und in den Strom meines Athemzuges fiel: ich schloß
+                           die Augen, und Sie standen Beide wieder vor mir. Aber
+                           das half nichts, ich mußte doch allein bleiben. Den ganzen
+                           Tag gingen Sie mir ab, es war mir etwas abhanden ge-
+                           kommen, was schon angefangen hatte zu meinen Lebensbe-
+                           dürfnissen zu gehören. Des Abends im Bette dankte ich
+                           meinem Gotte, daß er mich in so spätem Alter gewürdigt
+                           hat die Freundschaft eines solchen Mannes zu erwerben.
+                           Mit 85 Jahren schließt man sonst keine Freundschaften mehr
+                           und diese Erscheinung bleibt eine Anomalie in meinem
+                           einzelnen, wie im allgemeinen Seelenleben.
+                           Gott segne Sie dafür und schenke Ihnen schöne Tage!</p>
+                        
+                        <p>
+                           Schon den folgenden Tag kam eine Kutsche voll Besuche aus
+                           Friedrichshafen hier angerumpelt. Ein, wie es schien,
+                           verdroßener Kriegsrath, und ein feiner wohlberedteter
+                           Pastor, aus der alten Reichsstadt Buchhorn, welche im
+                           Mittelalter für ein schwäbisches Kalenburg galt, und
+                           wovon viele lächerliche Anekdoten auf uns gekommen sind.
+                           Sie brachten ihre Frauen mit, die sich mit den Meinigen un-
+                           terhielten. Als sie Abends wieder weggefahren waren,
+                           befiel mich eine Wehmuth; ich hatte den Schlagschatten
+                           desjenigen gesehen, was mir entflohen war.
+                           Gleich darauf kam Ihr Sohn Theobald mit seiner schönen Frau
+                           von seiner Reise in die Schweiz zu uns. Ein paar blitzende
+                           geistreiche Augen trägt der Mann, die mich an seine Mutter
+                           erinnerten. Eine 3 stündige Bekanntschaft giebt kein Urtheil.
+                           Die Frau, eine nordische Schönheit hat einen schönern Mund
+                           als ich je gesehen. Glüklich der Mann, der ihn küssen darf!
+                           Nun fing aber ein wahrer Sprühregen von Gästen und Be-
+                           suchern an, deren Namen ich Ihnen nicht nennen werde, weil
+                           es zu lang wäre. Darunter doch den Fürsten Pükler-Mus-
+                           kau, qui multorum hominum vidit, mores et urbes.</p>
+                        
+                        <p>
+                           Er kam gleich Nachmittags, und ich führte ihn in meinen
+                           Büchersaal, wo wir in dem runden Thurme einen Be-
+                           cher Wein zusammen leerten. Er erzählte mir daß er
+                           von dem Markgrafen Rüdiger von Bechelarn im Nibe-
+                           lungenliede abstamme; denn Bechlarn und Pükler
+                           seien identisch. Ich verneigte mich. Er wolle, sagte er,
+                           sich am Bodensee einen Siz kaufen, und habe deshalb
+                           das neue Schloß dahier besehen. Beim Abschied versprach
+                           er wieder zu mir zu kommen. Ein schöner wohlgewachse-
+                           ner Mann, von mittlerer Größe, der für seine 60 Jah-
+                           re ausserordentlich jung aussieht, edle und geistreiche
+                           Züge trägt, im Gespräch freundlich mittheilend wird.
+                           Auf die Frage: ob es wahr seie, daß er, wie ich einst in
+                           Zeitungen gelesen: seinen Hofgärtner von Muskau
+                           nach Ithaka gesandt habe, um da einen englischen Park
+                           anzulegen? war die Antwort: es sei nicht wahr; aber
+                           in Griechenland habe er einmal eine so wunderschöne u.
+                           große Platane gefunden, daß er beschlossen habe, ein
+                           Haus da zu bauen: das sei aber nachher unterblieben.</p>
+                        
+                        <p>
+                           4
+                           Ich halte ihn für einen großen Egoisten; der aber
+                           mit sich selbst nicht ganz einig ist: mit den Jahren
+                           wird diese Unentschlossenheit noch zunehmen.
+                           Nun kam Ihre Kiste mit Geschenken an: multorum
+                           Camelorum onus! Vater Mutter und beide Kinder
+                           waren reichlich bedacht. Schöne, kostbare, merkwürdige
+                           und niedliche Sachen; die beschriebenen Palmblätter
+                           sind kostbare Reste eines wahrscheinlich religiösen
+                           Buches, nicht in Sanskritt sondern wahrscheinlich in
+                           Telukü geschrieben; das ist ein schönes Paradepferd
+                           für meinen Büchersaal. Die kleine Windsängerin
+                           von Weinsberg hat mir noch nicht gesungen meine
+                           Weiber die sie in unserm Speisezimmer im Thurm
+                           aufgehängt haben loben ihre Stimme. Der Lichtschirm
+                           ist sehr zierlich und dabei schön gemahlt, er wird öfter
+                           gebraucht und erweckt Erinnerungen und Sehnsucht,
+                           unter einem Fenster sehe ich Leute stehen die gegen
+                           mich schauen, Gott grüße sie! Die Bücher, die Schriften
+                           und alles Andre sind schön und gut. Tausend Dank! und
+                           Gott vergelt es! es macht mir täglich Freude.</p>
+                        
+                        <p>
+                           3.
+                           Es kamen gelehrte und ungelehrte Leute aus
+                           allerlei Ländern, curiosa hier zu sehen und so ging
+                           es mit der Durchwanderung bis zum 11 ten November
+                           fort, wo der Frost die Leute abhielt. Es kam auch mein
+                           Sohn Carl, inveteratus miles, bello fractus, aus Böhmen zu
+                           uns und erholte sich sichtbar im Einathmen der vaterlän-
+                           dischen Luft. Nachdem kam mein Vetter Max Laßberg
+                           aus Detmold mit seiner Frau, geborenen von Stein, und
+                           fünf Kindern; seine Schwester Frau von Bernhard geborne
+                           Laßberg auch mit drei Kindern; so daß ich mehrere
+                           mal mit dreizehn Laßberg und mehreren Andern
+                           Verwandten zu Tische saß. Eine Freude, die weder mein
+                           Vater noch mein Grosvater je erlebt haben; Letztrer
+                           aber wohl erleben konnte, da er zwanzig Geschwister
+                           hatte; allein sie wurden zu früh aus dem Vaterhause
+                           zerstreut. Sie können denken lieber Freund! wie sehr
+                           mich alles dieses von Morgen bis Abend beschäftigt hat,
+                           und dabei nicht an ein ordentliches schreiben zu gelan-
+                           gen war. Meine desfalls gemachten Versuche schlu-
+                           gen alle fehl; Jezt kam die schrekliche und traurige
+                           Zeit in der ich noch lebe wenn das leben heißt,</p>
+                        
+                        <p>
+                           am 24ten October erhielten wir die Nachricht daß mein
+                           gütiger Gebieter, edler Freund und großmüthiger
+                           Wohlthäter der Fürst Carl Egon zu Fürstenberg zu Ischl
+                           im Bade gestorben sei. diese Nachricht erschütterte mich
+                           so daß man mich zu Bette bringen mußte. Bald stellte
+                           sich ein heftiges Fieber ein welches, doch ohne Delirium
+                           durch mehrere Tage anhielt, doch endlich bemeistert
+                           wurde. Seit dieser Zeit liege ich wie ein Klotz zu Bette
+                           und kann mich fast nicht rühren und nicht wenden nicht
+                           stehen und nicht gehen; Kurz ohne fremde Hülfe kann ich
+                           nichts verrichten. Das schreiben noch mein einziger
+                           Trost, hat wie Sie sehen, ganz aufgehört, mit dem mir
+                           gleich wichtigem lesen geht es um kein Haar beßer.
+                           am 7ten Januar habe ich aufgehört zu lesen, und
+                           halte mir jetzt einen Vorleser der mir täglich den
+                           Inhalt der Zeitungen überliefert.
+                           So steht es nun mein theurer Freund! bei mir! mein
+                           physisches Befinden ist so daß mich Eßen und Trinken an-
+                           eckeln, und ich mir Gewalt anthun muß, um Nahrung
+                           zu mir zu nehmen. dabei ein unaufhörlicher Husten;
+                           ich kann zwanzig bis dreißig mal ke ke ke machen</p>
+                        
+                        <p>
+                           bis ich einen Flocken zähen Schleim heraufbringe: ex
+                           superabundante kam dann noch das nodosum podagra
+                           hinzu das mir in beiden Fersen sitzt und schmerzt,
+                           in meinem Leben fühlte ich keine Spur davon, Sie
+                           sehen ich scheine bestimmt zu sein meine Lebenskraft
+                           bis zur Neige aufzuzehren. Aber, Gott sei Dank!
+                           bin ich bei diesen gewiß nicht geringen Leiden
+                           gewiß nichts weniger als muthlos geworden: ich
+                           finde das, was gekommen ist ganz naturgemäß, und
+                           folglich nothwendig, ich tröste mich darüber wie man
+                           sich über das schlechte Wetter tröstet. mit falschen
+                           Hoffnungen einer Genesung mache ich mir keine Illu-
+                           sion; aber ich bin entschloßen auszuhalten mit
+                           männlicher Resignation so lange mir der liebe Gott
+                           die Geistesgegenwart die er mir bisher erwiesen,
+                           nicht entzieht. et si natura spiritum repetet, testatus
+                           exibo: bona studia me amasse, bonam conscientiam,
+                           nullius libertatem per me imminutam fuisse; minime
+                           meam. Dies ist der einzige Ruhm nach dem ich
+                           strebe und er soll nur in der Brust meiner
+                           Freunde leben und nur so lange als diese schlagen
+                           wird. Das habe ich schon oft gesagt, und es ist wahr</p>
+                        
+                        <p>
+                           daß digito monstrari und das dicier hic est, haben
+                           meine Pulse kaum in der Schule schneller schlagen
+                           gemacht, und Reichthum habe ich nie für einen Lebens-
+                           zweck gehalten. Nun lebet Alle wohl, Ihr Lieben alten
+                           und jungen, gesunden und kranken Weinsberger, Gott
+                           helfe euch! Laßen Sie mich liebster Justinus! bald nur
+                           durch wenig Zeilen und die Hand Ihrer Tochter wißen
+                           wie es Ihnen geht. Freundesworte sind wie Goldsand,
+                           auch das kleinste Körnchen hat seinen Werth, sagt
+                           der Perser Sady, und dergleichen Kunden sind Arznei
+                           für mein Herz. Daß wir Alle aufs herzlichste grüßen
+                           versteht sich so sehr von selbst daß es nicht mehr er-
+                           wähnt zu werden verdiente. Uhland hat mich mit
+                           einem mir höchst merkwürdigen Buch von den Pfalzgrafen
+                           von Tübingen beschenkt. Der Tod des Grafen Hansel Mailath
+                           hat mich tief betrübt; wir wurden Freunde während des Kongreßes
+                           in Wien, und blieben es bis anhero; er hat mir wesentliche Be-
+                           weise wahrer Freundschaft gegeben, und mir eine eigenhändi-
+                           ge Abschrift eines großen Gedichtes auf Carl den Großen, aus
+                           einer Clausenburger Handschrift geschenkt. explicit 12ten Jänner
+                           1855.
+                           Joseph von Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

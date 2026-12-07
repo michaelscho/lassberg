@@ -1,0 +1,393 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Caspar Zellweger (12.02.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Trogen, Kantonsbibliothek Appenzell A.Rh., Fa Zellweger 40/C 01, Bd. 4, S. 508-513</p>
+                        <p><strong>Registernummer (Laßberg): </strong>41</p>
+                        <p><strong>Registernummer (Harris): </strong>468</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 35-38/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>XLI.
+                           <br>Nro 41
+                           <br>508.
+                           <br>Eppishausen am 12 Hornungs 1824
+                           <br>Verehrtester Herr und Freund!
+                           <br>Bei der Rükker von der Hochzeit
+                           <br>meines zweiten Sones /: Regierungs Rat z. Sigmaringen:/ empfieng ich durch
+                           <br>meinen Freund Ittner zu Konstanz Ihre freundschaftlichen, mir so lieben
+                           <br>Zeilen vom 31t Jänner. Ich bin sehr gerürt durch die so freundliche Wieder-
+                           <br>holung Ihrer gütigen Einladung auf den Früling, der ich mit wahrem Ver-
+                           <br>gnügen folgen werde, wenn Sie einmal wieder von Ihrer ehrenvollen
+                           <br>Reise, zu welcher das Zutrauen ds Vaterlandes Sie beauftraget hat,
+                           <br>bei Ihren Penaten angelangt sein werden. Die gütige Teilname unserer
+                           <br>Berner Freunde an meinem Wol, macht mich ganz beschämt; denn ich bin
+                           <br>gegen dieselben, besonders gegen den verehrungswürdigen Grafen
+                           <br>von Mülinen, in einen kaum durch die traurigen Ereigniße, welche mich
+                           <br>betroffen haben, zu entschuldigenden Rükstand geraten. Was Sie verehrter
+                           <br>Freund! mir von dem ihm begegneten Unglüksfalle erzälen, hat mich mit
+                           <br>dem tiefsten Schmerze erfüllt; ich sezte mich mit all der Lebhaftigkeit
+                           <br>meiner unglüklichen Phantasie an seine Stelle und noch kann ich mir die
+                           <br>schrekliche Szene mit der sterbenden Tochter, und der armen Mutter, nicht
+                           <br>aus dem Gemüte bringen. Wem der Himmel solche Prüfungen aufleget,</p>
+                        
+                        <p>
+                           <br>dem muß er hohe Kraft verleihen, wenn er nicht unterliegen soll. Gr. Mülinen
+                           <br>hatte mir einen Stammbaum der Grafen v. Werdenberg zugesendet, über
+                           <br>dessen Richtigkeit ich ihm meine Meinung sagen sollte; Sie kennen die Verworren-
+                           <br>heit, in welcher diese Genealogie bei den Schriftstellern liegt. Ich hatte einige
+                           <br>Hofnung in Siegmaring, dem lezten Size der Werdenberger Etwas urkundliches
+                           <br>zu entdeken, und da die Vermälung meines Sones einen mehrtägigen Auf-
+                           <br>enthalt daselbst verursachte; so stellte ich sogleich meine Forschungen an:
+                           <br>allein, da der schwed: Feldmarschall Gustaf Horn im 30 järigen Kriege,
+                           <br>mit dem Städtchen, auch die Burg und ds ganze Archiv verbrannte; so war
+                           <br>ich mit meiner Arbeit bald am Ende; denn es ist auch nicht eine Urkunde dort,
+                           <br>die über die Mitte ds XVI J. H. hinaufreichte.
+                           <br>Die schweizerischen Altertümer ds H. Prof Wyß kenne ich nicht, u. fand sie
+                           <br>leider noch in keinem Bücherverzeichniße angezeigt. Die dreiekigte Kirche
+                           <br>zu Greifensee, welche H Inspektor Horner für mich aufnemen z. laßen
+                           <br>versprochen, habe ich nie erhalten; ich weis aber daß die Riße davon sich in
+                           <br>den Händen eines Zürcherischen Baumeisters befinden, deßen Namen H.
+                           <br>Horner Ihnen wol angeben wird. Die noch vorhandenen Werke ds Tutilo in</p>
+                        
+                        <p>
+                           <br>510.
+                           <br>Elfenbein, hat H. v. Ittner in Gyps abgiessen lassen, und würde sie gerne mitteilen.
+                           <br>Aber was Sie mir von der St. Gallischen Stifts-Bibliotheke erzälen, ist ganz und
+                           <br>gar unbegreiflich und grenzt an Unsinn. Die ganze literar: Welt muß sich da
+                           <br>gegen erheben. Ich hoffe aber doch, daß es so nicht bleiben wird, nicht bleiben
+                           <br>kann. Eine ernstliche Rüge in einem vielgelesenen Blatte, sollte one
+                           <br>allen Verzug ergehen; vielleicht daß Furcht vor Schande mehr bewirken würde
+                           <br>als alle mündliche u. schriftliche Vorstellungen. Soll denn das faule Mönchtum aufs
+                           <br>neue beginnen? O neunzehentes Jahrhundert, wohin fängst du an deinen Gang
+                           <br>zu nemen!
+                           <br>Sehr begierig bin ich Ihre Arbeit, über die abwechselnde Zuteilung ds
+                           <br>Thurgaues im Mittelalter, im Geschichtforscher zu lesen, und für ebenso verdienst-
+                           <br>lich halte ich eine diplomatisch hergestellte Series Abb: St. Gallensium, welche die
+                           <br>einmal nicht zu entschuldigende Unklarheit ds H. vArx verbeßern wird.
+                           <br>Damit Sie in Bern zeigen können, daß ich in meiner Abgeschiedenheit nicht so
+                           <br>ganz müßig gewesen bin, werde Ihnen einige Exemplare vom zweiten Bande ds
+                           <br>Liedersaales für unsere dortigen Freunde mit geben, welche zugleich auch einiger
+                           <br>maßen mein langes Stillschweigen entschuldigen mögen.</p>
+                        
+                        <p>
+                           <br>4. 511.
+                           <br>daß Sie in der Feststellung ds Planes der Geschichte Appenzells, der Ansicht gefolgt
+                           <br>sin, welche allgemein für partikular Geschichten gilt, wird sie nicht gereuen; die
+                           <br>Klarheit und Consequenz, welche Sie hiedurch in Ihre Chronologie bringen, zu-
+                           <br>sammen der erleichterten Übersicht ds Ganzen, muß entscheidend für die
+                           <br>allgemeine brauchbarkeit ds Werkes beförderlich sein: auf dem andern Wege,
+                           <br>wenn Sie nämlich den begebenheiten ds Klosters gefolgt wären, würden Sie
+                           <br>blos eine Chronik zu Stande gebracht haben, da Sie nun eine Geschichte geben.
+                           <br>Erlauben Sie mir hier eine Anfrage, über eine Stelle Ihres briefes! Sie sagen:
+                           <br>"Ich habe die Fränkische Epoche vollendet, u. an den Auszügen für d. Karolingische
+                           <br>"Epoche angefangen." Die teutschen Geschichtforscher begreiffen unter der benennung:
+                           <br>Fränkische Epoche, so wol die Regenten Merovingischen als Karolingischen Stammes und
+                           <br>schließen dieselbe gewönlich mit Karl III dem diken /: † 888 :/ obschon Einige auch
+                           noch
+                           <br>den unächten K. Arnulph dazu aufnemen. Sind Sie nicht auch dieser Meinung?
+                           <br>Ad Vocem Karl ds diken, muß ich Ihnen doch sagen, daß ich diese Tage in Konstanz eine
+                           <br>noch ganz unbekannte Reichenauische Original Urkunde dieses Kaisers /: actum
+                           <br>Papia vii Id. 8brs. 883 :/ in die Hände bekam, welche wegen vorzüglicher Erhaltung
+                           <br>der Schrift und ds Siegels, unter die Schönsten diplomat. Denkmale jener Zeit
+                           <br>gehört.</p>
+                        
+                        <p>
+                           <br>572
+                           <br>5.
+                           <br>Nun muß ich Ihnen auch sagen, daß bei der Stadt Konstanz, von der Hand ds Bürger-
+                           <br>meisters Schultheiß, mehrere Folio bände /: ich glaube 9-10. :/ handschriftlicher
+                           <br>Chronikalischer Nachrichten sich befinden, welche von ihm aus der Mitte bis an ds
+                           <br>Ende ds XVI J. H. meist aus Urkunden, deren mehrere angefürt sind,
+                           <br>zusammen getragen wurden. Ittner will mich versicheren, daß Vieles die
+                           <br>Appenzeller Kriege betreffendes darinn vorkomme. Sollten Sie sich ent-
+                           <br>schließen, diese Handschriften zu recognosziren; so würde man Sie Ihnen gerne
+                           <br>zum Gebrauche in Ihre Wonung geben; wozu ich auf d. Fall dß Sie Lust
+                           <br>dazu hätten, schon die vorläufige Einleitung treffen würde. Ittner, der sich
+                           <br>Ihnen vielmal empfielt, würde sich ein Vergnügen machen, hiezu beförderlich z. sein.
+                           <br>Zu der Adquisition ds Cod: trad: St. Gallensium, wünsche ich Ihnen von Herzen
+                           <br>Glük; denn es gehört warhaft Glük dazu, dieses Buch zu erlangen; sollte
+                           <br>Ihnen in der Folge ein weiteres verkäufliches Exemplar bekannt werden; so er-
+                           <br>suche ich Sie um jeden Preiß es für mich kauffen z. laßen. Dies Buch ist ein
+                           <br>wahrer Schaz für die ältere Geographie u. Geschichte unseres Landes. Ich hatte
+                           <br>längere Zeit das dem H. v. Arx gehörige Exemplar hir im Hause, und sahe aus
+                           <br>seinen eigenhändigen Randgloßen, dß es einer Revision sehr bedarf.</p>
+                        
+                        <p>
+                           <br>513.
+                           <br>Die v. Zachischen Hefte der interessanten Corresspondence, gehen hier, von meinem
+                           <br>verbindlichsten Danke begleitet zurúk. Die Charte v. Caramanien ds Beaufort,
+                           <br>u. Rúppels Charte vom Nil von Wadi Halfa bis oberhalb Dongola, waren mir sehr ange=
+                           <br>nehm z. sehen. Bilibld Pirkheimers Úbersezung ds Ptolemaios besize ich selbst. Man
+                           <br>hat in lezter Zeit den alten Ptolemaios wieder zu Ehren sezen wollen, u. besonders
+                           <br>hat ein Westphálischer Prof: in Bezug auf die Geographie Teutschlands ihn úber den
+                           <br>grúnen Klee gelobt; was um so erstaunens werter ist, da der gute Alexandriner
+                           <br>Teutschland nie sah; hat doch Regiomontanus ein ganzes Buch geschrieben, úber die
+                           <br>geograph Bóke die Ptolemaios geschoßen hat! Úbrigens bleibt die Zeitschrift ds H.
+                           v.
+                           <br>Zach immer eine der gehaltvollesten unserer schreibseligen Zeit, und wenn Sie dieselbe
+                           <br>halten; so werdn Sie mich durch Mitteilung der Hefte sehr verbinden. Nun aber ist
+                           es
+                           <br>Zeit, daß ich meinen schon úber die Gebúr angewachsenen Brief schließe! leben Sie
+                           <br>also recht wol mein verehrungs wúrdiger Freund u. genemigen Sie den Aus=
+                           <br>druk aufrichtigster Hochachtung
+                           <br>Ihres
+                           <br>Beieket St: Gerons Leben in Versen
+                           <br>aus dem Zeit-Alter der Minne-Singer
+                           <br>mit einer eigenhändigen historischen
+                           <br>Nachricht von Bodmer
+                           <br>ergebensten
+                           <br>J v Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           XLI.
+                           Nro 41
+                           508.
+                           Eppishausen am 12 Hornungs 1824
+                           Verehrtester Herr und Freund!
+                           Bei der Rükker von der Hochzeit
+                           meines zweiten Sones /: Regierungs Rat z. Sigmaringen:/ empfieng ich durch
+                           meinen Freund Ittner zu Konstanz Ihre freundschaftlichen, mir so lieben
+                           Zeilen vom 31t Jänner. Ich bin sehr gerürt durch die so freundliche Wieder-
+                           holung Ihrer gütigen Einladung auf den Früling, der ich mit wahrem Ver-
+                           gnügen folgen werde, wenn Sie einmal wieder von Ihrer ehrenvollen
+                           Reise, zu welcher das Zutrauen ds Vaterlandes Sie beauftraget hat,
+                           bei Ihren Penaten angelangt sein werden. Die gütige Teilname unserer
+                           Berner Freunde an meinem Wol, macht mich ganz beschämt; denn ich bin
+                           gegen dieselben, besonders gegen den verehrungswürdigen Grafen
+                           von Mülinen, in einen kaum durch die traurigen Ereigniße, welche mich
+                           betroffen haben, zu entschuldigenden Rükstand geraten. Was Sie verehrter
+                           Freund! mir von dem ihm begegneten Unglüksfalle erzälen, hat mich mit
+                           dem tiefsten Schmerze erfüllt; ich sezte mich mit all der Lebhaftigkeit
+                           meiner unglüklichen Phantasie an seine Stelle und noch kann ich mir die
+                           schrekliche Szene mit der sterbenden Tochter, und der armen Mutter, nicht
+                           aus dem Gemüte bringen. Wem der Himmel solche Prüfungen aufleget,</p>
+                        
+                        <p>
+                           dem muß er hohe Kraft verleihen, wenn er nicht unterliegen soll. Gr. Mülinen
+                           hatte mir einen Stammbaum der Grafen v. Werdenberg zugesendet, über
+                           dessen Richtigkeit ich ihm meine Meinung sagen sollte; Sie kennen die Verworren-
+                           heit, in welcher diese Genealogie bei den Schriftstellern liegt. Ich hatte einige
+                           Hofnung in Siegmaring, dem lezten Size der Werdenberger Etwas urkundliches
+                           zu entdeken, und da die Vermälung meines Sones einen mehrtägigen Auf-
+                           enthalt daselbst verursachte; so stellte ich sogleich meine Forschungen an:
+                           allein, da der schwed: Feldmarschall Gustaf Horn im 30 järigen Kriege,
+                           mit dem Städtchen, auch die Burg und ds ganze Archiv verbrannte; so war
+                           ich mit meiner Arbeit bald am Ende; denn es ist auch nicht eine Urkunde dort,
+                           die über die Mitte ds XVI J. H. hinaufreichte.
+                           Die schweizerischen Altertümer ds H. Prof Wyß kenne ich nicht, u. fand sie
+                           leider noch in keinem Bücherverzeichniße angezeigt. Die dreiekigte Kirche
+                           zu Greifensee, welche H Inspektor Horner für mich aufnemen z. laßen
+                           versprochen, habe ich nie erhalten; ich weis aber daß die Riße davon sich in
+                           den Händen eines Zürcherischen Baumeisters befinden, deßen Namen H.
+                           Horner Ihnen wol angeben wird. Die noch vorhandenen Werke ds Tutilo in</p>
+                        
+                        <p>
+                           510.
+                           Elfenbein, hat H. v. Ittner in Gyps abgiessen lassen, und würde sie gerne mitteilen.
+                           Aber was Sie mir von der St. Gallischen Stifts-Bibliotheke erzälen, ist ganz und
+                           gar unbegreiflich und grenzt an Unsinn. Die ganze literar: Welt muß sich da
+                           gegen erheben. Ich hoffe aber doch, daß es so nicht bleiben wird, nicht bleiben
+                           kann. Eine ernstliche Rüge in einem vielgelesenen Blatte, sollte one
+                           allen Verzug ergehen; vielleicht daß Furcht vor Schande mehr bewirken würde
+                           als alle mündliche u. schriftliche Vorstellungen. Soll denn das faule Mönchtum aufs
+                           neue beginnen? O neunzehentes Jahrhundert, wohin fängst du an deinen Gang
+                           zu nemen!
+                           Sehr begierig bin ich Ihre Arbeit, über die abwechselnde Zuteilung ds
+                           Thurgaues im Mittelalter, im Geschichtforscher zu lesen, und für ebenso verdienst-
+                           lich halte ich eine diplomatisch hergestellte Series Abb: St. Gallensium, welche die
+                           einmal nicht zu entschuldigende Unklarheit ds H. vArx verbeßern wird.
+                           Damit Sie in Bern zeigen können, daß ich in meiner Abgeschiedenheit nicht so
+                           ganz müßig gewesen bin, werde Ihnen einige Exemplare vom zweiten Bande ds
+                           Liedersaales für unsere dortigen Freunde mit geben, welche zugleich auch einiger
+                           maßen mein langes Stillschweigen entschuldigen mögen.</p>
+                        
+                        <p>
+                           4. 511.
+                           daß Sie in der Feststellung ds Planes der Geschichte Appenzells, der Ansicht gefolgt
+                           sin, welche allgemein für partikular Geschichten gilt, wird sie nicht gereuen; die
+                           Klarheit und Consequenz, welche Sie hiedurch in Ihre Chronologie bringen, zu-
+                           sammen der erleichterten Übersicht ds Ganzen, muß entscheidend für die
+                           allgemeine brauchbarkeit ds Werkes beförderlich sein: auf dem andern Wege,
+                           wenn Sie nämlich den begebenheiten ds Klosters gefolgt wären, würden Sie
+                           blos eine Chronik zu Stande gebracht haben, da Sie nun eine Geschichte geben.
+                           Erlauben Sie mir hier eine Anfrage, über eine Stelle Ihres briefes! Sie sagen:
+                           "Ich habe die Fränkische Epoche vollendet, u. an den Auszügen für d. Karolingische
+                           "Epoche angefangen." Die teutschen Geschichtforscher begreiffen unter der benennung:
+                           Fränkische Epoche, so wol die Regenten Merovingischen als Karolingischen Stammes und
+                           schließen dieselbe gewönlich mit Karl III dem diken /: † 888 :/ obschon Einige auch
+                           noch
+                           den unächten K. Arnulph dazu aufnemen. Sind Sie nicht auch dieser Meinung?
+                           Ad Vocem Karl ds diken, muß ich Ihnen doch sagen, daß ich diese Tage in Konstanz eine
+                           noch ganz unbekannte Reichenauische Original Urkunde dieses Kaisers /: actum
+                           Papia vii Id. 8brs. 883 :/ in die Hände bekam, welche wegen vorzüglicher Erhaltung
+                           der Schrift und ds Siegels, unter die Schönsten diplomat. Denkmale jener Zeit
+                           gehört.</p>
+                        
+                        <p>
+                           572
+                           5.
+                           Nun muß ich Ihnen auch sagen, daß bei der Stadt Konstanz, von der Hand ds Bürger-
+                           meisters Schultheiß, mehrere Folio bände /: ich glaube 9-10. :/ handschriftlicher
+                           Chronikalischer Nachrichten sich befinden, welche von ihm aus der Mitte bis an ds
+                           Ende ds XVI J. H. meist aus Urkunden, deren mehrere angefürt sind,
+                           zusammen getragen wurden. Ittner will mich versicheren, daß Vieles die
+                           Appenzeller Kriege betreffendes darinn vorkomme. Sollten Sie sich ent-
+                           schließen, diese Handschriften zu recognosziren; so würde man Sie Ihnen gerne
+                           zum Gebrauche in Ihre Wonung geben; wozu ich auf d. Fall dß Sie Lust
+                           dazu hätten, schon die vorläufige Einleitung treffen würde. Ittner, der sich
+                           Ihnen vielmal empfielt, würde sich ein Vergnügen machen, hiezu beförderlich z. sein.
+                           Zu der Adquisition ds Cod: trad: St. Gallensium, wünsche ich Ihnen von Herzen
+                           Glük; denn es gehört warhaft Glük dazu, dieses Buch zu erlangen; sollte
+                           Ihnen in der Folge ein weiteres verkäufliches Exemplar bekannt werden; so er-
+                           suche ich Sie um jeden Preiß es für mich kauffen z. laßen. Dies Buch ist ein
+                           wahrer Schaz für die ältere Geographie u. Geschichte unseres Landes. Ich hatte
+                           längere Zeit das dem H. v. Arx gehörige Exemplar hir im Hause, und sahe aus
+                           seinen eigenhändigen Randgloßen, dß es einer Revision sehr bedarf.</p>
+                        
+                        <p>
+                           513.
+                           Die v. Zachischen Hefte der interessanten Corresspondence, gehen hier, von meinem
+                           verbindlichsten Danke begleitet zurúk. Die Charte v. Caramanien ds Beaufort,
+                           u. Rúppels Charte vom Nil von Wadi Halfa bis oberhalb Dongola, waren mir sehr ange=
+                           nehm z. sehen. Bilibld Pirkheimers Úbersezung ds Ptolemaios besize ich selbst. Man
+                           hat in lezter Zeit den alten Ptolemaios wieder zu Ehren sezen wollen, u. besonders
+                           hat ein Westphálischer Prof: in Bezug auf die Geographie Teutschlands ihn úber den
+                           grúnen Klee gelobt; was um so erstaunens werter ist, da der gute Alexandriner
+                           Teutschland nie sah; hat doch Regiomontanus ein ganzes Buch geschrieben, úber die
+                           geograph Bóke die Ptolemaios geschoßen hat! Úbrigens bleibt die Zeitschrift ds H.
+                           v.
+                           Zach immer eine der gehaltvollesten unserer schreibseligen Zeit, und wenn Sie dieselbe
+                           halten; so werdn Sie mich durch Mitteilung der Hefte sehr verbinden. Nun aber ist
+                           es
+                           Zeit, daß ich meinen schon úber die Gebúr angewachsenen Brief schließe! leben Sie
+                           also recht wol mein verehrungs wúrdiger Freund u. genemigen Sie den Aus=
+                           druk aufrichtigster Hochachtung
+                           Ihres
+                           Beieket St: Gerons Leben in Versen
+                           aus dem Zeit-Alter der Minne-Singer
+                           mit einer eigenhändigen historischen
+                           Nachricht von Bodmer
+                           ergebensten
+                           J v Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,341 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Emil Braun an Joseph von Laßberg (11.09.1831).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1591</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2378</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1591/">https://dl.ub.uni-freiburg.de/diglit/autogr1591/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Venedig 11 Septbr 1831.
+                           <br>Gott zum Gruß und was ich sonst Liebs und Gutes
+                           <br>vermag!
+                           <br>Mein theurer Herr von Laßberg!
+                           <br>Ein Brief von Ihnen, ein bitter-süßer lieber Brief
+                           <br>von Eppishausen wurde mir erst heute und ganz unerwartet
+                           <br>auf der Post in Venedig eingehändigt. Ich erbrach ihn be-
+                           <br>gierig und las ihn hastig; jedes Wort, was Sie an mich
+                           <br>mit fester Hand niedergeschrieben haben, ist mir zu
+                           <br>Herzen gedrungen: ich danke Ihnen wie immer herzlich
+                           <br>und von ganzem Gemüth für Ihre Zurechtweisung,
+                           <br>für Ihren Tadel, vor allem für Ihre Aufrichtigkeit.
+                           <br>Es ist eine Eigenthümlichkeit von mir, daß ich immer
+                           <br>denen am meisten zugethan bin, die mich gerade und
+                           <br>offen, aber strenger und gerechter Weise züchtigen. Bleiben
+                           <br>Sie mir in dieser Weise als innig geliebter Meister</p>
+                        
+                        <p>
+                           <br>nahe: ich hoffe von Gott, daß Sie nicht über
+                           <br>den ungehorsamen und dankvergeßenen Zögling
+                           <br>zu klagen haben!
+                           <br>Doch über einige Punkte in Kurzem folgendes:
+                           <br>Die Gräfin von Bothmer, welche vielleicht mit Fräulein
+                           <br>Louise Purgold Ihre Clause heimsucht und Ihnen
+                           <br>einige Zeilen von mir überbringt, ist eine ehrbare
+                           <br>Matrone, von deren gerechten Wandel ich sichere
+                           <br>Kunde habe; übrigens kommt sie, wenn sie kommt,
+                           <br>blos meiner Freundin Louise zu Gefallen einige
+                           <br>Stunden auf Ihr Schloß: die Gräfin Bothmer, welche
+                           <br>Sie auch sogar schön nennen, hat mit dieser
+                           <br>vielleicht nichts als den Namen gemein. – Nr. 2. Der
+                           <br>Major Weishaupt hat nur unter der Bedingung
+                           <br>einen Empfehlungsbrief an Sie angenommen, daß
+                           <br>sein Weg ihn in Ihre Nähe führe: vielleicht
+                           <br>ist es Discretion, vielleicht sind es andere Gründe,
+                           <br>welche ihn abgehalten haben das schöne Schloß
+                           <br>zu Eppishausen zu besuchen, deßen ehrwürdigen Be-
+                           <br>sitzer er aus den Reden meiner Freunde und wohl
+                           <br>auch durch mich hat hochachten lernen und welchen
+                           <br>kennen zu lernen bescheidener Wunsch bei ihm war.
+                           <br>Herr Cleasby ist Nr. 3. ein Esel und ich füge
+                           <br>zu meiner Entschuldigung nur hinzu, daß es mich
+                           <br>in München bei Männern wie Schmeller, deßen
+                           <br>Gunst er allerdings sich versichert zu haben scheint,
+                           <br>in Mißcredit gebracht haben würde, wenn</p>
+                        
+                        <p>
+                           <br>ich ihm begegnet wäre, wie er es verdiente. Er
+                           <br>ist aus Carlsbad schnell nach München zurückgeeilt
+                           <br>um an einer Reise nach Griechenland, von der Thiersch
+                           <br>Urheber ist, Theil zu nehmen: selbst an Sie zu
+                           <br>schreiben und sich mehrfach zu entschuldigen hat
+                           <br>er mir versprochen, aber er ist ein Engländer und
+                           <br>ist nun auch dazu noch ein Hundsfott. Basta!
+                           <br>Ja wohl ist zu viel zu sehen in dem überreichen Lande,
+                           <br>Italien geheiszen. Soviel habe ich nie geahndet: ich
+                           <br>würde es villeicht nicht gewagt haben mit dem
+                           <br>schwagen Auge eines Sterblichen diesen himmlischen
+                           <br>Schaaren in Ihrem Götterglanze entgegenzutreten. Aber
+                           <br>die felix culpa, sie ist verübt und ich sehe mich,
+                           <br>dem riesigen Strome und seinen sich selbst verschlingen-
+                           <br>den Wellen übergeben, genöthigt Hände und Füsze
+                           <br>zum Schwimmen auszurecken. Was ist das für eine
+                           <br>Zeit gewesen, welche zwischen der unsrigen und
+                           <br>einer gänzlich verschollenen riesengrosz dazwischenliegt!
+                           <br>Wie wenig ist sie gewürdigt, wer hat sie recht
+                           <br>erkannt! Was liesze sich an dem einen Phäno-
+                           <br>men des menschlichen Geistes nachweisen, an der
+                           <br>Kunst des Mittelalters, die selbst der Genius eines
+                           <br>Winkelmann hat unbezsungen laszen müszen.
+                           <br>Ich fühle mich vernichtet und diesz ist vielleicht
+                           <br>der einzige Nutzen dieser meiner Reise, dasz mein
+                           <br>Mund die Namen solcher theogonischen Naturen,
+                           <br>wie die der venezianischen Meister, forthin nicht
+                           <br>mehr entweiht. – Ich habe manches über eine</p>
+                        
+                        <p>
+                           <br>Geschichte der Kunst im Mittelalter gedacht und
+                           <br>werde manchen Gedanken, wenn auch noch nicht
+                           <br>zur Mittheilung reif, Ihnen mündlich mittheilen.
+                           <br>Ich sehe dabei Ihren strengen Zurechtweisungen ge-
+                           <br>trost entgegen: sind Sie mir mit gewohnter Liebe
+                           <br>und Geradheit nahe, so wird sich das Gold im
+                           <br>Feuer bewähren und ich werde Ihnen dankbar
+                           <br>sein, wenn Sie mir die Trug- und Traumge-
+                           <br>stalten, die mich vielleicht besessen halten, be-
+                           <br>kämpfen helfen.
+                           <br>Und nun, mein theuerster Herr von Laßberg,
+                           <br>sage ich Ihnen noch einmal meinen schönsten
+                           <br>herzlichsten Dank für Ihren lieben lieben Brief,
+                           <br>der mich auf den Lagunen überrascht hat.
+                           <br>Ihre Aufträge werde ich pünktlich zu besorgen mich
+                           <br>bemühen: ich habe mich schon hie und da nach
+                           <br>einer Kleinigkeit für die blaue Stube auf Eppis-
+                           <br>hausen umgesehen, aber ich bin bis jetzt nur einem
+                           <br>heil. Thomas von Aquin begegnet, der Ihnen
+                           <br>obwohl der Theolog der Theologen und als schöne
+                           <br>Incunabel auf breitem Rand doch nicht taugt.
+                           <br>Von Mailand aus erhalten Sie noch einen Brief
+                           <br>von mir und dorthin könnten Sie mir auch
+                           <br>wohl mit einigen Worten die Frage beantworten,
+                           <br>ob ich mit meinem Freund, Landsmann und Reise-
+                           <br>gefährten nach Eppishausen kommen darf. Ewig Ihr treuer
+                           <br>Zögling Emil Braun</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Venedig 11 Septbr 1831.
+                           Gott zum Gruß und was ich sonst Liebs und Gutes
+                           vermag!
+                           Mein theurer Herr von Laßberg!
+                           Ein Brief von Ihnen, ein bitter-süßer lieber Brief
+                           von Eppishausen wurde mir erst heute und ganz unerwartet
+                           auf der Post in Venedig eingehändigt. Ich erbrach ihn be-
+                           gierig und las ihn hastig; jedes Wort, was Sie an mich
+                           mit fester Hand niedergeschrieben haben, ist mir zu
+                           Herzen gedrungen: ich danke Ihnen wie immer herzlich
+                           und von ganzem Gemüth für Ihre Zurechtweisung,
+                           für Ihren Tadel, vor allem für Ihre Aufrichtigkeit.
+                           Es ist eine Eigenthümlichkeit von mir, daß ich immer
+                           denen am meisten zugethan bin, die mich gerade und
+                           offen, aber strenger und gerechter Weise züchtigen. Bleiben
+                           Sie mir in dieser Weise als innig geliebter Meister</p>
+                        
+                        <p>
+                           nahe: ich hoffe von Gott, daß Sie nicht über
+                           den ungehorsamen und dankvergeßenen Zögling
+                           zu klagen haben!
+                           Doch über einige Punkte in Kurzem folgendes:
+                           Die Gräfin von Bothmer, welche vielleicht mit Fräulein
+                           Louise Purgold Ihre Clause heimsucht und Ihnen
+                           einige Zeilen von mir überbringt, ist eine ehrbare
+                           Matrone, von deren gerechten Wandel ich sichere
+                           Kunde habe; übrigens kommt sie, wenn sie kommt,
+                           blos meiner Freundin Louise zu Gefallen einige
+                           Stunden auf Ihr Schloß: die Gräfin Bothmer, welche
+                           Sie auch sogar schön nennen, hat mit dieser
+                           vielleicht nichts als den Namen gemein. – Nr. 2. Der
+                           Major Weishaupt hat nur unter der Bedingung
+                           einen Empfehlungsbrief an Sie angenommen, daß
+                           sein Weg ihn in Ihre Nähe führe: vielleicht
+                           ist es Discretion, vielleicht sind es andere Gründe,
+                           welche ihn abgehalten haben das schöne Schloß
+                           zu Eppishausen zu besuchen, deßen ehrwürdigen Be-
+                           sitzer er aus den Reden meiner Freunde und wohl
+                           auch durch mich hat hochachten lernen und welchen
+                           kennen zu lernen bescheidener Wunsch bei ihm war.
+                           Herr Cleasby ist Nr. 3. ein Esel und ich füge
+                           zu meiner Entschuldigung nur hinzu, daß es mich
+                           in München bei Männern wie Schmeller, deßen
+                           Gunst er allerdings sich versichert zu haben scheint,
+                           in Mißcredit gebracht haben würde, wenn</p>
+                        
+                        <p>
+                           ich ihm begegnet wäre, wie er es verdiente. Er
+                           ist aus Carlsbad schnell nach München zurückgeeilt
+                           um an einer Reise nach Griechenland, von der Thiersch
+                           Urheber ist, Theil zu nehmen: selbst an Sie zu
+                           schreiben und sich mehrfach zu entschuldigen hat
+                           er mir versprochen, aber er ist ein Engländer und
+                           ist nun auch dazu noch ein Hundsfott. Basta!
+                           Ja wohl ist zu viel zu sehen in dem überreichen Lande,
+                           Italien geheiszen. Soviel habe ich nie geahndet: ich
+                           würde es villeicht nicht gewagt haben mit dem
+                           schwagen Auge eines Sterblichen diesen himmlischen
+                           Schaaren in Ihrem Götterglanze entgegenzutreten. Aber
+                           die felix culpa, sie ist verübt und ich sehe mich,
+                           dem riesigen Strome und seinen sich selbst verschlingen-
+                           den Wellen übergeben, genöthigt Hände und Füsze
+                           zum Schwimmen auszurecken. Was ist das für eine
+                           Zeit gewesen, welche zwischen der unsrigen und
+                           einer gänzlich verschollenen riesengrosz dazwischenliegt!
+                           Wie wenig ist sie gewürdigt, wer hat sie recht
+                           erkannt! Was liesze sich an dem einen Phäno-
+                           men des menschlichen Geistes nachweisen, an der
+                           Kunst des Mittelalters, die selbst der Genius eines
+                           Winkelmann hat unbezsungen laszen müszen.
+                           Ich fühle mich vernichtet und diesz ist vielleicht
+                           der einzige Nutzen dieser meiner Reise, dasz mein
+                           Mund die Namen solcher theogonischen Naturen,
+                           wie die der venezianischen Meister, forthin nicht
+                           mehr entweiht. – Ich habe manches über eine</p>
+                        
+                        <p>
+                           Geschichte der Kunst im Mittelalter gedacht und
+                           werde manchen Gedanken, wenn auch noch nicht
+                           zur Mittheilung reif, Ihnen mündlich mittheilen.
+                           Ich sehe dabei Ihren strengen Zurechtweisungen ge-
+                           trost entgegen: sind Sie mir mit gewohnter Liebe
+                           und Geradheit nahe, so wird sich das Gold im
+                           Feuer bewähren und ich werde Ihnen dankbar
+                           sein, wenn Sie mir die Trug- und Traumge-
+                           stalten, die mich vielleicht besessen halten, be-
+                           kämpfen helfen.
+                           Und nun, mein theuerster Herr von Laßberg,
+                           sage ich Ihnen noch einmal meinen schönsten
+                           herzlichsten Dank für Ihren lieben lieben Brief,
+                           der mich auf den Lagunen überrascht hat.
+                           Ihre Aufträge werde ich pünktlich zu besorgen mich
+                           bemühen: ich habe mich schon hie und da nach
+                           einer Kleinigkeit für die blaue Stube auf Eppis-
+                           hausen umgesehen, aber ich bin bis jetzt nur einem
+                           heil. Thomas von Aquin begegnet, der Ihnen
+                           obwohl der Theolog der Theologen und als schöne
+                           Incunabel auf breitem Rand doch nicht taugt.
+                           Von Mailand aus erhalten Sie noch einen Brief
+                           von mir und dorthin könnten Sie mir auch
+                           wohl mit einigen Worten die Frage beantworten,
+                           ob ich mit meinem Freund, Landsmann und Reise-
+                           gefährten nach Eppishausen kommen darf. Ewig Ihr treuer
+                           Zögling Emil Braun</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [45.439722,12.331944], label: "Venedig", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

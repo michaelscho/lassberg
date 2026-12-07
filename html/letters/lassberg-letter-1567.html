@@ -1,0 +1,419 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Emil Braun an Joseph von Laßberg (11.07.1831).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1590</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2370</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1590/">https://dl.ub.uni-freiburg.de/diglit/autogr1590/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten am 21 July. 1831.
+                           <br>München 11. Jul. 1831.
+                           <br>Gott zum Gruß und was ich sonst Liebs und Gutes vermag!
+                           <br>Mein theurer lieber guter Meister Sepp, mein bester Herr von Laßberg!
+                           <br>Auch Ihr lieber Brief kam lang ersehnt und sehr erwünscht. Ich wollte jeden Tag an
+                           Sie schreiben
+                           <br>und ich eröffne meinen Brief diesmal wie gewöhnlich mit einer Bitte: Antworten Sie
+                           mir, sobald
+                           <br>Sie nur immer können mit ein Paar Worten, ob Sie im Ernst gern nächsten Herbst Italien
+                           <br>gesehen hätten? ob ich mit Ihnen oder Sie mit mir das schöne Land in dem schönen Herbst,
+                           <br>der zu dem schönsten wonnigsten Frühling gehört, besuchen wollen? oder ob Sie mir
+                           rathen
+                           <br>mich ohne Meister in die weite Welt zu machen und Sie ungeschoren zu laßen?
+                           <br>In Bohtzen in Tyrol befindet sich auf einem alten Schloße eine Freskomalerei aus der
+                           <br>alt-italienischen Schule, welche durch mehrere Säle hindurchläuft und die Geschichten
+                           der Tafelrunde,
+                           <br>Tristan und Isalde, und auch Riesen aus der deutschen Heldensage etc. befaßt, nebst
+                           allegorischen
+                           <br>Figuren. Die Kunstdarstellung soll durchaus werthvoll sein und in der Weise des Taddeo
+                           <br>Gaddi. Prof. Schorn hat sie gesehen, aber nicht vollständige Notizen darüber sammeln
+                           können,
+                           <br>weil mit den Geschichten nicht sattsam bekannt. Görres hat nicht alle gesehen, aber
+                           <br>Notizen darüber. Schorn verspricht sich etwas von einer genaueren Untersuchung, schon
+                           des
+                           <br>Kunstwerths der Darstellungen wegen. - Wer könnte dieß nur beßer in der Welt ausführen
+                           <br>als Meister Sepp? Also: wollen Sie nicht mit nach Italien, so bestimmen Sie mir Ort,
+                           <br>Zeit etc. wann ich Sie in Botzen oder sonst wo treffen kann, entweder auf meiner Hinreise
+                           <br>oder auf meiner Rückreise. Disponibel bin ich vom 1 Aug. an bis zum letzten Oktober.</p>
+                        
+                        <p>
+                           <br>Ich weiß selbst dießmal nicht, wohin mit aller Zeit? - Nicht wahr? Sie sind so gut,
+                           <br>freundlich und gefällig mir mit ein Paar Worten, Wörtlein oder was es sonst hergiebt,
+                           möglichst
+                           <br>bald den Kopf zurecht zu setzen. - Wäre es aber möglich, daß ich Ihnen auf irgend
+                           eine
+                           <br>Weise als Handarbeiter bei Ihren Urkundenjagden u. dgl. zur Seite sein könnte, so
+                           wissen Sie ja,
+                           <br>daß Sie durch einen einzigen Wink mich zu dem glücklichsten Menschen von der Welt
+                           machen
+                           <br>würden, indem ich nichts Schöneres kenne als mich denen ganz dankbar zu erweisen,
+                           denen
+                           <br>ich so vieles, so schönes und so großes, kurz die herrlichsten unsterblichen Augenblicke
+                           <br>meines Lebens und Treibens verdanke. An Sie knüpft sich zu viel, was ich im innersten
+                           <br>Busen stets liebevoll und treu bewahre. Ich habe Sie sehr lieb! -
+                           <br>Nichts in der Welt könnte mich so tief betrüben, als wenn ich mich Ihrer wohlthätigen
+                           <br>Eindrücke auf mein wahrhaftig empfängliches Gemüth unwürdig zeigen würde. Ich bin
+                           daher
+                           <br>schon ganz bänglich, daß ich Ihnen dießmal nicht habe Ihre Zufriedenheit abgewinnen
+                           können. -
+                           <br>Ihren Dank habe ich ja immer schon zu meiner Beschämung zum Voraus! - a) Die rote
+                           Kappe
+                           <br>war zu eng; ich habe sie nach dem mir angedeuteten Maß ausgewählt. War sie sonst recht?
+                           <br>Was hätten Sie lieber gewünscht? Wie sind Sie von dem Preis zufrieden? Schreiben Sie
+                           doch;
+                           <br>ich habe ihn deshalb beigesetzt nicht ohne Ueberwindung. b) Die Brille hätten Sie
+                           sollen
+                           <br>sogleich zurücksenden, da sie nicht paßen wollte; deshalb habe ich ja mit dem Hrn.
+                           <br>Utzschneider so lange unterhandelt. Ich habe es ja so gut gemacht als ich konnte.
+                           <br>Endlich ist die ganze Ladung zu spät angekommen. Das thut mir leid. Ich habe sogleich
+                           <br>nach Empfang Ihres lieben Briefes alles bereit gelegt und sofort durch den Lindauer
+                           <br>Boden, welche Gelegenheit ich prüfen wollte, abgesandt. - Daß Ihr schöner prachtvoll
+                           <br>geschriebener Livius nichts tauge habe ich nicht geschrieben. So redet man nicht
+                           <br>von einer so kostbaren Membrane. Aber er ist in Italien geschrieben und hat starke
+                           <br>Interpolationen, welche gewiß nicht unwichtig und häufig sehr belehrend sind. Ich
+                           habe
+                           <br>auch hinlängliche Proben in meine Ausgabe eingetragen, um irgend einem Philologen
+                           <br>davon sagen zu können. Nur würde der Cod. zu einer sofortigen Textesrezension nicht
+                           ohne
+                           <br>andere Hülfsmittel gebraucht werden können. Deshalb haben wir die Collation nicht
+                           <br>beendigt, weil jetzt die Zeit dazu fehlte. Ich hatte auf Gelegenheit gehofft, sonst
+                           würden
+                           <br>Sie ihn mit vielem Dank schon zurückerhalten haben. Uebrigens ist er bei mir sorg-
+                           <br>fältig aufgehoben und Sie brauchen nicht bange zu sein darum.</p>
+                        
+                        <p>
+                           <br>In Betzen Hochzeit habe ich gar einen Vers ausgelaszen: nu! das ist eine Sünde und
+                           <br>für einen Abschreiber eine grosze, aber welcher gute Catholix läszt seinem christlichen
+                           <br>Mitbruder nicht Verzeihung und Gnade angedeihen? – Ein Brief von Jacob Grimm
+                           <br>forderte mir das von Ihnen angezeigt Paquet ab, weil er Eggen Ausfarth wozu brauche.
+                           <br>Ich habe ihm mein Eggenliet gesendet. – Herrn von Boisserée habe ich Jhren werthen
+                           <br>Brief erst vor Kurzem überbringen können. Er war nach Stuttgard verreist. Er hat mich
+                           <br>sehr freundlich aufgenommen und ich habe einen sehr angenehmen und unterhaltend-lehr-
+                           <br>reichen Mittag bei ihm verbracht. Er wird Jhnen schreiben. Er räth nicht den Liedersaal
+                           <br>selbst zu verkaufen sondern Fr. Perthes in Gotha zu befragen, auf welche Weise man
+                           <br>solch ein Prachtwerk in würdige Hände auf dem Wege des Buchhandels liefern könne?
+                           <br>Soll ich an ihn schreiben? Boiss. meint er könne am ersten rathen und wisse die
+                           <br>Aufopferungen des Meister Sepp auf Eppishausen zu würdigen und anzuerkennen.
+                           <br>Wegen Herausgabe einer Zeitschrift für altdeutsche Liter. u. Kst: habe ich Maszmann
+                           mehrmal
+                           <br>aufgemuntert, aber er hat jetzt nichts als den Todtentanz. Freuen Sie sich: Michaeli
+                           wird er
+                           <br>Sie besuchen! – Ihr Liedersaal ist ein Werk von hohem Verdienst. Die Argumente allein
+                           <br>nützen mehr als ganze Commentare und Glossare zur Auswahl von Leuten mit und ohne
+                           <br>grammatikalischen Unterbau. Jch schätze dies Buch und seinen Herausgeber täglich mehr
+                           <br>und höher. Wenn die Nibelungen etwas Aehnliches erhalten, dann kann ihm nicht leicht
+                           <br>jemand entgegentreten und auch nur sagen: Magna voluisse – Andere anders aber das
+                           <br>Eigene ganz vollkommen – ach es lieszen sich viele Bogen davon voll schreiben, wenigstens
+                           <br>beszere Anzeigen als bisher davon ins Publikum gelangt sind. Mit dem Loben ists nicht
+                           <br>allein gethan. Man musz auch zu loben gelernt haben; aber Loben und Lieben die beiden
+                           <br>gehen immer selbander. – Zech heiszt der junge Mann mit dem ich das Nibelungenlied
+                           zum
+                           <br>gröszten Theil gelesen habe, er hat es für sich durchlesen hernach. Villeicht sucht
+                           er Sie
+                           <br>mit einem Grusz von dem Zögling des Meister Seppi auf, nebst einem Herrn v. Schack
+                           –
+                           <br>Zwei tüchtige brave und wolgesinnte junge Leute die vor dem Meister Sepp hohe
+                           <br>Achtung haben. Wer sollte die auch nicht haben? – Die Taylorsche Ausgabe vom Homer
+                           <br>ist die welche Winkelmann stets bei sich geführt hat. – Die Empfehlungsbrief. an
+                           <br>Schw. u. Uhl. bitte ich poste restante nach Tübingen und Stuttgart zu senden unter
+                           der
+                           <br>addresse: Mr. Cleasby aus London.</p>
+                        
+                        <p>
+                           <br>Die Beschreibg des latein. Cod. und die Abschrift des Liedes sende ich heute
+                           <br>noch nicht. Ich könnte den Brief noch nicht absenden und meine Sach hat Eile. —
+                           <br>Von den Büchern mit beigesetzten Preisen können Sie keines brauchen? — Hr. Prof.
+                           <br>Amsler läßt sich Ihnen freundschaftlichst empfehlen. Er hat eine Grablegung
+                           <br>nach Raphael gestochen. Die Zeichnung zum Nibelungenlied, welche in Ihren Händen
+                           <br>ist, hat er für sich zu stechen Lust gehabt. Ich habe Ihre Bedenken in Bezug
+                           <br>mitgetheilt
+                           <br>auf die Abweichungen mit dem Lied aufmerksam gemacht und er war damit ein-
+                           <br>verstanden. — Auch über die Bücher, welche die Bibliothek zum Tausch wird
+                           <br>anbieten können, werden Sie baldigst durch mich Nachricht erhalten.
+                           <br>Aber vor allem und doch hintennach: wie geht es mit Ihrer Gesund-
+                           <br>heit? Husten Sie noch? — Schonen Sie sich doch! Bitte, bitte! — Seien
+                           <br>Sie doch menschlich, seien Sie christlich gegen sich! Warum haben Sie mir
+                           <br>den Cod. der Hätzlerin nicht geschickt? Wie gern hätte ich abgeschrieben!
+                           <br>Zählen Sie mich denn auch den Largis promissis bei. Jugend hat
+                           <br>keine Tugend — nu so verträgt sie einen Rippenstoß mehr oder bedarf
+                           <br>eines solchen Circumflexes hie und da. Bei mir können Sie immer etwas
+                           <br>härter auftreten, ich bin etwas plumb und töppisch von Natur: daher
+                           <br>so häufig ein gewisser Mangel an Aufmerksamkeit und Zartsinn.
+                           <br>So kann ich mich noch nicht darüber trösten — denn hinterher komme
+                           <br>ich schon zur Einsicht und zur Reue — daß ich Sie durch meinen Besuch und
+                           <br>durch meinen fortgesetzten Aufenthalt abhielt zu Ihrem lieben Sohn zu
+                           <br>eilen. Ihre Versicherungen vom Gegentheil kann ich nur für schöne Ausdrücke
+                           <br>Ihrer unendlichen Gutmüthigkeit und Langmuth und Geduld hinnehmen.
+                           <br>Also Ihr lieber Herr Sohn befindet sich wohl? Boiss. hat sich ange-
+                           <br>legentlichst danach erkundigt. Ich nehme großen Antheil daran, obgleich
+                           <br>Sie mich wenig davon wissen laßen. Thuen Sie das doch. Man braucht
+                           <br>die Menschen nicht gerade von Angesicht zu Angesicht zu kennen um Ihnen
+                           <br>lebhafte Theilnahme zu schenken und alles was Sie angeht!
+                           <br>Ihr dankbarer treuer Zögling Emil Braun</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten am 21 July. 1831.
+                           München 11. Jul. 1831.
+                           Gott zum Gruß und was ich sonst Liebs und Gutes vermag!
+                           Mein theurer lieber guter Meister Sepp, mein bester Herr von Laßberg!
+                           Auch Ihr lieber Brief kam lang ersehnt und sehr erwünscht. Ich wollte jeden Tag an
+                           Sie schreiben
+                           und ich eröffne meinen Brief diesmal wie gewöhnlich mit einer Bitte: Antworten Sie
+                           mir, sobald
+                           Sie nur immer können mit ein Paar Worten, ob Sie im Ernst gern nächsten Herbst Italien
+                           gesehen hätten? ob ich mit Ihnen oder Sie mit mir das schöne Land in dem schönen Herbst,
+                           der zu dem schönsten wonnigsten Frühling gehört, besuchen wollen? oder ob Sie mir
+                           rathen
+                           mich ohne Meister in die weite Welt zu machen und Sie ungeschoren zu laßen?
+                           In Bohtzen in Tyrol befindet sich auf einem alten Schloße eine Freskomalerei aus der
+                           alt-italienischen Schule, welche durch mehrere Säle hindurchläuft und die Geschichten
+                           der Tafelrunde,
+                           Tristan und Isalde, und auch Riesen aus der deutschen Heldensage etc. befaßt, nebst
+                           allegorischen
+                           Figuren. Die Kunstdarstellung soll durchaus werthvoll sein und in der Weise des Taddeo
+                           Gaddi. Prof. Schorn hat sie gesehen, aber nicht vollständige Notizen darüber sammeln
+                           können,
+                           weil mit den Geschichten nicht sattsam bekannt. Görres hat nicht alle gesehen, aber
+                           Notizen darüber. Schorn verspricht sich etwas von einer genaueren Untersuchung, schon
+                           des
+                           Kunstwerths der Darstellungen wegen. - Wer könnte dieß nur beßer in der Welt ausführen
+                           als Meister Sepp? Also: wollen Sie nicht mit nach Italien, so bestimmen Sie mir Ort,
+                           Zeit etc. wann ich Sie in Botzen oder sonst wo treffen kann, entweder auf meiner Hinreise
+                           oder auf meiner Rückreise. Disponibel bin ich vom 1 Aug. an bis zum letzten Oktober.</p>
+                        
+                        <p>
+                           Ich weiß selbst dießmal nicht, wohin mit aller Zeit? - Nicht wahr? Sie sind so gut,
+                           freundlich und gefällig mir mit ein Paar Worten, Wörtlein oder was es sonst hergiebt,
+                           möglichst
+                           bald den Kopf zurecht zu setzen. - Wäre es aber möglich, daß ich Ihnen auf irgend
+                           eine
+                           Weise als Handarbeiter bei Ihren Urkundenjagden u. dgl. zur Seite sein könnte, so
+                           wissen Sie ja,
+                           daß Sie durch einen einzigen Wink mich zu dem glücklichsten Menschen von der Welt
+                           machen
+                           würden, indem ich nichts Schöneres kenne als mich denen ganz dankbar zu erweisen,
+                           denen
+                           ich so vieles, so schönes und so großes, kurz die herrlichsten unsterblichen Augenblicke
+                           meines Lebens und Treibens verdanke. An Sie knüpft sich zu viel, was ich im innersten
+                           Busen stets liebevoll und treu bewahre. Ich habe Sie sehr lieb! -
+                           Nichts in der Welt könnte mich so tief betrüben, als wenn ich mich Ihrer wohlthätigen
+                           Eindrücke auf mein wahrhaftig empfängliches Gemüth unwürdig zeigen würde. Ich bin
+                           daher
+                           schon ganz bänglich, daß ich Ihnen dießmal nicht habe Ihre Zufriedenheit abgewinnen
+                           können. -
+                           Ihren Dank habe ich ja immer schon zu meiner Beschämung zum Voraus! - a) Die rote
+                           Kappe
+                           war zu eng; ich habe sie nach dem mir angedeuteten Maß ausgewählt. War sie sonst recht?
+                           Was hätten Sie lieber gewünscht? Wie sind Sie von dem Preis zufrieden? Schreiben Sie
+                           doch;
+                           ich habe ihn deshalb beigesetzt nicht ohne Ueberwindung. b) Die Brille hätten Sie
+                           sollen
+                           sogleich zurücksenden, da sie nicht paßen wollte; deshalb habe ich ja mit dem Hrn.
+                           Utzschneider so lange unterhandelt. Ich habe es ja so gut gemacht als ich konnte.
+                           Endlich ist die ganze Ladung zu spät angekommen. Das thut mir leid. Ich habe sogleich
+                           nach Empfang Ihres lieben Briefes alles bereit gelegt und sofort durch den Lindauer
+                           Boden, welche Gelegenheit ich prüfen wollte, abgesandt. - Daß Ihr schöner prachtvoll
+                           geschriebener Livius nichts tauge habe ich nicht geschrieben. So redet man nicht
+                           von einer so kostbaren Membrane. Aber er ist in Italien geschrieben und hat starke
+                           Interpolationen, welche gewiß nicht unwichtig und häufig sehr belehrend sind. Ich
+                           habe
+                           auch hinlängliche Proben in meine Ausgabe eingetragen, um irgend einem Philologen
+                           davon sagen zu können. Nur würde der Cod. zu einer sofortigen Textesrezension nicht
+                           ohne
+                           andere Hülfsmittel gebraucht werden können. Deshalb haben wir die Collation nicht
+                           beendigt, weil jetzt die Zeit dazu fehlte. Ich hatte auf Gelegenheit gehofft, sonst
+                           würden
+                           Sie ihn mit vielem Dank schon zurückerhalten haben. Uebrigens ist er bei mir sorg-
+                           fältig aufgehoben und Sie brauchen nicht bange zu sein darum.</p>
+                        
+                        <p>
+                           In Betzen Hochzeit habe ich gar einen Vers ausgelaszen: nu! das ist eine Sünde und
+                           für einen Abschreiber eine grosze, aber welcher gute Catholix läszt seinem christlichen
+                           Mitbruder nicht Verzeihung und Gnade angedeihen? – Ein Brief von Jacob Grimm
+                           forderte mir das von Ihnen angezeigt Paquet ab, weil er Eggen Ausfarth wozu brauche.
+                           Ich habe ihm mein Eggenliet gesendet. – Herrn von Boisserée habe ich Jhren werthen
+                           Brief erst vor Kurzem überbringen können. Er war nach Stuttgard verreist. Er hat mich
+                           sehr freundlich aufgenommen und ich habe einen sehr angenehmen und unterhaltend-lehr-
+                           reichen Mittag bei ihm verbracht. Er wird Jhnen schreiben. Er räth nicht den Liedersaal
+                           selbst zu verkaufen sondern Fr. Perthes in Gotha zu befragen, auf welche Weise man
+                           solch ein Prachtwerk in würdige Hände auf dem Wege des Buchhandels liefern könne?
+                           Soll ich an ihn schreiben? Boiss. meint er könne am ersten rathen und wisse die
+                           Aufopferungen des Meister Sepp auf Eppishausen zu würdigen und anzuerkennen.
+                           Wegen Herausgabe einer Zeitschrift für altdeutsche Liter. u. Kst: habe ich Maszmann
+                           mehrmal
+                           aufgemuntert, aber er hat jetzt nichts als den Todtentanz. Freuen Sie sich: Michaeli
+                           wird er
+                           Sie besuchen! – Ihr Liedersaal ist ein Werk von hohem Verdienst. Die Argumente allein
+                           nützen mehr als ganze Commentare und Glossare zur Auswahl von Leuten mit und ohne
+                           grammatikalischen Unterbau. Jch schätze dies Buch und seinen Herausgeber täglich mehr
+                           und höher. Wenn die Nibelungen etwas Aehnliches erhalten, dann kann ihm nicht leicht
+                           jemand entgegentreten und auch nur sagen: Magna voluisse – Andere anders aber das
+                           Eigene ganz vollkommen – ach es lieszen sich viele Bogen davon voll schreiben, wenigstens
+                           beszere Anzeigen als bisher davon ins Publikum gelangt sind. Mit dem Loben ists nicht
+                           allein gethan. Man musz auch zu loben gelernt haben; aber Loben und Lieben die beiden
+                           gehen immer selbander. – Zech heiszt der junge Mann mit dem ich das Nibelungenlied
+                           zum
+                           gröszten Theil gelesen habe, er hat es für sich durchlesen hernach. Villeicht sucht
+                           er Sie
+                           mit einem Grusz von dem Zögling des Meister Seppi auf, nebst einem Herrn v. Schack
+                           –
+                           Zwei tüchtige brave und wolgesinnte junge Leute die vor dem Meister Sepp hohe
+                           Achtung haben. Wer sollte die auch nicht haben? – Die Taylorsche Ausgabe vom Homer
+                           ist die welche Winkelmann stets bei sich geführt hat. – Die Empfehlungsbrief. an
+                           Schw. u. Uhl. bitte ich poste restante nach Tübingen und Stuttgart zu senden unter
+                           der
+                           addresse: Mr. Cleasby aus London.</p>
+                        
+                        <p>
+                           Die Beschreibg des latein. Cod. und die Abschrift des Liedes sende ich heute
+                           noch nicht. Ich könnte den Brief noch nicht absenden und meine Sach hat Eile. —
+                           Von den Büchern mit beigesetzten Preisen können Sie keines brauchen? — Hr. Prof.
+                           Amsler läßt sich Ihnen freundschaftlichst empfehlen. Er hat eine Grablegung
+                           nach Raphael gestochen. Die Zeichnung zum Nibelungenlied, welche in Ihren Händen
+                           ist, hat er für sich zu stechen Lust gehabt. Ich habe Ihre Bedenken in Bezug
+                           mitgetheilt
+                           auf die Abweichungen mit dem Lied aufmerksam gemacht und er war damit ein-
+                           verstanden. — Auch über die Bücher, welche die Bibliothek zum Tausch wird
+                           anbieten können, werden Sie baldigst durch mich Nachricht erhalten.
+                           Aber vor allem und doch hintennach: wie geht es mit Ihrer Gesund-
+                           heit? Husten Sie noch? — Schonen Sie sich doch! Bitte, bitte! — Seien
+                           Sie doch menschlich, seien Sie christlich gegen sich! Warum haben Sie mir
+                           den Cod. der Hätzlerin nicht geschickt? Wie gern hätte ich abgeschrieben!
+                           Zählen Sie mich denn auch den Largis promissis bei. Jugend hat
+                           keine Tugend — nu so verträgt sie einen Rippenstoß mehr oder bedarf
+                           eines solchen Circumflexes hie und da. Bei mir können Sie immer etwas
+                           härter auftreten, ich bin etwas plumb und töppisch von Natur: daher
+                           so häufig ein gewisser Mangel an Aufmerksamkeit und Zartsinn.
+                           So kann ich mich noch nicht darüber trösten — denn hinterher komme
+                           ich schon zur Einsicht und zur Reue — daß ich Sie durch meinen Besuch und
+                           durch meinen fortgesetzten Aufenthalt abhielt zu Ihrem lieben Sohn zu
+                           eilen. Ihre Versicherungen vom Gegentheil kann ich nur für schöne Ausdrücke
+                           Ihrer unendlichen Gutmüthigkeit und Langmuth und Geduld hinnehmen.
+                           Also Ihr lieber Herr Sohn befindet sich wohl? Boiss. hat sich ange-
+                           legentlichst danach erkundigt. Ich nehme großen Antheil daran, obgleich
+                           Sie mich wenig davon wissen laßen. Thuen Sie das doch. Man braucht
+                           die Menschen nicht gerade von Angesicht zu Angesicht zu kennen um Ihnen
+                           lebhafte Theilnahme zu schenken und alles was Sie angeht!
+                           Ihr dankbarer treuer Zögling Emil Braun</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.139722,11.574444], label: "München", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

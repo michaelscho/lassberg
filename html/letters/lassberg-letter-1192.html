@@ -1,0 +1,294 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Niklaus Friedrich von Mülinen an Joseph von Laßberg (25.08.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.6</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2183</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Karthause beÿ Thun d. 25 8b
+                           <br>1827.
+                           <br>Hochwohlgeborner Freÿherr!
+                           <br>Verehrtester Herr und Freund.
+                           <br>Nachdem ich mich einige Tage noch in Zürich, dann in Nÿdau
+                           <br>und Bern, beÿ meinen Kindern und Enkeln aufgehalten
+                           <br>hatte, bin ich nun wiederum ruhig in meiner kleinen
+                           <br>Karthause, an Gesundheit gestärkt, und denke mit
+                           <br>Vergnügen an die angenehmen und zum Theile lehrreichen
+                           <br>Stunden zurük, die ich auf dieser Reise und ganz vorzüglich,
+                           <br>verehrtester Herr und Freund, in Ihrem gastfreundlichen
+                           <br>Hause genossen habe. Empfangen Sie meinen besten
+                           <br>Dank für Ihre freundschaftliche Aufnahme, Ihre gefällige
+                           <br>Mittheilung Ihrer reichen litterarischen Schätze, würdigen
+                           <br>Sie mich Ihres schäzbaren Andenkens, und bethätigen Sie
+                           <br>es im künftigen Jahre durch einen Gegenbesuch an den
+                           <br>schönen Gestaden des Thunersees!
+                           <br>Ich habe mit Herrn von Wessenberg, den ich gleich nach meiner
+                           <br>Ankunft in Konstanz besuchte, fast den ganzen folgenden
+                           <br>Tag höchst angenehm zugebracht, und habe die schönen Umgebungen
+                           <br>der, einst so blühenden, izt so gesunkenen, Stadt, die ich seit
+                           <br>meinen Jünglingsjahren nicht mehr gesehen hatte, aufs
+                           <br>neue bewundert. Ich war auch beÿ Castel von dem wir in —</p>
+                        
+                        <p>
+                           <br>Eppishausen gesprochen haben, und hätte gern von ihm einige
+                           <br>alte Waffen gekauft, die er mir aber zu hoch hielt. der Altar St.
+                           <br>Mörkich, auf dessen einer Flügelthüre eine Klosterfrau meines
+                           <br>Geschlechts abgebildet ist, ist fast nicht transportabel; würde
+                           <br>Castel ihn verstäuben, und könte ich die Flügel thür allein
+                           <br>kauffen, so gäbe ich gern ein paar Louis d'or dafür.
+                           <br>Als wir mein werthester Herr Baron, uns von Ihren alten
+                           <br>deutschen Gedichten unterhielten, vergaß ich Sie zu befragen,
+                           <br>ob Sie in keinem derselben, einige Meldung der Jugendliebe
+                           <br>K. Rudolfs von Habsburg, zu einer Ita von Mülinen gefunden
+                           <br>haben, welche die Geburth Albrechts, des Stamvaters der
+                           <br>alten Gfen von Löwenstein zur scandalösen Folge gehabt
+                           <br>hat. Urkundliche Spuren, Familien Überlieferungen,
+                           <br>und die noch jezt bey den Landleuthen der Herschaft Schenkenberg
+                           <br>erhaltene Sage, die schöne Ita habe biß in ihr hohes Alter
+                           <br>im Mülinen (jezt „Effinger“) Hofe in Brugg, ihren Vettern
+                           <br>alle Wochen einmahl gute Krapfen und Almosen
+                           <br>gespendet, machen ein höchst romantisches Ganzes
+                           <br>aus, welches sich wohl zu einem interessanten kleinen
+                           <br>Gedichte hätte eignen können. Alles was den großen Rudolf
+                           <br>näher kennen lehrt, hat wahren historischen Werth.
+                           <br>Die beträchtliche Samlung von Handschriften die ich in Zürich
+                           <br>an mich zu bringen das Glük hatte, und die ich bißher nur
+                           <br>obenhin überschaut hatte, übertrift meine Erwartungen.
+                           <br>und stamt, wie ich sehe, von einem Bürgermeister Hrich Escher
+                           <br>her, der zu Ende des 17ten Jahrhunderts lebte, damahls der
+                           <br>Einflussvolste Mann in der Schweiz war, alles aufschrieb was
+                           <br>in seinem langen Geschäftsleben ihm von einigem Interesse
+                           <br>schien, und überal samelte, was er besonders über
+                           <br>die Geschichte Zürichs auffinden konte. das Ordnen
+                           <br>aller dieser Schriften, und die Zernichtung von manchem
+                           <br>unbrauchbaren beschäftigt jezt meine Abend stunden.
+                           <br>Unter diesen Collectaneen befinden sich eine Menge von
+                           <br>Abschriften alter Urkunden, die gebunden wohl 20.
+                           <br>Bände ausmachen werden.
+                           <br>Sind Ihnen Prof. Ernst Münchs neuste Werke bekant
+                           <br>die er mir eben zugesandt hat, die Geschichte Enzios
+                           <br>von Hohenstauffen, und Franzens von Sikingen?
+                           <br>Ich habe nur noch die erstere gelesen, die einen
+                           <br>würdigen Nachtrag zu Raumers Hohenstauffen ausmacht.
+                           <br>Unsern Freund Arnim habe ich vorgestern in Bern
+                           <br>gesehn. Er hat gute Nachrichten von seiner Gemahlin
+                           <br>die den Winter in Coblenz zubringen wird.
+                           <br>Meine gehorsamsten Empfehlungen an Ihre Fräulein
+                           <br>Schwester und Nichte, die ich bey Ihnen kennen zu lernen
+                           <br>das Glük hatte. Leben Sie vergnügt und gesund
+                           <br>mein hochverehrter Herr und Freund
+                           <br>Ihr ganz ergebenster Diener
+                           <br>und Freund
+                           <br>v. Mülinen</p>
+                        
+                        <p>
+                           <br>An Hochwohlgeboren Herrn
+                           <br>Herrn Freyherrn von Laßberg
+                           <br>Eppishausen
+                           <br>Canton Thurgau</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Karthause beÿ Thun d. 25 8b
+                           1827.
+                           Hochwohlgeborner Freÿherr!
+                           Verehrtester Herr und Freund.
+                           Nachdem ich mich einige Tage noch in Zürich, dann in Nÿdau
+                           und Bern, beÿ meinen Kindern und Enkeln aufgehalten
+                           hatte, bin ich nun wiederum ruhig in meiner kleinen
+                           Karthause, an Gesundheit gestärkt, und denke mit
+                           Vergnügen an die angenehmen und zum Theile lehrreichen
+                           Stunden zurük, die ich auf dieser Reise und ganz vorzüglich,
+                           verehrtester Herr und Freund, in Ihrem gastfreundlichen
+                           Hause genossen habe. Empfangen Sie meinen besten
+                           Dank für Ihre freundschaftliche Aufnahme, Ihre gefällige
+                           Mittheilung Ihrer reichen litterarischen Schätze, würdigen
+                           Sie mich Ihres schäzbaren Andenkens, und bethätigen Sie
+                           es im künftigen Jahre durch einen Gegenbesuch an den
+                           schönen Gestaden des Thunersees!
+                           Ich habe mit Herrn von Wessenberg, den ich gleich nach meiner
+                           Ankunft in Konstanz besuchte, fast den ganzen folgenden
+                           Tag höchst angenehm zugebracht, und habe die schönen Umgebungen
+                           der, einst so blühenden, izt so gesunkenen, Stadt, die ich seit
+                           meinen Jünglingsjahren nicht mehr gesehen hatte, aufs
+                           neue bewundert. Ich war auch beÿ Castel von dem wir in —</p>
+                        
+                        <p>
+                           Eppishausen gesprochen haben, und hätte gern von ihm einige
+                           alte Waffen gekauft, die er mir aber zu hoch hielt. der Altar St.
+                           Mörkich, auf dessen einer Flügelthüre eine Klosterfrau meines
+                           Geschlechts abgebildet ist, ist fast nicht transportabel; würde
+                           Castel ihn verstäuben, und könte ich die Flügel thür allein
+                           kauffen, so gäbe ich gern ein paar Louis d'or dafür.
+                           Als wir mein werthester Herr Baron, uns von Ihren alten
+                           deutschen Gedichten unterhielten, vergaß ich Sie zu befragen,
+                           ob Sie in keinem derselben, einige Meldung der Jugendliebe
+                           K. Rudolfs von Habsburg, zu einer Ita von Mülinen gefunden
+                           haben, welche die Geburth Albrechts, des Stamvaters der
+                           alten Gfen von Löwenstein zur scandalösen Folge gehabt
+                           hat. Urkundliche Spuren, Familien Überlieferungen,
+                           und die noch jezt bey den Landleuthen der Herschaft Schenkenberg
+                           erhaltene Sage, die schöne Ita habe biß in ihr hohes Alter
+                           im Mülinen (jezt „Effinger“) Hofe in Brugg, ihren Vettern
+                           alle Wochen einmahl gute Krapfen und Almosen
+                           gespendet, machen ein höchst romantisches Ganzes
+                           aus, welches sich wohl zu einem interessanten kleinen
+                           Gedichte hätte eignen können. Alles was den großen Rudolf
+                           näher kennen lehrt, hat wahren historischen Werth.
+                           Die beträchtliche Samlung von Handschriften die ich in Zürich
+                           an mich zu bringen das Glük hatte, und die ich bißher nur
+                           obenhin überschaut hatte, übertrift meine Erwartungen.
+                           und stamt, wie ich sehe, von einem Bürgermeister Hrich Escher
+                           her, der zu Ende des 17ten Jahrhunderts lebte, damahls der
+                           Einflussvolste Mann in der Schweiz war, alles aufschrieb was
+                           in seinem langen Geschäftsleben ihm von einigem Interesse
+                           schien, und überal samelte, was er besonders über
+                           die Geschichte Zürichs auffinden konte. das Ordnen
+                           aller dieser Schriften, und die Zernichtung von manchem
+                           unbrauchbaren beschäftigt jezt meine Abend stunden.
+                           Unter diesen Collectaneen befinden sich eine Menge von
+                           Abschriften alter Urkunden, die gebunden wohl 20.
+                           Bände ausmachen werden.
+                           Sind Ihnen Prof. Ernst Münchs neuste Werke bekant
+                           die er mir eben zugesandt hat, die Geschichte Enzios
+                           von Hohenstauffen, und Franzens von Sikingen?
+                           Ich habe nur noch die erstere gelesen, die einen
+                           würdigen Nachtrag zu Raumers Hohenstauffen ausmacht.
+                           Unsern Freund Arnim habe ich vorgestern in Bern
+                           gesehn. Er hat gute Nachrichten von seiner Gemahlin
+                           die den Winter in Coblenz zubringen wird.
+                           Meine gehorsamsten Empfehlungen an Ihre Fräulein
+                           Schwester und Nichte, die ich bey Ihnen kennen zu lernen
+                           das Glük hatte. Leben Sie vergnügt und gesund
+                           mein hochverehrter Herr und Freund
+                           Ihr ganz ergebenster Diener
+                           und Freund
+                           v. Mülinen</p>
+                        
+                        <p>
+                           An Hochwohlgeboren Herrn
+                           Herrn Freyherrn von Laßberg
+                           Eppishausen
+                           Canton Thurgau</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.76666667,7.63333333], label: "Thun", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

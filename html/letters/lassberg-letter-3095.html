@@ -1,0 +1,235 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Justinus Kerner (05.02.1855).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Kerner, Zug.-Nr. KN 3971 (HS00787922)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1521</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=WUk4AQAAIAAJ">Theobald Kerner, Justinus Kerners Briefwechsel mit seinen Freunden. Bd. 2. Stuttgart/Leipzig
+                              1897, S. 435/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>8 10.
+                           <br>Meersburg d 5ten Hornung
+                           <br>1855.
+                           <br>Sie erhalten, geliebter Freund! beiliegend die Verlangten Subsidien zu
+                           <br>einer biographischen Arbeit über den, berühmten doktor Mesmer,
+                           <br>soweit nämlich als ich dieselben aufzutreiben im Stande war,
+                           <br>A. die Abschrift des französischen Briefes welchen Mesmer am 3ten Octob 1802
+                           <br>aus Versailles an den Herrn von Rosenthal nach Carlsruhe schrieb
+                           <br>B, den Taufschein des doktor Mesmer mit beifügung der Namen seiner Aeltern
+                           <br>Vom 23ten May 1734.
+                           <br>der Trauschein war nicht zu erhalten, weil damal daselbst noch kein
+                           <br>Ehebuch gefuhrt wurde: Mesmer ist also weder zu Wangoldsheim noch
+                           <br>zu Weiler; sondern zu Iznang geboren wo sein Vater Revierförster war:
+                           <br>die Lage der drei eine Pfarrey ausmachenden Orte, Weiler, Iznang und
+                           <br>Wangoldsheim ist auf der badischen Karte von Woerl klar zu ersehen
+                           <br>C; der Ort in welchem Mesmer vor seiner letzten WohnungsVeränderung
+                           <br>wohnte, heißt Riedetsweiler, liegt eine Viertelstunde von hier, und
+                           <br>er hielt sich einen ganzen Sommer hindurch in dem Speicher des
+                           <br>Bauern Futterer daselbst auf. Zwei Jahre vor seinem Tode zog
+                           <br>er hieher nach Meersburg in ein dem Spital gehöriges Haus, wo
+                           <br>er auch am 5ten März 1815 Vormittag um 10 Uhr starb, wie solches</p>
+                        
+                        <p>
+                           <br>D. der beiliegende Auszug aus dem hiesigen Nekrolog bezeuget.
+                           <br>E Ueber die Frau des Doktor Mesmer habe ich weder den Namen
+                           <br>noch die Herkunft, noch die Heimath erkundigen können.
+                           <br>Mahler Guido Meyer dahier weiß von allem diesem nichts anzugeben
+                           <br>nur behauptet er daß sie mehrere Jahre vor ihm in Frankreich gestorben
+                           <br>sei, welches dem Briefe des Pfarrers von Nengaldsheim zu widersprechen
+                           <br>scheint. Jedenfalls wird hier behauptet daß sie mehrere Jahre vor Mesmers
+                           <br>Tod sich von einander getrennt haben.
+                           <br>Dies ist nun Alles was ich aufbringen konnte: spätere Erfolge meiner
+                           <br>Forschungen werde ich ungesäumt mittheilen.
+                           <br>Welche Freude haben Sie mir und allen den Meinigen durch Ihren, und
+                           <br>der lieben Frau Morin Briefe gemacht! Wir danken Ihnen Beiden auf das
+                           <br>herzlichste; es ist doch so angenehm zu wissen wie es seinen Freunden geht!
+                           <br>Meine Leute sind Alle wohl; in meinem Zustand hat sich nichts geändert
+                           <br>als daß der Husten merklich anfängt seltener zu werden. Mein Freund!
+                           <br>ich habe den Muth noch nicht verloren, und ich hege das feste Vertrauen, daß
+                           <br>der liebe Gott mir auch die Kraft verleihen wird bis an das, vielleicht
+                           <br>noch nicht so nahe Ende auszuhalten. Möge doch auch Ihnen bald der Trost
+                           <br>zu Theil werden, bald von der Wiedergenesung Ihres Herrn Schwiegersohnes</p>
+                        
+                        <p>
+                           <br>zu hören. Haben Sie auch das Zeddelchen mit den Volksreimen für die
+                           <br>Frau Jäger, geborne Schwab in meinem lezten brief gefunden?
+                           <br>Wenn Sie an die Ihrigen nach Stuttgart schreiben; so bitte ich auch von mir
+                           <br>einen Gruß beizufügen, so wie wir Alle Sie und die liebe fromme Frau
+                           <br>Marie von Herzen grüßen
+                           <br>Ir
+                           <br>Joseph von Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           8 10.
+                           Meersburg d 5ten Hornung
+                           1855.
+                           Sie erhalten, geliebter Freund! beiliegend die Verlangten Subsidien zu
+                           einer biographischen Arbeit über den, berühmten doktor Mesmer,
+                           soweit nämlich als ich dieselben aufzutreiben im Stande war,
+                           A. die Abschrift des französischen Briefes welchen Mesmer am 3ten Octob 1802
+                           aus Versailles an den Herrn von Rosenthal nach Carlsruhe schrieb
+                           B, den Taufschein des doktor Mesmer mit beifügung der Namen seiner Aeltern
+                           Vom 23ten May 1734.
+                           der Trauschein war nicht zu erhalten, weil damal daselbst noch kein
+                           Ehebuch gefuhrt wurde: Mesmer ist also weder zu Wangoldsheim noch
+                           zu Weiler; sondern zu Iznang geboren wo sein Vater Revierförster war:
+                           die Lage der drei eine Pfarrey ausmachenden Orte, Weiler, Iznang und
+                           Wangoldsheim ist auf der badischen Karte von Woerl klar zu ersehen
+                           C; der Ort in welchem Mesmer vor seiner letzten WohnungsVeränderung
+                           wohnte, heißt Riedetsweiler, liegt eine Viertelstunde von hier, und
+                           er hielt sich einen ganzen Sommer hindurch in dem Speicher des
+                           Bauern Futterer daselbst auf. Zwei Jahre vor seinem Tode zog
+                           er hieher nach Meersburg in ein dem Spital gehöriges Haus, wo
+                           er auch am 5ten März 1815 Vormittag um 10 Uhr starb, wie solches</p>
+                        
+                        <p>
+                           D. der beiliegende Auszug aus dem hiesigen Nekrolog bezeuget.
+                           E Ueber die Frau des Doktor Mesmer habe ich weder den Namen
+                           noch die Herkunft, noch die Heimath erkundigen können.
+                           Mahler Guido Meyer dahier weiß von allem diesem nichts anzugeben
+                           nur behauptet er daß sie mehrere Jahre vor ihm in Frankreich gestorben
+                           sei, welches dem Briefe des Pfarrers von Nengaldsheim zu widersprechen
+                           scheint. Jedenfalls wird hier behauptet daß sie mehrere Jahre vor Mesmers
+                           Tod sich von einander getrennt haben.
+                           Dies ist nun Alles was ich aufbringen konnte: spätere Erfolge meiner
+                           Forschungen werde ich ungesäumt mittheilen.
+                           Welche Freude haben Sie mir und allen den Meinigen durch Ihren, und
+                           der lieben Frau Morin Briefe gemacht! Wir danken Ihnen Beiden auf das
+                           herzlichste; es ist doch so angenehm zu wissen wie es seinen Freunden geht!
+                           Meine Leute sind Alle wohl; in meinem Zustand hat sich nichts geändert
+                           als daß der Husten merklich anfängt seltener zu werden. Mein Freund!
+                           ich habe den Muth noch nicht verloren, und ich hege das feste Vertrauen, daß
+                           der liebe Gott mir auch die Kraft verleihen wird bis an das, vielleicht
+                           noch nicht so nahe Ende auszuhalten. Möge doch auch Ihnen bald der Trost
+                           zu Theil werden, bald von der Wiedergenesung Ihres Herrn Schwiegersohnes</p>
+                        
+                        <p>
+                           zu hören. Haben Sie auch das Zeddelchen mit den Volksreimen für die
+                           Frau Jäger, geborne Schwab in meinem lezten brief gefunden?
+                           Wenn Sie an die Ihrigen nach Stuttgart schreiben; so bitte ich auch von mir
+                           einen Gruß beizufügen, so wie wir Alle Sie und die liebe fromme Frau
+                           Marie von Herzen grüßen
+                           Ir
+                           Joseph von Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

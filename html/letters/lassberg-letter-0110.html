@@ -1,0 +1,323 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (12.04.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>32/96</p>
+                        <p><strong>Registernummer (Harris): </strong>62</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0110">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0110</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>90.
+                           <br>D. 12 Arril 1806.
+                           <br>Hier kann ich, solang die Sachen so bleiben, nichts gewinnen; denn
+                           <br>man hat die Vorsicht gebraucht den L. so gegen mich einzunehmen,
+                           <br>daß ich in keinem Falle hoffen darf, ein unbefangenes Urteil von
+                           <br>ihm zu erhalten, wie ich nun nichts gewinnen kann, so kann
+                           <br>ich auch im schlimmsten Falle nichts verlieren; denn, nachdem
+                           <br>man mir sogar das versagt, was man mir schuldig waere,
+                           <br>kann man sich vorstellen, daß ich so wenig als möglich habe: allein,
+                           <br>davon soll bei mir nicht einmal die Rede sein, wenn ich hoffen dürfte,
+                           <br>für den Dienst, vor, während; oder nach der Anwesenheit des L. nur das
+                           <br>Mindeste zu wirken; so würde ich dir theuerste Mathilde! zurufen:
+                           <br>warte! aber, da ich ganz vollkommen überzeugt bin, daß bei
+                           <br>uns nie die Sache, sondern stets nur die Person angesehen wird,
+                           <br>welche dieselbe in Vorschlag bringt, und da ich das Unglük habe
+                           <br>die einzige Person meiner Art hier zu sein; so weiß ich in Voraus,
+                           <br>daß mein und meiner Vorschläge Schiksal mit jenem des Einfältigen
+                           <br>Menschen, welcher in das Land der Hinkenden reißte und sich
+                           <br>einfallen ließ gerade zu gehen, dasselbe sein wird. Ja, ich weiß,
+                           <br>daß während meiner Abwesenheit, ein par elende Menschen, welchen
+                           <br>mein Vater auf die Beine geholfen hat, ihre Cabalen gegen meine
+                           <br>unerschütterliche Unparteilichkeit fortsezen, und es dahin bringen
+                           <br>werden den L. vollends irre an dem Reste von Überzeugung zu
+                           <br>machen, den sie bei seiner lezten Anwesenheit nicht gar zu
+                           <br>zerstören vermochten; aber dies würde vielleicht auch bei meiner Gegen=</p>
+                        
+                        <p>
+                           <br>wart geschehen, und überhaupt nie etwas Gutes zu stande
+                           <br>kommen, so lange dr L. nicht Zutrauen in meine Kennt=
+                           <br>niße und meinen Willen sezet. Übrigens ist, eh die
+                           <br>Besizungen des Fürsten nicht definitiv garantirt sind, jede
+                           <br>Organisirung in einem so weitlaeuftigen Finanzzweige,
+                           <br>als mein Departement umfasst, aufs wenigste gesagt, un=
+                           <br>zeitig. Meine Warheitsliebe, meine unerschütterliche Anhäng=
+                           <br>lich keit an meinen angebornen, rechtmäßigen Herren, und meine
+                           <br>Kühnheit alles bei seinem wahren Namen zu nennen, endlich
+                           <br>mein teutscher Naken, der sich vor keinem Gözen dieser Zeit
+                           <br>zubeugen weiß; sind den Egoisten hier ein peinlicher Dorn in den
+                           <br>Augen und sie würden den Tag als ein Fest feiern, an dem
+                           <br>es ihnen gelungen wäre mich von hier zu verdrängen.
+                           <br>Du siehst hieraus meine Theure! daß ich hier nichts zu hoffen und
+                           <br>folglich auch nichts zu verlieren habe. Ich habe bei seinem
+                           <br>lezten Hiersein den L. um Etwas gebeten was ich von einem billig
+                           <br>Manne haette fordern koennen; er hatte nicht den Muth es zu
+                           <br>gewähren, und ich werde ihm nicht weiter beschwerlich fallen;
+                           <br>denn zum Betteln bin ich zu stolz.
+                           <br>Laß uns also Geliebte, dem Winke des Schiksals folgen, das uns noch
+                           <br>einmal laechelt, die Hauptsache meines Geschäftes soll bei dr an=
+                           <br>kunft des L. bereit sein ihm vorgelegt zu werden, und wenn er mich
+                           <br>braucht; so kann ich in 3 Tagen von Laus: hier sein.</p>
+                        
+                        <p>
+                           <br>Trübe Wolken ziehen sich abermal am politischen Horizont
+                           <br>zu sammen, und wer weiß, ob wir uns später wieder sehen
+                           <br>koennten! – Selbst in Rüksicht meiner wünsche ich dich zu
+                           <br>sprechen; denn du Mathilde! mußt diesmal mein Schiksal
+                           <br>auf immer entscheiden, und nun nichts mehr davon!
+                           <br>Laße das Schiksal walten, und uns in das Bewustsein unserer
+                           <br>gehüllt
+                           <br>reinen Absichten), kühn demselben entgegen schreiten! –
+                           <br>Durch Briefe dir ein Landhaus am Genver See bestellen geht
+                           <br>einmal nicht an; denn, wie langsam und gleichgiltig
+                           <br>würde ein Comissionair dabei zu Werke gehen. Aussicht,
+                           <br>Bequemlichkeit sind relative Gegenstände, welche nur Salgar
+                           <br>sich
+                           <br>nach Mathildens Wunsch zu errathen) getraut; ich
+                           <br>gehe also, wenn ich anderst die erwarteten Briefe aus
+                           <br>der Schweitz erhalte, künftige Woche selbst dahin,
+                           <br>und bin in 6-8 Tagen zurük. Mit lezter Post konnte ich
+                           <br>dir nicht schreiben, weil ich in den Thiergarten zum
+                           <br>Hirschfangen mußte. Wie gefällt dir die Art, wie der L.
+                           <br>mir seinen Beschluß in Rüksicht deiner zugehen ließ, und die
+                           <br>Form, eines Befehles, wie man sie einem Subalternen ertheilt,
+                           <br>in welcher die Regierung diesen Entschluß an mich abfertigte?
+                           <br>In solchen Fällen rufe ich mir immer zu: sind denn diese Menschen
+                           <br>das Vaterland, diene ich denn ihnen oder dem Fürsten, und koennen</p>
+                        
+                        <p>
+                           <br>sie dafür, daß das Schiksal sie zu geist=, und Herzlosen Ge=
+                           <br>schöpfen machte, und du – hast du nicht geschworen auszu=
+                           <br>harren, solang nicht alle Hofnung verloren ist! –
+                           <br>Das will ich denn auch, und diese Oligarchen sollen meinen
+                           <br>Entschluſs nicht wanken machen.
+                           <br>Et si fractus illabatur Orbis,
+                           <br>Impavidum ferient ruinae! –
+                           <br>Mathilde mein Leben! was soll ich auf deine aeusserungen, über
+                           <br>meinen Brief No. 81. erwiedern? Salgar verdient kein Lob, es ist ein
+                           <br>Gott in ihm, den er nicht zu nennen weiſs, der ihn unwillkührlich
+                           <br>zu handeln zwingt, ist es der Daemon des Socrates? er weiſs es
+                           <br>nicht: aber lebhaft fühlt er, daß dieser Eudaemon, süße
+                           <br>Ruhe in seine Seele gieſst, selbst wenn, er verkannt, ge=
+                           <br>lästert und verfolgt wird. Lebe wohl meine theure, meine
+                           <br>einzige, meine ewig geliebte Mathilde! noch ein Monat, und du
+                           <br>ruhest an dem treuesten Herzen, in den armen deines
+                           <br>Salgar.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           90.
+                           D. 12 Arril 1806.
+                           Hier kann ich, solang die Sachen so bleiben, nichts gewinnen; denn
+                           man hat die Vorsicht gebraucht den L. so gegen mich einzunehmen,
+                           daß ich in keinem Falle hoffen darf, ein unbefangenes Urteil von
+                           ihm zu erhalten, wie ich nun nichts gewinnen kann, so kann
+                           ich auch im schlimmsten Falle nichts verlieren; denn, nachdem
+                           man mir sogar das versagt, was man mir schuldig waere,
+                           kann man sich vorstellen, daß ich so wenig als möglich habe: allein,
+                           davon soll bei mir nicht einmal die Rede sein, wenn ich hoffen dürfte,
+                           für den Dienst, vor, während; oder nach der Anwesenheit des L. nur das
+                           Mindeste zu wirken; so würde ich dir theuerste Mathilde! zurufen:
+                           warte! aber, da ich ganz vollkommen überzeugt bin, daß bei
+                           uns nie die Sache, sondern stets nur die Person angesehen wird,
+                           welche dieselbe in Vorschlag bringt, und da ich das Unglük habe
+                           die einzige Person meiner Art hier zu sein; so weiß ich in Voraus,
+                           daß mein und meiner Vorschläge Schiksal mit jenem des Einfältigen
+                           Menschen, welcher in das Land der Hinkenden reißte und sich
+                           einfallen ließ gerade zu gehen, dasselbe sein wird. Ja, ich weiß,
+                           daß während meiner Abwesenheit, ein par elende Menschen, welchen
+                           mein Vater auf die Beine geholfen hat, ihre Cabalen gegen meine
+                           unerschütterliche Unparteilichkeit fortsezen, und es dahin bringen
+                           werden den L. vollends irre an dem Reste von Überzeugung zu
+                           machen, den sie bei seiner lezten Anwesenheit nicht gar zu
+                           zerstören vermochten; aber dies würde vielleicht auch bei meiner Gegen=</p>
+                        
+                        <p>
+                           wart geschehen, und überhaupt nie etwas Gutes zu stande
+                           kommen, so lange dr L. nicht Zutrauen in meine Kennt=
+                           niße und meinen Willen sezet. Übrigens ist, eh die
+                           Besizungen des Fürsten nicht definitiv garantirt sind, jede
+                           Organisirung in einem so weitlaeuftigen Finanzzweige,
+                           als mein Departement umfasst, aufs wenigste gesagt, un=
+                           zeitig. Meine Warheitsliebe, meine unerschütterliche Anhäng=
+                           lich keit an meinen angebornen, rechtmäßigen Herren, und meine
+                           Kühnheit alles bei seinem wahren Namen zu nennen, endlich
+                           mein teutscher Naken, der sich vor keinem Gözen dieser Zeit
+                           zubeugen weiß; sind den Egoisten hier ein peinlicher Dorn in den
+                           Augen und sie würden den Tag als ein Fest feiern, an dem
+                           es ihnen gelungen wäre mich von hier zu verdrängen.
+                           Du siehst hieraus meine Theure! daß ich hier nichts zu hoffen und
+                           folglich auch nichts zu verlieren habe. Ich habe bei seinem
+                           lezten Hiersein den L. um Etwas gebeten was ich von einem billig
+                           Manne haette fordern koennen; er hatte nicht den Muth es zu
+                           gewähren, und ich werde ihm nicht weiter beschwerlich fallen;
+                           denn zum Betteln bin ich zu stolz.
+                           Laß uns also Geliebte, dem Winke des Schiksals folgen, das uns noch
+                           einmal laechelt, die Hauptsache meines Geschäftes soll bei dr an=
+                           kunft des L. bereit sein ihm vorgelegt zu werden, und wenn er mich
+                           braucht; so kann ich in 3 Tagen von Laus: hier sein.</p>
+                        
+                        <p>
+                           Trübe Wolken ziehen sich abermal am politischen Horizont
+                           zu sammen, und wer weiß, ob wir uns später wieder sehen
+                           koennten! – Selbst in Rüksicht meiner wünsche ich dich zu
+                           sprechen; denn du Mathilde! mußt diesmal mein Schiksal
+                           auf immer entscheiden, und nun nichts mehr davon!
+                           Laße das Schiksal walten, und uns in das Bewustsein unserer
+                           gehüllt
+                           reinen Absichten), kühn demselben entgegen schreiten! –
+                           Durch Briefe dir ein Landhaus am Genver See bestellen geht
+                           einmal nicht an; denn, wie langsam und gleichgiltig
+                           würde ein Comissionair dabei zu Werke gehen. Aussicht,
+                           Bequemlichkeit sind relative Gegenstände, welche nur Salgar
+                           sich
+                           nach Mathildens Wunsch zu errathen) getraut; ich
+                           gehe also, wenn ich anderst die erwarteten Briefe aus
+                           der Schweitz erhalte, künftige Woche selbst dahin,
+                           und bin in 6-8 Tagen zurük. Mit lezter Post konnte ich
+                           dir nicht schreiben, weil ich in den Thiergarten zum
+                           Hirschfangen mußte. Wie gefällt dir die Art, wie der L.
+                           mir seinen Beschluß in Rüksicht deiner zugehen ließ, und die
+                           Form, eines Befehles, wie man sie einem Subalternen ertheilt,
+                           in welcher die Regierung diesen Entschluß an mich abfertigte?
+                           In solchen Fällen rufe ich mir immer zu: sind denn diese Menschen
+                           das Vaterland, diene ich denn ihnen oder dem Fürsten, und koennen</p>
+                        
+                        <p>
+                           sie dafür, daß das Schiksal sie zu geist=, und Herzlosen Ge=
+                           schöpfen machte, und du – hast du nicht geschworen auszu=
+                           harren, solang nicht alle Hofnung verloren ist! –
+                           Das will ich denn auch, und diese Oligarchen sollen meinen
+                           Entschluſs nicht wanken machen.
+                           Et si fractus illabatur Orbis,
+                           Impavidum ferient ruinae! –
+                           Mathilde mein Leben! was soll ich auf deine aeusserungen, über
+                           meinen Brief No. 81. erwiedern? Salgar verdient kein Lob, es ist ein
+                           Gott in ihm, den er nicht zu nennen weiſs, der ihn unwillkührlich
+                           zu handeln zwingt, ist es der Daemon des Socrates? er weiſs es
+                           nicht: aber lebhaft fühlt er, daß dieser Eudaemon, süße
+                           Ruhe in seine Seele gieſst, selbst wenn, er verkannt, ge=
+                           lästert und verfolgt wird. Lebe wohl meine theure, meine
+                           einzige, meine ewig geliebte Mathilde! noch ein Monat, und du
+                           ruhest an dem treuesten Herzen, in den armen deines
+                           Salgar.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

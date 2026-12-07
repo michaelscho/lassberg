@@ -1,0 +1,348 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (03.11.1842).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11456 (HS00900367)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2777</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Poststempel: 3 Novb. 1842
+                           <br>Innig verehrter Gönner und Freund!
+                           <br>Wenn mich Ihre reiche Gabe, den alten Oettinger an
+                           <br>der Spitze – den ich in meiner schwäb. Alb besser be-
+                           <br>sungen hätte, wenn ich den Meister Cuonrad Silber-
+                           <br>drat schon an der Seite gehabt hätte – nicht auf
+                           <br>dem Krankenbette überrascht hätte, so wäre mein
+                           <br>warmer Dank nicht so alt (wiewohl darum nicht
+                           <br>kalt) geworden. Ich hatte aber ein schlimmen
+                           <br>Sommer. Doch, ich vergesse, daß Sie seit ein
+                           <br>Paar Jahren nichts von mir und meiner
+                           <br>lieben Frau Sophie wissen; denn ich zweifle, daß
+                           <br>meine so gütig von Ihnen voriges Jahr aufge-
+                           <br>nommene Tochter Sophie auf ihrer frohen
+                           <br>Hochzeitreise sich mit viel andrem be-
+                           <br>schäftigt habe, als mit Tirol und Italien, die
+                           <br>vor ihr und ihrem Manne lagen.
+                           <br>Nachdem ich im Sommer 1838 so ver-
+                           <br>gnügt bei Ihnen und der lieben gnädigen
+                           <br>Frau auf der alten Meersburg gewesen
+                           <br>war, verlebten wir in Gomaringen noch
+                           <br>zwei ungetrübt glückliche Jahre, bis uns im
+                           <br>Spätjahr 1840 die herbste Prüfung traf, die
+                           <br>uns von der göttlichen Vorsehung aufbehalten
+                           <br>war.</p>
+                        
+                        <p>
+                           <br>Mein jüngster Sohn Ludwig, derselbe den Sophie
+                           <br>unter dem Herzen trug, als wir im Herbst 1829
+                           <br>von Eppishausen zurückkamen, begleitete mich auf
+                           <br>einer Erholungsreise nach Heidelberg; ich selbst ging
+                           <br>weiter, mit unserm Meister Uhland der auf
+                           <br>einer seiner Volksliederfahrten begriffen war,
+                           <br>im alten Treviri zusammenzutreffen, und nach-
+                           <br>dem ich eine unerklärliche Ahnung meines
+                           <br>Gemüthes glücklich niedergerungen, die porta
+                           <br>nigra, das Monument zu Igel und alle die herr-
+                           <br>lichen Ruinen des kleinen deutschen Roms mit
+                           <br>den Freunden betrachtet und sehr fröhlich dort gelebt,
+                           <br>fuhren wir, Uhland seine Frau Emilie und ich,
+                           <br>gemächlich auf einem Kahn die Mosel hinab,
+                           <br>auf Ausonius' Fährte, nach Coblenz, und
+                           <br>von da den Rhein aufwärts ich bis Mainz,
+                           <br>dann über Frankfurt nach Heidelberg. Dort
+                           <br>traf ich mein geliebtes Kind, die Wonne der
+                           <br>Eltern, am Nervenfieber todtkrank, die
+                           <br>herbeigerufene Mutter fand ihn nicht mehr
+                           <br>bei Bewußtseyn, und am 15 Okt. 1842
+                           <br>starb er, bei liebreichen Verwandten zu Heidel-
+                           <br>berg in unsern Armen, und wir ließen ihn
+                           <br>dort in der Erde zurück.
+                           <br>Seitdem hatte die Landeinsamkeit ihren
+                           <br>höchsten Reiz für mich und besonders für
+                           <br>Sophie, verloren, und nachdem ich im Sommer
+                           <br>1844 unsern zweiten geliebten Sohn Gustav
+                           <br>der seit mehrern Jahren als Handelslehrling</p>
+                        
+                        <p>
+                           <br>in einem guten, uns befreundeten Hause zu
+                           <br>Bremen steht, dort besucht, auch einen tüchtigen Abstecher
+                           <br>nach Stockholm, Gothenburg und Kopenhagen gemacht
+                           <br>(die Beilage zeugt davon) kam ich als Stadtpfarrer
+                           <br>zu S. Leonhard und Dekan der Diöcese Stuttgart
+                           <br>im Aug. vor. J. in meine Vaterstadt zurück.
+                           <br>Die Kirchen- und Schulvisitationen dieses glühen-
+                           <br>den Sommers zogen mir eine Unterleibsentzündung
+                           <br>zu, die schwer und nur mit drastischen Mitteln
+                           <br>beiseitigt wurde. (Damals kam Ihr schönes Geschenk
+                           <br>an.) Noch halb krank taufte ich zu Tübingen
+                           <br>meinen ersten Enkel Karl Gustav Plieninger, einen
+                           <br>kerngesunden, jezt schon lächelnden Knaben, und
+                           <br>jezt bin ich (und gottlob wir alle) in einem
+                           <br>neuen stattlichen Pfarrhause, in welchem wir
+                           <br>liebe Gäste, theurer, verehrter Freund! nicht
+                           <br>unbequem beherbergen könnten, wieder wohl
+                           <br>und soviel nach jener unvernarbten Lebens-
+                           <br>erfahrung möglich ist, fröhlich und durch unsre
+                           <br>4 lieben Kinder allerdings noch reich, und darum
+                           <br>Gott zum demüthigen Danke verpflichtet.
+                           <br>Soph. u. Ich.
+                           <br>Für nächstes Jahr machen wir Plane nach
+                           <br>München und Tirol (wo mein Sohn Christoph
+                           <br>diesen Herbst gewesen); da werden wir gewiß auf
+                           <br>dem Rückwege Meersburg zufliegen und die
+                           <br>verehrten Freunde und die immer noch nicht
+                           <br>gesehenen herrlichen Zwillinge begrüssen!
+                           <br>Jezt aber langt der Raum kaum, noch Ihnen
+                           <br>zu sagen, wozu dieß Blättchen eigentlich bestimmt ist.
+                           <br>Es soll einen Freund des Volkslieds, bes. der Volks-
+                           <br>musik, Herrn Baron von Diethfurt aus Franken
+                           <br>bei Ihnen einführen, einen trefflichen Mann,
+                           <br>der sich brieflich mit Bitten an Sie wenden
+                           <br>möchte, und dieß nicht unempfohlen zu thun
+                           <br>wagt. Nehmen Sie sein Gesuch mit alter Gevatterhuld auf! Uhland ist wohl und von
+                           <br>seiner grossen Reise auch zu den Austriaken zurückgekommen! Sie empfiengen ihn nicht,
+                           wie er
+                           <br>besorgte. Den gnädigen Herrn u. Frau u. ich bin voll Dank, Liebe und Verehrung Ihr
+                           <br>treuer Gustav Schwab.</p>
+                        
+                        <p>
+                           <br>Seiner Hochgeboren
+                           <br>Herrn Baron Joseph von
+                           <br>Lassberg
+                           <br>Großherzoglich Badischen Geheimen Rathe
+                           <br>k. k. Kämmerer etc. etc. etc.
+                           <br>auf
+                           <br>Meersburg
+                           <br>am Bodensee.
+                           <br>Frei bis Gränze.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Poststempel: 3 Novb. 1842
+                           Innig verehrter Gönner und Freund!
+                           Wenn mich Ihre reiche Gabe, den alten Oettinger an
+                           der Spitze – den ich in meiner schwäb. Alb besser be-
+                           sungen hätte, wenn ich den Meister Cuonrad Silber-
+                           drat schon an der Seite gehabt hätte – nicht auf
+                           dem Krankenbette überrascht hätte, so wäre mein
+                           warmer Dank nicht so alt (wiewohl darum nicht
+                           kalt) geworden. Ich hatte aber ein schlimmen
+                           Sommer. Doch, ich vergesse, daß Sie seit ein
+                           Paar Jahren nichts von mir und meiner
+                           lieben Frau Sophie wissen; denn ich zweifle, daß
+                           meine so gütig von Ihnen voriges Jahr aufge-
+                           nommene Tochter Sophie auf ihrer frohen
+                           Hochzeitreise sich mit viel andrem be-
+                           schäftigt habe, als mit Tirol und Italien, die
+                           vor ihr und ihrem Manne lagen.
+                           Nachdem ich im Sommer 1838 so ver-
+                           gnügt bei Ihnen und der lieben gnädigen
+                           Frau auf der alten Meersburg gewesen
+                           war, verlebten wir in Gomaringen noch
+                           zwei ungetrübt glückliche Jahre, bis uns im
+                           Spätjahr 1840 die herbste Prüfung traf, die
+                           uns von der göttlichen Vorsehung aufbehalten
+                           war.</p>
+                        
+                        <p>
+                           Mein jüngster Sohn Ludwig, derselbe den Sophie
+                           unter dem Herzen trug, als wir im Herbst 1829
+                           von Eppishausen zurückkamen, begleitete mich auf
+                           einer Erholungsreise nach Heidelberg; ich selbst ging
+                           weiter, mit unserm Meister Uhland der auf
+                           einer seiner Volksliederfahrten begriffen war,
+                           im alten Treviri zusammenzutreffen, und nach-
+                           dem ich eine unerklärliche Ahnung meines
+                           Gemüthes glücklich niedergerungen, die porta
+                           nigra, das Monument zu Igel und alle die herr-
+                           lichen Ruinen des kleinen deutschen Roms mit
+                           den Freunden betrachtet und sehr fröhlich dort gelebt,
+                           fuhren wir, Uhland seine Frau Emilie und ich,
+                           gemächlich auf einem Kahn die Mosel hinab,
+                           auf Ausonius' Fährte, nach Coblenz, und
+                           von da den Rhein aufwärts ich bis Mainz,
+                           dann über Frankfurt nach Heidelberg. Dort
+                           traf ich mein geliebtes Kind, die Wonne der
+                           Eltern, am Nervenfieber todtkrank, die
+                           herbeigerufene Mutter fand ihn nicht mehr
+                           bei Bewußtseyn, und am 15 Okt. 1842
+                           starb er, bei liebreichen Verwandten zu Heidel-
+                           berg in unsern Armen, und wir ließen ihn
+                           dort in der Erde zurück.
+                           Seitdem hatte die Landeinsamkeit ihren
+                           höchsten Reiz für mich und besonders für
+                           Sophie, verloren, und nachdem ich im Sommer
+                           1844 unsern zweiten geliebten Sohn Gustav
+                           der seit mehrern Jahren als Handelslehrling</p>
+                        
+                        <p>
+                           in einem guten, uns befreundeten Hause zu
+                           Bremen steht, dort besucht, auch einen tüchtigen Abstecher
+                           nach Stockholm, Gothenburg und Kopenhagen gemacht
+                           (die Beilage zeugt davon) kam ich als Stadtpfarrer
+                           zu S. Leonhard und Dekan der Diöcese Stuttgart
+                           im Aug. vor. J. in meine Vaterstadt zurück.
+                           Die Kirchen- und Schulvisitationen dieses glühen-
+                           den Sommers zogen mir eine Unterleibsentzündung
+                           zu, die schwer und nur mit drastischen Mitteln
+                           beiseitigt wurde. (Damals kam Ihr schönes Geschenk
+                           an.) Noch halb krank taufte ich zu Tübingen
+                           meinen ersten Enkel Karl Gustav Plieninger, einen
+                           kerngesunden, jezt schon lächelnden Knaben, und
+                           jezt bin ich (und gottlob wir alle) in einem
+                           neuen stattlichen Pfarrhause, in welchem wir
+                           liebe Gäste, theurer, verehrter Freund! nicht
+                           unbequem beherbergen könnten, wieder wohl
+                           und soviel nach jener unvernarbten Lebens-
+                           erfahrung möglich ist, fröhlich und durch unsre
+                           4 lieben Kinder allerdings noch reich, und darum
+                           Gott zum demüthigen Danke verpflichtet.
+                           Soph. u. Ich.
+                           Für nächstes Jahr machen wir Plane nach
+                           München und Tirol (wo mein Sohn Christoph
+                           diesen Herbst gewesen); da werden wir gewiß auf
+                           dem Rückwege Meersburg zufliegen und die
+                           verehrten Freunde und die immer noch nicht
+                           gesehenen herrlichen Zwillinge begrüssen!
+                           Jezt aber langt der Raum kaum, noch Ihnen
+                           zu sagen, wozu dieß Blättchen eigentlich bestimmt ist.
+                           Es soll einen Freund des Volkslieds, bes. der Volks-
+                           musik, Herrn Baron von Diethfurt aus Franken
+                           bei Ihnen einführen, einen trefflichen Mann,
+                           der sich brieflich mit Bitten an Sie wenden
+                           möchte, und dieß nicht unempfohlen zu thun
+                           wagt. Nehmen Sie sein Gesuch mit alter Gevatterhuld auf! Uhland ist wohl und von
+                           seiner grossen Reise auch zu den Austriaken zurückgekommen! Sie empfiengen ihn nicht,
+                           wie er
+                           besorgte. Den gnädigen Herrn u. Frau u. ich bin voll Dank, Liebe und Verehrung Ihr
+                           treuer Gustav Schwab.</p>
+                        
+                        <p>
+                           Seiner Hochgeboren
+                           Herrn Baron Joseph von
+                           Lassberg
+                           Großherzoglich Badischen Geheimen Rathe
+                           k. k. Kämmerer etc. etc. etc.
+                           auf
+                           Meersburg
+                           am Bodensee.
+                           Frei bis Gränze.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

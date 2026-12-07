@@ -1,0 +1,298 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Jakob Horner (04.01.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong>4</p>
+                        <p><strong>Registernummer (Harris): </strong>371</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No. 4. Eppishausen am 4tn Januar 1821.
+                           <br>Hochverehrter Herr!
+                           <br>In meiner Vorrede z. Nibelung Liede komme ich
+                           <br>ich auch transitorisch auf Rudolf v. Ems. R. de Anse. Rud: de Ense zu
+                           <br>sprechen, der kurz vor Konradins Zeit in Italien gestorben sein
+                           <br>soll; hiebei ist mir ein Citat höchst wichtig u. nötig, welches in
+                           <br>„Theodori Bibliandri, de ratione communi omnium Linguarum.
+                           <br>„Tiguri. 4to. 1548. Pag: 49.„ zu finden sein möchte.
+                           <br>da sich ds buch aller Warscheinlichkeit nach auf der Wasserkirche
+                           <br>finden wird; so bitte ich recht inständig, dsselbe nachschlagen, u.
+                           <br>ds auf Rud: v. Ems bezügliche mir gegen Gebür abschreiben,
+                           <br>u. sobald möglich zu schiken zu laßen.
+                           <br>den 9t Januar.
+                           <br>Es hat sich unter den alten bewonern meines Hauses auf
+                           <br>einmal ein teutscher dichter gezeigt, welcher um die Mitte
+                           <br>ds. XIII J. H. gelebt haben muß. Conrad von Helmsdorf
+                           <br>heißt dieser verehrliche Vorfarer, u. sein bisher noch nicht
+                           <br>aufgefundenes Werk, ist eine Art Welt Chronik, jener ds.
+                           <br>Rudolf v. Ems ähnlich; oder vielleicht eine Fortsezung /: sie
+                           <br>geht nur bis ins dritte buch der Könige :/ derselb, nach Rudolfs
+                           <br>gegen ds Jar 1250 - 1260 erfolgtem Tode.</p>
+                        
+                        <p>
+                           <br>Ich finde in Adelungs Magazine folgende Citation: Löscher in
+                           <br>Literatura Celtica, erwähnt seiner Biblia abbreviata /: nämlich
+                           <br>ds Conrad v. Helmsdorf :/ Kennen Sie diese Schrift? ist sie
+                           <br>auf der Waßerkirche; so bitte ich mir doch die Stelle /: welche in Adelung
+                           <br>nicht näher angegeben ist, aufsuchen u. ausschreiben zu laßen.
+                           <br>ds 2t Hornungs. 1821.
+                           <br>Jezt kenne ich erst den rechten Titel obigen Buches! Er ist:
+                           <br>„Literator celta, seu de excolenda literatura
+                           <br>„Europea occidentali &amp; Septentrionali consilium
+                           <br>„&amp; conatus, Cur: Joh: Aug: Egenolph. Lipsiae.
+                           <br>„ 1726. 8vo 120 Seiten. "
+                           <br>Es tut mir leid, dß H. Brodmann sich nun nicht mehr mit
+                           <br>meinem Nibelungen Codex, nicht einmal mit Fertigung
+                           <br>eines Facsimile's befaßen will; ich muß mich nun an
+                           <br>H. Müller in Carlsruhe wenden, der im 2ten Hefte ds
+                           <br>II Bds unsers Archibs ein so schönes Specimen aus einem
+                           <br>Karlsruher Codex gegeben hat; u. ersuche Euerwolgeboren
+                           <br>daher, mir meinen Codex wolgepakt, u. gegen
+                           <br>Empfangschein, dem alle Wochen hier durch nach Zürch</p>
+                        
+                        <p>
+                           <br>fahrenden Arboner Boten mitzugeben. Wegen ds Titelkupfers
+                           <br>zu der Ausgabe ds Nibelungn Liedes bin ich noch im Zweifel, was für
+                           <br>einen Gegenstand aus demselben ich abbilden laßen soll?
+                           <br>Sie würden mich sehr verbinden, wenn Sie mir einen
+                           <br>Rat geben wollten. Ich dachte schon an die XXX Aventivre,
+                           <br>wo Hagen u. Volker vor dem Sale der Nachtwache pflegen;
+                           <br>der Gegenstand ist einfach u. nicht schwer dar zu stellen; ich
+                           <br>würde H. Hegi bitten, eine Zeichnung davon zu machen, wenn er
+                           <br>bereiet wäre ds blat f mich zu stechen.
+                           <br>v. der Hagens neueste Aus ds Niblgn Liedes habe ich noch nicht
+                           <br>bekommen konnnen, ber sehr begierig darauf.
+                           <br>die bilder ds Heidelberg chsenspiegels sin unter aller
+                           <br>Kritik – die Hrh. sand voriges Jar ein Probeblat u. ich
+                           <br>riet ihnen, es lieber nic als so zu liefern: allein –
+                           <br>quisquis amat ranam – den Homer ds Majus
+                           <br>sende ich Ihnen mit nächstem boten; seine Ulphilani:
+                           <br>Palimpsesten konnnen eben noch immer nicht heraus
+                           <br>u. nun, da ihm die Vaticana so viel leichtere Arbeit
+                           <br>giebt, ist gar nicht daran zu denken.</p>
+                        
+                        <p>
+                           <br>H. Praelat Schmid aus Ulm schreibt mir, daß er nun sein
+                           <br>schwäbch Idioticon an dem er schon seit 25 jaren arbeitet,
+                           <br>endlich heraus geben werde. Ich erwarte von einem so gründlich
+                           <br>Gelerten etwas Gutes u. Ganzes. Vederemo!
+                           <br>Ich habe mich entschloßen, im Vereine mit einigen Literatur
+                           <br>freunden, meine Collectaneen in zwanglosen Heften
+                           <br>heraus zu geben; sie sollen Beiträge zur alemannisch
+                           <br>Geschichte, Dichtung u. Kunst ds Mittelalters enthalten.
+                           <br>Pfister /: der Geschichtschrei Schwaben's :/ Conz in Tübing
+                           <br>u. die Breißgauer haben es v gebracht u. ds so freundlich,
+                           <br>dß ich nicht Nein sagen konnt önnten u. wollten Sie
+                           <br>mir auch Etwas zu dem erst e /: welches 12–15 Bog
+                           <br>stark werd soll :/ steuern würden Sie mir eine große
+                           <br>Freude machen. Gewiß Sie in Ihrer Sammlung
+                           <br>so Etwas dem Sie ds Tage ht gönnen.
+                           <br>Beiliegend meine Schuld. Ich empfehle mich Ihnen auf ds
+                           <br>freundschaftlichste.
+                           <br>Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No. 4. Eppishausen am 4tn Januar 1821.
+                           Hochverehrter Herr!
+                           In meiner Vorrede z. Nibelung Liede komme ich
+                           ich auch transitorisch auf Rudolf v. Ems. R. de Anse. Rud: de Ense zu
+                           sprechen, der kurz vor Konradins Zeit in Italien gestorben sein
+                           soll; hiebei ist mir ein Citat höchst wichtig u. nötig, welches in
+                           „Theodori Bibliandri, de ratione communi omnium Linguarum.
+                           „Tiguri. 4to. 1548. Pag: 49.„ zu finden sein möchte.
+                           da sich ds buch aller Warscheinlichkeit nach auf der Wasserkirche
+                           finden wird; so bitte ich recht inständig, dsselbe nachschlagen, u.
+                           ds auf Rud: v. Ems bezügliche mir gegen Gebür abschreiben,
+                           u. sobald möglich zu schiken zu laßen.
+                           den 9t Januar.
+                           Es hat sich unter den alten bewonern meines Hauses auf
+                           einmal ein teutscher dichter gezeigt, welcher um die Mitte
+                           ds. XIII J. H. gelebt haben muß. Conrad von Helmsdorf
+                           heißt dieser verehrliche Vorfarer, u. sein bisher noch nicht
+                           aufgefundenes Werk, ist eine Art Welt Chronik, jener ds.
+                           Rudolf v. Ems ähnlich; oder vielleicht eine Fortsezung /: sie
+                           geht nur bis ins dritte buch der Könige :/ derselb, nach Rudolfs
+                           gegen ds Jar 1250 - 1260 erfolgtem Tode.</p>
+                        
+                        <p>
+                           Ich finde in Adelungs Magazine folgende Citation: Löscher in
+                           Literatura Celtica, erwähnt seiner Biblia abbreviata /: nämlich
+                           ds Conrad v. Helmsdorf :/ Kennen Sie diese Schrift? ist sie
+                           auf der Waßerkirche; so bitte ich mir doch die Stelle /: welche in Adelung
+                           nicht näher angegeben ist, aufsuchen u. ausschreiben zu laßen.
+                           ds 2t Hornungs. 1821.
+                           Jezt kenne ich erst den rechten Titel obigen Buches! Er ist:
+                           „Literator celta, seu de excolenda literatura
+                           „Europea occidentali &amp; Septentrionali consilium
+                           „&amp; conatus, Cur: Joh: Aug: Egenolph. Lipsiae.
+                           „ 1726. 8vo 120 Seiten. "
+                           Es tut mir leid, dß H. Brodmann sich nun nicht mehr mit
+                           meinem Nibelungen Codex, nicht einmal mit Fertigung
+                           eines Facsimile's befaßen will; ich muß mich nun an
+                           H. Müller in Carlsruhe wenden, der im 2ten Hefte ds
+                           II Bds unsers Archibs ein so schönes Specimen aus einem
+                           Karlsruher Codex gegeben hat; u. ersuche Euerwolgeboren
+                           daher, mir meinen Codex wolgepakt, u. gegen
+                           Empfangschein, dem alle Wochen hier durch nach Zürch</p>
+                        
+                        <p>
+                           fahrenden Arboner Boten mitzugeben. Wegen ds Titelkupfers
+                           zu der Ausgabe ds Nibelungn Liedes bin ich noch im Zweifel, was für
+                           einen Gegenstand aus demselben ich abbilden laßen soll?
+                           Sie würden mich sehr verbinden, wenn Sie mir einen
+                           Rat geben wollten. Ich dachte schon an die XXX Aventivre,
+                           wo Hagen u. Volker vor dem Sale der Nachtwache pflegen;
+                           der Gegenstand ist einfach u. nicht schwer dar zu stellen; ich
+                           würde H. Hegi bitten, eine Zeichnung davon zu machen, wenn er
+                           bereiet wäre ds blat f mich zu stechen.
+                           v. der Hagens neueste Aus ds Niblgn Liedes habe ich noch nicht
+                           bekommen konnnen, ber sehr begierig darauf.
+                           die bilder ds Heidelberg chsenspiegels sin unter aller
+                           Kritik – die Hrh. sand voriges Jar ein Probeblat u. ich
+                           riet ihnen, es lieber nic als so zu liefern: allein –
+                           quisquis amat ranam – den Homer ds Majus
+                           sende ich Ihnen mit nächstem boten; seine Ulphilani:
+                           Palimpsesten konnnen eben noch immer nicht heraus
+                           u. nun, da ihm die Vaticana so viel leichtere Arbeit
+                           giebt, ist gar nicht daran zu denken.</p>
+                        
+                        <p>
+                           H. Praelat Schmid aus Ulm schreibt mir, daß er nun sein
+                           schwäbch Idioticon an dem er schon seit 25 jaren arbeitet,
+                           endlich heraus geben werde. Ich erwarte von einem so gründlich
+                           Gelerten etwas Gutes u. Ganzes. Vederemo!
+                           Ich habe mich entschloßen, im Vereine mit einigen Literatur
+                           freunden, meine Collectaneen in zwanglosen Heften
+                           heraus zu geben; sie sollen Beiträge zur alemannisch
+                           Geschichte, Dichtung u. Kunst ds Mittelalters enthalten.
+                           Pfister /: der Geschichtschrei Schwaben's :/ Conz in Tübing
+                           u. die Breißgauer haben es v gebracht u. ds so freundlich,
+                           dß ich nicht Nein sagen konnt önnten u. wollten Sie
+                           mir auch Etwas zu dem erst e /: welches 12–15 Bog
+                           stark werd soll :/ steuern würden Sie mir eine große
+                           Freude machen. Gewiß Sie in Ihrer Sammlung
+                           so Etwas dem Sie ds Tage ht gönnen.
+                           Beiliegend meine Schuld. Ich empfehle mich Ihnen auf ds
+                           freundschaftlichste.
+                           Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

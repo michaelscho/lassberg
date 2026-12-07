@@ -1,0 +1,280 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Rudolf Wyss (17.11.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.106</p>
+                        <p><strong>Registernummer (Laßberg): </strong>227</p>
+                        <p><strong>Registernummer (Harris): </strong>485</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>227. Eppishausen am 17 Novbr 1824.
+                           <br>Hochverereter Herr!
+                           <br>Mit meinem wiederholten verbindlichsten
+                           <br>Danke für die gütige Besorgung und Übermachung der Titelkupfer
+                           <br>zum II Bande ds Liedersaales, sende ich Inen hier die endlich zu
+                           <br>Stande gekommene Vorrede, damit das Inen vorlängst über-
+                           <br>machte Exemplar endlich auch einmal kann eingebunden werden.
+                           <br>Was macht Anshelm? und was machen die schweizerischen Alter-
+                           <br>tümer; v. welchen die lezten beiden Hefte mit Sehnsucht erwartet
+                           <br>werden. Es ist eine schlimme Sache, wenn man ds Publikum zum
+                           <br>Gläubiger hat, man kriegt keine Ruhe!
+                           <br>Ich wünsche u. hoffe, daß Sie mir Etwas über den Gehalt der
+                           <br>gegenwärtig Vorrede sagen werden. Je mer Tadel u. Belerung,
+                           <br>je lieber u. willkommener wird es mir sein. Ich weiß wol
+                           <br>daß ein Par meiner Animadversionen nicht unbestritten bleiben werden,
+                           <br>darum habe ich sie eben aufgenommen, damit am Ende das Ware
+                           <br>zum Vorschein komme. Von Heinrich v. Klingenberg hätte ich viel
+                           <br>mer sagen können u. gerne mer gesagt: allein, das Buch schien</p>
+                        
+                        <p>
+                           <br>mir so schon über die Gebür angewachsen zu sein. Er war einer
+                           <br>der merkwürdigsten Männer seiner Zeit und eines eigenen Biografen
+                           <br>wol wert. Wer weiß was mit der Zeit noch geschehen kann?
+                           <br>In unserem Teutschlande hat die Bearbeitung der Dichter des Mittel-
+                           <br>alters, seit einiger Zeit völligen Stillstand gehabt, der Geschmak
+                           <br>ds Publikums scheint sich wieder nach einer andern Seite wenden
+                           <br>zu wollen. Das ist nun schon so unsere Weise, wir bleiben uns
+                           <br>selbst nie lange getreu, und trachten immer mer nach fremdem
+                           <br>als nach eigenem Gute! Ich habe diesen Herbst eine kleine Aus-
+                           <br>flucht nach Schwaben und in ds Rheintal gemacht und einige noch
+                           <br>nicht gesehene Sängerburgen gesucht u. gefunden. Möchte doch ein
+                           <br>mal jemand die Idee ausfüren, die schweizerischen Sängerburgen
+                           <br>durch einen tüchtigen Zeichner aufnemen z. laßen u. mit einem
+                           <br>beschreibenden historischen Texte, dieselben in Steindruk heraus-
+                           <br>geben! Dabei dürften freilich die Wappen nicht felen. Man giebt
+                           <br>ja so viele sogenannte malerische Reisen heraus, warum nicht
+                           <br>auch eine solche, bei der mer als bloße Augenlust gewäret würde?
+                           <br>Was werden Sie uns dies mal in den Alpenrosen zum Besten geben?
+                           <br>hoffentlich auch wieder Etwas aus dem an Romantik so reichen
+                           <br>Mittelalter.
+                           <br>In der Herdererschen Buch u. Kunst Handlung zu Freiburg im Breißgau
+                           <br>ist eine Sammelung von Konstanzischen Bau Altertümmern
+                           <br>in 13 Blättern in folio in Steindruk erschienen, denen warscheinlich
+                           <br>noch ein Heft folgen dürfte. Ich habe in dieser Art noch nichts beßeres
+                           <br>gesehen und seze es dem Mollerischen Kupfer werke unbedenklich an die
+                           <br>Seite. Dem vernemen nach, wird von einem hiezu ganz tüchtig
+                           <br>Manne in Konstanz ein Text zu dieser Sammelung geliefert werden
+                           <br>und so mit das Ganze eine willkommene Gabe für alle Freunde
+                           <br>alt teutscher Kunst und Art sein. Auch ist der Preiß so billig als
+                           <br>nicht wol bei einem andern Werke v. gleichem Werte gefunden wird.
+                           <br>Ich besize ein Glaß gemälde, in deßen oberen abschnitte, die Schlacht
+                           <br>am Stoß /: 1405 :/ auf eine sinnreiche Weise dargestellt ist. Die
+                           <br>Appenzeller erscheinen darauf alle als Bären mit goldenen Hals-
+                           <br>bändern, – auf der entgegengesezten Seite, die schwäbischen Edelleute
+                           <br>in Gestalten von mancherlei Tieren; als: Goswin v. Emps /: nach
+                           <br>Andern Jakob :/ der einer der Ersten, im Vordertreffen fiel, als ein
+                           <br>Steinbok. Graf Hermann v. Tierstein, als eine Hindin, einer von
+                           <br>Wolffurt als ein Wolf, einer von Reischach als ein Wildschwein, u. so
+                           <br>jeder nach seinem Wappen u. Namen als ein anderes Tier.
+                           <br>Die Zeichnung ist frei u. kek u. gar nicht steif. Das ganze macht
+                           <br>eine reiche u. schöne Gruppirung voll Leben u. Bewegung.</p>
+                        
+                        <p>
+                           <br>Die Arbeit ist noch wol aus der ersten Hälfte d. XVI. J. H. u. älter als
+                           <br>die darunter befindl. Wappen; welche von 1548 sind. Sollten Sie es
+                           <br>wert halten, diese mir sonst noch nie vorgekommene Darstellung
+                           <br>in Iren schweiz. Altertümern abbilden zu laßen; so
+                           <br>würde ich mit Vergnügen die Scheibe hiezu nach Bern; oder
+                           <br>wo Sie es hin verlangen, übersenden.
+                           <br>Inzwischen leben Sie mit den Irigen recht vergnügt und wol
+                           <br>aufrichtig vereret von
+                           <br>Irem
+                           <br>ergebensten
+                           <br>Jehalzburg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           227. Eppishausen am 17 Novbr 1824.
+                           Hochverereter Herr!
+                           Mit meinem wiederholten verbindlichsten
+                           Danke für die gütige Besorgung und Übermachung der Titelkupfer
+                           zum II Bande ds Liedersaales, sende ich Inen hier die endlich zu
+                           Stande gekommene Vorrede, damit das Inen vorlängst über-
+                           machte Exemplar endlich auch einmal kann eingebunden werden.
+                           Was macht Anshelm? und was machen die schweizerischen Alter-
+                           tümer; v. welchen die lezten beiden Hefte mit Sehnsucht erwartet
+                           werden. Es ist eine schlimme Sache, wenn man ds Publikum zum
+                           Gläubiger hat, man kriegt keine Ruhe!
+                           Ich wünsche u. hoffe, daß Sie mir Etwas über den Gehalt der
+                           gegenwärtig Vorrede sagen werden. Je mer Tadel u. Belerung,
+                           je lieber u. willkommener wird es mir sein. Ich weiß wol
+                           daß ein Par meiner Animadversionen nicht unbestritten bleiben werden,
+                           darum habe ich sie eben aufgenommen, damit am Ende das Ware
+                           zum Vorschein komme. Von Heinrich v. Klingenberg hätte ich viel
+                           mer sagen können u. gerne mer gesagt: allein, das Buch schien</p>
+                        
+                        <p>
+                           mir so schon über die Gebür angewachsen zu sein. Er war einer
+                           der merkwürdigsten Männer seiner Zeit und eines eigenen Biografen
+                           wol wert. Wer weiß was mit der Zeit noch geschehen kann?
+                           In unserem Teutschlande hat die Bearbeitung der Dichter des Mittel-
+                           alters, seit einiger Zeit völligen Stillstand gehabt, der Geschmak
+                           ds Publikums scheint sich wieder nach einer andern Seite wenden
+                           zu wollen. Das ist nun schon so unsere Weise, wir bleiben uns
+                           selbst nie lange getreu, und trachten immer mer nach fremdem
+                           als nach eigenem Gute! Ich habe diesen Herbst eine kleine Aus-
+                           flucht nach Schwaben und in ds Rheintal gemacht und einige noch
+                           nicht gesehene Sängerburgen gesucht u. gefunden. Möchte doch ein
+                           mal jemand die Idee ausfüren, die schweizerischen Sängerburgen
+                           durch einen tüchtigen Zeichner aufnemen z. laßen u. mit einem
+                           beschreibenden historischen Texte, dieselben in Steindruk heraus-
+                           geben! Dabei dürften freilich die Wappen nicht felen. Man giebt
+                           ja so viele sogenannte malerische Reisen heraus, warum nicht
+                           auch eine solche, bei der mer als bloße Augenlust gewäret würde?
+                           Was werden Sie uns dies mal in den Alpenrosen zum Besten geben?
+                           hoffentlich auch wieder Etwas aus dem an Romantik so reichen
+                           Mittelalter.
+                           In der Herdererschen Buch u. Kunst Handlung zu Freiburg im Breißgau
+                           ist eine Sammelung von Konstanzischen Bau Altertümmern
+                           in 13 Blättern in folio in Steindruk erschienen, denen warscheinlich
+                           noch ein Heft folgen dürfte. Ich habe in dieser Art noch nichts beßeres
+                           gesehen und seze es dem Mollerischen Kupfer werke unbedenklich an die
+                           Seite. Dem vernemen nach, wird von einem hiezu ganz tüchtig
+                           Manne in Konstanz ein Text zu dieser Sammelung geliefert werden
+                           und so mit das Ganze eine willkommene Gabe für alle Freunde
+                           alt teutscher Kunst und Art sein. Auch ist der Preiß so billig als
+                           nicht wol bei einem andern Werke v. gleichem Werte gefunden wird.
+                           Ich besize ein Glaß gemälde, in deßen oberen abschnitte, die Schlacht
+                           am Stoß /: 1405 :/ auf eine sinnreiche Weise dargestellt ist. Die
+                           Appenzeller erscheinen darauf alle als Bären mit goldenen Hals-
+                           bändern, – auf der entgegengesezten Seite, die schwäbischen Edelleute
+                           in Gestalten von mancherlei Tieren; als: Goswin v. Emps /: nach
+                           Andern Jakob :/ der einer der Ersten, im Vordertreffen fiel, als ein
+                           Steinbok. Graf Hermann v. Tierstein, als eine Hindin, einer von
+                           Wolffurt als ein Wolf, einer von Reischach als ein Wildschwein, u. so
+                           jeder nach seinem Wappen u. Namen als ein anderes Tier.
+                           Die Zeichnung ist frei u. kek u. gar nicht steif. Das ganze macht
+                           eine reiche u. schöne Gruppirung voll Leben u. Bewegung.</p>
+                        
+                        <p>
+                           Die Arbeit ist noch wol aus der ersten Hälfte d. XVI. J. H. u. älter als
+                           die darunter befindl. Wappen; welche von 1548 sind. Sollten Sie es
+                           wert halten, diese mir sonst noch nie vorgekommene Darstellung
+                           in Iren schweiz. Altertümern abbilden zu laßen; so
+                           würde ich mit Vergnügen die Scheibe hiezu nach Bern; oder
+                           wo Sie es hin verlangen, übersenden.
+                           Inzwischen leben Sie mit den Irigen recht vergnügt und wol
+                           aufrichtig vereret von
+                           Irem
+                           ergebensten
+                           Jehalzburg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,289 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Franz Viktor Pfeiffer (19.02.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.qt.407,4</p>
+                        <p><strong>Registernummer (Laßberg): </strong>20</p>
+                        <p><strong>Registernummer (Harris): </strong>1209</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.digitale-sammlungen.de/en/view/bsb10620870?page=1">Franz Pfeiffer (Hg.), Briefwechsel zwischen Joseph Freiherrn von Laßberg und Ludwig
+                              Uhland. Wien 1870, S. 279</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>20.
+                           <br>Auf der alten Meersburg am 19. Hornungs 1843. 4.
+                           <br>Vererter Herr und Freund!
+                           <br>Mit vergnügen habe in Irem schreiben vom 14 dieses, die wolbe=
+                           <br>kannten zierlichen schriftzüge wieder erkannt; aber, was mich am
+                           <br>meisten erfreut haette, nachrichten über Sie selbst und Ir wolbe=
+                           <br>finden, vermißte ich darinne und hoffe nun aus diesem still=
+                           <br>schweigen wenigstens den günstigen schluß ziehen zu dürfen: daß Sie
+                           <br>nicht krank waren und nicht krank sind, was mich doch die lange
+                           <br>verzoegerte herausgabe des Barlaam befürchten ließ. Unter den vielen
+                           <br>alten monographien die ich besizze, ist auch eine: de fatis librorum; aber
+                           <br>ich finde darinne nicht, daß ein editor ein beinahe beendigtes buch liegen
+                           <br>laeßt, um ein neues anzufangen; werde also Barlaams schiksal, als einen
+                           <br>neuen beitrag, cum notis, beischreiben.
+                           <br>Das Habsburgische Urbar, durch den schreiber Kais. Albrechts I.
+                           <br>meister Burkhard von Frik. 1292–1303. ist gegenwärtig ausser meinem
+                           <br>hause und ich kann daher nicht ganz bestimmt sagen: wann ich wieder in
+                           <br>den besiz desselben kommen werde. will der literarische verein, dessen
+                           <br>mitglied zu sein ich die ere nicht habe, diese handschrift druken lassen;
+                           <br>so wird es notwendig sein sich vor allem die zerstreuten großen und
+                           <br>Cod. hist. 4° 407, 4
+                           <br>1</p>
+                        
+                        <p>
+                           <br>und kleine bruchstüke desselben zu verschaffen, da das mscpt. 1415. bei der
+                           <br>eroberung des Steins zu Baden, zerrißen und unter die unblutigen helvetischen
+                           <br>sieger verteilt wurde, quo ad concernentes; der grössere teil derselben, befindet
+                           <br>sich im staatsarchive zu Zürich, etwas zu Arau, zu Solothurn, zu Luzern, und
+                           <br>wie ich vermute auch zu Bern. Rector Aebi ließ ein specimen der zu Arau
+                           <br>befindlichen fragmente in einem programme abz abdruken und sprach
+                           <br>dabei das vorhaben aus, wenn es im gelingen sollte den text wieder zu ver=
+                           <br>vollständigen, das ganze herauszugeben. Daß, wie Sie schreiben, auch in Augsburg
+                           <br>sich ein bruchstük von dieser urkunde befindet, war mir unbewußt. wenn man
+                           <br>so glüklich ist, alle bruchstüke mit der haupthandschrift wieder zu vereinigen,
+                           <br>dann erst läßt sich an eine herausgabe denken; jedoch, nach meiner ansicht, nur
+                           <br>dann, wenn man sich entschloesse, den text mit geographischen noten und
+                           <br>beifügung der heutigen ortsnamen zu begleiten, one welche, in meinen augen
+                           <br>die ausgabe wenig wert haben würde. Vitae summa brevis spem vetat
+                           <br>inchoare longam! sonst würde ich selbst meine hand gerne zu disem
+                           <br>werke bieten; aber, iam vesperascit! meiner tage sind wol nimmer
+                           <br>viele, und manche angefangene arbeit, liegt noch unvollendet da; es
+                           <br>ist also wol kein grund vorhanden, noch mereres anzufangen.</p>
+                        
+                        <p>
+                           <br>4 a
+                           <br>Eraclius, den ich durch den buchhandel erhalten habe, ist ein ser wakeres
+                           <br>werk und ein schoenes stük arbeit und hat mich ser erfreut. es ist wol
+                           <br>dasselbe buch, worüber Sie mir im vorlezten sommer einmal schrieben:
+                           <br>"Sie sollen nun bald etwas zu sehen bekommen, und daran war=
+                           <br>"nemen was Maßmann und ich zusamen zustande gebracht haben."
+                           <br>Maßmann hat es mir nicht geschikt, aber wol 2 seiner buben, was mich
+                           <br>denn auch gefreut hat. wir haben sie einige tage behalten und die
+                           <br>iungens schienen sich auch bei uns gefallen zu haben.
+                           <br>Wir haben einen guten winter gehabt, sind gesund geblieben und befinden
+                           <br>uns ganz wol; aber ich habe immer so viele fremde arbeit vor mir liegen,
+                           <br>daß ich für mich selbst wenig tun kann. gegenwärtig ist mir eine große
+                           <br>und weitläufige handschrift zum gutachten mitgeteilt, welche die geschichte
+                           <br>der aeltesten Dynastie Schwabens enthält, multorum camelorum onus!
+                           <br>aber mit einem unsaeglichen fleiße und großer treue zusamengetragen.
+                           <br>Hr. Prof. Staelin kennt den Verfasser, und, wenn es nach meinem wunsche
+                           <br>gehet, muß das buch gedrukt werden und es wird auch bleibenden wert
+                           <br>behalten, wenn auch keinen so vorzüglichen, wie Staelins Wirtem=
+                           <br>bergsche geschichte, der sobald keine andere gleich kommen wird. 2</p>
+                        
+                        <p>
+                           <br>Herren Prof. A. Schott bitte ich, nebst einem freundlichen gruße, von mir
+                           <br>zu sagen, daß ich zu meinem leide noch nicht dazu kommen konnte auf
+                           <br>seinen werten brief zu antworten, aber es soll doch bald geschehen und mein
+                           <br>dank für seine schonende recension meines Oettingers (: über den Sie mir
+                           <br>kein wort gesagt haben:), nicht ausblieben. an Staelin, Obrist v. Hoevel,
+                           <br>Schott, Archivar Kausler und Obertribunal Advocaten von Abel,
+                           <br>bitte ich meine besten grüße auszurichten, Sie selbst sind von uns
+                           <br>allen auf das herzlichste gegrüßet. moege es Inen in unserm lieben
+                           <br>guten, alten Schwabenlande recht wol gehen! mit diesem
+                           <br>aufrichtigen wunsche, leben Sie wol! gott befolen! von
+                           <br>Irem
+                           <br>ganzergebenen freunde
+                           <br>Joseph von Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           20.
+                           Auf der alten Meersburg am 19. Hornungs 1843. 4.
+                           Vererter Herr und Freund!
+                           Mit vergnügen habe in Irem schreiben vom 14 dieses, die wolbe=
+                           kannten zierlichen schriftzüge wieder erkannt; aber, was mich am
+                           meisten erfreut haette, nachrichten über Sie selbst und Ir wolbe=
+                           finden, vermißte ich darinne und hoffe nun aus diesem still=
+                           schweigen wenigstens den günstigen schluß ziehen zu dürfen: daß Sie
+                           nicht krank waren und nicht krank sind, was mich doch die lange
+                           verzoegerte herausgabe des Barlaam befürchten ließ. Unter den vielen
+                           alten monographien die ich besizze, ist auch eine: de fatis librorum; aber
+                           ich finde darinne nicht, daß ein editor ein beinahe beendigtes buch liegen
+                           laeßt, um ein neues anzufangen; werde also Barlaams schiksal, als einen
+                           neuen beitrag, cum notis, beischreiben.
+                           Das Habsburgische Urbar, durch den schreiber Kais. Albrechts I.
+                           meister Burkhard von Frik. 1292–1303. ist gegenwärtig ausser meinem
+                           hause und ich kann daher nicht ganz bestimmt sagen: wann ich wieder in
+                           den besiz desselben kommen werde. will der literarische verein, dessen
+                           mitglied zu sein ich die ere nicht habe, diese handschrift druken lassen;
+                           so wird es notwendig sein sich vor allem die zerstreuten großen und
+                           Cod. hist. 4° 407, 4
+                           1</p>
+                        
+                        <p>
+                           und kleine bruchstüke desselben zu verschaffen, da das mscpt. 1415. bei der
+                           eroberung des Steins zu Baden, zerrißen und unter die unblutigen helvetischen
+                           sieger verteilt wurde, quo ad concernentes; der grössere teil derselben, befindet
+                           sich im staatsarchive zu Zürich, etwas zu Arau, zu Solothurn, zu Luzern, und
+                           wie ich vermute auch zu Bern. Rector Aebi ließ ein specimen der zu Arau
+                           befindlichen fragmente in einem programme abz abdruken und sprach
+                           dabei das vorhaben aus, wenn es im gelingen sollte den text wieder zu ver=
+                           vollständigen, das ganze herauszugeben. Daß, wie Sie schreiben, auch in Augsburg
+                           sich ein bruchstük von dieser urkunde befindet, war mir unbewußt. wenn man
+                           so glüklich ist, alle bruchstüke mit der haupthandschrift wieder zu vereinigen,
+                           dann erst läßt sich an eine herausgabe denken; jedoch, nach meiner ansicht, nur
+                           dann, wenn man sich entschloesse, den text mit geographischen noten und
+                           beifügung der heutigen ortsnamen zu begleiten, one welche, in meinen augen
+                           die ausgabe wenig wert haben würde. Vitae summa brevis spem vetat
+                           inchoare longam! sonst würde ich selbst meine hand gerne zu disem
+                           werke bieten; aber, iam vesperascit! meiner tage sind wol nimmer
+                           viele, und manche angefangene arbeit, liegt noch unvollendet da; es
+                           ist also wol kein grund vorhanden, noch mereres anzufangen.</p>
+                        
+                        <p>
+                           4 a
+                           Eraclius, den ich durch den buchhandel erhalten habe, ist ein ser wakeres
+                           werk und ein schoenes stük arbeit und hat mich ser erfreut. es ist wol
+                           dasselbe buch, worüber Sie mir im vorlezten sommer einmal schrieben:
+                           "Sie sollen nun bald etwas zu sehen bekommen, und daran war=
+                           "nemen was Maßmann und ich zusamen zustande gebracht haben."
+                           Maßmann hat es mir nicht geschikt, aber wol 2 seiner buben, was mich
+                           denn auch gefreut hat. wir haben sie einige tage behalten und die
+                           iungens schienen sich auch bei uns gefallen zu haben.
+                           Wir haben einen guten winter gehabt, sind gesund geblieben und befinden
+                           uns ganz wol; aber ich habe immer so viele fremde arbeit vor mir liegen,
+                           daß ich für mich selbst wenig tun kann. gegenwärtig ist mir eine große
+                           und weitläufige handschrift zum gutachten mitgeteilt, welche die geschichte
+                           der aeltesten Dynastie Schwabens enthält, multorum camelorum onus!
+                           aber mit einem unsaeglichen fleiße und großer treue zusamengetragen.
+                           Hr. Prof. Staelin kennt den Verfasser, und, wenn es nach meinem wunsche
+                           gehet, muß das buch gedrukt werden und es wird auch bleibenden wert
+                           behalten, wenn auch keinen so vorzüglichen, wie Staelins Wirtem=
+                           bergsche geschichte, der sobald keine andere gleich kommen wird. 2</p>
+                        
+                        <p>
+                           Herren Prof. A. Schott bitte ich, nebst einem freundlichen gruße, von mir
+                           zu sagen, daß ich zu meinem leide noch nicht dazu kommen konnte auf
+                           seinen werten brief zu antworten, aber es soll doch bald geschehen und mein
+                           dank für seine schonende recension meines Oettingers (: über den Sie mir
+                           kein wort gesagt haben:), nicht ausblieben. an Staelin, Obrist v. Hoevel,
+                           Schott, Archivar Kausler und Obertribunal Advocaten von Abel,
+                           bitte ich meine besten grüße auszurichten, Sie selbst sind von uns
+                           allen auf das herzlichste gegrüßet. moege es Inen in unserm lieben
+                           guten, alten Schwabenlande recht wol gehen! mit diesem
+                           aufrichtigen wunsche, leben Sie wol! gott befolen! von
+                           Irem
+                           ganzergebenen freunde
+                           Joseph von Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

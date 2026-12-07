@@ -1,0 +1,452 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (16.02.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11437 (HS00900331)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2152</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1827-1829
+                           <br>11434-1145;
+                           <br>11528;</p>
+                        
+                        <p>
+                           <br>Stuttgart den 16ten Febr. 1827.
+                           <br>Freitag.
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Von Tag zu Tag und von Woche zu Woche harre ich auf die
+                           <br>Vollendung der Rheinthals=Charte, um das erste Exemplar
+                           <br>meines armen Bodensee's, der so lange in Haft liegen soll,
+                           <br>seinem großmüthigen Freund und Beförderer zu Füssen zu
+                           <br>legen; da aber Cotta sich nicht beeilt und wahrscheinlich
+                           <br>denkt, der See sey in diesem exemplarischen Winter
+                           <br>zugefroren und Niemand brauche ein Reisehandbuch,
+                           <br>so wird es mit der letzten Vollendung des Werkes wohl
+                           <br>bis zum Frühjahr anstehen. In Beziehung auf die eigentlich
+                           <br>Charte vom Bodensee ist mein Verleger unerbittlich,
+                           <br>er will den Aufwand nicht umsonst gemacht haben und
+                           <br>keinen neuen dazu machen: die alte, unvollkomm soll
+                           <br>bleiben und sogar ohne Verbesserungen, den als ich mich,
+                           <br>unmittelbar nach meinem letzten Brief an Sie, dar=
+                           <br>nach erkundigte, war sie bereits abgedruckt, auch für
+                           <br>das Werk.</p>
+                        
+                        <p>
+                           <br>In diesem Winter haben wir uns, meine liebe Frau und ich
+                           <br>wieder mit dem Bodensee beschäftigt, aber auf eine harmlose
+                           <br>und vergnügliche Weise. Unser König lud am ersten Februar
+                           <br>die sieben ersten Rangclassen seiner Staatsdiener freund-
+                           <br>licher weise zu einem Hofmaskenball im Schlosse, meine
+                           <br>Sophie und ich nahmen auch an diesem Fest Antheil und
+                           <br>weil wir wußten, daß es den König freut, wenn recht viele
+                           <br>Leute maskiert kommen, so ließen wir uns nebst noch
+                           <br>einer Freundin ein oberländisches Costume machen und
+                           <br>erschienen als Friedrichshafener Landleute, die Frauen
+                           <br>Stüppiche mit nachgeahmten Gangfischen im Arm, dem
+                           <br>König wurde ein kleines lithographirtes friedrichshafener
+                           <br>Schloß mit dem Säntis im Hintergrund und dem See vor
+                           <br>dem Schloß überreicht, darunter wir mit Goldschrift folgende
+                           <br>Verschen gesetzt:
+                           <br>In einer Tracht, die nicht die beste,
+                           <br>Erscheinen wir bei Deinem Feste,
+                           <br>Doch schliessest Du uns, Herr, nicht aus;
+                           <br>Wir kommen ja vom Rand der Wogen
+                           <br>Des schönen, blauen See's gezogen
+                           <br>Wo Du Dir selbst gebaut Dein Haus.
+                           <br>Dort glüht der Abend, blüht der Morgen,
+                           <br>Dort tragen leichter sich die Sorgen
+                           <br>Für Deines Volkes Wohlergehn:
+                           <br>O wohl uns, wenn Dein Herz bewegend,
+                           <br>Die Bilder jener holden Gegend
+                           <br>Bei unsrem Anblick vor Dir stehn!</p>
+                        
+                        <p>
+                           <br>Ich nahm mich im großen Schlapphut mit glänzender Schnalle,
+                           <br>grünem Samtwams mit Plüsche (statt Wolle) ausgeschlagen,
+                           <br>reichlich mit glänzenden Knöpfen geschmückt, scharlachner
+                           <br>Weste und schwarzen Beinkleidern leidlich aus; meine Frau
+                           <br>konte sich weniger in die allerdings unvortheilhafte Tracht
+                           <br>finden und wünschte bei der Vorbereitung alle Augenblicke
+                           <br>Sie, verehrtester Gönner, herbei um sich bei Ihnen Rathes
+                           <br>zu erhohlen.
+                           <br>Ich weiß nicht, warum ich so ein Kindskopf bin, Sie mit
+                           <br>diesen Späßen zu unterhalten und eile zu etwas ernst-
+                           <br>hafterem, über das auch ich gar zu gerne Ihren Rath einge-
+                           <br>holt hätte. Vor einigen Wochen erhielt ich einen Brief von
+                           <br>einem Herrn Joh. Dalp, Bürger von Chur und Geschäfts-
+                           <br>führer der Heyer’schen Hofbuchhandlung zu Darmstadt, in
+                           <br>welchem er mir schreibt, daß er ein Werk herauszugeben
+                           <br>gedenke: „die Schweitz in ihren Ritterburgen und Berg-
+                           <br>schlößern historisch dargestellt von schweitzerischen Gelehrten.“ Er
+                           <br>habe theils oder erwarte Beiträge von J. J. Hottinger,
+                           <br>Niederer, Lutz, Münch, Scheitlin u. andern. Nun suche
+                           <br>er einen Herausgeber, der das ganze mit einem geistigen
+                           <br>Cäment versehen und namentlich poetisch ausstatten
+                           <br>sollte; er habe vorzugsweise das Zutrauen zu mir und
+                           <br>bitte mich um eine baldige Erklärung.
+                           <br>Wie gerne wäre ich mit dem Briefe zu Ihnen geflo-
+                           <br>gen! Ich las Ihren Namen nicht unter den Genanten.
+                           <br>doch konte ich mir nicht denken, daß Sie der Sache ganz</p>
+                        
+                        <p>
+                           <br>fremd seyn sollten, dachte, und denke mir auch noch, weil ich
+                           <br>Ihre Art als die eines Mannes kenne, der am liebsten un-
+                           <br>erkannt wirkt, daß Sie zwar im Hintergrunde bleiben wollen,
+                           <br>aber gewiß wenigstens die schweizerischen Bearbeiter der Burgen
+                           <br>in den Cantonen St. Gallen und Thurgau, sich zu dem Ende
+                           <br>mit Ihnen in Verbindung gesetzt haben oder setzen wer-
+                           <br>den. Vielleicht hätte ich aber den Briefsteller doch eine
+                           <br>Weile hingehalten und sogleich an Sie geschrieben, wenn ich
+                           <br>nicht überzeugt gewesen wäre, daß meine Antwort ihn
+                           <br>von seinem Vorhaben abbringen würde, soweit es mich betraf.
+                           <br>Ich antwortete nämlich (fest entschlossen und durch den
+                           <br>Bodensee belehrt, jede Arbeit, der ich mich nicht ge-
+                           <br>wachsen fühle, zu fliehen) daß ich das Unternehmen an
+                           <br>sich für sehr schön halte, für meine Person aber nur inso-
+                           <br>weit daran theil nehmen könne, daß ich eine Durchsicht
+                           <br>in Beziehung auf den Styl übernehme, und was an
+                           <br>Sagenstoff sich mir in einer glücklichen Stimmung anböte,
+                           <br>poetisch verarbeiten wolle; an die Materie aber könne
+                           <br>ich nicht rühren.
+                           <br>Gegen alle meine Erwartung war Herr Balz mit
+                           <br>dieser meiner Erklärung und meinen übrigen Bedin-
+                           <br>gungen vollkommen zufrieden, dankte mir aufs Wärmste
+                           <br>und will mir in der Mitte Mai's (diesen Termin
+                           <br>habe ich selbst bestimmt) das Manuscript zum ersten
+                           <br>Bande schicken.
+                           <br>Nun glaube ich zwar, daß ich auf keinen Fall etwas
+                           <br>an dem Buche schlimm machen werde, da sich meine Thätig-</p>
+                        
+                        <p>
+                           <br>keit dießmal bloß auf die Form bezieht; und was die Poesie betrift,
+                           <br>so gestehe ich, daß ich mich darauf freue, und daß sie, da der Stoff
+                           <br>aufgeschichtet vor mir liegen wird, von selbst erwachen wird leichter
+                           <br>als beim Bodensee, wo ich ganz arbeitsmüde daran kam.
+                           <br>Trotz allem dem nehme ich es etwas schwer, ich glaube hauptsächlich
+                           <br>weil ich Sie nicht bei dem Werk erblicke. Ich hätte gern sogleich an
+                           <br>den Verleger geschrieben, um zu erfahren, ob jene Gelehrten in Beziehung
+                           <br>auf das Werk den nicht mit Ihnen in Verbindung stehen; ich mochte
+                           <br>es aber nicht ohne Ihre Einwilligung thun, und um diese wage
+                           <br>ich jezt zu bitten; den wie könten die Sängerburgen des Thurgaus
+                           <br>und Rheinthals beschrieben, wie besungen werden ohne Sie?
+                           <br>Sie haben mich schon sooft beruhigt, daß ich auch dieß mal ganz
+                           <br>vertrauens voll vor Sie kome.
+                           <br>Nun noch eine Frage. Ich glaube in den unvergeßlichen Tagen,
+                           <br>wo wir Sie, in unsrer Mitte hatten, Ihnen schon gesagt zu haben
+                           <br>daß ich nächst Ostern ein Vakanz reischen nach Paris antreten will
+                           <br>Ich bin nun im Begriffe um Verlängerungs urlaub für die Oster-
+                           <br>ferien zu bitten. am Ende des nächsten Monats will ich abreisen
+                           <br>u. im Ganzen 6 Wochen ausbleiben, wovon 4 Wochen Aufenthalt in
+                           <br>Paris komen. Für meinen lieben Uhland darf ich dort auf der Biblio-
+                           <br>thek einige altfranzös. Romanzen bücher zu seinem Werke noch vermißt,
+                           <br>abschreiben. Nun frage ich, ob es nicht auch für Sie, soweit es meine
+                           <br>Zeit und Eigenschaft als Auge und Handlanger, gestattet, möglich wäre
+                           <br>etwas zu thun? Ich hoffe, Sie glauben und wissen von mir, wie Ernst
+                           <br>mir meine Frage ist und bitte um Befehle, die ich, wens nur irgend
+                           <br>möglich ist, aufs pünktlichste ausrichten will.
+                           <br>Uhlands sind diesen Winter durch einige Sterbefälle in ihren
+                           <br>Familien betrübt worden, aber wohl und jetzt wieder heiterer.
+                           <br>Heute Abend essen wir dort, da soll auf Ihre Gesundheit, theurer
+                           <br>Man, angestossen und feurig getrunken werden.
+                           <br>Meine l. Frau empfiehlt sich Ihrem gewogenen Andenken
+                           <br>recht dringend und ich bin in der gewissen Hoffnung, daß diese Zeilen
+                           <br>Sie in Ihrem überschneiten Oberlande, trotz der Kälte doch wohl
+                           <br>gesund und froh antreffen werden, mit unveränderlicher
+                           <br>Ehrerbietung und Liebe Ihr
+                           <br>unterthäniger Diener
+                           <br>und Verehrer G. Schwab.
+                           <br>Herrn Baron v. Laßberg hat mich mit einem Paar Exemplar seiner lieblichen
+                           <br>Dichtungen u. mit einem herzlichen, wohllautenden Briefe beehrt. Sein Bildniß
+                           <br>habe ich erst jezt getroffen.</p>
+                        
+                        <p>
+                           <br>Seiner Hochwohlgeboren
+                           <br>Herrn Geheimenrath &amp;c &amp;c
+                           <br>Freiherrn von Laßberg
+                           <br>auf Eppishausen
+                           <br>in
+                           <br>Constanz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1827-1829
+                           11434-1145;
+                           11528;</p>
+                        
+                        <p>
+                           Stuttgart den 16ten Febr. 1827.
+                           Freitag.
+                           Innigst verehrter Herr Baron!
+                           Von Tag zu Tag und von Woche zu Woche harre ich auf die
+                           Vollendung der Rheinthals=Charte, um das erste Exemplar
+                           meines armen Bodensee's, der so lange in Haft liegen soll,
+                           seinem großmüthigen Freund und Beförderer zu Füssen zu
+                           legen; da aber Cotta sich nicht beeilt und wahrscheinlich
+                           denkt, der See sey in diesem exemplarischen Winter
+                           zugefroren und Niemand brauche ein Reisehandbuch,
+                           so wird es mit der letzten Vollendung des Werkes wohl
+                           bis zum Frühjahr anstehen. In Beziehung auf die eigentlich
+                           Charte vom Bodensee ist mein Verleger unerbittlich,
+                           er will den Aufwand nicht umsonst gemacht haben und
+                           keinen neuen dazu machen: die alte, unvollkomm soll
+                           bleiben und sogar ohne Verbesserungen, den als ich mich,
+                           unmittelbar nach meinem letzten Brief an Sie, dar=
+                           nach erkundigte, war sie bereits abgedruckt, auch für
+                           das Werk.</p>
+                        
+                        <p>
+                           In diesem Winter haben wir uns, meine liebe Frau und ich
+                           wieder mit dem Bodensee beschäftigt, aber auf eine harmlose
+                           und vergnügliche Weise. Unser König lud am ersten Februar
+                           die sieben ersten Rangclassen seiner Staatsdiener freund-
+                           licher weise zu einem Hofmaskenball im Schlosse, meine
+                           Sophie und ich nahmen auch an diesem Fest Antheil und
+                           weil wir wußten, daß es den König freut, wenn recht viele
+                           Leute maskiert kommen, so ließen wir uns nebst noch
+                           einer Freundin ein oberländisches Costume machen und
+                           erschienen als Friedrichshafener Landleute, die Frauen
+                           Stüppiche mit nachgeahmten Gangfischen im Arm, dem
+                           König wurde ein kleines lithographirtes friedrichshafener
+                           Schloß mit dem Säntis im Hintergrund und dem See vor
+                           dem Schloß überreicht, darunter wir mit Goldschrift folgende
+                           Verschen gesetzt:
+                           In einer Tracht, die nicht die beste,
+                           Erscheinen wir bei Deinem Feste,
+                           Doch schliessest Du uns, Herr, nicht aus;
+                           Wir kommen ja vom Rand der Wogen
+                           Des schönen, blauen See's gezogen
+                           Wo Du Dir selbst gebaut Dein Haus.
+                           Dort glüht der Abend, blüht der Morgen,
+                           Dort tragen leichter sich die Sorgen
+                           Für Deines Volkes Wohlergehn:
+                           O wohl uns, wenn Dein Herz bewegend,
+                           Die Bilder jener holden Gegend
+                           Bei unsrem Anblick vor Dir stehn!</p>
+                        
+                        <p>
+                           Ich nahm mich im großen Schlapphut mit glänzender Schnalle,
+                           grünem Samtwams mit Plüsche (statt Wolle) ausgeschlagen,
+                           reichlich mit glänzenden Knöpfen geschmückt, scharlachner
+                           Weste und schwarzen Beinkleidern leidlich aus; meine Frau
+                           konte sich weniger in die allerdings unvortheilhafte Tracht
+                           finden und wünschte bei der Vorbereitung alle Augenblicke
+                           Sie, verehrtester Gönner, herbei um sich bei Ihnen Rathes
+                           zu erhohlen.
+                           Ich weiß nicht, warum ich so ein Kindskopf bin, Sie mit
+                           diesen Späßen zu unterhalten und eile zu etwas ernst-
+                           hafterem, über das auch ich gar zu gerne Ihren Rath einge-
+                           holt hätte. Vor einigen Wochen erhielt ich einen Brief von
+                           einem Herrn Joh. Dalp, Bürger von Chur und Geschäfts-
+                           führer der Heyer’schen Hofbuchhandlung zu Darmstadt, in
+                           welchem er mir schreibt, daß er ein Werk herauszugeben
+                           gedenke: „die Schweitz in ihren Ritterburgen und Berg-
+                           schlößern historisch dargestellt von schweitzerischen Gelehrten.“ Er
+                           habe theils oder erwarte Beiträge von J. J. Hottinger,
+                           Niederer, Lutz, Münch, Scheitlin u. andern. Nun suche
+                           er einen Herausgeber, der das ganze mit einem geistigen
+                           Cäment versehen und namentlich poetisch ausstatten
+                           sollte; er habe vorzugsweise das Zutrauen zu mir und
+                           bitte mich um eine baldige Erklärung.
+                           Wie gerne wäre ich mit dem Briefe zu Ihnen geflo-
+                           gen! Ich las Ihren Namen nicht unter den Genanten.
+                           doch konte ich mir nicht denken, daß Sie der Sache ganz</p>
+                        
+                        <p>
+                           fremd seyn sollten, dachte, und denke mir auch noch, weil ich
+                           Ihre Art als die eines Mannes kenne, der am liebsten un-
+                           erkannt wirkt, daß Sie zwar im Hintergrunde bleiben wollen,
+                           aber gewiß wenigstens die schweizerischen Bearbeiter der Burgen
+                           in den Cantonen St. Gallen und Thurgau, sich zu dem Ende
+                           mit Ihnen in Verbindung gesetzt haben oder setzen wer-
+                           den. Vielleicht hätte ich aber den Briefsteller doch eine
+                           Weile hingehalten und sogleich an Sie geschrieben, wenn ich
+                           nicht überzeugt gewesen wäre, daß meine Antwort ihn
+                           von seinem Vorhaben abbringen würde, soweit es mich betraf.
+                           Ich antwortete nämlich (fest entschlossen und durch den
+                           Bodensee belehrt, jede Arbeit, der ich mich nicht ge-
+                           wachsen fühle, zu fliehen) daß ich das Unternehmen an
+                           sich für sehr schön halte, für meine Person aber nur inso-
+                           weit daran theil nehmen könne, daß ich eine Durchsicht
+                           in Beziehung auf den Styl übernehme, und was an
+                           Sagenstoff sich mir in einer glücklichen Stimmung anböte,
+                           poetisch verarbeiten wolle; an die Materie aber könne
+                           ich nicht rühren.
+                           Gegen alle meine Erwartung war Herr Balz mit
+                           dieser meiner Erklärung und meinen übrigen Bedin-
+                           gungen vollkommen zufrieden, dankte mir aufs Wärmste
+                           und will mir in der Mitte Mai's (diesen Termin
+                           habe ich selbst bestimmt) das Manuscript zum ersten
+                           Bande schicken.
+                           Nun glaube ich zwar, daß ich auf keinen Fall etwas
+                           an dem Buche schlimm machen werde, da sich meine Thätig-</p>
+                        
+                        <p>
+                           keit dießmal bloß auf die Form bezieht; und was die Poesie betrift,
+                           so gestehe ich, daß ich mich darauf freue, und daß sie, da der Stoff
+                           aufgeschichtet vor mir liegen wird, von selbst erwachen wird leichter
+                           als beim Bodensee, wo ich ganz arbeitsmüde daran kam.
+                           Trotz allem dem nehme ich es etwas schwer, ich glaube hauptsächlich
+                           weil ich Sie nicht bei dem Werk erblicke. Ich hätte gern sogleich an
+                           den Verleger geschrieben, um zu erfahren, ob jene Gelehrten in Beziehung
+                           auf das Werk den nicht mit Ihnen in Verbindung stehen; ich mochte
+                           es aber nicht ohne Ihre Einwilligung thun, und um diese wage
+                           ich jezt zu bitten; den wie könten die Sängerburgen des Thurgaus
+                           und Rheinthals beschrieben, wie besungen werden ohne Sie?
+                           Sie haben mich schon sooft beruhigt, daß ich auch dieß mal ganz
+                           vertrauens voll vor Sie kome.
+                           Nun noch eine Frage. Ich glaube in den unvergeßlichen Tagen,
+                           wo wir Sie, in unsrer Mitte hatten, Ihnen schon gesagt zu haben
+                           daß ich nächst Ostern ein Vakanz reischen nach Paris antreten will
+                           Ich bin nun im Begriffe um Verlängerungs urlaub für die Oster-
+                           ferien zu bitten. am Ende des nächsten Monats will ich abreisen
+                           u. im Ganzen 6 Wochen ausbleiben, wovon 4 Wochen Aufenthalt in
+                           Paris komen. Für meinen lieben Uhland darf ich dort auf der Biblio-
+                           thek einige altfranzös. Romanzen bücher zu seinem Werke noch vermißt,
+                           abschreiben. Nun frage ich, ob es nicht auch für Sie, soweit es meine
+                           Zeit und Eigenschaft als Auge und Handlanger, gestattet, möglich wäre
+                           etwas zu thun? Ich hoffe, Sie glauben und wissen von mir, wie Ernst
+                           mir meine Frage ist und bitte um Befehle, die ich, wens nur irgend
+                           möglich ist, aufs pünktlichste ausrichten will.
+                           Uhlands sind diesen Winter durch einige Sterbefälle in ihren
+                           Familien betrübt worden, aber wohl und jetzt wieder heiterer.
+                           Heute Abend essen wir dort, da soll auf Ihre Gesundheit, theurer
+                           Man, angestossen und feurig getrunken werden.
+                           Meine l. Frau empfiehlt sich Ihrem gewogenen Andenken
+                           recht dringend und ich bin in der gewissen Hoffnung, daß diese Zeilen
+                           Sie in Ihrem überschneiten Oberlande, trotz der Kälte doch wohl
+                           gesund und froh antreffen werden, mit unveränderlicher
+                           Ehrerbietung und Liebe Ihr
+                           unterthäniger Diener
+                           und Verehrer G. Schwab.
+                           Herrn Baron v. Laßberg hat mich mit einem Paar Exemplar seiner lieblichen
+                           Dichtungen u. mit einem herzlichen, wohllautenden Briefe beehrt. Sein Bildniß
+                           habe ich erst jezt getroffen.</p>
+                        
+                        <p>
+                           Seiner Hochwohlgeboren
+                           Herrn Geheimenrath &amp;c &amp;c
+                           Freiherrn von Laßberg
+                           auf Eppishausen
+                           in
+                           Constanz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

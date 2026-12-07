@@ -1,0 +1,294 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph Görres an Joseph von Laßberg (25.06.1822).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Luzern, Staatsarchiv, PA 593/69</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1949</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Strasburg 25 Juny 22.
+                           <br>Ich habe in Zeiten erfahren, wie das lange
+                           <br>Winterlager endlich aufgehoben worden, wie
+                           <br>Alles frisch und gesund auf und davon
+                           <br>geflogen, was denn überaus gut und lobenswürdig
+                           <br>ist, und mir sehr erfreulich war. Es gilt
+                           <br>nun das wieder Vollgelaufene Glas durch den
+                           <br>nächsten Winter ohne zu verschütten, durchzu-
+                           <br>tragen, was wie wir hoffen, gelingen soll
+                           <br>Sie fragen mich an wegen Gregor vom Steine,
+                           <br>Engelhard hat Ihnen, wie ich ihn bat, schon darüber
+                           <br>geschrieben; es ist so wie er sagt, das Manuskript
+                           <br>war allerdings in der Johanniter Bibliothek
+                           <br>vorhanden, aber schon zur Zeit Schöpflins verlohren.
+                           <br>Es ist auch nicht etwa einer andern Schrift
+                           <br>beygebunden, da man auch darüber genau
+                           <br>nachgesehen. Ich habe eine Abschrift des
+                           <br>Heidelberger Manuskr. noch von Glöckle
+                           <br>in Rom gemacht, folglich wie alle, die er
+                           <br>geschrieben unzuverläßig, wollte es auch darum
+                           <br>das Gedicht etwa 3000 Verß stark, in Prosa
+                           <br>gesetzt, als Volksbuch drucken laßen. Aber
+                           <br>die hochmüthigen Buchhändler wollten sich nicht
+                           <br>zu Artikeln, gedruckt in diesem Jahr, verstehen.
+                           <br>Herrn
+                           <br>von Laßberg
+                           <br>Hochwohl.</p>
+                        
+                        <p>
+                           <br>Was die Manessen betrifft, so wäre es allerdi[ngs]
+                           <br>recht schön und zweckmäßig, wenn Sie ihnen zu
+                           <br>lieb herüberkämen, wir wollten dann schon
+                           <br>Rath schaffen. Das Schwierige wird seyn, da immer
+                           <br>nur einer, wie in einem engen Stollen arbeiten,
+                           <br>so hier ausschreiben kann, den Codex auf eine
+                           <br>hinlänglich geraumige Zeit zu erhalten, in der
+                           <br>die sorgfältige Abschrift geendet seyn kann.
+                           <br>Was die Zeichnungen von Engelhard angeht, so
+                           <br>sind mir allerdings auch Scrupel über ihre
+                           <br>durchgängige Treue aufgestiegen, da um sich
+                           <br>völlig auf solche Zeichnungen zu verlaßen, der
+                           <br>der sie macht, muß ein sonst auch im Freyen
+                           <br>geübter Zeichner seyn, was nun freylich bey E.
+                           <br>nicht der Fall ist. Das würde sich nun ausweisen,
+                           <br>wenn man den Codex zu Gesichte bekäme.
+                           <br>Am besten würde es seyn, entweder Alle oder
+                           <br>wenn die schon gemachten gebilligt werden,
+                           <br>wenigstens die Uebrigen, mit der chemischen
+                           <br>Tinte gleich auf das durchsichtige Papier zeichnen
+                           <br>zu laßen; diese Zeichnungen werden dann
+                           <br>nur auf dem Steine abgeklatscht durch einen
+                           <br>Druck in der Preße, und die Zeichnung ist
+                           <br>sogleich ohne weitere Mühe, Unkosten und besonders
+                           <br>ohne neue Zeichenfehler auf den Stein über-
+                           <br>tragen, und wird nun von ihm weiter aufs Papier
+                           <br>und Papier ins Papier übergesetzt. Das
+                           <br>wären meine ohnmaßgeblichen Vorschläge, auch
+                           <br>wenn aus der ganzen Ausgabe nichts und dem
+                           <br>Hierherüberkommen nichts würde. Man
+                           <br>könnte dann in solcher Maaße die Zeche
+                           <br>von Villemain um ein paar hundert Frank
+                           <br>machen laßen. Ueberlegen Sie das Alles
+                           <br>und schreiben Sie mir was Sie meinen.
+                           <br>Ich habe Ihnen noch meinen besten Dank
+                           <br>nachzusenden, für das Exemplar der Nibelungen
+                           <br>das mir seit mehreren Wochen angekommen.
+                           <br>Es ist gut und treu und angenehm, just so gut
+                           <br>wie eine Membrane, ein Text wie ausgemünzt
+                           <br>für den Umlauf und doch in jedem Stücke
+                           <br>ganz. Hätten wir nur den Titurell nur auch
+                           <br>einmal in solcher Runde und Vollendung, das
+                           <br>ist aber ein schweres Stück Arbeit, da er in den
+                           <br>verschiednen Manuskripten ungemein zerknetet
+                           <br>ist. Hier sind wenigstens ein paar alte Drucke
+                           <br>davon. De Grotes Tristan werden Sie ohnedem
+                           <br>Zweyfel haben, es ist auch fleißig und sorglich
+                           <br>gearbeitet. Mones Thee mit Rhum am Anhang
+                           <br>steigt freylich zu Kopfe, und er stiefelt wieder
+                           <br>gewaltig über den Berggrat hin. Halten Sie
+                           <br>sich frisch und wohl und wacker. Ihr
+                           <br>J Görres</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Strasburg 25 Juny 22.
+                           Ich habe in Zeiten erfahren, wie das lange
+                           Winterlager endlich aufgehoben worden, wie
+                           Alles frisch und gesund auf und davon
+                           geflogen, was denn überaus gut und lobenswürdig
+                           ist, und mir sehr erfreulich war. Es gilt
+                           nun das wieder Vollgelaufene Glas durch den
+                           nächsten Winter ohne zu verschütten, durchzu-
+                           tragen, was wie wir hoffen, gelingen soll
+                           Sie fragen mich an wegen Gregor vom Steine,
+                           Engelhard hat Ihnen, wie ich ihn bat, schon darüber
+                           geschrieben; es ist so wie er sagt, das Manuskript
+                           war allerdings in der Johanniter Bibliothek
+                           vorhanden, aber schon zur Zeit Schöpflins verlohren.
+                           Es ist auch nicht etwa einer andern Schrift
+                           beygebunden, da man auch darüber genau
+                           nachgesehen. Ich habe eine Abschrift des
+                           Heidelberger Manuskr. noch von Glöckle
+                           in Rom gemacht, folglich wie alle, die er
+                           geschrieben unzuverläßig, wollte es auch darum
+                           das Gedicht etwa 3000 Verß stark, in Prosa
+                           gesetzt, als Volksbuch drucken laßen. Aber
+                           die hochmüthigen Buchhändler wollten sich nicht
+                           zu Artikeln, gedruckt in diesem Jahr, verstehen.
+                           Herrn
+                           von Laßberg
+                           Hochwohl.</p>
+                        
+                        <p>
+                           Was die Manessen betrifft, so wäre es allerdi[ngs]
+                           recht schön und zweckmäßig, wenn Sie ihnen zu
+                           lieb herüberkämen, wir wollten dann schon
+                           Rath schaffen. Das Schwierige wird seyn, da immer
+                           nur einer, wie in einem engen Stollen arbeiten,
+                           so hier ausschreiben kann, den Codex auf eine
+                           hinlänglich geraumige Zeit zu erhalten, in der
+                           die sorgfältige Abschrift geendet seyn kann.
+                           Was die Zeichnungen von Engelhard angeht, so
+                           sind mir allerdings auch Scrupel über ihre
+                           durchgängige Treue aufgestiegen, da um sich
+                           völlig auf solche Zeichnungen zu verlaßen, der
+                           der sie macht, muß ein sonst auch im Freyen
+                           geübter Zeichner seyn, was nun freylich bey E.
+                           nicht der Fall ist. Das würde sich nun ausweisen,
+                           wenn man den Codex zu Gesichte bekäme.
+                           Am besten würde es seyn, entweder Alle oder
+                           wenn die schon gemachten gebilligt werden,
+                           wenigstens die Uebrigen, mit der chemischen
+                           Tinte gleich auf das durchsichtige Papier zeichnen
+                           zu laßen; diese Zeichnungen werden dann
+                           nur auf dem Steine abgeklatscht durch einen
+                           Druck in der Preße, und die Zeichnung ist
+                           sogleich ohne weitere Mühe, Unkosten und besonders
+                           ohne neue Zeichenfehler auf den Stein über-
+                           tragen, und wird nun von ihm weiter aufs Papier
+                           und Papier ins Papier übergesetzt. Das
+                           wären meine ohnmaßgeblichen Vorschläge, auch
+                           wenn aus der ganzen Ausgabe nichts und dem
+                           Hierherüberkommen nichts würde. Man
+                           könnte dann in solcher Maaße die Zeche
+                           von Villemain um ein paar hundert Frank
+                           machen laßen. Ueberlegen Sie das Alles
+                           und schreiben Sie mir was Sie meinen.
+                           Ich habe Ihnen noch meinen besten Dank
+                           nachzusenden, für das Exemplar der Nibelungen
+                           das mir seit mehreren Wochen angekommen.
+                           Es ist gut und treu und angenehm, just so gut
+                           wie eine Membrane, ein Text wie ausgemünzt
+                           für den Umlauf und doch in jedem Stücke
+                           ganz. Hätten wir nur den Titurell nur auch
+                           einmal in solcher Runde und Vollendung, das
+                           ist aber ein schweres Stück Arbeit, da er in den
+                           verschiednen Manuskripten ungemein zerknetet
+                           ist. Hier sind wenigstens ein paar alte Drucke
+                           davon. De Grotes Tristan werden Sie ohnedem
+                           Zweyfel haben, es ist auch fleißig und sorglich
+                           gearbeitet. Mones Thee mit Rhum am Anhang
+                           steigt freylich zu Kopfe, und er stiefelt wieder
+                           gewaltig über den Berggrat hin. Halten Sie
+                           sich frisch und wohl und wacker. Ihr
+                           J Görres</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.573333,7.752222], label: "Straßburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

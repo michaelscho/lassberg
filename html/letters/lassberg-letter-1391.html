@@ -1,0 +1,355 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (31.12.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2283</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 109/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten am 8 Januar 1830 vide Nro 46. a.c
+                           <br>Trogen d 31. 7br 1829
+                           <br>Mein verehrtester Herr und Freund!
+                           <br>So wie sich im Alter allmählig alles verknöchert, so verknöchert sich
+                           <br>auch nach und nach mein Geist, besonders in dem Plan der Beschäftigungen.
+                           <br>Natürlich müßen die amtlichen Beschäftigungen sogleich gemacht werden, wenn
+                           <br>sie vorkommen, hingegen wenn ich an einer andern Arbeit bin, so mache
+                           <br>ich nichts als das woran ich bin. Entweder besorge ich nur meine
+                           <br>ökonomischen Angelegenheiten, oder ich schreibe nur Briefe oder arbeite
+                           <br>nur an der Geschichte, und da ich jetzt am Brief schreiben bin, so müßen Sie nun
+                           <br>auch einen von mir leßen, und wäre er Ihnen zur Qual.
+                           <br>Freilich kam ich bis zum Scheidweg und wollte Sie um das Mittageßen
+                           <br>in Contribution setzen, aber es mußte nicht seyn; ich schlief und der
+                           <br>Kutschner führte mich auf Zihlschlacht, wo ich nun meinen lieben Laßberg
+                           <br>mißen mußte. In Konstantz wollte ich frühe eintreffen, in der
+                           <br>Hoffnung in den dortigen Protokollen noch Appenzellisches zu finden,
+                           <br>aber vergebens, und da ich demjenigen nachfragte, wovon Sie mir
+                           <br>einst schrieben, er enthalte viel Appenzellisches, so hieß es, es müße
+                           <br>derjenige seyn welchen Hr: von Ittner noch in Händen habe. Könten
+                           <br>Sie, der treue Freund des von Ittnerschen Hauses da nicht den
+                           <br>Vermittler machen, daß ich es hieher zur Durchsicht erhielte. Ich
+                           <br>würde es schnellest möglich durchgehen und zurück senden.
+                           <br>Mir geschähe dadurch eine große Gefälligkeit!
+                           <br>Da Sie die Urkunde vom Gericht zur Thurlinde schon besitzen,
+                           <br>so schike ich Ihnen die Copie der Meinigen nicht. Wohl aber werden
+                           <br>Sie in meiner Urkunden-Sammlung noch verschiedenes finden, das
+                           <br>vielleicht für die Nachforschungen des Hr: Grimm dienen kann, auch
+                           <br>werde ich gerne Ihnen mittheilen, was ich von solchen Dorfoffnungen
+                           <br>besitze. In den Landgerichts-Ordnungen wäre auch noch Vieles
+                           <br>zu finden. Was ich davon besitze nützt aber Hr: Grimm nichts, weil
+                           <br>ich nur Auszüge daraus habe, eben so aus manchen Dorfs-Offnungen
+                           <br>die meine Geschichte nicht directe angehen, habe ich nur Auszüge
+                           <br>gemacht. Im Kloster St. Gallen hat es sehr viele solcher Offnungen,
+                           <br>die fast alle unter Abbt Ulrich aufgenommen wurden, der sich
+                           <br>bemühte die Rechtsamen aller Orten deutlich festzusetzen.
+                           <br>Sobald ich Puppikofers 2ten Theil werde gebunden erhalten,
+                           <br>will ich nachsehen, was in seinen Urk: enthalten ist, und dann
+                           <br>Ihnen nachsenden was ich besitze und er noch nicht hat.
+                           <br>Ihre Vermuthung über die Theilungen läßt sich wohl hören,</p>
+                        
+                        <p>
+                           <br>indessen werde ich noch weiter nachforschen, ob ich etwas
+                           <br>Bestimmtes darüber erfahren könne.
+                           <br>Daß Hℓ: Grimm seine Rechts-Alterthümer nach Materien
+                           <br>ordnete, will ich nicht tadeln, aber daß ich noch wünsche, er hätte
+                           <br>jede Materie untergeordnet nach Völkerschaften und Zeit,
+                           <br>kann ich nicht bergen. Mir scheint wir verfallen in Irrthümer,
+                           <br>wenn wir die verschiedenen Völkerschaften Deutschlands, als
+                           <br>ein Volk ansehen, und wenn auch, was doch nicht erweislich ist,
+                           <br>sie alle von einem Urstamm entsprungen wären, so haben
+                           <br>die spätern Ereigniße so ungleich gewirkt, daß die spätern
+                           <br>Zeiten das Alte gantz ungleich verändert haben. Freilich
+                           <br>kann ich auch annehmen, daß die Grimmsche Sammlung noch nicht
+                           <br>vollständig genug seye, um diese Sönderung zu bewerkstelligen.
+                           <br>So eben habe ich noch einen Theil von Puppikofers Offnung
+                           <br>des Gerichts zur Thürlinden mit der Meinigen verglichen
+                           <br>und finde, was ich nicht billige, daß er sie nicht genau nach
+                           <br>der alten Sprache in welcher sie verfaßt ist, hat abdruken
+                           <br>laßen, noch sie gantz in neuer Sprache gegeben, daher sie eine
+                           <br>Sprache darstellt, die nie in der Wirklichkeit statt hatte.
+                           <br>Es fehlt Hℓ: Puppikofer an dem reinen historischen
+                           <br>Wahrheitssinn
+                           <br>Nach dem Begriff den ich mir von der Geschichte mache,
+                           <br>kann der Geschichtschreiber, der eine große Volks-Geschichte
+                           <br>schreibt, sie geben wie er sie ansieht, weil er nicht in die
+                           <br>Kleinigkeiten eingehen darf, sonder er muß sich aus diesen
+                           <br>eine Vorstellung machen, die er giebt, wie er die Sachen
+                           <br>aufgefaßt hat; hingegen muß derjenige, der eine Monographie
+                           <br>schreibt, mit sclavischer Treue forschen, und weder mehr noch weniger
+                           <br>geben, als er findet und so wie er es findet, denn die Monographien
+                           <br>sollen dem Geschichtschreiber dienen, damit er die Ereigniße genau
+                           <br>kennen lerne, und den Geist der Zeitalter und Völker erkenne.
+                           <br>Es ist wohl auch dem Monographen erlaubt, durch Muthmaßungen
+                           <br>Thatsachen zu verbinden oder zu erläutern, aber jeder vernünftige
+                           <br>Leser muß diese leicht von den Thatsachen unterscheiden können.
+                           <br>Custer konnte nicht eine categorische öffentliche Rechtfertigung
+                           <br>geben, aber es ist gantz sicher, daß er 1825 schon sich trennte, daß
+                           <br>demnachs das Haus gantz zahlen konnte, und er die Raggion nur</p>
+                        
+                        <p>
+                           <br>aus brüderlicher Liebe, und weil sein Bruder sein einziger Erbe war, fortbeste-
+                           <br>ließ. Auch hatte er keine Schuld an dem, daß so viele Staatsgüter
+                           <br>seinem Bruder anvertraut waren, da es mit Bewilligung und auf die
+                           <br>Bitte hin des Finanzrathes geschah. Die Frau hat sich besonders mit viel
+                           <br>Würde benohmen und eine Geisteskraft geäußert, die man ihr nicht leicht
+                           <br>in dem Grad zugetraut hätte.
+                           <br>Wenn Mannert in seiner Geographie Deutschlands auch Fehler gemacht
+                           <br>hat, so rechne ich sie ihm nicht an, denn er muste das Eis brechen, das
+                           <br>Kahas ordnen, und manche der spätern Kritiken, mögen noch eben so
+                           <br>unsicher seyn als Mannerts Angaben.
+                           <br>Ich glaube nicht, daß ein einziger Alterthums-Forscher sich vor
+                           <br>Mängeln, Fehlern und Irrthümern frei halten könne.
+                           <br>Haben Sie auch so viel von Kälte gelitten wie wir, die wir 18. Grad
+                           <br>Kälte hatten, und jetzt wähnen in mildem Klima zu wohnen, wo wir nur
+                           <br>13. Grade haben.
+                           <br>Schreibers Urkunden Sammlung hat mir auch gar nicht unwesentliche
+                           <br>Berichtigungen für meine Appenzeller-Geschichte geliefert, namentlich für
+                           <br>die Appenzeller Kriege. Wären alle Reichsstädtischen Urkunden gedrukt.
+                           <br>Möge der Himmel Ihre 60er auf die 80er mit vollen Kräften und
+                           <br>im Genuß des Glükes steigern, so werde auch ich bis an mein Ende noch
+                           <br>Genuß von Ihrer Freundschaft haben, um deren Fortsetzung ich Sie
+                           <br>bitte und Ihnen die Meinige bis an den Tod zusichere
+                           <br>Ihr Ergebenster
+                           <br>Joh: Casp: Zellweger
+                           <br>*) Schreiber, Urkundenbuch der Stadt Freiburg i. Breisgau.</p>
+                        
+                        <p>
+                           <br>Sr: Hochwolgebohren
+                           <br>Herren Baron von Laßberg, K. B:
+                           <br>Kämmerer und Malheser Ritter
+                           <br>in Eppishausen K: Thurgau</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten am 8 Januar 1830 vide Nro 46. a.c
+                           Trogen d 31. 7br 1829
+                           Mein verehrtester Herr und Freund!
+                           So wie sich im Alter allmählig alles verknöchert, so verknöchert sich
+                           auch nach und nach mein Geist, besonders in dem Plan der Beschäftigungen.
+                           Natürlich müßen die amtlichen Beschäftigungen sogleich gemacht werden, wenn
+                           sie vorkommen, hingegen wenn ich an einer andern Arbeit bin, so mache
+                           ich nichts als das woran ich bin. Entweder besorge ich nur meine
+                           ökonomischen Angelegenheiten, oder ich schreibe nur Briefe oder arbeite
+                           nur an der Geschichte, und da ich jetzt am Brief schreiben bin, so müßen Sie nun
+                           auch einen von mir leßen, und wäre er Ihnen zur Qual.
+                           Freilich kam ich bis zum Scheidweg und wollte Sie um das Mittageßen
+                           in Contribution setzen, aber es mußte nicht seyn; ich schlief und der
+                           Kutschner führte mich auf Zihlschlacht, wo ich nun meinen lieben Laßberg
+                           mißen mußte. In Konstantz wollte ich frühe eintreffen, in der
+                           Hoffnung in den dortigen Protokollen noch Appenzellisches zu finden,
+                           aber vergebens, und da ich demjenigen nachfragte, wovon Sie mir
+                           einst schrieben, er enthalte viel Appenzellisches, so hieß es, es müße
+                           derjenige seyn welchen Hr: von Ittner noch in Händen habe. Könten
+                           Sie, der treue Freund des von Ittnerschen Hauses da nicht den
+                           Vermittler machen, daß ich es hieher zur Durchsicht erhielte. Ich
+                           würde es schnellest möglich durchgehen und zurück senden.
+                           Mir geschähe dadurch eine große Gefälligkeit!
+                           Da Sie die Urkunde vom Gericht zur Thurlinde schon besitzen,
+                           so schike ich Ihnen die Copie der Meinigen nicht. Wohl aber werden
+                           Sie in meiner Urkunden-Sammlung noch verschiedenes finden, das
+                           vielleicht für die Nachforschungen des Hr: Grimm dienen kann, auch
+                           werde ich gerne Ihnen mittheilen, was ich von solchen Dorfoffnungen
+                           besitze. In den Landgerichts-Ordnungen wäre auch noch Vieles
+                           zu finden. Was ich davon besitze nützt aber Hr: Grimm nichts, weil
+                           ich nur Auszüge daraus habe, eben so aus manchen Dorfs-Offnungen
+                           die meine Geschichte nicht directe angehen, habe ich nur Auszüge
+                           gemacht. Im Kloster St. Gallen hat es sehr viele solcher Offnungen,
+                           die fast alle unter Abbt Ulrich aufgenommen wurden, der sich
+                           bemühte die Rechtsamen aller Orten deutlich festzusetzen.
+                           Sobald ich Puppikofers 2ten Theil werde gebunden erhalten,
+                           will ich nachsehen, was in seinen Urk: enthalten ist, und dann
+                           Ihnen nachsenden was ich besitze und er noch nicht hat.
+                           Ihre Vermuthung über die Theilungen läßt sich wohl hören,</p>
+                        
+                        <p>
+                           indessen werde ich noch weiter nachforschen, ob ich etwas
+                           Bestimmtes darüber erfahren könne.
+                           Daß Hℓ: Grimm seine Rechts-Alterthümer nach Materien
+                           ordnete, will ich nicht tadeln, aber daß ich noch wünsche, er hätte
+                           jede Materie untergeordnet nach Völkerschaften und Zeit,
+                           kann ich nicht bergen. Mir scheint wir verfallen in Irrthümer,
+                           wenn wir die verschiedenen Völkerschaften Deutschlands, als
+                           ein Volk ansehen, und wenn auch, was doch nicht erweislich ist,
+                           sie alle von einem Urstamm entsprungen wären, so haben
+                           die spätern Ereigniße so ungleich gewirkt, daß die spätern
+                           Zeiten das Alte gantz ungleich verändert haben. Freilich
+                           kann ich auch annehmen, daß die Grimmsche Sammlung noch nicht
+                           vollständig genug seye, um diese Sönderung zu bewerkstelligen.
+                           So eben habe ich noch einen Theil von Puppikofers Offnung
+                           des Gerichts zur Thürlinden mit der Meinigen verglichen
+                           und finde, was ich nicht billige, daß er sie nicht genau nach
+                           der alten Sprache in welcher sie verfaßt ist, hat abdruken
+                           laßen, noch sie gantz in neuer Sprache gegeben, daher sie eine
+                           Sprache darstellt, die nie in der Wirklichkeit statt hatte.
+                           Es fehlt Hℓ: Puppikofer an dem reinen historischen
+                           Wahrheitssinn
+                           Nach dem Begriff den ich mir von der Geschichte mache,
+                           kann der Geschichtschreiber, der eine große Volks-Geschichte
+                           schreibt, sie geben wie er sie ansieht, weil er nicht in die
+                           Kleinigkeiten eingehen darf, sonder er muß sich aus diesen
+                           eine Vorstellung machen, die er giebt, wie er die Sachen
+                           aufgefaßt hat; hingegen muß derjenige, der eine Monographie
+                           schreibt, mit sclavischer Treue forschen, und weder mehr noch weniger
+                           geben, als er findet und so wie er es findet, denn die Monographien
+                           sollen dem Geschichtschreiber dienen, damit er die Ereigniße genau
+                           kennen lerne, und den Geist der Zeitalter und Völker erkenne.
+                           Es ist wohl auch dem Monographen erlaubt, durch Muthmaßungen
+                           Thatsachen zu verbinden oder zu erläutern, aber jeder vernünftige
+                           Leser muß diese leicht von den Thatsachen unterscheiden können.
+                           Custer konnte nicht eine categorische öffentliche Rechtfertigung
+                           geben, aber es ist gantz sicher, daß er 1825 schon sich trennte, daß
+                           demnachs das Haus gantz zahlen konnte, und er die Raggion nur</p>
+                        
+                        <p>
+                           aus brüderlicher Liebe, und weil sein Bruder sein einziger Erbe war, fortbeste-
+                           ließ. Auch hatte er keine Schuld an dem, daß so viele Staatsgüter
+                           seinem Bruder anvertraut waren, da es mit Bewilligung und auf die
+                           Bitte hin des Finanzrathes geschah. Die Frau hat sich besonders mit viel
+                           Würde benohmen und eine Geisteskraft geäußert, die man ihr nicht leicht
+                           in dem Grad zugetraut hätte.
+                           Wenn Mannert in seiner Geographie Deutschlands auch Fehler gemacht
+                           hat, so rechne ich sie ihm nicht an, denn er muste das Eis brechen, das
+                           Kahas ordnen, und manche der spätern Kritiken, mögen noch eben so
+                           unsicher seyn als Mannerts Angaben.
+                           Ich glaube nicht, daß ein einziger Alterthums-Forscher sich vor
+                           Mängeln, Fehlern und Irrthümern frei halten könne.
+                           Haben Sie auch so viel von Kälte gelitten wie wir, die wir 18. Grad
+                           Kälte hatten, und jetzt wähnen in mildem Klima zu wohnen, wo wir nur
+                           13. Grade haben.
+                           Schreibers Urkunden Sammlung hat mir auch gar nicht unwesentliche
+                           Berichtigungen für meine Appenzeller-Geschichte geliefert, namentlich für
+                           die Appenzeller Kriege. Wären alle Reichsstädtischen Urkunden gedrukt.
+                           Möge der Himmel Ihre 60er auf die 80er mit vollen Kräften und
+                           im Genuß des Glükes steigern, so werde auch ich bis an mein Ende noch
+                           Genuß von Ihrer Freundschaft haben, um deren Fortsetzung ich Sie
+                           bitte und Ihnen die Meinige bis an den Tod zusichere
+                           Ihr Ergebenster
+                           Joh: Casp: Zellweger
+                           *) Schreiber, Urkundenbuch der Stadt Freiburg i. Breisgau.</p>
+                        
+                        <p>
+                           Sr: Hochwolgebohren
+                           Herren Baron von Laßberg, K. B:
+                           Kämmerer und Malheser Ritter
+                           in Eppishausen K: Thurgau</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

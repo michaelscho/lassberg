@@ -1,0 +1,324 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Jakob Horner an Joseph von Laßberg (09.10.1818).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32a</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1796</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Zürich den 9. October 1818.
+                           <br>Euer Hochwolgebornen
+                           <br>Geehrtes Schreiben vom 18. September ist mir
+                           <br>durch einen Umweg über Baden zugekommen, wohin es an
+                           <br>meinen Bruder von den superklugen Züricher Postofficianten
+                           <br>gesendet worden war, welche vermeinten, ein mit einem segeln-
+                           <br>den Schiffe gesiegelter Brief könne nur an einen Seefahrer gerich=
+                           <br>tet seyn, ungeachtet der auf der Überschrift wohl bemerkte Bibliothecar
+                           <br>aller Verwechslung hätte vorbeugen sollen.
+                           <br>Auf den ersten Wink von meiner Seite hat Herr von Orelli
+                           <br>mir den beygeschlossenen Empfangschein des Nibelungen-Codex zu
+                           <br>Ihren Handen übersendet, mit Abbitte, daß er dieses nicht gleich
+                           <br>von Anfang unaufgefordert gethan habe. Ich theile mit ihm
+                           <br>den Wunsch, daß bey dem Abdrucke die Lücke von vier Blättern aus
+                           <br>der Vander Hagenschen Ausgabe ergänzt werden dürfe, damit das herrliche
+                           <br>Werk nicht so jämmerlich verstümmelt auch Solchen in die Hände käme,
+                           <br>die es hier zum ersten Mahle sähen, wobey um allen Verdacht der Täuschung
+                           <br>abzuwenden, in den Noten bemerkt werden müßte, wo die Lücke des
+                           <br>Codex beginne und endige. Herr von Orelli hat die Abschrift bereits</p>
+                        
+                        <p>
+                           <br>vollendet, und auch schon größten Theils wieder mit dem Originale
+                           <br>verglichen; es fehlt nur am Pappiere, daß der Druck noch nicht
+                           <br>begonnen hat. Der Setzer kam gestern zu mir, und fragte mich,
+                           <br>ob er die großen Buchstaben, mit welchen der Anfang jeder Strophe bezeich=
+                           <br>net war, nun, da die Strophen in größern Absätze zusammengerückt wer=
+                           <br>den, stehen lassen dürfe, oder überall nur die Absätze mit großen
+                           <br>Buchstaben beginnen solle, und ich rieth in Voraussetzung Ihrer
+                           <br>Genehmigung zu dem Erstern, da doch auch im Codex selbst die Strophen=
+                           <br>Anfänge bezeichnet sind. Er will nähmlich noch ein Probeblatt von
+                           <br>vier Columnen setzen, das Ew. Hochwolgebornen übersandt werden
+                           <br>soll.
+                           <br>Das Manuscript vom Schachzabelspiel habe ich noch näher unter=
+                           <br>sucht, besonders wegen des angehängten Meliboeus, den ich noch nir=
+                           <br>gend auch nur angezeigt gefunden habe. Es ist ein prosaisches Lehr=
+                           <br>gedicht, wie man guten Rath ertheilen, und denselben überall, auch
+                           <br>von den Feinden suchen müsse. Die Fabel ist sehr dürftig, und die
+                           <br>Gemahlin des Helden, Prudentiana genannt, eine bloß emblematische
+                           <br>Figur. Der Besitzer hält es, weil die Handschrift von einem als
+                           <br>Chronikschreiber berühmten Züricher herkommt, höher im Werthe als
+                           <br>ich dachte. Er verlangt nähmlich 10 oder gar 12. Carolin für das Ganze,
+                           <br>vermuthlich auch, weil Sr. Durchlaucht der Fürst von Oettingen=Waller=
+                           <br>stein bey seiner Anwesenheit in Zürich dazu Lust bezeugt hatte.</p>
+                        
+                        <p>
+                           <br>Die litterarischen Schätze, die dieser Herr besitzt, sind Ihnen
+                           <br>ohne Zweifel näher bekannt? Seiner Aussage nach müssen sie
+                           <br>sehr bedeutend seyn.
+                           <br>Herr Heß vom Beckenhof hat mich ersucht, bey
+                           <br>Ihnen zu fragen, ob die Frau Gräfin von Schaumburg
+                           <br>und Herr Regierungsrath v. Möllner sich noch zu Heili-
+                           <br>genberg aufhalten oder schon nach dem nördlichen Deutschland
+                           <br>verreist seyen? Leider benimmt uns das schlechte Wetter
+                           <br>alle Hoffnung Ew. Hochwohlgeboren und die übrigen
+                           <br>hohen Personen noch einmahl vor dem Winter in Zürich
+                           <br>zu sehen. Lassen Sie indessen der Fortdauer Ihres
+                           <br>Wohlwollens empfohlen seyn Ihren ergebensten
+                           <br>J. Horner, Prof.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwohlgebornen
+                           <br>Herrn Freyherr von Laßberg
+                           <br>auf dem Schloße
+                           <br>Heiligenberg
+                           <br>par Constance.</p>
+                        
+                        <p>
+                           <br>2a
+                           <br>gefrvmt ir hant. vn̄ swaz si ie begiengen. des het er vil gesehn .in chvnde-
+                           <br>ovch ands niemen. niwan frvmcheite iehn. Die boten von den Hv-</p>
+                        
+                        <p>
+                           <br>unterlassen haben, nachgeholt werden soll.
+                           <br>Die zwey ersten Bände von Van der Haegens Reisebeschrei-
+                           <br>bung unter dem Titel: Briefe in die Heimath werden Ew.
+                           <br>Hochwohlgebornen schon bekant seyn, so wie dessen nieder-
+                           <br>deutsche Psalmen aus der Carolinger Zeit? Auch ist ein
+                           <br>neues Werk: Herrath von Landsperg und ihr Werk Hortus delicia-
+                           <br>rum hiehergekom̄en, aber schon verkauft worden, ehe ich
+                           <br>es zu Gesicht bekam, es sollen merkwürdige Kupfer-
+                           <br>stiche dabey seyn.
+                           <br>Ein Herr Professor Füglistaller aus St. Gallen
+                           <br>gegenwärtig in Zurzach war diese Woche hier mit
+                           <br>einer von ihm selbst verfertigten AltFränkischen
+                           <br>Grammatik und einer vollständigen Copie der Hand-
+                           <br>schriften Notkers aus der St. Gallerbibliothek; er
+                           <br>möchte beydes drucken lassen, wozu sich aber kein
+                           <br>Verleger verstehen will. Eingesehen habe ich seine</p>
+                        
+                        <p>
+                           <br>Manuscripte nicht; vielleicht ist Ihnen der Mann bereits
+                           <br>bekannt.
+                           <br>Mit Hochachtung
+                           <br>Ew. Hochwohlgeboren
+                           <br>ergebner
+                           <br>J. Horner Prof.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Zürich den 9. October 1818.
+                           Euer Hochwolgebornen
+                           Geehrtes Schreiben vom 18. September ist mir
+                           durch einen Umweg über Baden zugekommen, wohin es an
+                           meinen Bruder von den superklugen Züricher Postofficianten
+                           gesendet worden war, welche vermeinten, ein mit einem segeln-
+                           den Schiffe gesiegelter Brief könne nur an einen Seefahrer gerich=
+                           tet seyn, ungeachtet der auf der Überschrift wohl bemerkte Bibliothecar
+                           aller Verwechslung hätte vorbeugen sollen.
+                           Auf den ersten Wink von meiner Seite hat Herr von Orelli
+                           mir den beygeschlossenen Empfangschein des Nibelungen-Codex zu
+                           Ihren Handen übersendet, mit Abbitte, daß er dieses nicht gleich
+                           von Anfang unaufgefordert gethan habe. Ich theile mit ihm
+                           den Wunsch, daß bey dem Abdrucke die Lücke von vier Blättern aus
+                           der Vander Hagenschen Ausgabe ergänzt werden dürfe, damit das herrliche
+                           Werk nicht so jämmerlich verstümmelt auch Solchen in die Hände käme,
+                           die es hier zum ersten Mahle sähen, wobey um allen Verdacht der Täuschung
+                           abzuwenden, in den Noten bemerkt werden müßte, wo die Lücke des
+                           Codex beginne und endige. Herr von Orelli hat die Abschrift bereits</p>
+                        
+                        <p>
+                           vollendet, und auch schon größten Theils wieder mit dem Originale
+                           verglichen; es fehlt nur am Pappiere, daß der Druck noch nicht
+                           begonnen hat. Der Setzer kam gestern zu mir, und fragte mich,
+                           ob er die großen Buchstaben, mit welchen der Anfang jeder Strophe bezeich=
+                           net war, nun, da die Strophen in größern Absätze zusammengerückt wer=
+                           den, stehen lassen dürfe, oder überall nur die Absätze mit großen
+                           Buchstaben beginnen solle, und ich rieth in Voraussetzung Ihrer
+                           Genehmigung zu dem Erstern, da doch auch im Codex selbst die Strophen=
+                           Anfänge bezeichnet sind. Er will nähmlich noch ein Probeblatt von
+                           vier Columnen setzen, das Ew. Hochwolgebornen übersandt werden
+                           soll.
+                           Das Manuscript vom Schachzabelspiel habe ich noch näher unter=
+                           sucht, besonders wegen des angehängten Meliboeus, den ich noch nir=
+                           gend auch nur angezeigt gefunden habe. Es ist ein prosaisches Lehr=
+                           gedicht, wie man guten Rath ertheilen, und denselben überall, auch
+                           von den Feinden suchen müsse. Die Fabel ist sehr dürftig, und die
+                           Gemahlin des Helden, Prudentiana genannt, eine bloß emblematische
+                           Figur. Der Besitzer hält es, weil die Handschrift von einem als
+                           Chronikschreiber berühmten Züricher herkommt, höher im Werthe als
+                           ich dachte. Er verlangt nähmlich 10 oder gar 12. Carolin für das Ganze,
+                           vermuthlich auch, weil Sr. Durchlaucht der Fürst von Oettingen=Waller=
+                           stein bey seiner Anwesenheit in Zürich dazu Lust bezeugt hatte.</p>
+                        
+                        <p>
+                           Die litterarischen Schätze, die dieser Herr besitzt, sind Ihnen
+                           ohne Zweifel näher bekannt? Seiner Aussage nach müssen sie
+                           sehr bedeutend seyn.
+                           Herr Heß vom Beckenhof hat mich ersucht, bey
+                           Ihnen zu fragen, ob die Frau Gräfin von Schaumburg
+                           und Herr Regierungsrath v. Möllner sich noch zu Heili-
+                           genberg aufhalten oder schon nach dem nördlichen Deutschland
+                           verreist seyen? Leider benimmt uns das schlechte Wetter
+                           alle Hoffnung Ew. Hochwohlgeboren und die übrigen
+                           hohen Personen noch einmahl vor dem Winter in Zürich
+                           zu sehen. Lassen Sie indessen der Fortdauer Ihres
+                           Wohlwollens empfohlen seyn Ihren ergebensten
+                           J. Horner, Prof.</p>
+                        
+                        <p>
+                           Sr. Hochwohlgebornen
+                           Herrn Freyherr von Laßberg
+                           auf dem Schloße
+                           Heiligenberg
+                           par Constance.</p>
+                        
+                        <p>
+                           2a
+                           gefrvmt ir hant. vn̄ swaz si ie begiengen. des het er vil gesehn .in chvnde-
+                           ovch ands niemen. niwan frvmcheite iehn. Die boten von den Hv-</p>
+                        
+                        <p>
+                           unterlassen haben, nachgeholt werden soll.
+                           Die zwey ersten Bände von Van der Haegens Reisebeschrei-
+                           bung unter dem Titel: Briefe in die Heimath werden Ew.
+                           Hochwohlgebornen schon bekant seyn, so wie dessen nieder-
+                           deutsche Psalmen aus der Carolinger Zeit? Auch ist ein
+                           neues Werk: Herrath von Landsperg und ihr Werk Hortus delicia-
+                           rum hiehergekom̄en, aber schon verkauft worden, ehe ich
+                           es zu Gesicht bekam, es sollen merkwürdige Kupfer-
+                           stiche dabey seyn.
+                           Ein Herr Professor Füglistaller aus St. Gallen
+                           gegenwärtig in Zurzach war diese Woche hier mit
+                           einer von ihm selbst verfertigten AltFränkischen
+                           Grammatik und einer vollständigen Copie der Hand-
+                           schriften Notkers aus der St. Gallerbibliothek; er
+                           möchte beydes drucken lassen, wozu sich aber kein
+                           Verleger verstehen will. Eingesehen habe ich seine</p>
+                        
+                        <p>
+                           Manuscripte nicht; vielleicht ist Ihnen der Mann bereits
+                           bekannt.
+                           Mit Hochachtung
+                           Ew. Hochwohlgeboren
+                           ergebner
+                           J. Horner Prof.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.374444,8.541111], label: "Zürich", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

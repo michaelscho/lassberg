@@ -1,0 +1,296 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (03.08.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>514</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1825. 31 August.
+                           <br>Freiherr von Laßberg.
+                           <br>Hochgeborner Herr!
+                           <br>Hochverertester Freund und Gönner!
+                           <br>Meinen tiefgefülten Dank für die unverdiente Ere, welche mir die
+                           <br>Geschichtforschende Gesellschaft durch Aufname in iren vererungs-
+                           <br>würdigen Verein zu erweisen die Güte hatte, habe ich in dem Einschlusse,
+                           <br>nach Vermögen auszudrüken gesucht und bitte Euer Hochgeboren!
+                           <br>denselben zur Kenntniß derselben zu bringen. Ob ich, wie man zu
+                           <br>vermuten scheint, im Stande sein werde, wichtige oder wenigstens noch
+                           <br>unbekannte Beiträge für die Geschichte der östlichen Schweiz zu liefern,
+                           <br>mus ich allerdings selbst bezweifeln; indem Arx zu St. Gallen, Zell-
+                           <br>weger in Trogen und Diaconus Pupikofer zu Bischofzell, näher an den Quellen
+                           <br>sizen als ich und dieselben mit unermüdetem Eifer bearbeiten; da mir hingegen
+                           <br>die Bearbeitung des Liedersaales und der histor: biograph: Notizen von den
+                           <br>teutschen Sängern des Mittelalters, den grössten Teil meiner Zeit wegnemen.
+                           <br>Was mir also noch übrig bleibt, werden nur kurze Notizen, oder Anecdota
+                           <br>sein, für welche wie mir scheint, im Geschichtsforscher keine eigene Rubrik
+                           <br>bestimmt ist. Ich hätte gegenwärtig eine kleine Handschrift, welche an und</p>
+                        
+                        <p>
+                           <br>für sich interessant genug wäre, von der ich aber Inen Hochvererter Herr
+                           <br>und Freund überlassen muß zu entscheiden, ob sie sich zum Abdruke
+                           <br>in dem Geschichtsforscher eignet. In dem Jare 1342 machte der
+                           <br>DomCustos Otto von Rinegg ein Verzeichniß über alle in seinem Verwar
+                           <br>zu Constanz befindlichen, dem DomCapitel angehörigen Handschriften
+                           <br>und Kirchenschäze, von welchen beiden nicht unbeträchtlichen Samlung.
+                           <br>gegenwärtig auch nicht ein Stük mer vorhanden ist. Ich könnte dem=
+                           <br>selben noch einige biographl: Notizen über den als DomDechant gestorbenen
+                           <br>Verfasser beifügen. Auf erhaltene Erlaubniß, werde ich Inen die von mir
+                           <br>mit aller Treue genommene Abschrift zusenden.
+                           <br>Wie stehet es denn auch um den II.tn Teil von Neugarts Episcop: Constantz.
+                           <br>u. dessen Herausgabe? Leztere liegt mir ser am Herzen und schon
+                           <br>längst närte ich im Stillen den Wunsch, wenigstens das Mscpt davon
+                           <br>einmal einsehen zu können; die Furcht ein unbeschiedenes Verlangen zu
+                           <br>äussern, hielt mich bisher ab, die Bitte um Mitteilung desselben an
+                           <br>Sie gelangen zu lassen: da ich aber nun verneme, daß die Handschrift
+                           <br>an H: Oamtmann Walchner nach Freiburg im Breißgau gesendet
+                           <br>werden soll; so wage ich es Euer Hochgeboren um die Veranstaltung
+                           <br>zu bitten, daß diese Handschrift zuerst an mich, oder wenn sie schon
+                           <br>abgegangen wäre, durch Hl. Walchner an mich gesendet würde. Was
+                           <br>Walchner in diesem Fache im Stande ist zu leisten, kann ich nicht bestimmen,
+                           <br>in seiner Geschichte von Pfullendorf, hat er ein eben nicht ser erfreuliches
+                           <br>Specimen gegeben. Gewiß gönne ich im von ganzem Herzen das
+                           <br>Verdienst dieser Herausgabe: aber er selbst wird mir auch den Wunsch
+                           <br>nicht verübelen, daß ein solches Werk mit der sorgfältigsten und
+                           <br>und gründlichsten Kritik ausgestattet erscheine. Er hat mich gebeten
+                           <br>Ime bei Euer Hochgeboren zu diesem Unternemen beförderlich zu sein;
+                           <br>wir sind vieljärige Bekannte und seine vorherrschende Liebe zum
+                           <br>Historl: Studium hat mich stets erfreuet; ich wünsche also recht
+                           <br>ser, daß in dieser wichtigen Sache, seine Bemühungen mit dem glük=
+                           <br>lichsten Erfolge gekrönt werden.
+                           <br>Den Hofrat Beul, von welchem Sie die Güte haben in Irem
+                           <br>Schreiben an mich Erwänung zu tun, habe ich nicht die Ere zu
+                           <br>kennen: aber die gütige Einladung nach der schönen Karthause
+                           <br>am Thuner See, werde ich gewiß, wenn ich es immer möglich
+                           <br>machen kann, mit dem herzlichsten Danke benuzen: da ich
+                           <br>selbst in der Zeit der Weinlese hier gegenwärtig sein muß; so
+                           <br>ist es mir noch nicht möglich vorzusehen, ob die Reise meinerseits</p>
+                        
+                        <p>
+                           <br>vor oder nach derselben statt haben kann, und vorzüglich wäre mir
+                           <br>nötig zu wissen, ob und wann Sie Hochverertester Freund! die reizende
+                           <br>Gestade des See's bewonen werden.
+                           <br>Gewiß nemen auch Sie Anteil an meinem Vergnügen, wieder
+                           <br>einen wichtigen Dichter des XIII Jarhunderts entdekt zu haben. Es ist Hug
+                           <br>von Langenstein aus dem Höwgau, ein Ritter des teutschen Ordens, der im
+                           <br>Jare 1292 ein mer als 30000 Verse starkes Gedicht von St. Martina's Le=
+                           <br>gende schrieb, wovon der Codex unicus auf dr öffentl: Bibliothek zu
+                           <br>Basel ist. Im Jar 1282 vergabte Ritter Arnold v. Langenstein, mit Bewill=
+                           <br>igung seines Lehnherren des Abtes Albrecht v. Ramstein z. Reichenau,
+                           <br>die Insel Maynau /: Maygenowe:/ samt Zugehörde, an den teutschen
+                           <br>Orden. Im Jar 1284 war auf dieser Insel eine Hochzeit wo einer v. Regens=
+                           <br>berg mit der Tochter ds Fhrn v. Lupfen sich verlobte. Dabei erschienen merere
+                           <br>Sänger unter andern Conrad v. Mure u. Ruedeger Maneß. 1319 war
+                           <br>einer von Langenstein der VIte in der Reihe der Komthure zu Maynau.
+                           <br>Das v. Langensteins: Wappen aus einem guten alten Wappenbuch,
+                           <br>wäre mir zur Vergleichung ser willkommen. Mit freundschaftlicher
+                           <br>Vererung Eüer Hochgeboren!
+                           <br>eigenster
+                           <br>Joseph v Laßberg
+                           <br>Eppishausen am 3t August 1825.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1825. 31 August.
+                           Freiherr von Laßberg.
+                           Hochgeborner Herr!
+                           Hochverertester Freund und Gönner!
+                           Meinen tiefgefülten Dank für die unverdiente Ere, welche mir die
+                           Geschichtforschende Gesellschaft durch Aufname in iren vererungs-
+                           würdigen Verein zu erweisen die Güte hatte, habe ich in dem Einschlusse,
+                           nach Vermögen auszudrüken gesucht und bitte Euer Hochgeboren!
+                           denselben zur Kenntniß derselben zu bringen. Ob ich, wie man zu
+                           vermuten scheint, im Stande sein werde, wichtige oder wenigstens noch
+                           unbekannte Beiträge für die Geschichte der östlichen Schweiz zu liefern,
+                           mus ich allerdings selbst bezweifeln; indem Arx zu St. Gallen, Zell-
+                           weger in Trogen und Diaconus Pupikofer zu Bischofzell, näher an den Quellen
+                           sizen als ich und dieselben mit unermüdetem Eifer bearbeiten; da mir hingegen
+                           die Bearbeitung des Liedersaales und der histor: biograph: Notizen von den
+                           teutschen Sängern des Mittelalters, den grössten Teil meiner Zeit wegnemen.
+                           Was mir also noch übrig bleibt, werden nur kurze Notizen, oder Anecdota
+                           sein, für welche wie mir scheint, im Geschichtsforscher keine eigene Rubrik
+                           bestimmt ist. Ich hätte gegenwärtig eine kleine Handschrift, welche an und</p>
+                        
+                        <p>
+                           für sich interessant genug wäre, von der ich aber Inen Hochvererter Herr
+                           und Freund überlassen muß zu entscheiden, ob sie sich zum Abdruke
+                           in dem Geschichtsforscher eignet. In dem Jare 1342 machte der
+                           DomCustos Otto von Rinegg ein Verzeichniß über alle in seinem Verwar
+                           zu Constanz befindlichen, dem DomCapitel angehörigen Handschriften
+                           und Kirchenschäze, von welchen beiden nicht unbeträchtlichen Samlung.
+                           gegenwärtig auch nicht ein Stük mer vorhanden ist. Ich könnte dem=
+                           selben noch einige biographl: Notizen über den als DomDechant gestorbenen
+                           Verfasser beifügen. Auf erhaltene Erlaubniß, werde ich Inen die von mir
+                           mit aller Treue genommene Abschrift zusenden.
+                           Wie stehet es denn auch um den II.tn Teil von Neugarts Episcop: Constantz.
+                           u. dessen Herausgabe? Leztere liegt mir ser am Herzen und schon
+                           längst närte ich im Stillen den Wunsch, wenigstens das Mscpt davon
+                           einmal einsehen zu können; die Furcht ein unbeschiedenes Verlangen zu
+                           äussern, hielt mich bisher ab, die Bitte um Mitteilung desselben an
+                           Sie gelangen zu lassen: da ich aber nun verneme, daß die Handschrift
+                           an H: Oamtmann Walchner nach Freiburg im Breißgau gesendet
+                           werden soll; so wage ich es Euer Hochgeboren um die Veranstaltung
+                           zu bitten, daß diese Handschrift zuerst an mich, oder wenn sie schon
+                           abgegangen wäre, durch Hl. Walchner an mich gesendet würde. Was
+                           Walchner in diesem Fache im Stande ist zu leisten, kann ich nicht bestimmen,
+                           in seiner Geschichte von Pfullendorf, hat er ein eben nicht ser erfreuliches
+                           Specimen gegeben. Gewiß gönne ich im von ganzem Herzen das
+                           Verdienst dieser Herausgabe: aber er selbst wird mir auch den Wunsch
+                           nicht verübelen, daß ein solches Werk mit der sorgfältigsten und
+                           und gründlichsten Kritik ausgestattet erscheine. Er hat mich gebeten
+                           Ime bei Euer Hochgeboren zu diesem Unternemen beförderlich zu sein;
+                           wir sind vieljärige Bekannte und seine vorherrschende Liebe zum
+                           Historl: Studium hat mich stets erfreuet; ich wünsche also recht
+                           ser, daß in dieser wichtigen Sache, seine Bemühungen mit dem glük=
+                           lichsten Erfolge gekrönt werden.
+                           Den Hofrat Beul, von welchem Sie die Güte haben in Irem
+                           Schreiben an mich Erwänung zu tun, habe ich nicht die Ere zu
+                           kennen: aber die gütige Einladung nach der schönen Karthause
+                           am Thuner See, werde ich gewiß, wenn ich es immer möglich
+                           machen kann, mit dem herzlichsten Danke benuzen: da ich
+                           selbst in der Zeit der Weinlese hier gegenwärtig sein muß; so
+                           ist es mir noch nicht möglich vorzusehen, ob die Reise meinerseits</p>
+                        
+                        <p>
+                           vor oder nach derselben statt haben kann, und vorzüglich wäre mir
+                           nötig zu wissen, ob und wann Sie Hochverertester Freund! die reizende
+                           Gestade des See's bewonen werden.
+                           Gewiß nemen auch Sie Anteil an meinem Vergnügen, wieder
+                           einen wichtigen Dichter des XIII Jarhunderts entdekt zu haben. Es ist Hug
+                           von Langenstein aus dem Höwgau, ein Ritter des teutschen Ordens, der im
+                           Jare 1292 ein mer als 30000 Verse starkes Gedicht von St. Martina's Le=
+                           gende schrieb, wovon der Codex unicus auf dr öffentl: Bibliothek zu
+                           Basel ist. Im Jar 1282 vergabte Ritter Arnold v. Langenstein, mit Bewill=
+                           igung seines Lehnherren des Abtes Albrecht v. Ramstein z. Reichenau,
+                           die Insel Maynau /: Maygenowe:/ samt Zugehörde, an den teutschen
+                           Orden. Im Jar 1284 war auf dieser Insel eine Hochzeit wo einer v. Regens=
+                           berg mit der Tochter ds Fhrn v. Lupfen sich verlobte. Dabei erschienen merere
+                           Sänger unter andern Conrad v. Mure u. Ruedeger Maneß. 1319 war
+                           einer von Langenstein der VIte in der Reihe der Komthure zu Maynau.
+                           Das v. Langensteins: Wappen aus einem guten alten Wappenbuch,
+                           wäre mir zur Vergleichung ser willkommen. Mit freundschaftlicher
+                           Vererung Eüer Hochgeboren!
+                           eigenster
+                           Joseph v Laßberg
+                           Eppishausen am 3t August 1825.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

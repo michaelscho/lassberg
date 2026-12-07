@@ -1,0 +1,268 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Wilhelm Wackernagel an Joseph von Laßberg (30.09.1828).</h1>
+            <p class="lead mb-0">
+               
+               <p>Textfassung auf Basis der Ground-Truth-Transkription in Transkribus (Dokument 10036509).
+                  Korrespondenzdaten nach Harris 1991.</p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, </p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2216</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                     <section id="mentioned" class="mb-4">
+                        <h2 class="h5">Mentioned in this letter</h2>
+                        <h3 class="h6 mt-3">Persons</h3>
+                        <ul class="list-unstyled small mb-2">
+                           <li><a href="../persons.html?q=Seem%C3%BCller">Seemüller</a></li>
+                           <li><a href="../persons.html?q=Wilhelm%20Wackernagel">Wilhelm Wackernagel</a></li>
+                           <li><a href="../persons.html?q=Joseph%20von%20La%C3%9Fberg">Joseph von Laßberg</a></li>
+                           <li><a href="../persons.html?q=August%20Heinrich%20Hoffmann%20von%20Fallersleben">August Heinrich Hoffmann von Fallersleben</a></li>
+                        </ul>
+                        <h3 class="h6 mt-3">Places</h3>
+                        <ul class="list-unstyled small mb-2">
+                           <li><a href="../places.html?q=Konstanz">Konstanz</a></li>
+                           <li><a href="../places.html?q=Schweiz">Schweiz</a></li>
+                           <li><a href="../places.html?q=Z%C3%BCrich">Zürich</a></li>
+                           <li><a href="../places.html?q=Aargau">Aargau</a></li>
+                           <li><a href="../places.html?q=Basel">Basel</a></li>
+                           <li><a href="../places.html?q=Graub%C3%BCnden">Graubünden</a></li>
+                           <li><a href="../places.html?q=Thurgau">Thurgau</a></li>
+                           <li><a href="../places.html?q=Eppishausen">Eppishausen</a></li>
+                           <li><a href="../places.html?q=Breslau">Breslau</a></li>
+                           <li><a href="../places.html?q=Berlin">Berlin</a></li>
+                        </ul>
+                        <h3 class="h6 mt-3">Literature</h3>
+                        <ul class="list-unstyled small mb-0">
+                           <li class="mb-1">Gedichte eines fahrenden Schülers <a href="../explore.html?node=lassberg-literature-0234" title="Show in the knowledge graph" class="small">graph</a></li>
+                        </ul>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-manuscript" title="Diplomatische Transkription der Handschrift">Transcribed from the manuscript (Transkribus)</span></h2>
+                     <p class="text-muted small mb-2">Encoding reviewed 2026-11-17 (MiS)</p>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        
+                        <div class="letter-fw"><br>Erhalten durch Buchhändler <span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Seemüller</strong&gt;">Seemüller<a href=""><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span> aus <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Konstanz</strong&gt;">Constanz<a href="https://www.wikidata.org/wiki/Q3834"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> am 14 Maerz <br>1831.</div>
+                        
+                        <div class="letter-fw"><br><span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel</strong&gt;">Wackernagel<a href="https://d-nb.info/gnd/118805851"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span></div>
+                        
+                        <div class="letter-opener">
+                           <p class="letter-salute"><br>Hochgeehrter Herr Baron!</p>
+                        </div>
+                        
+                        <p><br>Daß ich Ihnen wiederum mit einem Briefe beschwerlich <br>falle, geschieht um Ihre Verzeihung für eine noch <br>größere Zudringlichkeit und Keckheit in <span class="rs-bibl" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel: Gedichte eines fahrenden Schülers.</strong&gt;">beifolg<br>endem Büchlein<a href="http://lobid.org/resources/990158174520206441">📖</a></span> zu erbitten, dafür nämlich, daß <br>ich Ihnen das <span class="rs-bibl" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel: Gedichte eines fahrenden Schülers.</strong&gt;">Dutzend Versuche mittelhochdeut<br>scher Lyrik<a href="http://lobid.org/resources/990158174520206441">📖</a></span> zu widmen gewagt habe. Ich bitte <br>Sie inständigst, geehrtester Herr Baron, zürnen <br>Sie nicht darum dem fahrenden Schüler. Ich freute <br>mich von ganzem Herzen, auf diese Weise <br>Ihnen ein Zeichen und ein Unterpfand der liebe<br>vollen Hochachtung geben zu können, mit der <br>ich mir Ihren Namen nenne. Wie sehr sehne <br>ich mich nach der Zeit, wo ich nah der <br><span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Schweiz</strong&gt;">Schweiz<a href="https://www.wikidata.org/wiki/Q39"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> wandern kann, in <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Zürich</strong&gt;">Zürich<a href="https://www.wikidata.org/wiki/Q72"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, im <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Aargau</strong&gt;">Aargau<a href="https://www.wikidata.org/wiki/Q11972"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, <br>in <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Basel</strong&gt;">Basel<a href="https://www.wikidata.org/wiki/Q78"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, im <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Graubünden</strong&gt;">Bündnerlande<a href="https://www.wikidata.org/wiki/Q11925"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> alte treue Freunde <br>wieder zu finden – und im grünen blühenden <br><span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Thurgau</strong&gt;">Thurgau<a href="https://www.wikidata.org/wiki/Q12713"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> auf <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Eppishausen</strong&gt;">Schloß Eppishausen<a href="https://www.wikidata.org/wiki/Q1423653"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> den <span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Joseph von Laßberg</strong&gt;">Maister <br>Sepp<a href="https://d-nb.info/gnd/118778862"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span> endlich von Angesicht zu sehen! Ich <br>denke es mir bei Ihnen unendlich schoen. Aber <br>wann werden diese Hoffnungen, diese Wünsche wahr <br>werden?</p>
+                        
+                        <p><br>Herr Baron, ich glaube Ihrer Verzeihung ge<br>wiss zu seyn und stelle meine Bitten schon hoeh<br>er: lassen Sie sich meine <span class="rs-bibl" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel: Gedichte eines fahrenden Schülers.</strong&gt;">Poetereyen<a href="http://lobid.org/resources/990158174520206441">📖</a></span> auch in etwas <br>gefallen, die mittelhochdeutschen sowohl als die <br>neuhochdeutschen. Freunde behaupten und es will <br>mir auch selbst so scheinen, als waere zwischen <br>diesen und jenen wenig Unterschied, als waeren <br>diese in der Sprache nur zum Theil, in Sinn <br>und Auffassung fast gar nicht neuhochdeutsch. <br>Ich mache mir deswegen keine Vorwürfe.</p>
+                        
+                        <p><br>Ich schreibe Ihnen diesen Brief zwey Tage <br>vor meiner Abreise nach <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Breslau</strong&gt;">Breslau<a href="https://www.wikidata.org/wiki/Q1799"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, wo ich mich <br>– vielleicht für immer – niederlassen will. Wollen <br>Sie mich also mit einer Antwort erfreuen, so <br>bitte ich Sie dieselbe an den <span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;August Heinrich Hoffmann von Fallersleben</strong&gt;">Bibliothecar H. <br>Hoffmann<a href="https://d-nb.info/gnd/118552589"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span>, <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Breslau</strong&gt;">Bresslau<a href="https://www.wikidata.org/wiki/Q1799"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, neue Sandstrasse no 10 <br>zu adressieren.</p>
+                        
+                        <div class="letter-closer">
+                           <p class="letter-salute">Diese erwartend, verbleibe ich <br>hochachtungsvoll, Herr Baron, <br>Ihr ergebener</p> 
+                           <p class="letter-signed"><span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel</strong&gt;">Wilh. Wackernagel<a href="https://d-nb.info/gnd/118805851"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span> <br>cand. philol.</p>
+                           
+                           <p class="letter-dateline"><br><span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Berlin</strong&gt;">Berlin<a href="https://www.wikidata.org/wiki/Q64"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>. 30. September. <br>1828.</p>
+                        </div>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        
+                        <div class="letter-fw">Erhalten durch Buchhändler <span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Seemüller</strong&gt;">Seemüller<a href=""><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span> aus <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Konstanz</strong&gt;">Constanz<a href="https://www.wikidata.org/wiki/Q3834"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> am 14 Maerz 1831.</div>
+                        
+                        <div class="letter-fw"><span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel</strong&gt;">Wackernagel<a href="https://d-nb.info/gnd/118805851"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span></div>
+                        
+                        <div class="letter-opener">
+                           <p class="letter-salute">Hochgeehrter Herr Baron!</p>
+                        </div>
+                        
+                        <p>Daß ich Ihnen wiederum mit einem Briefe beschwerlich falle, geschieht um Ihre Verzeihung für eine noch größere Zudringlichkeit und Keckheit in <span class="rs-bibl" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel: Gedichte eines fahrenden Schülers.</strong&gt;">beifolgendem Büchlein<a href="http://lobid.org/resources/990158174520206441">📖</a></span> zu erbitten, dafür nämlich, daß ich Ihnen das <span class="rs-bibl" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel: Gedichte eines fahrenden Schülers.</strong&gt;">Dutzend Versuche mittelhochdeutscher Lyrik<a href="http://lobid.org/resources/990158174520206441">📖</a></span> zu widmen gewagt habe. Ich bitte Sie inständigst, geehrtester Herr Baron, zürnen Sie nicht darum dem fahrenden Schüler. Ich freute mich von ganzem Herzen, auf diese Weise Ihnen ein Zeichen und ein Unterpfand der liebevollen Hochachtung geben zu können, mit der ich mir Ihren Namen nenne. Wie sehr sehne ich mich nach der Zeit, wo ich nah der <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Schweiz</strong&gt;">Schweiz<a href="https://www.wikidata.org/wiki/Q39"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> wandern kann, in <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Zürich</strong&gt;">Zürich<a href="https://www.wikidata.org/wiki/Q72"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, im <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Aargau</strong&gt;">Aargau<a href="https://www.wikidata.org/wiki/Q11972"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, in <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Basel</strong&gt;">Basel<a href="https://www.wikidata.org/wiki/Q78"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, im <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Graubünden</strong&gt;">Bündnerlande<a href="https://www.wikidata.org/wiki/Q11925"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> alte treue Freunde wieder zu finden – und im grünen blühenden <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Thurgau</strong&gt;">Thurgau<a href="https://www.wikidata.org/wiki/Q12713"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> auf <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Eppishausen</strong&gt;">Schloß Eppishausen<a href="https://www.wikidata.org/wiki/Q1423653"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span> den <span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Joseph von Laßberg</strong&gt;">Maister Sepp<a href="https://d-nb.info/gnd/118778862"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span> endlich von Angesicht zu sehen! Ich denke es mir bei Ihnen unendlich schoen. Aber wann werden diese Hoffnungen, diese Wünsche wahr werden?</p>
+                        
+                        <p>Herr Baron, ich glaube Ihrer Verzeihung gewiss zu seyn und stelle meine Bitten schon hoeher: lassen Sie sich meine <span class="rs-bibl" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel: Gedichte eines fahrenden Schülers.</strong&gt;">Poetereyen<a href="http://lobid.org/resources/990158174520206441">📖</a></span> auch in etwas gefallen, die mittelhochdeutschen sowohl als die neuhochdeutschen. Freunde behaupten und es will mir auch selbst so scheinen, als waere zwischen diesen und jenen wenig Unterschied, als waeren diese in der Sprache nur zum Theil, in Sinn und Auffassung fast gar nicht neuhochdeutsch. Ich mache mir deswegen keine Vorwürfe.</p>
+                        
+                        <p>Ich schreibe Ihnen diesen Brief zwey Tage vor meiner Abreise nach <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Breslau</strong&gt;">Breslau<a href="https://www.wikidata.org/wiki/Q1799"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, wo ich mich – vielleicht für immer – niederlassen will. Wollen Sie mich also mit einer Antwort erfreuen, so bitte ich Sie dieselbe an den <span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;August Heinrich Hoffmann von Fallersleben</strong&gt;">Bibliothecar H. Hoffmann<a href="https://d-nb.info/gnd/118552589"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span>, <span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Breslau</strong&gt;">Bresslau<a href="https://www.wikidata.org/wiki/Q1799"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>, neue Sandstrasse no 10 zu adressieren.</p>
+                        
+                        <div class="letter-closer">
+                           <p class="letter-salute">Diese erwartend, verbleibe ich hochachtungsvoll, Herr Baron, Ihr ergebener</p> 
+                           <p class="letter-signed"><span class="rs-person" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Wilhelm Wackernagel</strong&gt;">Wilh. Wackernagel<a href="https://d-nb.info/gnd/118805851"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"></a></span> cand. philol.</p>
+                           
+                           <p class="letter-dateline"><span class="rs-place" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="auto" title="<strong&gt;Berlin</strong&gt;">Berlin<a href="https://www.wikidata.org/wiki/Q64"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"></a></span>. 30. September. 1828.</p>
+                        </div>
+                        </div>
+                  </section>
+                  <details id="normalised-text" class="text-version mb-4">
+                     <summary>Normalisierter Text</summary>
+                     <div>
+                        
+                        <p>Hochgeehrter Herr Baron! Dass ich Ihnen wiederum mit einem Briefe
+                           beschwerlich falle, geschieht, um Ihre Verzeihung für eine noch größere
+                           Zudringlichkeit und Keckheit in beifolgendem Büchlein zu erbitten, dafür
+                           nämlich, dass ich Ihnen das Dutzend Versuche mittelhochdeutscher Lyrik zu
+                           widmen gewagt habe. Ich bitte Sie inständigst, geehrtester Herr Baron,
+                           zürnen Sie nicht darum dem fahrenden Schüler. Ich freute mich von ganzem
+                           Herzen, auf diese Weise Ihnen ein Zeichen und ein Unterpfand der liebevollen
+                           Hochachtung geben zu können, mit der ich mir Ihren Namen nenne. Wie sehr
+                           sehne ich mich nach der Zeit, wo ich nach der Schweiz wandern kann, in
+                           Zürich, im Aargau, in Basel, im Bündnerlande alte treue Freunde
+                           wiederzufinden und im grünen blühenden Thurgau auf Schloss Eppishausen den
+                           Meister Sepp endlich von Angesicht zu sehen! Ich denke es mir bei Ihnen
+                           unendlich schön. Aber wann werden diese Hoffnungen, diese Wünsche wahr
+                           werden? Herr Baron, ich glaube Ihrer Verzeihung gewiss zu sein und stelle
+                           meine Bitten schon höher: Lassen Sie sich meine Poetereien auch in etwas
+                           gefallen, die mittelhochdeutschen sowohl als die neuhochdeutschen. Freunde
+                           behaupten, und es will mir auch selbst so scheinen, als wäre zwischen diesen
+                           und jenen wenig Unterschied, als wären diese in der Sprache nur zum Teil, in
+                           Sinn und Auffassung fast gar nicht neuhochdeutsch. Ich mache mir deswegen
+                           keine Vorwürfe. Ich schreibe Ihnen diesen Brief zwei Tage vor meiner Abreise
+                           nach Breslau, wo ich mich, vielleicht für immer, niederlassen will. Wollen
+                           Sie mich also mit einer Antwort erfreuen, so bitte ich Sie, dieselbe an den
+                           Bibliothekar H. Hoffmann, Breslau, Neue Sandstraße Nr. 10, zu adressieren.
+                           Diese erwartend, verbleibe ich hochachtungsvoll, Herr Baron, Ihr ergebener
+                           Wilhelm Wackernagel, cand. philol. Berlin, 30. September 1828.</p>
+                        </div>
+                  </details>
+                  <details id="translation" class="text-version mb-4">
+                     <summary>Translation</summary>
+                     <div>
+                        
+                        <p>Highly esteemed Baron! If I trouble you once again with a letter, it is to
+                           ask your forgiveness for an even greater importunity and boldness in the
+                           accompanying little book, namely that I have dared to dedicate to you the
+                           dozen attempts at Middle High German lyric poetry. I beg you most earnestly,
+                           most esteemed Baron, do not be angry with the wandering scholar for it. I
+                           was delighted with all my heart to be able in this way to give you a sign
+                           and a pledge of the affectionate esteem with which I speak your name. How I
+                           long for the time when I can wander to Switzerland, to find old faithful
+                           friends again in Zurich, in Aargau, in Basel and in the Grisons, and at last
+                           to see Master Sepp face to face at Eppishausen Castle in green, blossoming
+                           Thurgau! I imagine it to be infinitely beautiful at your home. But when will
+                           these hopes and wishes come true? Baron, I believe I can be sure of your
+                           forgiveness, and so I raise my requests further: may my verses please you a
+                           little too, the Middle High German as well as the New High German ones.
+                           Friends maintain, and it seems so to me as well, that there is little
+                           difference between the two, that the latter are New High German only partly
+                           in language and hardly at all in sense and conception. I do not reproach
+                           myself for that. I am writing this letter two days before my departure for
+                           Breslau, where I intend to settle, perhaps for good. If you would delight me
+                           with an answer, please address it to the librarian H. Hoffmann, Breslau,
+                           Neue Sandstraße no. 10. Awaiting it, I remain respectfully, Baron, your
+                           devoted Wilhelm Wackernagel, cand. philol. Berlin, 30 September 1828.</p>
+                        </div>
+                  </details>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [52.52,13.405], label: "Berlin", kind: "sent" });
+                    
+                    letterPlaces.push({ coords: [47.66666667,9.18333333], label: "Konstanz", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [46.798562, 8.231973], label: "Schweiz", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [47.374444,8.541111], label: "Zürich", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [47.418, 8.11], label: "Aargau", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [47.55472222,7.59055556], label: "Basel", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [46.7, 9.6], label: "Graubünden", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [47.583333, 9.066667], label: "Thurgau", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "mentioned" });
+                        
+                    letterPlaces.push({ coords: [51.11,17.032222], label: "Breslau", kind: "mentioned" });
+                        
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

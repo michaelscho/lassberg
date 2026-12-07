@@ -1,0 +1,336 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Franz Viktor Pfeiffer an Joseph von Laßberg (10.02.1841).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11499 (HS00848999)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2703</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Wien 10/2. 41.
+                           <br>Hochwolgeborner herr !
+                           <br>verehrtester herr baron !
+                           <br>Ich vermag Ihnen nicht mit worten auszudrücken, welch unbeschreib-
+                           <br>liche freude Ihre lieben, herzlichen zeilen mir machten, womit Sie mich so
+                           <br>unerwartet überraschten, höchstens kann ich durch möglichst schnelle beant-
+                           <br>wortung und erfüllung Ihrer werthen wünsche jene einigermassen zu er-
+                           <br>kennen geben. kaum gibt es wol einen grössern sporn für die jugend, als
+                           <br>von männern, deren geist und wißen man bewundert, deren gesinnung und
+                           <br>charakter man liebt und verehrt, der achtung und freundschaft werth gehal-
+                           <br>ten zu werden, und dieser Ihrer freundlichen theilnahme mich zu versichern
+                           <br>und würdig zu machen, soll mein stætes streben sein.
+                           <br>Das für die k. k. bibliothek bestimmte exemplar Ihres 'liedersaals' ist der-
+                           <br>selben richtig übergeben worden. obgleich ich dies schon früher wußte, so unter-
+                           <br>ließ ich doch nicht, mich bei der k. k. bibliothekverwaltung darnach zu er-
+                           <br>kundigen, und sie auf ihre pflichterfüllung aufmerksam zu machen. zur
+                           <br>entschuldigung dieser nachläßigkeit, der man aus richtigem gefühle sogleich
+                           <br>sich schuldig gab, brachte man vor: "die empfangsanzeige sei wol nur
+                           <br>aus dem grunde vergessen worden, weil das geschenk mit keinem beson-
+                           <br>dern schreiben begleitet gewesen", versprach aber, das versäumte sogleich gut
+                           <br>zu machen.
+                           <br>Ihrem wunsche zufolge, verehrtester herr baron, erhalten Sie hier ein ge-
+                           <br>naues verzeichniß der bürgermeister wien's von 1700 - 1800, wobei ich nur be-
+                           <br>daure, daß es Ihren erwartungen nicht entspricht. weder während dieses zeit-
+                           <br>raumes, noch auch vor oder nach hat ein herr von Perger die bürgermeister-
+                           <br>würde hieselbst bekleidet. mehrfache anfragen bei einer noch dahier lebenden
+                           <br>familie dieses namens gaben ebenfalls kein ergebniß, wodurch man
+                           <br>vielleicht auf die richtige spur (denn könnte es nicht möglicherweise ein
+                           <br>anderes ähnl. öffentl. amt gewesen sein?) hätte geleitet werden können.</p>
+                        
+                        <p>
+                           <br>Nachfolgendes verzeichniß steht in:
+                           <br>Johann Pezzl's Chronik von Wien, berichtigt, vermehrt und bis auf die neue-
+                           <br>ste zeit fortgesetzt von Franz Ziska.
+                           <br>Wien, 1824, bei Carl Armbruster. 8°. Seite 278. 279.
+                           <br>v. jahre: 1700–1704. Johann Franz von Peichart.
+                           <br>„ „ „ 1704–1708. Jacob Daniel Tepser.
+                           <br>„ „ „ 1708–1713. Johann Franz von Wenighofer.
+                           <br>„ „ „ 1713–1717. Johann Lorenz Trunck von Guttenberg.
+                           <br>„ „ „ 1717–1721. Joseph Hartmann.
+                           <br>„ „ „ 1721–1725. Franz Joseph Hauer.
+                           <br>„ „ „ 1725–1727. Joseph Hartmann.
+                           <br>„ „ „ 1727–1728. Franz Johann Hauer.
+                           <br>„ „ „ 1729–1730. Franz Johann Purck.
+                           <br>„ „ „ 1731–1732. Franz Daniel Edler von Bartuska.
+                           <br>„ „ „ 1733–1737. Andreas Ludwig Leutgeb.
+                           <br>„ „ „ 1737–1741. Johann Adam von Zallheimb.
+                           <br>„ „ „ 1741–1745. Peter Joseph Koffler.
+                           <br>„ „ „ 1745–1751. Andreä Ludwig Leitgeb.
+                           <br>„ „ „ 1751–1764 Peter Joseph Koffler.
+                           <br>i. jahre. 1764 vom 6. Juni Leopold Gruber.
+                           <br>v. jahre 1764 vom 20 Nov. – 1767. Joseph Anton Belsini.
+                           <br>„ „ 1768–1772. Leopold Franz von Gruber.
+                           <br>vom 16. Febr. 1773–1804. Joseph Georg Hörl.
+                           <br>Sollten Sie, verehrtester herr baron, über diesen gegenstand oder auch
+                           <br>über anderes, anderweitige nähere auskunft wünschen, so bitte ich, mich
+                           <br>ohne umstände davon zu benachrichtigen, doch wo möglich mit umge-
+                           <br>hender post, indem ich in den ersten tagen Merzens wieder nach München
+                           <br>zurükkehre, wo ich für einige zeit wieder festen stand faßen und die aus-
+                           <br>beute meiner reise, die ganz zu meiner zufriedenheit ausgefallen, verar-
+                           <br>beiten werde. Dann hoffe ich auch muße zu gewinnen, noch einige Ihrer mir
+                           <br>bei meinem gastbesuche geäußerten, von mir keineswegs vergeßenen</p>
+                        
+                        <p>
+                           <br>wünsche zu berücksichtigen, was mir bisdahin im reisetaumel leider ganz un-
+                           <br>möglich war. deßenungeachtet habe ich nicht unterlaßen, hier wie auch ander-
+                           <br>wärts auf handschriften jagd zu machen, ohne jedoch etwas beachtenswerthes
+                           <br>auftreiben zu können. meistens fand ich nur gebetbücher oder ascetische schrif-
+                           <br>ten ohne werth und aus später zeit, von deren erwerb außerdem noch ein unsin-
+                           <br>niger lächerlich hoher preis zurückschrekte.
+                           <br>Nun komme ich aber mit einer bitte nachgerückt, die ich auszuspre-
+                           <br>chen um so mehr mich scheue, als man die Ihnen zugesandten kleinigkei-
+                           <br>ten gar leicht für eine captatio benevolentiæ halten könnte, doch nein, ich
+                           <br>bin versichert, daß Sie daran nicht denken werden, hieße dies doch eine wurst
+                           <br>nach der spekseite werfen! Meine bitte geht nämlich nach zwei (erschreken
+                           <br>Sie nicht?) exemplaren Ihres liedersaals, das eine für die bibliothek der
+                           <br>höhern lehranstalt meiner vaterstadt, wo es mehre freunde der altdeutschen litte-
+                           <br>ratur gibt, das andere für mich. schon bei meiner anwesenheit auf Ihrer
+                           <br>burg wollte ich Sie darum ersuchen, hatte aber, da Sie gerade die 3 exempl.
+                           <br>nach Wien abschickten, das herz nicht. möchten Sie diese meine bitte nicht
+                           <br>ungünstig aufnehmen, ist Ihnen ja doch wol bekannt, daß kein jünger der
+                           <br>diutiska Ihren liedersaal entbehren kann.
+                           <br>Es freute mich sehr, von Ihnen, verehrtester herr baron, zu vernehmen,
+                           <br>daß mich die beiden lieben kleinen noch in gutem andenken haben,
+                           <br>und bitte dieselben so wie Ihre verehrteste frau gemalin aufs herzlichste
+                           <br>zu grüßen.
+                           <br>Ich schließe mit der bitte um erhaltung Ihres freundlichen wol-
+                           <br>wollens und in der hoffnung, Sie werden mir bald gelegenheit geben,
+                           <br>zu zeigen, wie sehr ich bin
+                           <br>Euer hochwolgeboren
+                           <br>hochachtungsvollst ergebener
+                           <br>Franz Pfeiffer
+                           <br>Alservorstadt, hauptstraße No 125.
+                           <br>bei Joseph Gärtner z. goldn. hirschen</p>
+                        
+                        <p>
+                           <br>Sr. Hochwolgeboren
+                           <br>Herrn Joſeph Freiherrn von Laſsberg.
+                           <br>auf
+                           <br>Meersburg
+                           <br>am Bodenſee.
+                           <br>frei Gr.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Wien 10/2. 41.
+                           Hochwolgeborner herr !
+                           verehrtester herr baron !
+                           Ich vermag Ihnen nicht mit worten auszudrücken, welch unbeschreib-
+                           liche freude Ihre lieben, herzlichen zeilen mir machten, womit Sie mich so
+                           unerwartet überraschten, höchstens kann ich durch möglichst schnelle beant-
+                           wortung und erfüllung Ihrer werthen wünsche jene einigermassen zu er-
+                           kennen geben. kaum gibt es wol einen grössern sporn für die jugend, als
+                           von männern, deren geist und wißen man bewundert, deren gesinnung und
+                           charakter man liebt und verehrt, der achtung und freundschaft werth gehal-
+                           ten zu werden, und dieser Ihrer freundlichen theilnahme mich zu versichern
+                           und würdig zu machen, soll mein stætes streben sein.
+                           Das für die k. k. bibliothek bestimmte exemplar Ihres 'liedersaals' ist der-
+                           selben richtig übergeben worden. obgleich ich dies schon früher wußte, so unter-
+                           ließ ich doch nicht, mich bei der k. k. bibliothekverwaltung darnach zu er-
+                           kundigen, und sie auf ihre pflichterfüllung aufmerksam zu machen. zur
+                           entschuldigung dieser nachläßigkeit, der man aus richtigem gefühle sogleich
+                           sich schuldig gab, brachte man vor: "die empfangsanzeige sei wol nur
+                           aus dem grunde vergessen worden, weil das geschenk mit keinem beson-
+                           dern schreiben begleitet gewesen", versprach aber, das versäumte sogleich gut
+                           zu machen.
+                           Ihrem wunsche zufolge, verehrtester herr baron, erhalten Sie hier ein ge-
+                           naues verzeichniß der bürgermeister wien's von 1700 - 1800, wobei ich nur be-
+                           daure, daß es Ihren erwartungen nicht entspricht. weder während dieses zeit-
+                           raumes, noch auch vor oder nach hat ein herr von Perger die bürgermeister-
+                           würde hieselbst bekleidet. mehrfache anfragen bei einer noch dahier lebenden
+                           familie dieses namens gaben ebenfalls kein ergebniß, wodurch man
+                           vielleicht auf die richtige spur (denn könnte es nicht möglicherweise ein
+                           anderes ähnl. öffentl. amt gewesen sein?) hätte geleitet werden können.</p>
+                        
+                        <p>
+                           Nachfolgendes verzeichniß steht in:
+                           Johann Pezzl's Chronik von Wien, berichtigt, vermehrt und bis auf die neue-
+                           ste zeit fortgesetzt von Franz Ziska.
+                           Wien, 1824, bei Carl Armbruster. 8°. Seite 278. 279.
+                           v. jahre: 1700–1704. Johann Franz von Peichart.
+                           „ „ „ 1704–1708. Jacob Daniel Tepser.
+                           „ „ „ 1708–1713. Johann Franz von Wenighofer.
+                           „ „ „ 1713–1717. Johann Lorenz Trunck von Guttenberg.
+                           „ „ „ 1717–1721. Joseph Hartmann.
+                           „ „ „ 1721–1725. Franz Joseph Hauer.
+                           „ „ „ 1725–1727. Joseph Hartmann.
+                           „ „ „ 1727–1728. Franz Johann Hauer.
+                           „ „ „ 1729–1730. Franz Johann Purck.
+                           „ „ „ 1731–1732. Franz Daniel Edler von Bartuska.
+                           „ „ „ 1733–1737. Andreas Ludwig Leutgeb.
+                           „ „ „ 1737–1741. Johann Adam von Zallheimb.
+                           „ „ „ 1741–1745. Peter Joseph Koffler.
+                           „ „ „ 1745–1751. Andreä Ludwig Leitgeb.
+                           „ „ „ 1751–1764 Peter Joseph Koffler.
+                           i. jahre. 1764 vom 6. Juni Leopold Gruber.
+                           v. jahre 1764 vom 20 Nov. – 1767. Joseph Anton Belsini.
+                           „ „ 1768–1772. Leopold Franz von Gruber.
+                           vom 16. Febr. 1773–1804. Joseph Georg Hörl.
+                           Sollten Sie, verehrtester herr baron, über diesen gegenstand oder auch
+                           über anderes, anderweitige nähere auskunft wünschen, so bitte ich, mich
+                           ohne umstände davon zu benachrichtigen, doch wo möglich mit umge-
+                           hender post, indem ich in den ersten tagen Merzens wieder nach München
+                           zurükkehre, wo ich für einige zeit wieder festen stand faßen und die aus-
+                           beute meiner reise, die ganz zu meiner zufriedenheit ausgefallen, verar-
+                           beiten werde. Dann hoffe ich auch muße zu gewinnen, noch einige Ihrer mir
+                           bei meinem gastbesuche geäußerten, von mir keineswegs vergeßenen</p>
+                        
+                        <p>
+                           wünsche zu berücksichtigen, was mir bisdahin im reisetaumel leider ganz un-
+                           möglich war. deßenungeachtet habe ich nicht unterlaßen, hier wie auch ander-
+                           wärts auf handschriften jagd zu machen, ohne jedoch etwas beachtenswerthes
+                           auftreiben zu können. meistens fand ich nur gebetbücher oder ascetische schrif-
+                           ten ohne werth und aus später zeit, von deren erwerb außerdem noch ein unsin-
+                           niger lächerlich hoher preis zurückschrekte.
+                           Nun komme ich aber mit einer bitte nachgerückt, die ich auszuspre-
+                           chen um so mehr mich scheue, als man die Ihnen zugesandten kleinigkei-
+                           ten gar leicht für eine captatio benevolentiæ halten könnte, doch nein, ich
+                           bin versichert, daß Sie daran nicht denken werden, hieße dies doch eine wurst
+                           nach der spekseite werfen! Meine bitte geht nämlich nach zwei (erschreken
+                           Sie nicht?) exemplaren Ihres liedersaals, das eine für die bibliothek der
+                           höhern lehranstalt meiner vaterstadt, wo es mehre freunde der altdeutschen litte-
+                           ratur gibt, das andere für mich. schon bei meiner anwesenheit auf Ihrer
+                           burg wollte ich Sie darum ersuchen, hatte aber, da Sie gerade die 3 exempl.
+                           nach Wien abschickten, das herz nicht. möchten Sie diese meine bitte nicht
+                           ungünstig aufnehmen, ist Ihnen ja doch wol bekannt, daß kein jünger der
+                           diutiska Ihren liedersaal entbehren kann.
+                           Es freute mich sehr, von Ihnen, verehrtester herr baron, zu vernehmen,
+                           daß mich die beiden lieben kleinen noch in gutem andenken haben,
+                           und bitte dieselben so wie Ihre verehrteste frau gemalin aufs herzlichste
+                           zu grüßen.
+                           Ich schließe mit der bitte um erhaltung Ihres freundlichen wol-
+                           wollens und in der hoffnung, Sie werden mir bald gelegenheit geben,
+                           zu zeigen, wie sehr ich bin
+                           Euer hochwolgeboren
+                           hochachtungsvollst ergebener
+                           Franz Pfeiffer
+                           Alservorstadt, hauptstraße No 125.
+                           bei Joseph Gärtner z. goldn. hirschen</p>
+                        
+                        <p>
+                           Sr. Hochwolgeboren
+                           Herrn Joſeph Freiherrn von Laſsberg.
+                           auf
+                           Meersburg
+                           am Bodenſee.
+                           frei Gr.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.208333,16.3725], label: "Wien", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

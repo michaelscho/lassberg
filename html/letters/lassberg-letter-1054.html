@@ -1,0 +1,338 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (07.12.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11424 (HS00900316)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2102</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochwohlgeborner,
+                           <br>Jnnigst verehrter Herr Baron!
+                           <br>Jmmer verschob ich, auf Jhre gewogene, aller Freundlichkeit und
+                           <br>Güte volle Zuschrift zu antworten; weil ich vorher Jhren Wunsch,
+                           <br>den Weingartner Codex betreffend, erfüllen und das Gewünsch-
+                           <br>te beilegen wollte. Unterdessen meldete sich ein Besserer als
+                           <br>ich; und es schien, als ob Sie durch Herrn D. Maßmann
+                           <br>in Kurzem die ganze Handschrift abgeschrieben erhalten wür-
+                           <br>den. Er kam mit wahrem Feuereifer, Jhnen und der Sache
+                           <br>zu dienen, und Sie haben, ehe dieser Brief anlangt, schon zwei
+                           <br>von ihm in Händen. Leider muß ich nun, zugleich in seinem
+                           <br>Namen, in diesem dritten eine Hiobspost melden. Es ist
+                           <br>nehmlich dem Herrn D. Maßmann vom König der
+                           <br>Gebrauch seiner Privatbibliothek nicht gestattet worden,
+                           <br>so bestimmt, daß an einen weitern Versuch in dieser
+                           <br>Angelegenheit von seiner Seite und selbst überhaupt in</p>
+                        
+                        <p>
+                           <br>Beziehung auf ihn durch Andere, wohl kaum zu denken ist. Zugleich
+                           <br>sind die Bibliothekare für den Augenblick so schüchtern,
+                           <br>daß Uhlands Meinung – unter den herzlichsten Empfehlungen –
+                           <br>ist, daß für den Moment die ganze Sache in Ruhe gelassen werden
+                           <br>müßte.
+                           <br>Für die Zukunft aber hat sich ein junger Mann, der sich
+                           <br>wenigstens etwas mit dem Studium der altdeutschen
+                           <br>Litteratur beschäftigt, und dem Herrn Maßmann mehreres
+                           <br>genau abgeschrieben hat, ein Herr Rechtsconsulent Kausler
+                           <br>von hier, erboten, wenn ihm Zeit gelassen, und die Er-
+                           <br>laubniß ausgewirkt würde, die Privatbibliothek zu benützen,
+                           <br>auf derselben den Codex allmählig abzuschreiben. Und –
+                           <br>nun eine dringende Bitte! Lassen Sie mich, hochverehrtester
+                           <br>Herr Baron, an diesem Geschäfte Theil nehmen, und gönnen
+                           <br>Sie mir die Gelegenheit, einer Sache, der ich aus Unkunde
+                           <br>nicht anders und wesentlicher dienen kann, auf eine Weise
+                           <br>fördern zu helfen, die jedem, der guten Willen, Fleiß und
+                           <br>Beharrlichkeit hat, möglich ist. An Pünctlichkeit will ich es
+                           <br>gewiß nicht fehlen lassen. Wenn Sie bedenken, welche Wonne
+                           <br>es für mich seyn muß, bethätigen zu können, von was für
+                           <br>Gefühlen des Dankes und der Verehrung ich gegen Sie durch-
+                           <br>drungen bin, – so werden Sie mir gewiß diese Bitte nicht
+                           <br>abschlagen. Der junge Kausler hat einen Beruf; er wird
+                           <br>also nur einen Theil seiner Zeit jener Arbeit widmen
+                           <br>können; da wird es uns gewiß leicht, uns in die Tage u.
+                           <br>Stunden zu theilen; und vom Sommer an, wo mein Boden-
+                           <br>see, mit dem der Verleger, Cotta, eilig ist, hinter mir
+                           <br>liegen wird, kann ich das Geschäft bequem ganz übernehmen und</p>
+                        
+                        <p>
+                           <br>gewiß schnell fördern.
+                           <br>Ja, wenn Sie mir diesen Auftrag gönnen, dann glaube ich,
+                           <br>wagte ich es wirklich, und klopfte in meinen Osterferien - die
+                           <br>leider noch in den blüthelosen März fallen - mit meinen schon
+                           <br>dicken Notizenheften und meinem bis dorthin halbvollendeten
+                           <br>Manuscript über den Bodensee noch einmal an Ihrer Thüre an,
+                           <br>und wäre so kühn, abermals um Ihr Geleite, das mich so vor-
+                           <br>trefflich geführt hat, zu bitten und an Ihrer Hand eine Nachlese
+                           <br>zu halten.
+                           <br>Wenn Sie meinen Vorschlag nicht ganz verwerflich finden,
+                           <br>so hätten Sie vielleicht nach einigen Wochen die Gewogenheit,
+                           <br>ein paar ostensible Zeilen an mich zu schreiben, in welchen
+                           <br>Herr Kausler und ich mit der Fertigung der Abschrift be-
+                           <br>auftragt werden; mit diesen in der Hand, wird dann doch
+                           <br>wohl die Bibliothek zugänglich werden, und Uhland macht
+                           <br>sich eine Freude aus der Superrevision!
+                           <br>Wegen eines Künstlers, der für die Durchzeichnung der
+                           <br>Vignetten tauglich wäre, habe ich - da ich Herrn Steinkopf
+                           <br>nicht traf - mit dessen Schwager, Herrn Maler Leybold
+                           <br>gesprochen und dieser hat mir einen nach seiner Versicherung
+                           <br>sehr tüchtigen zugewiesen. Ich wollte ihn auf die Bibliothek
+                           <br>führen, als Maßmann mit seinem Anerbieten dazwischen
+                           <br>kam, das sich auch auf jene Durchzeichnung erstreckte.
+                           <br>Für den Augenblick will ich nun auch das ruhen lassen.
+                           <br>Lieder
+                           <br>Ich schwelge gegenwärtig in Ihrem Bildersaal, dessen
+                           <br>Vorreden ich zu meinem Zwecke excerpirt habe. Bei dieser</p>
+                        
+                        <p>
+                           <br>Gelegenheit fand ich, daß das Gedicht "die Jagd des Lebens"
+                           <br>(1,253) nach einer Notiz von Martin Crusius, die ich in meinen
+                           <br>Wegweiser über die Alp aufgenommen habe, zu Lorch bei Schw. Gmünd, in
+                           <br>einer alten Stube der Abtey, zum Gegenstand eines Gemäldes
+                           <br>gemacht war, und daß dabei "deutsche Reimen standen, welche
+                           <br>Wegw. S. 264. die Auslegung mittheilten." Vielleicht ist dieß Gemälde noch
+                           <br>vorhanden, und ich will weiter forschen.
+                           <br>Ich hatte noch allerhand auf dem Herzen und Ihr
+                           <br>gütiger Brief ist eigentlich noch gar nicht beantwortet.
+                           <br>Aber die Poststunde drängt, und ich mag doch diese Zeilen
+                           <br>wegen der Codex-Geschichte nicht länger liegen lassen.
+                           <br>Das schöne Eppishausen, das mir in seiner erneuten Gestalt
+                           <br>so lebhaft vor der Seele schwebt, liegt in seiner alten mit
+                           <br>dem edlen Sänger Conrad, im zweiten Band des Lieder-
+                           <br>saals gerade jetzt vor Augen. Ich grüße es im Geiste
+                           <br>tausendmal und empfehle mich seinem jetzigen Bewohner
+                           <br>voll Dank und Verehrung, indem ich zeichne, hochzu-
+                           <br>verehrender Herr Baron
+                           <br>Euer Hochwohlgeboren
+                           <br>NS. Nach Conr. v. Helmsdorfs Gedicht
+                           <br>will Maßmann auf sr Reise
+                           <br>überall forschen.
+                           <br>Stuttgart den 7ten Decbr
+                           <br>1825.
+                           <br>unterthäniger Diener
+                           <br>G. Schwab.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochwohlgeborner,
+                           Jnnigst verehrter Herr Baron!
+                           Jmmer verschob ich, auf Jhre gewogene, aller Freundlichkeit und
+                           Güte volle Zuschrift zu antworten; weil ich vorher Jhren Wunsch,
+                           den Weingartner Codex betreffend, erfüllen und das Gewünsch-
+                           te beilegen wollte. Unterdessen meldete sich ein Besserer als
+                           ich; und es schien, als ob Sie durch Herrn D. Maßmann
+                           in Kurzem die ganze Handschrift abgeschrieben erhalten wür-
+                           den. Er kam mit wahrem Feuereifer, Jhnen und der Sache
+                           zu dienen, und Sie haben, ehe dieser Brief anlangt, schon zwei
+                           von ihm in Händen. Leider muß ich nun, zugleich in seinem
+                           Namen, in diesem dritten eine Hiobspost melden. Es ist
+                           nehmlich dem Herrn D. Maßmann vom König der
+                           Gebrauch seiner Privatbibliothek nicht gestattet worden,
+                           so bestimmt, daß an einen weitern Versuch in dieser
+                           Angelegenheit von seiner Seite und selbst überhaupt in</p>
+                        
+                        <p>
+                           Beziehung auf ihn durch Andere, wohl kaum zu denken ist. Zugleich
+                           sind die Bibliothekare für den Augenblick so schüchtern,
+                           daß Uhlands Meinung – unter den herzlichsten Empfehlungen –
+                           ist, daß für den Moment die ganze Sache in Ruhe gelassen werden
+                           müßte.
+                           Für die Zukunft aber hat sich ein junger Mann, der sich
+                           wenigstens etwas mit dem Studium der altdeutschen
+                           Litteratur beschäftigt, und dem Herrn Maßmann mehreres
+                           genau abgeschrieben hat, ein Herr Rechtsconsulent Kausler
+                           von hier, erboten, wenn ihm Zeit gelassen, und die Er-
+                           laubniß ausgewirkt würde, die Privatbibliothek zu benützen,
+                           auf derselben den Codex allmählig abzuschreiben. Und –
+                           nun eine dringende Bitte! Lassen Sie mich, hochverehrtester
+                           Herr Baron, an diesem Geschäfte Theil nehmen, und gönnen
+                           Sie mir die Gelegenheit, einer Sache, der ich aus Unkunde
+                           nicht anders und wesentlicher dienen kann, auf eine Weise
+                           fördern zu helfen, die jedem, der guten Willen, Fleiß und
+                           Beharrlichkeit hat, möglich ist. An Pünctlichkeit will ich es
+                           gewiß nicht fehlen lassen. Wenn Sie bedenken, welche Wonne
+                           es für mich seyn muß, bethätigen zu können, von was für
+                           Gefühlen des Dankes und der Verehrung ich gegen Sie durch-
+                           drungen bin, – so werden Sie mir gewiß diese Bitte nicht
+                           abschlagen. Der junge Kausler hat einen Beruf; er wird
+                           also nur einen Theil seiner Zeit jener Arbeit widmen
+                           können; da wird es uns gewiß leicht, uns in die Tage u.
+                           Stunden zu theilen; und vom Sommer an, wo mein Boden-
+                           see, mit dem der Verleger, Cotta, eilig ist, hinter mir
+                           liegen wird, kann ich das Geschäft bequem ganz übernehmen und</p>
+                        
+                        <p>
+                           gewiß schnell fördern.
+                           Ja, wenn Sie mir diesen Auftrag gönnen, dann glaube ich,
+                           wagte ich es wirklich, und klopfte in meinen Osterferien - die
+                           leider noch in den blüthelosen März fallen - mit meinen schon
+                           dicken Notizenheften und meinem bis dorthin halbvollendeten
+                           Manuscript über den Bodensee noch einmal an Ihrer Thüre an,
+                           und wäre so kühn, abermals um Ihr Geleite, das mich so vor-
+                           trefflich geführt hat, zu bitten und an Ihrer Hand eine Nachlese
+                           zu halten.
+                           Wenn Sie meinen Vorschlag nicht ganz verwerflich finden,
+                           so hätten Sie vielleicht nach einigen Wochen die Gewogenheit,
+                           ein paar ostensible Zeilen an mich zu schreiben, in welchen
+                           Herr Kausler und ich mit der Fertigung der Abschrift be-
+                           auftragt werden; mit diesen in der Hand, wird dann doch
+                           wohl die Bibliothek zugänglich werden, und Uhland macht
+                           sich eine Freude aus der Superrevision!
+                           Wegen eines Künstlers, der für die Durchzeichnung der
+                           Vignetten tauglich wäre, habe ich - da ich Herrn Steinkopf
+                           nicht traf - mit dessen Schwager, Herrn Maler Leybold
+                           gesprochen und dieser hat mir einen nach seiner Versicherung
+                           sehr tüchtigen zugewiesen. Ich wollte ihn auf die Bibliothek
+                           führen, als Maßmann mit seinem Anerbieten dazwischen
+                           kam, das sich auch auf jene Durchzeichnung erstreckte.
+                           Für den Augenblick will ich nun auch das ruhen lassen.
+                           Lieder
+                           Ich schwelge gegenwärtig in Ihrem Bildersaal, dessen
+                           Vorreden ich zu meinem Zwecke excerpirt habe. Bei dieser</p>
+                        
+                        <p>
+                           Gelegenheit fand ich, daß das Gedicht "die Jagd des Lebens"
+                           (1,253) nach einer Notiz von Martin Crusius, die ich in meinen
+                           Wegweiser über die Alp aufgenommen habe, zu Lorch bei Schw. Gmünd, in
+                           einer alten Stube der Abtey, zum Gegenstand eines Gemäldes
+                           gemacht war, und daß dabei "deutsche Reimen standen, welche
+                           Wegw. S. 264. die Auslegung mittheilten." Vielleicht ist dieß Gemälde noch
+                           vorhanden, und ich will weiter forschen.
+                           Ich hatte noch allerhand auf dem Herzen und Ihr
+                           gütiger Brief ist eigentlich noch gar nicht beantwortet.
+                           Aber die Poststunde drängt, und ich mag doch diese Zeilen
+                           wegen der Codex-Geschichte nicht länger liegen lassen.
+                           Das schöne Eppishausen, das mir in seiner erneuten Gestalt
+                           so lebhaft vor der Seele schwebt, liegt in seiner alten mit
+                           dem edlen Sänger Conrad, im zweiten Band des Lieder-
+                           saals gerade jetzt vor Augen. Ich grüße es im Geiste
+                           tausendmal und empfehle mich seinem jetzigen Bewohner
+                           voll Dank und Verehrung, indem ich zeichne, hochzu-
+                           verehrender Herr Baron
+                           Euer Hochwohlgeboren
+                           NS. Nach Conr. v. Helmsdorfs Gedicht
+                           will Maßmann auf sr Reise
+                           überall forschen.
+                           Stuttgart den 7ten Decbr
+                           1825.
+                           unterthäniger Diener
+                           G. Schwab.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

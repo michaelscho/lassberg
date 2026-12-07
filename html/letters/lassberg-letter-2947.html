@@ -1,0 +1,341 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Justinus Kerner (23.11.1850).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Kerner, Zug.-Nr. KN 3968 (HS00787922)</p>
+                        <p><strong>Registernummer (Laßberg): </strong>119</p>
+                        <p><strong>Registernummer (Harris): </strong>1455</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=WUk4AQAAIAAJ">Theobald Kerner, Justinus Kerners Briefwechsel mit seinen Freunden. Bd. 2. Stuttgart/Leipzig
+                              1897, S. 352-55</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>119.
+                           <br>2
+                           <br>Mein hochvererter
+                           <br>und ser liber Freund!
+                           <br>Sie haben mir in disen freudenarmen zeiten, eine
+                           <br>ser große freude gemacht und und alle die meinen
+                           <br>danken Inen auf das herzlichste dafür. ich las eben
+                           <br>im bette bei licht, als die post mir gebracht wurde, es waren
+                           <br>gedichte des XIII. iarhunderts, die mich schon am abend
+                           <br>zuvor beim zubettegehen angezogen hatten: da kam
+                           <br>Ir brief, lieber freund Justinus! das siegel und aufschrift
+                           <br>erkannte ich nicht; aber als ich die unterschrift las,
+                           <br>rief ich so laut auf, daß meine gute frau davon plözlich
+                           <br>erwachte. Ey Joseph! sagte sie, ist es freud oder leid,
+                           <br>was du bekommen hast? da sezzte ich meine von
+                           <br>Hrn Merz aus München kürzlich erhaltene brillen
+                           <br>noch einmal auf und legte die Allgemeine Zeitung
+                           <br>zurük und las Iren lieben brief vom anfang zum
+                           <br>ende und sagte dann: lieber Gott! ich danke dir, daß
+                           <br>ich von einem edlen manne geliebt werde, den ich
+                           <br>schon viele iare liebte, ehe ich in gesehen hatte. Oh! mein
+                           <br>Herr und Freund! als ich Inen in meinem burghofe
+                           <br>entgegengieng, voll freude über das alte: accidit in puncto,
+                           <br>quod non speratur in anno! als ich in Ire treuen schwäbi-
+                           <br>schen augen und Ire ausgestrekten arme sahe; da fielen
+                           <br>Schillers worte in mein herz: Das ist der liebe heilger götterstral!</p>
+                        
+                        <p>
+                           <br>und ich mußte Sie umarmen und an mein altschwäbisches
+                           <br>herz drüken, das, ungeachtet der bald 81. iare ungestüm
+                           <br>an meine rippen schlug. und nun glaube ich, sind wir
+                           <br>freunde, für die kurze zeit, die mir der liebe Gott noch
+                           <br>hienieden noch zu bleiben vergoennt! wo ist der mann,
+                           <br>der sagen kann: ich habe in meinem 81. iare noch einen
+                           <br>freund erworben?
+                           <br>G. Schwabs tod las ich in der A. Allg. zeitung. Uhland und
+                           <br>seine frau, waren noch im herbstmonat bei mir und
+                           <br>erwiederten meine anfrage nach seinem befinden? mit
+                           <br>erfreulichen berichten. Mit einem lauten schrei stürzte
+                           <br>ich aus dem bette, als wenn ich iemanden aufsuchen
+                           <br>sollte, welcher die nachricht widerspreche. ach Gott! daß ich
+                           <br>alter mann noch immer so heftig bin! – aber ich wollte
+                           <br>doch nicht, daß es anderst waere! "Sie haben einen guten
+                           <br>"mann begraben! aber mir war er mer!" mir war er ein
+                           <br>treuer, liebender freund und ich kann in noch, die augen
+                           <br>zudrükend, alle augenblike vor mir sehen, wie er mir im
+                           <br>vorlezten sommer, ebenfalls mit ausgestrekten armen, auf
+                           <br>dem langen gange meines hauses entgegenlief. einen edlen
+                           <br>und reintreuen mann hat das vaterland verloren, in
+                           <br>einer zeit, wo man der männer mer als ie bedarf!</p>
+                        
+                        <p>
+                           <br>Was Sie mir über die lezten augenblike ſeines
+                           <br>lebens ſchrieben, hat mich ſer gerürt und erfreut.
+                           <br>Ja! das war: wie Sie ſagen: „ein ſchoener Tod.“
+                           <br>Gott gebe mir einen aenlichen! meinen vater fand
+                           <br>man, nach 82. iaren in ſeinem bette eingeſchlafen,
+                           <br>das haupt in die linke hand geſchmogen. er war
+                           <br>der redlichste mann, den ich auf meiner lebensreiſe habe
+                           <br>kennen gelernt. G. Schwab aber hätte uns noch lange
+                           <br>bleiben koennen! „Oν οἱ θεοὶ φιλοῦσιν ἀποθνήσκει!“
+                           <br>Sind Sie lieber Freund! „erdenmüde“; ſo bin ich nicht
+                           <br>weniger Lebensmüde! ich ſehe unſerm lieben Schwaben=
+                           <br>lande, für eine ganze geſchlechtsfolge, nichts als elend
+                           <br>aufwachſen und moechte gerne diſes anblikes enthoben ſein.
+                           <br>„Ich ſach hievor eteswenne den tag,
+                           <br>„Daz vnſer lob was gemein allen zungen,
+                           <br>„Swa vns dehein land nahe lag,
+                           <br>„Daz gerte Suone; ald es was betwungen!
+                           <br>„Richer Got! wie wir nach Eren da rungen!
+                           <br>„Da rieten die alten, vnd taten die iungen.“
+                           <br>So ſang unſer Walter von der Vogelweide vor mer
+                           <br>als 600. iaren! ſehen wir uns iezt an, wie wir geworden
+                           <br>ſind? ſo müſsen wir ſagen:
+                           <br>„Nomina nunc remanent: virtus antiqua receſsit.“</p>
+                        
+                        <p>
+                           <br>am 24. wintermonats. 1850
+                           <br>Es war gestern schon ganz dunkel, als ich aufhören mußte
+                           <br>zu schreiben; denn meine augen leiden beim lichte.
+                           <br>Ich soll Ihen nun auch noch etwas von uns sagen. Wir sind, dem
+                           <br>lieben Gotte sei tausend dank, alle rechtwol auf. meine schwieger-
+                           <br>mutter Droste, welcher v. L. guts ausgerichtet werden soll, ist im 7br.
+                           <br>wieder nach Westphalen gereist - von wo wir sie auf den früling
+                           <br>wieder bei uns erwarten, um zum 3.tn male Ragaz zu besuchen
+                           <br>dessen luft und wasser ir so ausserordentlich gut getan haben.
+                           <br>Was ausser unsers guten G. Schwabs tod sonst noch für
+                           <br>schmerzliche schlæge über Sie gekommen sind, weiß ich
+                           <br>und traure mit Ihen.
+                           <br>Ich werde durch einen besuch gezwung zu schließen
+                           <br>und lige nur noch, als Tessera hospitalitis ein büchlein
+                           <br>bei, das Ihen vielleicht einen langen winterabend
+                           <br>verkürzen kann. Vergessen Sie nicht an Ilse liebe frau
+                           <br>die herzlichsten grüße zu entrichten, von uns allen,
+                           <br>ja auch der bescheidensten aller schwestern. wir 4 damen
+                           <br>haben nur ein herz, wenns aufs lieben ankommt.
+                           <br>Künftigen früling, wenn ich noch da bin, sollten Sie
+                           <br>auf einige wochen, alle 3. zu uns kommen und sich
+                           <br>mit uns des neuen auflebens der schöpfung freuen.
+                           <br>Antworten Sie mir nicht, wenn es Ihen mühe macht;
+                           <br>ich weiß es daß Sie mir wol willen.
+                           <br>Gott befolen, von
+                           <br>Ihem
+                           <br>aufrichtigen freunde
+                           <br>Joseph Laßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           119.
+                           2
+                           Mein hochvererter
+                           und ser liber Freund!
+                           Sie haben mir in disen freudenarmen zeiten, eine
+                           ser große freude gemacht und und alle die meinen
+                           danken Inen auf das herzlichste dafür. ich las eben
+                           im bette bei licht, als die post mir gebracht wurde, es waren
+                           gedichte des XIII. iarhunderts, die mich schon am abend
+                           zuvor beim zubettegehen angezogen hatten: da kam
+                           Ir brief, lieber freund Justinus! das siegel und aufschrift
+                           erkannte ich nicht; aber als ich die unterschrift las,
+                           rief ich so laut auf, daß meine gute frau davon plözlich
+                           erwachte. Ey Joseph! sagte sie, ist es freud oder leid,
+                           was du bekommen hast? da sezzte ich meine von
+                           Hrn Merz aus München kürzlich erhaltene brillen
+                           noch einmal auf und legte die Allgemeine Zeitung
+                           zurük und las Iren lieben brief vom anfang zum
+                           ende und sagte dann: lieber Gott! ich danke dir, daß
+                           ich von einem edlen manne geliebt werde, den ich
+                           schon viele iare liebte, ehe ich in gesehen hatte. Oh! mein
+                           Herr und Freund! als ich Inen in meinem burghofe
+                           entgegengieng, voll freude über das alte: accidit in puncto,
+                           quod non speratur in anno! als ich in Ire treuen schwäbi-
+                           schen augen und Ire ausgestrekten arme sahe; da fielen
+                           Schillers worte in mein herz: Das ist der liebe heilger götterstral!</p>
+                        
+                        <p>
+                           und ich mußte Sie umarmen und an mein altschwäbisches
+                           herz drüken, das, ungeachtet der bald 81. iare ungestüm
+                           an meine rippen schlug. und nun glaube ich, sind wir
+                           freunde, für die kurze zeit, die mir der liebe Gott noch
+                           hienieden noch zu bleiben vergoennt! wo ist der mann,
+                           der sagen kann: ich habe in meinem 81. iare noch einen
+                           freund erworben?
+                           G. Schwabs tod las ich in der A. Allg. zeitung. Uhland und
+                           seine frau, waren noch im herbstmonat bei mir und
+                           erwiederten meine anfrage nach seinem befinden? mit
+                           erfreulichen berichten. Mit einem lauten schrei stürzte
+                           ich aus dem bette, als wenn ich iemanden aufsuchen
+                           sollte, welcher die nachricht widerspreche. ach Gott! daß ich
+                           alter mann noch immer so heftig bin! – aber ich wollte
+                           doch nicht, daß es anderst waere! "Sie haben einen guten
+                           "mann begraben! aber mir war er mer!" mir war er ein
+                           treuer, liebender freund und ich kann in noch, die augen
+                           zudrükend, alle augenblike vor mir sehen, wie er mir im
+                           vorlezten sommer, ebenfalls mit ausgestrekten armen, auf
+                           dem langen gange meines hauses entgegenlief. einen edlen
+                           und reintreuen mann hat das vaterland verloren, in
+                           einer zeit, wo man der männer mer als ie bedarf!</p>
+                        
+                        <p>
+                           Was Sie mir über die lezten augenblike ſeines
+                           lebens ſchrieben, hat mich ſer gerürt und erfreut.
+                           Ja! das war: wie Sie ſagen: „ein ſchoener Tod.“
+                           Gott gebe mir einen aenlichen! meinen vater fand
+                           man, nach 82. iaren in ſeinem bette eingeſchlafen,
+                           das haupt in die linke hand geſchmogen. er war
+                           der redlichste mann, den ich auf meiner lebensreiſe habe
+                           kennen gelernt. G. Schwab aber hätte uns noch lange
+                           bleiben koennen! „Oν οἱ θεοὶ φιλοῦσιν ἀποθνήσκει!“
+                           Sind Sie lieber Freund! „erdenmüde“; ſo bin ich nicht
+                           weniger Lebensmüde! ich ſehe unſerm lieben Schwaben=
+                           lande, für eine ganze geſchlechtsfolge, nichts als elend
+                           aufwachſen und moechte gerne diſes anblikes enthoben ſein.
+                           „Ich ſach hievor eteswenne den tag,
+                           „Daz vnſer lob was gemein allen zungen,
+                           „Swa vns dehein land nahe lag,
+                           „Daz gerte Suone; ald es was betwungen!
+                           „Richer Got! wie wir nach Eren da rungen!
+                           „Da rieten die alten, vnd taten die iungen.“
+                           So ſang unſer Walter von der Vogelweide vor mer
+                           als 600. iaren! ſehen wir uns iezt an, wie wir geworden
+                           ſind? ſo müſsen wir ſagen:
+                           „Nomina nunc remanent: virtus antiqua receſsit.“</p>
+                        
+                        <p>
+                           am 24. wintermonats. 1850
+                           Es war gestern schon ganz dunkel, als ich aufhören mußte
+                           zu schreiben; denn meine augen leiden beim lichte.
+                           Ich soll Ihen nun auch noch etwas von uns sagen. Wir sind, dem
+                           lieben Gotte sei tausend dank, alle rechtwol auf. meine schwieger-
+                           mutter Droste, welcher v. L. guts ausgerichtet werden soll, ist im 7br.
+                           wieder nach Westphalen gereist - von wo wir sie auf den früling
+                           wieder bei uns erwarten, um zum 3.tn male Ragaz zu besuchen
+                           dessen luft und wasser ir so ausserordentlich gut getan haben.
+                           Was ausser unsers guten G. Schwabs tod sonst noch für
+                           schmerzliche schlæge über Sie gekommen sind, weiß ich
+                           und traure mit Ihen.
+                           Ich werde durch einen besuch gezwung zu schließen
+                           und lige nur noch, als Tessera hospitalitis ein büchlein
+                           bei, das Ihen vielleicht einen langen winterabend
+                           verkürzen kann. Vergessen Sie nicht an Ilse liebe frau
+                           die herzlichsten grüße zu entrichten, von uns allen,
+                           ja auch der bescheidensten aller schwestern. wir 4 damen
+                           haben nur ein herz, wenns aufs lieben ankommt.
+                           Künftigen früling, wenn ich noch da bin, sollten Sie
+                           auf einige wochen, alle 3. zu uns kommen und sich
+                           mit uns des neuen auflebens der schöpfung freuen.
+                           Antworten Sie mir nicht, wenn es Ihen mühe macht;
+                           ich weiß es daß Sie mir wol willen.
+                           Gott befolen, von
+                           Ihem
+                           aufrichtigen freunde
+                           Joseph Laßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,453 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (22.01.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>18/21</p>
+                        <p><strong>Registernummer (Harris): </strong>48</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0090">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0090</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>21.
+                           <br>D. 22.t Januar 1806. 18
+                           <br>Mein Herz schlägt so ängstlich, und doch getraue ich mich
+                           <br>beinahe nicht meiner theuren Mathilde meine bange Em=
+                           <br>pfindungen mitzuteilen, aus Furcht, auch ihre zärtlichen
+                           <br>Besorgniße um Salgar sogleich wieder zu weken. Du
+                           <br>kannst mich keinen Augenblick unruhig wissen, ohne auch
+                           <br>sogleich es selbst zu werden, und doch Geliebte! musste dein
+                           <br>Brief vom 11t dieses, den ich erst den 18t erhielt, als mein
+                           <br>No 15. schon geschrieben war, ungeachtet seiner Bestimmung
+                           <br>meine Besorgniße zu heben, mich in neue versezen.
+                           <br>Die Verordnungen des Arztes, deuten auf Überreizung
+                           <br>sehr erregbarer Nerven, dies ist die Seite, von welcher jeder
+                           <br>Angrif auf deine Gesundheit, aeusserst gefährlich
+                           <br>werden kann, und ich sollte nicht zittern meine
+                           <br>ewiggeliebte Mathilde! ich, für den das Leben nur
+                           <br>so lange noch Reize hat, als es mit dem deinigen
+                           <br>fortfliessen kann? Wie deine Worte: "Nur eine
+                           <br>"Stunde möchte ich dich sehen und neues Leben würde
+                           <br>"durch mein Wesen strömen." mich ergriffen, das
+                           <br>vermag ich nicht dir auszudrüken. Aufstehen,</p>
+                        
+                        <p>
+                           <br>das Blat wegwerfen und mich nach der Thüre meines
+                           <br>Zimmers wenden, war die unwillkürliche Handlung
+                           <br>eines Augenblikes: aber der Gedanke: wie, du willst
+                           <br>Mathilden verraten, und um den Genuß weniger
+                           <br>Stunden, die Ruhe ihrer Tage zerstören! dieser
+                           <br>Gedanke, riß mich gewaltsam wieder zurük und
+                           <br>mechanisch sank ich auf meinen Stuhl nieder. Dein
+                           <br>Brief lag vor mir auf der Erde, ich hob ihn
+                           <br>wehmütig auf und tausendmal drükte ich die
+                           <br>süssen Worte an meine Lippen. Ach, warum nicht
+                           <br>die Hand, die sie schrieb, warum nicht den holden
+                           <br>Mund der sie sprach! Du Theuerste! bist eher
+                           <br>im Stand, und auf eine minder auffallende Art,
+                           <br>unsre Wünsche zu realisiren als ich. Entfernung
+                           <br>von Geschäften, Zerstreuung koennen durch nichts
+                           <br>besser bewirkt werden, als eine Reise. Liegt dir
+                           <br>nicht Regensburg, deine Haimath, das Haus deiner
+                           <br>Verwandten, die Freundschaft deiner Therese am
+                           <br>nächsten, wer würde diese Reise nicht natürlich</p>
+                        
+                        <p>
+                           <br>Nur dies Bewustsein giebt mir Mut mein Los ohne Murren,
+                           <br>zu tragen; denn alle die elenden Menschen, die mich
+                           <br>jezt verfolgen; weil sie mich nicht verstehn; oder weil
+                           <br>sie sehen, daß ich sie nur zu gut verstehe, koennen mir
+                           <br>nie geben, was Mathildens Liebe mir giebt.
+                           <br>Ja Geliebte! ich empfinde es mit allen Kräften meiner
+                           <br>Seele, nur wenig Sterblichen ward das himmlische Los
+                           <br>so geliebt zu werden wie meine Mathilde liebt; aber
+                           <br>auch dein Salgar hat keinen andern Gedanken als
+                           <br>Dich! süßse Freundin! laß uns unverzagt noch
+                           <br>eine Weile dulden, um dann ewig ungetrennt alle
+                           <br>Seligkeiten einer Liebe zu genießsen, deren Höhe unter
+                           <br>Millionen nur wenige Herzen zu ahnden im Stande
+                           <br>sind. Wenn ich nicht so oft, nicht so viel
+                           <br>schreibe, als mein sehnendes Herz mir gebiethet;
+                           <br>so denke immer, daß es geschieht; weil ich stets</p>
+                        
+                        <p>
+                           <br>fürchte daß durch Unfall oder Bosheit unser
+                           <br>Geheimniß verraten und auch dein äusserer
+                           <br>Friede hiedurch gestört werden möchte. Ich
+                           <br>sende nun alle meine Briefe durch die ange-
+                           <br>gebene Addresse über Regensburg an dich ab.
+                           <br>Für deine Briefe kann ich dir keine andre Weisung
+                           <br>geben, als sie durch Melly an Wally senden zu
+                           <br>lassen; bisher sind mir auf diesem Wege
+                           <br>alle sicher zugekommen.
+                           <br>Mit meiner Gesundheit geht es ganz gut, wenn
+                           <br>nun vollends die Frühlings Tage kommen,
+                           <br>wo ich mir Gottes freier Luft Bewegung ver-
+                           <br>schaffen kann; so wird mir, ausser Dir, bald
+                           <br>gar nichts mehr fehlen. Das eingesperrte
+                           <br>sizende Leben, würde mich in die Länge
+                           <br>hinrichten. Die Abwechselung v. Heiligenberg</p>
+                        
+                        <p>
+                           <br>hieher, wo ich 13 Jare lang ganz nach der Vaeter
+                           <br>Weise, zu Pferde; oder zu Fusse im Forste lebte,
+                           <br>war zu plözlich und zu stark. Mit den schönen
+                           <br>Frühlingstagen wird auch meine Muse wieder er-
+                           <br>wachen, von der ich dir aus den leztern Zeiten nur
+                           <br>traurige, wehmutsvolle Weisen mitteilen könnte,
+                           <br>die auf deinen jezigen Gesundheits Zustand keinen
+                           <br>günstigen Eindruk machen würden.
+                           <br>Nun noch ein Wort über Klfr. dem du, wie es mir
+                           <br>scheint, in deinen an mich gesandten Blättern
+                           <br>Unrecht gethan hast. Du sagst: „wenn ich beim
+                           <br>„Wiedersehen meine Bitterkeit gegen ihn bezwinge; so
+                           <br>„wird es nur der Gedanke über mich vermögen, daß
+                           <br>„sein Haß gegen mich, über meinen J. fallen könte &amp;c.
+                           <br>Glaube nicht, daß er dich haßt; Menschen, die wie er
+                           <br>halb durch unerwartetes Glük, halb durch Erniedrig-
+                           <br>ungen auf die Höhe gestiegen sind, auf der Er</p>
+                        
+                        <p>
+                           <br>steht, sind allzeit furchtsam und mißtrauisch,
+                           <br>in jener Epoche hatten ihm die unvorgesehenen Ereig-
+                           <br>nißse alle Besinnungs kraft geraubt. Ich weiß, daß er
+                           <br>in den ersten 4 Tagen zu München, alle Stunden neue
+                           <br>Rettungs projecte gemacht und wieder verworfen hat.
+                           <br>In dieser peinlichen Lage, fand er sich noch durch
+                           <br>nur ihm und wenigen Andern bekannte Verhält-
+                           <br>nißse zwischen dir und dem Landgr: noch mehr
+                           <br>eingeengt. Was Wunder, daß er da die Eifersucht
+                           <br>des lezten nicht reizen wollte, da er v. deiner er-
+                           <br>probten Herzens Güte, gänzliche Verzeihung hofen
+                           <br>durfte. Den Lndgr. mußte er schonen; ihn braucht er
+                           <br>gegenwärtig und künftig, meint er, werdest Du
+                           <br>Ihn brauchen. Nimm doch die Menschen wie sie
+                           <br>sind, nicht wie sie sein sollen. Klfr. haßt sicher
+                           <br>niemanden, der ihm nicht im Wege steht. Daß ich
+                           <br>es seie, glaubte er einst, und daß ich es ein ander-
+                           <br>mal wieder sein könnte glaubt er noch; denn er
+                           <br>kennt mich v. der Seite meines Kopfes; aber
+                           <br>nicht meines Herzens; darum verzeihe ich ihm
+                           <br>auch seinen Haß gegen mich v. ganzem Herzen.</p>
+                        
+                        <p>
+                           <br>finden? – deinem Geiste wird es leicht sein all dies
+                           <br>schiklich herbei zuführen und einzurichten. Von dort
+                           <br>ist es nicht mehr weit nach Schwaben, du kannst Theresen
+                           <br>bitten dich nach Marchthal z. führen, und Melly kann mich
+                           <br>dahin berufen. Auch nach Regensburg ist der Weg nicht weit
+                           <br>v. hier. Melly kann krank werden und mich z. sehen ver¬
+                           <br>langen. Ich erröthe zwar vor solchen Mitteln: aber –
+                           <br>haben uns die Menschen andere gelassen? Kein Sterblicher
+                           <br>haßt die Lüge auch in Kleinigkeiten, mehr als Salgar –
+                           <br>allein, wer darf auftreten und behaupten, daß er in seinem
+                           <br>Leben nicht gezwungen war, anders zu sprechen, zu
+                           <br>handeln als er dachte! Grausame Zeit, grausame
+                           <br>Menschen, bei denen Empfindung ein Verbrechen und
+                           <br>Warheit, ein Greuel sind! – Aber, was sollen alle
+                           <br>diese Plane, ruft mir mein ungeduldiges Herz zu,
+                           <br>gabst du nicht Mathilden in E. das Losungswort:
+                           <br>rufe mich, und ich komme. Warum spricht sie es
+                           <br>nicht aus? plözlich würde ich in ihre Arme eilen,</p>
+                        
+                        <p>
+                           <br>keine Ruhe, keine Rast, kein Tag, keine Nacht, würde
+                           <br>mehr für mich sein, bis ich sie in diesen Armen hielte,
+                           <br>die ich iezt vergebens nach ihr ausstreke. Was Welt,
+                           <br>was Menschen, die die unermeßliche Sehnsucht, das
+                           <br>hochauflodernde Feuer meiner unauslöschlichen Liebe
+                           <br>mit keinem Masstabe zu meßsen wißen! — Ja, meine
+                           <br>Mathilde! vielleicht würde dieser Schritt den Rest meines bürgerlichen
+                           <br>Wolstandes, und alle meine aeußsern Verhältnißse, die mich noch an
+                           <br>die Welt heften, vernichten; allein über mein inneres Bewustsein,
+                           <br>über den Frieden meiner Seele, herrscht keine sterbliche Macht,
+                           <br>und ein süßser Blik aus deinen Augen, ein Wort aus der
+                           <br>Sprache jenes Herzens das vom Anfange der Schöpfung her
+                           <br>bestimmt war mit dem meinigen Eines zu sein, würde
+                           <br>mich vergessen machen, das außser uns noch eine
+                           <br>Welt ist. Nie wardst du so geliebt! ruftst du mir
+                           <br>zu; Oh meine Einzige! ich fühle es, und bei
+                           <br>allen Entbehrungen, söhnt mich dies Bewustsein,
+                           <br>diese Überzeugung, mit dem harten Schiksale aus.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           21.
+                           D. 22.t Januar 1806. 18
+                           Mein Herz schlägt so ängstlich, und doch getraue ich mich
+                           beinahe nicht meiner theuren Mathilde meine bange Em=
+                           pfindungen mitzuteilen, aus Furcht, auch ihre zärtlichen
+                           Besorgniße um Salgar sogleich wieder zu weken. Du
+                           kannst mich keinen Augenblick unruhig wissen, ohne auch
+                           sogleich es selbst zu werden, und doch Geliebte! musste dein
+                           Brief vom 11t dieses, den ich erst den 18t erhielt, als mein
+                           No 15. schon geschrieben war, ungeachtet seiner Bestimmung
+                           meine Besorgniße zu heben, mich in neue versezen.
+                           Die Verordnungen des Arztes, deuten auf Überreizung
+                           sehr erregbarer Nerven, dies ist die Seite, von welcher jeder
+                           Angrif auf deine Gesundheit, aeusserst gefährlich
+                           werden kann, und ich sollte nicht zittern meine
+                           ewiggeliebte Mathilde! ich, für den das Leben nur
+                           so lange noch Reize hat, als es mit dem deinigen
+                           fortfliessen kann? Wie deine Worte: "Nur eine
+                           "Stunde möchte ich dich sehen und neues Leben würde
+                           "durch mein Wesen strömen." mich ergriffen, das
+                           vermag ich nicht dir auszudrüken. Aufstehen,</p>
+                        
+                        <p>
+                           das Blat wegwerfen und mich nach der Thüre meines
+                           Zimmers wenden, war die unwillkürliche Handlung
+                           eines Augenblikes: aber der Gedanke: wie, du willst
+                           Mathilden verraten, und um den Genuß weniger
+                           Stunden, die Ruhe ihrer Tage zerstören! dieser
+                           Gedanke, riß mich gewaltsam wieder zurük und
+                           mechanisch sank ich auf meinen Stuhl nieder. Dein
+                           Brief lag vor mir auf der Erde, ich hob ihn
+                           wehmütig auf und tausendmal drükte ich die
+                           süssen Worte an meine Lippen. Ach, warum nicht
+                           die Hand, die sie schrieb, warum nicht den holden
+                           Mund der sie sprach! Du Theuerste! bist eher
+                           im Stand, und auf eine minder auffallende Art,
+                           unsre Wünsche zu realisiren als ich. Entfernung
+                           von Geschäften, Zerstreuung koennen durch nichts
+                           besser bewirkt werden, als eine Reise. Liegt dir
+                           nicht Regensburg, deine Haimath, das Haus deiner
+                           Verwandten, die Freundschaft deiner Therese am
+                           nächsten, wer würde diese Reise nicht natürlich</p>
+                        
+                        <p>
+                           Nur dies Bewustsein giebt mir Mut mein Los ohne Murren,
+                           zu tragen; denn alle die elenden Menschen, die mich
+                           jezt verfolgen; weil sie mich nicht verstehn; oder weil
+                           sie sehen, daß ich sie nur zu gut verstehe, koennen mir
+                           nie geben, was Mathildens Liebe mir giebt.
+                           Ja Geliebte! ich empfinde es mit allen Kräften meiner
+                           Seele, nur wenig Sterblichen ward das himmlische Los
+                           so geliebt zu werden wie meine Mathilde liebt; aber
+                           auch dein Salgar hat keinen andern Gedanken als
+                           Dich! süßse Freundin! laß uns unverzagt noch
+                           eine Weile dulden, um dann ewig ungetrennt alle
+                           Seligkeiten einer Liebe zu genießsen, deren Höhe unter
+                           Millionen nur wenige Herzen zu ahnden im Stande
+                           sind. Wenn ich nicht so oft, nicht so viel
+                           schreibe, als mein sehnendes Herz mir gebiethet;
+                           so denke immer, daß es geschieht; weil ich stets</p>
+                        
+                        <p>
+                           fürchte daß durch Unfall oder Bosheit unser
+                           Geheimniß verraten und auch dein äusserer
+                           Friede hiedurch gestört werden möchte. Ich
+                           sende nun alle meine Briefe durch die ange-
+                           gebene Addresse über Regensburg an dich ab.
+                           Für deine Briefe kann ich dir keine andre Weisung
+                           geben, als sie durch Melly an Wally senden zu
+                           lassen; bisher sind mir auf diesem Wege
+                           alle sicher zugekommen.
+                           Mit meiner Gesundheit geht es ganz gut, wenn
+                           nun vollends die Frühlings Tage kommen,
+                           wo ich mir Gottes freier Luft Bewegung ver-
+                           schaffen kann; so wird mir, ausser Dir, bald
+                           gar nichts mehr fehlen. Das eingesperrte
+                           sizende Leben, würde mich in die Länge
+                           hinrichten. Die Abwechselung v. Heiligenberg</p>
+                        
+                        <p>
+                           hieher, wo ich 13 Jare lang ganz nach der Vaeter
+                           Weise, zu Pferde; oder zu Fusse im Forste lebte,
+                           war zu plözlich und zu stark. Mit den schönen
+                           Frühlingstagen wird auch meine Muse wieder er-
+                           wachen, von der ich dir aus den leztern Zeiten nur
+                           traurige, wehmutsvolle Weisen mitteilen könnte,
+                           die auf deinen jezigen Gesundheits Zustand keinen
+                           günstigen Eindruk machen würden.
+                           Nun noch ein Wort über Klfr. dem du, wie es mir
+                           scheint, in deinen an mich gesandten Blättern
+                           Unrecht gethan hast. Du sagst: „wenn ich beim
+                           „Wiedersehen meine Bitterkeit gegen ihn bezwinge; so
+                           „wird es nur der Gedanke über mich vermögen, daß
+                           „sein Haß gegen mich, über meinen J. fallen könte &amp;c.
+                           Glaube nicht, daß er dich haßt; Menschen, die wie er
+                           halb durch unerwartetes Glük, halb durch Erniedrig-
+                           ungen auf die Höhe gestiegen sind, auf der Er</p>
+                        
+                        <p>
+                           steht, sind allzeit furchtsam und mißtrauisch,
+                           in jener Epoche hatten ihm die unvorgesehenen Ereig-
+                           nißse alle Besinnungs kraft geraubt. Ich weiß, daß er
+                           in den ersten 4 Tagen zu München, alle Stunden neue
+                           Rettungs projecte gemacht und wieder verworfen hat.
+                           In dieser peinlichen Lage, fand er sich noch durch
+                           nur ihm und wenigen Andern bekannte Verhält-
+                           nißse zwischen dir und dem Landgr: noch mehr
+                           eingeengt. Was Wunder, daß er da die Eifersucht
+                           des lezten nicht reizen wollte, da er v. deiner er-
+                           probten Herzens Güte, gänzliche Verzeihung hofen
+                           durfte. Den Lndgr. mußte er schonen; ihn braucht er
+                           gegenwärtig und künftig, meint er, werdest Du
+                           Ihn brauchen. Nimm doch die Menschen wie sie
+                           sind, nicht wie sie sein sollen. Klfr. haßt sicher
+                           niemanden, der ihm nicht im Wege steht. Daß ich
+                           es seie, glaubte er einst, und daß ich es ein ander-
+                           mal wieder sein könnte glaubt er noch; denn er
+                           kennt mich v. der Seite meines Kopfes; aber
+                           nicht meines Herzens; darum verzeihe ich ihm
+                           auch seinen Haß gegen mich v. ganzem Herzen.</p>
+                        
+                        <p>
+                           finden? – deinem Geiste wird es leicht sein all dies
+                           schiklich herbei zuführen und einzurichten. Von dort
+                           ist es nicht mehr weit nach Schwaben, du kannst Theresen
+                           bitten dich nach Marchthal z. führen, und Melly kann mich
+                           dahin berufen. Auch nach Regensburg ist der Weg nicht weit
+                           v. hier. Melly kann krank werden und mich z. sehen ver¬
+                           langen. Ich erröthe zwar vor solchen Mitteln: aber –
+                           haben uns die Menschen andere gelassen? Kein Sterblicher
+                           haßt die Lüge auch in Kleinigkeiten, mehr als Salgar –
+                           allein, wer darf auftreten und behaupten, daß er in seinem
+                           Leben nicht gezwungen war, anders zu sprechen, zu
+                           handeln als er dachte! Grausame Zeit, grausame
+                           Menschen, bei denen Empfindung ein Verbrechen und
+                           Warheit, ein Greuel sind! – Aber, was sollen alle
+                           diese Plane, ruft mir mein ungeduldiges Herz zu,
+                           gabst du nicht Mathilden in E. das Losungswort:
+                           rufe mich, und ich komme. Warum spricht sie es
+                           nicht aus? plözlich würde ich in ihre Arme eilen,</p>
+                        
+                        <p>
+                           keine Ruhe, keine Rast, kein Tag, keine Nacht, würde
+                           mehr für mich sein, bis ich sie in diesen Armen hielte,
+                           die ich iezt vergebens nach ihr ausstreke. Was Welt,
+                           was Menschen, die die unermeßliche Sehnsucht, das
+                           hochauflodernde Feuer meiner unauslöschlichen Liebe
+                           mit keinem Masstabe zu meßsen wißen! — Ja, meine
+                           Mathilde! vielleicht würde dieser Schritt den Rest meines bürgerlichen
+                           Wolstandes, und alle meine aeußsern Verhältnißse, die mich noch an
+                           die Welt heften, vernichten; allein über mein inneres Bewustsein,
+                           über den Frieden meiner Seele, herrscht keine sterbliche Macht,
+                           und ein süßser Blik aus deinen Augen, ein Wort aus der
+                           Sprache jenes Herzens das vom Anfange der Schöpfung her
+                           bestimmt war mit dem meinigen Eines zu sein, würde
+                           mich vergessen machen, das außser uns noch eine
+                           Welt ist. Nie wardst du so geliebt! ruftst du mir
+                           zu; Oh meine Einzige! ich fühle es, und bei
+                           allen Entbehrungen, söhnt mich dies Bewustsein,
+                           diese Überzeugung, mit dem harten Schiksale aus.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

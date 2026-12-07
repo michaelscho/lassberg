@@ -1,0 +1,315 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Hermann von Hoevel an Joseph von Laßberg (30.04.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1625</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2797</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1625/">https://dl.ub.uni-freiburg.de/diglit/autogr1625/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stgt. 30/4 43.
+                           <br>Liebwerthester Freund!
+                           <br>Und so kann ich mit gutem Gewissen nicht in Abrede stellen, daß ich
+                           <br>allerdings eines der Häupter war, welche die geheime Zusammen=
+                           <br>Verschwörung für den geehrtesten der Freunde angesponnen haben.
+                           <br>Abgesehen davon, daß ich während unserer vieljährigen Bekanntschaft nichts
+                           <br>als Liebes und Gutes von Ihnen erfuhr, habe ich durch Ihre Freund-
+                           <br>schaft so manches erlernt, und besonders haben Ihre gütigen Mit-
+                           <br>theilungen die Achtung und Zuneigung für die Werke unserer ehr-
+                           <br>würdigen Altvordern in mir erweckt, ein Ding von hohem Werth,
+                           <br>das mir schon manche heitere Stunde gewährte, mich auch auf gute
+                           <br>Wege brachte, wie ich täglich mehr und dankbarlich erkenne.
+                           <br>Den ersten Gedanken zu diesem kleinen Andenken erfaßte ich vor
+                           <br>nunmehr zwey Jahren, als ich nach vielen und verdrießlichen
+                           <br>Tagen in Ihrer gastlichen Burg an einem schönen Morgen erwachte,
+                           <br>und rund um mich blickend des ritterlichen Freundes und seiner
+                           <br>edeln Umgebung mit dem Wunsche mich erfreute, in diesem</p>
+                        
+                        <p>
+                           <br>trefflichen Kreise irgendwie ein bleibend Gedächtniß zu hinterlaßen.
+                           <br>Von gleicher Gesinnung traf ich manch liebwerthen Mann, und
+                           <br>jedem, fern und nah, dem ich davon sprach war ich willkommen,
+                           <br>jeder, der Gelegenheit innigst froh, dem Gönner oder Freunde
+                           <br>Liebes zu erzeigen, nahm die Sache herzlich auf.
+                           <br>Daß unser guter Wille durch die gütige Aufnahme die seinem
+                           <br>Abbild gewährt ward, sein Ziel glücklich erreichte, haben wir
+                           <br>mit größtem, ja mit allergrößtem Vergnügen aus Ihrem
+                           <br>wahrhaft ächten lieben und getreulichen Schreiben v. 11/4 deut-
+                           <br>lich und freudig erkannt.
+                           <br>Aber unser Thun und Mögen blieb wie ohne Blüthe so ohne Blume,
+                           <br>wenn nicht der edlen Frauen milde Hand und weiser Sinn,
+                           <br>uns mit Rath und That gnädiglich hätte beistehen wollen,
+                           <br>wodurch denn alles zu gewünschtem Schluße in guter Stunde
+                           <br>geführt ward. Daß es also geschah, und die Weise in der
+                           <br>es geschah, deß danken wir allein der würdigsten Frauen.</p>
+                        
+                        <p>
+                           <br>Mancher ehrenwerthe Freund hätte noch mit einer Einladung
+                           <br>erfreut werden können und sollen, allein ich war der
+                           <br>Natur der Sache nach genöthigt mich in dem Kreise der
+                           <br>mir bekannten näheren zu halten; einen jedoch aus die-
+                           <br>ser Zahl werden Sie vermißen, ich meine den weisen und
+                           <br>edlen Hug. Damit verhält es sich nun folgendermaßen:
+                           <br>ich hatte ihm Anfangs März geschrieben, empfieng aber erst in
+                           <br>einem gar freundlichen Schreiben v. 2. April seine Antwort und
+                           <br>freudige Zustimmung, nachdem der Sitz schon am 31. März
+                           <br>abgegangen war. Hier war also keine Nachhilfe mehr möglich.
+                           <br>Der Einschluß ist von dem trefflichen Prf. Alb: Sch:, unter der Zahl Ihrer
+                           <br>aufrichtigen Verehrer in erster Reihe. Er hat den Widmungsbrief
+                           <br>nach unseres Herzens Meinung verfaßt, ein gar lieber Freund, dem
+                           <br>ein edles Gemüth und ein helles Haupt, beides an rechter Stelle sitzet.
+                           <br>Nicht minder haben U: u: Schw:, Van: u. Kr:, Aich: u. Ger:, kurz alle insgesam̄t
+                           <br>u. jeder absonderheitlich die herzlichste Freude und Rührung gezeigt.</p>
+                        
+                        <p>
+                           <br>Von den Arbeiten unseres littr. Verein's schreibe ich Ihnen nicht, Sie
+                           <br>sind wohl durch den Einschluß, oder durch den eifrigen und
+                           <br>gedeihlich thätigen Fr. Pf: von allem und besser unterrichtet, als
+                           <br>ich es zu thun vermöchte. Wenn Sie aber geneigt seyn sollten, von
+                           <br>Ihrem Schatze der Welt etwas mitzutheilen und mir anzuvertrauen,
+                           <br>so bin ich zu aller und jeder Dienstleistung willig und bereit, da
+                           <br>mich Neigung sowohl als Kränklichkeit sehr oft und viel in meinem
+                           <br>Stüblein festhält; und könnte eine solche Arbeit für mich zu lehr-
+                           <br>reicher und anmuthiger Beschäftigung werden. Schon seit längerer
+                           <br>Zeit hat mich der daemon an den praecordien ergriffen; bekanntlich läßt
+                           <br>er den Erfaßten nicht leicht mehr los, hat aber auch - seiner Sache gewiß -
+                           <br>keine übertriebene Eile, das Schlimm ist: daß der t..... nur durch Beel-
+                           <br>zebub vertrieben wird. Nehmen Sie die besten und freundlich-
+                           <br>sten Begrüße von mir und meiner guten Hausfrauen, an Sie und die verehrten
+                           <br>Ihrigen gütig auf, fortan wohlzugethan verbleibend
+                           <br>Ihrem
+                           <br>treulichst ergebenen
+                           <br>Hrn: Eyth
+                           <br>Und um v. Ihnen gefahren zu be-
+                           <br>halten Sitz von allen Seiten zu be-
+                           <br>trachten, so muß ich doch beifügen,
+                           <br>daß zwar der sehr geschickte Söhn. Ms. v. W:
+                           <br>Zeichen u. Namen nach schwäbischer Art
+                           <br>führe seyn, daß aber der bescheidene,
+                           <br>stille M vom dem Rheine, jünger
+                           <br>u. fromme Albert Michels aus
+                           <br>Coblenz herstammt, der sich die Ver-
+                           <br>gunstigung erbath nach vollkomn
+                           <br>brachten Werke seiner fleißige
+                           <br>Arbeit bezeichnen zu dürfen,
+                           <br>der jugendlich, aber leider etwas
+                           <br>schwächliche Mensch, verspricht
+                           <br>dereinst tüchtige Leistung, wo zu
+                           <br>ihm denn der wieder erweckte
+                           <br>Sinn für Bildschnitzerey behülfe
+                           <br>lich seyn mag.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stgt. 30/4 43.
+                           Liebwerthester Freund!
+                           Und so kann ich mit gutem Gewissen nicht in Abrede stellen, daß ich
+                           allerdings eines der Häupter war, welche die geheime Zusammen=
+                           Verschwörung für den geehrtesten der Freunde angesponnen haben.
+                           Abgesehen davon, daß ich während unserer vieljährigen Bekanntschaft nichts
+                           als Liebes und Gutes von Ihnen erfuhr, habe ich durch Ihre Freund-
+                           schaft so manches erlernt, und besonders haben Ihre gütigen Mit-
+                           theilungen die Achtung und Zuneigung für die Werke unserer ehr-
+                           würdigen Altvordern in mir erweckt, ein Ding von hohem Werth,
+                           das mir schon manche heitere Stunde gewährte, mich auch auf gute
+                           Wege brachte, wie ich täglich mehr und dankbarlich erkenne.
+                           Den ersten Gedanken zu diesem kleinen Andenken erfaßte ich vor
+                           nunmehr zwey Jahren, als ich nach vielen und verdrießlichen
+                           Tagen in Ihrer gastlichen Burg an einem schönen Morgen erwachte,
+                           und rund um mich blickend des ritterlichen Freundes und seiner
+                           edeln Umgebung mit dem Wunsche mich erfreute, in diesem</p>
+                        
+                        <p>
+                           trefflichen Kreise irgendwie ein bleibend Gedächtniß zu hinterlaßen.
+                           Von gleicher Gesinnung traf ich manch liebwerthen Mann, und
+                           jedem, fern und nah, dem ich davon sprach war ich willkommen,
+                           jeder, der Gelegenheit innigst froh, dem Gönner oder Freunde
+                           Liebes zu erzeigen, nahm die Sache herzlich auf.
+                           Daß unser guter Wille durch die gütige Aufnahme die seinem
+                           Abbild gewährt ward, sein Ziel glücklich erreichte, haben wir
+                           mit größtem, ja mit allergrößtem Vergnügen aus Ihrem
+                           wahrhaft ächten lieben und getreulichen Schreiben v. 11/4 deut-
+                           lich und freudig erkannt.
+                           Aber unser Thun und Mögen blieb wie ohne Blüthe so ohne Blume,
+                           wenn nicht der edlen Frauen milde Hand und weiser Sinn,
+                           uns mit Rath und That gnädiglich hätte beistehen wollen,
+                           wodurch denn alles zu gewünschtem Schluße in guter Stunde
+                           geführt ward. Daß es also geschah, und die Weise in der
+                           es geschah, deß danken wir allein der würdigsten Frauen.</p>
+                        
+                        <p>
+                           Mancher ehrenwerthe Freund hätte noch mit einer Einladung
+                           erfreut werden können und sollen, allein ich war der
+                           Natur der Sache nach genöthigt mich in dem Kreise der
+                           mir bekannten näheren zu halten; einen jedoch aus die-
+                           ser Zahl werden Sie vermißen, ich meine den weisen und
+                           edlen Hug. Damit verhält es sich nun folgendermaßen:
+                           ich hatte ihm Anfangs März geschrieben, empfieng aber erst in
+                           einem gar freundlichen Schreiben v. 2. April seine Antwort und
+                           freudige Zustimmung, nachdem der Sitz schon am 31. März
+                           abgegangen war. Hier war also keine Nachhilfe mehr möglich.
+                           Der Einschluß ist von dem trefflichen Prf. Alb: Sch:, unter der Zahl Ihrer
+                           aufrichtigen Verehrer in erster Reihe. Er hat den Widmungsbrief
+                           nach unseres Herzens Meinung verfaßt, ein gar lieber Freund, dem
+                           ein edles Gemüth und ein helles Haupt, beides an rechter Stelle sitzet.
+                           Nicht minder haben U: u: Schw:, Van: u. Kr:, Aich: u. Ger:, kurz alle insgesam̄t
+                           u. jeder absonderheitlich die herzlichste Freude und Rührung gezeigt.</p>
+                        
+                        <p>
+                           Von den Arbeiten unseres littr. Verein's schreibe ich Ihnen nicht, Sie
+                           sind wohl durch den Einschluß, oder durch den eifrigen und
+                           gedeihlich thätigen Fr. Pf: von allem und besser unterrichtet, als
+                           ich es zu thun vermöchte. Wenn Sie aber geneigt seyn sollten, von
+                           Ihrem Schatze der Welt etwas mitzutheilen und mir anzuvertrauen,
+                           so bin ich zu aller und jeder Dienstleistung willig und bereit, da
+                           mich Neigung sowohl als Kränklichkeit sehr oft und viel in meinem
+                           Stüblein festhält; und könnte eine solche Arbeit für mich zu lehr-
+                           reicher und anmuthiger Beschäftigung werden. Schon seit längerer
+                           Zeit hat mich der daemon an den praecordien ergriffen; bekanntlich läßt
+                           er den Erfaßten nicht leicht mehr los, hat aber auch - seiner Sache gewiß -
+                           keine übertriebene Eile, das Schlimm ist: daß der t..... nur durch Beel-
+                           zebub vertrieben wird. Nehmen Sie die besten und freundlich-
+                           sten Begrüße von mir und meiner guten Hausfrauen, an Sie und die verehrten
+                           Ihrigen gütig auf, fortan wohlzugethan verbleibend
+                           Ihrem
+                           treulichst ergebenen
+                           Hrn: Eyth
+                           Und um v. Ihnen gefahren zu be-
+                           halten Sitz von allen Seiten zu be-
+                           trachten, so muß ich doch beifügen,
+                           daß zwar der sehr geschickte Söhn. Ms. v. W:
+                           Zeichen u. Namen nach schwäbischer Art
+                           führe seyn, daß aber der bescheidene,
+                           stille M vom dem Rheine, jünger
+                           u. fromme Albert Michels aus
+                           Coblenz herstammt, der sich die Ver-
+                           gunstigung erbath nach vollkomn
+                           brachten Werke seiner fleißige
+                           Arbeit bezeichnen zu dürfen,
+                           der jugendlich, aber leider etwas
+                           schwächliche Mensch, verspricht
+                           dereinst tüchtige Leistung, wo zu
+                           ihm denn der wieder erweckte
+                           Sinn für Bildschnitzerey behülfe
+                           lich seyn mag.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

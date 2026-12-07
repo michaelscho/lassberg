@@ -1,0 +1,253 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Caspar Zellweger (19.09.1823).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Trogen, Kantonsbibliothek Appenzell A.Rh., Fa Zellweger 40/C 01, Bd. 4, S. 258-261</p>
+                        <p><strong>Registernummer (Laßberg): </strong>167</p>
+                        <p><strong>Registernummer (Harris): </strong>443</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 3</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>167.
+                           <br>Nro 28
+                           <br>Eppishausen am 19 Septbr. 1823.
+                           <br>258.
+                           <br>Zuerst mein hochverehrter, teurer Freund! wiederhole ich Ihnen meinen inigen Dank
+                           für den eben so
+                           <br>seltenen als erfreulichen Genuß, den Ihre freundschaftliche Güte mir, durch die gefällige
+                           Einladung nach Trogen
+                           <br>und die für mich so ehrenhaften Folgen derselben, gewärt hat. Gewiß, die Bekanntschaft
+                           so vieler
+                           <br>biederer und geistreicher Männer, war schon ein großer Gewinn für mich, welcher durch
+                           die unverdiente Auf=
+                           <br>name in ihren Verein über meine Erwartung erhöht worden ist. Wolwißend, daß ich auch
+                           diese einzig
+                           <br>der wol zuguten Meinung, welche Sie mein verehrter Freund! von meinen geringen Fakultäten
+                           haben,
+                           <br>verdanken muß, will ich auch dafür den Ausdruk meiner tiefgefülten Erkenntlichkeit
+                           hier beifügen.
+                           <br>Da Sie die Güte hatten mir das Spangenbergische Werk über d. teutsche Lehen Recht
+                           zu zeigen, und mich über die
+                           <br>Bedeutung einiger darin enthaltenen Bilder zu befragen; erinerte ich mich eines Werkes
+                           welches diesen
+                           <br>Gegenstand eigends abhandelt und da ich es in meiner kleinen Büchersammlung vorfand;
+                           so sende ich es Ihnen
+                           <br>mit der Bitte, es von mir als eine geringe Tessera hospitalitia anzunemen, und sich
+                           dabei, der durch
+                           <br>Ihre Güte genoßenen angenehmen Tage in Trogen zu erinern.
+                           <br>In St. Gallen begegnete ich noch mals dem H. Staats Rate v. Pfiffer und dem vortreflichen
+                           H. Pfarrer
+                           <br>Frey, zu welchem ich mich von allem Anfange so sehr hingezogen fülte. Nachmittags
+                           begleitete</p>
+                        
+                        <p>
+                           <br>259.
+                           <br>mich der würdige H. Pfarrer Kirchhofer v. Stein in meine Klause und schenkte mir gestern
+                           noch
+                           <br>den ganzen Tag; diesen Morgen fuhr er wider nach Hause, und mein Gemüte ist jezo mit
+                           der
+                           <br>Recapitulation Alles deßen, was ich in Trogen gesehen und gehört habe, beschäftiget,
+                           und die Folgen
+                           <br>Ihrer freundschaftlichen Güte für mich, hören auch außer Ihrem gastwirtlichen Dache
+                           nicht auf,
+                           <br>woltätig auf mich zu wirken. Empfangen Sie mein verehrter Freund! nochmals meinen
+                           <br>herzlichen Dank hiefür, empfelen Sie mich angelegenst, den Ihrigen, denen ich ebenfalls
+                           <br>meinen verbindlichsten Dank für die freundlichste Aufname zu entrichten bitte und
+                           <br>erhalten Sie mir fortwährend Ihre mir so teuren freundschaftliche Gesinnungen, die
+                           ich
+                           <br>von ganzem Herzen erwiedere; mit aufrichtiger Verehrung
+                           <br>Ihr
+                           <br>gehorsamer Diner und Freund
+                           <br>Joseph v Laßberg mp</p>
+                        
+                        <p>
+                           <br>260.</p>
+                        
+                        <p>
+                           <br>261.
+                           <br>Eppishausen 19. 7br 1823
+                           <br>Joseph von Laßberg
+                           <br>beantw. 29 d</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           167.
+                           Nro 28
+                           Eppishausen am 19 Septbr. 1823.
+                           258.
+                           Zuerst mein hochverehrter, teurer Freund! wiederhole ich Ihnen meinen inigen Dank
+                           für den eben so
+                           seltenen als erfreulichen Genuß, den Ihre freundschaftliche Güte mir, durch die gefällige
+                           Einladung nach Trogen
+                           und die für mich so ehrenhaften Folgen derselben, gewärt hat. Gewiß, die Bekanntschaft
+                           so vieler
+                           biederer und geistreicher Männer, war schon ein großer Gewinn für mich, welcher durch
+                           die unverdiente Auf=
+                           name in ihren Verein über meine Erwartung erhöht worden ist. Wolwißend, daß ich auch
+                           diese einzig
+                           der wol zuguten Meinung, welche Sie mein verehrter Freund! von meinen geringen Fakultäten
+                           haben,
+                           verdanken muß, will ich auch dafür den Ausdruk meiner tiefgefülten Erkenntlichkeit
+                           hier beifügen.
+                           Da Sie die Güte hatten mir das Spangenbergische Werk über d. teutsche Lehen Recht
+                           zu zeigen, und mich über die
+                           Bedeutung einiger darin enthaltenen Bilder zu befragen; erinerte ich mich eines Werkes
+                           welches diesen
+                           Gegenstand eigends abhandelt und da ich es in meiner kleinen Büchersammlung vorfand;
+                           so sende ich es Ihnen
+                           mit der Bitte, es von mir als eine geringe Tessera hospitalitia anzunemen, und sich
+                           dabei, der durch
+                           Ihre Güte genoßenen angenehmen Tage in Trogen zu erinern.
+                           In St. Gallen begegnete ich noch mals dem H. Staats Rate v. Pfiffer und dem vortreflichen
+                           H. Pfarrer
+                           Frey, zu welchem ich mich von allem Anfange so sehr hingezogen fülte. Nachmittags
+                           begleitete</p>
+                        
+                        <p>
+                           259.
+                           mich der würdige H. Pfarrer Kirchhofer v. Stein in meine Klause und schenkte mir gestern
+                           noch
+                           den ganzen Tag; diesen Morgen fuhr er wider nach Hause, und mein Gemüte ist jezo mit
+                           der
+                           Recapitulation Alles deßen, was ich in Trogen gesehen und gehört habe, beschäftiget,
+                           und die Folgen
+                           Ihrer freundschaftlichen Güte für mich, hören auch außer Ihrem gastwirtlichen Dache
+                           nicht auf,
+                           woltätig auf mich zu wirken. Empfangen Sie mein verehrter Freund! nochmals meinen
+                           herzlichen Dank hiefür, empfelen Sie mich angelegenst, den Ihrigen, denen ich ebenfalls
+                           meinen verbindlichsten Dank für die freundlichste Aufname zu entrichten bitte und
+                           erhalten Sie mir fortwährend Ihre mir so teuren freundschaftliche Gesinnungen, die
+                           ich
+                           von ganzem Herzen erwiedere; mit aufrichtiger Verehrung
+                           Ihr
+                           gehorsamer Diner und Freund
+                           Joseph v Laßberg mp</p>
+                        
+                        <p>
+                           260.</p>
+                        
+                        <p>
+                           261.
+                           Eppishausen 19. 7br 1823
+                           Joseph von Laßberg
+                           beantw. 29 d</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

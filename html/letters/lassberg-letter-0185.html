@@ -1,0 +1,937 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (29.08.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>9/</p>
+                        <p><strong>Registernummer (Harris): </strong>121</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0185">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0185</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No. 9. D. 29. August 1808.
+                           <br>Man sprach gestern davon, daß Koller mit seiner Frau nächste Woche
+                           <br>zu Dir reisen werde, und man sezte hinzu, daß er seinen Buben
+                           <br>mit nehmen werde. Man war sehr begierig zu wissen daß ob
+                           <br>denn der junge Koller auch im Schloss logieren, und an der
+                           <br>Fürstl: Tafel speisen werde? Ich antwortete, daß ich
+                           <br>nichts wisse, mir aber unmöglich vorstellen könne daß
+                           <br>Koller die Achtung für seine Herrschaft so weit aus den
+                           <br>Augen sezen und seinen Buben, ein Kind v. 12 jaren an
+                           <br>das Hoflager der Fürstin mitbringen werde. Man
+                           <br>bot mir hierauf eine Wette an, daß es dennoch geschehen
+                           <br>werde. Nun, versezte ich, wenn Koller unverschämt genug
+                           <br>ist sich das zu unterstehen; so bin ich auf der andern Seite
+                           <br>überzeugt daß unsre Fürstin die Achtung, die sie sich selbst und
+                           <br>ihrer Geburt schuldig ist zu gut kennt, um H. v. Koller in
+                           <br>diesem Falle nicht wissen zu lassen, daß Ihr Haus kein
+                           <br>Gasthof ist. Man lachte mir hierauf ins Gesicht,</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>und versicherte daß die ganze Sache so gut wie richtig, und
+                           <br>durch meine eigne Schwester arrangirt auch v. der Fürstin
+                           <br>selbst bewilliget seie, und diese also ganz andre Idéen
+                           <br>hierüber hegen müsse als ich. Die Fürstin ist niemanden
+                           <br>v. ihren handlungen Rechenschaft schuldig erwiederte ich, und
+                           <br>am wenigsten mir: allein sie weiß daß sie, gleich allen menschen
+                           <br>die das Schiksal auf eine höhere Stufe gestellt hat, einen richter
+                           <br>scheuen muß der meist nur zu unbarmherzig urteilt, ich meine
+                           <br>die öfentliche Meinung, Sie weiß daß der H. Landgrav es nicht einmahl
+                           <br>gerne sah, daß der Prinz mit meinen Kindern Umgang hatte, und
+                           <br>sie kann daher unmöglich den jungen koller zu sich eingeladen
+                           <br>haben. Man offerirte mir hierauf noch einmahl eine Wette,
+                           <br>und ich nahme Sie dergestalten an, daß ich 2 gegen 1 sezte.
+                           <br>Ich sah wol daß die Absicht dahin gieng mich recht warm
+                           <br>zu machen und mir einige unvorsichtige ausdrüke zu entloken
+                           <br>und daß kann freilich nicht mißlingen wen̄ die Rede von Dir ist.</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>Alles was dahin abzielt dich herab zu sezen, macht mich
+                           <br>rasend und in diesem Zustande, wäre ich fähig jemanden zu
+                           <br>ermorden.
+                           <br>Gestern nachmittags war ich mit dem Praesidenten und
+                           <br>einigen Herrn auf der Hünerjagd, da es den andern zu lange
+                           <br>dauerte, blieben nur Er und ich. Auf einmal fieng Er an:
+                           <br>wann ich dann nach Heiligenberg gehe? – Das kann ich
+                           <br>Ihnen so wenig sagen, antwortete ich, als, wann der Krieg mit
+                           <br>Östreich ausbrechen wird; Sie wissen ja selbst was für eine
+                           <br>Menge v. weitläufigen geschäften mir aufgetragen sind. –
+                           <br>die arbeiten zu dem grosherzoglichen Steuer regulirungs Geschäfte,
+                           <br>die Separirung und Veranschlagung der entbehrlichen und zum
+                           <br>Verkauf auszusezenden Domainen Wälder, die revision
+                           <br>und Beleuchtung des allgemeinen Wirthschafts Planes, für</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>den ganzen hiesigen oberforst, und die verificirung und
+                           <br>einrichtung eines vollständigen Forsturbariums, sind doch wol
+                           <br>gegenstände, die sich nicht in wenigen Wochen abthun lassen,
+                           <br>und da ihre betreibung meistens v. der Communication mit
+                           <br>andern Stellen abhängt; so steht es gar nicht bei mir
+                           <br>diese geschäffte zu beschleunigen, wenn diese stellen
+                           <br>nicht dazu mitwirken wollen. Ich könne ja einen
+                           <br>Teil dieser Geschäffte verschieben, meinte Er, um noch von
+                           <br>der guten Jarszeit zu profitiren. &amp;c. &amp;c.
+                           <br>Das war es also, wozu Er sich nach deinem Auftrage so lange
+                           <br>Bedenkzeit genommen hat, um es auszurichten.
+                           <br>Ich muß dir gestehen Theurste! daß ich sehr wünschte, daß
+                           <br>über die Bestimmung meiner Kinder für das künftige
+                           <br>Schuljar etwas entschieden wäre, eh ich zu dir hinauf komme.</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>Die hiesigen Schulen sind so eminent schlecht, daß ich es für baren
+                           <br>Zeit Verluest ansehe, sie noch länger darinn zu lassen –
+                           <br>ich bin nicht im Stande Sie in ein kostbares Institut zu
+                           <br>thun, muß also suchen Ihnen frey Pläze zu verschaffen.
+                           <br>Könnte vielleicht Fürst Max in Wurzburg Etwas be- be=
+                           <br>wirken? – ich bitte dich mit ihm zu sprechen. Liesse
+                           <br>sich nicht auch vielleicht durch die gute Prinzessin frie=
+                           <br>derich v. Baden Etwas ausrichten. Ich erfare daß der
+                           <br>junge Schreckenstein aus der Pagerie in ein Regiment
+                           <br>trit – die Princessin Anton v. Sachsen hat dir einst
+                           <br>entfernte Hofnungen für einen meiner Söhne gemacht,
+                           <br>wäre dies nicht ein Anlass sich wider zu regen.
+                           <br>Du hast so viele Bekannte, meine Famille hatte einst
+                           <br>in Österreich so viele Verdienste – sollte nicht im There=</p>
+                        
+                        <p>
+                           <br>6.
+                           <br>sianum oder in der Ingenieur Academie ein Plaz zu
+                           <br>erhalten sein? – Der Fürst Primas ist so gefällig
+                           <br>gegen dich – hat er keine Pagerie – so vermute ich doch
+                           <br>daß in seinen Staaten ein Erziehungs Institut sein
+                           <br>wird, worinn er Freipläze zu vergeben hat. Endlich
+                           <br>ist noch die Fürstin Taxis, welche zwar wie ich weiß
+                           <br>lieber Dienste empfängt als andern erzeiget: allein die
+                           <br>Verbindlichkeiten die sie Dir hat, werden wol eine Ausname
+                           <br>Dienstag
+                           <br>bewirken.
+                           <br>Montag den 30t Morgens.
+                           <br>Bey meinen Erwachen legt mir mein Max deinen Brief auf
+                           <br>mein Nachttischchen sagend, die Boten wären diese Nacht
+                           <br>um halb 12 v. Heiligenberg zurükgekommen. Obgleich ich
+                           <br>im Schweiße lag, stund ich doch plözlich auf und
+                           <br>gab mir in meinem Schreibzimmer ein Frühstük, das kein</p>
+                        
+                        <p>
+                           <br>7.
+                           <br>Monarch der Erde mir so köstlich aufzutischen vermögte!
+                           <br>Tausend Dank holde Einzige für deine süssen Worte, in denen
+                           <br>ich meine sanfte Kolma so ganz wieder erkenne, die
+                           <br>Alles zu beantworten würde in diesem Augenblike un=
+                           <br>möglich sein; also zuerst nur das Notwendigste!
+                           <br>Einsiedeln: Ausser den Merkwürdigkeiten des Klosters, giebt es
+                           <br>auch einige andere in der Nachbarschaft. 1. Das schöne Sihltal
+                           <br>und der Ursprung der Sihl, wo das Kloster eine prächtige
+                           <br>Sennerej und Gestütte hat. 2. Eine Excursion nach Schwiz, 4 Stund.
+                           <br>einem der Urkantone, v. dem die ganze Nation den Namen er=
+                           <br>halten hat. Wo das Hedlingerische Medaillen Cabinet, und im
+                           <br>Zeughaus manches alte Siegeszeichen. Eine Stunde davon
+                           <br>zu Steinen, wohnte Werner Stauffacher einer der 3 Männer
+                           <br>im Grütlij, eine Kapelle ist nun an der Stelle seines Hauses.</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>Zu Ibach eine halbe Stunde v. Schwiz ist der mit Bänken besezte
+                           <br>Plaz wo alle Jare die Landsgemeinde gehalten wird, eine Viertel-
+                           <br>stunde v. Schwiz der Liebliche Lowerzer See, eine Stunde lang
+                           <br>mit dem Schlosse Schwanau auf einer Insel, interessant
+                           <br>durch folgende Geschichte: Ein Helfershelfer des Land Vogts
+                           <br>Gesler v. Bruneg, hatte im Jar 1307 ein Mädchen geraubt
+                           <br>und auf das Schloss in der Insel gebracht, die Brüder
+                           <br>forschten den Räuber aufenthalt aus, fuhren bei Nacht
+                           <br>über den See, überfielen denselben in seinem Schlosse
+                           <br>und erschlugen ihn, ab das mädchen soll früher schon
+                           <br>ein Opfer seiner Standhaftigkeit geworden sein, und
+                           <br>erscheint, wie die Eremiten auf der benachbarten Insel
+                           <br>erzälen, alle Jar in ihrer Todes nacht als Geist auf
+                           <br>den mauren der ruine /: den d. Schweizer zerstörten 1308</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>das Schloss:) einen geharnischten Ritter mit dem Schwert
+                           <br>verfolgend, bis er sich in den See stürzet. Du hast mein
+                           <br>Esteno! v. dem Lauwerzer See, und der Insel Schwanau
+                           <br>ein hübsches Gemälde in den Taxischen Zimmern.
+                           <br>V. Schwanau aus sieht man auch ohne Gefar den enormen
+                           <br>Bergsturz, der in dem goldauer Thal vor 2. Jaren statt fand.
+                           <br>3. Ufnau. Da ist des edlen Ulrich v. Hutten Grab, auf einer
+                           <br>kleinen Insel im Zürich see. Dieser edle teutsche Ritter, ein
+                           <br>Zeitgenosse Luthers und Erasmus v. Rotterdam, Zwinglins
+                           <br>und Melanchthons, Freund und Bundgenosse Franzen v. Siking
+                           <br>und Gözen v. Berlichingen, war: Held, und Dichter und
+                           <br>vor allem Verfechter der teutschen Freiheit, und der freien
+                           <br>Teutschheit, mit Schwert und Feder. Er würde zu Rom im</p>
+                        
+                        <p>
+                           <br>10.
+                           <br>Capitol mit einem Lorber gekrönt, seine Schriften sind Muster der
+                           <br>Beredsamkeit und eines reinen Stils. Dieser Edle, denn man
+                           <br>mit eben dem Rechte den lezten teutschen nennen könnte als
+                           <br>Cicero den Cato den lezten Römer nannte, fand, nachdem
+                           <br>seine lezte Stüze mit dem tapfern Franz v. Sikingen gefallen
+                           <br>war, nirgends mehr eine Freistätte. Zwingli der Reformator,
+                           <br>der damals Pfarrer zu Einsideln war, verschafte ihm einen
+                           <br>zufluchtsort bei dem Pfarrer Schnepp auf der Insel Ufnaw.
+                           <br>14 Tage nach seiner ankunft, d: 30 August 1523 /: heute also
+                           <br>seine sterbetag:/ erlag er im 36" Jare seines Lebens dem über=
+                           <br>masse seiner Leiden. Man fand bei ihm nichts als, eine
+                           <br>schreibfeder, einige Briefe, eine ausgabe seiner kleinen
+                           <br>schriften, mit selbst geschriebenen Noten am rande, die
+                           <br>in der stadtbibliotheke z. zurch aufbewaret werden.</p>
+                        
+                        <p>
+                           <br>11
+                           <br>Kein Teutscher solte da vorbei reisen, ohne auf dem Grabe dieses
+                           <br>edlen Jünglings, ihme und dem gesunkenen Vaterlande eine
+                           <br>fromme Thräne zu weihen. Göthe hat ihm in seinen
+                           <br>schriften ein Denkmal errichtet – auch Herder und Wieland.
+                           <br>Schubart, Meiners und Fuessly, haben sein Leben beschrieben,
+                           <br>keine Inschrift zeigt den ort seines Begräbnisses, nur ein
+                           <br>einfacher Stein dekt die Asche des grosen Mannes – und
+                           <br>das undankbare Vaterland, hat sein vergessen: aber in den
+                           <br>Herzen der Wenigen, die noch schmerzlich fühlen das sie teutsche
+                           <br>sind, ist sein Andenken unvergänglich.
+                           <br>Ich meine, das wären Anläße und Gelegenheiten genug,
+                           <br>um deine Jugend ein Par tage zu beschäftigen, wenn
+                           <br>du aber nicht unter einem fremden Namen reisest so</p>
+                        
+                        <p>
+                           <br>42.
+                           <br>Wird es dich in Zürich und Einsiedeln viel kosten? Auch
+                           <br>kann ich nicht dazu raten, daß F. Carl mitreise, seine
+                           <br>unbegränzte Neugierde, seine Geschwäzigkeit und seine Sucht
+                           <br>hier und besonders bei den Bedienten Alles wieder zu erzälen,
+                           <br>könnte alles verderben, noch weniger könnte ich dazu raten
+                           <br>den Hensel mitzunehmen, den du, wie ich sehe gar
+                           <br>nicht kennest. Er war mit Koller in Knutwil, und wer weiß
+                           <br>wo noch, er ist intrigant und noch mehr medisant.
+                           <br>Auch halte ich es für sehr notwendig Rosinen zu avertiren,
+                           <br>daß der Name Herrmann nie ausgesprochen werde; denn das
+                           <br>könnte hier wieder gesagt werden, wo man warscheinlich
+                           <br>mehr weiß, als du ahndest.
+                           <br>Ich meine, du solltest eines Nachmittags nach Constanz – dort</p>
+                        
+                        <p>
+                           <br>übernachten, den andern Tag früh aufbrechen, und über Frauen =
+                           <br>feld, Winterthur, Zürch, Wolishofen, Kilchberg, Horgen, Weden =
+                           <br>schwil, Richtenschwil, nach Einsiedeln. Wenn du bis Zürch
+                           <br>Postpferde antrifst, so ist es möglich den Weg in einem Tag
+                           <br>zu machen, wo nicht, so mußt du in Zürch übernachten.
+                           <br>Rosinen mußt du in den Gasthof zum Ochsen nach Ein =
+                           <br>siedlen bestellen, und deinen Leuten verbieten zu sagen
+                           <br>wer du bist. Rosine wird über Zug und Schwiz ihren Weg nehmen
+                           <br>müßen. Rechne aber auch ein wenig mit dir selbst eh du die
+                           <br>Reise unternimmst, du mußt Rosinen die Reise bezalen,
+                           <br>du mußt ihr das Kost geld auf das folgende Jar voraus
+                           <br>geben, und deine Reise kosten auch in Anschlag bringen,
+                           <br>mache also daß du nicht in Verlegen heit geratest.
+                           <br>Rechnen muß man liebe Selma! im mer ein wenig in solchen
+                           <br>Fällen, sonst könen sich Umstände ereignen, in denen man</p>
+                        
+                        <p>
+                           <br>14.
+                           <br>gezwungen ist sein Geheimniß zu entdeken - Wegen d. Carl
+                           <br>will ich dir noch Etwas sagen, das Schuljar ist nun zu Ende
+                           <br>es ist gebräuchlich am ende jedes Jares eine Prüfung zu
+                           <br>halten, um zu sehen was denn die Kinder gelernt haben,
+                           <br>befiel ihm während deiner Abwesenheit sich auf eine solche
+                           <br>Prüfung zu bereiten, die bei deiner Zurükkunft statt
+                           <br>haben solle - der Abée kann das nicht anders als billig;
+                           <br>denn es muß ja ihm auch daran ligen, zu zeigen daß Er
+                           <br>dieses Jar hindurch einen Teil seines Versprechens erfüllt hat.
+                           <br>Du kannst ihm dann hintendrein noch immer ein Ver=
+                           <br>gnügen machen, aber es ist billig daß man den Kindern
+                           <br>jede Belonung erst verdienen lasse.
+                           <br>Nachmittags.
+                           <br>Was soll ich dir v. deiner Schale sagen, angebethete Colma!
+                           <br>die vorige war mir unendlich theuer denn deine Lippen hatten</p>
+                        
+                        <p>
+                           <br>15
+                           <br>Sie oft, und zu einer Zeit berührt, wo es auch den meinigen
+                           <br>erlaubt war Sie zu berühren: allein diese Schale hat deinen
+                           <br>Busen, hat die Hülle des besten, des edelsten Herzens bedekt,
+                           <br>das je in einer Weiber Brust schlug. Da diese Schale deinen
+                           <br>Busen, die Malstätt meiner küsse umhüllte, wiederhallten
+                           <br>tausend ungeduldige sehnsuchts volle Schläge in ihrer Wölbung
+                           <br>und jeder dieser Schläge, rief mir. O Colmar! urteile nun
+                           <br>ob mir diese Schale theuer und heilig, ob ich über den
+                           <br>Tausch vergnügt bin, und ob ich sie tausend mal an
+                           <br>meine lähzende Lippen, auf mein Sehnendes herz gedrükt,
+                           <br>ob ich gierig jede Stelle aufgesucht, eingesogen, welche Dein
+                           <br>süsser Busen, dein Mund, deine hände berürthaben konnten,
+                           <br>!</p>
+                        
+                        <p>
+                           <br>16.
+                           <br>ω! ερως και αντερως! rief auch ich bei Erblikung der
+                           <br>theuren Züge aus, welche deine libe hand hineingegraben,
+                           <br>und nun hat sie in meiner Weidtasche auf immer die
+                           <br>Stelle ihrer Vorgängerin eingenommen. Dank dir Einzige!
+                           <br>Nun, eh die Post ankömmt, noch einige Worte v. uns meine
+                           <br>Polina! jede Minute d. ungenossen verfliesst ist Verlust,
+                           <br>sagst du – zugegeben meine Theure! aber ist es nicht das eiserne
+                           <br>Gesez des Schiksals, daß jeder Genuss durch Entbehrung muss
+                           <br>erkauft werden, ist es nicht Gesez der weisen grossen Mutter
+                           <br>Natur, daß Genuss und Entbehrung abwechseln müssen, wenn
+                           <br>nicht am Ende Ubersättigung erfolgen soll – sage nicht
+                           <br>auf die Gefar wolltest du es wagen, wir haben es, den
+                           <br>Unsterblichen sei es gedankt, nie erfaren; denn von
+                           <br>diser Krankheit soll keine Genesung sein, aber wir</p>
+                        
+                        <p>
+                           <br>17.
+                           <br>dürfen und müssen, den Erfarungen aller Zeiten und
+                           <br>Menschen hierinn glauben, und mußt du nicht selbst
+                           <br>gestehn das, das Wiedersehen nach einer Trennung unbe=
+                           <br>schreibliche Reize hat, so wie der Erwerb eines gutes
+                           <br>durch grose und schmerzliche Opfer. Das Verhältniß
+                           <br>v. Kraft und Wiederstand bestimmet die Höhe des Genusses,
+                           <br>und glaube mir daß dem Herkules die Schweistropfen süsser
+                           <br>v. der Stirne rannen als er den Anthaeus bezwungen hatte,
+                           <br>als der leichte Sieg über die lydische Omphale ihm gewärte.
+                           <br>Auch ich möchte mein ganzes Leben bei dir sein, auch ich
+                           <br>möchte dir unaufhörlich in die himmlisch süssen Augen
+                           <br>sehen: allein ich weiß nicht wohin das am Ende</p>
+                        
+                        <p>
+                           <br>18.
+                           <br>füren würde, vielleicht ins Irrenhaus: aber ich weiß daß
+                           <br>das nicht sein kann, nicht sein könnte wenn ich ganz
+                           <br>frei wäre, und was würdest du v. einem Manne halten der
+                           <br>sein Leben wie ein girrender Tauber in Seufzen hinbrächte,
+                           <br>mein Eiland! du müßtest meiner müde werden.
+                           <br>Du sagst: „Könnte ich hoffen in einigen Jaren, dich v. allem
+                           <br>„was dich jezt v. mir trennt unabhängig zu sehen, ich
+                           <br>„würde deine Gegenwart nun ruhig entbehren.“ Liebe theure
+                           <br>Einzige! wäre das nicht meine Hofnung, was sollte mir
+                           <br>das Leben, hätte nicht jede meiner Handlungen diese Ten=
+                           <br>denz, wozu sollte ich all das leiden, was ich nie wähnte daß
+                           <br>ein Mann leiden könne. Sieh, ich stand einsam und</p>
+                        
+                        <p>
+                           <br>19.
+                           <br>verlassen, wie ein Schifbrüchiger auf seinem Felsen, eh die
+                           <br>gütigen Götter mich deinem Blike entgegen führten, für mich
+                           <br>waren Welt und Menschen tod: aber tief in meiner Brust,
+                           <br>lebte in Iugendkraft das Ideal meines Sehnens, dein Bild
+                           <br>stand da lebendig und wahr, und ich hatte dich erkannt
+                           <br>eh noch ein laut v. deinen Lippen an tu mein Ohr ge=
+                           <br>tönt hatte. du warst mir so bekannt, daß ich gar nicht
+                           <br>ausser Fassung kam als ich dich anredete, ja ich
+                           <br>hätte ewig fortsprechen mögen, um ewig in deine hellen
+                           <br>klaren Augen hinein schauen zu können. Dies Bild
+                           <br>war es, daß mich am Leben erhielt, 35 jare hatte ich ihm
+                           <br>in meinem herzen geopfert, ich hatte wenig hofnung
+                           <br>mehr es irgendwo anders als da zu finden; aber mein</p>
+                        
+                        <p>
+                           <br>20.
+                           <br>Glaube stund unerschütterlich vest, ich wußte daß ich einem
+                           <br>Wesen besserer Art bestimmt wäre, ich wußte daß dies
+                           <br>Wesen hienieden wandeln müßte wie ich, ich hofte und
+                           <br>wartete. Nun habe ich dich, nun bist du mein – und
+                           <br>ob Meere oder Welten dich v. mir trennen; so ob ich dich
+                           <br>morgen oder in einem Monate erst wieder sehe, so ist das
+                           <br>Gefül das mich unauflöslich an dich band eh ich dich sah,
+                           <br>immer dasselbe, und ich muß dir gestehen Colma! ich
+                           <br>nehme Anstand zu entscheiden: welches Bewußtsein meiner
+                           <br>Seele süssern Genuß gibt: das daß du mein bist oder
+                           <br>jenes daß Ich dein bin! – Hold und lieb ist Alles an
+                           <br>dir meine Süsse Colma! aber holder und lieber bist du, ein=
+                           <br>zig Du, und ewig nur du, selbst wen deine Lippen nicht</p>
+                        
+                        <p>
+                           <br>21.
+                           <br>mehr küssen, und die Wellen deines Busens nicht mehr
+                           <br>stürmisch an den meinigen schlagen, bist du mir Alles –
+                           <br>Himmel, Wonne und Seligkeit. O meine Helene! ich bin
+                           <br>es so gewiss daß wir im grauen Hare, uns eben so zärt=
+                           <br>lich noch lieben werden, daß unsre Umarmung wenn
+                           <br>sie auch mit zitternden Armen geschieht, noch eben so
+                           <br>herzlich, treu und warm sein wird als jezt da uns die
+                           <br>Charis noch ein wenig lächelt; ich bin dessen so gewiss,
+                           <br>daß ich eben so daran glaube, als ich vest glaubte daß
+                           <br>du mir einst erscheinen werdest, eh ich ahndete daß Du
+                           <br>es seiest. Du sagst, du thätest Verzicht auf den
+                           <br>„Kuss meiner Lippen, auf den Druk meiner Hand, wenn
+                           <br>„du nur meines Umgangs genössest –„ Könnte denn wol</p>
+                        
+                        <p>
+                           <br>22
+                           <br>eins ohne das andere sein. Erinnerst du dich des ersten Kusses
+                           <br>auf dem Stettener Berg? – ich fühlte ihn kaum als ein
+                           <br>unnennbares Nie empfundenes Feuer in Blizesschnelle durch
+                           <br>alle meine Nerven fuhr – o meine Colma! wer dich einmal ge-
+                           <br>küßt hat muß dich ewig küssen, kann meine Schwesterseele
+                           <br>anders empfinden? – du nennest selbst das Leben des vorigen
+                           <br>Winters eine Marter, und doch lagst du täglich in meinen
+                           <br>Armen: was würde das sein, wenn wir den ganzen Tag bei
+                           <br>einander sein müßten ohne uns zu berühren? denke an die
+                           <br>ersten 3 Wochen in Lausanne, und damal wußte ich noch
+                           <br>nicht, wo der Himmel ist – gewiß Colma ich wäre ver-
+                           <br>gangen, ja vergangen, so sonderbar das auch klingen mag,
+                           <br>in dem Strale deiner Augen, hättest du nicht Mitleid gehabt.</p>
+                        
+                        <p>
+                           <br>23.
+                           <br>Das Beispiel das du v. der Liebenden gabst, die auf der Leiche
+                           <br>ihres Geliebten sich selig priese v. ihm umschwebt zu sein – und
+                           <br>dein Ausspruch: Tod und Trennung sind einerlei – kann ich
+                           <br>nicht trefend finden – ein Solches Weib – oder Du, wenn ich
+                           <br>vor dir hinüber gehen sollte, würde ihre Empfindungen nie
+                           <br>laut werden lassen, und wie die alten Greise in Rom, beim ersten
+                           <br>einfalle der Gallier, stum den Todesstreich erwarten, und
+                           <br>zwischen Trennung und Tod ist der mächtige Unterschied, das
+                           <br>man bei lezteren den Moment des Wiedersehens erwarten muß –
+                           <br>oft viele jare lang erwarten muß, und eine Trenung v. ein par
+                           <br>Monden im Menschlichen leben so oft sich ereignet, daß
+                           <br>wir sie am Ende ertragen wie die Poken und andre übel
+                           <br>gerne – nicht gern? das Schiksal fragt nicht darnach,</p>
+                        
+                        <p>
+                           <br>24.
+                           <br>und ich habe immer gekämpft dem Schiksaal keine Herrschaft über
+                           <br>meinen Geist einzuräumen: du aber giebst dich dem Schmerze,
+                           <br>dem Unglüke hin, du unterliegst ihm eh du es nur recht in
+                           <br>der Nähe betrachtet, eh du nur eine Lanze dagegen aufge=
+                           <br>hoben hast, das meine Colma! ist der einzige Unterschied in
+                           <br>unsern Gesinnungen; aber dieser Unterschied hat eine rein
+                           <br>phisiologische Ursache, er besteht darinn daß du ein Weib
+                           <br>bist und ich ein Mann. keines auch das vollkommenste
+                           <br>Wesen kann sein Geschlecht ausziehen, einige Weiber haben
+                           <br>es versucht, aber sie sind darüber abscheulich geworden.
+                           <br>Du meine fromme sanfte Colma! bist Liebe nichts als
+                           <br>Liebe, und was dieser Liebe nicht anspricht tut deinem Herzen
+                           <br>weh; ich glaube daß mein Busen mehr Liebe fasst als der
+                           <br>v. tausend Männern: aber er fasset auch noch andre Em=
+                           <br>pfindungen, die notwendig zu erhaltung ds männlichen Geistes
+                           <br>sind.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No. 9. D. 29. August 1808.
+                           Man sprach gestern davon, daß Koller mit seiner Frau nächste Woche
+                           zu Dir reisen werde, und man sezte hinzu, daß er seinen Buben
+                           mit nehmen werde. Man war sehr begierig zu wissen daß ob
+                           denn der junge Koller auch im Schloss logieren, und an der
+                           Fürstl: Tafel speisen werde? Ich antwortete, daß ich
+                           nichts wisse, mir aber unmöglich vorstellen könne daß
+                           Koller die Achtung für seine Herrschaft so weit aus den
+                           Augen sezen und seinen Buben, ein Kind v. 12 jaren an
+                           das Hoflager der Fürstin mitbringen werde. Man
+                           bot mir hierauf eine Wette an, daß es dennoch geschehen
+                           werde. Nun, versezte ich, wenn Koller unverschämt genug
+                           ist sich das zu unterstehen; so bin ich auf der andern Seite
+                           überzeugt daß unsre Fürstin die Achtung, die sie sich selbst und
+                           ihrer Geburt schuldig ist zu gut kennt, um H. v. Koller in
+                           diesem Falle nicht wissen zu lassen, daß Ihr Haus kein
+                           Gasthof ist. Man lachte mir hierauf ins Gesicht,</p>
+                        
+                        <p>
+                           2.
+                           und versicherte daß die ganze Sache so gut wie richtig, und
+                           durch meine eigne Schwester arrangirt auch v. der Fürstin
+                           selbst bewilliget seie, und diese also ganz andre Idéen
+                           hierüber hegen müsse als ich. Die Fürstin ist niemanden
+                           v. ihren handlungen Rechenschaft schuldig erwiederte ich, und
+                           am wenigsten mir: allein sie weiß daß sie, gleich allen menschen
+                           die das Schiksal auf eine höhere Stufe gestellt hat, einen richter
+                           scheuen muß der meist nur zu unbarmherzig urteilt, ich meine
+                           die öfentliche Meinung, Sie weiß daß der H. Landgrav es nicht einmahl
+                           gerne sah, daß der Prinz mit meinen Kindern Umgang hatte, und
+                           sie kann daher unmöglich den jungen koller zu sich eingeladen
+                           haben. Man offerirte mir hierauf noch einmahl eine Wette,
+                           und ich nahme Sie dergestalten an, daß ich 2 gegen 1 sezte.
+                           Ich sah wol daß die Absicht dahin gieng mich recht warm
+                           zu machen und mir einige unvorsichtige ausdrüke zu entloken
+                           und daß kann freilich nicht mißlingen wen̄ die Rede von Dir ist.</p>
+                        
+                        <p>
+                           3.
+                           Alles was dahin abzielt dich herab zu sezen, macht mich
+                           rasend und in diesem Zustande, wäre ich fähig jemanden zu
+                           ermorden.
+                           Gestern nachmittags war ich mit dem Praesidenten und
+                           einigen Herrn auf der Hünerjagd, da es den andern zu lange
+                           dauerte, blieben nur Er und ich. Auf einmal fieng Er an:
+                           wann ich dann nach Heiligenberg gehe? – Das kann ich
+                           Ihnen so wenig sagen, antwortete ich, als, wann der Krieg mit
+                           Östreich ausbrechen wird; Sie wissen ja selbst was für eine
+                           Menge v. weitläufigen geschäften mir aufgetragen sind. –
+                           die arbeiten zu dem grosherzoglichen Steuer regulirungs Geschäfte,
+                           die Separirung und Veranschlagung der entbehrlichen und zum
+                           Verkauf auszusezenden Domainen Wälder, die revision
+                           und Beleuchtung des allgemeinen Wirthschafts Planes, für</p>
+                        
+                        <p>
+                           4.
+                           den ganzen hiesigen oberforst, und die verificirung und
+                           einrichtung eines vollständigen Forsturbariums, sind doch wol
+                           gegenstände, die sich nicht in wenigen Wochen abthun lassen,
+                           und da ihre betreibung meistens v. der Communication mit
+                           andern Stellen abhängt; so steht es gar nicht bei mir
+                           diese geschäffte zu beschleunigen, wenn diese stellen
+                           nicht dazu mitwirken wollen. Ich könne ja einen
+                           Teil dieser Geschäffte verschieben, meinte Er, um noch von
+                           der guten Jarszeit zu profitiren. &amp;c. &amp;c.
+                           Das war es also, wozu Er sich nach deinem Auftrage so lange
+                           Bedenkzeit genommen hat, um es auszurichten.
+                           Ich muß dir gestehen Theurste! daß ich sehr wünschte, daß
+                           über die Bestimmung meiner Kinder für das künftige
+                           Schuljar etwas entschieden wäre, eh ich zu dir hinauf komme.</p>
+                        
+                        <p>
+                           5.
+                           Die hiesigen Schulen sind so eminent schlecht, daß ich es für baren
+                           Zeit Verluest ansehe, sie noch länger darinn zu lassen –
+                           ich bin nicht im Stande Sie in ein kostbares Institut zu
+                           thun, muß also suchen Ihnen frey Pläze zu verschaffen.
+                           Könnte vielleicht Fürst Max in Wurzburg Etwas be- be=
+                           wirken? – ich bitte dich mit ihm zu sprechen. Liesse
+                           sich nicht auch vielleicht durch die gute Prinzessin frie=
+                           derich v. Baden Etwas ausrichten. Ich erfare daß der
+                           junge Schreckenstein aus der Pagerie in ein Regiment
+                           trit – die Princessin Anton v. Sachsen hat dir einst
+                           entfernte Hofnungen für einen meiner Söhne gemacht,
+                           wäre dies nicht ein Anlass sich wider zu regen.
+                           Du hast so viele Bekannte, meine Famille hatte einst
+                           in Österreich so viele Verdienste – sollte nicht im There=</p>
+                        
+                        <p>
+                           6.
+                           sianum oder in der Ingenieur Academie ein Plaz zu
+                           erhalten sein? – Der Fürst Primas ist so gefällig
+                           gegen dich – hat er keine Pagerie – so vermute ich doch
+                           daß in seinen Staaten ein Erziehungs Institut sein
+                           wird, worinn er Freipläze zu vergeben hat. Endlich
+                           ist noch die Fürstin Taxis, welche zwar wie ich weiß
+                           lieber Dienste empfängt als andern erzeiget: allein die
+                           Verbindlichkeiten die sie Dir hat, werden wol eine Ausname
+                           Dienstag
+                           bewirken.
+                           Montag den 30t Morgens.
+                           Bey meinen Erwachen legt mir mein Max deinen Brief auf
+                           mein Nachttischchen sagend, die Boten wären diese Nacht
+                           um halb 12 v. Heiligenberg zurükgekommen. Obgleich ich
+                           im Schweiße lag, stund ich doch plözlich auf und
+                           gab mir in meinem Schreibzimmer ein Frühstük, das kein</p>
+                        
+                        <p>
+                           7.
+                           Monarch der Erde mir so köstlich aufzutischen vermögte!
+                           Tausend Dank holde Einzige für deine süssen Worte, in denen
+                           ich meine sanfte Kolma so ganz wieder erkenne, die
+                           Alles zu beantworten würde in diesem Augenblike un=
+                           möglich sein; also zuerst nur das Notwendigste!
+                           Einsiedeln: Ausser den Merkwürdigkeiten des Klosters, giebt es
+                           auch einige andere in der Nachbarschaft. 1. Das schöne Sihltal
+                           und der Ursprung der Sihl, wo das Kloster eine prächtige
+                           Sennerej und Gestütte hat. 2. Eine Excursion nach Schwiz, 4 Stund.
+                           einem der Urkantone, v. dem die ganze Nation den Namen er=
+                           halten hat. Wo das Hedlingerische Medaillen Cabinet, und im
+                           Zeughaus manches alte Siegeszeichen. Eine Stunde davon
+                           zu Steinen, wohnte Werner Stauffacher einer der 3 Männer
+                           im Grütlij, eine Kapelle ist nun an der Stelle seines Hauses.</p>
+                        
+                        <p>
+                           8.
+                           Zu Ibach eine halbe Stunde v. Schwiz ist der mit Bänken besezte
+                           Plaz wo alle Jare die Landsgemeinde gehalten wird, eine Viertel-
+                           stunde v. Schwiz der Liebliche Lowerzer See, eine Stunde lang
+                           mit dem Schlosse Schwanau auf einer Insel, interessant
+                           durch folgende Geschichte: Ein Helfershelfer des Land Vogts
+                           Gesler v. Bruneg, hatte im Jar 1307 ein Mädchen geraubt
+                           und auf das Schloss in der Insel gebracht, die Brüder
+                           forschten den Räuber aufenthalt aus, fuhren bei Nacht
+                           über den See, überfielen denselben in seinem Schlosse
+                           und erschlugen ihn, ab das mädchen soll früher schon
+                           ein Opfer seiner Standhaftigkeit geworden sein, und
+                           erscheint, wie die Eremiten auf der benachbarten Insel
+                           erzälen, alle Jar in ihrer Todes nacht als Geist auf
+                           den mauren der ruine /: den d. Schweizer zerstörten 1308</p>
+                        
+                        <p>
+                           9.
+                           das Schloss:) einen geharnischten Ritter mit dem Schwert
+                           verfolgend, bis er sich in den See stürzet. Du hast mein
+                           Esteno! v. dem Lauwerzer See, und der Insel Schwanau
+                           ein hübsches Gemälde in den Taxischen Zimmern.
+                           V. Schwanau aus sieht man auch ohne Gefar den enormen
+                           Bergsturz, der in dem goldauer Thal vor 2. Jaren statt fand.
+                           3. Ufnau. Da ist des edlen Ulrich v. Hutten Grab, auf einer
+                           kleinen Insel im Zürich see. Dieser edle teutsche Ritter, ein
+                           Zeitgenosse Luthers und Erasmus v. Rotterdam, Zwinglins
+                           und Melanchthons, Freund und Bundgenosse Franzen v. Siking
+                           und Gözen v. Berlichingen, war: Held, und Dichter und
+                           vor allem Verfechter der teutschen Freiheit, und der freien
+                           Teutschheit, mit Schwert und Feder. Er würde zu Rom im</p>
+                        
+                        <p>
+                           10.
+                           Capitol mit einem Lorber gekrönt, seine Schriften sind Muster der
+                           Beredsamkeit und eines reinen Stils. Dieser Edle, denn man
+                           mit eben dem Rechte den lezten teutschen nennen könnte als
+                           Cicero den Cato den lezten Römer nannte, fand, nachdem
+                           seine lezte Stüze mit dem tapfern Franz v. Sikingen gefallen
+                           war, nirgends mehr eine Freistätte. Zwingli der Reformator,
+                           der damals Pfarrer zu Einsideln war, verschafte ihm einen
+                           zufluchtsort bei dem Pfarrer Schnepp auf der Insel Ufnaw.
+                           14 Tage nach seiner ankunft, d: 30 August 1523 /: heute also
+                           seine sterbetag:/ erlag er im 36" Jare seines Lebens dem über=
+                           masse seiner Leiden. Man fand bei ihm nichts als, eine
+                           schreibfeder, einige Briefe, eine ausgabe seiner kleinen
+                           schriften, mit selbst geschriebenen Noten am rande, die
+                           in der stadtbibliotheke z. zurch aufbewaret werden.</p>
+                        
+                        <p>
+                           11
+                           Kein Teutscher solte da vorbei reisen, ohne auf dem Grabe dieses
+                           edlen Jünglings, ihme und dem gesunkenen Vaterlande eine
+                           fromme Thräne zu weihen. Göthe hat ihm in seinen
+                           schriften ein Denkmal errichtet – auch Herder und Wieland.
+                           Schubart, Meiners und Fuessly, haben sein Leben beschrieben,
+                           keine Inschrift zeigt den ort seines Begräbnisses, nur ein
+                           einfacher Stein dekt die Asche des grosen Mannes – und
+                           das undankbare Vaterland, hat sein vergessen: aber in den
+                           Herzen der Wenigen, die noch schmerzlich fühlen das sie teutsche
+                           sind, ist sein Andenken unvergänglich.
+                           Ich meine, das wären Anläße und Gelegenheiten genug,
+                           um deine Jugend ein Par tage zu beschäftigen, wenn
+                           du aber nicht unter einem fremden Namen reisest so</p>
+                        
+                        <p>
+                           42.
+                           Wird es dich in Zürich und Einsiedeln viel kosten? Auch
+                           kann ich nicht dazu raten, daß F. Carl mitreise, seine
+                           unbegränzte Neugierde, seine Geschwäzigkeit und seine Sucht
+                           hier und besonders bei den Bedienten Alles wieder zu erzälen,
+                           könnte alles verderben, noch weniger könnte ich dazu raten
+                           den Hensel mitzunehmen, den du, wie ich sehe gar
+                           nicht kennest. Er war mit Koller in Knutwil, und wer weiß
+                           wo noch, er ist intrigant und noch mehr medisant.
+                           Auch halte ich es für sehr notwendig Rosinen zu avertiren,
+                           daß der Name Herrmann nie ausgesprochen werde; denn das
+                           könnte hier wieder gesagt werden, wo man warscheinlich
+                           mehr weiß, als du ahndest.
+                           Ich meine, du solltest eines Nachmittags nach Constanz – dort</p>
+                        
+                        <p>
+                           übernachten, den andern Tag früh aufbrechen, und über Frauen =
+                           feld, Winterthur, Zürch, Wolishofen, Kilchberg, Horgen, Weden =
+                           schwil, Richtenschwil, nach Einsiedeln. Wenn du bis Zürch
+                           Postpferde antrifst, so ist es möglich den Weg in einem Tag
+                           zu machen, wo nicht, so mußt du in Zürch übernachten.
+                           Rosinen mußt du in den Gasthof zum Ochsen nach Ein =
+                           siedlen bestellen, und deinen Leuten verbieten zu sagen
+                           wer du bist. Rosine wird über Zug und Schwiz ihren Weg nehmen
+                           müßen. Rechne aber auch ein wenig mit dir selbst eh du die
+                           Reise unternimmst, du mußt Rosinen die Reise bezalen,
+                           du mußt ihr das Kost geld auf das folgende Jar voraus
+                           geben, und deine Reise kosten auch in Anschlag bringen,
+                           mache also daß du nicht in Verlegen heit geratest.
+                           Rechnen muß man liebe Selma! im mer ein wenig in solchen
+                           Fällen, sonst könen sich Umstände ereignen, in denen man</p>
+                        
+                        <p>
+                           14.
+                           gezwungen ist sein Geheimniß zu entdeken - Wegen d. Carl
+                           will ich dir noch Etwas sagen, das Schuljar ist nun zu Ende
+                           es ist gebräuchlich am ende jedes Jares eine Prüfung zu
+                           halten, um zu sehen was denn die Kinder gelernt haben,
+                           befiel ihm während deiner Abwesenheit sich auf eine solche
+                           Prüfung zu bereiten, die bei deiner Zurükkunft statt
+                           haben solle - der Abée kann das nicht anders als billig;
+                           denn es muß ja ihm auch daran ligen, zu zeigen daß Er
+                           dieses Jar hindurch einen Teil seines Versprechens erfüllt hat.
+                           Du kannst ihm dann hintendrein noch immer ein Ver=
+                           gnügen machen, aber es ist billig daß man den Kindern
+                           jede Belonung erst verdienen lasse.
+                           Nachmittags.
+                           Was soll ich dir v. deiner Schale sagen, angebethete Colma!
+                           die vorige war mir unendlich theuer denn deine Lippen hatten</p>
+                        
+                        <p>
+                           15
+                           Sie oft, und zu einer Zeit berührt, wo es auch den meinigen
+                           erlaubt war Sie zu berühren: allein diese Schale hat deinen
+                           Busen, hat die Hülle des besten, des edelsten Herzens bedekt,
+                           das je in einer Weiber Brust schlug. Da diese Schale deinen
+                           Busen, die Malstätt meiner küsse umhüllte, wiederhallten
+                           tausend ungeduldige sehnsuchts volle Schläge in ihrer Wölbung
+                           und jeder dieser Schläge, rief mir. O Colmar! urteile nun
+                           ob mir diese Schale theuer und heilig, ob ich über den
+                           Tausch vergnügt bin, und ob ich sie tausend mal an
+                           meine lähzende Lippen, auf mein Sehnendes herz gedrükt,
+                           ob ich gierig jede Stelle aufgesucht, eingesogen, welche Dein
+                           süsser Busen, dein Mund, deine hände berürthaben konnten,
+                           !</p>
+                        
+                        <p>
+                           16.
+                           ω! ερως και αντερως! rief auch ich bei Erblikung der
+                           theuren Züge aus, welche deine libe hand hineingegraben,
+                           und nun hat sie in meiner Weidtasche auf immer die
+                           Stelle ihrer Vorgängerin eingenommen. Dank dir Einzige!
+                           Nun, eh die Post ankömmt, noch einige Worte v. uns meine
+                           Polina! jede Minute d. ungenossen verfliesst ist Verlust,
+                           sagst du – zugegeben meine Theure! aber ist es nicht das eiserne
+                           Gesez des Schiksals, daß jeder Genuss durch Entbehrung muss
+                           erkauft werden, ist es nicht Gesez der weisen grossen Mutter
+                           Natur, daß Genuss und Entbehrung abwechseln müssen, wenn
+                           nicht am Ende Ubersättigung erfolgen soll – sage nicht
+                           auf die Gefar wolltest du es wagen, wir haben es, den
+                           Unsterblichen sei es gedankt, nie erfaren; denn von
+                           diser Krankheit soll keine Genesung sein, aber wir</p>
+                        
+                        <p>
+                           17.
+                           dürfen und müssen, den Erfarungen aller Zeiten und
+                           Menschen hierinn glauben, und mußt du nicht selbst
+                           gestehn das, das Wiedersehen nach einer Trennung unbe=
+                           schreibliche Reize hat, so wie der Erwerb eines gutes
+                           durch grose und schmerzliche Opfer. Das Verhältniß
+                           v. Kraft und Wiederstand bestimmet die Höhe des Genusses,
+                           und glaube mir daß dem Herkules die Schweistropfen süsser
+                           v. der Stirne rannen als er den Anthaeus bezwungen hatte,
+                           als der leichte Sieg über die lydische Omphale ihm gewärte.
+                           Auch ich möchte mein ganzes Leben bei dir sein, auch ich
+                           möchte dir unaufhörlich in die himmlisch süssen Augen
+                           sehen: allein ich weiß nicht wohin das am Ende</p>
+                        
+                        <p>
+                           18.
+                           füren würde, vielleicht ins Irrenhaus: aber ich weiß daß
+                           das nicht sein kann, nicht sein könnte wenn ich ganz
+                           frei wäre, und was würdest du v. einem Manne halten der
+                           sein Leben wie ein girrender Tauber in Seufzen hinbrächte,
+                           mein Eiland! du müßtest meiner müde werden.
+                           Du sagst: „Könnte ich hoffen in einigen Jaren, dich v. allem
+                           „was dich jezt v. mir trennt unabhängig zu sehen, ich
+                           „würde deine Gegenwart nun ruhig entbehren.“ Liebe theure
+                           Einzige! wäre das nicht meine Hofnung, was sollte mir
+                           das Leben, hätte nicht jede meiner Handlungen diese Ten=
+                           denz, wozu sollte ich all das leiden, was ich nie wähnte daß
+                           ein Mann leiden könne. Sieh, ich stand einsam und</p>
+                        
+                        <p>
+                           19.
+                           verlassen, wie ein Schifbrüchiger auf seinem Felsen, eh die
+                           gütigen Götter mich deinem Blike entgegen führten, für mich
+                           waren Welt und Menschen tod: aber tief in meiner Brust,
+                           lebte in Iugendkraft das Ideal meines Sehnens, dein Bild
+                           stand da lebendig und wahr, und ich hatte dich erkannt
+                           eh noch ein laut v. deinen Lippen an tu mein Ohr ge=
+                           tönt hatte. du warst mir so bekannt, daß ich gar nicht
+                           ausser Fassung kam als ich dich anredete, ja ich
+                           hätte ewig fortsprechen mögen, um ewig in deine hellen
+                           klaren Augen hinein schauen zu können. Dies Bild
+                           war es, daß mich am Leben erhielt, 35 jare hatte ich ihm
+                           in meinem herzen geopfert, ich hatte wenig hofnung
+                           mehr es irgendwo anders als da zu finden; aber mein</p>
+                        
+                        <p>
+                           20.
+                           Glaube stund unerschütterlich vest, ich wußte daß ich einem
+                           Wesen besserer Art bestimmt wäre, ich wußte daß dies
+                           Wesen hienieden wandeln müßte wie ich, ich hofte und
+                           wartete. Nun habe ich dich, nun bist du mein – und
+                           ob Meere oder Welten dich v. mir trennen; so ob ich dich
+                           morgen oder in einem Monate erst wieder sehe, so ist das
+                           Gefül das mich unauflöslich an dich band eh ich dich sah,
+                           immer dasselbe, und ich muß dir gestehen Colma! ich
+                           nehme Anstand zu entscheiden: welches Bewußtsein meiner
+                           Seele süssern Genuß gibt: das daß du mein bist oder
+                           jenes daß Ich dein bin! – Hold und lieb ist Alles an
+                           dir meine Süsse Colma! aber holder und lieber bist du, ein=
+                           zig Du, und ewig nur du, selbst wen deine Lippen nicht</p>
+                        
+                        <p>
+                           21.
+                           mehr küssen, und die Wellen deines Busens nicht mehr
+                           stürmisch an den meinigen schlagen, bist du mir Alles –
+                           Himmel, Wonne und Seligkeit. O meine Helene! ich bin
+                           es so gewiss daß wir im grauen Hare, uns eben so zärt=
+                           lich noch lieben werden, daß unsre Umarmung wenn
+                           sie auch mit zitternden Armen geschieht, noch eben so
+                           herzlich, treu und warm sein wird als jezt da uns die
+                           Charis noch ein wenig lächelt; ich bin dessen so gewiss,
+                           daß ich eben so daran glaube, als ich vest glaubte daß
+                           du mir einst erscheinen werdest, eh ich ahndete daß Du
+                           es seiest. Du sagst, du thätest Verzicht auf den
+                           „Kuss meiner Lippen, auf den Druk meiner Hand, wenn
+                           „du nur meines Umgangs genössest –„ Könnte denn wol</p>
+                        
+                        <p>
+                           22
+                           eins ohne das andere sein. Erinnerst du dich des ersten Kusses
+                           auf dem Stettener Berg? – ich fühlte ihn kaum als ein
+                           unnennbares Nie empfundenes Feuer in Blizesschnelle durch
+                           alle meine Nerven fuhr – o meine Colma! wer dich einmal ge-
+                           küßt hat muß dich ewig küssen, kann meine Schwesterseele
+                           anders empfinden? – du nennest selbst das Leben des vorigen
+                           Winters eine Marter, und doch lagst du täglich in meinen
+                           Armen: was würde das sein, wenn wir den ganzen Tag bei
+                           einander sein müßten ohne uns zu berühren? denke an die
+                           ersten 3 Wochen in Lausanne, und damal wußte ich noch
+                           nicht, wo der Himmel ist – gewiß Colma ich wäre ver-
+                           gangen, ja vergangen, so sonderbar das auch klingen mag,
+                           in dem Strale deiner Augen, hättest du nicht Mitleid gehabt.</p>
+                        
+                        <p>
+                           23.
+                           Das Beispiel das du v. der Liebenden gabst, die auf der Leiche
+                           ihres Geliebten sich selig priese v. ihm umschwebt zu sein – und
+                           dein Ausspruch: Tod und Trennung sind einerlei – kann ich
+                           nicht trefend finden – ein Solches Weib – oder Du, wenn ich
+                           vor dir hinüber gehen sollte, würde ihre Empfindungen nie
+                           laut werden lassen, und wie die alten Greise in Rom, beim ersten
+                           einfalle der Gallier, stum den Todesstreich erwarten, und
+                           zwischen Trennung und Tod ist der mächtige Unterschied, das
+                           man bei lezteren den Moment des Wiedersehens erwarten muß –
+                           oft viele jare lang erwarten muß, und eine Trenung v. ein par
+                           Monden im Menschlichen leben so oft sich ereignet, daß
+                           wir sie am Ende ertragen wie die Poken und andre übel
+                           gerne – nicht gern? das Schiksal fragt nicht darnach,</p>
+                        
+                        <p>
+                           24.
+                           und ich habe immer gekämpft dem Schiksaal keine Herrschaft über
+                           meinen Geist einzuräumen: du aber giebst dich dem Schmerze,
+                           dem Unglüke hin, du unterliegst ihm eh du es nur recht in
+                           der Nähe betrachtet, eh du nur eine Lanze dagegen aufge=
+                           hoben hast, das meine Colma! ist der einzige Unterschied in
+                           unsern Gesinnungen; aber dieser Unterschied hat eine rein
+                           phisiologische Ursache, er besteht darinn daß du ein Weib
+                           bist und ich ein Mann. keines auch das vollkommenste
+                           Wesen kann sein Geschlecht ausziehen, einige Weiber haben
+                           es versucht, aber sie sind darüber abscheulich geworden.
+                           Du meine fromme sanfte Colma! bist Liebe nichts als
+                           Liebe, und was dieser Liebe nicht anspricht tut deinem Herzen
+                           weh; ich glaube daß mein Busen mehr Liebe fasst als der
+                           v. tausend Männern: aber er fasset auch noch andre Em=
+                           pfindungen, die notwendig zu erhaltung ds männlichen Geistes
+                           sind.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

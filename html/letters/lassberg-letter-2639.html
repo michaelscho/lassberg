@@ -1,0 +1,448 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Christoph Friedrich von Stälin (16.11.1846).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.fol.866,XXX</p>
+                        <p><strong>Registernummer (Laßberg): </strong>189</p>
+                        <p><strong>Registernummer (Harris): </strong>1307</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>189. Auf der alten Meersburg am 16 Wintermonats.
+                           <br>1846. 3
+                           <br>Wolgeborener Herr!
+                           <br>Lieber Herr!
+                           <br>Mit grosser freude erhielt ich disen morgen das Schreiben
+                           <br>vom 13. dises, samt den aushängebogen 39 &amp; 40. gewiß konnte
+                           <br>in diser zeit mich nichts so ser erfreuen, als die fortsezzung
+                           <br>Irer Wirtemberg. Geschichte! dies iar war ein hartes iar für
+                           <br>mich! die lezten 3 freunde und gefärten meiner froelichen
+                           <br>iugend, starben mir in wenigen monaten nach einander dahin:
+                           <br>den beschluß machte ende Septembers meine geliebte Schwester
+                           <br>Waldburg, unter 9 kindern, die meine mutter geboren hatte,
+                           <br>mir das liebste. durch Herren von Pfaffenhofen erhielt ich
+                           <br>lezten herbst zu Heiligenberg einen aus Ostende gesendeten
+                           <br>gruß von Inen: der tat mir ser wol! aber über den fortgang
+                           <br>Ires Werkes erfur ich nichts und gerade dies lag mir enge
+                           <br>am herzen. Nun berichten Sie mich, daß nur noch wenige
+                           <br>wochen seinem erscheinen entgegenstehen und so ist nun auch
+                           <br>diser, einer meiner senlichsten wünsche erfüllt! gott und
+                           <br>Inen sei dank! Nun aber will ich zu Irer anfrag kommen.</p>
+                        
+                        <p>
+                           <br>ad. I. über das Citat aus meines seligen freundes v. Arx
+                           <br>gesch. v. S. Gallen. betrfd. die Schenkung d. Markgraven
+                           <br>Hermann v. Baden, de anno. 1232. bietet der Cod. trad.
+                           <br>S. Gall. keine auskunft; allein, ich zweifle nicht, daß die
+                           <br>urkunde sich im S. Gall. archive sich befinde; wie hätte v. Arx
+                           <br>sie sonst anfüren können? aber, wenn ich auch heute noch nach
+                           <br>S. Gallen schreibe; so bleibt mir doch keine hofnung Inen
+                           <br>binnen dem gegebenen termin von 7. tagen eine abschrift der=
+                           <br>selben liefern zu können. ist die urkunde dort, so sollen
+                           <br>Sie dieselbe haben; sie wird aber blos zu einem nachtrage
+                           <br>ad pedem operis taugen können.
+                           <br>ad. II. Zu einer untersuchung der Waldburgischen genealogie,
+                           <br>bin ich in disem augenblike gar nicht vorbereitet
+                           <br>folgendes wage ich raptim niderzuschreiben.
+                           <br>pag. 612. Herrengeschlechter. daß. Sie die v. Tann und Waldburg
+                           <br>zu ursprünglichen Ministeriales Imperii machen, scheint mir nicht
+                           <br>hinreichend begründet, nicht einmal vermutlich, da der Welf in
+                           <br>der bestätigungsurkunde, über d. stiftung des klosters Ittingen im
+                           <br>Thurgau (: 1151.) den Fridericus de Walpurch, samt denen von
+                           <br>Ravensburg und Smaluneke, unter die personas familiae suae zaelet,
+                           <br>die doch darum noch keine Ministeriales Imperii waren: als der
+                           <br>Welf sein besiztum an kais. Friederich I. verkaufte, gieng auch die</p>
+                        
+                        <p>
+                           <br>3a 5.
+                           <br>einen zweig des Waldburg. hauses kund, der die abgestorbenen
+                           <br>graven von Rordorf, besizzer der herrschaft Messkirch, beerbte,
+                           <br>one deshalb, wie d. graven von Urach beim antritte des Zäringischen
+                           <br>erbes getan, sein wappen zu verändern. wie dann dise besizzung
+                           <br>an die freiherren v. Zymbern (: bei Rotweil gelangt, erzält die im
+                           <br>f. Fürstenberg. Archiv z. Donauesching befindl. Zymbernsche chronik.
+                           <br>pag: 116. ich neme keinen anstand die hier erwänten 2 schenken
+                           <br>von W. Z. mit denen pag. 615. Note 3. angefürten für identisch zu
+                           <br>halten, namen, zeit und ort, treffen vollkommen zu.
+                           <br>pag. 617. im Regestum II. weiss ich die iarzal 1181. mit dem K.
+                           <br>Friederich II. nicht zu reimen, ist wol ein übersehener drukfeler.
+                           <br>pag. 619. Regest. 1160. aus den von Arx: Collectaneen, besizze ich eine
+                           <br>alte abschrift diser St. Gallischen Urkunde /: rubricirt: Cista Irtingen
+                           <br>No. 5 :/ welche zwar Welfs Sigel; aber weder locum, noch annum hat,
+                           <br>Siehe meine bemerkung ad pag. 613. et notam 2.
+                           <br>pag. 622. ad Regestum 1222. febr: 23. Wenn die Staufischen Löwen
+                           <br>in disem Sigel schon vorkommen, da sie gewiß noch
+                           <br>unter Kais. Friederich II, noch rot in gelb gefürt wurden, wie und
+                           <br>wann entstand denn ire umwandlung in Schwarz?
+                           <br>pag. 623. ao. 1224. scheint mir d. anfürung der urkunde nicht
+                           <br>deutlich und umständlich genug.
+                           <br>pag. 624. Regest. 1225. mir daeucht, die ungedrukte urkunden
+                           <br>haetten sollen nach irem fundorte angegeben werden.
+                           <br>pag. 625. die citation: Schoefl. A. d. 2. ist mir nicht klar
+                           <br>pag. 638. Regest. 1263. May. „ ihre Mühle zu Hozwil „ giebt es wirklich
+                           <br>in Schwaben einen ort dises namens?
+                           <br>3</p>
+                        
+                        <p>
+                           <br>pag: 639. Rgst. 1265. April. 8. muß wol, statt Sorech, Soreth stehen?
+                           <br>eben so im nächstfolgenden Regestum.
+                           <br>Ich sende die beiden Correcturbogen: 39 &amp; 40. weil Sie es so verlangen
+                           <br>nicht zurük. Welch einen diplomat. reichtum haben Sie für die
+                           <br>familiengeschichte der Waldburge gesammelt.
+                           <br>beiligend noch eine note über die Zäringer. schon vor 40 iaren war
+                           <br>mir der Schopflinische Loewe als Zarengerwappenbild, mer als
+                           <br>verdächtig. warum hätte der graw E. von Urach, beim antritte
+                           <br>des Zaring: erbes sein Wappen geändert? warum trugen die
+                           <br>münzen von Zürich und Freiburgi B. adlerkoepfe? denn den
+                           <br>namen Rappen /: Raben :/ bekamen sie doch nur von dem Plebs.
+                           <br>als unser Land Badisch werde, verunstalteten die Karlsruher
+                           <br>diplomatiker, iurantes in verba magistri Schoeflini, das Badische
+                           <br>Wappen durch eine unheraldische anfügung des sogenannten
+                           <br>Zaringischen Loewen! 1812 stiftete Großherzog Karl Ludwig,
+                           <br>den orden vom Zaringischen Loewen! was wird nun geschehen?
+                           <br>ich habe dem Großherzog bei seinem lezten hiersein /: 29 7br.
+                           <br>l. J :/ die original urkunde von 1187. gezeigt, die unwidersprechl:
+                           <br>beweiset, daß das Zaringische wappen einen adler vorstellte.
+                           <br>ich dachte, es möchte Inen angenem sein ein, zwar nicht ser
+                           <br>vortreffliches, facsimile diser urkunde zu sehen, bitte aber, es
+                           <br>mir wieder zurükzusenden, indem ich nur dis einzige exemplar
+                           <br>besizze. zugleich lege ich eine abschrift Achalmischen Wappens
+                           <br>aus dem aeltesten meiner wappenbücher /: 1438 :/ bei, die mir älter
+                           <br>als das kenotaphium in der kirche zu Mezingen zu sein scheint.
+                           <br>Explicit am 20 Wintermonats. 1846.</p>
+                        
+                        <p>
+                           <br>mannschaft derselben an letztern über, und nur von da an konnten die
+                           <br>Waldburge Ministeriales Imperii werden. mit dem übrigen
+                           <br>inhalte diser blatseite bin ich einverstanden.
+                           <br>pag. 613. die vermutung: daß dise geschlechter dem Stande der freien
+                           <br>Herren angehört haben konnten, ist durch nichts unterstüzt.
+                           <br>lassen Sie uns aufrichtig sein! d. Waldburge gehörten von ieher
+                           <br>zum dienstadel: von einem hohen herren, dem Welf giengen sie
+                           <br>zu einem höheren dem Friederich von Staufen über und erst von
+                           <br>da an hoben sie sich zu vornemeren würden.
+                           <br>ibidem. Note. 2. " Die erste nennung eines unbestrittenen Gliedes &amp;c. &amp;c. "
+                           <br>die bestätigungs bulle Papst Eugens III. der stiftung des
+                           <br>Klosters Islingen, im archive z. St. Gallen, hat das datum:
+                           <br>" datum Signie. VI. cal. Februarii. Incarnat: dom: 1151. "
+                           <br>die bestätigungs urkunde Welfs ermangelt zwar /: Sie liegt auch
+                           <br>im St. Galler Archive :/ des locus &amp; annus; muß aber doch
+                           <br>folgerecht der geistlichen vorangegangen und dahero die
+                           <br>erste nennung eines unbestrittenen gliedes der Waldburg. familie
+                           <br>spaetestens ins iar 1150. zu sezzen sein.
+                           <br>pag. 614. über Conrad v. Winterstetten waere ein ganzes buch
+                           <br>zu schreiben. der cod. trad. Weissenau: giebt aber ein früheres
+                           <br>datum, als das hier angefürte, von der aufbewarung der
+                           <br>Reichskleinodien auf der Waldburg an. 2 moenche von
+                           <br>Weissenau mussten tag und nacht bei den denselben beiliegenden
+                           <br>heiligtümern beten und bekamen dafür die von Heinrich VI.
+                           <br>[p 170. Heinrich VII.
+                           <br>2</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>dem besagten kloster verliehenen pfarrei zu Bregenz.
+                           <br>pag. 615. Note 2. Heinricus de Taneg /: Tanneck :/ war
+                           <br>aus einem Thurgauer geschlechte.
+                           <br>Ibidem, Note 3. ich meines ortes neme nicht den mindesten
+                           <br>anstand, den Minnesänger Ulrich für den bruder des
+                           <br>Schenken Conrad v. W. zu halten. „one erwänung des
+                           <br>Schenkenamtes“ kommt er in der urkunde von 1239.
+                           <br>vor“ sagen Sie; aber in seinen liedern /: Beneke's beiträge :/
+                           <br>nennt er sich ia ausdruklich den Schenken.
+                           <br>Der schwarze Wolfsangel im goldenen felde ist im, mit
+                           <br>unrecht sogenannten Manessischen, Codex. bibl. Paris. Nro
+                           <br>7266. dem Schenken Ulr. v. Winterstetten gegeben. in
+                           <br>meinem pergament codex: Pappenheims Chronik der
+                           <br>Truchsaessen v. W. mit gemälden von Hans Burgmaier,
+                           <br>hat dies Wappen zur helmzierde einen fichtenbaum mit
+                           <br>7. goldenen zapfen.
+                           <br>pag. 116. Note 1. Nicht Conradin sagt Papenheim; son-
+                           <br>dern König Alphons v. Castilien habe dem Truchsaessen
+                           <br>Heinrich v. Waldburg, der im Conradins Ring und
+                           <br>Handschuhe überbrachte das Hohenstaufische wappen
+                           <br>zu füren erlaubt; allein, ich finde, an einer urkunde des
+                           <br>klosters Wald /: bei Pfulendorf :/, datum Dietfurt /: an der Donau :/
+                           <br>1253. daß Bertold, der Truchsesse von Rordorf, schon dies
+                           <br>wappen in seinem sigel fürte, da Conradin als einiäriges kind,
+                           <br>noch in der wiege lag. dise urkunde giebt uns zugleich</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           189. Auf der alten Meersburg am 16 Wintermonats.
+                           1846. 3
+                           Wolgeborener Herr!
+                           Lieber Herr!
+                           Mit grosser freude erhielt ich disen morgen das Schreiben
+                           vom 13. dises, samt den aushängebogen 39 &amp; 40. gewiß konnte
+                           in diser zeit mich nichts so ser erfreuen, als die fortsezzung
+                           Irer Wirtemberg. Geschichte! dies iar war ein hartes iar für
+                           mich! die lezten 3 freunde und gefärten meiner froelichen
+                           iugend, starben mir in wenigen monaten nach einander dahin:
+                           den beschluß machte ende Septembers meine geliebte Schwester
+                           Waldburg, unter 9 kindern, die meine mutter geboren hatte,
+                           mir das liebste. durch Herren von Pfaffenhofen erhielt ich
+                           lezten herbst zu Heiligenberg einen aus Ostende gesendeten
+                           gruß von Inen: der tat mir ser wol! aber über den fortgang
+                           Ires Werkes erfur ich nichts und gerade dies lag mir enge
+                           am herzen. Nun berichten Sie mich, daß nur noch wenige
+                           wochen seinem erscheinen entgegenstehen und so ist nun auch
+                           diser, einer meiner senlichsten wünsche erfüllt! gott und
+                           Inen sei dank! Nun aber will ich zu Irer anfrag kommen.</p>
+                        
+                        <p>
+                           ad. I. über das Citat aus meines seligen freundes v. Arx
+                           gesch. v. S. Gallen. betrfd. die Schenkung d. Markgraven
+                           Hermann v. Baden, de anno. 1232. bietet der Cod. trad.
+                           S. Gall. keine auskunft; allein, ich zweifle nicht, daß die
+                           urkunde sich im S. Gall. archive sich befinde; wie hätte v. Arx
+                           sie sonst anfüren können? aber, wenn ich auch heute noch nach
+                           S. Gallen schreibe; so bleibt mir doch keine hofnung Inen
+                           binnen dem gegebenen termin von 7. tagen eine abschrift der=
+                           selben liefern zu können. ist die urkunde dort, so sollen
+                           Sie dieselbe haben; sie wird aber blos zu einem nachtrage
+                           ad pedem operis taugen können.
+                           ad. II. Zu einer untersuchung der Waldburgischen genealogie,
+                           bin ich in disem augenblike gar nicht vorbereitet
+                           folgendes wage ich raptim niderzuschreiben.
+                           pag. 612. Herrengeschlechter. daß. Sie die v. Tann und Waldburg
+                           zu ursprünglichen Ministeriales Imperii machen, scheint mir nicht
+                           hinreichend begründet, nicht einmal vermutlich, da der Welf in
+                           der bestätigungsurkunde, über d. stiftung des klosters Ittingen im
+                           Thurgau (: 1151.) den Fridericus de Walpurch, samt denen von
+                           Ravensburg und Smaluneke, unter die personas familiae suae zaelet,
+                           die doch darum noch keine Ministeriales Imperii waren: als der
+                           Welf sein besiztum an kais. Friederich I. verkaufte, gieng auch die</p>
+                        
+                        <p>
+                           3a 5.
+                           einen zweig des Waldburg. hauses kund, der die abgestorbenen
+                           graven von Rordorf, besizzer der herrschaft Messkirch, beerbte,
+                           one deshalb, wie d. graven von Urach beim antritte des Zäringischen
+                           erbes getan, sein wappen zu verändern. wie dann dise besizzung
+                           an die freiherren v. Zymbern (: bei Rotweil gelangt, erzält die im
+                           f. Fürstenberg. Archiv z. Donauesching befindl. Zymbernsche chronik.
+                           pag: 116. ich neme keinen anstand die hier erwänten 2 schenken
+                           von W. Z. mit denen pag. 615. Note 3. angefürten für identisch zu
+                           halten, namen, zeit und ort, treffen vollkommen zu.
+                           pag. 617. im Regestum II. weiss ich die iarzal 1181. mit dem K.
+                           Friederich II. nicht zu reimen, ist wol ein übersehener drukfeler.
+                           pag. 619. Regest. 1160. aus den von Arx: Collectaneen, besizze ich eine
+                           alte abschrift diser St. Gallischen Urkunde /: rubricirt: Cista Irtingen
+                           No. 5 :/ welche zwar Welfs Sigel; aber weder locum, noch annum hat,
+                           Siehe meine bemerkung ad pag. 613. et notam 2.
+                           pag. 622. ad Regestum 1222. febr: 23. Wenn die Staufischen Löwen
+                           in disem Sigel schon vorkommen, da sie gewiß noch
+                           unter Kais. Friederich II, noch rot in gelb gefürt wurden, wie und
+                           wann entstand denn ire umwandlung in Schwarz?
+                           pag. 623. ao. 1224. scheint mir d. anfürung der urkunde nicht
+                           deutlich und umständlich genug.
+                           pag. 624. Regest. 1225. mir daeucht, die ungedrukte urkunden
+                           haetten sollen nach irem fundorte angegeben werden.
+                           pag. 625. die citation: Schoefl. A. d. 2. ist mir nicht klar
+                           pag. 638. Regest. 1263. May. „ ihre Mühle zu Hozwil „ giebt es wirklich
+                           in Schwaben einen ort dises namens?
+                           3</p>
+                        
+                        <p>
+                           pag: 639. Rgst. 1265. April. 8. muß wol, statt Sorech, Soreth stehen?
+                           eben so im nächstfolgenden Regestum.
+                           Ich sende die beiden Correcturbogen: 39 &amp; 40. weil Sie es so verlangen
+                           nicht zurük. Welch einen diplomat. reichtum haben Sie für die
+                           familiengeschichte der Waldburge gesammelt.
+                           beiligend noch eine note über die Zäringer. schon vor 40 iaren war
+                           mir der Schopflinische Loewe als Zarengerwappenbild, mer als
+                           verdächtig. warum hätte der graw E. von Urach, beim antritte
+                           des Zaring: erbes sein Wappen geändert? warum trugen die
+                           münzen von Zürich und Freiburgi B. adlerkoepfe? denn den
+                           namen Rappen /: Raben :/ bekamen sie doch nur von dem Plebs.
+                           als unser Land Badisch werde, verunstalteten die Karlsruher
+                           diplomatiker, iurantes in verba magistri Schoeflini, das Badische
+                           Wappen durch eine unheraldische anfügung des sogenannten
+                           Zaringischen Loewen! 1812 stiftete Großherzog Karl Ludwig,
+                           den orden vom Zaringischen Loewen! was wird nun geschehen?
+                           ich habe dem Großherzog bei seinem lezten hiersein /: 29 7br.
+                           l. J :/ die original urkunde von 1187. gezeigt, die unwidersprechl:
+                           beweiset, daß das Zaringische wappen einen adler vorstellte.
+                           ich dachte, es möchte Inen angenem sein ein, zwar nicht ser
+                           vortreffliches, facsimile diser urkunde zu sehen, bitte aber, es
+                           mir wieder zurükzusenden, indem ich nur dis einzige exemplar
+                           besizze. zugleich lege ich eine abschrift Achalmischen Wappens
+                           aus dem aeltesten meiner wappenbücher /: 1438 :/ bei, die mir älter
+                           als das kenotaphium in der kirche zu Mezingen zu sein scheint.
+                           Explicit am 20 Wintermonats. 1846.</p>
+                        
+                        <p>
+                           mannschaft derselben an letztern über, und nur von da an konnten die
+                           Waldburge Ministeriales Imperii werden. mit dem übrigen
+                           inhalte diser blatseite bin ich einverstanden.
+                           pag. 613. die vermutung: daß dise geschlechter dem Stande der freien
+                           Herren angehört haben konnten, ist durch nichts unterstüzt.
+                           lassen Sie uns aufrichtig sein! d. Waldburge gehörten von ieher
+                           zum dienstadel: von einem hohen herren, dem Welf giengen sie
+                           zu einem höheren dem Friederich von Staufen über und erst von
+                           da an hoben sie sich zu vornemeren würden.
+                           ibidem. Note. 2. " Die erste nennung eines unbestrittenen Gliedes &amp;c. &amp;c. "
+                           die bestätigungs bulle Papst Eugens III. der stiftung des
+                           Klosters Islingen, im archive z. St. Gallen, hat das datum:
+                           " datum Signie. VI. cal. Februarii. Incarnat: dom: 1151. "
+                           die bestätigungs urkunde Welfs ermangelt zwar /: Sie liegt auch
+                           im St. Galler Archive :/ des locus &amp; annus; muß aber doch
+                           folgerecht der geistlichen vorangegangen und dahero die
+                           erste nennung eines unbestrittenen gliedes der Waldburg. familie
+                           spaetestens ins iar 1150. zu sezzen sein.
+                           pag. 614. über Conrad v. Winterstetten waere ein ganzes buch
+                           zu schreiben. der cod. trad. Weissenau: giebt aber ein früheres
+                           datum, als das hier angefürte, von der aufbewarung der
+                           Reichskleinodien auf der Waldburg an. 2 moenche von
+                           Weissenau mussten tag und nacht bei den denselben beiliegenden
+                           heiligtümern beten und bekamen dafür die von Heinrich VI.
+                           [p 170. Heinrich VII.
+                           2</p>
+                        
+                        <p>
+                           4.
+                           dem besagten kloster verliehenen pfarrei zu Bregenz.
+                           pag. 615. Note 2. Heinricus de Taneg /: Tanneck :/ war
+                           aus einem Thurgauer geschlechte.
+                           Ibidem, Note 3. ich meines ortes neme nicht den mindesten
+                           anstand, den Minnesänger Ulrich für den bruder des
+                           Schenken Conrad v. W. zu halten. „one erwänung des
+                           Schenkenamtes“ kommt er in der urkunde von 1239.
+                           vor“ sagen Sie; aber in seinen liedern /: Beneke's beiträge :/
+                           nennt er sich ia ausdruklich den Schenken.
+                           Der schwarze Wolfsangel im goldenen felde ist im, mit
+                           unrecht sogenannten Manessischen, Codex. bibl. Paris. Nro
+                           7266. dem Schenken Ulr. v. Winterstetten gegeben. in
+                           meinem pergament codex: Pappenheims Chronik der
+                           Truchsaessen v. W. mit gemälden von Hans Burgmaier,
+                           hat dies Wappen zur helmzierde einen fichtenbaum mit
+                           7. goldenen zapfen.
+                           pag. 116. Note 1. Nicht Conradin sagt Papenheim; son-
+                           dern König Alphons v. Castilien habe dem Truchsaessen
+                           Heinrich v. Waldburg, der im Conradins Ring und
+                           Handschuhe überbrachte das Hohenstaufische wappen
+                           zu füren erlaubt; allein, ich finde, an einer urkunde des
+                           klosters Wald /: bei Pfulendorf :/, datum Dietfurt /: an der Donau :/
+                           1253. daß Bertold, der Truchsesse von Rordorf, schon dies
+                           wappen in seinem sigel fürte, da Conradin als einiäriges kind,
+                           noch in der wiege lag. dise urkunde giebt uns zugleich</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

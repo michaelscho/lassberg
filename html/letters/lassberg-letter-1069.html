@@ -1,0 +1,290 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (17.02.1826).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11432 (HS00900318)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2109</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten den 21 Hornung 1826 zu Constanz.
+                           <br>Hochwohlgeborner Herr Baron!
+                           <br>Innigst verehrter Gönner!
+                           <br>Längst würde ich Hochdero gütevolle Zuschrift nach dem
+                           <br>Drange meines Herzens beantwortet haben, wenn nicht
+                           <br>seit anterthalb Monaten eine krankhafte Verstimmung,
+                           <br>eine Art verhaltenes Schleimfieber, wie es häufig in
+                           <br>unsrer Stadt diesen ungesunden winter durch grassirt
+                           <br>hat, mich anfangs wirklich aufs Krankenbette geworfen
+                           <br>und nach halber Genesung mir allen Muth genom-
+                           <br>men hätte, etwas anderes zu thun, als ich Amtshalber</p>
+                        
+                        <p>
+                           <br>thun mußte. Erst seit einigen Tagen fühle ich mich wieder
+                           <br>fröhlicher und kräftiger und fahre mit Lust, aber auch mit
+                           <br>lebhaftem Gefühle meiner Unzulänglichkeit an dem histo-
+                           <br>rischen Aufsatze meines Bodensee's fort.
+                           <br>Wenn ich mich nicht selbst aufmachen und den Schauplatz
+                           <br>noch einmal besuchen sollte, wo ich dreist von Ihrer
+                           <br>gnädigen Erlaubniß Gebrauch machen und Ihre unerschöpfliche
+                           <br>Güte, die mir Rath und Geleite so herzlich angeboten hat,
+                           <br>in Anspruch nehmen würde (was leider sehr von meiner
+                           <br>Gesundheit und von der Märzwitterung abhängt): —
+                           <br>nun, dan̄ wagt es doch ein andrer ungebetener Gast, vor
+                           <br>Ihrer Schwelle zu erscheinen, um Nachsicht und um Strenge bittend; und
+                           <br>dieß wäre mein Manuscript, daß ich, aber wahrhaftig mit
+                           <br>Furcht und Zittern, es wagen würde, in größern Parthien, so
+                           <br>wie eine fertig ist, Ihrer Ansicht und, wenn ich um so
+                           <br>Großes unbescheidner Weise bitten dürfte, Ihrer Durchsicht
+                           <br>vorzulegen. Ich fühle aber nur zu sehr daß es den Ken̄er, den
+                           <br>Mann vom Fache nicht befriedigen kan̄; und dan̄ ist es
+                           <br>mir doch wieder bange, daß der Laye, der einen Ebel
+                           <br>oder Schreiber über den Bodensee will es langweilig
+                           <br>und schulgelehrt finden wird. Doch, alea jacta est.
+                           <br>Ich habe eigenliebiger Weise von meinen Angelegenheiten
+                           <br>zuerst gesprochen, statt daß ich mit der Hauptsache hätte an-</p>
+                        
+                        <p>
+                           <br>fangen sollen.
+                           <br>Heute Mittag ist nehmlich Sulpiz Boisserée mit der angenehmen
+                           <br>Nachricht zu mir gekom̄en, daß auf seine Bitte der König mit einer
+                           <br>sehr obligeanten auf Sie, hochwohlgeborner Herr Baron, sich be-
+                           <br>ziehenden Wendung erlaubt habe daß Boisserée den Weingartner
+                           <br>Codex in sein Haus nehme. Er will mir ihn dan̄ zuerst geben daß
+                           <br>ich die gewünschte diplomatische Beschreibung und das Verzeichniß der
+                           <br>Dichter sogleich machen kan̄ (Uhland soll mich leiten). Entschuldigen
+                           <br>Sie mich, innigst verehrter Gön̄er, wen̄ ich in meines Herzens
+                           <br>Freudigkeit einen zudringlichen Vorschlag gethan habe, mit meinem
+                           <br>guten, aber allerdings unbesonnenen Willen; und möchte Sie die
+                           <br>Entfesselung des Codex bestim̄en, recht bald nach unsrer Stadt
+                           <br>zu kom̄en! Mit dem Lithographen Maier, den mir Seybold
+                           <br>empfohlen, habe ich vorläufig gesprochen, kan̄ aber von ihm, ehe der
+                           <br>Codex heraus ist und er ihn gesehen hat noch keine Bedingungen
+                           <br>erfahren. Sulpiz würde diesen, um über die Genauigkeit der
+                           <br>Durchzeichnungen zu wachen, unter seinen Augen arbeiten lassen.
+                           <br>Ich habe Euer Hochwohlgeboren noch ganz beschämt, meinen
+                           <br>innigen Dank für das liebliche Neujahrsgeschenk nachzuhohlen,
+                           <br>mit welchem Ihre Gewogenheit mich erfreut und beehrt hat.
+                           <br>Der gute Sänger der Mainau! welche liebliche Unbefangenheit
+                           <br>und Unschuld weht durch eine so einfache Erzählung, während wir
+                           <br>modernen Poeten, auch wen̄ wir noch so schmucklos seyn wollen,
+                           <br>alle Augenblicke uns über einer Ziererey ertappen!
+                           <br>In der schönen Hoffnung, Ihnen, hochzuverehrender Herr Baron,</p>
+                        
+                        <p>
+                           <br>bald entweder in Eppishausen (oder im Merz wohl gar
+                           <br>in Constanz) meine Aufwartung machen zu dürfen, oder
+                           <br>im ersten Frühling Sie gar in unsern Mauern be-
+                           <br>grüssen zu dürfen, zeichne ich voll inniger Dankbar-
+                           <br>keit und Ehrerbietung
+                           <br>Euer Hochwohlgeboren
+                           <br>Stuttgart den 17 Febr. 1826. unterthäniger Diener
+                           <br>Gust. Schwab.
+                           <br>NS.
+                           <br>Ja, Herr Baron, mein Schwabentöchterlein Emilie ist blond wie meine
+                           <br>3 andern Kinder. Mutter und Kind sind Gott sey Dank, wohl und
+                           <br>im Gedeihen. – Vom lieben Uhland habe ich schon Wochenlang
+                           <br>nichts mehr gesehen. In der Kranckheit hat er mich treulich besucht. –
+                           <br>Prälat Schmid in Ulm ist längst wieder hergestellt.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten den 21 Hornung 1826 zu Constanz.
+                           Hochwohlgeborner Herr Baron!
+                           Innigst verehrter Gönner!
+                           Längst würde ich Hochdero gütevolle Zuschrift nach dem
+                           Drange meines Herzens beantwortet haben, wenn nicht
+                           seit anterthalb Monaten eine krankhafte Verstimmung,
+                           eine Art verhaltenes Schleimfieber, wie es häufig in
+                           unsrer Stadt diesen ungesunden winter durch grassirt
+                           hat, mich anfangs wirklich aufs Krankenbette geworfen
+                           und nach halber Genesung mir allen Muth genom-
+                           men hätte, etwas anderes zu thun, als ich Amtshalber</p>
+                        
+                        <p>
+                           thun mußte. Erst seit einigen Tagen fühle ich mich wieder
+                           fröhlicher und kräftiger und fahre mit Lust, aber auch mit
+                           lebhaftem Gefühle meiner Unzulänglichkeit an dem histo-
+                           rischen Aufsatze meines Bodensee's fort.
+                           Wenn ich mich nicht selbst aufmachen und den Schauplatz
+                           noch einmal besuchen sollte, wo ich dreist von Ihrer
+                           gnädigen Erlaubniß Gebrauch machen und Ihre unerschöpfliche
+                           Güte, die mir Rath und Geleite so herzlich angeboten hat,
+                           in Anspruch nehmen würde (was leider sehr von meiner
+                           Gesundheit und von der Märzwitterung abhängt): —
+                           nun, dan̄ wagt es doch ein andrer ungebetener Gast, vor
+                           Ihrer Schwelle zu erscheinen, um Nachsicht und um Strenge bittend; und
+                           dieß wäre mein Manuscript, daß ich, aber wahrhaftig mit
+                           Furcht und Zittern, es wagen würde, in größern Parthien, so
+                           wie eine fertig ist, Ihrer Ansicht und, wenn ich um so
+                           Großes unbescheidner Weise bitten dürfte, Ihrer Durchsicht
+                           vorzulegen. Ich fühle aber nur zu sehr daß es den Ken̄er, den
+                           Mann vom Fache nicht befriedigen kan̄; und dan̄ ist es
+                           mir doch wieder bange, daß der Laye, der einen Ebel
+                           oder Schreiber über den Bodensee will es langweilig
+                           und schulgelehrt finden wird. Doch, alea jacta est.
+                           Ich habe eigenliebiger Weise von meinen Angelegenheiten
+                           zuerst gesprochen, statt daß ich mit der Hauptsache hätte an-</p>
+                        
+                        <p>
+                           fangen sollen.
+                           Heute Mittag ist nehmlich Sulpiz Boisserée mit der angenehmen
+                           Nachricht zu mir gekom̄en, daß auf seine Bitte der König mit einer
+                           sehr obligeanten auf Sie, hochwohlgeborner Herr Baron, sich be-
+                           ziehenden Wendung erlaubt habe daß Boisserée den Weingartner
+                           Codex in sein Haus nehme. Er will mir ihn dan̄ zuerst geben daß
+                           ich die gewünschte diplomatische Beschreibung und das Verzeichniß der
+                           Dichter sogleich machen kan̄ (Uhland soll mich leiten). Entschuldigen
+                           Sie mich, innigst verehrter Gön̄er, wen̄ ich in meines Herzens
+                           Freudigkeit einen zudringlichen Vorschlag gethan habe, mit meinem
+                           guten, aber allerdings unbesonnenen Willen; und möchte Sie die
+                           Entfesselung des Codex bestim̄en, recht bald nach unsrer Stadt
+                           zu kom̄en! Mit dem Lithographen Maier, den mir Seybold
+                           empfohlen, habe ich vorläufig gesprochen, kan̄ aber von ihm, ehe der
+                           Codex heraus ist und er ihn gesehen hat noch keine Bedingungen
+                           erfahren. Sulpiz würde diesen, um über die Genauigkeit der
+                           Durchzeichnungen zu wachen, unter seinen Augen arbeiten lassen.
+                           Ich habe Euer Hochwohlgeboren noch ganz beschämt, meinen
+                           innigen Dank für das liebliche Neujahrsgeschenk nachzuhohlen,
+                           mit welchem Ihre Gewogenheit mich erfreut und beehrt hat.
+                           Der gute Sänger der Mainau! welche liebliche Unbefangenheit
+                           und Unschuld weht durch eine so einfache Erzählung, während wir
+                           modernen Poeten, auch wen̄ wir noch so schmucklos seyn wollen,
+                           alle Augenblicke uns über einer Ziererey ertappen!
+                           In der schönen Hoffnung, Ihnen, hochzuverehrender Herr Baron,</p>
+                        
+                        <p>
+                           bald entweder in Eppishausen (oder im Merz wohl gar
+                           in Constanz) meine Aufwartung machen zu dürfen, oder
+                           im ersten Frühling Sie gar in unsern Mauern be-
+                           grüssen zu dürfen, zeichne ich voll inniger Dankbar-
+                           keit und Ehrerbietung
+                           Euer Hochwohlgeboren
+                           Stuttgart den 17 Febr. 1826. unterthäniger Diener
+                           Gust. Schwab.
+                           NS.
+                           Ja, Herr Baron, mein Schwabentöchterlein Emilie ist blond wie meine
+                           3 andern Kinder. Mutter und Kind sind Gott sey Dank, wohl und
+                           im Gedeihen. – Vom lieben Uhland habe ich schon Wochenlang
+                           nichts mehr gesehen. In der Kranckheit hat er mich treulich besucht. –
+                           Prälat Schmid in Ulm ist längst wieder hergestellt.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

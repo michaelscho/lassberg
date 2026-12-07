@@ -1,0 +1,342 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Jakob Horner (31.12.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong>544</p>
+                        <p><strong>Registernummer (Harris): </strong>370</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>544.
+                           <br>Wolgeborner Herr!
+                           <br>Da ich am Ende ds Jares in meinem Sünden Register nachschlage, um wo möglich noch
+                           <br>vor Eröfnung einer neuen Rechnung, Richtigkeit zu treffen; stosse ich auch auf
+                           <br>einen bereits 2 Monden alten brief Euer Wolgeboren! u. komme nun für dessen
+                           <br>späte beantwortung, Dero freundschaftliche Nachsicht in anspruch zu nehmen, welche
+                           Sie
+                           <br>mir hoffentlich nicht versagen werden.
+                           <br>der Nibelungen Lied ist nun gedrukt, biß auf die Vorrede u. Register, welche ich noch
+                           <br>zusamen zu tragen habe, bißher hat mich der Abdruk ds II Bandes ds Liedersaales,
+                           <br>welcher wirklich in Schafhausen begonnen hat, davon abgehalten, auch muß ich
+                           <br>vorerst die Handschrift wieder zurükhaben.
+                           <br>der erste band ds Liedersaales soll, wie ich von Durchreisenden verneme, verschiedenen
+                           Orts ange-
+                           <br>zeigt u. auch rezensirt worden sein; das Lezte hätte Zeit gehabt, biß zu Erscheinung
+                           ds II
+                           <br>Bandes. Der gute Zeune in Berlin hat denselben in den Schriften der deutschen Gesellschaft,
+                           als
+                           <br>vollendet angezeigt, als noch kaum 16 Bogen herauswaren. In der Hallischen Literathr
+                           Zeitung
+                           <br>soll eine günstige Recension stehn; ich habe sie nicht gelesen; wenn einmal der ganze
+                           Codex
+                           <br>abgedrukt ist,; so will ich dann gerne vernemen, was den Leuten daran mißfällt.
+                           <br>Mit dem Liede der Nibelungen hoffe ich nicht so gut weg zu kommen. Die H. H. v der
+                           Hagen u. Komp:
+                           <br>sollen es schon sehr übel genommen haben, daß ich die unter dem hiesigen Volke noch
+                           lebendigen
+                           <br>Reste der altteutschen Sprache, bei nahe den Kenntnißen dieser H H. hierinn an die
+                           Seite
+                           <br>gesezt habe. In Gottes Namen!
+                           <br>Ms. M 8.32. Nr. 7</p>
+                        
+                        <p>
+                           <br>Der erste Band ds Liedersaales ist noch nicht im Buchhandel; ich wünschte eher den
+                           Abdruk
+                           <br>ds II u. III beendiget zu sehen, um dann alle 4 zumal auszugeben; inzwischen mache
+                           <br>ich mir ein Vergnügen daraus Gelerten Exemplare zu kommen zu laßen, und da ich ver-
+                           <br>mute, daß ein solches dem H Bibliothecar Spiecker aus Ihrer Hand angenehmer sein
+                           <br>muß, als aus einer Fremden; so nehme ich mir die Freiheit Ihnen hier ein Par mit der
+                           <br>Bitte beizuschließen, daß Sie H: Spiecker ersuchen möchten, ds Eine davon meinem
+                           <br>Freunde, dem Akademiker Hofrat A. Hirt, in Berlin in meinem Namen zu-
+                           <br>zustellen. Noch eine Bitte habe ich an Sie hochverehrter Herr! zu machen.
+                           <br>Ein Lythograph Namens Brodmann, welcher nun in Zürch sich nidergelaßen, hat
+                           <br>mir hier den Antrag gemacht, mir auf Wolgefallen ein Facsimile in Stein-
+                           <br>druk zum IVt Bande meines Liedersaales zu machen, und zwar eines
+                           <br>welches auf beiden Seiten abgedrukt ist. Hiezu habe ich das 58ste
+                           <br>Blat meiner Handschrift ds Nibelungen Liedes bestimmt, u. ersuche Euer
+                           <br>Wolgeboren, wenn Hr Brotmann sich bei Ihnen meldet, ihm unter gehöriger
+                           <br>Vorsicht, die jenes Blatt enthaltende Lage, welche im Codex los ist, zuzustellen.
+                           <br>Von der Hagens Heldenbuch; oder der Sammlung der deutschen Gedichte ds Mittelalters
+                           <br>habe IIten Teil habe ich erhalten: aber nicht begreifen können, ds wie er
+                           <br>ds Gedicht: Gudrun, die Nebensonne ds Nibelungen Lieds nennen kann;
+                           <br>da es gegen lezterm, höchstens eine Nebelsonne ist. Bittrolf u. Ditlieb</p>
+                        
+                        <p>
+                           <br>sind doch in jeder Beziehung vorzüglicher als Gudrun. Die Herausgabe von Kaspar
+                           <br>v. der Roehn Heldenbuch, in verdorbenem österreichisch baierschen Dialekte, hätte
+                           wol unter-
+                           <br>bleiben können, da die älteren Ausgaben, besonders jene noch im XV J. H. gedrukte,
+                           einen
+                           <br>bessern Text geben. Von Hagens 3ter Ausgabe ds Nibelungen Liedes, habe ich noch nichts
+                           <br>gesehen. Er wird darin meine Handschrift benuzt haben. Wie? steht dahin! ist er bei
+                           seiner alt.
+                           <br>Weise geblieben; so ist auch diese Ausgabe nichts als (ein) Pudding, aus meiner, der
+                           St. Galler,
+                           <br>u. der ältern Münchner /: ehmaligen Emser :/ Handschriften zu sammengeknettet,
+                           <br>u. unsere Ausgabe wird noch die erste u. einzige sein, welche den Text einer u. derselb.
+                           <br>Handschrift rein u. unverfälscht darstellet. Empfangen Sie meinen herzlichen und
+                           <br>lebhaftesten Dank, für die freundschaftliche u. unverdrossene Weise, mit welcher
+                           <br>Sie dieses Unternehmen zu unterstüzen u. zu beförderen die Güte hatten, und
+                           <br>befelen Sie bei jedem Ihnen angenehmen Anlasse hinwieder über meine geringen Dienste.
+                           <br>Diesen Sommer bin ich in Auffindung u. Erwerbung teutscher Handschriften, in einigen
+                           <br>alten Schlößern Schwabens nicht unglüklich gewesen. Das beste, obgleich nicht älteste
+                           darunter
+                           <br>ist one Zweifel: Herzog Friedrich v. Schwaben /: von Staufen :/ ein Gedicht, welches
+                           ur-
+                           <br>sprünglich um die Zeiten Kaiser Friedrich II entstanden zu sein scheint u. großen
+                           poëtl:
+                           <br>Wert hat. Die Minneburg ein Gedicht aus dem XV J. H. mehr für die Sprache als die
+                           <br>Dichtkunst bemerkens wert. Der Ritter mit dem bok, ein Gedicht aus dem Fabelkreiß
+                           <br>der tafel Runde, angeblich aus dem spanischen von Conrad v. Stoffeln /: aus dem Höwgau,</p>
+                        
+                        <p>
+                           <br>zu Anfange ds XIV J. H. übersezt. 2 Handschriften /: darunter eine Wiener:/ von Dr.
+                           <br>Johann Hartliebs Übersezung von dem Liber de Arte amandi &amp; Reprobatione amoris
+                           <br>a magistro Andrea Francorum aulae regiae Capellano compillatus. ds Original ist
+                           <br>aus dem XII.n J. H. und Renouard Choix des Poësies originales des Troubadours. Tome
+                           II,
+                           <br>sagt, daß er einzig aus diesem Buche, ds Dasein der Cours d'amour beweisen
+                           <br>koenne. Aretin hat in seinen Ausſprüchen der Minnegerichte Einiges daraus edirt.
+                           <br>Endlich eine gleichzeitige Handschrift von Jacob v. Konigshovens Chronik, mit vielen
+                           <br>Continuationen, unter andern auch 10 Notizen von einer Familie Hemling, welche
+                           <br>mit dem berümten Maler gleichzeitig zu sein scheinen. Sie sehen daß der Stof
+                           <br>zu Fortsezung meines Lieder Saales noch nicht ausgehet, wenn man nur immer Hände
+                           <br>genug hätte, zum Schreiben! Diesen Sommer habe ich über 10.000 Verse abgeschrieben;
+                           <br>allein ds heißt, wie die Schwaben sagen, einen Bettelbuben in die Hölle geworfen.
+                           <br>Nun wollen wir ds neue Jar mit neuem Mute antreten! Erhalten Sie mir
+                           <br>auch in diesem jene wolwollenden u. mir so schäzbaren Gesinnungen, welche von
+                           <br>ganzem Herzen zu verdienen u. zu erwiedern beflissen sein wird
+                           <br>Euer Wolgeboren!
+                           <br>Eppishausen an S. Silvesterabend.
+                           <br>1820.
+                           <br>ganz gehorsamer u. verbundener
+                           <br>Bin ich Ihnen nicht noch Etwas Geld für Bücher schuldig?
+                           <br>Diener JvLaßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           544.
+                           Wolgeborner Herr!
+                           Da ich am Ende ds Jares in meinem Sünden Register nachschlage, um wo möglich noch
+                           vor Eröfnung einer neuen Rechnung, Richtigkeit zu treffen; stosse ich auch auf
+                           einen bereits 2 Monden alten brief Euer Wolgeboren! u. komme nun für dessen
+                           späte beantwortung, Dero freundschaftliche Nachsicht in anspruch zu nehmen, welche
+                           Sie
+                           mir hoffentlich nicht versagen werden.
+                           der Nibelungen Lied ist nun gedrukt, biß auf die Vorrede u. Register, welche ich noch
+                           zusamen zu tragen habe, bißher hat mich der Abdruk ds II Bandes ds Liedersaales,
+                           welcher wirklich in Schafhausen begonnen hat, davon abgehalten, auch muß ich
+                           vorerst die Handschrift wieder zurükhaben.
+                           der erste band ds Liedersaales soll, wie ich von Durchreisenden verneme, verschiedenen
+                           Orts ange-
+                           zeigt u. auch rezensirt worden sein; das Lezte hätte Zeit gehabt, biß zu Erscheinung
+                           ds II
+                           Bandes. Der gute Zeune in Berlin hat denselben in den Schriften der deutschen Gesellschaft,
+                           als
+                           vollendet angezeigt, als noch kaum 16 Bogen herauswaren. In der Hallischen Literathr
+                           Zeitung
+                           soll eine günstige Recension stehn; ich habe sie nicht gelesen; wenn einmal der ganze
+                           Codex
+                           abgedrukt ist,; so will ich dann gerne vernemen, was den Leuten daran mißfällt.
+                           Mit dem Liede der Nibelungen hoffe ich nicht so gut weg zu kommen. Die H. H. v der
+                           Hagen u. Komp:
+                           sollen es schon sehr übel genommen haben, daß ich die unter dem hiesigen Volke noch
+                           lebendigen
+                           Reste der altteutschen Sprache, bei nahe den Kenntnißen dieser H H. hierinn an die
+                           Seite
+                           gesezt habe. In Gottes Namen!
+                           Ms. M 8.32. Nr. 7</p>
+                        
+                        <p>
+                           Der erste Band ds Liedersaales ist noch nicht im Buchhandel; ich wünschte eher den
+                           Abdruk
+                           ds II u. III beendiget zu sehen, um dann alle 4 zumal auszugeben; inzwischen mache
+                           ich mir ein Vergnügen daraus Gelerten Exemplare zu kommen zu laßen, und da ich ver-
+                           mute, daß ein solches dem H Bibliothecar Spiecker aus Ihrer Hand angenehmer sein
+                           muß, als aus einer Fremden; so nehme ich mir die Freiheit Ihnen hier ein Par mit der
+                           Bitte beizuschließen, daß Sie H: Spiecker ersuchen möchten, ds Eine davon meinem
+                           Freunde, dem Akademiker Hofrat A. Hirt, in Berlin in meinem Namen zu-
+                           zustellen. Noch eine Bitte habe ich an Sie hochverehrter Herr! zu machen.
+                           Ein Lythograph Namens Brodmann, welcher nun in Zürch sich nidergelaßen, hat
+                           mir hier den Antrag gemacht, mir auf Wolgefallen ein Facsimile in Stein-
+                           druk zum IVt Bande meines Liedersaales zu machen, und zwar eines
+                           welches auf beiden Seiten abgedrukt ist. Hiezu habe ich das 58ste
+                           Blat meiner Handschrift ds Nibelungen Liedes bestimmt, u. ersuche Euer
+                           Wolgeboren, wenn Hr Brotmann sich bei Ihnen meldet, ihm unter gehöriger
+                           Vorsicht, die jenes Blatt enthaltende Lage, welche im Codex los ist, zuzustellen.
+                           Von der Hagens Heldenbuch; oder der Sammlung der deutschen Gedichte ds Mittelalters
+                           habe IIten Teil habe ich erhalten: aber nicht begreifen können, ds wie er
+                           ds Gedicht: Gudrun, die Nebensonne ds Nibelungen Lieds nennen kann;
+                           da es gegen lezterm, höchstens eine Nebelsonne ist. Bittrolf u. Ditlieb</p>
+                        
+                        <p>
+                           sind doch in jeder Beziehung vorzüglicher als Gudrun. Die Herausgabe von Kaspar
+                           v. der Roehn Heldenbuch, in verdorbenem österreichisch baierschen Dialekte, hätte
+                           wol unter-
+                           bleiben können, da die älteren Ausgaben, besonders jene noch im XV J. H. gedrukte,
+                           einen
+                           bessern Text geben. Von Hagens 3ter Ausgabe ds Nibelungen Liedes, habe ich noch nichts
+                           gesehen. Er wird darin meine Handschrift benuzt haben. Wie? steht dahin! ist er bei
+                           seiner alt.
+                           Weise geblieben; so ist auch diese Ausgabe nichts als (ein) Pudding, aus meiner, der
+                           St. Galler,
+                           u. der ältern Münchner /: ehmaligen Emser :/ Handschriften zu sammengeknettet,
+                           u. unsere Ausgabe wird noch die erste u. einzige sein, welche den Text einer u. derselb.
+                           Handschrift rein u. unverfälscht darstellet. Empfangen Sie meinen herzlichen und
+                           lebhaftesten Dank, für die freundschaftliche u. unverdrossene Weise, mit welcher
+                           Sie dieses Unternehmen zu unterstüzen u. zu beförderen die Güte hatten, und
+                           befelen Sie bei jedem Ihnen angenehmen Anlasse hinwieder über meine geringen Dienste.
+                           Diesen Sommer bin ich in Auffindung u. Erwerbung teutscher Handschriften, in einigen
+                           alten Schlößern Schwabens nicht unglüklich gewesen. Das beste, obgleich nicht älteste
+                           darunter
+                           ist one Zweifel: Herzog Friedrich v. Schwaben /: von Staufen :/ ein Gedicht, welches
+                           ur-
+                           sprünglich um die Zeiten Kaiser Friedrich II entstanden zu sein scheint u. großen
+                           poëtl:
+                           Wert hat. Die Minneburg ein Gedicht aus dem XV J. H. mehr für die Sprache als die
+                           Dichtkunst bemerkens wert. Der Ritter mit dem bok, ein Gedicht aus dem Fabelkreiß
+                           der tafel Runde, angeblich aus dem spanischen von Conrad v. Stoffeln /: aus dem Höwgau,</p>
+                        
+                        <p>
+                           zu Anfange ds XIV J. H. übersezt. 2 Handschriften /: darunter eine Wiener:/ von Dr.
+                           Johann Hartliebs Übersezung von dem Liber de Arte amandi &amp; Reprobatione amoris
+                           a magistro Andrea Francorum aulae regiae Capellano compillatus. ds Original ist
+                           aus dem XII.n J. H. und Renouard Choix des Poësies originales des Troubadours. Tome
+                           II,
+                           sagt, daß er einzig aus diesem Buche, ds Dasein der Cours d'amour beweisen
+                           koenne. Aretin hat in seinen Ausſprüchen der Minnegerichte Einiges daraus edirt.
+                           Endlich eine gleichzeitige Handschrift von Jacob v. Konigshovens Chronik, mit vielen
+                           Continuationen, unter andern auch 10 Notizen von einer Familie Hemling, welche
+                           mit dem berümten Maler gleichzeitig zu sein scheinen. Sie sehen daß der Stof
+                           zu Fortsezung meines Lieder Saales noch nicht ausgehet, wenn man nur immer Hände
+                           genug hätte, zum Schreiben! Diesen Sommer habe ich über 10.000 Verse abgeschrieben;
+                           allein ds heißt, wie die Schwaben sagen, einen Bettelbuben in die Hölle geworfen.
+                           Nun wollen wir ds neue Jar mit neuem Mute antreten! Erhalten Sie mir
+                           auch in diesem jene wolwollenden u. mir so schäzbaren Gesinnungen, welche von
+                           ganzem Herzen zu verdienen u. zu erwiedern beflissen sein wird
+                           Euer Wolgeboren!
+                           Eppishausen an S. Silvesterabend.
+                           1820.
+                           ganz gehorsamer u. verbundener
+                           Bin ich Ihnen nicht noch Etwas Geld für Bücher schuldig?
+                           Diener JvLaßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

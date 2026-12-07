@@ -1,0 +1,340 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Jakob Horner an Joseph von Laßberg (17.03.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32a</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1844</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Zürich den 17. März 1820.
+                           <br>Euer Hochwohlgebornen!
+                           <br>werden ohne Zweifel schon seit bald vierzehn
+                           <br>Tagen die Bücher, welche ich auf der Auction der Hottingerschen Biblio-
+                           <br>thek für Sie erstanden, richtig erhalten haben. Das Verzeichniß der
+                           <br>Nummern und Preise lege ich hier bey, nebst den beyden frühern von Frieß
+                           <br>und Wüst. Die Gesamtsumme derselben beläuft sich auf fl. 70. 31. ß.
+                           <br>Zürich Valuta; dagegen habe in baar und in Wechsel von Ihnen empfang 62. 16.
+                           <br>so daß mir noch auf neue Rechnung zugut kommen fl. 8. 15. ß.
+                           <br>um deren gelegentliche baare Uebersendung ich Sie höflichst ersuche. Da
+                           <br>Herr Maurer schon lange krank ist und sein Gehülfe Herr Pfarrer Bleuler
+                           <br>noch nicht Zeit gefunden hat, die alten Rechnungen nachzusehen, so
+                           <br>kan ich Ihnen einstweilen über das, was er von früheren Auctionen her
+                           <br>auf Ihnen zu gut hätte, keinen Aufschluß geben.
+                           <br>Sowohl für das der Stadtbibliothek als für das mir selbst zugesandte Exem-
+                           <br>plar des ersten Bandes der Sammlung altteutscher Gedichte bin ich Euer
+                           <br>Hochwohlgebornen besonders verpflichtet, und werde das erstere den Curatoren
+                           <br>der Bibliothek in ihrer nächsten Versammlung vorlegen. Die allemannische
+                           <br>Vorrede hat mich in ihrer natürlichen Einfachheit sehr angesprochen.
+                           <br>Von Herrn Rathsherr Usteri habe ich vernommen, daß die Unter-
+                           <br>handlungen wegen des manessischen Codex noch zu keinem Ziele geführt</p>
+                        
+                        <p>
+                           <br>haben; sonst bin ich mit demselben überzeugt, daß die Caution der hiesigen Regie-
+                           <br>rung leicht zu erhalten wäre.
+                           <br>Der Abdruck Ihres Nibelungen Codex geht nun wieder vorwärts; nicht so
+                           <br>wohl die Krankheit des Setzers, als der Mangel an Papier war an der langen
+                           <br>Unterbrechung Schuld. Nun möchte aber auch die Übersendung der Ergänzungen
+                           <br>aus der St. Galler Handschrift keine längere Verzögerung mehr ertragen, da der
+                           <br>Setzer nächstens an die Lücken kommen wird. Euer Hochwohlgebornen werden
+                           <br>verzeihen, daß ich so oft an diesen Punct erinnere, da Herrn Prof. von Orelli
+                           <br>und mir so sehr daran ligt, daß das Werk in einer wo möglich ganzen Gestalt
+                           <br>erscheine.
+                           <br>Durch die versprochene gütige Mittheilung des Maischen Homer
+                           <br>werden Sie uns sehr erfreuen. Es mag immer ein merkwürdiges Stück
+                           <br>seyn, wenn auch schon Herr Mai die Gewohnheit hat, den Mund etwas
+                           <br>voll zu nehmen, um seine Mäuse für Berge verkaufen zu können.
+                           <br>Das Specimen des Gothischen Codex habe ich auch gesehen und wirklich
+                           <br>gar zu dürftig und zu theuer gefunden.
+                           <br>Mit vollkommener Hochachtung
+                           <br>Euer Hochwohlgebornen
+                           <br>ergebenster
+                           <br>J. Horner, Prof.</p>
+                        
+                        <p>
+                           <br>12a
+                           <br>Sne Excellenz Herr Freÿherr von Laßberg bel. an
+                           <br>Jak. Maurer ab der den 21 &amp; 22. Febr. in
+                           <br>Zürich abgehaltenen Auction:
+                           <br>Nro
+                           <br>fl.
+                           <br>ß.
+                           <br>187.
+                           <br>2.
+                           <br>291.
+                           <br>1.
+                           <br>447.
+                           <br>1.
+                           <br>5.
+                           <br>500.
+                           <br>37.
+                           <br>549.
+                           <br>31.
+                           <br>557.
+                           <br>18.
+                           <br>570.
+                           <br>31.
+                           <br>575.
+                           <br>11.
+                           <br>593.
+                           <br>31.
+                           <br>690.
+                           <br>21.
+                           <br>737.
+                           <br>21.
+                           <br>742.
+                           <br>3
+                           <br>745.
+                           <br>11.
+                           <br>872.
+                           <br>17.
+                           <br>933.
+                           <br>31.
+                           <br>946.
+                           <br>30.
+                           <br>12.
+                           <br>1409.
+                           <br>16.
+                           <br>1437.
+                           <br>17.
+                           <br>1489.
+                           <br>9.
+                           <br>pr. acquit
+                           <br>1746.
+                           <br>11.
+                           <br>1807.
+                           <br>9.
+                           <br>J. Maurer
+                           <br>1837.
+                           <br>29.
+                           <br>1847.
+                           <br>9
+                           <br>V. D. M.
+                           <br>fl. 46 ß 17</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Zürich den 17. März 1820.
+                           Euer Hochwohlgebornen!
+                           werden ohne Zweifel schon seit bald vierzehn
+                           Tagen die Bücher, welche ich auf der Auction der Hottingerschen Biblio-
+                           thek für Sie erstanden, richtig erhalten haben. Das Verzeichniß der
+                           Nummern und Preise lege ich hier bey, nebst den beyden frühern von Frieß
+                           und Wüst. Die Gesamtsumme derselben beläuft sich auf fl. 70. 31. ß.
+                           Zürich Valuta; dagegen habe in baar und in Wechsel von Ihnen empfang 62. 16.
+                           so daß mir noch auf neue Rechnung zugut kommen fl. 8. 15. ß.
+                           um deren gelegentliche baare Uebersendung ich Sie höflichst ersuche. Da
+                           Herr Maurer schon lange krank ist und sein Gehülfe Herr Pfarrer Bleuler
+                           noch nicht Zeit gefunden hat, die alten Rechnungen nachzusehen, so
+                           kan ich Ihnen einstweilen über das, was er von früheren Auctionen her
+                           auf Ihnen zu gut hätte, keinen Aufschluß geben.
+                           Sowohl für das der Stadtbibliothek als für das mir selbst zugesandte Exem-
+                           plar des ersten Bandes der Sammlung altteutscher Gedichte bin ich Euer
+                           Hochwohlgebornen besonders verpflichtet, und werde das erstere den Curatoren
+                           der Bibliothek in ihrer nächsten Versammlung vorlegen. Die allemannische
+                           Vorrede hat mich in ihrer natürlichen Einfachheit sehr angesprochen.
+                           Von Herrn Rathsherr Usteri habe ich vernommen, daß die Unter-
+                           handlungen wegen des manessischen Codex noch zu keinem Ziele geführt</p>
+                        
+                        <p>
+                           haben; sonst bin ich mit demselben überzeugt, daß die Caution der hiesigen Regie-
+                           rung leicht zu erhalten wäre.
+                           Der Abdruck Ihres Nibelungen Codex geht nun wieder vorwärts; nicht so
+                           wohl die Krankheit des Setzers, als der Mangel an Papier war an der langen
+                           Unterbrechung Schuld. Nun möchte aber auch die Übersendung der Ergänzungen
+                           aus der St. Galler Handschrift keine längere Verzögerung mehr ertragen, da der
+                           Setzer nächstens an die Lücken kommen wird. Euer Hochwohlgebornen werden
+                           verzeihen, daß ich so oft an diesen Punct erinnere, da Herrn Prof. von Orelli
+                           und mir so sehr daran ligt, daß das Werk in einer wo möglich ganzen Gestalt
+                           erscheine.
+                           Durch die versprochene gütige Mittheilung des Maischen Homer
+                           werden Sie uns sehr erfreuen. Es mag immer ein merkwürdiges Stück
+                           seyn, wenn auch schon Herr Mai die Gewohnheit hat, den Mund etwas
+                           voll zu nehmen, um seine Mäuse für Berge verkaufen zu können.
+                           Das Specimen des Gothischen Codex habe ich auch gesehen und wirklich
+                           gar zu dürftig und zu theuer gefunden.
+                           Mit vollkommener Hochachtung
+                           Euer Hochwohlgebornen
+                           ergebenster
+                           J. Horner, Prof.</p>
+                        
+                        <p>
+                           12a
+                           Sne Excellenz Herr Freÿherr von Laßberg bel. an
+                           Jak. Maurer ab der den 21 &amp; 22. Febr. in
+                           Zürich abgehaltenen Auction:
+                           Nro
+                           fl.
+                           ß.
+                           187.
+                           2.
+                           291.
+                           1.
+                           447.
+                           1.
+                           5.
+                           500.
+                           37.
+                           549.
+                           31.
+                           557.
+                           18.
+                           570.
+                           31.
+                           575.
+                           11.
+                           593.
+                           31.
+                           690.
+                           21.
+                           737.
+                           21.
+                           742.
+                           3
+                           745.
+                           11.
+                           872.
+                           17.
+                           933.
+                           31.
+                           946.
+                           30.
+                           12.
+                           1409.
+                           16.
+                           1437.
+                           17.
+                           1489.
+                           9.
+                           pr. acquit
+                           1746.
+                           11.
+                           1807.
+                           9.
+                           J. Maurer
+                           1837.
+                           29.
+                           1847.
+                           9
+                           V. D. M.
+                           fl. 46 ß 17</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.374444,8.541111], label: "Zürich", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

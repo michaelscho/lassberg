@@ -1,0 +1,260 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Albert Lucian Constans Schott (13.06.1841).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.qt.462,XXX,4</p>
+                        <p><strong>Registernummer (Laßberg): </strong>153</p>
+                        <p><strong>Registernummer (Harris): </strong>1129</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>153.
+                           <br>Auf der alten Meersburg am 13.ten Junij. 1841.
+                           <br>4
+                           <br>Vererter Herr!
+                           <br>Ich will Inen hiedurch den empfang des I. teiles der Grimmschen
+                           <br>Grammatik anzeigen, den ich nicht zurükverlangt haette, wenn er
+                           <br>nicht ein geschenk meines ser lieben freundes Jacob G. gewesen waere.
+                           <br>Dann will ich Inen auch für Iren werten brief vom 5t. dieses danken;
+                           <br>den ein solcher brief ist, für einen alten Einsiedler, der wenn
+                           <br>auch nicht ganz so, doch einiger maßen, wie St. Gregor, auf
+                           <br>seinen Stein gebannt ist, immer ein schäzbares geschenk.
+                           <br>Zugleich noch ein wort, über das verhältniß der Schwaben zum
+                           <br>Dombau in der Colonia agrippina. ich war gar nicht verwundert
+                           <br>darüber, daß der vorschlag: dort eine eigene Schwabenkapelle zu
+                           <br>bauen, bei Irem vereine wenig, oder keinen anklang fand; ob=
+                           <br>schon er heiß und vest in meiner brust stehet. schon der oberflächlichste
+                           <br>kosten überslag, muß vorsichtige gemüter erschreken; aber
+                           <br>nicht, die mit glaube, hofnung und liebe an die sache gehen wollen.
+                           <br>es muß ia nicht morgen schon gebaut und übermorgen ausgebaut
+                           <br>werden! lassen Sie nur erst noch mer herzen dafür warm werden!
+                           <br>und was könnte sie mer und besser erwärmen, als wenn man inen
+                           <br>sagt: wir Schwaben wollen auch einen teil haben, an dem wozu
+                           <br>Cod. hist. 4° 462, xxx, 4</p>
+                        
+                        <p>
+                           <br>alle Christen teutscher zunge aufgefordert sind; an dem ausbaue des grósten
+                           <br>und schónsten tempels den das mittelalter in rein teutschem baustyle
+                           <br>angefangen, fortgesezzt; aber uns zu vollenden úberlassen hat: aber
+                           <br>wir Schwaben wollen, daß unsere enkel und nachkommen, nach
+                           <br>iarhunderten noch sehen und deutlich erkennen sollen, was ire vaeter
+                           <br>an dem hohen gotteshause gebaut haben; gebet also eine reihe von
+                           <br>iaren hindurch beitraege, damit wir auch etwas rechtes zu stande
+                           <br>bringen. kónnen wir auch nicht so viel sammelen, daß es zum
+                           <br>bau einer kapelle reicht; so mag es dann am ende doch zu einem
+                           <br>schónen altare, mit gemálde und schnizwerk reichen; oder
+                           <br>zu einem marmornen standbilde von teutscher hand.
+                           <br>Ich las vor einiger zeit, im Schwäb: Merkur, daß ein
+                           <br>H. Professor A. Schott, am Schillerfeste eine rede; oder vorlesung
+                           <br>gehalten habe: wen konnte ich mir anderst darunter denken, als
+                           <br>den mir so werten ehemaligen Zúrcher Professor? móge also
+                           <br>mein irrtum faustis avibus begangen sein!
+                           <br>Iren freund καπνοο zu sehen und kennen zu lernen, soll
+                           <br>mich ser erfreuen; da wir so nahe nachbaren sind, in
+                           <br>einer kleinen stunde fart man von hier nach Friederichshafen;
+                           <br>so mache ich mir hofnung, so eitel bin ich noch in hohem alter,</p>
+                        
+                        <p>
+                           <br>daß er bei näherer bekanntschaft mit dem alten Laßbergaere,
+                           <br>vielleicht anlaß nemen wird seine besuche auf der alten Dagobertsburg
+                           <br>recht oft zu wiederholen. welch ein genuß für mich, wenn ich
+                           <br>mir in im einen literarischen freund erwerben könnte! hier, und
+                           <br>auf viele meilen in die runde, ist auch nicht ein für mich umgänglicher
+                           <br>mann: und das bedürfniß der mitteilung, wenn auch nur
+                           <br>einer literarischen, ist in meiner noch immer warmen brust,
+                           <br>noch nie verstummt. Sagen Sie also dem Reuchlinus nur: er
+                           <br>möchte mich ia recht bald das vergnügen seiner bekanntschaft
+                           <br>geniessen lassen, und sollte er mich hier nicht treffen; so fürt
+                           <br>in das dampfboot in 35 minuten ins bad nach Überlingen, von
+                           <br>wo ich in sogleich in die alte Meeresburg zurükbringen werde.
+                           <br>Von des guten Gampers naher vermälung, gab uns vorige woche
+                           <br>ein H: Ziegler aus Winterthur kunde, der uns mit seiner frau besuchte.
+                           <br>wir nemen beide recht herzlichen anteil daran: möge es im wol gehen!
+                           <br>Caeterum vale et fave
+                           <br>Laßbergio.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           153.
+                           Auf der alten Meersburg am 13.ten Junij. 1841.
+                           4
+                           Vererter Herr!
+                           Ich will Inen hiedurch den empfang des I. teiles der Grimmschen
+                           Grammatik anzeigen, den ich nicht zurükverlangt haette, wenn er
+                           nicht ein geschenk meines ser lieben freundes Jacob G. gewesen waere.
+                           Dann will ich Inen auch für Iren werten brief vom 5t. dieses danken;
+                           den ein solcher brief ist, für einen alten Einsiedler, der wenn
+                           auch nicht ganz so, doch einiger maßen, wie St. Gregor, auf
+                           seinen Stein gebannt ist, immer ein schäzbares geschenk.
+                           Zugleich noch ein wort, über das verhältniß der Schwaben zum
+                           Dombau in der Colonia agrippina. ich war gar nicht verwundert
+                           darüber, daß der vorschlag: dort eine eigene Schwabenkapelle zu
+                           bauen, bei Irem vereine wenig, oder keinen anklang fand; ob=
+                           schon er heiß und vest in meiner brust stehet. schon der oberflächlichste
+                           kosten überslag, muß vorsichtige gemüter erschreken; aber
+                           nicht, die mit glaube, hofnung und liebe an die sache gehen wollen.
+                           es muß ia nicht morgen schon gebaut und übermorgen ausgebaut
+                           werden! lassen Sie nur erst noch mer herzen dafür warm werden!
+                           und was könnte sie mer und besser erwärmen, als wenn man inen
+                           sagt: wir Schwaben wollen auch einen teil haben, an dem wozu
+                           Cod. hist. 4° 462, xxx, 4</p>
+                        
+                        <p>
+                           alle Christen teutscher zunge aufgefordert sind; an dem ausbaue des grósten
+                           und schónsten tempels den das mittelalter in rein teutschem baustyle
+                           angefangen, fortgesezzt; aber uns zu vollenden úberlassen hat: aber
+                           wir Schwaben wollen, daß unsere enkel und nachkommen, nach
+                           iarhunderten noch sehen und deutlich erkennen sollen, was ire vaeter
+                           an dem hohen gotteshause gebaut haben; gebet also eine reihe von
+                           iaren hindurch beitraege, damit wir auch etwas rechtes zu stande
+                           bringen. kónnen wir auch nicht so viel sammelen, daß es zum
+                           bau einer kapelle reicht; so mag es dann am ende doch zu einem
+                           schónen altare, mit gemálde und schnizwerk reichen; oder
+                           zu einem marmornen standbilde von teutscher hand.
+                           Ich las vor einiger zeit, im Schwäb: Merkur, daß ein
+                           H. Professor A. Schott, am Schillerfeste eine rede; oder vorlesung
+                           gehalten habe: wen konnte ich mir anderst darunter denken, als
+                           den mir so werten ehemaligen Zúrcher Professor? móge also
+                           mein irrtum faustis avibus begangen sein!
+                           Iren freund καπνοο zu sehen und kennen zu lernen, soll
+                           mich ser erfreuen; da wir so nahe nachbaren sind, in
+                           einer kleinen stunde fart man von hier nach Friederichshafen;
+                           so mache ich mir hofnung, so eitel bin ich noch in hohem alter,</p>
+                        
+                        <p>
+                           daß er bei näherer bekanntschaft mit dem alten Laßbergaere,
+                           vielleicht anlaß nemen wird seine besuche auf der alten Dagobertsburg
+                           recht oft zu wiederholen. welch ein genuß für mich, wenn ich
+                           mir in im einen literarischen freund erwerben könnte! hier, und
+                           auf viele meilen in die runde, ist auch nicht ein für mich umgänglicher
+                           mann: und das bedürfniß der mitteilung, wenn auch nur
+                           einer literarischen, ist in meiner noch immer warmen brust,
+                           noch nie verstummt. Sagen Sie also dem Reuchlinus nur: er
+                           möchte mich ia recht bald das vergnügen seiner bekanntschaft
+                           geniessen lassen, und sollte er mich hier nicht treffen; so fürt
+                           in das dampfboot in 35 minuten ins bad nach Überlingen, von
+                           wo ich in sogleich in die alte Meeresburg zurükbringen werde.
+                           Von des guten Gampers naher vermälung, gab uns vorige woche
+                           ein H: Ziegler aus Winterthur kunde, der uns mit seiner frau besuchte.
+                           wir nemen beide recht herzlichen anteil daran: möge es im wol gehen!
+                           Caeterum vale et fave
+                           Laßbergio.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

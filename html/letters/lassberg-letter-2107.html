@@ -1,0 +1,286 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (20.02.1839).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11462 (HS00900363)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2657</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Darf ein unverschämter Bodenseequerulant und Sollicitant vor Ihnen erscheinen, der
+                           nicht
+                           <br>einmal weiß, ob er an Eppishausen oder endlich definitiv an der Dagobertsburg zu Meersburg
+                           <br>anzuklopfen hat, und deßwegen diese Zeilen an den Herrn Kunsthändler Pecht in Konstanz
+                           einschließt,
+                           <br>den er um ein Verzeichniß der Ansichten etc. über den Bodensee ersucht.?
+                           <br>Der Druck meiner neuen Auflage des Bodensee's soll nämlich demallernächst beginnen,
+                           und
+                           <br>ich habe zusammen- und nachgetragen was in meinen Kräften stand, besonders Ihre durchschossenen
+                           und
+                           <br>mit Berichtigungen gespickten Aushängebogen von 1826 pünktlich benutzt. Vergebens
+                           aber habe ich
+                           <br>auf Ihr theures, mir in Aussicht gestelltes, Handexemplar gehofft. Dieses erwarte
+                           ich auch nicht mehr;
+                           <br>denn ich denke es mir noch nicht ausgepackt oder gefunden. Meine unverschämten Bitten
+                           gehen
+                           <br>aber nur dahin:
+                           <br>1.) in einem freundlichen Briefe mir das Verzeichniß der Eppishäuser = respective
+                           Meers-
+                           <br>burger Handschriften des Meisters Sepp geneigtest vervollständigen zu wollen, da ohne
+                           Zweifel
+                           <br>diese Sammlung seit 1825 sich vermehrt hat.
+                           <br>2.) Mir über die Ueberlinger Bibliothek und deren Stifter, so wie über den herrlichen
+                           Rathhaus-
+                           <br>saal ein paar belehrende Worte zu schreiben.
+                           <br>3.) Mir wo möglich einen kurzen Ueberblick über den Zustand der Dampfschifffahrt auf
+                           dem
+                           <br>See, wie er im Sommer 1839 seyn wird, zu geben.
+                           <br>Nicht wahr, ich bin ein unverschämter Presser? Ueber Schloß Meersburg hoffe ich das
+                           Nöthige
+                           <br>aus Ihrem lieben Briefe des vorigen Frühjahrs nachtragen zu können.
+                           <br>Diese meine Zudringlichkeit verschafft mir doch, worauf ich mich königlich freue,
+                           wie ich hoffe,
+                           <br>einen freundlichen Gegengruß meines edeln Gönners und sagt mir und Sophie'n, wie Er,
+                           <br>wie die gnädige Frau, wie das holde, leider von mir noch ungeschaute, allemanische
+                           Zwillingspaar
+                           <br>sich befindet, und durch diesen widerwärtigen, mit Orkanen überraschenden Winter gekommen
+                           <br>ist.
+                           <br>Nachdem ich Ihnen nach meiner Zuhausekunft von den herrlichen paar Tagen von Ueberlingen
+                           <br>und Meersburg mit meinen hoffentl. glükl. in Eppishausen angelangten Gedichten geschrieben,
+                           <br>befielen die Masern nacheinander mein Kinderhäuflein, so weit es anwesend war, die
+                           beiden
+                           <br>Töchter und Ludwig; als sie hier glücklich und sporadisch vorüber waren, brachte sie
+                           unsre 16jährige
+                           <br>Schulchristlie (sie ist auf den Tag hin so alt wie mein Erstling!) wieder ins Dorf;
+                           nun wurden
+                           <br>sie epidemisch, es starben 13 arme Kinder in 6 Wochen daran und ich bekam vor lauter
+                           <br>Leichenreden noch im alten Jahr ein Katarrhfieber, von dem ich eigentlich erst seit
+                           einigen
+                           <br>Tagen recht hergestellt und so an Fett geschmolzen bin, daß ein Bauernmädchen, das
+                           einige
+                           <br>Wochen abwesend war, mit dem Ausruf aus der Kirche kam: O muoter, der herr ist gar
+                           <br>nümme so dick!
+                           <br>Sonst befinden wir uns im Angesicht der beschneiten Alb vortrefflich, und haben
+                           <br>fortwährend aus Bremen von unsrem Christoph gute Nachrichten.
+                           <br>Sophie, ich und Emilie (die junge Sophie ist beim Bräutigam) empfehlen uns
+                           <br>Ihnen und der Frau Baronin aufs angelegenste und ehrerbietigste, und ich bin, in
+                           <br>Erwartung einer gnädigen Absolution, mit treuer Liebe
+                           <br>Ihr
+                           <br>ganz gehorsamster
+                           <br>Gustav Schwab.
+                           <br>Uhland ist gottlob vom Sträflingsdienst in der Kammer
+                           <br>los und steckt ganz im Volksliede, das noch vor dem Odin
+                           <br>erscheinen soll. Wüßte er, daß ich schreibe, er grüßte
+                           <br>mit tausendmal.
+                           <br>Wie einmal am Bodensee gedruckt wird, zeige ichs Sie mit der Buchhandlung an, auf
+                           daß
+                           <br>Ihnen von der neuen Auflage nicht Berichtigungen ad Calcem
+                           <br>entgehen wird.</p>
+                        
+                        <p>
+                           <br>Seiner Hochwohlgeboren
+                           <br>Herrn Geheimenrath Baron
+                           <br>Joseph von Laßberg
+                           <br>in
+                           <br>Meersburg oder
+                           <br>Eppishausen.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Innigst verehrter Herr Baron!
+                           Darf ein unverschämter Bodenseequerulant und Sollicitant vor Ihnen erscheinen, der
+                           nicht
+                           einmal weiß, ob er an Eppishausen oder endlich definitiv an der Dagobertsburg zu Meersburg
+                           anzuklopfen hat, und deßwegen diese Zeilen an den Herrn Kunsthändler Pecht in Konstanz
+                           einschließt,
+                           den er um ein Verzeichniß der Ansichten etc. über den Bodensee ersucht.?
+                           Der Druck meiner neuen Auflage des Bodensee's soll nämlich demallernächst beginnen,
+                           und
+                           ich habe zusammen- und nachgetragen was in meinen Kräften stand, besonders Ihre durchschossenen
+                           und
+                           mit Berichtigungen gespickten Aushängebogen von 1826 pünktlich benutzt. Vergebens
+                           aber habe ich
+                           auf Ihr theures, mir in Aussicht gestelltes, Handexemplar gehofft. Dieses erwarte
+                           ich auch nicht mehr;
+                           denn ich denke es mir noch nicht ausgepackt oder gefunden. Meine unverschämten Bitten
+                           gehen
+                           aber nur dahin:
+                           1.) in einem freundlichen Briefe mir das Verzeichniß der Eppishäuser = respective
+                           Meers-
+                           burger Handschriften des Meisters Sepp geneigtest vervollständigen zu wollen, da ohne
+                           Zweifel
+                           diese Sammlung seit 1825 sich vermehrt hat.
+                           2.) Mir über die Ueberlinger Bibliothek und deren Stifter, so wie über den herrlichen
+                           Rathhaus-
+                           saal ein paar belehrende Worte zu schreiben.
+                           3.) Mir wo möglich einen kurzen Ueberblick über den Zustand der Dampfschifffahrt auf
+                           dem
+                           See, wie er im Sommer 1839 seyn wird, zu geben.
+                           Nicht wahr, ich bin ein unverschämter Presser? Ueber Schloß Meersburg hoffe ich das
+                           Nöthige
+                           aus Ihrem lieben Briefe des vorigen Frühjahrs nachtragen zu können.
+                           Diese meine Zudringlichkeit verschafft mir doch, worauf ich mich königlich freue,
+                           wie ich hoffe,
+                           einen freundlichen Gegengruß meines edeln Gönners und sagt mir und Sophie'n, wie Er,
+                           wie die gnädige Frau, wie das holde, leider von mir noch ungeschaute, allemanische
+                           Zwillingspaar
+                           sich befindet, und durch diesen widerwärtigen, mit Orkanen überraschenden Winter gekommen
+                           ist.
+                           Nachdem ich Ihnen nach meiner Zuhausekunft von den herrlichen paar Tagen von Ueberlingen
+                           und Meersburg mit meinen hoffentl. glükl. in Eppishausen angelangten Gedichten geschrieben,
+                           befielen die Masern nacheinander mein Kinderhäuflein, so weit es anwesend war, die
+                           beiden
+                           Töchter und Ludwig; als sie hier glücklich und sporadisch vorüber waren, brachte sie
+                           unsre 16jährige
+                           Schulchristlie (sie ist auf den Tag hin so alt wie mein Erstling!) wieder ins Dorf;
+                           nun wurden
+                           sie epidemisch, es starben 13 arme Kinder in 6 Wochen daran und ich bekam vor lauter
+                           Leichenreden noch im alten Jahr ein Katarrhfieber, von dem ich eigentlich erst seit
+                           einigen
+                           Tagen recht hergestellt und so an Fett geschmolzen bin, daß ein Bauernmädchen, das
+                           einige
+                           Wochen abwesend war, mit dem Ausruf aus der Kirche kam: O muoter, der herr ist gar
+                           nümme so dick!
+                           Sonst befinden wir uns im Angesicht der beschneiten Alb vortrefflich, und haben
+                           fortwährend aus Bremen von unsrem Christoph gute Nachrichten.
+                           Sophie, ich und Emilie (die junge Sophie ist beim Bräutigam) empfehlen uns
+                           Ihnen und der Frau Baronin aufs angelegenste und ehrerbietigste, und ich bin, in
+                           Erwartung einer gnädigen Absolution, mit treuer Liebe
+                           Ihr
+                           ganz gehorsamster
+                           Gustav Schwab.
+                           Uhland ist gottlob vom Sträflingsdienst in der Kammer
+                           los und steckt ganz im Volksliede, das noch vor dem Odin
+                           erscheinen soll. Wüßte er, daß ich schreibe, er grüßte
+                           mit tausendmal.
+                           Wie einmal am Bodensee gedruckt wird, zeige ichs Sie mit der Buchhandlung an, auf
+                           daß
+                           Ihnen von der neuen Auflage nicht Berichtigungen ad Calcem
+                           entgehen wird.</p>
+                        
+                        <p>
+                           Seiner Hochwohlgeboren
+                           Herrn Geheimenrath Baron
+                           Joseph von Laßberg
+                           in
+                           Meersburg oder
+                           Eppishausen.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

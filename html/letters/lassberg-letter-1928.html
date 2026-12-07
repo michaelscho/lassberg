@@ -1,0 +1,330 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Carl Gustav Abel an Joseph von Laßberg (20.08.1837).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11519 (HS00588143)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2577</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Verehrtester Herr Baron!
+                           <br>Endlich sind Ihre Bilder, von Danner in Ludwigsburg recht gut wieder hergestellt,
+                           bei mir an-
+                           <br>gelangt. Danner hat wie die Ihrigen 3., so auch das 4te d„heil. Wernher“ hergestellt,
+                           <br>lezteres gegen meinen Auftrag. Bey allen 4. fehlt übrigens noch der Firnis. Er hat
+                           <br>ihn bisjezt noch weggelaßen, weil der Goldgrund b. 2. der Bilder „Johan der Täufer“
+                           und
+                           <br>Martin“ fast ganz verwischt ist u. weñ er, was Sie wahrscheinlich wünschen werden,
+                           wieder her
+                           <br>gestellt werden soll, dieß vor dem Firnißen zu geschehen hat. Das Vergolden wie
+                           <br>auch das Firnißen ist eine Sache von ein paar Tagen. Ich bitte Sie nun um
+                           <br>gefällige Nachricht:
+                           <br>1. Ob die genañten 2. Bilder im Hintergrund wieder sollen matt vergoldet werden?
+                           <br>2. Ob sie alle, auch das nach Westphalen bestim̃te, sollen hier gefirnißt werden?
+                           <br>3. Ob ich die 2. Rahmen, d.h. die über Ihre 3. Bilder, u. die zu dem für Ihren Herrn
+                           Schwager
+                           <br>bestim̃ten „Wernher“ so soll malen laßen, wie die frühern Rahmen waren, roth
+                           <br>u. Gold?
+                           <br>Sobald ich Ihre Wünsche keñe, werde ich es besorgen u. die 2. Bilder an ihre Adreßen
+                           <br>abgehen laßen. Die Kisten sind schon gerichtet.
+                           <br>Auf die Statuten u. andern zur Belehrung u. Erläuterung erschinenen Schriften über
+                           die</p>
+                        
+                        <p>
+                           <br>hiesige Renten Anstalt liegen für Ihre Frau Gemahlin b. mir bereit.
+                           <br>In der Voraussezung, daß es nicht so große Eile damit habe, will ich dieses Paket
+                           der
+                           <br>Gemäldekiste beilegen, so wie auch ein größeres Schreiben v. G. Schwab.
+                           <br>Nach Ihrem freundschaftlichen Schreiben mahnen Sie mich auch noch einmal in Eppishausen
+                           zu sehen.
+                           <br>Ich hoffte von Jahr zu Jahr, auch einmal wieder Sie besuchen zu kön̄en. Aber seit
+                           2. Jahren bin ich kaum
+                           <br>auf 2. oder 3. Tage von Haus weggekom̄en. Bald Familien- bald Geschäfts Hinderniße
+                           laßen mich nicht
+                           <br>fort. Aber Sie mögen hinziehen, wohin Sie wollen, so werden Sie mir nicht zu weit
+                           weg wohnen,
+                           <br>um mir die Freude zu gön̄en, Sie zu besuchen. Es mag jezt recht lebendig in Ihrem
+                           Hause seyn
+                           <br>u. war es dort schon früher so äußerst angenehm, wie mag es sich jezt b. Weib u. Kind
+                           so freund-
+                           <br>lich u. heiter gestalten! Ein Gut, gleich Eppishausen, findet sich wohl nicht so leicht,
+                           <br>aber da Sie die Wahl am ganzen Bodensee herum haben, so läßt sich auch etwas recht
+                           Schönes wählen.
+                           <br>Auch Sie haben ein hartes, dch vieles Unwohlseyn Ihrer Lieben getrübtes Frühjahr gehabt.
+                           So
+                           <br>war weder Land noch Stadt, weder dißeits noch jenseits des Sees von dieser leidigen
+                           Grippe
+                           <br>verschont. Jezt hoffe ich sey wieder volle Gesundheit bey Allen zu Haus u. habe e.
+                           treue
+                           <br>bleibende Stätte aufgeschlagen. Ich habe auch viel Angst dchgemacht. Im Frühjahr
+                           <br>waren 3. Kinder, wovon 2. tödtlich, krank; u. noch vor ein paar Wochen bekamen sie
+                           wieder
+                           <br>alle, übrigens leichte, Krankheits Anfälle. Nun ist Gottlob! wieder Alles wohl.</p>
+                        
+                        <p>
+                           <br>In den lezten Tagen Aprils erfreute mich m. l. Frau wieder mit einem Buben, der herrlich
+                           <br>gedeiht. Jezt hat mir Gott 5. Kinder geschenkt, wovon 4. leben. Sie sind meine Haupt
+                           Freude.
+                           <br>Auch meinem Bruder Otto in Leonberg wurde im Maj die Freude zu Theil, nach 7jähriger
+                           Ehe Vater
+                           <br>zu werden. Er hat seinen Kleinen Sigurd Friedrich getauft. Mein Bruder leidet seit
+                           einiger Zeit an Rheumatismen,
+                           <br>zu deren Vertreibung er sein UniversalMittel, eine Reise gegenwärtig anwendet; er
+                           will am Rhein hinab
+                           <br>bis nach Cölln. G. Schwab leidet seit einiger Zeit im Hals; eine Art Gicht hat sich
+                           in den Kehlkopf ge-
+                           <br>sezt; er ist deshalb seit einigen Tagen im Wildbad. Uhland ist wohl u. komt von s.
+                           Tübingen nur selten
+                           <br>weg. U. Freund Mayer v. Waiblingen hält einen CurMonat Hieher.
+                           <br>Die Staufen Sache ist immer noch nicht weiter gediehen, weil die Gemeinde, als sehr
+                           arm, so schwer dazu
+                           <br>komt, eine neue Kirche zu erbauen, u. ehe dieß bestimt u. uns die alte für unsere
+                           Zweke sicher
+                           <br>ist, wir nicht wißen können, was im Einzelnen von uns geschehen wird, wir daher auch
+                           dem
+                           <br>Publicum Nichts Bestimtes ankündigen können, deswegen auch lieber so lange schweigen.
+                           Doch
+                           <br>aufgeschoben soll nicht aufgehoben seyn!
+                           <br>Ich hoffe u. wünsche sehr, daß Ihr Fuß in diesem Sommer sich wesentlich gebeßert habe,
+                           und
+                           <br>daß Sie im Uebrigen mit Ihrer Frau Gemahlin und Ihren goldgelokten Kleinen sich
+                           <br>recht wohl befinden. Laßen Sie u. Ihre Frau Gemahlin Ihnen beyden mich recht
+                           <br>angelegentlich empfohlen seyn u. empfangen Sie den wiederholten Ausdruk der
+                           <br>größten Verehrung u. Ergebenheit mit der ich bin
+                           <br>Ihr G. Abel.</p>
+                        
+                        <p>
+                           <br>Sr Hochwohlgeboren
+                           <br>Herrn Baron von Cotta's Erben
+                           <br>auf
+                           <br>der Herrschaft Dotternhausen
+                           <br>Oberamts Balingen.</p>
+                        
+                        <p>
+                           <br>Brief 20. 8. 1834 ist
+                           <br>1837 zu datieren!
+                           <br>(Geburt des Sohnes Sigurd:
+                           <br>dieser war 1837 geboren (ADB
+                           <br>1, 16 f.)
+                           <br>11 519</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Verehrtester Herr Baron!
+                           Endlich sind Ihre Bilder, von Danner in Ludwigsburg recht gut wieder hergestellt,
+                           bei mir an-
+                           gelangt. Danner hat wie die Ihrigen 3., so auch das 4te d„heil. Wernher“ hergestellt,
+                           lezteres gegen meinen Auftrag. Bey allen 4. fehlt übrigens noch der Firnis. Er hat
+                           ihn bisjezt noch weggelaßen, weil der Goldgrund b. 2. der Bilder „Johan der Täufer“
+                           und
+                           Martin“ fast ganz verwischt ist u. weñ er, was Sie wahrscheinlich wünschen werden,
+                           wieder her
+                           gestellt werden soll, dieß vor dem Firnißen zu geschehen hat. Das Vergolden wie
+                           auch das Firnißen ist eine Sache von ein paar Tagen. Ich bitte Sie nun um
+                           gefällige Nachricht:
+                           1. Ob die genañten 2. Bilder im Hintergrund wieder sollen matt vergoldet werden?
+                           2. Ob sie alle, auch das nach Westphalen bestim̃te, sollen hier gefirnißt werden?
+                           3. Ob ich die 2. Rahmen, d.h. die über Ihre 3. Bilder, u. die zu dem für Ihren Herrn
+                           Schwager
+                           bestim̃ten „Wernher“ so soll malen laßen, wie die frühern Rahmen waren, roth
+                           u. Gold?
+                           Sobald ich Ihre Wünsche keñe, werde ich es besorgen u. die 2. Bilder an ihre Adreßen
+                           abgehen laßen. Die Kisten sind schon gerichtet.
+                           Auf die Statuten u. andern zur Belehrung u. Erläuterung erschinenen Schriften über
+                           die</p>
+                        
+                        <p>
+                           hiesige Renten Anstalt liegen für Ihre Frau Gemahlin b. mir bereit.
+                           In der Voraussezung, daß es nicht so große Eile damit habe, will ich dieses Paket
+                           der
+                           Gemäldekiste beilegen, so wie auch ein größeres Schreiben v. G. Schwab.
+                           Nach Ihrem freundschaftlichen Schreiben mahnen Sie mich auch noch einmal in Eppishausen
+                           zu sehen.
+                           Ich hoffte von Jahr zu Jahr, auch einmal wieder Sie besuchen zu kön̄en. Aber seit
+                           2. Jahren bin ich kaum
+                           auf 2. oder 3. Tage von Haus weggekom̄en. Bald Familien- bald Geschäfts Hinderniße
+                           laßen mich nicht
+                           fort. Aber Sie mögen hinziehen, wohin Sie wollen, so werden Sie mir nicht zu weit
+                           weg wohnen,
+                           um mir die Freude zu gön̄en, Sie zu besuchen. Es mag jezt recht lebendig in Ihrem
+                           Hause seyn
+                           u. war es dort schon früher so äußerst angenehm, wie mag es sich jezt b. Weib u. Kind
+                           so freund-
+                           lich u. heiter gestalten! Ein Gut, gleich Eppishausen, findet sich wohl nicht so leicht,
+                           aber da Sie die Wahl am ganzen Bodensee herum haben, so läßt sich auch etwas recht
+                           Schönes wählen.
+                           Auch Sie haben ein hartes, dch vieles Unwohlseyn Ihrer Lieben getrübtes Frühjahr gehabt.
+                           So
+                           war weder Land noch Stadt, weder dißeits noch jenseits des Sees von dieser leidigen
+                           Grippe
+                           verschont. Jezt hoffe ich sey wieder volle Gesundheit bey Allen zu Haus u. habe e.
+                           treue
+                           bleibende Stätte aufgeschlagen. Ich habe auch viel Angst dchgemacht. Im Frühjahr
+                           waren 3. Kinder, wovon 2. tödtlich, krank; u. noch vor ein paar Wochen bekamen sie
+                           wieder
+                           alle, übrigens leichte, Krankheits Anfälle. Nun ist Gottlob! wieder Alles wohl.</p>
+                        
+                        <p>
+                           In den lezten Tagen Aprils erfreute mich m. l. Frau wieder mit einem Buben, der herrlich
+                           gedeiht. Jezt hat mir Gott 5. Kinder geschenkt, wovon 4. leben. Sie sind meine Haupt
+                           Freude.
+                           Auch meinem Bruder Otto in Leonberg wurde im Maj die Freude zu Theil, nach 7jähriger
+                           Ehe Vater
+                           zu werden. Er hat seinen Kleinen Sigurd Friedrich getauft. Mein Bruder leidet seit
+                           einiger Zeit an Rheumatismen,
+                           zu deren Vertreibung er sein UniversalMittel, eine Reise gegenwärtig anwendet; er
+                           will am Rhein hinab
+                           bis nach Cölln. G. Schwab leidet seit einiger Zeit im Hals; eine Art Gicht hat sich
+                           in den Kehlkopf ge-
+                           sezt; er ist deshalb seit einigen Tagen im Wildbad. Uhland ist wohl u. komt von s.
+                           Tübingen nur selten
+                           weg. U. Freund Mayer v. Waiblingen hält einen CurMonat Hieher.
+                           Die Staufen Sache ist immer noch nicht weiter gediehen, weil die Gemeinde, als sehr
+                           arm, so schwer dazu
+                           komt, eine neue Kirche zu erbauen, u. ehe dieß bestimt u. uns die alte für unsere
+                           Zweke sicher
+                           ist, wir nicht wißen können, was im Einzelnen von uns geschehen wird, wir daher auch
+                           dem
+                           Publicum Nichts Bestimtes ankündigen können, deswegen auch lieber so lange schweigen.
+                           Doch
+                           aufgeschoben soll nicht aufgehoben seyn!
+                           Ich hoffe u. wünsche sehr, daß Ihr Fuß in diesem Sommer sich wesentlich gebeßert habe,
+                           und
+                           daß Sie im Uebrigen mit Ihrer Frau Gemahlin und Ihren goldgelokten Kleinen sich
+                           recht wohl befinden. Laßen Sie u. Ihre Frau Gemahlin Ihnen beyden mich recht
+                           angelegentlich empfohlen seyn u. empfangen Sie den wiederholten Ausdruk der
+                           größten Verehrung u. Ergebenheit mit der ich bin
+                           Ihr G. Abel.</p>
+                        
+                        <p>
+                           Sr Hochwohlgeboren
+                           Herrn Baron von Cotta's Erben
+                           auf
+                           der Herrschaft Dotternhausen
+                           Oberamts Balingen.</p>
+                        
+                        <p>
+                           Brief 20. 8. 1834 ist
+                           1837 zu datieren!
+                           (Geburt des Sohnes Sigurd:
+                           dieser war 1837 geboren (ADB
+                           1, 16 f.)
+                           11 519</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

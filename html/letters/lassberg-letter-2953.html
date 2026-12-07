@@ -1,0 +1,256 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Heinrich Bernhard von Andlaw-Birseck an Joseph von Laßberg (07.01.1851).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Seite 4 wurde von der Texterkennung
+                  nicht erfasst und fehlt. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1537</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>3099</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1537/">https://dl.ub.uni-freiburg.de/diglit/autogr1537/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1.
+                           <br>Freiburg d 7t Januar 1851
+                           <br>Sehr verehrter Freund und Herr!
+                           <br>Ich beginne vorläufig meinen Brief, um
+                           <br>Ihnen von Herzen für die liebevolle Art
+                           <br>zu danken, womit Sie mein Schreiben und
+                           <br>die Sendung aufgenommen haben; wann ich
+                           <br>den Brief absende, weiß ich nicht, da ich
+                           <br>einen Aufruf beilegen möchte den ich dies-
+                           <br>mal allein niedergeschrieben habe und dabei
+                           <br>nur Manches aus dem Vortrage Stolbergs
+                           <br>benuzte welchen er hier bei Einführung des
+                           <br>Bonifaciusvereines hielt. Mithin ist die
+                           <br>Sache wenigstens aus einem Guß, sollte es
+                           <br>auch gerade kein guter sein, ist es gut
+                           <br>gemeint. Da den guten Dekan Geier
+                           <br>der Schlag getroffen hat, so nehme ich mir
+                           <br>die Freiheit die Sache an Sie zu schicken,
+                           <br>da Sie ja ohnehin die Seele der katholischen</p>
+                        
+                        <p>
+                           <br>Strebungen sind. Vielleicht haben Sie die
+                           <br>Güte gelegenheitlich auch Exemplare nach
+                           <br>Überlingen, Pfullendorf, Salem pp
+                           <br>zu bringen, um allenthalben wieder ein
+                           <br>wenig zu wecken, wozu wahrlich die Zeit
+                           <br>auffordert. Ist mir doch, als liege in
+                           <br>diesen Missionen ein Wehruf, wie jene
+                           <br>Stime, welche 7 Jahre lang „Wehe" rief
+                           <br>über Jerusalem; dieses Wehe ertönt
+                           <br>über die Fürsten und die Leiter der
+                           <br>Völker. Die Kirche erscheint mir, wie
+                           <br>jene Berge, wohin man flüchten müsse,
+                           <br>nach Christi Wort wenn die Tage der
+                           <br>Erfüllung des Fluches kommen.
+                           <br>Ich wende mich zu der Beantwortung
+                           <br>Ihrer Fragen: Der Beichtstuhl wurde
+                           <br>hier in der ersten Zeit, von Seite der
+                           <br>tief verknöcherten Spießbürger schwach</p>
+                        
+                        <p>
+                           <br>besucht, doch hat sich dies beßer gemacht,
+                           <br>als es zu erwarten war. Freilich hat
+                           <br>das Frauengeschlecht, wie überall, die
+                           <br>Palme errungen. Die Wirkungen sind
+                           <br>im Ganzen gros und tief, es bedürfte blos
+                           <br>der nachhaltigen, kirchlichen Pflege, um
+                           <br>überall dauernde Früchte zu erzielen.
+                           <br>Gott wird auch hierin helfen. Ohne eine
+                           <br>kräftige, bischöfliche Hand wird es nicht ge-
+                           <br>lingen, Einheit in den Gang der Dinge
+                           <br>zu erzielen. ich hoffe, daß eine Fürsorge
+                           <br>auch hierin und zwar unter Mitwirkung
+                           <br>Roms nicht ferne steht; dies vertraulich.
+                           <br>Wenn aber ein Bischof soll handeln
+                           <br>können, muß er das katholische Volk
+                           <br>hinter sich haben; die Mißionen wirken
+                           <br>hierin im Großen, die kath. Vereine
+                           <br>sollten aber dieses Streben in den</p>
+                        
+                        <p><span class="text-muted fst-italic">[Seite 4 wurde von der Texterkennung nicht erfasst und fehlt]</span></p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1.
+                           Freiburg d 7t Januar 1851
+                           Sehr verehrter Freund und Herr!
+                           Ich beginne vorläufig meinen Brief, um
+                           Ihnen von Herzen für die liebevolle Art
+                           zu danken, womit Sie mein Schreiben und
+                           die Sendung aufgenommen haben; wann ich
+                           den Brief absende, weiß ich nicht, da ich
+                           einen Aufruf beilegen möchte den ich dies-
+                           mal allein niedergeschrieben habe und dabei
+                           nur Manches aus dem Vortrage Stolbergs
+                           benuzte welchen er hier bei Einführung des
+                           Bonifaciusvereines hielt. Mithin ist die
+                           Sache wenigstens aus einem Guß, sollte es
+                           auch gerade kein guter sein, ist es gut
+                           gemeint. Da den guten Dekan Geier
+                           der Schlag getroffen hat, so nehme ich mir
+                           die Freiheit die Sache an Sie zu schicken,
+                           da Sie ja ohnehin die Seele der katholischen</p>
+                        
+                        <p>
+                           Strebungen sind. Vielleicht haben Sie die
+                           Güte gelegenheitlich auch Exemplare nach
+                           Überlingen, Pfullendorf, Salem pp
+                           zu bringen, um allenthalben wieder ein
+                           wenig zu wecken, wozu wahrlich die Zeit
+                           auffordert. Ist mir doch, als liege in
+                           diesen Missionen ein Wehruf, wie jene
+                           Stime, welche 7 Jahre lang „Wehe" rief
+                           über Jerusalem; dieses Wehe ertönt
+                           über die Fürsten und die Leiter der
+                           Völker. Die Kirche erscheint mir, wie
+                           jene Berge, wohin man flüchten müsse,
+                           nach Christi Wort wenn die Tage der
+                           Erfüllung des Fluches kommen.
+                           Ich wende mich zu der Beantwortung
+                           Ihrer Fragen: Der Beichtstuhl wurde
+                           hier in der ersten Zeit, von Seite der
+                           tief verknöcherten Spießbürger schwach</p>
+                        
+                        <p>
+                           besucht, doch hat sich dies beßer gemacht,
+                           als es zu erwarten war. Freilich hat
+                           das Frauengeschlecht, wie überall, die
+                           Palme errungen. Die Wirkungen sind
+                           im Ganzen gros und tief, es bedürfte blos
+                           der nachhaltigen, kirchlichen Pflege, um
+                           überall dauernde Früchte zu erzielen.
+                           Gott wird auch hierin helfen. Ohne eine
+                           kräftige, bischöfliche Hand wird es nicht ge-
+                           lingen, Einheit in den Gang der Dinge
+                           zu erzielen. ich hoffe, daß eine Fürsorge
+                           auch hierin und zwar unter Mitwirkung
+                           Roms nicht ferne steht; dies vertraulich.
+                           Wenn aber ein Bischof soll handeln
+                           können, muß er das katholische Volk
+                           hinter sich haben; die Mißionen wirken
+                           hierin im Großen, die kath. Vereine
+                           sollten aber dieses Streben in den</p>
+                        
+                        <p><span class="text-muted fst-italic">[Seite 4 wurde von der Texterkennung nicht erfasst und fehlt]</span></p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.994828,7.849881], label: "Freiburg i. Brsg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

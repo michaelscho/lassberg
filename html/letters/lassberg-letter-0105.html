@@ -1,0 +1,321 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (06.04.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>31/93</p>
+                        <p><strong>Registernummer (Harris): </strong>61</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0105">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0105</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>93.
+                           <br>D. 6. April. 1806.
+                           <br>Schon zwei Posttage, Theure Mathilde! keine Zeile von deiner lieben
+                           <br>Hand! – der 25 Maerz war für uns ein Tag heiliger und trauriger
+                           <br>Feier, von da erwartete ich also nichts; aber der Heutige, dachte
+                           <br>ich, sollte mich für diese Entbehrung schadlos halten, und
+                           <br>es kam nichts. Indessen hörte ich doch heute hier, daß du
+                           <br>diesen Frühling nach Spa Lausanne gehen wirst, und man
+                           <br>hoft dich auf der Hin = oder Her = Reise hier durch kommen
+                           <br>zu sehen. Mein lezter Brief; denn mit der Mittwochs =
+                           <br>post konnte ich in Geschäften abwesend, nicht schreiben,
+                           <br>wird dir meine Befürchtniße, in Betref meiner Begleitung
+                           <br>gesagt haben. Die heute in Umlauf gekommene Nachricht
+                           <br>von deiner Reise, läßt mich hoffen daß diese Befürchtniße
+                           <br>nicht eingetroffen sind, und so darf ich schon deinen Plan
+                           <br>verfolgen und dir in Gefolge des in deinem lezten Schreiben
+                           <br>erwähnten Aufftrages sagen, daß: um eine schikliche Wohnung
+                           <br>in oder bei Lausanne zu bestellen, es nöthig sein wird, mich selbst da =
+                           <br>hin zu begeben, welches mit der Hin = und Her = reise 8 Tage weg =
+                           <br>nehmen kann. In Lausanne habe ich eine Bekanntschaft,
+                           <br>welche mich in den Stand sezen wird, dir ein reizendes Pläzchen
+                           <br>an den Ufern des Genfer Sees auszusuchen. Deine Reise würde
+                           <br>dann über Regensburg, Augsburg, Memmingen, Wangen, Bregenz,
+                           <br>St. Gallen, Wyl, Zürich, Baden, Arau, und Berne gehen, von wo noch
+                           <br>18 Stunde bis Lausanne sind. Ich koennte dir dann bis Zürich;
+                           <br>oder Baden entgegen kommen. Aber verzeih, deinem armen Freunde,
+                           <br>wenn er dir offen bekennt, daß er dies Alles ohne einen Geld Vorschuß</p>
+                        
+                        <p>
+                           <br>von deiner Seite nicht berichtigen kann, daß er die Namen derjenigen
+                           <br>welche du mitbringst wißen muß, und auch, ob er dir einen Koch von
+                           <br>hier mitbringen soll? denn die Speisen aus der Stadt kommen zu
+                           <br>laßen würde nicht wohl angehen. Es sind eine solche Menge
+                           <br>Kleinigkeiten bei dieser Sache zu fragen und zu wißen, daß mir
+                           <br>ordentlich bang wird, deine Geduld damit zu ermüden, und doch
+                           <br>die ganze Einrichtung über mich allein zu nehmen, laeßt mich die
+                           <br>Kritik derjenigen, welche dich begleiten werden befürchten, da ich
+                           <br>weiß wie theuer es in der Schweiz zu leben ist. Noch eine Frage:
+                           <br>wirst du ganz ohne Pferde sein koennen, und wird es beßer sein,
+                           <br>welche mitzunehmen; oder einen Postzug aus dem nähergelegenen
+                           <br>Donaueschingen kommen zu laßen? – Schreibe mir beste Mathilde!
+                           <br>ausführlich über all dieses. Es sind so viele Rüksichten zu nehmen,
+                           <br>daß ich mich nicht genug verwahren kann, und du wünschest doch
+                           <br>gewiß daß Salgas in jeder Hinsicht beruhiget seie.
+                           <br>Von dem was ich bei all diesem empfinde, laß mich schweigen, es wäre
+                           <br>große Kunst, es mit Worten auszudrüken, genug, daß ich wachend
+                           <br>und schlafend an diese Reise denke, brauche ich Mathilden mehr
+                           <br>zu sagen? –
+                           <br>Bei uns traegt man sich mit neuen Arrondirungs Projecten,
+                           <br>nach welchen Schwaben eine ganz neue Gestalt bekommen müßte,
+                           <br>und welche nicht von aller Warscheinlichkeit entblößt sind.
+                           <br>Die Aussteuer der Prinzeßin Stephanie /: Frankfurt und das Darm-
+                           <br>städtsche:/ sezt Baden in den Fall einen Theil des Breisgaues und
+                           <br>seine Besizungen am Bodensee abzutreten, Wirtemberg soll dies,</p>
+                        
+                        <p>
+                           <br>samt dem Canton Schafhausen erhalten, und zu Arrondirung,
+                           <br>Fürstenberg seine böhmische Besizungen an Schwarzenberg, Auers-
+                           <br>berg, Dietrichstein etc etc abtreten, und dagegen ein arrondirtes
+                           <br>geschlossenes Land in Schwaben erhalten. Fürstenberg koennte
+                           <br>dabei ohne Verlurst ausgehen, besonders, wenn es nach der Seelen-
+                           <br>Zal, welche bei allen Compensationen bisher den Masstab gaben,
+                           <br>und in einer milderen Gegend, entschädiget würde. Ich habe
+                           <br>dabei eine Frage: wird das Aequivalent der böhmischen Besizungen,
+                           <br>welche sich im reinen Ertrage zu den Schwäbischen, wie 2 zu 3
+                           <br>verhalten mögen, auch unter die nämliche Vormundschaft,
+                           <br>und Administrazion kommen und die F. E. ihre deshalb be-
+                           <br>sizende Gerechtsame, gegen eine järlich zu bestimmende Summe
+                           <br>zu ihrem und ihres Sohnes Unterhalt; abtreten, und folglich
+                           <br>sich gewissermassen von der hiesigen Rigierung abhängig
+                           <br>machen? – über diese Frage wünschte Salgar sehr eine
+                           <br>teutsche Antwort zu lesen. Der Geist der Zeit und der Geist der
+                           <br>jenigen, welche sich hier einbilden zu regieren, rechtfertigen den
+                           <br>Fragenden.
+                           <br>Schneiders Relation über seine Campagne in Italien, ist nicht
+                           <br>fertig geworden, und das Hirschfangen im Thiergarten wird
+                           <br>mich auch die kommende Woche noch abhalten, sie vollends
+                           <br>abzuschreiben.</p>
+                        
+                        <p>
+                           <br>Lasse dir doch Geliebte Mathilde! von Reichards, herzog. Sächsiesch
+                           <br>Kriegs Rats, malerische Reise durch einen grossen Theil der Schweiz
+                           <br>vor und nach der Revoluzion. Jena. 1805. kommen, sie
+                           <br>werden dir einen sehr angenehmen Genuss gewähren.
+                           <br>Johannes Müllers, Geschichte der eidgenossenen Bünde, besizest du
+                           <br>ohne Zweifel schon; mit diesen zwei Werken ausgerüstet, soll,
+                           <br>hoffe ich, die Reise auch für deinen Sohn nicht ohne reelen Gewinn
+                           <br>sein. Sieh – da – schon wieder an der Schweiz – oh Mathilde!
+                           <br>weil ich da wieder finden soll, schwebt mir dies land tag und
+                           <br>nacht im Sinne. Lebe wohl Einziggeliebte! ich erwarte
+                           <br>mit sehnsucht deine Antwort, und umarme dich mit dem
+                           <br>heiligen Kusse.
+                           <br>Dein
+                           <br>Salgar</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           93.
+                           D. 6. April. 1806.
+                           Schon zwei Posttage, Theure Mathilde! keine Zeile von deiner lieben
+                           Hand! – der 25 Maerz war für uns ein Tag heiliger und trauriger
+                           Feier, von da erwartete ich also nichts; aber der Heutige, dachte
+                           ich, sollte mich für diese Entbehrung schadlos halten, und
+                           es kam nichts. Indessen hörte ich doch heute hier, daß du
+                           diesen Frühling nach Spa Lausanne gehen wirst, und man
+                           hoft dich auf der Hin = oder Her = Reise hier durch kommen
+                           zu sehen. Mein lezter Brief; denn mit der Mittwochs =
+                           post konnte ich in Geschäften abwesend, nicht schreiben,
+                           wird dir meine Befürchtniße, in Betref meiner Begleitung
+                           gesagt haben. Die heute in Umlauf gekommene Nachricht
+                           von deiner Reise, läßt mich hoffen daß diese Befürchtniße
+                           nicht eingetroffen sind, und so darf ich schon deinen Plan
+                           verfolgen und dir in Gefolge des in deinem lezten Schreiben
+                           erwähnten Aufftrages sagen, daß: um eine schikliche Wohnung
+                           in oder bei Lausanne zu bestellen, es nöthig sein wird, mich selbst da =
+                           hin zu begeben, welches mit der Hin = und Her = reise 8 Tage weg =
+                           nehmen kann. In Lausanne habe ich eine Bekanntschaft,
+                           welche mich in den Stand sezen wird, dir ein reizendes Pläzchen
+                           an den Ufern des Genfer Sees auszusuchen. Deine Reise würde
+                           dann über Regensburg, Augsburg, Memmingen, Wangen, Bregenz,
+                           St. Gallen, Wyl, Zürich, Baden, Arau, und Berne gehen, von wo noch
+                           18 Stunde bis Lausanne sind. Ich koennte dir dann bis Zürich;
+                           oder Baden entgegen kommen. Aber verzeih, deinem armen Freunde,
+                           wenn er dir offen bekennt, daß er dies Alles ohne einen Geld Vorschuß</p>
+                        
+                        <p>
+                           von deiner Seite nicht berichtigen kann, daß er die Namen derjenigen
+                           welche du mitbringst wißen muß, und auch, ob er dir einen Koch von
+                           hier mitbringen soll? denn die Speisen aus der Stadt kommen zu
+                           laßen würde nicht wohl angehen. Es sind eine solche Menge
+                           Kleinigkeiten bei dieser Sache zu fragen und zu wißen, daß mir
+                           ordentlich bang wird, deine Geduld damit zu ermüden, und doch
+                           die ganze Einrichtung über mich allein zu nehmen, laeßt mich die
+                           Kritik derjenigen, welche dich begleiten werden befürchten, da ich
+                           weiß wie theuer es in der Schweiz zu leben ist. Noch eine Frage:
+                           wirst du ganz ohne Pferde sein koennen, und wird es beßer sein,
+                           welche mitzunehmen; oder einen Postzug aus dem nähergelegenen
+                           Donaueschingen kommen zu laßen? – Schreibe mir beste Mathilde!
+                           ausführlich über all dieses. Es sind so viele Rüksichten zu nehmen,
+                           daß ich mich nicht genug verwahren kann, und du wünschest doch
+                           gewiß daß Salgas in jeder Hinsicht beruhiget seie.
+                           Von dem was ich bei all diesem empfinde, laß mich schweigen, es wäre
+                           große Kunst, es mit Worten auszudrüken, genug, daß ich wachend
+                           und schlafend an diese Reise denke, brauche ich Mathilden mehr
+                           zu sagen? –
+                           Bei uns traegt man sich mit neuen Arrondirungs Projecten,
+                           nach welchen Schwaben eine ganz neue Gestalt bekommen müßte,
+                           und welche nicht von aller Warscheinlichkeit entblößt sind.
+                           Die Aussteuer der Prinzeßin Stephanie /: Frankfurt und das Darm-
+                           städtsche:/ sezt Baden in den Fall einen Theil des Breisgaues und
+                           seine Besizungen am Bodensee abzutreten, Wirtemberg soll dies,</p>
+                        
+                        <p>
+                           samt dem Canton Schafhausen erhalten, und zu Arrondirung,
+                           Fürstenberg seine böhmische Besizungen an Schwarzenberg, Auers-
+                           berg, Dietrichstein etc etc abtreten, und dagegen ein arrondirtes
+                           geschlossenes Land in Schwaben erhalten. Fürstenberg koennte
+                           dabei ohne Verlurst ausgehen, besonders, wenn es nach der Seelen-
+                           Zal, welche bei allen Compensationen bisher den Masstab gaben,
+                           und in einer milderen Gegend, entschädiget würde. Ich habe
+                           dabei eine Frage: wird das Aequivalent der böhmischen Besizungen,
+                           welche sich im reinen Ertrage zu den Schwäbischen, wie 2 zu 3
+                           verhalten mögen, auch unter die nämliche Vormundschaft,
+                           und Administrazion kommen und die F. E. ihre deshalb be-
+                           sizende Gerechtsame, gegen eine järlich zu bestimmende Summe
+                           zu ihrem und ihres Sohnes Unterhalt; abtreten, und folglich
+                           sich gewissermassen von der hiesigen Rigierung abhängig
+                           machen? – über diese Frage wünschte Salgar sehr eine
+                           teutsche Antwort zu lesen. Der Geist der Zeit und der Geist der
+                           jenigen, welche sich hier einbilden zu regieren, rechtfertigen den
+                           Fragenden.
+                           Schneiders Relation über seine Campagne in Italien, ist nicht
+                           fertig geworden, und das Hirschfangen im Thiergarten wird
+                           mich auch die kommende Woche noch abhalten, sie vollends
+                           abzuschreiben.</p>
+                        
+                        <p>
+                           Lasse dir doch Geliebte Mathilde! von Reichards, herzog. Sächsiesch
+                           Kriegs Rats, malerische Reise durch einen grossen Theil der Schweiz
+                           vor und nach der Revoluzion. Jena. 1805. kommen, sie
+                           werden dir einen sehr angenehmen Genuss gewähren.
+                           Johannes Müllers, Geschichte der eidgenossenen Bünde, besizest du
+                           ohne Zweifel schon; mit diesen zwei Werken ausgerüstet, soll,
+                           hoffe ich, die Reise auch für deinen Sohn nicht ohne reelen Gewinn
+                           sein. Sieh – da – schon wieder an der Schweiz – oh Mathilde!
+                           weil ich da wieder finden soll, schwebt mir dies land tag und
+                           nacht im Sinne. Lebe wohl Einziggeliebte! ich erwarte
+                           mit sehnsucht deine Antwort, und umarme dich mit dem
+                           heiligen Kusse.
+                           Dein
+                           Salgar</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

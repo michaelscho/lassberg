@@ -1,0 +1,524 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (02.02.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>22</p>
+                        <p><strong>Registernummer (Harris): </strong>627</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>22. 1829. 2t. Febr. Eppishausen am 2. Hornungs
+                           <br>Freyherr v. Laßberg. 1829.
+                           <br>Ir Schreiben vom 20 Januar, mein hochvererter Freund
+                           <br>und gönner! hat mich mit hoher freude erfüllt und
+                           <br>ich sehe mit der sensucht eines zärtlichen liebhabers
+                           <br>mit jedem posttage der ankunft des versprochenen
+                           <br>codex entgegen. Gottlob! daß er einmal wieder auf
+                           <br>schweizer boden ist. Seien Sie versichert, daß noch
+                           <br>im laufe dieses iares an seine Herausgabe hand
+                           <br>angelegt werden soll. Was herr pfarrer Jäger
+                           <br>Inen über diesen gegenstand geschrieben, weiss ich
+                           <br>eben so wenig, als was Sie im hierüber geant=
+                           <br>wortet haben; aber es gehet mir mit diesem
+                           <br>manne wie Inen, er ist mir zu vielarmig und
+                           <br>scheint sich allzu gerne und allzuleicht seinem
+                           <br>etwas sanguinischen temperamente hinzugeben;
+                           <br>was in dingen worin man vom publicum abhängt
+                           <br>immer gefärlich ist. Uberzeugt von welcher wich=
+                           <br>tigkeit die genaueste und gewissenhafteste
+                           <br>correctur bei einem historisch diplomatischen
+                           <br>werke dieser art ist, möchte ich gerne diese
+                           <br>selbst übernemen, und wünschte daher, daß
+                           <br>der druk in dem benachbarten Constanz</p>
+                        
+                        <p>
+                           <br>oder St. Gallen statt finden könnte; dazu wird sich
+                           <br>dann auch der von H: pfarrer Jäger aufgefundene
+                           <br>Stuttgarter wol verstehen. Die freie ablieferung
+                           <br>der von Inen gewünschten anzal exemplare,
+                           <br>wenn sie auch noch so groß wäre, wird sicher
+                           <br>keinem anstande unterliegen. Die von Inen dem
+                           <br>texte beigefügte randglossen, können den inneren
+                           <br>wert desselben nur vermeren, eben so die auszüge
+                           <br>aus urkunden; da der vom verfasser ange=
+                           <br>hängte codex diplomati: etwas mager ausge=
+                           <br>fallen ist; ich glaube, es sind nur 50 charten;
+                           <br>wir sollten suchen sie auf 100 zu bringen, wozu
+                           <br>ich aus meinem vorrate auch einige interessante
+                           <br>geben kann. Die innere einrichtung des buches
+                           <br>muß ganz jener des gedrukten ersten teiles
+                           <br>gleich bleiben. die noten müssen aus dem
+                           <br>texte ausgehoben und unter denselben gesezt
+                           <br>werden, die anzuhängenden indices erfordern
+                           <br>mer zeit und geduld als große geschiklichkeit,
+                           <br>ich hoffe dieselben diesen winter noch, welches die
+                           <br>ware zeit zum sizen ist, herzustellen.
+                           <br>aber nun ist noch eine wichtige sache zu besprechen!
+                           <br>die pietas in autorem erfordert daß dem buche
+                           <br>eine biographie des verblichenen vorgesezt
+                           <br>werde. Wie und wo kann man zu den dazu erfor=
+                           <br>derlichen notizen gelangen? kennen Sie vielleicht
+                           <br>noch einige alte Sanblasianer in dem kloster
+                           <br>zu St. Paul? – die personalien über Neugart
+                           <br>würde man wol von nirgendher umständlicher und
+                           <br>vollständiger erwarten dürfen. wollten Sie wol
+                           <br>die güte haben sich dorten hierum zu bewerben
+                           <br>und diesen herren zu sagen, daß es sich eben
+                           <br>so wol um den rum und die ere ires ehemalig
+                           <br>stiftes, als ires so verdienstvollen ordensbruders
+                           <br>handle, dessen opus posthumum nun der liter:
+                           <br>welt zugänglich gemacht werden solle.
+                           <br>vorzüglich interessant zu wissen würde sein, was Neugart
+                           <br>alles geschrieben hat und um welche zeit? was
+                           <br>davon edirt und was noch in seinem literar:
+                           <br>nachlasse zurükgeblieben ist? womit er sich in
+                           <br>seiner lezten lebens zeit beschäftiget hat?
+                           <br>ob u. mit wem allen er einen literar: briefwechsel
+                           <br>gefürt?</p>
+                        
+                        <p>
+                           <br>4.)
+                           <br>über sein äusserliches, seinen moralischen karakter,
+                           <br>und humor, werden Sie, verertester freund! wol die
+                           <br>beste auskunft zu geben im stande sein. Das wollen
+                           <br>wir dann alles säuberlich und rein latein machen,
+                           <br>daß meister u. gesellen nichts daran auszusezen
+                           <br>haben sollen. Soviel für heute, de viro clarissimo
+                           <br>Trutperto Neugart historiographo eximio, cuius
+                           <br>animam habeat deus optimus maximus.
+                           <br>jezt muss ich Inen, ehe es mir wieder aus-
+                           <br>fällt, noch in betreff des verlorengegangenen
+                           <br>bernerischen französischen minnesänger codex sagen,
+                           <br>daß je mer ich darüber nachdenke, es mir immer
+                           <br>warscheinlicher wird, daß derselbe sich um das jar
+                           <br>1823 in den händen des bei der königl: hand-
+                           <br>schriften bibliothek zu paris angestellten Herren M.
+                           <br>Méon befunden habe, u. vielleicht noch befinde.
+                           <br>Dieser mann gab im iar 1808. die von Barbazan
+                           <br>schon 1756 edirten contes et fabliaux des poëtes français
+                           <br>du XII. XIII. XIV &amp; XV Siècle, in einer beträchtlich ver-
+                           <br>merten ausgabe in 4 starken bänden in 8o. heraus. bei
+                           <br>merern der v. im hinzugefügten gedichten ist nicht bemerkt,
+                           <br>aus was für handschriften er sie genommen hat? —</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>Im iar 1823 gab er unter dem titel: nouveau recueil de
+                           <br>fabliaux et contes inedits. eine neue sammlung solcher
+                           <br>gedichte in 2 octav bänden heraus. Im ersten bande, seite
+                           <br>353 und folgg: stehet ein gedicht: De Hueline &amp;
+                           <br>d' Eiglantine, welches unvollendet, aber gewiss aus
+                           <br>dem Berner codex abgedrukt ist, wie die am ende seite
+                           <br>363 stehende note beweiset:
+                           <br>„Nota. Ce fabliaux, qui, pour le fond, est le même
+                           <br>„que Flore et Blanche fleur, et le jugement d'amour,
+                           <br>„renferme cependant des differences considerables,
+                           <br>„quoiqu'il soit terminé ici dans le manuscript de
+                           <br>„Berne; &amp;c. &amp;c.“
+                           <br>wenn ich den vortreflichen Sinnerischen catalog über
+                           <br>die Berner handschriften besässe, in welchem sich
+                           <br>viele auszüge aus d. handschriften selbst befinden
+                           <br>sollen; so würde es sich bald zeigen, ob nicht diese
+                           <br>beiden lezten bände ganz; oder doch grösstenteils
+                           <br>aus dem befragl: Berner codex abgedrukt sind?
+                           <br>da ich die angefürten 6 bände der fabliaux selbst
+                           <br>besize. Wenn einmal dies hergestellt wäre, könnte
+                           <br>man dann weitere nachforschungen darauf bauen.
+                           <br>Indessen bleibt wenigstens indessen so viel erwiesen, daß
+                           <br>M. Méon vor dem iar 1823. den befragl: codex in</p>
+                        
+                        <p>
+                           <br>seinen händen gehabt und benuzt hat.
+                           <br>am 3ten Hornungs.
+                           <br>Diesen morgen, als ich bei lichte im bette las, brachte
+                           <br>man mir den Episcopatus Constantiensis alemannicus,
+                           <br>und Ire wertesten zeilen vom sine die et consule, aber
+                           <br>warscheinlich vom 25 oder 26 Januar.
+                           <br>Man sagt daß alte leute sich über nichts mer recht
+                           <br>freuen können: es ist nicht war! ich habe, seit ich
+                           <br>Sie mein vortrefflicher Freund! an jenem heissen
+                           <br>sommertage zwischen den himmelhohen felsen von
+                           <br>weissenburg wieder sahe, keine freude gehabt die dieser
+                           <br>gleicht. wäre ich ein aldus manutius, ein henry Etienne,
+                           <br>oder ein Christoph Plantin der seinen drukergesellen
+                           <br>täglich 100 goldgulden lon auszalte; oder sonst
+                           <br>ein archetypographus regius; auf der stelle hätte
+                           <br>ich alle meine pressen in bewegung gesezt, um Inen
+                           <br>noch vor abgang der post, den ersten aushänge=
+                           <br>bogen des episcopatus constantiensis z. übermachen.
+                           <br>Ich finde es für jene zeit gar nicht übel, daß nach den
+                           <br>Turnir gesezen den edelleuten verbotten war, sich mit
+                           <br>wucher, d. i. ist mit handel abzugeben; es würden
+                           <br>nur wenige reich, und die meisten dabei lumpen geworden
+                           <br>sein. Ich z. b. hätte alles druken wollen, was noch in
+                           <br>handschriften verborgen liegt und wäre dabei zu
+                           <br>grund gegangen.
+                           <br>Ich habe schon den ganzen codex durchblättert und alle Ire
+                           <br>randglossen gelesen; sie sind von hohem interesse; allein,
+                           <br>die von Inen in margine angefürten urkunden müssen
+                           <br>durchaus in extenso, dem cod: diplom: am ende des textes
+                           <br>beigefügt werden, sie sind zu wichtig als daß man sie
+                           <br>dem publicum vorenthalten könnte, besonders die
+                           <br>teutsche von: 1221. die mit bleistift an den rand ge=
+                           <br>schriebenen noten sind v. meiner hand beim ersten durch=
+                           <br>lesen des msscts. vor drei jaren geschrieben. das am
+                           <br>ende beigefügte siegel des Johannes parricida ist von
+                           <br>der grösten wichtigkeit und warscheinlich das einzige
+                           <br>welches man hat. es wäre zu wünschen, daß man
+                           <br>wenigstens ein quartblat Siegel u. wappen geben könnte,
+                           <br>wozu jene der v. Mülingischen Urkunde v. 1221 ser
+                           <br>erwünscht wären, und den diplomat: wert des werkes
+                           <br>erhöhen würden, one es zu verteuren. haben Sie noch
+                           <br>merere in diesen zeitraum /: 1101-1308 :/ passende Urkunden
+                           <br>welche die angelegenheiten oder verhandlungen des episcopatus,
+                           <br>oder der bischöffe von Constanz, oder irer ministerialen betreff
+                           <br>so teilen Sie doch dieselben mit; es wird ja doch auf alle
+                           <br>fälle ein verdienstlicher beitrag für denjenigen sein, der
+                           <br>künftig einmal den klugen gedanken bekommen möchte
+                           <br>Regista helvetica heraus zugeben, welche einst die
+                           <br>wichtigste geschichts quelle werden dürften.</p>
+                        
+                        <p>
+                           <br>Ist denn die Kiste mit d. genealog. mscpten. noch immer
+                           <br>nicht angekommen? ich ließ sie auf d. Fourgon geben.
+                           <br>Höchst begierig wäre ich die dissertation des prof:
+                           <br>Geyers aus Upsala, über die einwanderung der Ost=
+                           <br>friesen; oder Normannen, ins Haslital zu lesen.
+                           <br>Ich meines ortes kann aus historischen gründen an
+                           <br>eine völkerwanderung; oder um mich bestimmter aus=
+                           <br>zu drüken, an die wanderung eines völkerstammes
+                           <br>aus norden nach süden, im 9ten iarhunderte nicht
+                           <br>wol glauben.
+                           <br>Über die marschalken Düring; oder über die Düringe
+                           <br>marschalken zu Basel sollen Sie in meinem näch=
+                           <br>sten briefe diplomatische auskunft erhalten.
+                           <br>Das neue unglük das jren Hr. Son betroffen hat,
+                           <br>bedaure ich von innigstem herzen – zu gleicher zeit
+                           <br>beinahe verlor ich einen freund, der indem er
+                           <br>seine einzige tochter auf der eisban rettete in
+                           <br>seinem eigenen weyer ertrank. Sind solche
+                           <br>begebenheiten in einem gewissen alter nicht dazu
+                           <br>geeignet, uns mer von dem leben abzuziehen?
+                           <br>und uns das hinübergehen in das land des wieder=
+                           <br>sehens zu erleichtern? Ich grüße Sie mit der
+                           <br>aufrichtigsten freundschaft und vererung:
+                           <br>Jr Laßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           22. 1829. 2t. Febr. Eppishausen am 2. Hornungs
+                           Freyherr v. Laßberg. 1829.
+                           Ir Schreiben vom 20 Januar, mein hochvererter Freund
+                           und gönner! hat mich mit hoher freude erfüllt und
+                           ich sehe mit der sensucht eines zärtlichen liebhabers
+                           mit jedem posttage der ankunft des versprochenen
+                           codex entgegen. Gottlob! daß er einmal wieder auf
+                           schweizer boden ist. Seien Sie versichert, daß noch
+                           im laufe dieses iares an seine Herausgabe hand
+                           angelegt werden soll. Was herr pfarrer Jäger
+                           Inen über diesen gegenstand geschrieben, weiss ich
+                           eben so wenig, als was Sie im hierüber geant=
+                           wortet haben; aber es gehet mir mit diesem
+                           manne wie Inen, er ist mir zu vielarmig und
+                           scheint sich allzu gerne und allzuleicht seinem
+                           etwas sanguinischen temperamente hinzugeben;
+                           was in dingen worin man vom publicum abhängt
+                           immer gefärlich ist. Uberzeugt von welcher wich=
+                           tigkeit die genaueste und gewissenhafteste
+                           correctur bei einem historisch diplomatischen
+                           werke dieser art ist, möchte ich gerne diese
+                           selbst übernemen, und wünschte daher, daß
+                           der druk in dem benachbarten Constanz</p>
+                        
+                        <p>
+                           oder St. Gallen statt finden könnte; dazu wird sich
+                           dann auch der von H: pfarrer Jäger aufgefundene
+                           Stuttgarter wol verstehen. Die freie ablieferung
+                           der von Inen gewünschten anzal exemplare,
+                           wenn sie auch noch so groß wäre, wird sicher
+                           keinem anstande unterliegen. Die von Inen dem
+                           texte beigefügte randglossen, können den inneren
+                           wert desselben nur vermeren, eben so die auszüge
+                           aus urkunden; da der vom verfasser ange=
+                           hängte codex diplomati: etwas mager ausge=
+                           fallen ist; ich glaube, es sind nur 50 charten;
+                           wir sollten suchen sie auf 100 zu bringen, wozu
+                           ich aus meinem vorrate auch einige interessante
+                           geben kann. Die innere einrichtung des buches
+                           muß ganz jener des gedrukten ersten teiles
+                           gleich bleiben. die noten müssen aus dem
+                           texte ausgehoben und unter denselben gesezt
+                           werden, die anzuhängenden indices erfordern
+                           mer zeit und geduld als große geschiklichkeit,
+                           ich hoffe dieselben diesen winter noch, welches die
+                           ware zeit zum sizen ist, herzustellen.
+                           aber nun ist noch eine wichtige sache zu besprechen!
+                           die pietas in autorem erfordert daß dem buche
+                           eine biographie des verblichenen vorgesezt
+                           werde. Wie und wo kann man zu den dazu erfor=
+                           derlichen notizen gelangen? kennen Sie vielleicht
+                           noch einige alte Sanblasianer in dem kloster
+                           zu St. Paul? – die personalien über Neugart
+                           würde man wol von nirgendher umständlicher und
+                           vollständiger erwarten dürfen. wollten Sie wol
+                           die güte haben sich dorten hierum zu bewerben
+                           und diesen herren zu sagen, daß es sich eben
+                           so wol um den rum und die ere ires ehemalig
+                           stiftes, als ires so verdienstvollen ordensbruders
+                           handle, dessen opus posthumum nun der liter:
+                           welt zugänglich gemacht werden solle.
+                           vorzüglich interessant zu wissen würde sein, was Neugart
+                           alles geschrieben hat und um welche zeit? was
+                           davon edirt und was noch in seinem literar:
+                           nachlasse zurükgeblieben ist? womit er sich in
+                           seiner lezten lebens zeit beschäftiget hat?
+                           ob u. mit wem allen er einen literar: briefwechsel
+                           gefürt?</p>
+                        
+                        <p>
+                           4.)
+                           über sein äusserliches, seinen moralischen karakter,
+                           und humor, werden Sie, verertester freund! wol die
+                           beste auskunft zu geben im stande sein. Das wollen
+                           wir dann alles säuberlich und rein latein machen,
+                           daß meister u. gesellen nichts daran auszusezen
+                           haben sollen. Soviel für heute, de viro clarissimo
+                           Trutperto Neugart historiographo eximio, cuius
+                           animam habeat deus optimus maximus.
+                           jezt muss ich Inen, ehe es mir wieder aus-
+                           fällt, noch in betreff des verlorengegangenen
+                           bernerischen französischen minnesänger codex sagen,
+                           daß je mer ich darüber nachdenke, es mir immer
+                           warscheinlicher wird, daß derselbe sich um das jar
+                           1823 in den händen des bei der königl: hand-
+                           schriften bibliothek zu paris angestellten Herren M.
+                           Méon befunden habe, u. vielleicht noch befinde.
+                           Dieser mann gab im iar 1808. die von Barbazan
+                           schon 1756 edirten contes et fabliaux des poëtes français
+                           du XII. XIII. XIV &amp; XV Siècle, in einer beträchtlich ver-
+                           merten ausgabe in 4 starken bänden in 8o. heraus. bei
+                           merern der v. im hinzugefügten gedichten ist nicht bemerkt,
+                           aus was für handschriften er sie genommen hat? —</p>
+                        
+                        <p>
+                           5.
+                           Im iar 1823 gab er unter dem titel: nouveau recueil de
+                           fabliaux et contes inedits. eine neue sammlung solcher
+                           gedichte in 2 octav bänden heraus. Im ersten bande, seite
+                           353 und folgg: stehet ein gedicht: De Hueline &amp;
+                           d' Eiglantine, welches unvollendet, aber gewiss aus
+                           dem Berner codex abgedrukt ist, wie die am ende seite
+                           363 stehende note beweiset:
+                           „Nota. Ce fabliaux, qui, pour le fond, est le même
+                           „que Flore et Blanche fleur, et le jugement d'amour,
+                           „renferme cependant des differences considerables,
+                           „quoiqu'il soit terminé ici dans le manuscript de
+                           „Berne; &amp;c. &amp;c.“
+                           wenn ich den vortreflichen Sinnerischen catalog über
+                           die Berner handschriften besässe, in welchem sich
+                           viele auszüge aus d. handschriften selbst befinden
+                           sollen; so würde es sich bald zeigen, ob nicht diese
+                           beiden lezten bände ganz; oder doch grösstenteils
+                           aus dem befragl: Berner codex abgedrukt sind?
+                           da ich die angefürten 6 bände der fabliaux selbst
+                           besize. Wenn einmal dies hergestellt wäre, könnte
+                           man dann weitere nachforschungen darauf bauen.
+                           Indessen bleibt wenigstens indessen so viel erwiesen, daß
+                           M. Méon vor dem iar 1823. den befragl: codex in</p>
+                        
+                        <p>
+                           seinen händen gehabt und benuzt hat.
+                           am 3ten Hornungs.
+                           Diesen morgen, als ich bei lichte im bette las, brachte
+                           man mir den Episcopatus Constantiensis alemannicus,
+                           und Ire wertesten zeilen vom sine die et consule, aber
+                           warscheinlich vom 25 oder 26 Januar.
+                           Man sagt daß alte leute sich über nichts mer recht
+                           freuen können: es ist nicht war! ich habe, seit ich
+                           Sie mein vortrefflicher Freund! an jenem heissen
+                           sommertage zwischen den himmelhohen felsen von
+                           weissenburg wieder sahe, keine freude gehabt die dieser
+                           gleicht. wäre ich ein aldus manutius, ein henry Etienne,
+                           oder ein Christoph Plantin der seinen drukergesellen
+                           täglich 100 goldgulden lon auszalte; oder sonst
+                           ein archetypographus regius; auf der stelle hätte
+                           ich alle meine pressen in bewegung gesezt, um Inen
+                           noch vor abgang der post, den ersten aushänge=
+                           bogen des episcopatus constantiensis z. übermachen.
+                           Ich finde es für jene zeit gar nicht übel, daß nach den
+                           Turnir gesezen den edelleuten verbotten war, sich mit
+                           wucher, d. i. ist mit handel abzugeben; es würden
+                           nur wenige reich, und die meisten dabei lumpen geworden
+                           sein. Ich z. b. hätte alles druken wollen, was noch in
+                           handschriften verborgen liegt und wäre dabei zu
+                           grund gegangen.
+                           Ich habe schon den ganzen codex durchblättert und alle Ire
+                           randglossen gelesen; sie sind von hohem interesse; allein,
+                           die von Inen in margine angefürten urkunden müssen
+                           durchaus in extenso, dem cod: diplom: am ende des textes
+                           beigefügt werden, sie sind zu wichtig als daß man sie
+                           dem publicum vorenthalten könnte, besonders die
+                           teutsche von: 1221. die mit bleistift an den rand ge=
+                           schriebenen noten sind v. meiner hand beim ersten durch=
+                           lesen des msscts. vor drei jaren geschrieben. das am
+                           ende beigefügte siegel des Johannes parricida ist von
+                           der grösten wichtigkeit und warscheinlich das einzige
+                           welches man hat. es wäre zu wünschen, daß man
+                           wenigstens ein quartblat Siegel u. wappen geben könnte,
+                           wozu jene der v. Mülingischen Urkunde v. 1221 ser
+                           erwünscht wären, und den diplomat: wert des werkes
+                           erhöhen würden, one es zu verteuren. haben Sie noch
+                           merere in diesen zeitraum /: 1101-1308 :/ passende Urkunden
+                           welche die angelegenheiten oder verhandlungen des episcopatus,
+                           oder der bischöffe von Constanz, oder irer ministerialen betreff
+                           so teilen Sie doch dieselben mit; es wird ja doch auf alle
+                           fälle ein verdienstlicher beitrag für denjenigen sein, der
+                           künftig einmal den klugen gedanken bekommen möchte
+                           Regista helvetica heraus zugeben, welche einst die
+                           wichtigste geschichts quelle werden dürften.</p>
+                        
+                        <p>
+                           Ist denn die Kiste mit d. genealog. mscpten. noch immer
+                           nicht angekommen? ich ließ sie auf d. Fourgon geben.
+                           Höchst begierig wäre ich die dissertation des prof:
+                           Geyers aus Upsala, über die einwanderung der Ost=
+                           friesen; oder Normannen, ins Haslital zu lesen.
+                           Ich meines ortes kann aus historischen gründen an
+                           eine völkerwanderung; oder um mich bestimmter aus=
+                           zu drüken, an die wanderung eines völkerstammes
+                           aus norden nach süden, im 9ten iarhunderte nicht
+                           wol glauben.
+                           Über die marschalken Düring; oder über die Düringe
+                           marschalken zu Basel sollen Sie in meinem näch=
+                           sten briefe diplomatische auskunft erhalten.
+                           Das neue unglük das jren Hr. Son betroffen hat,
+                           bedaure ich von innigstem herzen – zu gleicher zeit
+                           beinahe verlor ich einen freund, der indem er
+                           seine einzige tochter auf der eisban rettete in
+                           seinem eigenen weyer ertrank. Sind solche
+                           begebenheiten in einem gewissen alter nicht dazu
+                           geeignet, uns mer von dem leben abzuziehen?
+                           und uns das hinübergehen in das land des wieder=
+                           sehens zu erleichtern? Ich grüße Sie mit der
+                           aufrichtigsten freundschaft und vererung:
+                           Jr Laßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

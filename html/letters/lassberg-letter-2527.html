@@ -1,0 +1,894 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Bernhard Zeerleder an Joseph von Laßberg (05.04.1845).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XLIV.180.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2866</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Zürnen Sie nicht, verehrter und fast
+                           <br>mißbrauchter Gastfreund, daß ich an
+                           <br>die beiden habsburgischen Urkunden,
+                           <br>dann an die Rastattersche mahne:
+                           <br>ich bedarf derselben. Diese hier
+                           <br>mitfolgenden Urkunden hingegen
+                           <br>sind bereits meiner Sammlung
+                           <br>einverleibt, behalten Sie dieselben,
+                           <br>wenn sie etwa Ihrer werth erscheinen.
+                           <br>Welche Ereignisse! und welche
+                           <br>stehen noch bevor! In Zürich ist
+                           <br>ganz lautlos eine Revolution, in
+                           <br>den obersten Behörden, eingetreten, in
+                           <br>denen der Liberalismus nun Meister
+                           <br>ist. Ist eine Schweiz möglich mit</p>
+                        
+                        <p>
+                           <br>einem solchen Zunft unter einem solchen
+                           <br>Lucern?
+                           <br>Die Freischaar gelangte eines Tages
+                           <br>an die Thore von Lucern. Allein
+                           <br>ihr Geschütz konnte nicht folgen, ja
+                           <br>gieng verloren unterwegs: nemlich
+                           <br>die Emmenbrük konnte nicht erzwun=
+                           <br>gen werden, die Freischaar watete
+                           <br>bei Littau durch den Fluß, das Geschütz
+                           <br>sollte bei Malters übergehn, ward
+                           <br>aber daselbst genommen. Eigentlich
+                           <br>scharf ist nirgends gefochten worden,
+                           <br>außer etwa bei Malters, wo endlich
+                           <br>einmal ein Mann historischen Na=
+                           <br>mens genannt wird, Philipp Pfyffer.
+                           <br>Auf seite Lucerns ist der Verlust gering,
+                           <br>von der Freischaar schätze ich ihn auf 100
+                           <br>Todte. Ein glük ist, daß derselbe
+                           <br>Anführer gefangen worden, ein Preuße.
+                           <br>Es ist der schändlichste Zug in der Schweitz=
+                           <br>geschichte! daß ich nicht dabei war,
+                           <br>deßhalb habe ich geweint.
+                           <br>Ein Brieflein dann ein Paket aus
+                           <br>Lenzburg, ein Brieflein, jezt ein Paket
+                           <br>aus Seewen: wird alles mir nicht
+                           <br>eine Zeile Antwort verdienen?
+                           <br>Seewen, d. 5. April 1845.
+                           <br>* mit dieser sollte die Eroberung Lucerns
+                           <br>zusammentreffen, damit der voroik
+                           <br>sogleich die neue Regierung anerkenne,
+                           <br>und die allfällige Intervention könne
+                           <br>abgelehnt werden!</p>
+                        
+                        <p>
+                           <br>vielleicht noch schlechter als die Frei
+                           <br>schaaren, Gährung, gierig brennend
+                           <br>auf einen Vorwand los zuschlagen
+                           <br>gegen Lucern, ein theilw aber
+                           <br>zum Stuhre drinnend der Regierung
+                           <br>von Arau u Solothurn. Wird
+                           <br>fernere Thätlichkeit können abge
+                           <br>halten werden? Mis das durch aus
+                           <br>Oestreicher kommen und Franzosen?
+                           <br>Hier ist die Regierung stündlich
+                           <br>gefährdet gesprengt zu werden,
+                           <br>gleich der von Laisanen.
+                           <br>Soviel, werther Hr. Freund,
+                           <br>aus den unerfreulichen Vater
+                           <br>land. Wegen des Tabakes
+                           <br>habe mein u. ich einen Theilunng er-
+                           <br>laubt; hier noch ein drittes Mu
+                           <br>ster.
+                           <br>Die Bl. Rüdolf, und der frommen
+                           <br>Agnes, lagen nicht in dem Paket,
+                           <br>ich bitte um dieselben.
+                           <br>Frterschanks halte ich die absicht
+                           <br>zu behalten Jahr und Tag, ich denke
+                           <br>das "mutantur in illis" billig
+                           <br>Ihnen in der Feder geblieben.
+                           <br>Auch jezt eilt die Rüksendung
+                           <br>nicht, eben so wenig diejenige der
+                           <br>liebern Stephan Mainau.
+                           <br>Ich theil mit Ihnen meinen Vo-
+                           <br>rath an Dinte, und lege eine
+                           <br>Bl. bei, um deren demnächste
+                           <br>Rüksendung bittend, endlich</p>
+                        
+                        <p>
+                           <br>ein gedruktēs Blatt, mit dem Sie
+                           <br>allenfalls zūr Ehre des Baba-
+                           <br>les-Schneīden mögen.
+                           <br>Die Freīschaar schäzte ich īmmer
+                           <br>aūf 4000, doch scheīnen es eher
+                           <br>mehr gehtzt zū seīn; vīele
+                           <br>schöne Gebīldete, den̄ vīele ver-
+                           <br>blīchen, dann vīele ūm Geld ge-
+                           <br>dūngene schlechte Menschen. Es †
+                           <br>Neūhaūs sah alles dūrch Fūchs Jū̃n
+                           <br>gern, machte dem Schreīber mīth
+                           <br>ūm den Webezūg meīden zū bleī
+                           <br>ben, ūnd sagt jezt, īch kenne eūch
+                           <br>nīcht. Mūrrch, d. 10. Aprīl
+                           <br>1845. †fīngen 2000.</p>
+                        
+                        <p>
+                           <br>41
+                           <br>20. 4. 45
+                           <br>den Augenblik aus Lucern heim
+                           <br>kehrend, ergreif ich dennoch die Feder,
+                           <br>verehrter Gastfreund, um, Ihre beiden
+                           <br>Briefe vor mir, und getreu denselben,
+                           <br>folgend,
+                           <br>1. meine Meinung zu aeusern, daß
+                           <br>mit 3 K. K. Bataillonen c c und
+                           <br>einer, kurzen Note, ich ohne Anstand von
+                           <br>Bregenz bis Genf marschiren, und alles
+                           <br>vor mir her zerstäuben will.
+                           <br>Franzosen säh ich ungern kommen.
+                           <br>2. gebührt geschmält zu werden
+                           <br>von Ihnen, verschieb ich meine Recht-
+                           <br>fertigung, nicht dabei gewesen zu sein,
+                           <br>erinnere doch vorläufig, daß man nicht
+                           <br>zum Ball gehet uneingeladen.</p>
+                        
+                        <p>
+                           <br>3. Geschenke aufdringen ist sonst
+                           <br>meine Sache nicht, und künftig will
+                           <br>ich den Vorwurf nicht verdienen.
+                           <br>Welcher der beiden Habسبurger Wül-
+                           <br>lene, konnte in der That noch kaum
+                           <br>zweifelhaft sein, und nur diese bat
+                           <br>ich mir zu schiken, weil ich dem braven
+                           <br>Baumgartner doch nicht immer erschein
+                           <br>will als schlechter Schuldner. *
+                           <br>4. Stefan Mainau. Aber haben
+                           <br>Sie des Goldschmieds Hausbuch ange-
+                           <br>blikt, und dessen Namen nicht gefun-
+                           <br>den?
+                           <br>5. der Tabak soll besorgt werden.
+                           <br>Wofern Sie mit einem Duthut mich
+                           <br>erfreun, so bitte ich mir einiges
+                           <br>Nachfragen zu ersparn, indem Sie mir
+                           <br>melden, ob das gutbefundene Muster
+                           <br>das beste war, oder das nobelste.
+                           <br>6. die der Tinte beiliegende Klei-
+                           <br>nigkeit ist in der That mir nicht er-
+                           <br>innerlich, wohl werden Sie auffinden was
+                           <br>nutzbringend neben derselben lag.
+                           <br>Jedenfalls nichts Tintenartiges.
+                           <br>7. mir kommt es wohl, daß es
+                           <br>Jesuiten giebt. Wodurch ich meine
+                           <br>Seele hoffe gerettet zu haben, solches
+                           <br>wäre kaum erfolgt ohne eine Bekannt-
+                           <br>schaft mit Priestern, welche auf Achtung
+                           <br>Anspruch machen.
+                           <br>8. Wenn ich nicht längst gewüßt,
+                           <br>welche maaslose Verachtung die Menschen
+                           <br>haben für die jezige Schweiz, so wüßte</p>
+                        
+                        <p>
+                           <br>ich es jezt; dieses einerseits, andrerseits
+                           <br>die nahe Aussicht, daß die Hand der
+                           <br>Nemesis langt nach den jezigen Macht=
+                           <br>habern zu Bern, daß Auftritte bevor=
+                           <br>stehen à la Lausanne .: Ein Lied
+                           <br>das andre &amp;. Leben Sie wohl, schmä
+                           <br>len Sie mich nicht gar alzuschr, Ihren
+                           <br>ergebnen
+                           <br>K.
+                           <br>St. d. 20. April 1845.
+                           <br>* die freilich fehlerhaft abgeschriebenen
+                           <br>UU. s Wg GrünWerde, sind es doch
+                           <br>aus der Urschrift: bei Lichnowski
+                           <br>sind nur die Regesten; die Urschrift
+                           <br>im K.K. geh. Haus=Hof= u St Archiv.</p>
+                        
+                        <p>
+                           <br>1. 3. 45
+                           <br>39
+                           <br>Allzu milde beurtheilen Sie un=
+                           <br>sere Verhältniße, verehrter Gast=
+                           <br>freund. Lesen Sie dieses Zei=
+                           <br>tungsblatt, das einigermaaßen einen
+                           <br>Begrif giebt, ob schon unvollständig.
+                           <br>Verwischen Sie aber aus Ihrem Gedäch=
+                           <br>niß allen und jeden Gedanken an
+                           <br>Bern: dieses alte Bern ist völlig und
+                           <br>gänzlich untergegangen. Die Jesuiten
+                           <br>sind nur Nebensache noch, Atheismus
+                           <br>und Kommunismus wollen alles durch
+                           <br>einanderwerfen, und wenig Regierungen
+                           <br>sind im stande ihnen entgegen zu
+                           <br>treten. Zu Lucern und bei deßen
+                           <br>Bundsgenoßen ist die Wahl der</p>
+                        
+                        <p>
+                           <br>führern aller Stufen ausnehmend glüklich
+                           <br>ausgefallen: weniger zufrieden bin
+                           <br>ich mit der Mannschaft, und von einer
+                           <br>Entscheidung durch die Waffen erwarte
+                           <br>ich nichts gutes, ja das schlim̃ste.
+                           <br>Vergeblich hab ich dringend gebeten je=
+                           <br>mand nach Wien zu senden. Es
+                           <br>herrscht da eine Art Republicanismus,
+                           <br>der die guten Anstalten lähmt. Bisher
+                           <br>hat man nur die englische Note, die,
+                           <br>genau betrachtet, nicht beruhigend
+                           <br>genug ist.
+                           <br>Bonstetten hat mich ausdrüklich
+                           <br>ersucht, für Ihr gütiges Andenken
+                           <br>zu danken. Er ist K. K. Käm̃erer
+                           <br>seit sechs Jahren. Sein Vater wird
+                           <br>nicht um weniger als eine Million
+                           <br>besizen. Übrigens hab ich nach
+                           <br>Bern geschrieben, man mache es dort
+                           <br>wie der heil. Salvian schreibt von der
+                           <br>Trierer Jugend, die auf den rauchenden
+                           <br>Trümmern der durch die Alemannen
+                           <br>eingeäscherten Stadt tanzte.
+                           <br>Mit Ihnen glaube ich, daß Savoyen
+                           <br>mit einem Auge auf die ziemlich unge
+                           <br>rechter Weise ihm entrissenen Provinzen
+                           <br>blikt. Im großen Rath aber von
+                           <br>Wallis hat einer der vordersten Wort
+                           <br>führer gesagt: «nous étions Valai=
+                           <br>sans avant d'être Suisses, nous étions</p>
+                        
+                        <p>
+                           <br>catholiques avant que d'etre Suisses:
+                           <br>avant tout, restons valaisans et catho=
+                           <br>liques!" unter lautem Beifall,
+                           <br>und mit dem Nachbar nach Süden hat
+                           <br>man dort sich schon verständigt.
+                           <br>Unlängst hat ein Postconducteur
+                           <br>mich ausführlich belehrt, mit der Schweiz
+                           <br>sei es aus, ein Fürst wäre viel besser,
+                           <br>niemand wisse woran er sei, keine
+                           <br>Sicherheit, zahlen müße man jezt
+                           <br>auch u u u.
+                           <br>Solche Verjüngungen, wie Sie für
+                           <br>uns in Hofnung stellen, verehrter
+                           <br>Freund, zeigt die Geschichte gar selten.
+                           <br>Häufig zeigt sie uns, nach zerstörter
+                           <br>Aristokratie, eine eiserne tolle Demo=
+                           <br>kratie, welcher der Tyrann folgt.
+                           <br>Ohne Aristokratie kein Heil in der Repub=
+                           <br>lik! aber einmal zerstört, wie sie her=
+                           <br>stellen?
+                           <br>Gallatis Nachlaß, eine Bäuermasse,
+                           <br>ist endlich durchforscht worden. Der
+                           <br>Minnesänger hat sich nicht gefunden, doch
+                           <br>hält man noch nicht für unmöglich daß
+                           <br>er da sei. Viele Tschudische HSS.
+                           <br>haben sich gefunden, von denen ich wohl
+                           <br>einiges erwerben möchte. Es ist die
+                           <br>lezte Ausbeute aus Gräplang.
+                           <br>Nehmen Sie vorlieb mit dem Nachtrag
+                           <br>zu Wunn und Weide. Längst wartet</p>
+                        
+                        <p>
+                           <br>auf eine Gelegenheit, der cod. trad. von
+                           <br>Wettingen, der vielleicht 10 Pfunde wiegt,
+                           <br>doch gar viel nicht enthaltt. Eine Uk.
+                           <br>der Königin Anna lege ich bei, ich glaube
+                           <br>er und sie hatten selten vorrätig Geld:
+                           <br>Auch die andern Uk. wollen Sie, achten Sie
+                           <br>sie werth, behalten, so wie was ich für
+                           <br>Sie abgeschrieben aus des großen Frid=
+                           <br>richs Briefen, und das Blättchen mit Auf=
+                           <br>zeichnungen. Ich wiederhole, daß ich
+                           <br>meine 3. Bändchen Ukk. Ihnen sende so
+                           <br>bald Sie versprechen, nach Pfäffers zu
+                           <br>gehen.
+                           <br>Den Minnesänger, so man unlängst zu
+                           <br>Zürich entdekt, werden Sie kennen.
+                           <br>Zu St. Gallen habe ich einen Bonerius
+                           <br>gefunden, und in der gleichen Hs. einen
+                           <br>Minne= doch glaube ich eher Meistersänger,
+                           <br>er behandelt den Stoff satyrisch, ja obscön.
+                           <br>Für Ilium laß ich ebendaselbst abschreiben
+                           <br>das Leben der Königin Margareta von
+                           <br>Ungarn, und der Prinzessin Elisabet.
+                           <br>Eutychius Kopp erblindet an einem He=
+                           <br>rausgeber, sonst ist der 1. Band fertig,
+                           <br>er spannt aber seine Forderung sehr
+                           <br>hoch an Cotta. Die einzige authentische
+                           <br>Beschreibung eines Turniers, so es giebt,
+                           <br>laß ich würklich abschreiben, leider ist das
+                           <br>Turnier nur von 1481.
+                           <br>Leben Sie wohl! Daß für einen
+                           <br>Brief von drei Seiten ich zu danken habe,
+                           <br>weis ich; doch ist ebendasselbe ein
+                           <br>gutes Zeichen. Meinen Bruder
+                           <br>wird Ihr freundlich Andenken erfreuen.</p>
+                        
+                        <p>
+                           <br>Seit dem 23. februar unterschreibe
+                           <br>ich mich wie folgt. Glauben Sie
+                           <br>aber, daß ich mich gebührend ge=
+                           <br>sträubt habe gegen den Zusatz, deßen
+                           <br>ich wirklich unwürdig bin.
+                           <br>Bernhard Maria Jannet
+                           <br>Reinach,
+                           <br>d. 1. März 1845.
+                           <br>* es kitzelt den dünkel gar vieler, die
+                           <br>weder von Religion, noch von Kirche, am
+                           <br>wenigsten von Jesuiten etwas wißen,
+                           <br>über diese zu Gericht zu sitzen, den
+                           <br>Staab zu brechen über sie; daher die
+                           <br>Verfolgung. ** wird später folgen.</p>
+                        
+                        <p>
+                           <br>Hier der Tabak, damit der vielfach
+                           <br>Geschmähte doch zu Etws gut wird.
+                           <br>Die Nidel wird folgen, sobald sie
+                           <br>angelangt.
+                           <br>Als Ransion haben die Kantone,
+                           <br>Argau ec sich verstanden, 350000
+                           <br>Franken an Lucern zu bezahlen,
+                           <br>weitere 150000 übernimmt die
+                           <br>Eidgenoßenschaft. Man scheint,
+                           <br>die Auslage Lucerns könne un=
+                           <br>möglich so hoch gehen.
+                           <br>Morgen entscheidet sich, ob Bern das
+                           <br>Schicksal Lausannes untergehe,
+                           <br>od. am Montag nemlich. Wehe!</p>
+                        
+                        <p>
+                           <br>Hier die Tinte, die so eben im Seen
+                           <br>getrunken. Verehrter Freund,
+                           <br>wenn schon das auswärtige ein harter
+                           <br>Verlust ist, den man sich nicht gerne
+                           <br>machen läßt, so schik ich doch wieder
+                           <br>drei Urkunden, alle drei nicht
+                           <br>zurükzusenden ersuchend; die
+                           <br>eine bezeichnet den Anfang des
+                           <br>Zopfstyles in der Heraldik; die
+                           <br>andere beweißt, daß die Herren v
+                           <br>Meersburg zu allen Zeiten, etwas
+                           <br>gebieterisch verfuhren in anderer
+                           <br>Leute Eigenthum, die dritte ist wohl
+                           <br>merkwürdig, fast räthselhaft.
+                           <br>Zum grollen ist das Leben zu kurz,
+                           <br>auch mein Sinn nicht geneigt, wohl</p>
+                        
+                        <p>
+                           <br>aber vorherrschen, daß, Ihnen, Vergnügen
+                           <br>zu machen wo ich kann.
+                           <br>Zu Lucern hieng die Entcheidung
+                           <br>an dem dünnen Faden einer Stunde.
+                           <br>Gelangten die Männer der Freiheit
+                           <br>auf den Gütsch, so war es vorbei;
+                           <br>6 ½ Uhr abends standen sie an deßen
+                           <br>Fuße, und nichts hinderte sie hinauf
+                           <br>zu steigen, als die eigene Erbärmlich-
+                           <br>keit. Erst 7 ½ besetzte ihn Sonne-
+                           <br>berg mit 1000 Mann.
+                           <br>Was Sie von der Rüttimannschen
+                           <br>Genealogie gesagt, hat seine Rich-
+                           <br>tigkeit. Aber Fräulein v. G.
+                           <br>hat allzu viel Taktlosigkeit an
+                           <br>Tag gegeben, allzeit docirend von
+                           <br>preußischen Verhältnißen, schweigend,
+                           <br>sobald ein Wort einfloß von schweize-
+                           <br>rischen.
+                           <br>x Der miles ist der erste und der letzte, den
+                           <br>man kennt dieses Namens, und führte
+                           <br>ein anderes Wappen als der dominus
+                           <br>sartor.
+                           <br>Leben Sie wohl. Eilen Sie weder
+                           <br>mit Stephans Mainau noch mit Salm-
+                           <br>häußer, ich habe deshalb die nöthigen
+                           <br>Schritte gethan; ich habe Sie auch nie
+                           <br>um Rücksendung gemahnt als einzig
+                           <br>der zwei kleinen habsburgischen
+                           <br>Urkunden, deren Abschreiben das Werk
+                           <br>einer Viertelstunde, die ich aber am
+                           <br>nemlichen Tag, wo ich sie erhalte, nach
+                           <br>Wien befördere. Aarau, d. 20. Mai</p>
+                        
+                        <p>
+                           <br>1845.
+                           <br>Ihr herzlich ergebner
+                           <br>R. M. J.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Zürnen Sie nicht, verehrter und fast
+                           mißbrauchter Gastfreund, daß ich an
+                           die beiden habsburgischen Urkunden,
+                           dann an die Rastattersche mahne:
+                           ich bedarf derselben. Diese hier
+                           mitfolgenden Urkunden hingegen
+                           sind bereits meiner Sammlung
+                           einverleibt, behalten Sie dieselben,
+                           wenn sie etwa Ihrer werth erscheinen.
+                           Welche Ereignisse! und welche
+                           stehen noch bevor! In Zürich ist
+                           ganz lautlos eine Revolution, in
+                           den obersten Behörden, eingetreten, in
+                           denen der Liberalismus nun Meister
+                           ist. Ist eine Schweiz möglich mit</p>
+                        
+                        <p>
+                           einem solchen Zunft unter einem solchen
+                           Lucern?
+                           Die Freischaar gelangte eines Tages
+                           an die Thore von Lucern. Allein
+                           ihr Geschütz konnte nicht folgen, ja
+                           gieng verloren unterwegs: nemlich
+                           die Emmenbrük konnte nicht erzwun=
+                           gen werden, die Freischaar watete
+                           bei Littau durch den Fluß, das Geschütz
+                           sollte bei Malters übergehn, ward
+                           aber daselbst genommen. Eigentlich
+                           scharf ist nirgends gefochten worden,
+                           außer etwa bei Malters, wo endlich
+                           einmal ein Mann historischen Na=
+                           mens genannt wird, Philipp Pfyffer.
+                           Auf seite Lucerns ist der Verlust gering,
+                           von der Freischaar schätze ich ihn auf 100
+                           Todte. Ein glük ist, daß derselbe
+                           Anführer gefangen worden, ein Preuße.
+                           Es ist der schändlichste Zug in der Schweitz=
+                           geschichte! daß ich nicht dabei war,
+                           deßhalb habe ich geweint.
+                           Ein Brieflein dann ein Paket aus
+                           Lenzburg, ein Brieflein, jezt ein Paket
+                           aus Seewen: wird alles mir nicht
+                           eine Zeile Antwort verdienen?
+                           Seewen, d. 5. April 1845.
+                           * mit dieser sollte die Eroberung Lucerns
+                           zusammentreffen, damit der voroik
+                           sogleich die neue Regierung anerkenne,
+                           und die allfällige Intervention könne
+                           abgelehnt werden!</p>
+                        
+                        <p>
+                           vielleicht noch schlechter als die Frei
+                           schaaren, Gährung, gierig brennend
+                           auf einen Vorwand los zuschlagen
+                           gegen Lucern, ein theilw aber
+                           zum Stuhre drinnend der Regierung
+                           von Arau u Solothurn. Wird
+                           fernere Thätlichkeit können abge
+                           halten werden? Mis das durch aus
+                           Oestreicher kommen und Franzosen?
+                           Hier ist die Regierung stündlich
+                           gefährdet gesprengt zu werden,
+                           gleich der von Laisanen.
+                           Soviel, werther Hr. Freund,
+                           aus den unerfreulichen Vater
+                           land. Wegen des Tabakes
+                           habe mein u. ich einen Theilunng er-
+                           laubt; hier noch ein drittes Mu
+                           ster.
+                           Die Bl. Rüdolf, und der frommen
+                           Agnes, lagen nicht in dem Paket,
+                           ich bitte um dieselben.
+                           Frterschanks halte ich die absicht
+                           zu behalten Jahr und Tag, ich denke
+                           das "mutantur in illis" billig
+                           Ihnen in der Feder geblieben.
+                           Auch jezt eilt die Rüksendung
+                           nicht, eben so wenig diejenige der
+                           liebern Stephan Mainau.
+                           Ich theil mit Ihnen meinen Vo-
+                           rath an Dinte, und lege eine
+                           Bl. bei, um deren demnächste
+                           Rüksendung bittend, endlich</p>
+                        
+                        <p>
+                           ein gedruktēs Blatt, mit dem Sie
+                           allenfalls zūr Ehre des Baba-
+                           les-Schneīden mögen.
+                           Die Freīschaar schäzte ich īmmer
+                           aūf 4000, doch scheīnen es eher
+                           mehr gehtzt zū seīn; vīele
+                           schöne Gebīldete, den̄ vīele ver-
+                           blīchen, dann vīele ūm Geld ge-
+                           dūngene schlechte Menschen. Es †
+                           Neūhaūs sah alles dūrch Fūchs Jū̃n
+                           gern, machte dem Schreīber mīth
+                           ūm den Webezūg meīden zū bleī
+                           ben, ūnd sagt jezt, īch kenne eūch
+                           nīcht. Mūrrch, d. 10. Aprīl
+                           1845. †fīngen 2000.</p>
+                        
+                        <p>
+                           41
+                           20. 4. 45
+                           den Augenblik aus Lucern heim
+                           kehrend, ergreif ich dennoch die Feder,
+                           verehrter Gastfreund, um, Ihre beiden
+                           Briefe vor mir, und getreu denselben,
+                           folgend,
+                           1. meine Meinung zu aeusern, daß
+                           mit 3 K. K. Bataillonen c c und
+                           einer, kurzen Note, ich ohne Anstand von
+                           Bregenz bis Genf marschiren, und alles
+                           vor mir her zerstäuben will.
+                           Franzosen säh ich ungern kommen.
+                           2. gebührt geschmält zu werden
+                           von Ihnen, verschieb ich meine Recht-
+                           fertigung, nicht dabei gewesen zu sein,
+                           erinnere doch vorläufig, daß man nicht
+                           zum Ball gehet uneingeladen.</p>
+                        
+                        <p>
+                           3. Geschenke aufdringen ist sonst
+                           meine Sache nicht, und künftig will
+                           ich den Vorwurf nicht verdienen.
+                           Welcher der beiden Habسبurger Wül-
+                           lene, konnte in der That noch kaum
+                           zweifelhaft sein, und nur diese bat
+                           ich mir zu schiken, weil ich dem braven
+                           Baumgartner doch nicht immer erschein
+                           will als schlechter Schuldner. *
+                           4. Stefan Mainau. Aber haben
+                           Sie des Goldschmieds Hausbuch ange-
+                           blikt, und dessen Namen nicht gefun-
+                           den?
+                           5. der Tabak soll besorgt werden.
+                           Wofern Sie mit einem Duthut mich
+                           erfreun, so bitte ich mir einiges
+                           Nachfragen zu ersparn, indem Sie mir
+                           melden, ob das gutbefundene Muster
+                           das beste war, oder das nobelste.
+                           6. die der Tinte beiliegende Klei-
+                           nigkeit ist in der That mir nicht er-
+                           innerlich, wohl werden Sie auffinden was
+                           nutzbringend neben derselben lag.
+                           Jedenfalls nichts Tintenartiges.
+                           7. mir kommt es wohl, daß es
+                           Jesuiten giebt. Wodurch ich meine
+                           Seele hoffe gerettet zu haben, solches
+                           wäre kaum erfolgt ohne eine Bekannt-
+                           schaft mit Priestern, welche auf Achtung
+                           Anspruch machen.
+                           8. Wenn ich nicht längst gewüßt,
+                           welche maaslose Verachtung die Menschen
+                           haben für die jezige Schweiz, so wüßte</p>
+                        
+                        <p>
+                           ich es jezt; dieses einerseits, andrerseits
+                           die nahe Aussicht, daß die Hand der
+                           Nemesis langt nach den jezigen Macht=
+                           habern zu Bern, daß Auftritte bevor=
+                           stehen à la Lausanne .: Ein Lied
+                           das andre &amp;. Leben Sie wohl, schmä
+                           len Sie mich nicht gar alzuschr, Ihren
+                           ergebnen
+                           K.
+                           St. d. 20. April 1845.
+                           * die freilich fehlerhaft abgeschriebenen
+                           UU. s Wg GrünWerde, sind es doch
+                           aus der Urschrift: bei Lichnowski
+                           sind nur die Regesten; die Urschrift
+                           im K.K. geh. Haus=Hof= u St Archiv.</p>
+                        
+                        <p>
+                           1. 3. 45
+                           39
+                           Allzu milde beurtheilen Sie un=
+                           sere Verhältniße, verehrter Gast=
+                           freund. Lesen Sie dieses Zei=
+                           tungsblatt, das einigermaaßen einen
+                           Begrif giebt, ob schon unvollständig.
+                           Verwischen Sie aber aus Ihrem Gedäch=
+                           niß allen und jeden Gedanken an
+                           Bern: dieses alte Bern ist völlig und
+                           gänzlich untergegangen. Die Jesuiten
+                           sind nur Nebensache noch, Atheismus
+                           und Kommunismus wollen alles durch
+                           einanderwerfen, und wenig Regierungen
+                           sind im stande ihnen entgegen zu
+                           treten. Zu Lucern und bei deßen
+                           Bundsgenoßen ist die Wahl der</p>
+                        
+                        <p>
+                           führern aller Stufen ausnehmend glüklich
+                           ausgefallen: weniger zufrieden bin
+                           ich mit der Mannschaft, und von einer
+                           Entscheidung durch die Waffen erwarte
+                           ich nichts gutes, ja das schlim̃ste.
+                           Vergeblich hab ich dringend gebeten je=
+                           mand nach Wien zu senden. Es
+                           herrscht da eine Art Republicanismus,
+                           der die guten Anstalten lähmt. Bisher
+                           hat man nur die englische Note, die,
+                           genau betrachtet, nicht beruhigend
+                           genug ist.
+                           Bonstetten hat mich ausdrüklich
+                           ersucht, für Ihr gütiges Andenken
+                           zu danken. Er ist K. K. Käm̃erer
+                           seit sechs Jahren. Sein Vater wird
+                           nicht um weniger als eine Million
+                           besizen. Übrigens hab ich nach
+                           Bern geschrieben, man mache es dort
+                           wie der heil. Salvian schreibt von der
+                           Trierer Jugend, die auf den rauchenden
+                           Trümmern der durch die Alemannen
+                           eingeäscherten Stadt tanzte.
+                           Mit Ihnen glaube ich, daß Savoyen
+                           mit einem Auge auf die ziemlich unge
+                           rechter Weise ihm entrissenen Provinzen
+                           blikt. Im großen Rath aber von
+                           Wallis hat einer der vordersten Wort
+                           führer gesagt: «nous étions Valai=
+                           sans avant d'être Suisses, nous étions</p>
+                        
+                        <p>
+                           catholiques avant que d'etre Suisses:
+                           avant tout, restons valaisans et catho=
+                           liques!" unter lautem Beifall,
+                           und mit dem Nachbar nach Süden hat
+                           man dort sich schon verständigt.
+                           Unlängst hat ein Postconducteur
+                           mich ausführlich belehrt, mit der Schweiz
+                           sei es aus, ein Fürst wäre viel besser,
+                           niemand wisse woran er sei, keine
+                           Sicherheit, zahlen müße man jezt
+                           auch u u u.
+                           Solche Verjüngungen, wie Sie für
+                           uns in Hofnung stellen, verehrter
+                           Freund, zeigt die Geschichte gar selten.
+                           Häufig zeigt sie uns, nach zerstörter
+                           Aristokratie, eine eiserne tolle Demo=
+                           kratie, welcher der Tyrann folgt.
+                           Ohne Aristokratie kein Heil in der Repub=
+                           lik! aber einmal zerstört, wie sie her=
+                           stellen?
+                           Gallatis Nachlaß, eine Bäuermasse,
+                           ist endlich durchforscht worden. Der
+                           Minnesänger hat sich nicht gefunden, doch
+                           hält man noch nicht für unmöglich daß
+                           er da sei. Viele Tschudische HSS.
+                           haben sich gefunden, von denen ich wohl
+                           einiges erwerben möchte. Es ist die
+                           lezte Ausbeute aus Gräplang.
+                           Nehmen Sie vorlieb mit dem Nachtrag
+                           zu Wunn und Weide. Längst wartet</p>
+                        
+                        <p>
+                           auf eine Gelegenheit, der cod. trad. von
+                           Wettingen, der vielleicht 10 Pfunde wiegt,
+                           doch gar viel nicht enthaltt. Eine Uk.
+                           der Königin Anna lege ich bei, ich glaube
+                           er und sie hatten selten vorrätig Geld:
+                           Auch die andern Uk. wollen Sie, achten Sie
+                           sie werth, behalten, so wie was ich für
+                           Sie abgeschrieben aus des großen Frid=
+                           richs Briefen, und das Blättchen mit Auf=
+                           zeichnungen. Ich wiederhole, daß ich
+                           meine 3. Bändchen Ukk. Ihnen sende so
+                           bald Sie versprechen, nach Pfäffers zu
+                           gehen.
+                           Den Minnesänger, so man unlängst zu
+                           Zürich entdekt, werden Sie kennen.
+                           Zu St. Gallen habe ich einen Bonerius
+                           gefunden, und in der gleichen Hs. einen
+                           Minne= doch glaube ich eher Meistersänger,
+                           er behandelt den Stoff satyrisch, ja obscön.
+                           Für Ilium laß ich ebendaselbst abschreiben
+                           das Leben der Königin Margareta von
+                           Ungarn, und der Prinzessin Elisabet.
+                           Eutychius Kopp erblindet an einem He=
+                           rausgeber, sonst ist der 1. Band fertig,
+                           er spannt aber seine Forderung sehr
+                           hoch an Cotta. Die einzige authentische
+                           Beschreibung eines Turniers, so es giebt,
+                           laß ich würklich abschreiben, leider ist das
+                           Turnier nur von 1481.
+                           Leben Sie wohl! Daß für einen
+                           Brief von drei Seiten ich zu danken habe,
+                           weis ich; doch ist ebendasselbe ein
+                           gutes Zeichen. Meinen Bruder
+                           wird Ihr freundlich Andenken erfreuen.</p>
+                        
+                        <p>
+                           Seit dem 23. februar unterschreibe
+                           ich mich wie folgt. Glauben Sie
+                           aber, daß ich mich gebührend ge=
+                           sträubt habe gegen den Zusatz, deßen
+                           ich wirklich unwürdig bin.
+                           Bernhard Maria Jannet
+                           Reinach,
+                           d. 1. März 1845.
+                           * es kitzelt den dünkel gar vieler, die
+                           weder von Religion, noch von Kirche, am
+                           wenigsten von Jesuiten etwas wißen,
+                           über diese zu Gericht zu sitzen, den
+                           Staab zu brechen über sie; daher die
+                           Verfolgung. ** wird später folgen.</p>
+                        
+                        <p>
+                           Hier der Tabak, damit der vielfach
+                           Geschmähte doch zu Etws gut wird.
+                           Die Nidel wird folgen, sobald sie
+                           angelangt.
+                           Als Ransion haben die Kantone,
+                           Argau ec sich verstanden, 350000
+                           Franken an Lucern zu bezahlen,
+                           weitere 150000 übernimmt die
+                           Eidgenoßenschaft. Man scheint,
+                           die Auslage Lucerns könne un=
+                           möglich so hoch gehen.
+                           Morgen entscheidet sich, ob Bern das
+                           Schicksal Lausannes untergehe,
+                           od. am Montag nemlich. Wehe!</p>
+                        
+                        <p>
+                           Hier die Tinte, die so eben im Seen
+                           getrunken. Verehrter Freund,
+                           wenn schon das auswärtige ein harter
+                           Verlust ist, den man sich nicht gerne
+                           machen läßt, so schik ich doch wieder
+                           drei Urkunden, alle drei nicht
+                           zurükzusenden ersuchend; die
+                           eine bezeichnet den Anfang des
+                           Zopfstyles in der Heraldik; die
+                           andere beweißt, daß die Herren v
+                           Meersburg zu allen Zeiten, etwas
+                           gebieterisch verfuhren in anderer
+                           Leute Eigenthum, die dritte ist wohl
+                           merkwürdig, fast räthselhaft.
+                           Zum grollen ist das Leben zu kurz,
+                           auch mein Sinn nicht geneigt, wohl</p>
+                        
+                        <p>
+                           aber vorherrschen, daß, Ihnen, Vergnügen
+                           zu machen wo ich kann.
+                           Zu Lucern hieng die Entcheidung
+                           an dem dünnen Faden einer Stunde.
+                           Gelangten die Männer der Freiheit
+                           auf den Gütsch, so war es vorbei;
+                           6 ½ Uhr abends standen sie an deßen
+                           Fuße, und nichts hinderte sie hinauf
+                           zu steigen, als die eigene Erbärmlich-
+                           keit. Erst 7 ½ besetzte ihn Sonne-
+                           berg mit 1000 Mann.
+                           Was Sie von der Rüttimannschen
+                           Genealogie gesagt, hat seine Rich-
+                           tigkeit. Aber Fräulein v. G.
+                           hat allzu viel Taktlosigkeit an
+                           Tag gegeben, allzeit docirend von
+                           preußischen Verhältnißen, schweigend,
+                           sobald ein Wort einfloß von schweize-
+                           rischen.
+                           x Der miles ist der erste und der letzte, den
+                           man kennt dieses Namens, und führte
+                           ein anderes Wappen als der dominus
+                           sartor.
+                           Leben Sie wohl. Eilen Sie weder
+                           mit Stephans Mainau noch mit Salm-
+                           häußer, ich habe deshalb die nöthigen
+                           Schritte gethan; ich habe Sie auch nie
+                           um Rücksendung gemahnt als einzig
+                           der zwei kleinen habsburgischen
+                           Urkunden, deren Abschreiben das Werk
+                           einer Viertelstunde, die ich aber am
+                           nemlichen Tag, wo ich sie erhalte, nach
+                           Wien befördere. Aarau, d. 20. Mai</p>
+                        
+                        <p>
+                           1845.
+                           Ihr herzlich ergebner
+                           R. M. J.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.32195,9.43146], label: "Steinegg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

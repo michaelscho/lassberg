@@ -1,0 +1,324 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Rudolf Wyss (30.04.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.106</p>
+                        <p><strong>Registernummer (Laßberg): </strong>107</p>
+                        <p><strong>Registernummer (Harris): </strong>504</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>CVII.
+                           <br>Eppishausen am 30.t April. 1825.
+                           <br>Ich habe, mein vereretester Herr Professor! die Schweizer
+                           <br>Altertümer und Ir dieselben begleitendes Schreiben wol
+                           <br>erhalten und würde Inen hiefür schon meinen Dank
+                           <br>abgestattet haben, wenn ich nicht, wärend ich einen
+                           <br>kranken Freund wartete, selbst erkrankt wäre und längere
+                           <br>Zeit Bett und Stube hätte hüten müssen; indeß sammelte
+                           <br>ich doch so viel Kräfte daß ich disem Freunde, wie er selbst
+                           <br>sagte, die lezten Tage seines Lebens erleichtern konnte.
+                           <br>Er starb, und ich war viele Wochen nicht im Stande an
+                           <br>etwas anderes als an diesen neuen Verlurst zu denken;
+                           <br>verzeihen Sie mir also Vereretester Herr! diese Verspätung
+                           <br>des Dankes, für die so gütige Besorgung meiner Angelegenheit.
+                           <br>Was nun die Schweiz: Altertümer betrift; so muß
+                           <br>ich freilich gestehen, daß ich das Fortschreiten zu Vervollkom=
+                           <br>nung in der Darstellung, welches ich gehoft hatte, in den
+                           <br>lezten Blättern nicht fand: ja mir erschienen sie sogar, wenn
+                           <br>ich es rund heraus sagen darf, als wirkliche Rükschritte und
+                           <br>ich befürchte, daß der Absaz, die cathegorische Bedingung
+                           <br>aller heutigen literar: Unternemungen, am Ende darunter leiden
+                           <br>möchte. Die Wal der abgebildeten Gegenstände, scheint mir
+                           <br>nicht immer glüklich zu sein, die Zeichnung derselben ist
+                           <br>oft ser unvollkommen und manchmal gar nicht Zeitgemäß;</p>
+                        
+                        <p>
+                           <br>so z. B. an dem Grabsteine des Ritters v. Klingen aus dem Kloster
+                           <br>Feldbach, und selbst die Ausfürung im Steindruke ist zuweilen
+                           <br>schwach und nachläßig: ich begreife, daß diese Unvollkomen=
+                           <br>heiten selbst auf den Text unvorteilhaft einwirken müßen, deßen
+                           <br>Verfasser doch nicht one Berüksichtigung der im vorgelegten
+                           <br>Bilder arbeiten kann. Herr Hartmann hat mir einen
+                           <br>Brief und einige seiner Wappenzeichnungen, welche er Gemälde
+                           <br>zu nennen beliebt, zugesendet; ich habe weder aus dem Einen,
+                           <br>noch aus den andern viel Trost für die Schweizer: Altertümer
+                           <br>geschöpft. Wie anders sind Horners griech: Altertümer aus=
+                           <br>gestattet!
+                           <br>Die Zeichnung von der Schlacht am Stoß, hätte ich
+                           <br>Inen schon zugesendet, wenn nicht derjenige der mir ver=
+                           <br>sprochen hatte sie zu machen verreiset wäre; ich muß mich
+                           <br>also um einen andern umsehen und werde mich bemühen,
+                           <br>mein Versprechen sobald als möglich zu erfüllen.
+                           <br>Von Anshelms Chronik hat der Hl. Schultheiß v. Mülinen die
+                           <br>Güte gehabt mir ein Exemplar zu schiken: ich würde ir
+                           <br>den Plaz erst nach Justinger und Tschachtlan anweisen; doch
+                           <br>ist es gut daß sie heraus kommt.
+                           <br>Mein Freund Uhland in Stuttgart, dessen trefliche Ab=
+                           <br>handlung über Walter v. der Vogelweide Sie gewiß mit Vergnügen
+                           <br>gelesen haben, hatte nun den Wolfram v. Eschilbach in Arbeit
+                           <br>genommen; hiezu waren im ein Par Handschriften Wälscher
+                           <br>Minnesänger aus der Berner Bibliotheke nötig: allein, deren
+                           <br>Mitteilung wurde nicht gestattet! Prof. Benecke z. Göttingen,
+                           <br>der Herausgeber des Bonerius und Wigalois, dem ich eine Hand=
+                           <br>schrift des Erstern auf der Basler Bibliotheke entdekt hatte,
+                           <br>wünschte dieselbe zu conferiren; ich wendete mich deshalb
+                           <br>an zwei Professoren der dortig Universität, hatte aber nicht
+                           <br>das Glük einer Antwort gewürdiget zu werden. Möchten
+                           <br>doch die Schweizer hierin das Beispiel teutscher Universitäten
+                           <br>nachamen, die den Gelerten ire Handschriften mit der grösten
+                           <br>Liberalität mitteilen!
+                           <br>Sie fragen mich um die ferneren Schiksale des Liedersaales,
+                           <br>hierauf kann ich Inen die wenigstens mir erfreuliche Nachricht
+                           <br>geben, daß am III Bande bereits 28 Bogen gedrukt sind u.
+                           <br>ich seiner Beendigung noch im Laufe dieses Sommers entgegen
+                           <br>sehe, wenn anders der Kupferstecher nicht aufhaltet; indem
+                           <br>dies mal eine topograph Charte des alten Sängerlandes bei=
+                           <br>zufügen gedenke. Die bisher noch mangelnde Vorrede des
+                           <br>II. Bandes habe ich Inen doch wol im lezten Winter geschikt?
+                           <br>Ire Sammelung alter Schweizerlieder, könnte aus dem
+                           <br>handschriftlichen Nachlaße von Gilg Tschudy in St. Gallen
+                           <br>einen wichtigen Zuwachs erhalten, wenn sie in nicht schon
+                           <br>von da erhalten hat. Wer die Geduld hätte den merere 100</p>
+                        
+                        <p>
+                           <br>Bände betragenden Wust der Zurlaubenschen Collectaneen auf dr
+                           <br>Bibliotheke zu Arau zu sichten, würde one Zweifel für Iren
+                           <br>Zwek noch manches Schäzbare finden: aber von dem jezigen
+                           <br>Bibliothekar ist nichts zu erwarten. Spottlieder auf die Schwizer
+                           <br>mögen in Schwaben wol genug vorhanden gewesen sein: allein
+                           <br>sie sind längst verhallt; man singt jezt in Schwaben
+                           <br>nicht mer, oder nur noch Klagelieder.
+                           <br>Im Fache der Theotisca ist in langer Zeit nichts Bedeuten=
+                           <br>des erschienen; es scheint der Geschmak an disem Literatur=
+                           <br>Zweige wolle wieder anfangen zu sinken, wie das in
+                           <br>menschlichen Dingen zu geschehen pflegt.
+                           <br>Glauben Sie hochverereter Herr! daß ich Ir freundschaftl.
+                           <br>Wolwollen gegen mich recht hochzuschäzen weiß und
+                           <br>daß dessen Erhaltung ich mir nach Kräften z. verdienen
+                           <br>beflissen sein werde, leben Sie indessen wol und vergnügt
+                           <br>in der Mitte der Irigen und grüssen Sie mir herzlich meinen
+                           <br>guten und lieben Gevatter Arminius, von
+                           <br>Irem
+                           <br>ergebensten
+                           <br>J v Laßberg
+                           <br>Wäre es nicht möglich eine Probe von den neuen Berner Glas=
+                           <br>gemälden zur Ansicht zu erhalten, vorzüglich ein Wappen?</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           CVII.
+                           Eppishausen am 30.t April. 1825.
+                           Ich habe, mein vereretester Herr Professor! die Schweizer
+                           Altertümer und Ir dieselben begleitendes Schreiben wol
+                           erhalten und würde Inen hiefür schon meinen Dank
+                           abgestattet haben, wenn ich nicht, wärend ich einen
+                           kranken Freund wartete, selbst erkrankt wäre und längere
+                           Zeit Bett und Stube hätte hüten müssen; indeß sammelte
+                           ich doch so viel Kräfte daß ich disem Freunde, wie er selbst
+                           sagte, die lezten Tage seines Lebens erleichtern konnte.
+                           Er starb, und ich war viele Wochen nicht im Stande an
+                           etwas anderes als an diesen neuen Verlurst zu denken;
+                           verzeihen Sie mir also Vereretester Herr! diese Verspätung
+                           des Dankes, für die so gütige Besorgung meiner Angelegenheit.
+                           Was nun die Schweiz: Altertümer betrift; so muß
+                           ich freilich gestehen, daß ich das Fortschreiten zu Vervollkom=
+                           nung in der Darstellung, welches ich gehoft hatte, in den
+                           lezten Blättern nicht fand: ja mir erschienen sie sogar, wenn
+                           ich es rund heraus sagen darf, als wirkliche Rükschritte und
+                           ich befürchte, daß der Absaz, die cathegorische Bedingung
+                           aller heutigen literar: Unternemungen, am Ende darunter leiden
+                           möchte. Die Wal der abgebildeten Gegenstände, scheint mir
+                           nicht immer glüklich zu sein, die Zeichnung derselben ist
+                           oft ser unvollkommen und manchmal gar nicht Zeitgemäß;</p>
+                        
+                        <p>
+                           so z. B. an dem Grabsteine des Ritters v. Klingen aus dem Kloster
+                           Feldbach, und selbst die Ausfürung im Steindruke ist zuweilen
+                           schwach und nachläßig: ich begreife, daß diese Unvollkomen=
+                           heiten selbst auf den Text unvorteilhaft einwirken müßen, deßen
+                           Verfasser doch nicht one Berüksichtigung der im vorgelegten
+                           Bilder arbeiten kann. Herr Hartmann hat mir einen
+                           Brief und einige seiner Wappenzeichnungen, welche er Gemälde
+                           zu nennen beliebt, zugesendet; ich habe weder aus dem Einen,
+                           noch aus den andern viel Trost für die Schweizer: Altertümer
+                           geschöpft. Wie anders sind Horners griech: Altertümer aus=
+                           gestattet!
+                           Die Zeichnung von der Schlacht am Stoß, hätte ich
+                           Inen schon zugesendet, wenn nicht derjenige der mir ver=
+                           sprochen hatte sie zu machen verreiset wäre; ich muß mich
+                           also um einen andern umsehen und werde mich bemühen,
+                           mein Versprechen sobald als möglich zu erfüllen.
+                           Von Anshelms Chronik hat der Hl. Schultheiß v. Mülinen die
+                           Güte gehabt mir ein Exemplar zu schiken: ich würde ir
+                           den Plaz erst nach Justinger und Tschachtlan anweisen; doch
+                           ist es gut daß sie heraus kommt.
+                           Mein Freund Uhland in Stuttgart, dessen trefliche Ab=
+                           handlung über Walter v. der Vogelweide Sie gewiß mit Vergnügen
+                           gelesen haben, hatte nun den Wolfram v. Eschilbach in Arbeit
+                           genommen; hiezu waren im ein Par Handschriften Wälscher
+                           Minnesänger aus der Berner Bibliotheke nötig: allein, deren
+                           Mitteilung wurde nicht gestattet! Prof. Benecke z. Göttingen,
+                           der Herausgeber des Bonerius und Wigalois, dem ich eine Hand=
+                           schrift des Erstern auf der Basler Bibliotheke entdekt hatte,
+                           wünschte dieselbe zu conferiren; ich wendete mich deshalb
+                           an zwei Professoren der dortig Universität, hatte aber nicht
+                           das Glük einer Antwort gewürdiget zu werden. Möchten
+                           doch die Schweizer hierin das Beispiel teutscher Universitäten
+                           nachamen, die den Gelerten ire Handschriften mit der grösten
+                           Liberalität mitteilen!
+                           Sie fragen mich um die ferneren Schiksale des Liedersaales,
+                           hierauf kann ich Inen die wenigstens mir erfreuliche Nachricht
+                           geben, daß am III Bande bereits 28 Bogen gedrukt sind u.
+                           ich seiner Beendigung noch im Laufe dieses Sommers entgegen
+                           sehe, wenn anders der Kupferstecher nicht aufhaltet; indem
+                           dies mal eine topograph Charte des alten Sängerlandes bei=
+                           zufügen gedenke. Die bisher noch mangelnde Vorrede des
+                           II. Bandes habe ich Inen doch wol im lezten Winter geschikt?
+                           Ire Sammelung alter Schweizerlieder, könnte aus dem
+                           handschriftlichen Nachlaße von Gilg Tschudy in St. Gallen
+                           einen wichtigen Zuwachs erhalten, wenn sie in nicht schon
+                           von da erhalten hat. Wer die Geduld hätte den merere 100</p>
+                        
+                        <p>
+                           Bände betragenden Wust der Zurlaubenschen Collectaneen auf dr
+                           Bibliotheke zu Arau zu sichten, würde one Zweifel für Iren
+                           Zwek noch manches Schäzbare finden: aber von dem jezigen
+                           Bibliothekar ist nichts zu erwarten. Spottlieder auf die Schwizer
+                           mögen in Schwaben wol genug vorhanden gewesen sein: allein
+                           sie sind längst verhallt; man singt jezt in Schwaben
+                           nicht mer, oder nur noch Klagelieder.
+                           Im Fache der Theotisca ist in langer Zeit nichts Bedeuten=
+                           des erschienen; es scheint der Geschmak an disem Literatur=
+                           Zweige wolle wieder anfangen zu sinken, wie das in
+                           menschlichen Dingen zu geschehen pflegt.
+                           Glauben Sie hochverereter Herr! daß ich Ir freundschaftl.
+                           Wolwollen gegen mich recht hochzuschäzen weiß und
+                           daß dessen Erhaltung ich mir nach Kräften z. verdienen
+                           beflissen sein werde, leben Sie indessen wol und vergnügt
+                           in der Mitte der Irigen und grüssen Sie mir herzlich meinen
+                           guten und lieben Gevatter Arminius, von
+                           Irem
+                           ergebensten
+                           J v Laßberg
+                           Wäre es nicht möglich eine Probe von den neuen Berner Glas=
+                           gemälden zur Ansicht zu erhalten, vorzüglich ein Wappen?</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

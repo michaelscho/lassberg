@@ -1,0 +1,514 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (13.01.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>17</p>
+                        <p><strong>Registernummer (Harris): </strong>691</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>17. 1830. 13.t Januar. Eppishausen am 13 Januar 1830.
+                           <br>Freyherr v. Laßberg.
+                           <br>Ir Schreiben vom 6 Januar l. J. samt den beilagen, mein
+                           <br>vererungswürdiger und herzlich geliebter freund! habe
+                           <br>ich vor einer halben stunde am mittagessen erhalten und
+                           <br>schon size ich an dem schreibtische um solches zu beantworten
+                           <br>und Inen viel mal für das vergnügen, welches mir
+                           <br>dadurch zugegangen ist zu danken.
+                           <br>Wie innig bin ich erfreut zu sehen, daß der unfall, der
+                           <br>Sie im lezten herbste betroffen, so wenig gewalt über
+                           <br>Iren noch immer frischen geist ausgeübt hat, und daß
+                           <br>Sie noch immer gleich warm für jene wissenschaft
+                           <br>fülen und wirken, welche Sie sich zum vorwurfe Ires
+                           <br>alters gewälet haben. Das wird und kann von der
+                           <br>nachkommenschaft nicht verkannt werden und
+                           <br>Ire jeztlebenden freunde müssen sich höchlich darüber
+                           <br>erfreuen; noch lange müssen Sie uns bleiben und
+                           <br>uns die schoenen früchte Irer gründlichen wissen=
+                           <br>schaft geniessen lassen.</p>
+                        
+                        <p>
+                           <br>Was den episcopatus constantiensis betrift; so habe
+                           <br>ich zur stunde noch keine antwort von H. von Cotta, an
+                           <br>den ich geschriben habe; sonst wäre mit dem druke schon
+                           <br>angefangen worden, da der buchdruker nur auf das
+                           <br>comandowort: marsch! wartet. Ich hoffe doch Sie
+                           <br>erlauben, daß Inen das werk dedicirt werde,
+                           <br>und das von rechts wegen; denn one Ire güte wäre es
+                           <br>ja wol nie an das tagesliecht gekommen. Dazu
+                           <br>ist erforderlich, daß Sie mir alle Ire titel bekannt
+                           <br>machen; ich kenne nur den Mann und das ist mir
+                           <br>genug um in innig zu lieben und zu vereren.
+                           <br>Was den zuschuß zu Neugarts 50 urkunden
+                           <br>betrift; so habe ich die warheit zu bekennen, ser
+                           <br>auf Sie und Iren diplomatischen hort gerechnet.
+                           <br>Schon verdanke ich Inen die Irem briefe beigelegten 2.
+                           <br>Zofinger urkunden, von welchen ich mir noch zu
+                           <br>sagen bitte, wo die originalien sich befinden? aber
+                           <br>wir müßen das werk mit einem würdigen und so viel
+                           <br>möglich reichen codex diplomaticus ausstatten.
+                           <br>Wenn Sie die freundschaftliche güte haben wollen, mir das
+                           <br>schon längst gewünschte Solothurner wochenblat zu verschaffen
+                           <br>so verbinden sie mich ungemein. Nicht nur die 4 lezten jar-
+                           <br>gänge; sondern auch alle jene vorgehenden, welche urkunden
+                           <br>enthalten, wünschte ich zu besizen und werde sie gerne
+                           <br>umgehend bezalen.
+                           <br>Dorfoffnungen, landgerichts ordnungen, und dergleichen aus
+                           <br>dem kanton Bern, besonders aus dem Oberland, felen in der
+                           <br>Grim̄ischen sammelung noch völlig, und was Sie die güte
+                           <br>haben diesfalls beizutragen, wird mit vielem danke angenom̄en.
+                           <br>versteht sich daß ich die abschreib kosten bezale. Leider erwarte
+                           <br>ich nichts mer von dem guten Prof. Wyß, den wir schon
+                           <br>als verstorben betrachten müßen.
+                           <br>Pupikofers gesch. des Thurgaues betrachte ich blos als einen
+                           <br>Versuch; er wird in der zweiten auflage, welche nicht mer
+                           <br>entfernt zu sein scheint, gewiß etwas beßeres und tüchtiges
+                           <br>treue
+                           <br>liefern. auch mer diplomatische in seine urkunden bringen,</p>
+                        
+                        <p>
+                           <br>4
+                           <br>als bisher geschehen. ich habe in veranlasst im II bande
+                           <br>einige derselben umdruken zu lassen. ich zweifle nicht
+                           <br>daß er mit der zeit ein wakerer historiograph werden
+                           <br>wird, an Talent und liebe zur Sache felt es im gar nicht.
+                           <br>Ich komme nun zur ordnung des gerichts der freien zu
+                           <br>Thurlinden, über welche Zellweger auch mich gefragt hat.
+                           <br>Sie bietet eine merkwürdige anomalie aus einer zeit dar,
+                           <br>in welcher solche gedinge und bedingungen noch im übrign
+                           <br>teutschland noch gar nicht vorkommen; denn sie ist
+                           <br>spätestens aus der mitte des XIV iarhunderts.
+                           <br>Daß auch ein freier Bauer, wenn er ein freigut kaufen
+                           <br>wollte, seine anen, und zwar 4 beweisen musste, ist gewiß
+                           <br>eine der größten merkwürdigkeiten des mittelalters.
+                           <br>Die teilungen machen mir keine schwierigkeiten. Sie
+                           <br>wissen daß bis ins XVI. iarhundert die kinder der leib=
+                           <br>eigenen, wenn sie aus zerschiedenen ehen waren; oder
+                           <br>vater und mutter zerschiedene herren hatten, geteilt
+                           <br>wurden, davon haben wir im Thurgau urkundliche
+                           <br>beweise zu duzenden, zu vielen duzenden.</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>auch war es derselbe fall mit kindern aus gemischten ehen, wo
+                           <br>nämlich eines der ältern frey und das andere eigen war.
+                           <br>Dieses nun sind die Teilungen, von denen in der Thurlinden offnung
+                           <br>die rede ist und welche nach den freyen, und vor den eigenen
+                           <br>leuten das recht hatten freie güter zu kauffen. Hier ist von
+                           <br>keinen Bäuerten noch wie im Hauenstein im schwarzwalde, von
+                           <br>Einungen die rede; denn es sind nicht gemeinde sondern
+                           <br>privat güter die da in der frage liegen. aber was mir
+                           <br>diese offnung besonders wichtig macht, ist der umstand,
+                           <br>daß ein solcher freier Bauer 4 anen beweisen musste, um
+                           <br>des vorzuges im offnen kauffe zu geniessen: dergleichen
+                           <br>ist mir noch nicht vorgekommen, und ich wüsste mir diese
+                           <br>art von aristocratie unter den Bauren des XIV Jarhunderts /:
+                           <br>denn aus dieser zeit ist wol spätestens d. Thurlinden offnung :/
+                           <br>nicht anderst zu erklären, als daß die nachkommen der
+                           <br>edlen /: ingenuorum :/ welche im IX. X u. XI iarhunderte
+                           <br>sich so häufig zu Dienstleuten des stifts St. gallen machten,
+                           <br>per liberam traditionem, die vorbehaltene personal freiheit
+                           <br>irer vorältern, auch noch bis in jene zeit zu behaupten,
+                           <br>und durch begünstigung des klosters zu benuzen wussten.</p>
+                        
+                        <p>
+                           <br>Die wirklich merkwürdige urkunde des Gr. hartmanns v.
+                           <br>Kyburg de anno 1256, welche übrigens nicht die einzige
+                           <br>dieser art ist, die ich aber doch in einer diplomatisch genauen
+                           <br>abschrift zu besizen wünschte; weil sie mir in den codex
+                           <br>diplom. des episcop. Constant: zu gehören scheint, ist in
+                           <br>meinen augen nichts als eine dem meister und den brüdern
+                           <br>zu hizkirch erteilte erlaubniß Kyburg. dienstleute in iren
+                           <br>orden aufzunemen. allerdings ist da von einem ritter
+                           <br>orden die rede, aber von dem durch die damalige ganze
+                           <br>welt verbreiteten, der weder eine verbrüderung noch einen
+                           <br>groß meister hatte. militaribus insigniis decoratus
+                           <br>wurde der edelmann nur, er mochte fürst oder edelknecht
+                           <br>sein, wenn er wirklich zum ritter geschlagen wurde;
+                           <br>und diese ere durch waffentat erworben hatte. Daß es bei
+                           <br>der geistlichen ritterschaft dabei nach einer gewissen anciennität
+                           <br>hergieng, wissen wir aus den Statuten der Templer, Johanniter
+                           <br>und teutschordensritter. Die fürsten und Dynasten der damaligen
+                           <br>zeit sahen mit recht darauf, daß inen durch die geistlichen
+                           <br>orden keine dienstfähigen ministerialen entzogen würden!
+                           <br>und die vergünstigung des Gr. hartmann v. Kyburg war eine
+                           <br>offenbare ineptie; allein, er war der lezte seines hauses,
+                           <br>wusste vielleicht schon damal daß er keine kinder mer bekommen
+                           <br>bekommen werde und schien seinen noterben den habsburgern
+                           <br>nicht ser geneigt zu sein. Die Idée des rittertums als testi-
+                           <br>monium probitatis hat sich noch ser lange, ja bis in die
+                           <br>mitte des 17 iarhunderts erhalten. Könige verlangten die ritter-
+                           <br>schaft aus den händen berümter kriegshelden, gewön-
+                           <br>lich vor oder nach einer schlacht; aber von allen die da
+                           <br>waren, bin ich warscheinlich der jüngste; denn ich wurde
+                           <br>an St. Johanns tag 18 1786. von meinem mütterlichen
+                           <br>oheim Curt g von Malza Malzan, in der alten burg Trifels
+                           <br>bei anweiler, wo stets die reichskleinodien auf bewart
+                           <br>wurden und König Richard Löwenherz gefangen lag, zum
+                           <br>Ritter geschlagen, 28 iare früher als ich in den Johanniter
+                           <br>orden trat, und ich sage mit dem guten Trutpert Neugart:
+                           <br>et haec olim memininisse juvat!
+                           <br>Was Sie mir wegen dem an Hormajer gestellten ver-
+                           <br>langen schreiben, interessirt mich ungemein. Derselbe
+                           <br>gedanken
+                           <br>gegenstand hat meine ( schon oft und viel beschäf-
+                           <br>tiget: nicht die dotation des stiftes und bistums Bamberg,</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>zu welcher Heinr: II an allen eken und enden zusammen
+                           <br>raffte, was er nur immer auftreiben konnte; aber die zeit
+                           <br>und weise wie Twiel an die von Klingenberg gekommen ist?
+                           <br>ob wol Twiel je Bambergisch war? die Heinrichsche urkunde
+                           <br>vom iar 1005. die translocation des klosters nach Stein und seine
+                           <br>einverleibung in das bistum Bamberg betreffend, sagt kein wort
+                           <br>davon. Mir kommt die sache so vor: Twiel erbte Heinrich von
+                           <br>seiner tante Hadwig – durch Heinr: IV. kam es an die Hohenstaufen,
+                           <br>eine urkunde die Conradin 1267. an ort und stelle, zu Engen 2 stunden
+                           <br>von Twiel dem gr. Rud. v. Habsburg nachherigen Kaiser, in eventum
+                           <br>der ledig werdenden Kyburg: gravschaft gab, läßst vermuten, daß diser
+                           <br>lezte herzog v. Schwaben noch im besize von Twiel war. Rudolf
+                           <br>brauchte noch als grav, den Heinrich v. Klingenberg damal probst
+                           <br>zu Zürich häufig in seinen geschäften, und nachmals als kaiser als
+                           <br>seinen kanzler. Albrecht I. erkannte die tüchtigkeit dises mannes
+                           <br>nicht weniger als sein vater, machte in auch zu seinem kanzler und
+                           <br>zog in allen geistl. fürsten seines hofes vor. unter der regierung
+                           <br>Heinr. v. Klingenberg als bischof v. Constanz /: 1293–1306:/ und
+                           <br>als verweser der abtei Reichenau, kam das reichenauische Ra=
+                           <br>doltszelle an Habsburg – über das jar giebt die diplomatik keine</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>auskunft, für diese gefälligkeit musste Albr. I. den Klingenberg
+                           <br>auch wieder etwas geben; also Twiel. wir finden nicht daß sie
+                           <br>von den habsburgern je etwas anderes erhalten hätten. daß sie
+                           <br>es unter albr. I. besassen ist richtig - aber nicht daß sie es vor
+                           <br>1273 besessen hätten; er gab es inen und konnte inen geben als
+                           <br>ein offenes Schwabenlehen. hinrich v. Klingenberg war dem kaiser
+                           <br>albr. I. eine unentberliche person, seine geheimsten und wichtigsten
+                           <br>geschäfte geschahen durch disen bischof, den die teutschen
+                           <br>fürsten also fürchteten, daß adolf von Nassau dem churfürsten
+                           <br>Gerhard v. Mainz in seiner mit im zu erhaltung der teutschen königs
+                           <br>krone geschlossenen capitulation eidlich versprechen musste, den
+                           <br>heinrich v. Klingenberg weder zu seinem rate, noch zu seinem hof-
+                           <br>mann zu machen, noch im je eine gnade zu erweisen, es
+                           <br>seie denn mit bewilligung des churfürsten. das war anno:
+                           <br>1292. das jar darauf fürte dieser bischof dem Albrecht
+                           <br>300 helme nach Bregenz. Leben Sie wol, teuerster und
+                           <br>innigst vererter freund! und erfreuen Sie öfters mit Irer
+                           <br>lieben zuschrift Iren
+                           <br>JLaßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           17. 1830. 13.t Januar. Eppishausen am 13 Januar 1830.
+                           Freyherr v. Laßberg.
+                           Ir Schreiben vom 6 Januar l. J. samt den beilagen, mein
+                           vererungswürdiger und herzlich geliebter freund! habe
+                           ich vor einer halben stunde am mittagessen erhalten und
+                           schon size ich an dem schreibtische um solches zu beantworten
+                           und Inen viel mal für das vergnügen, welches mir
+                           dadurch zugegangen ist zu danken.
+                           Wie innig bin ich erfreut zu sehen, daß der unfall, der
+                           Sie im lezten herbste betroffen, so wenig gewalt über
+                           Iren noch immer frischen geist ausgeübt hat, und daß
+                           Sie noch immer gleich warm für jene wissenschaft
+                           fülen und wirken, welche Sie sich zum vorwurfe Ires
+                           alters gewälet haben. Das wird und kann von der
+                           nachkommenschaft nicht verkannt werden und
+                           Ire jeztlebenden freunde müssen sich höchlich darüber
+                           erfreuen; noch lange müssen Sie uns bleiben und
+                           uns die schoenen früchte Irer gründlichen wissen=
+                           schaft geniessen lassen.</p>
+                        
+                        <p>
+                           Was den episcopatus constantiensis betrift; so habe
+                           ich zur stunde noch keine antwort von H. von Cotta, an
+                           den ich geschriben habe; sonst wäre mit dem druke schon
+                           angefangen worden, da der buchdruker nur auf das
+                           comandowort: marsch! wartet. Ich hoffe doch Sie
+                           erlauben, daß Inen das werk dedicirt werde,
+                           und das von rechts wegen; denn one Ire güte wäre es
+                           ja wol nie an das tagesliecht gekommen. Dazu
+                           ist erforderlich, daß Sie mir alle Ire titel bekannt
+                           machen; ich kenne nur den Mann und das ist mir
+                           genug um in innig zu lieben und zu vereren.
+                           Was den zuschuß zu Neugarts 50 urkunden
+                           betrift; so habe ich die warheit zu bekennen, ser
+                           auf Sie und Iren diplomatischen hort gerechnet.
+                           Schon verdanke ich Inen die Irem briefe beigelegten 2.
+                           Zofinger urkunden, von welchen ich mir noch zu
+                           sagen bitte, wo die originalien sich befinden? aber
+                           wir müßen das werk mit einem würdigen und so viel
+                           möglich reichen codex diplomaticus ausstatten.
+                           Wenn Sie die freundschaftliche güte haben wollen, mir das
+                           schon längst gewünschte Solothurner wochenblat zu verschaffen
+                           so verbinden sie mich ungemein. Nicht nur die 4 lezten jar-
+                           gänge; sondern auch alle jene vorgehenden, welche urkunden
+                           enthalten, wünschte ich zu besizen und werde sie gerne
+                           umgehend bezalen.
+                           Dorfoffnungen, landgerichts ordnungen, und dergleichen aus
+                           dem kanton Bern, besonders aus dem Oberland, felen in der
+                           Grim̄ischen sammelung noch völlig, und was Sie die güte
+                           haben diesfalls beizutragen, wird mit vielem danke angenom̄en.
+                           versteht sich daß ich die abschreib kosten bezale. Leider erwarte
+                           ich nichts mer von dem guten Prof. Wyß, den wir schon
+                           als verstorben betrachten müßen.
+                           Pupikofers gesch. des Thurgaues betrachte ich blos als einen
+                           Versuch; er wird in der zweiten auflage, welche nicht mer
+                           entfernt zu sein scheint, gewiß etwas beßeres und tüchtiges
+                           treue
+                           liefern. auch mer diplomatische in seine urkunden bringen,</p>
+                        
+                        <p>
+                           4
+                           als bisher geschehen. ich habe in veranlasst im II bande
+                           einige derselben umdruken zu lassen. ich zweifle nicht
+                           daß er mit der zeit ein wakerer historiograph werden
+                           wird, an Talent und liebe zur Sache felt es im gar nicht.
+                           Ich komme nun zur ordnung des gerichts der freien zu
+                           Thurlinden, über welche Zellweger auch mich gefragt hat.
+                           Sie bietet eine merkwürdige anomalie aus einer zeit dar,
+                           in welcher solche gedinge und bedingungen noch im übrign
+                           teutschland noch gar nicht vorkommen; denn sie ist
+                           spätestens aus der mitte des XIV iarhunderts.
+                           Daß auch ein freier Bauer, wenn er ein freigut kaufen
+                           wollte, seine anen, und zwar 4 beweisen musste, ist gewiß
+                           eine der größten merkwürdigkeiten des mittelalters.
+                           Die teilungen machen mir keine schwierigkeiten. Sie
+                           wissen daß bis ins XVI. iarhundert die kinder der leib=
+                           eigenen, wenn sie aus zerschiedenen ehen waren; oder
+                           vater und mutter zerschiedene herren hatten, geteilt
+                           wurden, davon haben wir im Thurgau urkundliche
+                           beweise zu duzenden, zu vielen duzenden.</p>
+                        
+                        <p>
+                           5.
+                           auch war es derselbe fall mit kindern aus gemischten ehen, wo
+                           nämlich eines der ältern frey und das andere eigen war.
+                           Dieses nun sind die Teilungen, von denen in der Thurlinden offnung
+                           die rede ist und welche nach den freyen, und vor den eigenen
+                           leuten das recht hatten freie güter zu kauffen. Hier ist von
+                           keinen Bäuerten noch wie im Hauenstein im schwarzwalde, von
+                           Einungen die rede; denn es sind nicht gemeinde sondern
+                           privat güter die da in der frage liegen. aber was mir
+                           diese offnung besonders wichtig macht, ist der umstand,
+                           daß ein solcher freier Bauer 4 anen beweisen musste, um
+                           des vorzuges im offnen kauffe zu geniessen: dergleichen
+                           ist mir noch nicht vorgekommen, und ich wüsste mir diese
+                           art von aristocratie unter den Bauren des XIV Jarhunderts /:
+                           denn aus dieser zeit ist wol spätestens d. Thurlinden offnung :/
+                           nicht anderst zu erklären, als daß die nachkommen der
+                           edlen /: ingenuorum :/ welche im IX. X u. XI iarhunderte
+                           sich so häufig zu Dienstleuten des stifts St. gallen machten,
+                           per liberam traditionem, die vorbehaltene personal freiheit
+                           irer vorältern, auch noch bis in jene zeit zu behaupten,
+                           und durch begünstigung des klosters zu benuzen wussten.</p>
+                        
+                        <p>
+                           Die wirklich merkwürdige urkunde des Gr. hartmanns v.
+                           Kyburg de anno 1256, welche übrigens nicht die einzige
+                           dieser art ist, die ich aber doch in einer diplomatisch genauen
+                           abschrift zu besizen wünschte; weil sie mir in den codex
+                           diplom. des episcop. Constant: zu gehören scheint, ist in
+                           meinen augen nichts als eine dem meister und den brüdern
+                           zu hizkirch erteilte erlaubniß Kyburg. dienstleute in iren
+                           orden aufzunemen. allerdings ist da von einem ritter
+                           orden die rede, aber von dem durch die damalige ganze
+                           welt verbreiteten, der weder eine verbrüderung noch einen
+                           groß meister hatte. militaribus insigniis decoratus
+                           wurde der edelmann nur, er mochte fürst oder edelknecht
+                           sein, wenn er wirklich zum ritter geschlagen wurde;
+                           und diese ere durch waffentat erworben hatte. Daß es bei
+                           der geistlichen ritterschaft dabei nach einer gewissen anciennität
+                           hergieng, wissen wir aus den Statuten der Templer, Johanniter
+                           und teutschordensritter. Die fürsten und Dynasten der damaligen
+                           zeit sahen mit recht darauf, daß inen durch die geistlichen
+                           orden keine dienstfähigen ministerialen entzogen würden!
+                           und die vergünstigung des Gr. hartmann v. Kyburg war eine
+                           offenbare ineptie; allein, er war der lezte seines hauses,
+                           wusste vielleicht schon damal daß er keine kinder mer bekommen
+                           bekommen werde und schien seinen noterben den habsburgern
+                           nicht ser geneigt zu sein. Die Idée des rittertums als testi-
+                           monium probitatis hat sich noch ser lange, ja bis in die
+                           mitte des 17 iarhunderts erhalten. Könige verlangten die ritter-
+                           schaft aus den händen berümter kriegshelden, gewön-
+                           lich vor oder nach einer schlacht; aber von allen die da
+                           waren, bin ich warscheinlich der jüngste; denn ich wurde
+                           an St. Johanns tag 18 1786. von meinem mütterlichen
+                           oheim Curt g von Malza Malzan, in der alten burg Trifels
+                           bei anweiler, wo stets die reichskleinodien auf bewart
+                           wurden und König Richard Löwenherz gefangen lag, zum
+                           Ritter geschlagen, 28 iare früher als ich in den Johanniter
+                           orden trat, und ich sage mit dem guten Trutpert Neugart:
+                           et haec olim memininisse juvat!
+                           Was Sie mir wegen dem an Hormajer gestellten ver-
+                           langen schreiben, interessirt mich ungemein. Derselbe
+                           gedanken
+                           gegenstand hat meine ( schon oft und viel beschäf-
+                           tiget: nicht die dotation des stiftes und bistums Bamberg,</p>
+                        
+                        <p>
+                           8.
+                           zu welcher Heinr: II an allen eken und enden zusammen
+                           raffte, was er nur immer auftreiben konnte; aber die zeit
+                           und weise wie Twiel an die von Klingenberg gekommen ist?
+                           ob wol Twiel je Bambergisch war? die Heinrichsche urkunde
+                           vom iar 1005. die translocation des klosters nach Stein und seine
+                           einverleibung in das bistum Bamberg betreffend, sagt kein wort
+                           davon. Mir kommt die sache so vor: Twiel erbte Heinrich von
+                           seiner tante Hadwig – durch Heinr: IV. kam es an die Hohenstaufen,
+                           eine urkunde die Conradin 1267. an ort und stelle, zu Engen 2 stunden
+                           von Twiel dem gr. Rud. v. Habsburg nachherigen Kaiser, in eventum
+                           der ledig werdenden Kyburg: gravschaft gab, läßst vermuten, daß diser
+                           lezte herzog v. Schwaben noch im besize von Twiel war. Rudolf
+                           brauchte noch als grav, den Heinrich v. Klingenberg damal probst
+                           zu Zürich häufig in seinen geschäften, und nachmals als kaiser als
+                           seinen kanzler. Albrecht I. erkannte die tüchtigkeit dises mannes
+                           nicht weniger als sein vater, machte in auch zu seinem kanzler und
+                           zog in allen geistl. fürsten seines hofes vor. unter der regierung
+                           Heinr. v. Klingenberg als bischof v. Constanz /: 1293–1306:/ und
+                           als verweser der abtei Reichenau, kam das reichenauische Ra=
+                           doltszelle an Habsburg – über das jar giebt die diplomatik keine</p>
+                        
+                        <p>
+                           9.
+                           auskunft, für diese gefälligkeit musste Albr. I. den Klingenberg
+                           auch wieder etwas geben; also Twiel. wir finden nicht daß sie
+                           von den habsburgern je etwas anderes erhalten hätten. daß sie
+                           es unter albr. I. besassen ist richtig - aber nicht daß sie es vor
+                           1273 besessen hätten; er gab es inen und konnte inen geben als
+                           ein offenes Schwabenlehen. hinrich v. Klingenberg war dem kaiser
+                           albr. I. eine unentberliche person, seine geheimsten und wichtigsten
+                           geschäfte geschahen durch disen bischof, den die teutschen
+                           fürsten also fürchteten, daß adolf von Nassau dem churfürsten
+                           Gerhard v. Mainz in seiner mit im zu erhaltung der teutschen königs
+                           krone geschlossenen capitulation eidlich versprechen musste, den
+                           heinrich v. Klingenberg weder zu seinem rate, noch zu seinem hof-
+                           mann zu machen, noch im je eine gnade zu erweisen, es
+                           seie denn mit bewilligung des churfürsten. das war anno:
+                           1292. das jar darauf fürte dieser bischof dem Albrecht
+                           300 helme nach Bregenz. Leben Sie wol, teuerster und
+                           innigst vererter freund! und erfreuen Sie öfters mit Irer
+                           lieben zuschrift Iren
+                           JLaßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

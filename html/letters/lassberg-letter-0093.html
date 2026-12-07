@@ -1,0 +1,431 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (01.02.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>21/39</p>
+                        <p><strong>Registernummer (Harris): </strong>51</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0093">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0093</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>39.
+                           <br>D. 1. Februar 1806.
+                           <br>Freude ist nun an die Stelle meines dumpfen Grams
+                           <br>getreten, meine ewiggeliebte Mathilde! da ich
+                           <br>aus deinem und Mellys Briefen vom 17ten
+                           <br>bis 24ten deine Besserung vernam.
+                           <br>Lenker der ewigen Güte und Vorsicht!
+                           <br>gieb mir und mir allein alles das Herbe und
+                           <br>Bittere zutragen, was du noch auf die Pfade
+                           <br>Mathildens streuen wolltest, ich bin ja des
+                           <br>Duldens von jeher gewohnt, und meine
+                           <br>Leiden würden mir zur Wonne, wenn ich
+                           <br>wüste, daß ich sie für die Seele dieses Engels
+                           <br>trüge! — Dies meine Geliebte! ist mein
+                           <br>einziges und mein tägliches Gebeth.
+                           <br>Ich danke dir Theuerste! daß du fühltest, es
+                           <br>sei um deinetwillen daß ich nicht kam; es
+                           <br>ist auch so, und was um meinetwillen
+                           <br>dabei geschah, war ja auch um deinetwillen,</p>
+                        
+                        <p>
+                           <br>nichtwar Geliebte! du würdest es deinem Salgar
+                           <br>nicht gutgeheissen haben, wenn er einen
+                           <br>Schritt gethan hätte, dessen folgen für ihn
+                           <br>und dich gleich traurig sein mussten, die
+                           <br>ihn vielleicht in die Notwendigkeit gesezt
+                           <br>haetten, ferne von dir Dienste zu suchen und
+                           <br>um einige Stunden Genuss, dein holdes
+                           <br>auge auf ewig zu meiden; denn, wenn
+                           <br>auch meine Entlassung auch nicht un-
+                           <br>mittelbar darauf gefolgt wäre; so hätte
+                           <br>ich doch warscheinlich einen solchen Ver-
+                           <br>weis erhallten, der mich gezwungen hätte
+                           <br>ehrenhalber sie selbst zu suchen.
+                           <br>Wer wird, wer kann es dir schief auslegen,
+                           <br>wenn du diesen frühling, zu Stärkung deiner
+                           <br>Gesundheit eine luft veränderung machest,
+                           <br>und wo kannst du, in jeder Rüksicht,</p>
+                        
+                        <p>
+                           <br>sich zur Abreise dahin, und man glaubt seine
+                           <br>Abwesenheit werde von langer Dauer sein.
+                           <br>Man wiegt sich hier noch immer mit Vergrösser-
+                           <br>ungs Planen, und sieht doch vom Fenster aus,
+                           <br>daß alle Pläze und Pläzchen rings um uns
+                           <br>schon besezt sind. Alles hängt hier an den
+                           <br>Franzosen, und man zittert auch in der gering-
+                           <br>fügigsten Kleinigkeit ihre Unzufriedenheit zu
+                           <br>erregen. So schrieb z. b. lezthin dr L., man
+                           <br>möchte unser Militaire das kaiserl: Portd'épée
+                           <br>ablegen und alles aus der Uniformirung ent-
+                           <br>fernen lassen, was an eine kaiserl: Truppe
+                           <br>mahnen koennte.
+                           <br>Empfange auch meinen Dank, Holde Freundin!
+                           <br>für deine Verwendung, um R. Quartier. Es ist
+                           <br>ihr bereits von der Regierung aus gegeben worden.
+                           <br>Deine gütige Zusicherung wird einen hellen Stral</p>
+                        
+                        <p>
+                           <br>auf den einsamen Lebens Abend meines biedern
+                           <br>alten Freundes B. in Heiligenberg streuen,
+                           <br>dessen Los es auch mehr als je ist verkannt
+                           <br>zu werden; weil er nicht heucheln und
+                           <br>kriechen kann. Nur um das beneide ich euch
+                           <br>Fürsten dieser Erde, um das ausgebreitete
+                           <br>Vermögen Wohl zuthun; und doch sind die
+                           <br>Besten unter Euch nicht glüklicher, als wir
+                           <br>vom Schiksal unbegünstigte; du Mathilde!
+                           <br>ich weiß es, mußt dich oft zu arm finden,
+                           <br>wenn du unbedingt dem Hange deines Herzens
+                           <br>im Geben folgen möchtest.
+                           <br>Sorge für deine Genesung, Theuerste! auch
+                           <br>mein Leben hängt davon ab, und ich lebe so
+                           <br>gerne, so lange ich hofen darf für meine
+                           <br>Mathilde zu leben. Harre aus! – mir
+                           <br>sagts ein inneres Gefühl: es werden noch</p>
+                        
+                        <p>
+                           <br>schöne Tage kommen! Schöne Stunden haben
+                           <br>wir schon gelebt, und das Andenken dieser
+                           <br>Stunden lebt unauslöschlich in allen Fakultaeten
+                           <br>meiner Seele. Wenn ich ihr ein Fest geben will,
+                           <br>so seze ich mich auf mein einsames Zimmer,
+                           <br>um die Stunde der Dämmerung, und laß vom
+                           <br>ersten Augenblike an da in E. mein Herz
+                           <br>ganz von dir erfüllt ward, bis zum lezten,
+                           <br>in U. wo wir unter tausend Thraenen schieden,
+                           <br>alle Szenen dieser seligen Lebensperiode vor
+                           <br>meinen geistigen Augen vorbei schweben;
+                           <br>wenn ich dann hundertmal nach meine Arme,
+                           <br>nach einem durch die Scheiben fallenden
+                           <br>Mondstrale, in dessen Helle meine rege Phan-
+                           <br>tasie dein Bild malt, ausgestrekt, wenn ich
+                           <br>deinen holden Namen gerufen, wenn ich</p>
+                        
+                        <p>
+                           <br>das theure Pfand deiner Liebe an meine Lippen
+                           <br>gedrükt, und die verlangende Seele mit
+                           <br>den süssesten Genüssen der Erinnerung ge=
+                           <br>sättiget habe; so rufe ich aus: Sie wird
+                           <br>wieder kommen! und dieser Gedanke steht
+                           <br>so vest, so lebendig da, daß ich mich aufs
+                           <br>neue stark genug fühle, Alles zu ertragen,
+                           <br>was sich zwischen den wonnevollen Augen=
+                           <br>blik des Wiedersehens wälzen kann.
+                           <br>Die Stelle: sie wird wieder kommen: habe
+                           <br>ich oft an meine heisse Lippen gedrükt,
+                           <br>möge sie auch die Deinigen berühren, und
+                           <br>durch Sie Muth und Standhaftigkeit in
+                           <br>deine zartere Seele hinüber fliessen.
+                           <br>Lebe wol Mathilde! ewig – einzig Geliebte!
+                           <br>Ich umarme dich mit dem heilig Kusse!
+                           <br>Salgar.</p>
+                        
+                        <p>
+                           <br>schiklicher hingehn, als in das Haus deines
+                           <br>Sohnes? – Welch eine unendliche Kette von
+                           <br>Wonne liegt für mich in dem Gedanken:
+                           <br>Daß dies sein könnte, was würde ich erst
+                           <br>in der süssen Nachricht empfinden: daß dies
+                           <br>sein wird! – Tausend Dank, Einzige!
+                           <br>für das Zeugniß, das du meiner guten Melly
+                           <br>giebst! von ihrem Herzen durfte ich erwarten,
+                           <br>daß sie es verdienen würde, ewig segne ich die
+                           <br>Stunde, da unser gemeinschaftlicher Schuzgeist,
+                           <br>dir zuflüsterte sie mitzunehmen: aber nimm
+                           <br>auch den besten Dank meines Herzens für
+                           <br>alles was du ihr thust, ihr bist, Mutter,
+                           <br>Schwester, Freundin. Ich weiß es meine
+                           <br>Theure! so grosmüthig dein Schweigen hier=
+                           <br>über ist, ich weiß es durch sie, die es so leb=</p>
+                        
+                        <p>
+                           <br>haft fühlt als ich.
+                           <br>Daß du mit der Ausrichtung deines Auftrages
+                           <br>zufrieden bist, thut meinem fürstenbergschen
+                           <br>Herzen wol, einen andern Lohn hat ein
+                           <br>Lsbrg nie von seinem Gebieter verlangt, nie
+                           <br>erwartet; indessen verspreche ich dir von
+                           <br>demselben keine Folgen; denn die guten Helvetier
+                           <br>sind so arg in der Sklaverei des gallischen
+                           <br>Despoten, als wir armen Teutonen, und ich
+                           <br>fürchte, du hast durch diesen Schritt die Eitel-
+                           <br>keit des L. tief verwundet. Es scheint Ger-
+                           <br>maniens Schiksal soll, wie es früher mit
+                           <br>andern unterjochten Völkern geschah, in Paris
+                           <br>vollends entschieden werden, dort ist gegen-
+                           <br>wärtig ein sehr großer Zusamenfluß von
+                           <br>diplomatischen Personen, auch Klfr. rüstet</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           39.
+                           D. 1. Februar 1806.
+                           Freude ist nun an die Stelle meines dumpfen Grams
+                           getreten, meine ewiggeliebte Mathilde! da ich
+                           aus deinem und Mellys Briefen vom 17ten
+                           bis 24ten deine Besserung vernam.
+                           Lenker der ewigen Güte und Vorsicht!
+                           gieb mir und mir allein alles das Herbe und
+                           Bittere zutragen, was du noch auf die Pfade
+                           Mathildens streuen wolltest, ich bin ja des
+                           Duldens von jeher gewohnt, und meine
+                           Leiden würden mir zur Wonne, wenn ich
+                           wüste, daß ich sie für die Seele dieses Engels
+                           trüge! — Dies meine Geliebte! ist mein
+                           einziges und mein tägliches Gebeth.
+                           Ich danke dir Theuerste! daß du fühltest, es
+                           sei um deinetwillen daß ich nicht kam; es
+                           ist auch so, und was um meinetwillen
+                           dabei geschah, war ja auch um deinetwillen,</p>
+                        
+                        <p>
+                           nichtwar Geliebte! du würdest es deinem Salgar
+                           nicht gutgeheissen haben, wenn er einen
+                           Schritt gethan hätte, dessen folgen für ihn
+                           und dich gleich traurig sein mussten, die
+                           ihn vielleicht in die Notwendigkeit gesezt
+                           haetten, ferne von dir Dienste zu suchen und
+                           um einige Stunden Genuss, dein holdes
+                           auge auf ewig zu meiden; denn, wenn
+                           auch meine Entlassung auch nicht un-
+                           mittelbar darauf gefolgt wäre; so hätte
+                           ich doch warscheinlich einen solchen Ver-
+                           weis erhallten, der mich gezwungen hätte
+                           ehrenhalber sie selbst zu suchen.
+                           Wer wird, wer kann es dir schief auslegen,
+                           wenn du diesen frühling, zu Stärkung deiner
+                           Gesundheit eine luft veränderung machest,
+                           und wo kannst du, in jeder Rüksicht,</p>
+                        
+                        <p>
+                           sich zur Abreise dahin, und man glaubt seine
+                           Abwesenheit werde von langer Dauer sein.
+                           Man wiegt sich hier noch immer mit Vergrösser-
+                           ungs Planen, und sieht doch vom Fenster aus,
+                           daß alle Pläze und Pläzchen rings um uns
+                           schon besezt sind. Alles hängt hier an den
+                           Franzosen, und man zittert auch in der gering-
+                           fügigsten Kleinigkeit ihre Unzufriedenheit zu
+                           erregen. So schrieb z. b. lezthin dr L., man
+                           möchte unser Militaire das kaiserl: Portd'épée
+                           ablegen und alles aus der Uniformirung ent-
+                           fernen lassen, was an eine kaiserl: Truppe
+                           mahnen koennte.
+                           Empfange auch meinen Dank, Holde Freundin!
+                           für deine Verwendung, um R. Quartier. Es ist
+                           ihr bereits von der Regierung aus gegeben worden.
+                           Deine gütige Zusicherung wird einen hellen Stral</p>
+                        
+                        <p>
+                           auf den einsamen Lebens Abend meines biedern
+                           alten Freundes B. in Heiligenberg streuen,
+                           dessen Los es auch mehr als je ist verkannt
+                           zu werden; weil er nicht heucheln und
+                           kriechen kann. Nur um das beneide ich euch
+                           Fürsten dieser Erde, um das ausgebreitete
+                           Vermögen Wohl zuthun; und doch sind die
+                           Besten unter Euch nicht glüklicher, als wir
+                           vom Schiksal unbegünstigte; du Mathilde!
+                           ich weiß es, mußt dich oft zu arm finden,
+                           wenn du unbedingt dem Hange deines Herzens
+                           im Geben folgen möchtest.
+                           Sorge für deine Genesung, Theuerste! auch
+                           mein Leben hängt davon ab, und ich lebe so
+                           gerne, so lange ich hofen darf für meine
+                           Mathilde zu leben. Harre aus! – mir
+                           sagts ein inneres Gefühl: es werden noch</p>
+                        
+                        <p>
+                           schöne Tage kommen! Schöne Stunden haben
+                           wir schon gelebt, und das Andenken dieser
+                           Stunden lebt unauslöschlich in allen Fakultaeten
+                           meiner Seele. Wenn ich ihr ein Fest geben will,
+                           so seze ich mich auf mein einsames Zimmer,
+                           um die Stunde der Dämmerung, und laß vom
+                           ersten Augenblike an da in E. mein Herz
+                           ganz von dir erfüllt ward, bis zum lezten,
+                           in U. wo wir unter tausend Thraenen schieden,
+                           alle Szenen dieser seligen Lebensperiode vor
+                           meinen geistigen Augen vorbei schweben;
+                           wenn ich dann hundertmal nach meine Arme,
+                           nach einem durch die Scheiben fallenden
+                           Mondstrale, in dessen Helle meine rege Phan-
+                           tasie dein Bild malt, ausgestrekt, wenn ich
+                           deinen holden Namen gerufen, wenn ich</p>
+                        
+                        <p>
+                           das theure Pfand deiner Liebe an meine Lippen
+                           gedrükt, und die verlangende Seele mit
+                           den süssesten Genüssen der Erinnerung ge=
+                           sättiget habe; so rufe ich aus: Sie wird
+                           wieder kommen! und dieser Gedanke steht
+                           so vest, so lebendig da, daß ich mich aufs
+                           neue stark genug fühle, Alles zu ertragen,
+                           was sich zwischen den wonnevollen Augen=
+                           blik des Wiedersehens wälzen kann.
+                           Die Stelle: sie wird wieder kommen: habe
+                           ich oft an meine heisse Lippen gedrükt,
+                           möge sie auch die Deinigen berühren, und
+                           durch Sie Muth und Standhaftigkeit in
+                           deine zartere Seele hinüber fliessen.
+                           Lebe wol Mathilde! ewig – einzig Geliebte!
+                           Ich umarme dich mit dem heilig Kusse!
+                           Salgar.</p>
+                        
+                        <p>
+                           schiklicher hingehn, als in das Haus deines
+                           Sohnes? – Welch eine unendliche Kette von
+                           Wonne liegt für mich in dem Gedanken:
+                           Daß dies sein könnte, was würde ich erst
+                           in der süssen Nachricht empfinden: daß dies
+                           sein wird! – Tausend Dank, Einzige!
+                           für das Zeugniß, das du meiner guten Melly
+                           giebst! von ihrem Herzen durfte ich erwarten,
+                           daß sie es verdienen würde, ewig segne ich die
+                           Stunde, da unser gemeinschaftlicher Schuzgeist,
+                           dir zuflüsterte sie mitzunehmen: aber nimm
+                           auch den besten Dank meines Herzens für
+                           alles was du ihr thust, ihr bist, Mutter,
+                           Schwester, Freundin. Ich weiß es meine
+                           Theure! so grosmüthig dein Schweigen hier=
+                           über ist, ich weiß es durch sie, die es so leb=</p>
+                        
+                        <p>
+                           haft fühlt als ich.
+                           Daß du mit der Ausrichtung deines Auftrages
+                           zufrieden bist, thut meinem fürstenbergschen
+                           Herzen wol, einen andern Lohn hat ein
+                           Lsbrg nie von seinem Gebieter verlangt, nie
+                           erwartet; indessen verspreche ich dir von
+                           demselben keine Folgen; denn die guten Helvetier
+                           sind so arg in der Sklaverei des gallischen
+                           Despoten, als wir armen Teutonen, und ich
+                           fürchte, du hast durch diesen Schritt die Eitel-
+                           keit des L. tief verwundet. Es scheint Ger-
+                           maniens Schiksal soll, wie es früher mit
+                           andern unterjochten Völkern geschah, in Paris
+                           vollends entschieden werden, dort ist gegen-
+                           wärtig ein sehr großer Zusamenfluß von
+                           diplomatischen Personen, auch Klfr. rüstet</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

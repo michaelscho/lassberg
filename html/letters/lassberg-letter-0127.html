@@ -1,0 +1,259 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (04.10.1807).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>79</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0127">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0127</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>D. den 4 Octbrs 1807
+                           <br>Ich suche R. auf der Karte und finde es an der Landstrasse und zittre –
+                           <br>daß es entdekt werden könnte – ich las deinen Brief v. 20tn und freue
+                           <br>mich und zittre - da der entscheidende augenblik so nahe liegt –
+                           <br>vielleicht in diesem augenblike - ach! – ich wage es nicht
+                           <br>zu denken; vielweniger aus zusprechen, und dabei soll ich ruhig
+                           <br>sein – oder wenigstens es scheinen vor diesen Menschen.
+                           <br>o guter – du guter Gott! gieb mir Kraft auszuharren! –
+                           <br>Ist der Doktor auch der Mann? – wird es dir auch an
+                           <br>nichts felen – hast du auch noch Geld? – o du unendliches
+                           <br>Wesen, das Wol und Wehe über uns arme Menschenkinder sendest,
+                           <br>gieb ihr allen seegen den du mir für das ganze Leben bestim=
+                           <br>test und laß mich alles leiden, alles – auch das ärgste –
+                           <br>aber Sie laß leben und genesen. Dein Brief v. 20tn ward
+                           <br>mir durch eine treue hand, und durch dieselbe kommt dir
+                           <br>erhältst du diese Zeilen, ich halte diesen Menschen für treu, und
+                           <br>damit du diesen Brief schnell erhaltest so lasse ich ihn durch ihn
+                           <br>auf die Post geben. Daß ich deinen Brief v. Knut: erhielt solltest du
+                           <br>schon wissen. Daß du bei deinen Leuten gut aufgehoben bist, lese
+                           <br>ich wol, wie aber deine Gesundheit ist – das einzige was mich
+                           <br>zum Teil beruhigen könnte, das weiß ich nicht, denn du sagst
+                           <br>nichts. Ich bewundre deinen Mut deine Entschlossenheit – aber ich
+                           <br>fürchte dein herz möchte endlich der Spannung erliegen. Siehst du –
+                           <br>nichts als traurige Gedanken – und doch zage ich nicht, ich
+                           <br>halte dem namen losen Schmerze still und denke, länger als mein
+                           <br>Leben kann es im schlimmsten falle nicht dauern! denke du</p>
+                        
+                        <p>
+                           <br>an alles dießes nicht, sondern ermanne dich; denn nur wenn ich dich
+                           <br>ruhig weiß, so kann ich leben. Ich möchte wißen wie es bei
+                           <br>euch am 25 Sept: morgens um 3 Uhr ausgesehen hat! –
+                           <br>O, wenn der Arzt nur auch der rechte Mann für dießen Fall
+                           <br>ist, wenn du ihm nichts verschweigest, was zu dem umstande
+                           <br>deiner Freundin gehört, seine und seiner Frauen Engels seelen,
+                           <br>geben keine Geschiklichkeit wo man sie braucht. Nur keine
+                           <br>Hilfe versäumt! – Gott wird – Gott muß walten; denn ich
+                           <br>kann ja nichts thun als beten, und das thue ich wo ich gehe und stehe,
+                           <br>jeder meiner Athemzüge ist ein Gebeth für dich.
+                           <br>Könntest du durch deine Doktors leute, die antwort auf dießen Brief
+                           <br>an jemanden in Ulm addressiren laßen, der den Einschluss an
+                           <br>Hrrn Fruhmesser Schwarz zu Möskirch addressirte; so würde ich
+                           <br>sie früher erhalten. Warscheinlich hat man nach Sisa ge-
+                           <br>schrieben um zu wißen, ob die gute U. dort weggereißet ist, du
+                           <br>mußt sie also praeveniren. Heute hieß es daß die abreise der Landgr:
+                           <br>Famille wieder auf 8 Tage aufgeschoben sej – man soll sich geäussert
+                           <br>haben man warte noch auf Briefe. Wenn nur die krisis deiner guten
+                           <br>Freundin glücklich vorüber wäre! – Ich leße meinen Brief
+                           <br>wieder und ich sehe, daß er dem eines Wahnsinnigen gleichet - allein,
+                           <br>so ist es im menschlichen Leben, man wünscht sich eine Gelegenheit
+                           <br>zu sprechen, und ist sie da, so verstummt man, oder bringt
+                           <br>unzusamenhängendes Zeug heraus: doch bin ich durch daß Bewustsein
+                           <br>getröstet, daß du mein herz kennst und mich verstehest in welcher
+                           <br>Sprache ich auch schreibe.</p>
+                        
+                        <p>
+                           <br>Du sagst: wenn ich nur einen augenblik bei dir sein könnte – o guter
+                           <br>Gott! mein ganzes Leben gäbe ich darum, nicht um meinetwillen,
+                           <br>denn eh ich dich nicht wieder hier sehe glaube ich an kein heil:
+                           <br>aber blos um dich zu trösten. Muth, Muth, Muth! rufe ich mir
+                           <br>alle augenblike zu, möchte ich ihn dir doch im vollesten Mase
+                           <br>einflößen können! – – O ewige Vorsicht, segne Sie –
+                           <br>erhalte sie, stärke Sie! – alles hier ist wol – möchte
+                           <br>ich doch bald das nämliche v. dir und deiner Freundin hören!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           D. den 4 Octbrs 1807
+                           Ich suche R. auf der Karte und finde es an der Landstrasse und zittre –
+                           daß es entdekt werden könnte – ich las deinen Brief v. 20tn und freue
+                           mich und zittre - da der entscheidende augenblik so nahe liegt –
+                           vielleicht in diesem augenblike - ach! – ich wage es nicht
+                           zu denken; vielweniger aus zusprechen, und dabei soll ich ruhig
+                           sein – oder wenigstens es scheinen vor diesen Menschen.
+                           o guter – du guter Gott! gieb mir Kraft auszuharren! –
+                           Ist der Doktor auch der Mann? – wird es dir auch an
+                           nichts felen – hast du auch noch Geld? – o du unendliches
+                           Wesen, das Wol und Wehe über uns arme Menschenkinder sendest,
+                           gieb ihr allen seegen den du mir für das ganze Leben bestim=
+                           test und laß mich alles leiden, alles – auch das ärgste –
+                           aber Sie laß leben und genesen. Dein Brief v. 20tn ward
+                           mir durch eine treue hand, und durch dieselbe kommt dir
+                           erhältst du diese Zeilen, ich halte diesen Menschen für treu, und
+                           damit du diesen Brief schnell erhaltest so lasse ich ihn durch ihn
+                           auf die Post geben. Daß ich deinen Brief v. Knut: erhielt solltest du
+                           schon wissen. Daß du bei deinen Leuten gut aufgehoben bist, lese
+                           ich wol, wie aber deine Gesundheit ist – das einzige was mich
+                           zum Teil beruhigen könnte, das weiß ich nicht, denn du sagst
+                           nichts. Ich bewundre deinen Mut deine Entschlossenheit – aber ich
+                           fürchte dein herz möchte endlich der Spannung erliegen. Siehst du –
+                           nichts als traurige Gedanken – und doch zage ich nicht, ich
+                           halte dem namen losen Schmerze still und denke, länger als mein
+                           Leben kann es im schlimmsten falle nicht dauern! denke du</p>
+                        
+                        <p>
+                           an alles dießes nicht, sondern ermanne dich; denn nur wenn ich dich
+                           ruhig weiß, so kann ich leben. Ich möchte wißen wie es bei
+                           euch am 25 Sept: morgens um 3 Uhr ausgesehen hat! –
+                           O, wenn der Arzt nur auch der rechte Mann für dießen Fall
+                           ist, wenn du ihm nichts verschweigest, was zu dem umstande
+                           deiner Freundin gehört, seine und seiner Frauen Engels seelen,
+                           geben keine Geschiklichkeit wo man sie braucht. Nur keine
+                           Hilfe versäumt! – Gott wird – Gott muß walten; denn ich
+                           kann ja nichts thun als beten, und das thue ich wo ich gehe und stehe,
+                           jeder meiner Athemzüge ist ein Gebeth für dich.
+                           Könntest du durch deine Doktors leute, die antwort auf dießen Brief
+                           an jemanden in Ulm addressiren laßen, der den Einschluss an
+                           Hrrn Fruhmesser Schwarz zu Möskirch addressirte; so würde ich
+                           sie früher erhalten. Warscheinlich hat man nach Sisa ge-
+                           schrieben um zu wißen, ob die gute U. dort weggereißet ist, du
+                           mußt sie also praeveniren. Heute hieß es daß die abreise der Landgr:
+                           Famille wieder auf 8 Tage aufgeschoben sej – man soll sich geäussert
+                           haben man warte noch auf Briefe. Wenn nur die krisis deiner guten
+                           Freundin glücklich vorüber wäre! – Ich leße meinen Brief
+                           wieder und ich sehe, daß er dem eines Wahnsinnigen gleichet - allein,
+                           so ist es im menschlichen Leben, man wünscht sich eine Gelegenheit
+                           zu sprechen, und ist sie da, so verstummt man, oder bringt
+                           unzusamenhängendes Zeug heraus: doch bin ich durch daß Bewustsein
+                           getröstet, daß du mein herz kennst und mich verstehest in welcher
+                           Sprache ich auch schreibe.</p>
+                        
+                        <p>
+                           Du sagst: wenn ich nur einen augenblik bei dir sein könnte – o guter
+                           Gott! mein ganzes Leben gäbe ich darum, nicht um meinetwillen,
+                           denn eh ich dich nicht wieder hier sehe glaube ich an kein heil:
+                           aber blos um dich zu trösten. Muth, Muth, Muth! rufe ich mir
+                           alle augenblike zu, möchte ich ihn dir doch im vollesten Mase
+                           einflößen können! – – O ewige Vorsicht, segne Sie –
+                           erhalte sie, stärke Sie! – alles hier ist wol – möchte
+                           ich doch bald das nämliche v. dir und deiner Freundin hören!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

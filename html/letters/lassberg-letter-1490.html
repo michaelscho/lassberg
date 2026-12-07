@@ -1,0 +1,342 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Caspar von Orelli (21.10.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, FA vOrelli 4</p>
+                        <p><strong>Registernummer (Laßberg): </strong>290</p>
+                        <p><strong>Registernummer (Harris): </strong>746</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>290.
+                           <br>Eppishz am 21. octobers 1830.
+                           <br>9
+                           <br>Mein lieber und treflicher Aurelius!
+                           <br>hier folgen endlich ein mal die Berner cataloge, welche ich nun selbst besize.
+                           <br>dem H. Pfarrer Voegelin bitte ich meinen verbindlichsten dank für die mit=
+                           <br>teilung des III. Bandes, in dem ich den mir so wichtigen franz: Schwaben=
+                           <br>spiegel fand, wie jener die Krebse im briefe; denn auf der Bernensis selbst
+                           <br>kommt er nicht vor, überhaupt stehet es jezt für einen fremden schlimm um
+                           <br>die hdschrftenbibliothek daselbst; der interims Bibliothekar Trechsel, ist besser
+                           am
+                           <br>himmel als in d. codd. bewandert, custos Wurstenberger ist nach Berlin ab=
+                           <br>gereiset und selbst suchen darf man nicht; also muß man auf besser
+                           <br>wetter warten. Hier mein teurer aurelius! habe ich aus meinen auf der
+                           <br>reise gesammelten Sybillinischen blättern für Sie ausgeschrieben, was ich mir
+                           <br>im kloster Engelberg wärend eines vormittags auf der Bibliotheke notirte.
+                           <br>" Bibliotheca monsri Engelberg. XXV augusti. 1830.
+                           <br>Codex membranaceus. Sign: Lit: I. 6/40. Cicero Rhetoricor: Libri II.
+                           <br>/: angeblich Sec: XII. sane exeuntis. :/ in 12mo Angelomontani
+                           <br>putant hunc cod. manu beati Frowini /: Sanblasiani :/ primi eorum abbatis
+                           <br>scriptum –; sed; dum conferebam eum cum aliis indubitanter ab eo scriptis,
+                           <br>anceps haesi.
+                           <br>Sig: bibl: I 5/6. Alexandreis Gualtheri de castellione epi Insulani.
+                           <br>cod: membran: in 8vo maj: . Colophon:
+                           <br>" Epytaphium istud scripsit seu fecit Gualtherus auctor huius libri
+                           <br>" antequam carmen incepisset. quia timuit morte preueniri.</p>
+                        
+                        <p>
+                           <br>„ Insula me genuit rapuit castellio nomen.
+                           <br>„ Pertremuit modulis gallia tota meis.
+                           <br>„ Gesta ducis macedum scripsi. sed syncopa fati
+                           <br>„ Inceptum clausit obice mortis opus.
+                           <br>„ Scriptus fuit liber iste anno domini. Mo. CCo. Lxxo vIIo. „
+                           <br>glossas plures ad marginem habet codex ab initio.
+                           <br>Sig: Bibl: I. 2/3. Trogi Pompeii uel Justini histor. lib. 44.
+                           <br>cod: membran: Sec: XII. perelegans, in folio. per manus
+                           <br>Bertholdi abb: tertii angelomontani.
+                           <br>In folio primo versus:
+                           <br>„ Hoc pie Christe datum Berchtoldi sit tibi gratum. „
+                           <br>Sig: Bibl: I. 1/8. Inscriptio a tergo: Variorum variae
+                           <br>Chronicae Saec: XII. Item: chronicon monasterii nostri. Saec:
+                           <br>XV. cod: membran: in folio majori. permultae notae chronicales
+                           <br>adscriptae sunt, quas perscrutare operae pretium erit historio=
+                           <br>graphis helveticis. demum sequitur chronicon Bedae sec: XII.
+                           <br>das ist eine magere ausbeute; aber der Bibliothecar war verreiset
+                           <br>und der mönch der mir die handschr: zeigte, wusste, bei all seiner bereit
+                           <br>willigkeit nicht viel bescheid zu geben. ich zweifle nicht, daß
+                           <br>sich bei längerem aufenthalte daselbst warscheinlich auch noch anderes
+                           <br>entdeken liesse. man ist nicht misstrauisch in diesem kloster und ob=
+                           <br>schon die zeiten des Ittnerschen Prelaten vorüber zu sein scheinen;
+                           <br>so vermute ich doch, daß durch verwendung einflussreicher leute man
+                           <br>auch den einen u. andern codex geliehen bekommen würde; mir gieng</p>
+                        
+                        <p>
+                           <br>es übrigens in diesem Kloster, wie dem Walter v. der Vogelweide
+                           <br>zu kloster Tegernsee in Baiern:
+                           <br>Man seit mir ie von Tegersee
+                           <br>Wie wol daz hus mit eren ste
+                           <br>Dar vmbe kert ich mer denn eine mile von der strasse
+                           <br>Ich bin ein wunderlicher man
+                           <br>Das ich mich selben nit enstan
+                           <br>Vnd mich so vil an froemde lüte lasse
+                           <br>Ich schilte si nit wan Got genade vns beiden
+                           <br>Ich nam da wasser. Also nasser
+                           <br>Muost ich von des münches tische scheiden.
+                           <br>Als ich lezthin von Inen mit Schmeller abends späte an den hügel
+                           <br>kam auf dem mein an den wald angelentes haus stehet, sahe ich
+                           <br>merere sonst unbewonte zimmer helle beleuchtet und konnte nicht
+                           <br>klar kriegen, ob hexen oder gespenster da einen spuk trieben? –
+                           <br>Werner von Haxthausen ein alter freund, war hundert meilen weit,
+                           <br>tief aus Westphalen mit weib, kind, schwestern, rossen und dienern her
+                           <br>gekommen, um auf seiner reise nach ausonien einige tage bei und mit
+                           <br>mir zu verleben; der liebenswürdige Smellaere blieb eben so lange
+                           <br>und wie ein kind vom hause in unserer mitte; ich begleitete noch
+                           <br>die ganze karavane bis ins Rheintal und bei meiner zuhausekunft
+                           <br>fand ich schon wieder einen besuch in meiner klause. Prof. Maßmann
+                           <br>aus München und ein junger Thüringer aus Gotha, der auch in der</p>
+                        
+                        <p>
+                           <br>thertiska arbeitet, ein Schüler von Beneke, die blieben auch einige tage;
+                           <br>dann kam ein besuch nach dem andern und mitte dieses monats mein lieber
+                           <br>Uhland der mir auf seiner Liederjagd auch einen gruß bringen wollte.
+                           <br>Seit seiner abreise bin ich erkrankt an einem ser heftigen und von einem
+                           <br>abscheulichen fieber begleiteten Stekkatharr; seit vorgestern bin ich
+                           <br>wieder aus dem bette, aber noch ist mir der ausgang unter die freund-
+                           <br>liche warme sonne nicht erlaubt und ich komme mir vor wie Yoriks
+                           <br>star in seinem käfig: y can not ut! geduld! es muss bald wieder
+                           <br>besser werden! indessen habe ich eine menge interessanter alter urkunden
+                           <br>der weiße
+                           <br>erhalten, an denen ich mich erlustiren kann.
+                           <br>Heute, indem ich dieses schreibe, halten die Thurgauer eine art Landsge-
+                           <br>meine zu Weinfelden, um einige abänderungen in der verfassung,
+                           <br>besonders in dem wal sisteme, zu besprechen; die regierung hat inen
+                           <br>zwar in der lezten sonntags zeitung ein emolliens eingegeben; allein,
+                           <br>ich fürchte zu spät; denn das fieber hat bereits die kleinen gedärme
+                           <br>ergriffen. man möchte wünschen daß d. übrigen eidgenossen vermittelnd
+                           <br>dazwischen träten; sonst sehe ich unangenemen auftritten entgegen.
+                           <br>Lieber freund! ich hoffe man lässt mich ruhig als einen alten
+                           <br>friedlichen membranae adscriptus bei meinen büchern sizen –
+                           <br>und so wollen wir den ieden machen lassen, was im am besten
+                           <br>gefällt – testatus exibo, bonam conscientiam me amasse, bona
+                           <br>studia, nullius per me libertatem imminutam, minime meam.
+                           <br>Mit einem herzlichen gruße an Sie, Ire wakre eheliche wirtinn
+                           <br>und die lieben kinder, Ir unveränderlicher freund
+                           <br>Lassberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           290.
+                           Eppishz am 21. octobers 1830.
+                           9
+                           Mein lieber und treflicher Aurelius!
+                           hier folgen endlich ein mal die Berner cataloge, welche ich nun selbst besize.
+                           dem H. Pfarrer Voegelin bitte ich meinen verbindlichsten dank für die mit=
+                           teilung des III. Bandes, in dem ich den mir so wichtigen franz: Schwaben=
+                           spiegel fand, wie jener die Krebse im briefe; denn auf der Bernensis selbst
+                           kommt er nicht vor, überhaupt stehet es jezt für einen fremden schlimm um
+                           die hdschrftenbibliothek daselbst; der interims Bibliothekar Trechsel, ist besser
+                           am
+                           himmel als in d. codd. bewandert, custos Wurstenberger ist nach Berlin ab=
+                           gereiset und selbst suchen darf man nicht; also muß man auf besser
+                           wetter warten. Hier mein teurer aurelius! habe ich aus meinen auf der
+                           reise gesammelten Sybillinischen blättern für Sie ausgeschrieben, was ich mir
+                           im kloster Engelberg wärend eines vormittags auf der Bibliotheke notirte.
+                           " Bibliotheca monsri Engelberg. XXV augusti. 1830.
+                           Codex membranaceus. Sign: Lit: I. 6/40. Cicero Rhetoricor: Libri II.
+                           /: angeblich Sec: XII. sane exeuntis. :/ in 12mo Angelomontani
+                           putant hunc cod. manu beati Frowini /: Sanblasiani :/ primi eorum abbatis
+                           scriptum –; sed; dum conferebam eum cum aliis indubitanter ab eo scriptis,
+                           anceps haesi.
+                           Sig: bibl: I 5/6. Alexandreis Gualtheri de castellione epi Insulani.
+                           cod: membran: in 8vo maj: . Colophon:
+                           " Epytaphium istud scripsit seu fecit Gualtherus auctor huius libri
+                           " antequam carmen incepisset. quia timuit morte preueniri.</p>
+                        
+                        <p>
+                           „ Insula me genuit rapuit castellio nomen.
+                           „ Pertremuit modulis gallia tota meis.
+                           „ Gesta ducis macedum scripsi. sed syncopa fati
+                           „ Inceptum clausit obice mortis opus.
+                           „ Scriptus fuit liber iste anno domini. Mo. CCo. Lxxo vIIo. „
+                           glossas plures ad marginem habet codex ab initio.
+                           Sig: Bibl: I. 2/3. Trogi Pompeii uel Justini histor. lib. 44.
+                           cod: membran: Sec: XII. perelegans, in folio. per manus
+                           Bertholdi abb: tertii angelomontani.
+                           In folio primo versus:
+                           „ Hoc pie Christe datum Berchtoldi sit tibi gratum. „
+                           Sig: Bibl: I. 1/8. Inscriptio a tergo: Variorum variae
+                           Chronicae Saec: XII. Item: chronicon monasterii nostri. Saec:
+                           XV. cod: membran: in folio majori. permultae notae chronicales
+                           adscriptae sunt, quas perscrutare operae pretium erit historio=
+                           graphis helveticis. demum sequitur chronicon Bedae sec: XII.
+                           das ist eine magere ausbeute; aber der Bibliothecar war verreiset
+                           und der mönch der mir die handschr: zeigte, wusste, bei all seiner bereit
+                           willigkeit nicht viel bescheid zu geben. ich zweifle nicht, daß
+                           sich bei längerem aufenthalte daselbst warscheinlich auch noch anderes
+                           entdeken liesse. man ist nicht misstrauisch in diesem kloster und ob=
+                           schon die zeiten des Ittnerschen Prelaten vorüber zu sein scheinen;
+                           so vermute ich doch, daß durch verwendung einflussreicher leute man
+                           auch den einen u. andern codex geliehen bekommen würde; mir gieng</p>
+                        
+                        <p>
+                           es übrigens in diesem Kloster, wie dem Walter v. der Vogelweide
+                           zu kloster Tegernsee in Baiern:
+                           Man seit mir ie von Tegersee
+                           Wie wol daz hus mit eren ste
+                           Dar vmbe kert ich mer denn eine mile von der strasse
+                           Ich bin ein wunderlicher man
+                           Das ich mich selben nit enstan
+                           Vnd mich so vil an froemde lüte lasse
+                           Ich schilte si nit wan Got genade vns beiden
+                           Ich nam da wasser. Also nasser
+                           Muost ich von des münches tische scheiden.
+                           Als ich lezthin von Inen mit Schmeller abends späte an den hügel
+                           kam auf dem mein an den wald angelentes haus stehet, sahe ich
+                           merere sonst unbewonte zimmer helle beleuchtet und konnte nicht
+                           klar kriegen, ob hexen oder gespenster da einen spuk trieben? –
+                           Werner von Haxthausen ein alter freund, war hundert meilen weit,
+                           tief aus Westphalen mit weib, kind, schwestern, rossen und dienern her
+                           gekommen, um auf seiner reise nach ausonien einige tage bei und mit
+                           mir zu verleben; der liebenswürdige Smellaere blieb eben so lange
+                           und wie ein kind vom hause in unserer mitte; ich begleitete noch
+                           die ganze karavane bis ins Rheintal und bei meiner zuhausekunft
+                           fand ich schon wieder einen besuch in meiner klause. Prof. Maßmann
+                           aus München und ein junger Thüringer aus Gotha, der auch in der</p>
+                        
+                        <p>
+                           thertiska arbeitet, ein Schüler von Beneke, die blieben auch einige tage;
+                           dann kam ein besuch nach dem andern und mitte dieses monats mein lieber
+                           Uhland der mir auf seiner Liederjagd auch einen gruß bringen wollte.
+                           Seit seiner abreise bin ich erkrankt an einem ser heftigen und von einem
+                           abscheulichen fieber begleiteten Stekkatharr; seit vorgestern bin ich
+                           wieder aus dem bette, aber noch ist mir der ausgang unter die freund-
+                           liche warme sonne nicht erlaubt und ich komme mir vor wie Yoriks
+                           star in seinem käfig: y can not ut! geduld! es muss bald wieder
+                           besser werden! indessen habe ich eine menge interessanter alter urkunden
+                           der weiße
+                           erhalten, an denen ich mich erlustiren kann.
+                           Heute, indem ich dieses schreibe, halten die Thurgauer eine art Landsge-
+                           meine zu Weinfelden, um einige abänderungen in der verfassung,
+                           besonders in dem wal sisteme, zu besprechen; die regierung hat inen
+                           zwar in der lezten sonntags zeitung ein emolliens eingegeben; allein,
+                           ich fürchte zu spät; denn das fieber hat bereits die kleinen gedärme
+                           ergriffen. man möchte wünschen daß d. übrigen eidgenossen vermittelnd
+                           dazwischen träten; sonst sehe ich unangenemen auftritten entgegen.
+                           Lieber freund! ich hoffe man lässt mich ruhig als einen alten
+                           friedlichen membranae adscriptus bei meinen büchern sizen –
+                           und so wollen wir den ieden machen lassen, was im am besten
+                           gefällt – testatus exibo, bonam conscientiam me amasse, bona
+                           studia, nullius per me libertatem imminutam, minime meam.
+                           Mit einem herzlichen gruße an Sie, Ire wakre eheliche wirtinn
+                           und die lieben kinder, Ir unveränderlicher freund
+                           Lassberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

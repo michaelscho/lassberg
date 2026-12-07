@@ -1,0 +1,293 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (22.02.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>25/56</p>
+                        <p><strong>Registernummer (Harris): </strong>55</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0097">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0097</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>D. 22 Februar 1806.
+                           <br>Dreimal gesegnet sei die Stunde, da der Genius der Liebe dir den Gedanken
+                           <br>zuflüsterte: Salgar dem Dgr. als Reise Begleiter zu verlangen! dies ist
+                           <br>der offne, gerade und kürzeste Weg, und folglich immer der Beste.
+                           <br>Freilich wird man einwenden: es koenne eine lange Entfernung, wegen
+                           <br>den in jener JarsZeit am haeuftigsten vorkommenden Forst Departe-
+                           <br>ments Geschäften nicht statt haben; allein, das ist im Grunde nur
+                           <br>lächerlich, solange Salgar in der sklavischen Abhängigkeit von
+                           <br>einem haufen unwissender und herrschsüchtiger Collegen bleibt,
+                           <br>die in seinem Departement, mehr als Er zu sagen haben, kann er
+                           <br>nie Etwas wirken, und solange ist seine Gegenwart hier ganz ent=
+                           <br>behrlich. Vermutlich hat Nffr. dir das Bad von R. in Vorschlag ge-
+                           <br>bracht; auch dies wäre, wenn man den Dgr. schiklich daraufführen
+                           <br>koennte, ein vortreflicher Ort, indem sich meine dortige Anwesenheit
+                           <br>sehr gut mit meinen Dienst verrichtungen verbinden liesse; allein, es
+                           <br>müsste an den Dgr. gebracht werden, und durch niemand könnte dies
+                           <br>besser geschehen als durch jenen, der dir R. vorschlug, und seine Rechnung
+                           <br>selbst dabei fände hieher zu kommen. Auch in politischer Rüksicht möchte
+                           <br>die Reise nicht unnüz sein; Du, Mathilde! darfst dich nur zeigen, um
+                           <br>den Wunsch: dich hier zubesizen wieder allgemein rege zu machen; ich
+                           <br>kenne die hiesige Welt, und ich glaube nicht zuviel zu sagen, wenn
+                           <br>ich behaupte: Das, wenn dein Wunsch, hier zuleben mit jenem deiner
+                           <br>Unterthanen gleich stark ist, es Mittel giebt, alle bisherigen Hindernisse
+                           <br>durch kluges benehmen zubeseitigen. Auch die Wunde, welche</p>
+                        
+                        <p>
+                           <br>deine politischen Unterhandelungen, in der unglüklichen Epoche unsers Vater=
+                           <br>landes, der Eifersucht des Dgs geschlagen haben mögen, werden durch Mit=
+                           <br>theilung der dahin bezug habenden Papiere, ausgeheilet werden; ich aber
+                           <br>kann deinem Wunsche, dem Fz. jenes, was auf meine Sendung Bezug
+                           <br>hat mitzutheilen, iezt nicht mehr entsprechen, da derselbe schon vor=
+                           <br>gestern nach Paris abgereiset ist. Hättest du mir nicht ausdrüklich
+                           <br>das tiefste Stillschweigen über diesen Gegenstand anbefolen; so würde ich es
+                           <br>längst gethan haben; denn E. läßt mich nur zu sehr fühlen wie un=
+                           <br>angenehm ihm die Auswal meiner Person zu dieser Sendung ist:
+                           <br>allein, in solchen fällen, gebe ich selbst bei besserm Wissen, immer meinen
+                           <br>Willen unter den Buchstaben gefangen; denn einandres ist mir die
+                           <br>Fürstin und — Mathilde! — jener habe ich meinen Willen und meine
+                           <br>Kraft zum Besten ihres kleinen Engels geweiht; dieser, und dieser allein,
+                           <br>gehöre ich ganz an und da hat mein herz eine Sprache.
+                           <br>Wie innig freue ich mich, meine ewig Theure! über die ankunft deines
+                           <br>Bruders, uendlich viel Gutes verspreche ich mir von seinem heitern und
+                           <br>muntern Geiste für deine Gesundheit, die in seinem Umgange täglich
+                           <br>gewinnen muß. Suche dir diese Panaceé solange als möglich zu
+                           <br>erhalten, nichts stärkt ein krankes Gemüth mehr als der Umgang
+                           <br>mit frohen, lustigen Menschen; laße ihn also ja so späth als
+                           <br>möglich von dir. Möchte doch deine Kraft mit meinen Wünschen,
+                           <br>mit meiner heißen Sehnsucht, nach deinem Anschauen, wachsen,
+                           <br>und meine ewiggeliebte Mathilde bald im stande sein, die Reise nach
+                           <br>der Quelle der Gesundheit anzutreten! — Hast du nie meine Theure!</p>
+                        
+                        <p>
+                           <br>von einem Orte im Kanton Apenzell gehört, der Gaiß heißet und haeufig
+                           <br>von Kranken aus allen Nationen besucht wird, die auf der Brust, an
+                           <br>Nerven oder an der Lunge leiden. Ich sah diesen Ort 1793, es ist keine
+                           <br>Mineral Quelle, aber das reinste, leichteste und süßeste Wasser, das ich
+                           <br>je gekostet habe, dabei trinkt man die köstlichste Gaiß= /: Ziegen= :/
+                           <br>Schoten, die durch die würzigen Alpenkraeuter, auf denen diese
+                           <br>Thiere zu Weide gehen, ausserordentlich kräftig und wirksam wird –
+                           <br>vereinige mit diesem die reine, beinah ätherische Luft die von den
+                           <br>nahen Alpen herab weht, so kannst du blos noch die gröste Rein=
+                           <br>lichkeit in Gemächern und Bewirthung verlangen, um diesen Kurort,
+                           <br>in jeder Rüksicht vorzüglich zufinden, und auch diese fehlt da nicht.
+                           <br>Rehmann, den ich in einem unverfänglichen Dialoge hierauf brachte,
+                           <br>ist der Meinung, daß dieser Ort für Dich, ausschliessend der Beste
+                           <br>sein dürfte. Wähle, meine Mathilde! wohin du gehest, folgt dir mit
+                           <br>tausend Freuden dein Salgar; ach! warum ist er noch so ferne, der
+                           <br>süße, unaussprechlich süße Augenblik, wo unsre so lang ge=
+                           <br>trennten Herzen im seligsten Entzüken in Eins zusamenschmelzen,
+                           <br>und nur durch ihr ungestümmes Pochen verrathen, daß sie die lästige
+                           <br>irrdische Hülle noch nicht ausgezogen haben! – Gieb mir
+                           <br>immer Nachricht von deiner zunehmenden Genesung; denn sie
+                           <br>bringt mich dem ersehnten Augenblike immer näher. Ewig Dein
+                           <br>Salgar.</p>
+                        
+                        <p>
+                           <br>56.
+                           <br>D. 22 Febr: 1806.
+                           <br>An Sie.
+                           <br>25</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           D. 22 Februar 1806.
+                           Dreimal gesegnet sei die Stunde, da der Genius der Liebe dir den Gedanken
+                           zuflüsterte: Salgar dem Dgr. als Reise Begleiter zu verlangen! dies ist
+                           der offne, gerade und kürzeste Weg, und folglich immer der Beste.
+                           Freilich wird man einwenden: es koenne eine lange Entfernung, wegen
+                           den in jener JarsZeit am haeuftigsten vorkommenden Forst Departe-
+                           ments Geschäften nicht statt haben; allein, das ist im Grunde nur
+                           lächerlich, solange Salgar in der sklavischen Abhängigkeit von
+                           einem haufen unwissender und herrschsüchtiger Collegen bleibt,
+                           die in seinem Departement, mehr als Er zu sagen haben, kann er
+                           nie Etwas wirken, und solange ist seine Gegenwart hier ganz ent=
+                           behrlich. Vermutlich hat Nffr. dir das Bad von R. in Vorschlag ge-
+                           bracht; auch dies wäre, wenn man den Dgr. schiklich daraufführen
+                           koennte, ein vortreflicher Ort, indem sich meine dortige Anwesenheit
+                           sehr gut mit meinen Dienst verrichtungen verbinden liesse; allein, es
+                           müsste an den Dgr. gebracht werden, und durch niemand könnte dies
+                           besser geschehen als durch jenen, der dir R. vorschlug, und seine Rechnung
+                           selbst dabei fände hieher zu kommen. Auch in politischer Rüksicht möchte
+                           die Reise nicht unnüz sein; Du, Mathilde! darfst dich nur zeigen, um
+                           den Wunsch: dich hier zubesizen wieder allgemein rege zu machen; ich
+                           kenne die hiesige Welt, und ich glaube nicht zuviel zu sagen, wenn
+                           ich behaupte: Das, wenn dein Wunsch, hier zuleben mit jenem deiner
+                           Unterthanen gleich stark ist, es Mittel giebt, alle bisherigen Hindernisse
+                           durch kluges benehmen zubeseitigen. Auch die Wunde, welche</p>
+                        
+                        <p>
+                           deine politischen Unterhandelungen, in der unglüklichen Epoche unsers Vater=
+                           landes, der Eifersucht des Dgs geschlagen haben mögen, werden durch Mit=
+                           theilung der dahin bezug habenden Papiere, ausgeheilet werden; ich aber
+                           kann deinem Wunsche, dem Fz. jenes, was auf meine Sendung Bezug
+                           hat mitzutheilen, iezt nicht mehr entsprechen, da derselbe schon vor=
+                           gestern nach Paris abgereiset ist. Hättest du mir nicht ausdrüklich
+                           das tiefste Stillschweigen über diesen Gegenstand anbefolen; so würde ich es
+                           längst gethan haben; denn E. läßt mich nur zu sehr fühlen wie un=
+                           angenehm ihm die Auswal meiner Person zu dieser Sendung ist:
+                           allein, in solchen fällen, gebe ich selbst bei besserm Wissen, immer meinen
+                           Willen unter den Buchstaben gefangen; denn einandres ist mir die
+                           Fürstin und — Mathilde! — jener habe ich meinen Willen und meine
+                           Kraft zum Besten ihres kleinen Engels geweiht; dieser, und dieser allein,
+                           gehöre ich ganz an und da hat mein herz eine Sprache.
+                           Wie innig freue ich mich, meine ewig Theure! über die ankunft deines
+                           Bruders, uendlich viel Gutes verspreche ich mir von seinem heitern und
+                           muntern Geiste für deine Gesundheit, die in seinem Umgange täglich
+                           gewinnen muß. Suche dir diese Panaceé solange als möglich zu
+                           erhalten, nichts stärkt ein krankes Gemüth mehr als der Umgang
+                           mit frohen, lustigen Menschen; laße ihn also ja so späth als
+                           möglich von dir. Möchte doch deine Kraft mit meinen Wünschen,
+                           mit meiner heißen Sehnsucht, nach deinem Anschauen, wachsen,
+                           und meine ewiggeliebte Mathilde bald im stande sein, die Reise nach
+                           der Quelle der Gesundheit anzutreten! — Hast du nie meine Theure!</p>
+                        
+                        <p>
+                           von einem Orte im Kanton Apenzell gehört, der Gaiß heißet und haeufig
+                           von Kranken aus allen Nationen besucht wird, die auf der Brust, an
+                           Nerven oder an der Lunge leiden. Ich sah diesen Ort 1793, es ist keine
+                           Mineral Quelle, aber das reinste, leichteste und süßeste Wasser, das ich
+                           je gekostet habe, dabei trinkt man die köstlichste Gaiß= /: Ziegen= :/
+                           Schoten, die durch die würzigen Alpenkraeuter, auf denen diese
+                           Thiere zu Weide gehen, ausserordentlich kräftig und wirksam wird –
+                           vereinige mit diesem die reine, beinah ätherische Luft die von den
+                           nahen Alpen herab weht, so kannst du blos noch die gröste Rein=
+                           lichkeit in Gemächern und Bewirthung verlangen, um diesen Kurort,
+                           in jeder Rüksicht vorzüglich zufinden, und auch diese fehlt da nicht.
+                           Rehmann, den ich in einem unverfänglichen Dialoge hierauf brachte,
+                           ist der Meinung, daß dieser Ort für Dich, ausschliessend der Beste
+                           sein dürfte. Wähle, meine Mathilde! wohin du gehest, folgt dir mit
+                           tausend Freuden dein Salgar; ach! warum ist er noch so ferne, der
+                           süße, unaussprechlich süße Augenblik, wo unsre so lang ge=
+                           trennten Herzen im seligsten Entzüken in Eins zusamenschmelzen,
+                           und nur durch ihr ungestümmes Pochen verrathen, daß sie die lästige
+                           irrdische Hülle noch nicht ausgezogen haben! – Gieb mir
+                           immer Nachricht von deiner zunehmenden Genesung; denn sie
+                           bringt mich dem ersehnten Augenblike immer näher. Ewig Dein
+                           Salgar.</p>
+                        
+                        <p>
+                           56.
+                           D. 22 Febr: 1806.
+                           An Sie.
+                           25</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

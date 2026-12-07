@@ -1,0 +1,396 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Leonhard Hug (23.05.1836).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 466/56</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>902</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Altenau am Bodensee bei Münstelingen. am 23 May 1836.
+                           <br>Der gelerteste unter den Schwaben, welcher so vieler völker und länder Sprachen und
+                           Schriften zu lesen vermag,
+                           <br>wird vielleicht auch diese Schriftzüge eines geräderten mannes zu entziffern im stande
+                           sein; den er durch die
+                           <br>gestrige erscheinung seines briefes vom freitag nach Christi himmelfart erfreut hat.
+                           Seit 14 tagen liege ich hier, im
+                           <br>buchstäblichsten sinne auf dem rüken, auf der ganzen linken seite meines leichnams,
+                           eine einzige wunde. ich wollte
+                           <br>nämlich mit meiner Frau und irer Schwester Nette heute vor 14 tagen nach Heiligenberg
+                           faren, und wälte der schönern
+                           <br>aussicht wegen, die straße über hier. mitten im dorfe den berg herab wurden d. pferde
+                           läufig! ach Leonharde! nicht
+                           <br>der herrliche wagenlenker αυτwµεδον saß auf dem boke der Troschke; sondern ein Rusticus
+                           in stifilio
+                           <br>den ich erst 8 tage früher angenommen hatte. er verlor den mut, die besinnung, die
+                           zügel, sprang vom wagen,
+                           <br>und überließ uns den wildgewordenen rossen, welche uns, die leute sagen; ser glüklich!!!
+                           in einem graben
+                           <br>umschmissen; ich wurde noch einige schritte geschleppt, dann gieng der Reibnagel los,
+                           die pferde mit dem
+                           <br>vorderwagen weiters, und der hinderwagen fiel über uns. meine weibsen kamen am besten,
+                           doch nicht one
+                           <br>schmerzliche beschädigungen davon. Jenny wurde an beiden schultern verwundet und verstauchte
+                           einen fuß-
+                           <br>Nette ward im gesichte geschunden und bekam einen stoß in d. kurzen rippen. ich kam
+                           am übelsten weg und
+                           <br>leide noch höllenpein da wo der schenkelbein kopf in die hüfte eingreifft; in einigen
+                           tagen sagen d. ärzte könne
+                           <br>man mich nach meinem eine meile entfernten hause tragen. Indessen liege ich hier in
+                           einem kleinen kämmerchen zu
+                           <br>ebner erde, und lese des Josephus Flavius bücher iüdischer geschichten. beinahe alle
+                           tage haben wir boten von
+                           <br>hause, und alle andere tage färt meine Schwieger mutter zu uns herüber. die kinder
+                           sind wol und wachsen wie
+                           <br>die Spargeln. was mir vorzüglich abgehet, ist der Schlaf, die beste arznei in solchen
+                           fällen. alle 2 stunde muß man mich
+                           <br>aus dem bette nemen und in einen stul sezen, und von da alle 2 stunden wieder ins
+                           bette. So mein freund! hat das unglük
+                           <br>mich noch am abend meines lebens, ein mal am flügel erwischet, um mich tüchtig zu
+                           schütteln; sed mens immota manet!
+                           <br>was übrigens den guten Plato, und seine behauptung: daß der Schmerz kein übel seie
+                           betrift; so würde er sie wol
+                           <br>kaum gewagt haben, wenn er dies mal mit uns in der Troschke gesessen hätte.</p>
+                        
+                        <p>
+                           <br>Ich komme nun zu Deinem briefe, mein lieber freund! Du bist also auch dieses mal nicht
+                           Arscheweg geworden. es ist eine
+                           <br>große ungerechtigkeit, und wird allgemein dafür anerkannt. das kann einen vernünftigen
+                           mann hinreichend beruhigen.
+                           <br>Mein son Fridericus ahenobarbus war vor einigen tagen hier und erzälte mir die ganze
+                           elende Carlsruher intrigue per longum et
+                           <br>latum. Dieser Beck hat schlechtes brod gebaken und dieser Demetrius, wie ich höre,
+                           ein homo obscurus, wird von den freiburgern
+                           <br>den namen: Πολιορκητης nicht erhalten. Ich fragte in Donauöschingen einmal einen Grenadier,
+                           der mir mein holz für die
+                           <br>Küche spaltete: warum er noch nicht unteroffizier seie? Heber, sagte ich zu im, ir
+                           seit ein ansenlicher mann, könnt lesen,
+                           <br>schreiben und rechnen, habt eine gute auffürung, wer euch kennt der ist euch gewogen,
+                           ich weiß das auch von euren offizieren,
+                           <br>wie kommt es dann, daß ir nicht wenigstens schon Korporal seid? Gnädiger herr! erwiederte
+                           mir der kriegsmann, wer
+                           <br>zu leinenen hosen geboren ist, der bekömmt sein lebtage keine ledernen! die unteroffziere
+                           trugen nämlich damal
+                           <br>lederne beinkleider. So scheint auch in dem horoscope meines freundes Leonhard nichts
+                           von Erzbischöflichen hosen zu
+                           <br>stehen. Siehe mal, liebster Leonhard! wäre ich 1786 nicht aus französchem dienst getretten;
+                           so müßte ich iezt notwendig
+                           <br>marschall v. Frankreich sein! aber, wie frohe bin ich nun, es nicht geworden zu sein;
+                           der 1834 ger Eppishauser würde
+                           <br>mir nicht halb so gut munden. Auch ein Erzbischof ist bei uns heut zu tage doch nur
+                           ein bischof in partibus infidelium.
+                           <br>genisse nun Deine übrigen tage in ruhe; oblitus eorum, obliviscendus et illis, welche
+                           Dir nicht gerechtigkeit widerfaren
+                           <br>lassen wollten; tue gutes und wirke mit ungetrübtem geiste noch Schönes so viel du
+                           kannst: mache dein buch von dem
+                           <br>heiligen lande einmal fertig; so hast du dann dein tagewerk löblich beschlossen. Deine
+                           Dissertatiunculas, besonders
+                           <br>iene über die Aeginetischen Kunstwerke, werde ich mit vergnügen lesen, Deine rede
+                           auf den Tod des Erzbi-
+                           <br>schofs Andreas I. hat mir Friz mitgebracht; sie ist meisterhaft, sie ist klassisch
+                           und manchen der besten alten an
+                           <br>die seite zu sezen. Das Evangelien buch quaestionis, enthaltet nicht nur die Sonntags
+                           Pericopen; sondern den ganzen
+                           <br>Text der IV männer vollständig; könnte daher vielleicht einige merkwürdige lesarten
+                           darbieten; aber ich kann, so ser
+                           <br>ich es wünschte, es Dir nicht schiken; weil der allzu künstliche einband leicht schaden
+                           leiden möchte; aber auf den
+                           <br>herbst mußt Du zu uns kommen und es dann genau besehen. einer anomalie dieses buches,
+                           oder vielmer der darstellung
+                           <br>seiner deken, muß ich doch sogleich erwänen. auf der untern deke, in den 4 eken derselben
+                           sind die vier evangelisten
+                           <br>von gold in getriebener arbeit vorgestellt; aber da haben nicht, wie in den gewönlichen
+                           darstellungen, die Tiere;
+                           <br>sondern die Evangelisten samt und sonders flügel. ist Dir schon änliches vorgekommen?
+                           auf einem steinernen Sacra-
+                           <br>mentarium des X V. Jarh: zu Salmannsweiler, stehen die Evangelisten in ganzer Figur;
+                           aber iedem manne ist der Kopf seines
+                           <br>Tieres aufgesezt. die schrift meines Codex ist eine ser zierliche minuskel, und scheint
+                           der S: Galler schule anzugehören.</p>
+                        
+                        <p>
+                           <br>Daß ich auf der heimreise aus Westphalen mit meinem weibe durch Freiburg gefaren seie,
+                           ist eines iener platten Freiburger-
+                           <br>märchen, die mit den Mylesischen nur das gemein haben, daß sie beide gleich unwarscheinlich
+                           sind. wir giengen von Mainz,
+                           <br>wo wir Deinen lands mann Tük besuchten, über Darmstadt, Heidelberg, Heilbronn, Stuttgart,
+                           Tübingen u. Siegmaringen
+                           <br>nach Constanz. aber Du bist wie alle pfaffen, ein mißtrauischer mensch, und lassest
+                           Dich von den frau Basen
+                           <br>gerne aniagen. Nein Leonhard! nach Freiburg könnte ich nicht kommen one Dich zu sehen
+                           und Dir zu sagen, daß
+                           <br>Du mir noch immer lieb bist, wie vor 50 iaren; denn wisse, auf den herbst 1837 werden
+                           es gerade 50 iare sein
+                           <br>daß wir uns auf der alma Albertina kennen lernten, da solltest Du doch zu uns kommen
+                           und das Jubilaeum mit
+                           <br>mir feiern; Vollkommenen ablaß geben wir uns dann wechselseitig für alle unterlassungs
+                           sünden /: denn andere
+                           <br>hat wol keiner dem andern vorzuwerfen :/ die wir in einem halben iarhundert gegen
+                           einander begangen haben.
+                           <br>Meine frau, die bei mir ist, grüßet Dich von ganzem herzen, und ich umarme Dich mit
+                           dem heiligen
+                           <br>Kusse. Mit geschundenen händen schrieb ich diesen brief und brauchte einen halben
+                           tag dazu. ich bin
+                           <br>müde, lebe wol und siehe zu, daß Du keinen ungeschikten Kutscher nemest.
+                           <br>Dein alter freund mit noch immer grünem herzen
+                           <br>J v. Laßberg</p>
+                        
+                        <p>
+                           <br>Seiner Hochwürden, Hochwolgeboren
+                           <br>Dem Herren Domcapitular, Ritter v: Hug
+                           <br>pr Constanz
+                           <br>zu Freiburg, im Breißgau</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Altenau am Bodensee bei Münstelingen. am 23 May 1836.
+                           Der gelerteste unter den Schwaben, welcher so vieler völker und länder Sprachen und
+                           Schriften zu lesen vermag,
+                           wird vielleicht auch diese Schriftzüge eines geräderten mannes zu entziffern im stande
+                           sein; den er durch die
+                           gestrige erscheinung seines briefes vom freitag nach Christi himmelfart erfreut hat.
+                           Seit 14 tagen liege ich hier, im
+                           buchstäblichsten sinne auf dem rüken, auf der ganzen linken seite meines leichnams,
+                           eine einzige wunde. ich wollte
+                           nämlich mit meiner Frau und irer Schwester Nette heute vor 14 tagen nach Heiligenberg
+                           faren, und wälte der schönern
+                           aussicht wegen, die straße über hier. mitten im dorfe den berg herab wurden d. pferde
+                           läufig! ach Leonharde! nicht
+                           der herrliche wagenlenker αυτwµεδον saß auf dem boke der Troschke; sondern ein Rusticus
+                           in stifilio
+                           den ich erst 8 tage früher angenommen hatte. er verlor den mut, die besinnung, die
+                           zügel, sprang vom wagen,
+                           und überließ uns den wildgewordenen rossen, welche uns, die leute sagen; ser glüklich!!!
+                           in einem graben
+                           umschmissen; ich wurde noch einige schritte geschleppt, dann gieng der Reibnagel los,
+                           die pferde mit dem
+                           vorderwagen weiters, und der hinderwagen fiel über uns. meine weibsen kamen am besten,
+                           doch nicht one
+                           schmerzliche beschädigungen davon. Jenny wurde an beiden schultern verwundet und verstauchte
+                           einen fuß-
+                           Nette ward im gesichte geschunden und bekam einen stoß in d. kurzen rippen. ich kam
+                           am übelsten weg und
+                           leide noch höllenpein da wo der schenkelbein kopf in die hüfte eingreifft; in einigen
+                           tagen sagen d. ärzte könne
+                           man mich nach meinem eine meile entfernten hause tragen. Indessen liege ich hier in
+                           einem kleinen kämmerchen zu
+                           ebner erde, und lese des Josephus Flavius bücher iüdischer geschichten. beinahe alle
+                           tage haben wir boten von
+                           hause, und alle andere tage färt meine Schwieger mutter zu uns herüber. die kinder
+                           sind wol und wachsen wie
+                           die Spargeln. was mir vorzüglich abgehet, ist der Schlaf, die beste arznei in solchen
+                           fällen. alle 2 stunde muß man mich
+                           aus dem bette nemen und in einen stul sezen, und von da alle 2 stunden wieder ins
+                           bette. So mein freund! hat das unglük
+                           mich noch am abend meines lebens, ein mal am flügel erwischet, um mich tüchtig zu
+                           schütteln; sed mens immota manet!
+                           was übrigens den guten Plato, und seine behauptung: daß der Schmerz kein übel seie
+                           betrift; so würde er sie wol
+                           kaum gewagt haben, wenn er dies mal mit uns in der Troschke gesessen hätte.</p>
+                        
+                        <p>
+                           Ich komme nun zu Deinem briefe, mein lieber freund! Du bist also auch dieses mal nicht
+                           Arscheweg geworden. es ist eine
+                           große ungerechtigkeit, und wird allgemein dafür anerkannt. das kann einen vernünftigen
+                           mann hinreichend beruhigen.
+                           Mein son Fridericus ahenobarbus war vor einigen tagen hier und erzälte mir die ganze
+                           elende Carlsruher intrigue per longum et
+                           latum. Dieser Beck hat schlechtes brod gebaken und dieser Demetrius, wie ich höre,
+                           ein homo obscurus, wird von den freiburgern
+                           den namen: Πολιορκητης nicht erhalten. Ich fragte in Donauöschingen einmal einen Grenadier,
+                           der mir mein holz für die
+                           Küche spaltete: warum er noch nicht unteroffizier seie? Heber, sagte ich zu im, ir
+                           seit ein ansenlicher mann, könnt lesen,
+                           schreiben und rechnen, habt eine gute auffürung, wer euch kennt der ist euch gewogen,
+                           ich weiß das auch von euren offizieren,
+                           wie kommt es dann, daß ir nicht wenigstens schon Korporal seid? Gnädiger herr! erwiederte
+                           mir der kriegsmann, wer
+                           zu leinenen hosen geboren ist, der bekömmt sein lebtage keine ledernen! die unteroffziere
+                           trugen nämlich damal
+                           lederne beinkleider. So scheint auch in dem horoscope meines freundes Leonhard nichts
+                           von Erzbischöflichen hosen zu
+                           stehen. Siehe mal, liebster Leonhard! wäre ich 1786 nicht aus französchem dienst getretten;
+                           so müßte ich iezt notwendig
+                           marschall v. Frankreich sein! aber, wie frohe bin ich nun, es nicht geworden zu sein;
+                           der 1834 ger Eppishauser würde
+                           mir nicht halb so gut munden. Auch ein Erzbischof ist bei uns heut zu tage doch nur
+                           ein bischof in partibus infidelium.
+                           genisse nun Deine übrigen tage in ruhe; oblitus eorum, obliviscendus et illis, welche
+                           Dir nicht gerechtigkeit widerfaren
+                           lassen wollten; tue gutes und wirke mit ungetrübtem geiste noch Schönes so viel du
+                           kannst: mache dein buch von dem
+                           heiligen lande einmal fertig; so hast du dann dein tagewerk löblich beschlossen. Deine
+                           Dissertatiunculas, besonders
+                           iene über die Aeginetischen Kunstwerke, werde ich mit vergnügen lesen, Deine rede
+                           auf den Tod des Erzbi-
+                           schofs Andreas I. hat mir Friz mitgebracht; sie ist meisterhaft, sie ist klassisch
+                           und manchen der besten alten an
+                           die seite zu sezen. Das Evangelien buch quaestionis, enthaltet nicht nur die Sonntags
+                           Pericopen; sondern den ganzen
+                           Text der IV männer vollständig; könnte daher vielleicht einige merkwürdige lesarten
+                           darbieten; aber ich kann, so ser
+                           ich es wünschte, es Dir nicht schiken; weil der allzu künstliche einband leicht schaden
+                           leiden möchte; aber auf den
+                           herbst mußt Du zu uns kommen und es dann genau besehen. einer anomalie dieses buches,
+                           oder vielmer der darstellung
+                           seiner deken, muß ich doch sogleich erwänen. auf der untern deke, in den 4 eken derselben
+                           sind die vier evangelisten
+                           von gold in getriebener arbeit vorgestellt; aber da haben nicht, wie in den gewönlichen
+                           darstellungen, die Tiere;
+                           sondern die Evangelisten samt und sonders flügel. ist Dir schon änliches vorgekommen?
+                           auf einem steinernen Sacra-
+                           mentarium des X V. Jarh: zu Salmannsweiler, stehen die Evangelisten in ganzer Figur;
+                           aber iedem manne ist der Kopf seines
+                           Tieres aufgesezt. die schrift meines Codex ist eine ser zierliche minuskel, und scheint
+                           der S: Galler schule anzugehören.</p>
+                        
+                        <p>
+                           Daß ich auf der heimreise aus Westphalen mit meinem weibe durch Freiburg gefaren seie,
+                           ist eines iener platten Freiburger-
+                           märchen, die mit den Mylesischen nur das gemein haben, daß sie beide gleich unwarscheinlich
+                           sind. wir giengen von Mainz,
+                           wo wir Deinen lands mann Tük besuchten, über Darmstadt, Heidelberg, Heilbronn, Stuttgart,
+                           Tübingen u. Siegmaringen
+                           nach Constanz. aber Du bist wie alle pfaffen, ein mißtrauischer mensch, und lassest
+                           Dich von den frau Basen
+                           gerne aniagen. Nein Leonhard! nach Freiburg könnte ich nicht kommen one Dich zu sehen
+                           und Dir zu sagen, daß
+                           Du mir noch immer lieb bist, wie vor 50 iaren; denn wisse, auf den herbst 1837 werden
+                           es gerade 50 iare sein
+                           daß wir uns auf der alma Albertina kennen lernten, da solltest Du doch zu uns kommen
+                           und das Jubilaeum mit
+                           mir feiern; Vollkommenen ablaß geben wir uns dann wechselseitig für alle unterlassungs
+                           sünden /: denn andere
+                           hat wol keiner dem andern vorzuwerfen :/ die wir in einem halben iarhundert gegen
+                           einander begangen haben.
+                           Meine frau, die bei mir ist, grüßet Dich von ganzem herzen, und ich umarme Dich mit
+                           dem heiligen
+                           Kusse. Mit geschundenen händen schrieb ich diesen brief und brauchte einen halben
+                           tag dazu. ich bin
+                           müde, lebe wol und siehe zu, daß Du keinen ungeschikten Kutscher nemest.
+                           Dein alter freund mit noch immer grünem herzen
+                           J v. Laßberg</p>
+                        
+                        <p>
+                           Seiner Hochwürden, Hochwolgeboren
+                           Dem Herren Domcapitular, Ritter v: Hug
+                           pr Constanz
+                           zu Freiburg, im Breißgau</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

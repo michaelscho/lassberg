@@ -1,0 +1,540 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Philipp Conz an Joseph von Laßberg (12.05.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11488 (HS00642640)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1904</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Tübingen d. 12 May
+                           <br>1821.
+                           <br>Verehrtester Freund!
+                           <br>Seit zehen Tagen ungefähr meinen Laren wieder zu-
+                           <br>rückgegeben ward ich gleich beim ersten Eintritte zu
+                           <br>denselben aufs angenehmste überrascht durch Ihre freund-
+                           <br>liche Zeilen und das wohlbekan̄te Petschaft. Ein liebes
+                           <br>willkom̄enes Symbolon war mir diese Erscheinung
+                           <br>bei der Wiedervereinigung mit jenen.
+                           <br>Nur die Zerstreuungen, welche gewöhnlich die Rükkunft
+                           <br>ins alte Haus- und Studien wesen nach einer auch
+                           <br>nicht eben langen Abwesenheit begleiten, mit dem
+                           <br>Begin̄e der Vorlesungen, die nun wieder an die
+                           <br>alte Tagesordnung mußten, kon̄ten meine Antwort
+                           <br>und meinen herzlichen Dank für Ihren lieben Brief
+                           <br>bis jezt verspäten.
+                           <br>Also die allerschlim̄ste aller schlim̄sten Hausgenoßin̄en,
+                           <br>die tükische Artritis war es, die mich Ihrer mir
+                           <br>so werthen schriftlichen Unterhaltung einen großen Theil des</p>
+                        
+                        <p>
+                           <br>vergangenen Winters über beraubte! Stünden mir in diesem
+                           <br>Augenblicke die poetischen Verwünschungen der Dichter
+                           <br>aller Zeiten, womit sie verhaßte Gegenstände zu be-
+                           <br>sprechen pflegten, versteht sich, ihre unbezweifelte Kraft
+                           <br>ungerechnet, oder noch mehr die überschwängliche Fluchga-
+                           <br>be des seligen Bischoffes Ernulphus zu Gebote,
+                           <br>womit uns Sterne in seinem Tristram Schandi durch
+                           <br>eine merkwürdige lateinische Urkunde bekant ge-
+                           <br>macht - ich wollte jene vermaledeite Gicht auf ewige
+                           <br>Zeiten aus Ihrem Hause hinaus bannen, und eher dafür
+                           <br>unberufenen Dichterlingen, Klangpoeten und den Schreibern
+                           <br>des Nebelchores, oder auch Geiklosen Kritikaßtern, und
+                           <br>Romanschreibern de Horno u. Konsorten, oder mystischen
+                           <br>Deutern der alten Geschichte und Poesie an den Hals
+                           <br>wünschen.
+                           <br>Hoffentlich hat sie nun ganz von Ihnen Abschied genom-
+                           <br>men, - um nie wieder zu kehren, die schadenfrohe Hexe,
+                           <br>und der schon beginnende Frühling hat seine erneurende
+                           <br>Kraft an Ihnen bestätiget, und was er gethan, möge der
+                           <br>Patron kräftigender Bäder, Vater Herkules diesen
+                           <br>Som̄er versiegeln. Schön, wen̄ Sie Wildbad zum
+                           <br>Aufenthalt Ihrer Badekur für diesen Som̄er wählten</p>
+                        
+                        <p>
+                           <br>Ich habe ebenfalls im Sinn, End Junius oder Anfang Julis wenig-
+                           <br>stens eine Woche dort zuzubringen, um meine ebenfalls öfters durch
+                           <br>Rhevmatismen allerlei Art angefochtenen Nerven zu stärken.
+                           <br>So träfen wir dort zusammen, ehe uns der Herbst noch, wie ich freudig
+                           <br>hoffe, auf Ihrem Tusculum zusammenbringen soll.
+                           <br>Der Vollendung des Niebelungenlieds so wie dem 2tn Thl. des Lieder-
+                           <br>saals sehe ich mit ungeduldiger Erwartung entgegen. Der Plan zur
+                           <br>literarisch antiquarischen Zeitschrift mußte (wie ich schließen muß),
+                           <br>den Krapfen, die Sie mit jeder ἔχιδνα heimsucht,
+                           <br>aufgeopfert werden. Doch nur für dieses Jahr, hoffe ich? –
+                           <br>Daß Sie während Ihrer artritischen Leiden doch der vaterländischen
+                           <br>Muse auf andre Weise huldigten, und wie Sie selbst bemerkten,
+                           <br>mit fruchtbarem Erfolg huldigten, war mir erfreulich zu lesen.
+                           <br>Die „sogenannte“ Minneburg ist allerdings ein krauses buntes
+                           <br>Verworrnes, und in Sprache und Diktion oft ungeschlachtes
+                           <br>unbeholfenes Ding. Dies hat mich oft von der Bearbeitung wieder
+                           <br>zurückgerissen, wenn ich auch Tage lang mit Fleiß derselben
+                           <br>obgelegen war. Aber die Komposition selbst hat dann doch wieder
+                           <br>von einer andern Seite her nach Form und Materie so viel an-
+                           <br>ziehendes, daß eine Bekanntmachung, wenigstens nach größern Mor-
+                           <br>ceaux des Gedichts nicht unverdienstlich wäre; und fast, wenn ich
+                           <br>sagen darf, scheint mir Ihr Urtheil „Klotter im Mönchsdreck, etwas zu
+                           <br>hart.</p>
+                        
+                        <p>
+                           <br>So ganz unthätig für altdeutsche Literatur, wie ich mich neulich
+                           <br>selbst anklagte, war ich den vergangnen Winter doch nicht
+                           <br>Einen Aufsatz von ungefähr 2-3. Bogen in Msc. gab
+                           <br>ich neulich, als ich in Stuttg. war, an das Mbl. ab, weiß
+                           <br>aber nicht, wann der Wechselbalg, da solche Aufsätze v. der Reda-
+                           <br>ktion, die nach dem großen Publikum zum Munde aufwartet,
+                           <br>gern zurückgeschoben werden, produzirt wird. Die meißten
+                           <br>Bemerkungen erstrecken sich hauptsächlich über Behandlung schola-
+                           <br>stischer und dogmatischer Ideen der alten deutschen Dichter,
+                           <br>und ich führe auch aus dem waelschen G. und der Münchenschen
+                           <br>Hands. einiges an. Meine Beschäftigung mit Kirchengeschichte in
+                           <br>den Abenden des vorigen Winters hatte vielleicht Einfluß auf
+                           <br>diese Wahl des Themas. Späterhin nachdem ich mehren Monathe
+                           <br>über diesen Gennossen gesessen, warf ich die h. Patres wieder
+                           <br>hinweg und wandte mich zu einer andern alten Liebhaberei der
+                           <br>orientalischen Litteratur: und diese Laune dauert jetzt noch fort.
+                           <br>Ich studirte einige arabische Dichter und neuerlich den Koran, d. h.
+                           <br>diejenigen Suren die gewöhnlich in den verschiednen Chrestomathien
+                           <br>stehen. Nun soll das Persische wieder vorgenommen werden, damit ich
+                           <br>einen Willen gewinne, den schönen Cod. von Sadi, das mir so
+                           <br>werthe Andenken Ihrer Freundschaft zu lesen. Es ist hier ein junger</p>
+                        
+                        <p>
+                           <br>Mann, Repetent im protest. Stift, der bei de Sacy in Paris
+                           <br>schöne Kentniße in beiden Sprachen sich erworben hat, mit dem
+                           <br>ich zuweilen zusammenkome, und der meinen Stümpereien nachhilft.
+                           <br>Er borgte vorigen Winter den Persischen Cod. von mir, da
+                           <br>er eine in Calecutta gedrukte Ausgabe desselben
+                           <br>Buches sich angeschaft hatte, um sie damit zu vergleichen; und
+                           <br>sagte mir oft, er finde jenen sehr gut und nicht unfrucht-
+                           <br>bar an guten L. Arten.
+                           <br>In Stutgardt traf ich Haug noch als halben Patienten, von einem
+                           <br>Katarrhfieber kaum erstanden, an. Nichts desto weniger dichtete
+                           <br>er, während der Krankheit mancherlei auch geistliche Poësieen, und
+                           <br>kaum genesen fing er seine alte Sitte wieder an, jeden Morgen
+                           <br>3 - 4 poëtische Produkte von sich - abzulösen. Er treibt die
+                           <br>Sache doch etwas zu bunt. Wir waren indeß mehrmals, auch in
+                           <br>Kanstatt, und in s. Hause mit Matthißon, heiter beisammen.
+                           <br>Von Ihnen sprach er mit vieler Theilnahme und grüßt Sie
+                           <br>recht sehr.
+                           <br>+ Pfistern sprach ich nicht. Ich werde ihm nun auf seine Anfrage
+                           <br>an mich schreiben. Er war einigermaßen auch in Unruhe für
+                           <br>+ aber Prälat Schmidt, der sich angelegentlich nach Ihnen erkundigte.</p>
+                        
+                        <p>
+                           <br>das erledigte Professorat der Geschichte in T. aber man
+                           <br>protegirt von St. aus einen hier schon früher für die Geschichte
+                           <br>aufgestellten D. legens, Haug, der auch nicht übel debütirte
+                           <br>und dieser soll nun einsweilen die vakante Stelle vicario et
+                           <br>extraordinario modo versehen. Zwei Lehrer anzustellen rathen
+                           <br>die Finanzen nicht. Auch wäre Pfister ein Thor, wenn er
+                           <br>seine angenehme Lage ohne sehr bedeutende Entschädigun-
+                           <br>gen mit der zwangvolleren eines Prof. zumal da er,
+                           <br>wie die Schwaben sagen, eben auch kein heuriger Hase
+                           <br>mehr und nah an den 50 ist, verwechseln wollte.
+                           <br>Hat Ihnen der Diakonus Bäumlein geschrieben?
+                           <br>Kennen Sie einen von dem Bibliothekar Majo, jezt
+                           <br>in Rom, in Mailand aufgefundenen und edirten Vale-
+                           <br>rius historia Alexandri? Diese Geschichte soll viel
+                           <br>den fabelhaften Bearbeitungen des Mittelalters gleichen
+                           <br>und ist vielleicht ihre Quelle, wenn nicht ein höherer
+                           <br>gemeinschaflicher, griechischer Ursprung diese ist aus dem
+                           <br>auch der Römling im IV. S. schöpfte.+ Ich will mir
+                           <br>das Buch doch anschaffen, und eine Vergleichung versuchen, mit
+                           <br>den Fragmenten die ich habe.
+                           <br>Haben Sie einen deutschen poetischen Alexander? -
+                           <br>+ ein gewisser Aesopus, wie M.
+                           <br>angiebt</p>
+                        
+                        <p>
+                           <br>Nun wäre genug geplaudert! Bleiben Sie gesund!
+                           <br>Schicken Sie den Dämon Artritis zu allen T– ũd lassen
+                           <br>sich nie wieder vo ihm, dem unsaubern Gaste, das Kelch
+                           <br>glas, mir nichts, dir nichts von dem Munde hinwegreißen.
+                           <br>Für solche Impertinenz schon gebührt ihm eine kräftige
+                           <br>Ladung Ermulphischer Flüche u. Exorcismen!
+                           <br>Vor allem aber erhalte Sie der Genius der Ge
+                           <br>sundheit den Musen und Ihren Freunden, von Herzen
+                           <br>der Ihrige
+                           <br>Conz.
+                           <br>+) Julii Valerii res gestæ Alexandri Mac. translatæ
+                           <br>ex Aesopo Græco — edente notisq illustrante
+                           <br>Angelo Majo. 1817. S. XXII. u. 218. 8. herausgegeb.
+                           <br>zugleich mit dem Itinerarium Alex. ad Constant. Aug.
+                           <br>Der Rec. in d. Gött. Zeit. (15. St. 1821) glaubt Aesopus
+                           <br>habe dies Werk in Alexandria im 3tn J. und der Lateiner
+                           <br>das seine im IV. t. J. geschrieben. Aber er giebt es eben als
+                           <br>Meinung. Ich weiß nicht, warum mir dieser Nahme Aesopus
+                           <br>verdächtig ist: doch ich will nicht urtheilen, bis ich selbsten das
+                           <br>Buch eingesehen</p>
+                        
+                        <p>
+                           <br>13. Mai.
+                           <br>Ich mußte oben, weil mir das Papier ausgieng, zu schnell
+                           <br>abbrechen, und da ich ohnehin den Brief gestern nicht mehr
+                           <br>auf die Post bringen konte, so hole ich heute noch
+                           <br>Einiges nach. Die nähere Übereinkunft wegen meines Aus-
+                           <br>fluges in das Thurgau hätte demnach noch an die 2 Mona-
+                           <br>the fast Zeit zu weiterer Bestimung, indeßen könen wir
+                           <br>wohl noch eine und die andre Brieftaube hin und hersen-
+                           <br>den; indessen wird wohl auch noch Vorrede und Einleitung
+                           <br>zum neuesten Bande des Liedersaals fertig, der daher
+                           <br>imer noch ungebunden auf meinem Pulte liegt. Den
+                           <br>ersten Theil meiner Vermischten Schriften habe ich bereits
+                           <br>für Sie zurückgelegt, ebenfals die neue Samlung meiner
+                           <br>vor weniger Zeit in der Stettinschen Buchhandlung zu
+                           <br>Ulm erschienenen Gedichte. Ich behalte beyde noch hier, weil
+                           <br>ich die Hoffnung, beyde Ihnen selbst überbringen zu
+                           <br>könen, noch nicht aufgegeben. – Den biedern trefflichen
+                           <br>v Ittner wieder sprechen zu könen, würde mir ebenfals
+                           <br>sehr angenehm seyn. Empfehlen Sie mich seinem Anden-</p>
+                        
+                        <p>
+                           <br>ken bestens. Uhland wird auf den Herbst bei Cotta wieder
+                           <br>eine neue Vermehrte Ausgabe seiner Gedichte er-
+                           <br>scheinen laßen. So Vergißt er also doch unter seinen
+                           <br>landständischen Geschäfften der Muse, quae tam placido
+                           <br>lumine nascenti risit, nimmermehr. Wahrscheinlich wird
+                           <br>auch ein neues Monogramm seiner literarischen Beschäfftigungen
+                           <br>mit den alten schwäbischen Dichtern bald gedrukt werden.
+                           <br>Wir sprachen Viel von Ihnen, als er hier war. Fahren
+                           <br>Sie fort, durch Wiedererwekung der altdeutschen Sänger
+                           <br>unserer Literatur Ehre zu fördern, und beschwören Sie durch
+                           <br>diese heitern Musenspiele den Gram, der über ihrer
+                           <br>Seele noch immer brütet. Ihr Schmerz ist doch noch ein süs-
+                           <br>ser Schmerz, und doch müssen Sie kämpfen gegen ihn. Aber
+                           <br>es giebt andere, die sich gespensterartig, wie Alpgeister an-
+                           <br>krallen ans Herz und es zu zerfleischen drohn - mit solchen
+                           <br>hatte ich schon zu ringen und sie sind noch nicht ganz
+                           <br>überwunden, und da hat immer mir die Muse treuen Bei-
+                           <br>stand geleistet. - Daß Ihr Herr Sohn bei seiner Durchreise
+                           <br>neulich mich nicht besucht, war nicht recht. Vermuthlich hielt er
+                           <br>sich zu kurz auf. Ich umarme Sie im Geiste, und
+                           <br>rufe Ihnen ein herzliches Vale et ama zu! Conz</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Tübingen d. 12 May
+                           1821.
+                           Verehrtester Freund!
+                           Seit zehen Tagen ungefähr meinen Laren wieder zu-
+                           rückgegeben ward ich gleich beim ersten Eintritte zu
+                           denselben aufs angenehmste überrascht durch Ihre freund-
+                           liche Zeilen und das wohlbekan̄te Petschaft. Ein liebes
+                           willkom̄enes Symbolon war mir diese Erscheinung
+                           bei der Wiedervereinigung mit jenen.
+                           Nur die Zerstreuungen, welche gewöhnlich die Rükkunft
+                           ins alte Haus- und Studien wesen nach einer auch
+                           nicht eben langen Abwesenheit begleiten, mit dem
+                           Begin̄e der Vorlesungen, die nun wieder an die
+                           alte Tagesordnung mußten, kon̄ten meine Antwort
+                           und meinen herzlichen Dank für Ihren lieben Brief
+                           bis jezt verspäten.
+                           Also die allerschlim̄ste aller schlim̄sten Hausgenoßin̄en,
+                           die tükische Artritis war es, die mich Ihrer mir
+                           so werthen schriftlichen Unterhaltung einen großen Theil des</p>
+                        
+                        <p>
+                           vergangenen Winters über beraubte! Stünden mir in diesem
+                           Augenblicke die poetischen Verwünschungen der Dichter
+                           aller Zeiten, womit sie verhaßte Gegenstände zu be-
+                           sprechen pflegten, versteht sich, ihre unbezweifelte Kraft
+                           ungerechnet, oder noch mehr die überschwängliche Fluchga-
+                           be des seligen Bischoffes Ernulphus zu Gebote,
+                           womit uns Sterne in seinem Tristram Schandi durch
+                           eine merkwürdige lateinische Urkunde bekant ge-
+                           macht - ich wollte jene vermaledeite Gicht auf ewige
+                           Zeiten aus Ihrem Hause hinaus bannen, und eher dafür
+                           unberufenen Dichterlingen, Klangpoeten und den Schreibern
+                           des Nebelchores, oder auch Geiklosen Kritikaßtern, und
+                           Romanschreibern de Horno u. Konsorten, oder mystischen
+                           Deutern der alten Geschichte und Poesie an den Hals
+                           wünschen.
+                           Hoffentlich hat sie nun ganz von Ihnen Abschied genom-
+                           men, - um nie wieder zu kehren, die schadenfrohe Hexe,
+                           und der schon beginnende Frühling hat seine erneurende
+                           Kraft an Ihnen bestätiget, und was er gethan, möge der
+                           Patron kräftigender Bäder, Vater Herkules diesen
+                           Som̄er versiegeln. Schön, wen̄ Sie Wildbad zum
+                           Aufenthalt Ihrer Badekur für diesen Som̄er wählten</p>
+                        
+                        <p>
+                           Ich habe ebenfalls im Sinn, End Junius oder Anfang Julis wenig-
+                           stens eine Woche dort zuzubringen, um meine ebenfalls öfters durch
+                           Rhevmatismen allerlei Art angefochtenen Nerven zu stärken.
+                           So träfen wir dort zusammen, ehe uns der Herbst noch, wie ich freudig
+                           hoffe, auf Ihrem Tusculum zusammenbringen soll.
+                           Der Vollendung des Niebelungenlieds so wie dem 2tn Thl. des Lieder-
+                           saals sehe ich mit ungeduldiger Erwartung entgegen. Der Plan zur
+                           literarisch antiquarischen Zeitschrift mußte (wie ich schließen muß),
+                           den Krapfen, die Sie mit jeder ἔχιδνα heimsucht,
+                           aufgeopfert werden. Doch nur für dieses Jahr, hoffe ich? –
+                           Daß Sie während Ihrer artritischen Leiden doch der vaterländischen
+                           Muse auf andre Weise huldigten, und wie Sie selbst bemerkten,
+                           mit fruchtbarem Erfolg huldigten, war mir erfreulich zu lesen.
+                           Die „sogenannte“ Minneburg ist allerdings ein krauses buntes
+                           Verworrnes, und in Sprache und Diktion oft ungeschlachtes
+                           unbeholfenes Ding. Dies hat mich oft von der Bearbeitung wieder
+                           zurückgerissen, wenn ich auch Tage lang mit Fleiß derselben
+                           obgelegen war. Aber die Komposition selbst hat dann doch wieder
+                           von einer andern Seite her nach Form und Materie so viel an-
+                           ziehendes, daß eine Bekanntmachung, wenigstens nach größern Mor-
+                           ceaux des Gedichts nicht unverdienstlich wäre; und fast, wenn ich
+                           sagen darf, scheint mir Ihr Urtheil „Klotter im Mönchsdreck, etwas zu
+                           hart.</p>
+                        
+                        <p>
+                           So ganz unthätig für altdeutsche Literatur, wie ich mich neulich
+                           selbst anklagte, war ich den vergangnen Winter doch nicht
+                           Einen Aufsatz von ungefähr 2-3. Bogen in Msc. gab
+                           ich neulich, als ich in Stuttg. war, an das Mbl. ab, weiß
+                           aber nicht, wann der Wechselbalg, da solche Aufsätze v. der Reda-
+                           ktion, die nach dem großen Publikum zum Munde aufwartet,
+                           gern zurückgeschoben werden, produzirt wird. Die meißten
+                           Bemerkungen erstrecken sich hauptsächlich über Behandlung schola-
+                           stischer und dogmatischer Ideen der alten deutschen Dichter,
+                           und ich führe auch aus dem waelschen G. und der Münchenschen
+                           Hands. einiges an. Meine Beschäftigung mit Kirchengeschichte in
+                           den Abenden des vorigen Winters hatte vielleicht Einfluß auf
+                           diese Wahl des Themas. Späterhin nachdem ich mehren Monathe
+                           über diesen Gennossen gesessen, warf ich die h. Patres wieder
+                           hinweg und wandte mich zu einer andern alten Liebhaberei der
+                           orientalischen Litteratur: und diese Laune dauert jetzt noch fort.
+                           Ich studirte einige arabische Dichter und neuerlich den Koran, d. h.
+                           diejenigen Suren die gewöhnlich in den verschiednen Chrestomathien
+                           stehen. Nun soll das Persische wieder vorgenommen werden, damit ich
+                           einen Willen gewinne, den schönen Cod. von Sadi, das mir so
+                           werthe Andenken Ihrer Freundschaft zu lesen. Es ist hier ein junger</p>
+                        
+                        <p>
+                           Mann, Repetent im protest. Stift, der bei de Sacy in Paris
+                           schöne Kentniße in beiden Sprachen sich erworben hat, mit dem
+                           ich zuweilen zusammenkome, und der meinen Stümpereien nachhilft.
+                           Er borgte vorigen Winter den Persischen Cod. von mir, da
+                           er eine in Calecutta gedrukte Ausgabe desselben
+                           Buches sich angeschaft hatte, um sie damit zu vergleichen; und
+                           sagte mir oft, er finde jenen sehr gut und nicht unfrucht-
+                           bar an guten L. Arten.
+                           In Stutgardt traf ich Haug noch als halben Patienten, von einem
+                           Katarrhfieber kaum erstanden, an. Nichts desto weniger dichtete
+                           er, während der Krankheit mancherlei auch geistliche Poësieen, und
+                           kaum genesen fing er seine alte Sitte wieder an, jeden Morgen
+                           3 - 4 poëtische Produkte von sich - abzulösen. Er treibt die
+                           Sache doch etwas zu bunt. Wir waren indeß mehrmals, auch in
+                           Kanstatt, und in s. Hause mit Matthißon, heiter beisammen.
+                           Von Ihnen sprach er mit vieler Theilnahme und grüßt Sie
+                           recht sehr.
+                           + Pfistern sprach ich nicht. Ich werde ihm nun auf seine Anfrage
+                           an mich schreiben. Er war einigermaßen auch in Unruhe für
+                           + aber Prälat Schmidt, der sich angelegentlich nach Ihnen erkundigte.</p>
+                        
+                        <p>
+                           das erledigte Professorat der Geschichte in T. aber man
+                           protegirt von St. aus einen hier schon früher für die Geschichte
+                           aufgestellten D. legens, Haug, der auch nicht übel debütirte
+                           und dieser soll nun einsweilen die vakante Stelle vicario et
+                           extraordinario modo versehen. Zwei Lehrer anzustellen rathen
+                           die Finanzen nicht. Auch wäre Pfister ein Thor, wenn er
+                           seine angenehme Lage ohne sehr bedeutende Entschädigun-
+                           gen mit der zwangvolleren eines Prof. zumal da er,
+                           wie die Schwaben sagen, eben auch kein heuriger Hase
+                           mehr und nah an den 50 ist, verwechseln wollte.
+                           Hat Ihnen der Diakonus Bäumlein geschrieben?
+                           Kennen Sie einen von dem Bibliothekar Majo, jezt
+                           in Rom, in Mailand aufgefundenen und edirten Vale-
+                           rius historia Alexandri? Diese Geschichte soll viel
+                           den fabelhaften Bearbeitungen des Mittelalters gleichen
+                           und ist vielleicht ihre Quelle, wenn nicht ein höherer
+                           gemeinschaflicher, griechischer Ursprung diese ist aus dem
+                           auch der Römling im IV. S. schöpfte.+ Ich will mir
+                           das Buch doch anschaffen, und eine Vergleichung versuchen, mit
+                           den Fragmenten die ich habe.
+                           Haben Sie einen deutschen poetischen Alexander? -
+                           + ein gewisser Aesopus, wie M.
+                           angiebt</p>
+                        
+                        <p>
+                           Nun wäre genug geplaudert! Bleiben Sie gesund!
+                           Schicken Sie den Dämon Artritis zu allen T– ũd lassen
+                           sich nie wieder vo ihm, dem unsaubern Gaste, das Kelch
+                           glas, mir nichts, dir nichts von dem Munde hinwegreißen.
+                           Für solche Impertinenz schon gebührt ihm eine kräftige
+                           Ladung Ermulphischer Flüche u. Exorcismen!
+                           Vor allem aber erhalte Sie der Genius der Ge
+                           sundheit den Musen und Ihren Freunden, von Herzen
+                           der Ihrige
+                           Conz.
+                           +) Julii Valerii res gestæ Alexandri Mac. translatæ
+                           ex Aesopo Græco — edente notisq illustrante
+                           Angelo Majo. 1817. S. XXII. u. 218. 8. herausgegeb.
+                           zugleich mit dem Itinerarium Alex. ad Constant. Aug.
+                           Der Rec. in d. Gött. Zeit. (15. St. 1821) glaubt Aesopus
+                           habe dies Werk in Alexandria im 3tn J. und der Lateiner
+                           das seine im IV. t. J. geschrieben. Aber er giebt es eben als
+                           Meinung. Ich weiß nicht, warum mir dieser Nahme Aesopus
+                           verdächtig ist: doch ich will nicht urtheilen, bis ich selbsten das
+                           Buch eingesehen</p>
+                        
+                        <p>
+                           13. Mai.
+                           Ich mußte oben, weil mir das Papier ausgieng, zu schnell
+                           abbrechen, und da ich ohnehin den Brief gestern nicht mehr
+                           auf die Post bringen konte, so hole ich heute noch
+                           Einiges nach. Die nähere Übereinkunft wegen meines Aus-
+                           fluges in das Thurgau hätte demnach noch an die 2 Mona-
+                           the fast Zeit zu weiterer Bestimung, indeßen könen wir
+                           wohl noch eine und die andre Brieftaube hin und hersen-
+                           den; indessen wird wohl auch noch Vorrede und Einleitung
+                           zum neuesten Bande des Liedersaals fertig, der daher
+                           imer noch ungebunden auf meinem Pulte liegt. Den
+                           ersten Theil meiner Vermischten Schriften habe ich bereits
+                           für Sie zurückgelegt, ebenfals die neue Samlung meiner
+                           vor weniger Zeit in der Stettinschen Buchhandlung zu
+                           Ulm erschienenen Gedichte. Ich behalte beyde noch hier, weil
+                           ich die Hoffnung, beyde Ihnen selbst überbringen zu
+                           könen, noch nicht aufgegeben. – Den biedern trefflichen
+                           v Ittner wieder sprechen zu könen, würde mir ebenfals
+                           sehr angenehm seyn. Empfehlen Sie mich seinem Anden-</p>
+                        
+                        <p>
+                           ken bestens. Uhland wird auf den Herbst bei Cotta wieder
+                           eine neue Vermehrte Ausgabe seiner Gedichte er-
+                           scheinen laßen. So Vergißt er also doch unter seinen
+                           landständischen Geschäfften der Muse, quae tam placido
+                           lumine nascenti risit, nimmermehr. Wahrscheinlich wird
+                           auch ein neues Monogramm seiner literarischen Beschäfftigungen
+                           mit den alten schwäbischen Dichtern bald gedrukt werden.
+                           Wir sprachen Viel von Ihnen, als er hier war. Fahren
+                           Sie fort, durch Wiedererwekung der altdeutschen Sänger
+                           unserer Literatur Ehre zu fördern, und beschwören Sie durch
+                           diese heitern Musenspiele den Gram, der über ihrer
+                           Seele noch immer brütet. Ihr Schmerz ist doch noch ein süs-
+                           ser Schmerz, und doch müssen Sie kämpfen gegen ihn. Aber
+                           es giebt andere, die sich gespensterartig, wie Alpgeister an-
+                           krallen ans Herz und es zu zerfleischen drohn - mit solchen
+                           hatte ich schon zu ringen und sie sind noch nicht ganz
+                           überwunden, und da hat immer mir die Muse treuen Bei-
+                           stand geleistet. - Daß Ihr Herr Sohn bei seiner Durchreise
+                           neulich mich nicht besucht, war nicht recht. Vermuthlich hielt er
+                           sich zu kurz auf. Ich umarme Sie im Geiste, und
+                           rufe Ihnen ein herzliches Vale et ama zu! Conz</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.52,9.055556], label: "Tübingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

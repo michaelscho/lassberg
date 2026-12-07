@@ -1,0 +1,338 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Georg Escher vom Berg (01.01.1819).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, FA Escher vL 140.174</p>
+                        <p><strong>Registernummer (Laßberg): </strong>3</p>
+                        <p><strong>Registernummer (Harris): </strong>305</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1. Jan. 1819.
+                           <br>Verehrtester Herr und Freund!
+                           <br>Vermutlich haben Sie von Ihren Freunden in Zürich
+                           <br>die Geschichtsklitterung von einer affenteuerlichen Reise, die ein Ritter aus dem
+                           Thurgau
+                           <br>nach dem Lande, wo die Zitronen blühen, unternommen u. mit Hilfe u. Beistand ds heiligen
+                           <br>Georg auch glüklich vollendet hat, bei Ihrer Zurükkunft nach der Stadt, in Erfarung
+                           gebracht: dieser
+                           <br>Sprung über den Splügen hinüber u. über den Simplon herüber, hat alle meine literarisch:
+                           Unternehmungen
+                           <br>und besonders meine Correspondenz in eine solche Unordnung gebracht, daß ich alle
+                           meine Freunde und
+                           <br>Gönner, wegen dieser unwillkührlichen Unterbrechung um Verzeihung bitten muß! wie
+                           ange-
+                           <br>nehm fand ich mich dagegen überascht, als ich bei meiner Zurükkunft in Eppishaus,
+                           auf meinem
+                           <br>Schreibtische einen Brief meines hochverehrten Herren von Escher erblikte! u. daß
+                           dieser
+                           <br>Brief mir nicht nur die Hofnung; sondern in Ihrem Versprechen auch die Versicherung
+                           giebt,
+                           <br>Sie künftigen Frühling mit Ihrer liebenswürdigen Familie in meiner Klause zu sehen,
+                           <br>hat mich mit einer noch höheren Freude erfüllt: Freund Ittner darf aber von der ganzen
+                           Sache
+                           <br>nichts wißen, bester Herr! laßen Sie uns diesem lieben, vortreflichen Manne eine
+                           <br>Überraschung bereiten, die seinem Herzen gewiß einen hohen Genuß geben wird! wenn
+                           Sie
+                           <br>einmal in Eppishaus angekommen sind; so schike ich ihm meine Cornipedes und sein Er-
+                           <br>staunen über die unerwartete Gesellschaft, soll nur von der Freude über d. plözliche
+                           Wiedersehen
+                           <br>so lieber alter Freunde aufgewogen werden. Schon ein Par mal seit seiner Zurükkunft
+                           habe ich
+                           <br>den lieben Mann besucht u. obschon er hie u. da über Unpäßlichkeiten klagt, im Ganzen
+                           doch wol-
+                           <br>aussehend gefunden.</p>
+                        
+                        <p>
+                           <br>Was die Herausgabe meines Nibelungen Codex in einem Facsimile betrift; so habe ich
+                           <br>deshalb einige Zeilen hier beigelegt, welche Dero Herr Sohn, dem ich mich auf ds freundlichste
+                           <br>empfehle, die Güte haben will an Hr. Akkermann nach London zu senden.
+                           <br>Die in unserm Großherzogtume vorgegangenen Veränderungen, werden denn,
+                           <br>wie es zu gehen pflegt, mehrere andere nach sich ziehen; die Hauptfrage dabei bleibt
+                           <br>immer: wirds beßer werden - wirds schlimmer? - ds lezte wäre doch kaum zu vermuten;
+                           <br>und so wollen wir denn mit Geduld abwarten, was uns die unsterblichen Götter dismaal
+                           <br>für ein Los aus der Verhängnißvollen Urne werden fallen laßen!
+                           <br>Dem politischen wie dem religiösen Fanatismuß fremde, sehe ich mit bedauren
+                           <br>zwar, doch ohne alle Besorgniß für die Zukunft, die fruchtlosen bemühungen einiger
+                           Menschen
+                           <br>ds Reich der Finsterniß wieder bei uns einzufüren! Wißenschaft u. Verstand sind in
+                           der Welt
+                           <br>mehr als in irgend einem Zeitalter ausgebreitet u. die Freiheit ds Geistes kann zwar
+                           hie u. da
+                           <br>auf eine Zeit lang niedergehalten, aber nimmer unterdrükt u. zernichtet werden; die
+                           Epoche der
+                           <br>Orden u. ähnlicher Institute ist vorüber u. kann nicht wieder herſchend werden, so
+                           wenig als Napoleon
+                           <br>der wenn er heute v. seinem Felsen aufs Festland käme keine Staatsumwälzung mehr hervor-
+                           <br>bringen würde. Der Schweiz /: der katholischen nämlich :/ tut ein vernünftiger Bischof
+                           und ein tüchtiges
+                           <br>Priester Seminarium noth; ist dieses einmal gegründet; so kommt ds Übrige vonselbst
+                           u.
+                           <br>die Jesuiten werden unter den Teutschen schwerlich viele Candidaten finden.</p>
+                        
+                        <p>
+                           <br>Ich habe in bezug auf d. Menge einen sehr schlechten, in der Güte aber einen vortreflichen
+                           <br>Herbst gemacht. Voriges Jar ließ ich wol den dritten Teil meiner Reben einlegen und
+                           <br>bekam daher heuer wenig Wein. Obst ist ganz mißratend; denn man pflanzt bei uns
+                           <br>meist nur bierenbäume. Das Getreide gab im Schnitte wenig, im Dreschen aber u. in
+                           der
+                           <br>Mühle sehr gut aus; der Ertrag der Thurgauer Güter ist dies Jar sehr mittelmäßig;
+                           <br>aber ich bin zufrieden u. hoffe auf bessere Zeiten; ich habe nun einen GutsVerwalter
+                           <br>aus dem Aargau angenommen u. erwarte, daß meine Landwirtshaft nun erst in d.
+                           <br>rechten Umtrieb kommen wird. Wissen Sie mir keinen Gärtner?
+                           <br>In dem druke meiner Sammelung altteutscher Gedichte, ist durch die ausflucht nach
+                           Italien
+                           <br>und die ds neue Jar begleitenden Geschäfte, ein Stillstand entstanden; nun hoffe ich
+                           soll es
+                           <br>desto rascher Vorwärts gehen. Ich habe seit deme einige sehr intereßante
+                           <br>Handschriften u. darunter eine noch ganz unbekannte aufgefunden. Wenn ich einige
+                           <br>tüchtige Mitarbeiter hätte; so koennte Nordteutschland bald erfaren, dß wir Alemannen
+                           <br>noch einen Schaz für die Literatur unserer blüthezeit der teutschen Dichtkunst besizen,
+                           <br>aber so stehe ich alleine u. erlebe vielleicht nicht, daß nur mein eigener Vorrat
+                           gedrukt
+                           <br>wird. Aus der ambrosianischen bibliotheke z. Mailand haben wir demnächst die ältesten
+                           Urkunden
+                           <br>der teutschen Sprache zu erwarten; ich sahe daselbst durch die Güte ds Angelo May
+                           die
+                           <br>Handschriften u. bedaure nur dß ihre Herausgabe nicht einem teutschen Gelerten z.
+                           Teil wurde.</p>
+                        
+                        <p>
+                           <br>Und nun nemmen Sie hochverehrter Freund! und alle die Ihrigen von mir die
+                           <br>herzlichsten Wünsche zum neuen Jare an und erhalten Sie mir ferner ds
+                           <br>freundschaftliche Wolwollen; deßen Bewußtsein mich bis an ds Ende meiner Tage
+                           <br>erfreuen wird. Ich schreibe Ihnen Dieses auf der alten Burg Heiligenberg,
+                           <br>von wo ich nächste Woche in mein Winterquartier nach Eppishausen abzugehen
+                           <br>gedenke u. wenn wir noch Schlittbahn bekommen sollten, Ihnen einmal in dem
+                           <br>alten Turegum aufzuwarten gedenke. Empfelen Sie mich nebst den Ihrigen
+                           <br>auch meinem lieben H. I. M. Usterij, H. Prof. Horner, H. Heß im bekenhof,
+                           <br>H. Dr. Ebel. Damit Gott befolen von
+                           <br>Ihrem
+                           <br>ergebensten
+                           <br>Heiligenberg am 1n Jäner 1819.
+                           <br>Joseph von Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1. Jan. 1819.
+                           Verehrtester Herr und Freund!
+                           Vermutlich haben Sie von Ihren Freunden in Zürich
+                           die Geschichtsklitterung von einer affenteuerlichen Reise, die ein Ritter aus dem
+                           Thurgau
+                           nach dem Lande, wo die Zitronen blühen, unternommen u. mit Hilfe u. Beistand ds heiligen
+                           Georg auch glüklich vollendet hat, bei Ihrer Zurükkunft nach der Stadt, in Erfarung
+                           gebracht: dieser
+                           Sprung über den Splügen hinüber u. über den Simplon herüber, hat alle meine literarisch:
+                           Unternehmungen
+                           und besonders meine Correspondenz in eine solche Unordnung gebracht, daß ich alle
+                           meine Freunde und
+                           Gönner, wegen dieser unwillkührlichen Unterbrechung um Verzeihung bitten muß! wie
+                           ange-
+                           nehm fand ich mich dagegen überascht, als ich bei meiner Zurükkunft in Eppishaus,
+                           auf meinem
+                           Schreibtische einen Brief meines hochverehrten Herren von Escher erblikte! u. daß
+                           dieser
+                           Brief mir nicht nur die Hofnung; sondern in Ihrem Versprechen auch die Versicherung
+                           giebt,
+                           Sie künftigen Frühling mit Ihrer liebenswürdigen Familie in meiner Klause zu sehen,
+                           hat mich mit einer noch höheren Freude erfüllt: Freund Ittner darf aber von der ganzen
+                           Sache
+                           nichts wißen, bester Herr! laßen Sie uns diesem lieben, vortreflichen Manne eine
+                           Überraschung bereiten, die seinem Herzen gewiß einen hohen Genuß geben wird! wenn
+                           Sie
+                           einmal in Eppishaus angekommen sind; so schike ich ihm meine Cornipedes und sein Er-
+                           staunen über die unerwartete Gesellschaft, soll nur von der Freude über d. plözliche
+                           Wiedersehen
+                           so lieber alter Freunde aufgewogen werden. Schon ein Par mal seit seiner Zurükkunft
+                           habe ich
+                           den lieben Mann besucht u. obschon er hie u. da über Unpäßlichkeiten klagt, im Ganzen
+                           doch wol-
+                           aussehend gefunden.</p>
+                        
+                        <p>
+                           Was die Herausgabe meines Nibelungen Codex in einem Facsimile betrift; so habe ich
+                           deshalb einige Zeilen hier beigelegt, welche Dero Herr Sohn, dem ich mich auf ds freundlichste
+                           empfehle, die Güte haben will an Hr. Akkermann nach London zu senden.
+                           Die in unserm Großherzogtume vorgegangenen Veränderungen, werden denn,
+                           wie es zu gehen pflegt, mehrere andere nach sich ziehen; die Hauptfrage dabei bleibt
+                           immer: wirds beßer werden - wirds schlimmer? - ds lezte wäre doch kaum zu vermuten;
+                           und so wollen wir denn mit Geduld abwarten, was uns die unsterblichen Götter dismaal
+                           für ein Los aus der Verhängnißvollen Urne werden fallen laßen!
+                           Dem politischen wie dem religiösen Fanatismuß fremde, sehe ich mit bedauren
+                           zwar, doch ohne alle Besorgniß für die Zukunft, die fruchtlosen bemühungen einiger
+                           Menschen
+                           ds Reich der Finsterniß wieder bei uns einzufüren! Wißenschaft u. Verstand sind in
+                           der Welt
+                           mehr als in irgend einem Zeitalter ausgebreitet u. die Freiheit ds Geistes kann zwar
+                           hie u. da
+                           auf eine Zeit lang niedergehalten, aber nimmer unterdrükt u. zernichtet werden; die
+                           Epoche der
+                           Orden u. ähnlicher Institute ist vorüber u. kann nicht wieder herſchend werden, so
+                           wenig als Napoleon
+                           der wenn er heute v. seinem Felsen aufs Festland käme keine Staatsumwälzung mehr hervor-
+                           bringen würde. Der Schweiz /: der katholischen nämlich :/ tut ein vernünftiger Bischof
+                           und ein tüchtiges
+                           Priester Seminarium noth; ist dieses einmal gegründet; so kommt ds Übrige vonselbst
+                           u.
+                           die Jesuiten werden unter den Teutschen schwerlich viele Candidaten finden.</p>
+                        
+                        <p>
+                           Ich habe in bezug auf d. Menge einen sehr schlechten, in der Güte aber einen vortreflichen
+                           Herbst gemacht. Voriges Jar ließ ich wol den dritten Teil meiner Reben einlegen und
+                           bekam daher heuer wenig Wein. Obst ist ganz mißratend; denn man pflanzt bei uns
+                           meist nur bierenbäume. Das Getreide gab im Schnitte wenig, im Dreschen aber u. in
+                           der
+                           Mühle sehr gut aus; der Ertrag der Thurgauer Güter ist dies Jar sehr mittelmäßig;
+                           aber ich bin zufrieden u. hoffe auf bessere Zeiten; ich habe nun einen GutsVerwalter
+                           aus dem Aargau angenommen u. erwarte, daß meine Landwirtshaft nun erst in d.
+                           rechten Umtrieb kommen wird. Wissen Sie mir keinen Gärtner?
+                           In dem druke meiner Sammelung altteutscher Gedichte, ist durch die ausflucht nach
+                           Italien
+                           und die ds neue Jar begleitenden Geschäfte, ein Stillstand entstanden; nun hoffe ich
+                           soll es
+                           desto rascher Vorwärts gehen. Ich habe seit deme einige sehr intereßante
+                           Handschriften u. darunter eine noch ganz unbekannte aufgefunden. Wenn ich einige
+                           tüchtige Mitarbeiter hätte; so koennte Nordteutschland bald erfaren, dß wir Alemannen
+                           noch einen Schaz für die Literatur unserer blüthezeit der teutschen Dichtkunst besizen,
+                           aber so stehe ich alleine u. erlebe vielleicht nicht, daß nur mein eigener Vorrat
+                           gedrukt
+                           wird. Aus der ambrosianischen bibliotheke z. Mailand haben wir demnächst die ältesten
+                           Urkunden
+                           der teutschen Sprache zu erwarten; ich sahe daselbst durch die Güte ds Angelo May
+                           die
+                           Handschriften u. bedaure nur dß ihre Herausgabe nicht einem teutschen Gelerten z.
+                           Teil wurde.</p>
+                        
+                        <p>
+                           Und nun nemmen Sie hochverehrter Freund! und alle die Ihrigen von mir die
+                           herzlichsten Wünsche zum neuen Jare an und erhalten Sie mir ferner ds
+                           freundschaftliche Wolwollen; deßen Bewußtsein mich bis an ds Ende meiner Tage
+                           erfreuen wird. Ich schreibe Ihnen Dieses auf der alten Burg Heiligenberg,
+                           von wo ich nächste Woche in mein Winterquartier nach Eppishausen abzugehen
+                           gedenke u. wenn wir noch Schlittbahn bekommen sollten, Ihnen einmal in dem
+                           alten Turegum aufzuwarten gedenke. Empfelen Sie mich nebst den Ihrigen
+                           auch meinem lieben H. I. M. Usterij, H. Prof. Horner, H. Heß im bekenhof,
+                           H. Dr. Ebel. Damit Gott befolen von
+                           Ihrem
+                           ergebensten
+                           Heiligenberg am 1n Jäner 1819.
+                           Joseph von Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

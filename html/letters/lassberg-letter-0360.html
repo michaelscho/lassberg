@@ -1,0 +1,547 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (13.07.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>243</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.baarverein.de/jahrgang-1960-band-25/">Alfred Hall, Hirt und Laßberg. In: Schriften des Vereins für Geschichte und Naturgeschichte
+                              der Baar und der angrenzenden Landesteile in Donaueschingen 25 (1960), S. 39-59, S.
+                              45-49/t</a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0360">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0360</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Euer Durchlaucht!
+                           <br>Wolfach den 13 July 1817. Morgens 6 Uhr.
+                           <br>So eben bin ich hier angekommen un habe E. D. Schreiben vom. 7. dieses durch Alxierhalten.
+                           <br>Boten
+                           <br>Nachdem ich dienstag bis um 5 Morgens vergeblich auf d. Rükkehr d. Fuß gewartet hatte,
+                           <br>fuhr ich mit H. Hirt ab. D zerstörte Neustadt gab einen traurig Anblik und stimmte
+                           meine
+                           <br>schon zur Wehmuth sich neigende Seele nur noch tiefer herab. Am anfange der Steig
+                           trafen wir auf
+                           <br>die beiden jungen Guelphen, deren Vater bei Waterloo fiel in Freiburg trafen wir erst
+                           gegen
+                           <br>Abend ein – Hug hatte eine große Freude, Carl Bader war schon ins bad gereiset. Unser
+                           erstergang war nach
+                           <br>dem Münster; als wir in die Vorhalle dselben traten, begegneten uns 3 Herren d. herauskamen
+                           <br>u. Hirt als Bekannte grüßten u. siehe da, es waren H. v. dr Hagen der Herausgeber
+                           der Nibelung,
+                           <br>H. v. Raumer, deßen briefe auf einer Reise durch böhmen, Österreich u. karnthen nach
+                           Venedig E. D. wol
+                           <br>mit Vergnügen gelesen haben, beide Professoren in Breßlau u. ein H. v. Lattorf aus
+                           Sachsen,
+                           <br>d. aus Italien kamen u. in Rom mit hirt oft zu samengewesen waren. Den folgend Tag
+                           gieng
+                           <br>wir noch ein mal in d. Münster, worinn wir den ganzen Vormittag zu brachten u. Nachmittags
+                           einen
+                           <br>Gang um d. Stadt machten. Abends waren wir alle zu Hug geladen, wo bis mitternacht
+                           geblieben wurde.
+                           <br>donnerstag Morgens um 4 Uhr fuhren wir ab nach Basel, hielten uns unterweges 3 Stund
+                           in</p>
+                        
+                        <p>
+                           <br>Badenweiler auf, wo Pfarrer Gmelin sich sogleich nach F. D. erkundigte und mich sehr
+                           bath ihn
+                           <br>F. D. für welche er eine große Verehrung hat, zu nennen. Abends 6 Uhr kamen wir beim
+                           <br>schoensten Wetter, durch d. schoensten Gegenden, in eine ihrer Lage nach sehr schoene
+                           Stadt. Die Hize
+                           <br>hatte mich so herabgebracht dß ich nicht mehr im Stande war zu Wocher zu gehen u.
+                           ihm ein Billet schrieb.
+                           <br>Er kam sogleich u. der Plan alle Merkwürdigkeiten Basels z. sehen wurd für d. folgend
+                           Tag
+                           <br>entworfen, dann ein Spaziergang gemacht u 2 Bekannte welche Hirt vor langem in Rom
+                           <br>hatte, die Künstler Birmann u. Huber aufgesucht u. gefund. Den folgend Tag besahen
+                           wir einen
+                           <br>Theil der Gemälde Sammelung Basels vor u. Nachmittag, ja ein alter H Dienast ließ
+                           uns noch
+                           <br>späth abends zu sich bitten u. wir besahen noch bei Kerzenschein seine für altteutsche
+                           Kunst höchst wichtige
+                           <br>Sammelung. So dann wurde bei H Huber Medailleur in Gesellschaft einiger Künstler soupirt
+                           – nach Mitter-
+                           <br>nacht gieng wir vergnügt wie Titus einen Tag gut zugebracht zu haben z. Bette u. fuhren
+                           d
+                           <br>folgend Morgen um 4 Uhr nach Freiburg zuruk, wo wir zu Mittag aßen. Hirt blieb den
+                           Tag noch dort –
+                           <br>ich aber fuhr noch bis Hausach, wo ich bei Üchtriz übernachtete u. diesen Morgen die
+                           Frau Alexandrine
+                           <br>seit 5 Tagen als Mutter eines schoenen starken Buben fand, der die dummen Namen Julius
+                           Ferdinand
+                           <br>bekam; ich taufte ihn sogleich um, u. nun heißt er Volker. /: Volcardus :/</p>
+                        
+                        <p>
+                           <br>Ich muß E. D. beichten, daß mein altes Herz in Basel nicht nur in gefar war, sondern
+                           wirklich
+                           <br>total mit mir durchgieng, ich wurde nämlich, wie man hier zu lande spricht, sterblich
+                           /: sollte eigentlich
+                           <br>heißen: unsterblich, diesmal wars aber bei mir wirklich sterblich :/ in eine schöne
+                           Königin verliebt, die ich bei
+                           <br>meinem Freunde Wocher antraf. Sie sehen meine gdste Fürstin! daß ich mir nichts geringes
+                           gewält
+                           <br>habe! u. noch dazu in der blüthe der Jare – 27 Jare alt, mit allem Liebreiz der Jugend
+                           mit aller
+                           <br>Hoheit der edelsten Weiblichkeit ausgeschmükt, u. stellen Sie sich vor, ich hätte
+                           sie im buchstäblichen
+                           <br>Sinne ds Wortes haben können: aber ich sollte Geld haben – geld – ich hatte kein geld
+                           u. so nahm ich
+                           <br>nach einer Stunde harten kampfes, mein Herz wieder zu rük - Hirt, der mit dem Beutel
+                           ds Königs
+                           <br>v. Preußen solche Geschäfte zu machen weiß – war nicht weniger verliebt als der arme
+                           Lassaf,
+                           <br>und ich glaube dß es ihm gelingen wird die holde Königin in ds Land der brennen zu
+                           entfüren.
+                           <br>Wollen E. D. den Namen der angebeteten Dame wißen; so sage ich Ihnen ohne Scheu:
+                           <br>Sie heißt Anna von Bowlen u. ist die Tochter eines armen Malers aus Basel
+                           <br>Namens Hans Holbein, aber in der Fülle seiner Manns kraft gezeugt.
+                           <br>auf einem Himmelblauen Grunde schwebt ein halb ätherisches halb irdisches Wesen, mit
+                           aller
+                           <br>Schönheit, welche die Götter sterblichen Menschen, in der huldvollesten Stunde z.
+                           spenden vermögen</p>
+                        
+                        <p>
+                           <br>im vollesten Maße ausgerüstet. auf dem Kopf ein mit Edelsteinen geziertes Hütch v.
+                           schwarz
+                           <br>Sammt – mit einem Kleide v. Goldstoff – vom zierlichsten Schnitte angetan. alles in
+                           königlicher
+                           <br>Pracht, aber daraus glänzt eine solche Fülle edelster Natur u. Gesundheit hervor,
+                           dß man
+                           <br>die Königin so gleich vergißt u. nichts mehr als den höchsten Liebreizt ds schoensten
+                           Weibes erblikt.
+                           <br>Groß ist meine holde Dame nicht, ungefär 4 mal die Größe dieses blattes – aber wenn
+                           Hans
+                           <br>Holbein nichts gemalt hätte, als dies einzige bild; so wär sein Ruhm als einer der
+                           Ersten
+                           <br>unter den die je den Pinsel geführt haben, volkgenug gegründet. Ich war so toll verliebt
+                           <br>in dies bild, ds ich G. D. mitzubring wünschte, dß ich mich auf einen Preiß von 100
+                           Ducaten
+                           <br>eingelaßen hätte, aber Wocher versicherte mich, dß er ds 4 fache dafür bekommen müße
+                           und
+                           <br>somit trat ich vor einem glüklicheren Bewerber zurük u. wandte meiner holden Königin
+                           etwas
+                           <br>traurig den Rüken. In Basel sin viele u. große Kunstschäze d. eine eigne Reise dahin
+                           <br>verdienen, wir sahen nicht ein mal d. Hälfte derselben u. Hirt wäre gern noch 8 tage
+                           geblieben,
+                           <br>wenn ich nicht gebieterisch den anker gelichtet u. die Segel alle beigesezt hätte,
+                           um aus diesem
+                           <br>Eurippus der Kunst heraus zu kommen. Wir sahen zu viel über ein mal u. ich bekam
+                           <br>beinahe eine Indigestion davon, obschon übrigens meine andere Gesundheit sich hiebei</p>
+                        
+                        <p>
+                           <br>bisher treflich hielt u. ich die Hize abgerechnet von der ungewohnten vielen Bewegung
+                           <br>nicht die geringste Unbehaglichkeit empfand. Der gute Humor hat sich auch treflich
+                           wieder eingefunden
+                           <br>nachdem ich mich vollkommen beredet hatte daß I. D. unmöglich etwas fehlen konnte
+                           u.
+                           <br>ds Ausbleiben ds Botens blos einem ihn betrefenden Zufalle z. zuschreiben seie.
+                           <br>Wie ich die pestilenzische Don: Luft aus meiner Lunge heraus gepumpt u. die reinere
+                           <br>leichtere ds Schwarzwaldes eingeathmet hatte, fand sich mein alter Mut u. mein ange-
+                           <br>borner Frohsinn wieder ein, u. ich fühlte mich auf ein mal wenigstens um 10 Jare jünger.
+                           <br>Ich fühlte mich nicht mehr v. meiner huldvollen Fürstin getrennt; denn ich konnte
+                           <br>alle Gegenstände auf Sie beziehen - überall war sie mir gegenwärtig ud aus jedem
+                           <br>Berg, Wald, Felsen, See, Bach u. Wiese tratt Sie mir mit dem nur Ihr allein
+                           <br>u. d. guten Göttern verliehenen Lächeln entgegen, auf jeder Fahrt auf jedem Spazier-
+                           <br>gange, in jedes Gemach u. zu jedem Male begleitet Sie mich u. Ich kann mich mit ihr
+                           unter-
+                           <br>halten denn ich sehe Sie u. Sie hört mich. Dank sei den unsterblich. Göttern, die
+                           so
+                           <br>reiche Empfindungen in meine Brust gelegt haben! -</p>
+                        
+                        <p>
+                           <br>Hirt ist ein seltener Mensch! eben so rein, vest u. gediegen in seinem Geiste.
+                           <br>als in seinem Körper, deßen Anblik einen in die besten Zeiten Teutschlands versezt.
+                           <br>Es schien als wenn er Geschmack an mir gefunden hätte, ich unendlich viel an ihm –
+                           es war
+                           <br>hohe Zeit, dß wir uns trennten; sonst hätte mein kindisches altes Herz sich wieder
+                           ein-
+                           <br>mal mit allen seinen ungestümen Forderungen /: die v. keinem Manne noch erfüllt
+                           <br>wurden :/ sich wieder einmal angehängt – sich d. tiefen Schmerz ds Losreißens für.
+                           <br>d. Zukunft bereitet. Nur die Weiber koennen lieben, und ich! – Indeßen
+                           <br>denke ich dß ds Andenken an diese Stunden bei ihm wie bei mir fortleben werden –
+                           <br>mit ihnen ds Andenken an einander.
+                           <br>Gestern Abend fuhr ich v. Freiburg durch ein wunder schones Tal, ds Wald-
+                           <br>kircher Tal hieher, über einen hohen Berg der eine ganz eigene Aussicht in die Gebirgs
+                           Kette
+                           <br>ds Schwarzwaldes gewährt; es ist ein großer Genuß bei schoner Witterung auf einem
+                           <br>ganz offenen Fuhrwerke durch die Berge u. Täler zu faren – ds Herz erhebt sich, die
+                           Brust
+                           <br>erweitert sich woltätig u. mancher schone u. große Gedanke steigt aus dem
+                           <br>Göttlichen Teile unseres Wesens auf. Hier ist alle mannen Land sagte ich mehr als</p>
+                        
+                        <p>
+                           <br>einmal stille zu mir – hier schlummert noch mancher Funke edeler Vaterlands
+                           <br>liebe, in Herzen, die nur unter Zwillch kitteln schlagen – man weke ihn und er
+                           <br>wird zur Flamme aufschlagen – durch alle Berge leuchten wie der bliz des Himmels –
+                           <br>er wird sich in die Ebnen Teutschlands ausbreiten u. die Tyrannen werden zittern
+                           <br>u. mit ihren Mietlingen fliehen! – Wann wird ds sein! wann meine gebeine
+                           <br>schon der Rasen dekt! aber gleich viel – wenn Teutschland nur einmal frei wird –
+                           <br>liege ich auch längst in dem engen Hause – meine Seele wird drüber auf-
+                           <br>jauchzen et exultabunt ossa mea!
+                           <br>So wie briefe v. Dons: sagen ist der Fürst noch nicht zurük – ich werde morg noch
+                           hier bleiben
+                           <br>und dann an die Quellen ds Isters zurükgehen – nicht um den heiligen Oehlzweig da
+                           <br>zu brechn – sondern um auf zu paken und nach der alten Burg zurükzu kehren,
+                           <br>wo eines jener Wesen thronet, wie die Unsterblichen von Zeit zu Zeit auf
+                           <br>die Erde zu senden pflegen, damit hienieden der Glaube an den gottlichen Ursprung
+                           <br>der Menschen nicht verloren gehe.</p>
+                        
+                        <p>
+                           <br>Ich kan̄ nicht recht wol begreifen warum E. D. mir ds geld für d. Leinwand u
+                           <br>den Percāle nach Donauesch: schikte da es weit kürzer gewesen wäre, ersteres durch
+                           die
+                           <br>Uhldinger Schifleute nach Rorschach u. lezteres durch die Constanzer bote
+                           <br>an ihre behörde zu übermachen. Künftigen donerstag gehe ich noch nach Im̄endingen
+                           <br>zu Reischachen u. dan̄ freitags in aller frühe nach Mülafingen wo ich versprochen
+                           hatte
+                           <br>zu übernachten Samstags frühe bin ich dan̄ da, wo ich eigentlich hin gehöre u. von
+                           <br>wo mich keine Macht der Erde mehr wegbringen soll – also noch in diesem Monate
+                           <br>hoffe ich ds Tal zu sehen – ds Tal u. seine lieben Bewohner. Es ist Zeit zu schließen
+                           <br>sonst sagt Alex: ich seie nur hergekom̄en, um zu schreiben. Alles in diesem Hause
+                           ist
+                           <br>zu Ihren Füßen gdgste Fürstin! Alex: wird E. D. selbst schreiben und die heim-
+                           <br>liche anklage beim F: in ihrer ganzen Nichtigkeit herstellen.
+                           <br>Richten Sie nur durchl Fürstin die Brediulle, ich habe auf meinen großen Reisen
+                           <br>nie gespielt; aber ich hoffe zu zeigen dß ich es nicht verlernt habe, u sollte
+                           <br>es im anfange etwas ungeschikt gehen: so hoffe ich von der Güte meiner Meisterin
+                           <br>daß Sie mir mit gutem Rathe an die Hand gehen wird.
+                           <br>[unlesbar]</p>
+                        
+                        <p>
+                           <br>N: S: Hr v. der Hagen, wird vieleicht nach Heiligenberg kommen, um meine Hand-
+                           <br>schrift ds Nibelungn Liedes zu sehen, ich gab ihm ein Schreiben an E: D:
+                           <br>worin ich Sie bath es ihm zu zeigen, diesem will ich nun hier noch den
+                           <br>Wunsch beisezen, daß die Handschrift nicht in den Gasthof u. überhaupt nicht
+                           <br>außer dem Schloße gegeben werde. Man könnte Sie unter beisein ds
+                           <br>Hofcaplanes H. v. Hagen durch gehen laßen. Ich habe gute gründe hiezu die ich E. D.
+                           <br>nur mündlich sagen kann.
+                           <br>In Basel sah ich einen Opal v. dieser größe:</p>
+                        
+                        <p>
+                           <br>[unlesbar]</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Euer Durchlaucht!
+                           Wolfach den 13 July 1817. Morgens 6 Uhr.
+                           So eben bin ich hier angekommen un habe E. D. Schreiben vom. 7. dieses durch Alxierhalten.
+                           Boten
+                           Nachdem ich dienstag bis um 5 Morgens vergeblich auf d. Rükkehr d. Fuß gewartet hatte,
+                           fuhr ich mit H. Hirt ab. D zerstörte Neustadt gab einen traurig Anblik und stimmte
+                           meine
+                           schon zur Wehmuth sich neigende Seele nur noch tiefer herab. Am anfange der Steig
+                           trafen wir auf
+                           die beiden jungen Guelphen, deren Vater bei Waterloo fiel in Freiburg trafen wir erst
+                           gegen
+                           Abend ein – Hug hatte eine große Freude, Carl Bader war schon ins bad gereiset. Unser
+                           erstergang war nach
+                           dem Münster; als wir in die Vorhalle dselben traten, begegneten uns 3 Herren d. herauskamen
+                           u. Hirt als Bekannte grüßten u. siehe da, es waren H. v. dr Hagen der Herausgeber
+                           der Nibelung,
+                           H. v. Raumer, deßen briefe auf einer Reise durch böhmen, Österreich u. karnthen nach
+                           Venedig E. D. wol
+                           mit Vergnügen gelesen haben, beide Professoren in Breßlau u. ein H. v. Lattorf aus
+                           Sachsen,
+                           d. aus Italien kamen u. in Rom mit hirt oft zu samengewesen waren. Den folgend Tag
+                           gieng
+                           wir noch ein mal in d. Münster, worinn wir den ganzen Vormittag zu brachten u. Nachmittags
+                           einen
+                           Gang um d. Stadt machten. Abends waren wir alle zu Hug geladen, wo bis mitternacht
+                           geblieben wurde.
+                           donnerstag Morgens um 4 Uhr fuhren wir ab nach Basel, hielten uns unterweges 3 Stund
+                           in</p>
+                        
+                        <p>
+                           Badenweiler auf, wo Pfarrer Gmelin sich sogleich nach F. D. erkundigte und mich sehr
+                           bath ihn
+                           F. D. für welche er eine große Verehrung hat, zu nennen. Abends 6 Uhr kamen wir beim
+                           schoensten Wetter, durch d. schoensten Gegenden, in eine ihrer Lage nach sehr schoene
+                           Stadt. Die Hize
+                           hatte mich so herabgebracht dß ich nicht mehr im Stande war zu Wocher zu gehen u.
+                           ihm ein Billet schrieb.
+                           Er kam sogleich u. der Plan alle Merkwürdigkeiten Basels z. sehen wurd für d. folgend
+                           Tag
+                           entworfen, dann ein Spaziergang gemacht u 2 Bekannte welche Hirt vor langem in Rom
+                           hatte, die Künstler Birmann u. Huber aufgesucht u. gefund. Den folgend Tag besahen
+                           wir einen
+                           Theil der Gemälde Sammelung Basels vor u. Nachmittag, ja ein alter H Dienast ließ
+                           uns noch
+                           späth abends zu sich bitten u. wir besahen noch bei Kerzenschein seine für altteutsche
+                           Kunst höchst wichtige
+                           Sammelung. So dann wurde bei H Huber Medailleur in Gesellschaft einiger Künstler soupirt
+                           – nach Mitter-
+                           nacht gieng wir vergnügt wie Titus einen Tag gut zugebracht zu haben z. Bette u. fuhren
+                           d
+                           folgend Morgen um 4 Uhr nach Freiburg zuruk, wo wir zu Mittag aßen. Hirt blieb den
+                           Tag noch dort –
+                           ich aber fuhr noch bis Hausach, wo ich bei Üchtriz übernachtete u. diesen Morgen die
+                           Frau Alexandrine
+                           seit 5 Tagen als Mutter eines schoenen starken Buben fand, der die dummen Namen Julius
+                           Ferdinand
+                           bekam; ich taufte ihn sogleich um, u. nun heißt er Volker. /: Volcardus :/</p>
+                        
+                        <p>
+                           Ich muß E. D. beichten, daß mein altes Herz in Basel nicht nur in gefar war, sondern
+                           wirklich
+                           total mit mir durchgieng, ich wurde nämlich, wie man hier zu lande spricht, sterblich
+                           /: sollte eigentlich
+                           heißen: unsterblich, diesmal wars aber bei mir wirklich sterblich :/ in eine schöne
+                           Königin verliebt, die ich bei
+                           meinem Freunde Wocher antraf. Sie sehen meine gdste Fürstin! daß ich mir nichts geringes
+                           gewält
+                           habe! u. noch dazu in der blüthe der Jare – 27 Jare alt, mit allem Liebreiz der Jugend
+                           mit aller
+                           Hoheit der edelsten Weiblichkeit ausgeschmükt, u. stellen Sie sich vor, ich hätte
+                           sie im buchstäblichen
+                           Sinne ds Wortes haben können: aber ich sollte Geld haben – geld – ich hatte kein geld
+                           u. so nahm ich
+                           nach einer Stunde harten kampfes, mein Herz wieder zu rük - Hirt, der mit dem Beutel
+                           ds Königs
+                           v. Preußen solche Geschäfte zu machen weiß – war nicht weniger verliebt als der arme
+                           Lassaf,
+                           und ich glaube dß es ihm gelingen wird die holde Königin in ds Land der brennen zu
+                           entfüren.
+                           Wollen E. D. den Namen der angebeteten Dame wißen; so sage ich Ihnen ohne Scheu:
+                           Sie heißt Anna von Bowlen u. ist die Tochter eines armen Malers aus Basel
+                           Namens Hans Holbein, aber in der Fülle seiner Manns kraft gezeugt.
+                           auf einem Himmelblauen Grunde schwebt ein halb ätherisches halb irdisches Wesen, mit
+                           aller
+                           Schönheit, welche die Götter sterblichen Menschen, in der huldvollesten Stunde z.
+                           spenden vermögen</p>
+                        
+                        <p>
+                           im vollesten Maße ausgerüstet. auf dem Kopf ein mit Edelsteinen geziertes Hütch v.
+                           schwarz
+                           Sammt – mit einem Kleide v. Goldstoff – vom zierlichsten Schnitte angetan. alles in
+                           königlicher
+                           Pracht, aber daraus glänzt eine solche Fülle edelster Natur u. Gesundheit hervor,
+                           dß man
+                           die Königin so gleich vergißt u. nichts mehr als den höchsten Liebreizt ds schoensten
+                           Weibes erblikt.
+                           Groß ist meine holde Dame nicht, ungefär 4 mal die Größe dieses blattes – aber wenn
+                           Hans
+                           Holbein nichts gemalt hätte, als dies einzige bild; so wär sein Ruhm als einer der
+                           Ersten
+                           unter den die je den Pinsel geführt haben, volkgenug gegründet. Ich war so toll verliebt
+                           in dies bild, ds ich G. D. mitzubring wünschte, dß ich mich auf einen Preiß von 100
+                           Ducaten
+                           eingelaßen hätte, aber Wocher versicherte mich, dß er ds 4 fache dafür bekommen müße
+                           und
+                           somit trat ich vor einem glüklicheren Bewerber zurük u. wandte meiner holden Königin
+                           etwas
+                           traurig den Rüken. In Basel sin viele u. große Kunstschäze d. eine eigne Reise dahin
+                           verdienen, wir sahen nicht ein mal d. Hälfte derselben u. Hirt wäre gern noch 8 tage
+                           geblieben,
+                           wenn ich nicht gebieterisch den anker gelichtet u. die Segel alle beigesezt hätte,
+                           um aus diesem
+                           Eurippus der Kunst heraus zu kommen. Wir sahen zu viel über ein mal u. ich bekam
+                           beinahe eine Indigestion davon, obschon übrigens meine andere Gesundheit sich hiebei</p>
+                        
+                        <p>
+                           bisher treflich hielt u. ich die Hize abgerechnet von der ungewohnten vielen Bewegung
+                           nicht die geringste Unbehaglichkeit empfand. Der gute Humor hat sich auch treflich
+                           wieder eingefunden
+                           nachdem ich mich vollkommen beredet hatte daß I. D. unmöglich etwas fehlen konnte
+                           u.
+                           ds Ausbleiben ds Botens blos einem ihn betrefenden Zufalle z. zuschreiben seie.
+                           Wie ich die pestilenzische Don: Luft aus meiner Lunge heraus gepumpt u. die reinere
+                           leichtere ds Schwarzwaldes eingeathmet hatte, fand sich mein alter Mut u. mein ange-
+                           borner Frohsinn wieder ein, u. ich fühlte mich auf ein mal wenigstens um 10 Jare jünger.
+                           Ich fühlte mich nicht mehr v. meiner huldvollen Fürstin getrennt; denn ich konnte
+                           alle Gegenstände auf Sie beziehen - überall war sie mir gegenwärtig ud aus jedem
+                           Berg, Wald, Felsen, See, Bach u. Wiese tratt Sie mir mit dem nur Ihr allein
+                           u. d. guten Göttern verliehenen Lächeln entgegen, auf jeder Fahrt auf jedem Spazier-
+                           gange, in jedes Gemach u. zu jedem Male begleitet Sie mich u. Ich kann mich mit ihr
+                           unter-
+                           halten denn ich sehe Sie u. Sie hört mich. Dank sei den unsterblich. Göttern, die
+                           so
+                           reiche Empfindungen in meine Brust gelegt haben! -</p>
+                        
+                        <p>
+                           Hirt ist ein seltener Mensch! eben so rein, vest u. gediegen in seinem Geiste.
+                           als in seinem Körper, deßen Anblik einen in die besten Zeiten Teutschlands versezt.
+                           Es schien als wenn er Geschmack an mir gefunden hätte, ich unendlich viel an ihm –
+                           es war
+                           hohe Zeit, dß wir uns trennten; sonst hätte mein kindisches altes Herz sich wieder
+                           ein-
+                           mal mit allen seinen ungestümen Forderungen /: die v. keinem Manne noch erfüllt
+                           wurden :/ sich wieder einmal angehängt – sich d. tiefen Schmerz ds Losreißens für.
+                           d. Zukunft bereitet. Nur die Weiber koennen lieben, und ich! – Indeßen
+                           denke ich dß ds Andenken an diese Stunden bei ihm wie bei mir fortleben werden –
+                           mit ihnen ds Andenken an einander.
+                           Gestern Abend fuhr ich v. Freiburg durch ein wunder schones Tal, ds Wald-
+                           kircher Tal hieher, über einen hohen Berg der eine ganz eigene Aussicht in die Gebirgs
+                           Kette
+                           ds Schwarzwaldes gewährt; es ist ein großer Genuß bei schoner Witterung auf einem
+                           ganz offenen Fuhrwerke durch die Berge u. Täler zu faren – ds Herz erhebt sich, die
+                           Brust
+                           erweitert sich woltätig u. mancher schone u. große Gedanke steigt aus dem
+                           Göttlichen Teile unseres Wesens auf. Hier ist alle mannen Land sagte ich mehr als</p>
+                        
+                        <p>
+                           einmal stille zu mir – hier schlummert noch mancher Funke edeler Vaterlands
+                           liebe, in Herzen, die nur unter Zwillch kitteln schlagen – man weke ihn und er
+                           wird zur Flamme aufschlagen – durch alle Berge leuchten wie der bliz des Himmels –
+                           er wird sich in die Ebnen Teutschlands ausbreiten u. die Tyrannen werden zittern
+                           u. mit ihren Mietlingen fliehen! – Wann wird ds sein! wann meine gebeine
+                           schon der Rasen dekt! aber gleich viel – wenn Teutschland nur einmal frei wird –
+                           liege ich auch längst in dem engen Hause – meine Seele wird drüber auf-
+                           jauchzen et exultabunt ossa mea!
+                           So wie briefe v. Dons: sagen ist der Fürst noch nicht zurük – ich werde morg noch
+                           hier bleiben
+                           und dann an die Quellen ds Isters zurükgehen – nicht um den heiligen Oehlzweig da
+                           zu brechn – sondern um auf zu paken und nach der alten Burg zurükzu kehren,
+                           wo eines jener Wesen thronet, wie die Unsterblichen von Zeit zu Zeit auf
+                           die Erde zu senden pflegen, damit hienieden der Glaube an den gottlichen Ursprung
+                           der Menschen nicht verloren gehe.</p>
+                        
+                        <p>
+                           Ich kan̄ nicht recht wol begreifen warum E. D. mir ds geld für d. Leinwand u
+                           den Percāle nach Donauesch: schikte da es weit kürzer gewesen wäre, ersteres durch
+                           die
+                           Uhldinger Schifleute nach Rorschach u. lezteres durch die Constanzer bote
+                           an ihre behörde zu übermachen. Künftigen donerstag gehe ich noch nach Im̄endingen
+                           zu Reischachen u. dan̄ freitags in aller frühe nach Mülafingen wo ich versprochen
+                           hatte
+                           zu übernachten Samstags frühe bin ich dan̄ da, wo ich eigentlich hin gehöre u. von
+                           wo mich keine Macht der Erde mehr wegbringen soll – also noch in diesem Monate
+                           hoffe ich ds Tal zu sehen – ds Tal u. seine lieben Bewohner. Es ist Zeit zu schließen
+                           sonst sagt Alex: ich seie nur hergekom̄en, um zu schreiben. Alles in diesem Hause
+                           ist
+                           zu Ihren Füßen gdgste Fürstin! Alex: wird E. D. selbst schreiben und die heim-
+                           liche anklage beim F: in ihrer ganzen Nichtigkeit herstellen.
+                           Richten Sie nur durchl Fürstin die Brediulle, ich habe auf meinen großen Reisen
+                           nie gespielt; aber ich hoffe zu zeigen dß ich es nicht verlernt habe, u sollte
+                           es im anfange etwas ungeschikt gehen: so hoffe ich von der Güte meiner Meisterin
+                           daß Sie mir mit gutem Rathe an die Hand gehen wird.
+                           [unlesbar]</p>
+                        
+                        <p>
+                           N: S: Hr v. der Hagen, wird vieleicht nach Heiligenberg kommen, um meine Hand-
+                           schrift ds Nibelungn Liedes zu sehen, ich gab ihm ein Schreiben an E: D:
+                           worin ich Sie bath es ihm zu zeigen, diesem will ich nun hier noch den
+                           Wunsch beisezen, daß die Handschrift nicht in den Gasthof u. überhaupt nicht
+                           außer dem Schloße gegeben werde. Man könnte Sie unter beisein ds
+                           Hofcaplanes H. v. Hagen durch gehen laßen. Ich habe gute gründe hiezu die ich E. D.
+                           nur mündlich sagen kann.
+                           In Basel sah ich einen Opal v. dieser größe:</p>
+                        
+                        <p>
+                           [unlesbar]</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.3,8.21666667], label: "Wolfach", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

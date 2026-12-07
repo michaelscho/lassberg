@@ -1,0 +1,384 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an August Ludwig Reyscher (05.12.1838).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.fol.767,X,4</p>
+                        <p><strong>Registernummer (Laßberg): </strong>321</p>
+                        <p><strong>Registernummer (Harris): </strong>1032</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>321. Cod. hist. 2° 767, X, 4
+                           <br>1838. 5. Dez.
+                           <br>Euer Wolgeboren
+                           <br>vererliches schreiben vom 29 Novembers ist mir disen morgen durch die langsame
+                           <br>Thurgauer post dahier geworden, wo ich mich geschäfte halber einige zeit aufhalten
+                           muß.
+                           <br>ich bin ganz beschämt anlaß zu einem briefe gegeben zu haben, der eine entschuldigung
+                           <br>enthält, welche ich selbst im falle sie begründet wäre, von einem manne wie Reyscher
+                           <br>nie annemen durfte. Als ich Inen über die benennung der fragl: handschriften schrieb,
+                           <br>sagte ich mir zuvor: handschriften können auf dreierlei weise benennt werden: ent-
+                           <br>weder nach dem schreiber; oder nach dem ursprünglichen besizer, oder auch nach dem
+                           <br>orte irer herkunft oder aufbewarung. ist von 3 handschriften die rede; so wird
+                           <br>folgerecht für einen wie für den andern gleiche ansicht, gleicher grundsaz gelten.
+                           <br>Der eine der 3 codices hieß bisher der Ebnerische nach der Bibliothek zu Nürnberg,
+                           der er einst
+                           <br>angehörte; also nach dem besizer, den andern nannten Bodmann und Böhmer /:bei Perz:/:
+                           <br>cod. Telbangeri, nach dem schreiber und den 3ten wünschten Sie verertester Herre!
+                           <br>den Weinfelder zu nennen, nach dem fundorte: dises dreierlei wollte mir die
+                           <br>warheit zu gestehen nicht gefallen und dise ansicht sprach ich unumwunden als ein
+                           freier
+                           <br>und freimütiger Schwabe in meiner antwort aus; aber himmelweit war und blib und bleibt
+                           von
+                           <br>mir der gedanke, daß Euer Wolgeboren mir hätten etwas entziehen wollen! Sie können
+                           <br>nicht glauben welch ein homo inglorius ich bin und wie wenig das digito monstrari
+                           <br>von iugend auf meine sele bewegt hat: es ist mir wirklich völlig gleichgiltig, wie
+                           dise
+                           <br>codices künftig benennt werden, da man doch erfaren wird, wo dieienigen, welche</p>
+                        
+                        <p>
+                           <br>sie ferner benuzen wollen, dieselben antreffen können; wollen Sie vererter Mann! aber
+                           meine
+                           <br>meinung hören, iedoch one alle verbindlichkeit, so würde ich sie, da die namen beigeschrieben
+                           sind,
+                           <br>nach den Schreibern benennen, z.b. cod. Laßberg, Telbangeri, Hünckhoferi, Lüzelnheimeri.
+                           ich sage:
+                           <br>meine meinung salvo meliori und lasse Inen hierinne vollkommen freie hand.
+                           <br>Meine animadversion rüksichtlich der herkunft des Telbanger: cod: scheint mir so gut
+                           begründet, daß ich
+                           <br>recht gerne, wenn Sie solche in das handschriften verzeichniß aufnemen, zu derselben
+                           stehen will.
+                           <br>Auch ich sehe mit nicht weniger lebhaftem verlangen der ankunft des Pesther codex
+                           oder wenigstens
+                           <br>denen erforderlichen auszügen aus demselben entgegen. noch bei lebzeiten meines lieben
+                           friz musste ich um
+                           <br>den betreffenden iargang des Hormayrschen taschenbuchs, worinne der Pesther codex
+                           erwänt ist, nach Wien
+                           <br>schreiben, bekam aber zur Antwort: er seie gänzlich vergriffen. der zeit nach könnte
+                           wenn nicht der cod.;
+                           <br>doch eine vorläufige beiahende, oder verneinende antwort da sein; aber Pesth ist weit
+                           von uns und
+                           <br>die ungarischen graven sind nicht immer zu hause; indessen habe ich mit lezter post
+                           meine frau
+                           <br>beauftraget, wenn er kommen sollte, mir in sogleich durch eigenen zu übermachen.
+                           <br>Dero vorschlag, daß ich bei der Einleitung das sprachliche übernemen solle, verstehe
+                           ich so: daß Sie
+                           <br>die güte haben mir die reinschrift der Einleitung zuzusenden, und ich dann auf besonderem
+                           papier meine
+                           <br>bemerkungen beifüge. allerdings bin ich ganz einverstanden, daß der titel so gesezt
+                           werde, wie Ir brief
+                           <br>selben ausspricht, nur in beziehung auf den titel meines sones: vom freiherren Friederich
+                           von Laßberg
+                           <br>geheimen Rath und Regierungs director, muß ich bemerken, daß Sie unter den Inen zugesandten
+                           <br>schriften, von der hand meines sones werden ein proiekt titelblattes gefunden haben,
+                           worauf blos stehet:</p>
+                        
+                        <p>
+                           <br>herausgegeben durch Dr. Friedrich von Laßberg; ich dächte wir sollten dem lieben Vorangegangenen
+                           <br>hierinne ganz seinen willen lassen; denn, wenn wir wollten titel und würden beifügen,
+                           so müßten wir
+                           <br>auch noch 5 verdienstorden beifügen, die er zwar nicht trug aber doch iusto titulo
+                           besaß.
+                           <br>Der folio druk vom Schwaben spiegel, dessen Sie erwänen, wurde von meinem sone kurz
+                           vor seinem
+                           <br>tode erworben, und wenn ich mich recht erinnere, so ist es die von Ebert, bibliograph:
+                           lexicon No. 20687.
+                           <br>beschriebene editio princeps, sine loco &amp; anno, welche wol mer kritischen wert hat,
+                           als mancher interpollirte
+                           <br>codex des XV Jarh:. ich habe deshalb diesen morgen an meine schwiegertochter geschrieben,
+                           das buch so
+                           <br>genau als mir aus der erinnerung möglich war, bezeichnet und gebeten es Inen unverzüglich
+                           zu
+                           <br>senden zu lassen. loco citato fürt Ebert auch an: Beschreibung eines merkwürdigen
+                           Mspts des Schwabenspiegels
+                           <br>in Posselts wissenschaftl: Magazin. B. II. Stk. 4. Seite 568. ss. ich weiß nicht ob
+                           dis in unserm Verzeichniße
+                           <br>schon aufgenommen ist.
+                           <br>Was Sie die güte haben von meiner schrift zu sagen, würde mich freuen, wenn mein eigenes
+                           bewußtsein
+                           <br>Irem lobe nicht widerspraeche; denn alle leute die sich einer guten schrift beflissen,
+                           haben eine freude
+                           <br>daran, sonst hätten sie es nicht dahin gebracht; auch ich habe mich beflissen und
+                           befleisse mich noch,
+                           <br>quantum in me, so deutlich als mir möglich zu schreiben; allein iezt mit 69 iaren,
+                           will es mit einem
+                           <br>durch eine erhaltene wunde steifen daumen und manchmal unsicheren hand nicht mer gehen:
+                           <br>über Ire schrift mein verertester Herr Professor! haben Sie warlich nicht zu klagen;
+                           ich, der ich wärend
+                           <br>30 dienstiaren mich so oft über schlechte schriften zu ärgern anlaß hatte, kann sie
+                           nicht nur recht gut
+                           <br>und geläufig; sondern auch gerne lesen.</p>
+                        
+                        <p>
+                           <br>Ich komme nun zu dem was mir am meisten freude in Irem schreiben gemacht hat, zu der
+                           erfreuleichen
+                           <br>hofnung, die Sie mir geben, Sie einmal und noch dazu bald in meiner alten Meersburg
+                           /:
+                           <br>Marsipolis häßt sie einem alten buche, das 1474 daselbst durch Lucas Brandis gedrukt
+                           wurde :/. zu sehen;
+                           <br>aber machen Sie uns die freude ganz und bringen die frau Professorin mit; so hat meine
+                           gute frau auch
+                           <br>etwas davon; denn ich sehe schon vor daß wir mer im büchersaale, als im Gynaeceum
+                           sein werden.
+                           <br>Darf ich mir wol schon auf die Osterferien hofnung machen? bis dahin hoffe ich meine
+                           bücher und Hand=
+                           <br>schriften in dem großen, hellen und warmen local, das mir an dem ehemaligen fürstbischöfl.
+                           Archive zu teil
+                           <br>wurde, vollständig aufgestellt und geordnet zu haben: damit Sie auch wissen, wenn
+                           Sie nach Meersburg
+                           <br>kommen, wo Sie einkeren müßen, lege ich hier zwar kunstlose, aber getreue bilder meiner
+                           alten burg und
+                           <br>neuen heimat bei und bitte die aufrichtigste und vollkommenste hochachtung zu genemigen,
+                           von
+                           <br>Euer Wolgeboren
+                           <br>Eppishausen am 5. Christmonats. 1838.
+                           <br>verbundensten Diener
+                           <br>Joseph von Laßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           321. Cod. hist. 2° 767, X, 4
+                           1838. 5. Dez.
+                           Euer Wolgeboren
+                           vererliches schreiben vom 29 Novembers ist mir disen morgen durch die langsame
+                           Thurgauer post dahier geworden, wo ich mich geschäfte halber einige zeit aufhalten
+                           muß.
+                           ich bin ganz beschämt anlaß zu einem briefe gegeben zu haben, der eine entschuldigung
+                           enthält, welche ich selbst im falle sie begründet wäre, von einem manne wie Reyscher
+                           nie annemen durfte. Als ich Inen über die benennung der fragl: handschriften schrieb,
+                           sagte ich mir zuvor: handschriften können auf dreierlei weise benennt werden: ent-
+                           weder nach dem schreiber; oder nach dem ursprünglichen besizer, oder auch nach dem
+                           orte irer herkunft oder aufbewarung. ist von 3 handschriften die rede; so wird
+                           folgerecht für einen wie für den andern gleiche ansicht, gleicher grundsaz gelten.
+                           Der eine der 3 codices hieß bisher der Ebnerische nach der Bibliothek zu Nürnberg,
+                           der er einst
+                           angehörte; also nach dem besizer, den andern nannten Bodmann und Böhmer /:bei Perz:/:
+                           cod. Telbangeri, nach dem schreiber und den 3ten wünschten Sie verertester Herre!
+                           den Weinfelder zu nennen, nach dem fundorte: dises dreierlei wollte mir die
+                           warheit zu gestehen nicht gefallen und dise ansicht sprach ich unumwunden als ein
+                           freier
+                           und freimütiger Schwabe in meiner antwort aus; aber himmelweit war und blib und bleibt
+                           von
+                           mir der gedanke, daß Euer Wolgeboren mir hätten etwas entziehen wollen! Sie können
+                           nicht glauben welch ein homo inglorius ich bin und wie wenig das digito monstrari
+                           von iugend auf meine sele bewegt hat: es ist mir wirklich völlig gleichgiltig, wie
+                           dise
+                           codices künftig benennt werden, da man doch erfaren wird, wo dieienigen, welche</p>
+                        
+                        <p>
+                           sie ferner benuzen wollen, dieselben antreffen können; wollen Sie vererter Mann! aber
+                           meine
+                           meinung hören, iedoch one alle verbindlichkeit, so würde ich sie, da die namen beigeschrieben
+                           sind,
+                           nach den Schreibern benennen, z.b. cod. Laßberg, Telbangeri, Hünckhoferi, Lüzelnheimeri.
+                           ich sage:
+                           meine meinung salvo meliori und lasse Inen hierinne vollkommen freie hand.
+                           Meine animadversion rüksichtlich der herkunft des Telbanger: cod: scheint mir so gut
+                           begründet, daß ich
+                           recht gerne, wenn Sie solche in das handschriften verzeichniß aufnemen, zu derselben
+                           stehen will.
+                           Auch ich sehe mit nicht weniger lebhaftem verlangen der ankunft des Pesther codex
+                           oder wenigstens
+                           denen erforderlichen auszügen aus demselben entgegen. noch bei lebzeiten meines lieben
+                           friz musste ich um
+                           den betreffenden iargang des Hormayrschen taschenbuchs, worinne der Pesther codex
+                           erwänt ist, nach Wien
+                           schreiben, bekam aber zur Antwort: er seie gänzlich vergriffen. der zeit nach könnte
+                           wenn nicht der cod.;
+                           doch eine vorläufige beiahende, oder verneinende antwort da sein; aber Pesth ist weit
+                           von uns und
+                           die ungarischen graven sind nicht immer zu hause; indessen habe ich mit lezter post
+                           meine frau
+                           beauftraget, wenn er kommen sollte, mir in sogleich durch eigenen zu übermachen.
+                           Dero vorschlag, daß ich bei der Einleitung das sprachliche übernemen solle, verstehe
+                           ich so: daß Sie
+                           die güte haben mir die reinschrift der Einleitung zuzusenden, und ich dann auf besonderem
+                           papier meine
+                           bemerkungen beifüge. allerdings bin ich ganz einverstanden, daß der titel so gesezt
+                           werde, wie Ir brief
+                           selben ausspricht, nur in beziehung auf den titel meines sones: vom freiherren Friederich
+                           von Laßberg
+                           geheimen Rath und Regierungs director, muß ich bemerken, daß Sie unter den Inen zugesandten
+                           schriften, von der hand meines sones werden ein proiekt titelblattes gefunden haben,
+                           worauf blos stehet:</p>
+                        
+                        <p>
+                           herausgegeben durch Dr. Friedrich von Laßberg; ich dächte wir sollten dem lieben Vorangegangenen
+                           hierinne ganz seinen willen lassen; denn, wenn wir wollten titel und würden beifügen,
+                           so müßten wir
+                           auch noch 5 verdienstorden beifügen, die er zwar nicht trug aber doch iusto titulo
+                           besaß.
+                           Der folio druk vom Schwaben spiegel, dessen Sie erwänen, wurde von meinem sone kurz
+                           vor seinem
+                           tode erworben, und wenn ich mich recht erinnere, so ist es die von Ebert, bibliograph:
+                           lexicon No. 20687.
+                           beschriebene editio princeps, sine loco &amp; anno, welche wol mer kritischen wert hat,
+                           als mancher interpollirte
+                           codex des XV Jarh:. ich habe deshalb diesen morgen an meine schwiegertochter geschrieben,
+                           das buch so
+                           genau als mir aus der erinnerung möglich war, bezeichnet und gebeten es Inen unverzüglich
+                           zu
+                           senden zu lassen. loco citato fürt Ebert auch an: Beschreibung eines merkwürdigen
+                           Mspts des Schwabenspiegels
+                           in Posselts wissenschaftl: Magazin. B. II. Stk. 4. Seite 568. ss. ich weiß nicht ob
+                           dis in unserm Verzeichniße
+                           schon aufgenommen ist.
+                           Was Sie die güte haben von meiner schrift zu sagen, würde mich freuen, wenn mein eigenes
+                           bewußtsein
+                           Irem lobe nicht widerspraeche; denn alle leute die sich einer guten schrift beflissen,
+                           haben eine freude
+                           daran, sonst hätten sie es nicht dahin gebracht; auch ich habe mich beflissen und
+                           befleisse mich noch,
+                           quantum in me, so deutlich als mir möglich zu schreiben; allein iezt mit 69 iaren,
+                           will es mit einem
+                           durch eine erhaltene wunde steifen daumen und manchmal unsicheren hand nicht mer gehen:
+                           über Ire schrift mein verertester Herr Professor! haben Sie warlich nicht zu klagen;
+                           ich, der ich wärend
+                           30 dienstiaren mich so oft über schlechte schriften zu ärgern anlaß hatte, kann sie
+                           nicht nur recht gut
+                           und geläufig; sondern auch gerne lesen.</p>
+                        
+                        <p>
+                           Ich komme nun zu dem was mir am meisten freude in Irem schreiben gemacht hat, zu der
+                           erfreuleichen
+                           hofnung, die Sie mir geben, Sie einmal und noch dazu bald in meiner alten Meersburg
+                           /:
+                           Marsipolis häßt sie einem alten buche, das 1474 daselbst durch Lucas Brandis gedrukt
+                           wurde :/. zu sehen;
+                           aber machen Sie uns die freude ganz und bringen die frau Professorin mit; so hat meine
+                           gute frau auch
+                           etwas davon; denn ich sehe schon vor daß wir mer im büchersaale, als im Gynaeceum
+                           sein werden.
+                           Darf ich mir wol schon auf die Osterferien hofnung machen? bis dahin hoffe ich meine
+                           bücher und Hand=
+                           schriften in dem großen, hellen und warmen local, das mir an dem ehemaligen fürstbischöfl.
+                           Archive zu teil
+                           wurde, vollständig aufgestellt und geordnet zu haben: damit Sie auch wissen, wenn
+                           Sie nach Meersburg
+                           kommen, wo Sie einkeren müßen, lege ich hier zwar kunstlose, aber getreue bilder meiner
+                           alten burg und
+                           neuen heimat bei und bitte die aufrichtigste und vollkommenste hochachtung zu genemigen,
+                           von
+                           Euer Wolgeboren
+                           Eppishausen am 5. Christmonats. 1838.
+                           verbundensten Diener
+                           Joseph von Laßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

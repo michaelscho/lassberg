@@ -1,0 +1,332 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (16.11.1828).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>214</p>
+                        <p><strong>Registernummer (Harris): </strong>614</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>214. 1828. 16t. Novbr.
+                           <br>Eppishausen am 16 Nov: 1828.
+                           <br>Hochgeborner Grav!
+                           <br>verertester Freund!
+                           <br>Empfangen Sie vor allem meinen besten dank für die genealog: Skizze der Rambache,
+                           und den lieben
+                           <br>brief vom 21t des vorlezten monates. was den stammbaum betrift; so finde ich zwar
+                           in dem Heinrich
+                           <br>von 1277 meinen minnesänger: aber nicht die nachweisungen über die diplomat: quellen
+                           aus denen
+                           <br>diese stammreihe geschöpft worden ist. warum ich glaube daß der marschalk v. Rapperschwil
+                           in dem
+                           <br>sogen: maneß. codex aus dem hause Rambach seie? rüret von d. urkunden der comthurey
+                           Tobel her,
+                           <br>worin die v. Rambach öfter vorkommen und zwar ausdrüklich: Heinrich v. Rambach der
+                           <br>marschalk; wie Sie dieses in dem urkundenbuch z. Pupikofers gesch: des Thurgaues finden
+                           <br>werden, welches Sie mit diesem briefe erhalten. Daß der marschlk Heinrich v. Rambach
+                           von Irem
+                           <br>Peter v. Rapperschwil /: warscheinl. dem ausserehelichen sone eines graven v. R. :/
+                           abstamme,
+                           <br>ist mir von darum nicht unwarscheinlich; weil auf dem bilde in dem pariser codex,
+                           dieser
+                           <br>heinrich das älteste wappen v: rapperschwil, die einfache rose in seinem schilde füret.
+                           <br>Über die handschrift alt teutscher lieder, die sich bei dem pfarrer v: Wasserburg
+                           befinden soll,
+                           <br>hoffe ich, wenn sie anders existirt, Inen bald gründlichen bericht geben zu können,
+                           indem ich
+                           <br>bereits jemanden auf recognoscirung dahin comandirt habe: es ist mir zwar nicht warschein-
+                           <br>lich, daß ein solcher codex da so lange hätte verborgen bleiben können; allein da
+                           der ort einst
+                           <br>lange von einem zweige der montforte bewont war, so wäre gar wol möglich daß da ein-
+                           <br>mal bei plözlichem wegziehen, eine handschrift wäre vergessen worden.</p>
+                        
+                        <p>
+                           <br>Für die notizen aus dem Winterturer Jarzeitenbuch über die von Wesperspül, sage ich
+                           Inen
+                           <br>mein hochvererter freund! den verbindlichsten dank; wenn gleich kein hartmann darunter
+                           <br>ist und die leute alle aus einer spätern zeit als der dichter, so bin ich doch durch
+                           Ire gütige mit=
+                           <br>teilung um mer als eine notiz reicher geworden. Der übergang des wesperspül: erbes
+                           an den
+                           <br>ritter Biberli zu zürich unterliegt wol keinem zweifel.
+                           <br>Es hat mich gefreut aus Irem schreiben an H. Pupikofer zu sehen, daß Sie mit
+                           <br>seiner arbeit zufrieden sind, er brachte mir voller freude diesen brief zum lesen.
+                           Sie
+                           <br>haben diesen jungen mann durch Iren beifall ungemein ermuntert und zu beharrlich=
+                           <br>keit in seinem streben gestärkt: ich hoffe, daß er einmal ein tüchtiger geschicht=
+                           <br>schreiber werden soll und suche seine liebe zum histor: diplomat: fache immer
+                           <br>mer anzufachen.
+                           <br>Das programm des H. Prof. Münch d. Fürstenberg: haus u. landes geschichte betrfd
+                           <br>habe ich wol gelesen: aber ich kenne den stof und seinen bearbeiter zu gut,
+                           <br>als daß ich mir da etwas vorzügliches versprechen könnte; auch felet es diesem
+                           <br>manne ganz und gar am historischen stil. Das ist ein historien maler aus der schule
+                           <br>albrecht Schmierers; nicht albr: Dürrers! und ich glaube daß Sie ser wol getan
+                           <br>haben Ire biographie seinen nur allzufertigen händen nicht anzuvertrauen.
+                           <br>Die manuscripta varia /: so ist die aufschrift :/ welche einst der reichsritterschaft
+                           <br>kanton Kocherschen Bibliotheke in Heilbronn angehörten, würde ich Inen verertester
+                           freund!
+                           <br>schon überschikt haben, wenn ich wüßte, ob ich solche nach Bern, oder nach Thun addressieren
+                           <br>solle? haben Sie die güte mir weisung hierüber zu geben.
+                           <br>Ich weiß nicht, ob Sie die seit kurzem erschienenen teutschen rechtsaltertümer meines
+                           <br>freundes Jacob Grimm in Cassel /: 2 Bde in 8vo:/ schon gelesen haben? ein werk voll
+                           tiefer
+                           <br>und reicher gelersamkeit und Litteratur. Er schikte mir dieselben und fragte mich
+                           dabei: ob
+                           <br>ich im nicht aus der Schweiz /: nicht städteordnungen u. richtbriefe; sondern :/ dorf
+                           ordnungen,
+                           <br>dorf weiß tümer, offnungen, hofrechte p. p. mitteilen könnte? an welchen es im zu
+                           behufe
+                           <br>seines werkes, noch ser mangelt; ich schikte im die rechte des kelhofs zu Ermatingen
+                           <br>wovon ich d. urschrift auf pergament, aus dem XIV J. H. besize, und welche ser interessant
+                           <br>sind: allein ich vermute daß in Irem diplomatischen Schaze, den ich dem unerschöpf=
+                           <br>lichen horte der Nibelungen vergleiche, über diese materie ein großer reichtum gesamelt
+                           <br>liege und ich neme mir die freiheit Ire güte und liberalität in dieser hinsicht,
+                           <br>für meinen wakern freund, den verfasser der teutschen grammatik, und den
+                           <br>herausgeber so vieler altteutscher gedichte, in anspruch zu nemen und um mitteilung
+                           <br>solcher rustical legislaturen /: selbst bis ins XVI od XVII J. H.:/ recht angelegenst
+                           <br>zu bitten; was Sie desfalls an mich zu senden die güte haben, soll mit der
+                           <br>grösten pünktlichkeit und treue wider zurük gestellt werden.</p>
+                        
+                        <p>
+                           <br>In dem benachbarten Constanz wird am 22 &amp; 23 dieses die hundert järige Jubelfeier
+                           des
+                           <br>geburts tages, des verstorbenen großherzogs Carl Friederich v. Baden gehalten –
+                           <br>Eine neue erfindung! Freibälle, Illuminationen in der stadt und auf den ufern
+                           <br>des bodensee's, concerte, öffentliche armenspeisung, öffentliche reden
+                           <br>in der kirche u. auf den strassen, in versen und in prose, errichtung
+                           <br>einer stiftung für Karlsruhe, &amp;. &amp;. &amp;. alles dies soll das fest, auf kosten
+                           <br>der stadt Constanz, verherrlichen.
+                           <br>Habeant sibi reges, gazas, turres, proelia, triumphos &amp; exercitus;
+                           <br>dummodo mihi non invideant! –
+                           <br>Mit begierde hoffe ich, mein teuerer Freund! von Inen bessere nachrichten
+                           <br>über Ir befinden und zwar recht gute zu vernemen: das meinige ist /:
+                           <br>die immobile gicht abgerechnet :/ so gut als ich es nur wünschen kan, und ich
+                           <br>füle noch immer die woltätigen folgen meiner fußreise, von deren genüssen
+                           <br>ich meinem liebenswürdigen karthäuser am Thunersee, den größten und
+                           <br>besten teil zu verdanken habe. Leben Sie recht wol, aufrichtig geliebt
+                           <br>und verert, von Irem
+                           <br>ergebensten
+                           <br>JLaßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           214. 1828. 16t. Novbr.
+                           Eppishausen am 16 Nov: 1828.
+                           Hochgeborner Grav!
+                           verertester Freund!
+                           Empfangen Sie vor allem meinen besten dank für die genealog: Skizze der Rambache,
+                           und den lieben
+                           brief vom 21t des vorlezten monates. was den stammbaum betrift; so finde ich zwar
+                           in dem Heinrich
+                           von 1277 meinen minnesänger: aber nicht die nachweisungen über die diplomat: quellen
+                           aus denen
+                           diese stammreihe geschöpft worden ist. warum ich glaube daß der marschalk v. Rapperschwil
+                           in dem
+                           sogen: maneß. codex aus dem hause Rambach seie? rüret von d. urkunden der comthurey
+                           Tobel her,
+                           worin die v. Rambach öfter vorkommen und zwar ausdrüklich: Heinrich v. Rambach der
+                           marschalk; wie Sie dieses in dem urkundenbuch z. Pupikofers gesch: des Thurgaues finden
+                           werden, welches Sie mit diesem briefe erhalten. Daß der marschlk Heinrich v. Rambach
+                           von Irem
+                           Peter v. Rapperschwil /: warscheinl. dem ausserehelichen sone eines graven v. R. :/
+                           abstamme,
+                           ist mir von darum nicht unwarscheinlich; weil auf dem bilde in dem pariser codex,
+                           dieser
+                           heinrich das älteste wappen v: rapperschwil, die einfache rose in seinem schilde füret.
+                           Über die handschrift alt teutscher lieder, die sich bei dem pfarrer v: Wasserburg
+                           befinden soll,
+                           hoffe ich, wenn sie anders existirt, Inen bald gründlichen bericht geben zu können,
+                           indem ich
+                           bereits jemanden auf recognoscirung dahin comandirt habe: es ist mir zwar nicht warschein-
+                           lich, daß ein solcher codex da so lange hätte verborgen bleiben können; allein da
+                           der ort einst
+                           lange von einem zweige der montforte bewont war, so wäre gar wol möglich daß da ein-
+                           mal bei plözlichem wegziehen, eine handschrift wäre vergessen worden.</p>
+                        
+                        <p>
+                           Für die notizen aus dem Winterturer Jarzeitenbuch über die von Wesperspül, sage ich
+                           Inen
+                           mein hochvererter freund! den verbindlichsten dank; wenn gleich kein hartmann darunter
+                           ist und die leute alle aus einer spätern zeit als der dichter, so bin ich doch durch
+                           Ire gütige mit=
+                           teilung um mer als eine notiz reicher geworden. Der übergang des wesperspül: erbes
+                           an den
+                           ritter Biberli zu zürich unterliegt wol keinem zweifel.
+                           Es hat mich gefreut aus Irem schreiben an H. Pupikofer zu sehen, daß Sie mit
+                           seiner arbeit zufrieden sind, er brachte mir voller freude diesen brief zum lesen.
+                           Sie
+                           haben diesen jungen mann durch Iren beifall ungemein ermuntert und zu beharrlich=
+                           keit in seinem streben gestärkt: ich hoffe, daß er einmal ein tüchtiger geschicht=
+                           schreiber werden soll und suche seine liebe zum histor: diplomat: fache immer
+                           mer anzufachen.
+                           Das programm des H. Prof. Münch d. Fürstenberg: haus u. landes geschichte betrfd
+                           habe ich wol gelesen: aber ich kenne den stof und seinen bearbeiter zu gut,
+                           als daß ich mir da etwas vorzügliches versprechen könnte; auch felet es diesem
+                           manne ganz und gar am historischen stil. Das ist ein historien maler aus der schule
+                           albrecht Schmierers; nicht albr: Dürrers! und ich glaube daß Sie ser wol getan
+                           haben Ire biographie seinen nur allzufertigen händen nicht anzuvertrauen.
+                           Die manuscripta varia /: so ist die aufschrift :/ welche einst der reichsritterschaft
+                           kanton Kocherschen Bibliotheke in Heilbronn angehörten, würde ich Inen verertester
+                           freund!
+                           schon überschikt haben, wenn ich wüßte, ob ich solche nach Bern, oder nach Thun addressieren
+                           solle? haben Sie die güte mir weisung hierüber zu geben.
+                           Ich weiß nicht, ob Sie die seit kurzem erschienenen teutschen rechtsaltertümer meines
+                           freundes Jacob Grimm in Cassel /: 2 Bde in 8vo:/ schon gelesen haben? ein werk voll
+                           tiefer
+                           und reicher gelersamkeit und Litteratur. Er schikte mir dieselben und fragte mich
+                           dabei: ob
+                           ich im nicht aus der Schweiz /: nicht städteordnungen u. richtbriefe; sondern :/ dorf
+                           ordnungen,
+                           dorf weiß tümer, offnungen, hofrechte p. p. mitteilen könnte? an welchen es im zu
+                           behufe
+                           seines werkes, noch ser mangelt; ich schikte im die rechte des kelhofs zu Ermatingen
+                           wovon ich d. urschrift auf pergament, aus dem XIV J. H. besize, und welche ser interessant
+                           sind: allein ich vermute daß in Irem diplomatischen Schaze, den ich dem unerschöpf=
+                           lichen horte der Nibelungen vergleiche, über diese materie ein großer reichtum gesamelt
+                           liege und ich neme mir die freiheit Ire güte und liberalität in dieser hinsicht,
+                           für meinen wakern freund, den verfasser der teutschen grammatik, und den
+                           herausgeber so vieler altteutscher gedichte, in anspruch zu nemen und um mitteilung
+                           solcher rustical legislaturen /: selbst bis ins XVI od XVII J. H.:/ recht angelegenst
+                           zu bitten; was Sie desfalls an mich zu senden die güte haben, soll mit der
+                           grösten pünktlichkeit und treue wider zurük gestellt werden.</p>
+                        
+                        <p>
+                           In dem benachbarten Constanz wird am 22 &amp; 23 dieses die hundert järige Jubelfeier
+                           des
+                           geburts tages, des verstorbenen großherzogs Carl Friederich v. Baden gehalten –
+                           Eine neue erfindung! Freibälle, Illuminationen in der stadt und auf den ufern
+                           des bodensee's, concerte, öffentliche armenspeisung, öffentliche reden
+                           in der kirche u. auf den strassen, in versen und in prose, errichtung
+                           einer stiftung für Karlsruhe, &amp;. &amp;. &amp;. alles dies soll das fest, auf kosten
+                           der stadt Constanz, verherrlichen.
+                           Habeant sibi reges, gazas, turres, proelia, triumphos &amp; exercitus;
+                           dummodo mihi non invideant! –
+                           Mit begierde hoffe ich, mein teuerer Freund! von Inen bessere nachrichten
+                           über Ir befinden und zwar recht gute zu vernemen: das meinige ist /:
+                           die immobile gicht abgerechnet :/ so gut als ich es nur wünschen kan, und ich
+                           füle noch immer die woltätigen folgen meiner fußreise, von deren genüssen
+                           ich meinem liebenswürdigen karthäuser am Thunersee, den größten und
+                           besten teil zu verdanken habe. Leben Sie recht wol, aufrichtig geliebt
+                           und verert, von Irem
+                           ergebensten
+                           JLaßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

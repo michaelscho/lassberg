@@ -1,0 +1,266 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Philipp Conz an Joseph von Laßberg (14.04.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11489 (HS00642639)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1902</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Tübingen d. 14 Apr.
+                           <br>1821.
+                           <br>Verehrtester Freund!
+                           <br>Nur eine kurze Anfrage! Sind Sie krank? grollen Sie mir?
+                           <br>Oder sind Sie so tief in Ihre literarischen Arbeiten versenkt? daß
+                           <br>ich nun schon seit drey - Vier Monathen keine Zeile von Ihnen
+                           <br>erhalte, und mein lezter Brief ist doch gewiß in Ihre Hände ge-
+                           <br>kom̄en. Den̄ gestorben kön̄en Sie doch nicht wohl seyn. Da seyen
+                           <br>Gott und die Musen davor! Und das hätten die Zeitungsschrei-
+                           <br>ber im gebührenden Leideton angekündiget; auch nach
+                           <br>Italien, Frankreich oder sonst wohin sind Sie gewiß in dieser
+                           <br>stürmischen und auch sonst bisher durch Jahrszeit und Witte
+                           <br>rung wenig einladenden Periode gereißt.
+                           <br>Fast dieselben Anfragen machte neulich mittelbar an mich Pf.
+                           <br>Pfister, dem ich nichts antworten kon̄te, als daß ich selbst</p>
+                        
+                        <p>
+                           <br>von Ihnen so lange Zeit schon keine Sylbe erhalten.
+                           <br>Ich rüste mich gegenwärtig, im Laufe künftiger Woche mit meiner
+                           <br>Familie eine kleine Reise auf Vettern- und Baasenbesuch
+                           <br>in die Gegend von Nürtingen und weiter hinab zu machen,
+                           <br>und dan für meine Person noch einige wahrscheinlich genuß-
+                           <br>reichere Tage in Stuttgardt bei guten Freunden zuzu-
+                           <br>bringen. Wie sehr sollte es mich freuen, wen ich nach meiner
+                           <br>Hieherkunft oder doch bald darauf ein Lebenszeichen von
+                           <br>meinem theuren Freunde, schwarz auf weiß, zu sehen
+                           <br>erhielte! Meine Minneburg liegt immer noch ungedruckt
+                           <br>da. Roth in München hat nicht Wort gehalten und mir
+                           <br>weder den Münchnercodex geschickt, noch Auskunft gegeben,
+                           <br>wie er doch versprach, ob und wie ich ihn erhalten könte</p>
+                        
+                        <p>
+                           <br>So blieb unterdeß alles beim alten: und wen ich schon diesen Winter
+                           <br>nicht unfleißig gewesen, und allerlei abwechselnd, manches mit Eifer
+                           <br>und Lust trieb – um die Langeweile des Winters und – Lebens
+                           <br>zu tödten; so war ich doch zufällig – Ihre Aufmunterung fehlte – nicht
+                           <br>sehr fleißig für altdeutsche Literatur, und zur Vermehrung des
+                           <br>Meßkatalogen und der Bücherwelt spendete ich gar nichts, eine
+                           <br>abgenöthigte Vorrede ausgenomen. In älterer und mittlerer
+                           <br>Geschichte, sogar Kirchengeschichte und Patristik, habe ich manches
+                           <br>gelesen und auch studirt. Ein paar früher gehaltene lateinische Reden,
+                           <br>darunter eine mit Liebe gearbeitete de Henrico aucupe wollte
+                           <br>ich eben drucken lassen, als aufeinmal der Gedanke des Korrigirens,
+                           <br>das bei Nachtzeit im Winter mir besonders beschwerlich wird – oder
+                           <br>war es sonst Apollo vellicans auriculam – mich wieder davon
+                           <br>zurückschrökte. Vielleicht werden sie diesen Somer gedruckt, und dan sollen sie
+                           <br>sich sogleich zu Ihnen wandern. Auch an meiner längst angefangenen</p>
+                        
+                        <p>
+                           <br>Hohenstauffische Geschichte bin ich diesen Winter wieder gekommen. Proben
+                           <br>davon sind früher im Morgenblatte, in den Europaeischen Annalen
+                           <br>im Jason und später in 2 Jahrgängen des Rheinischen Kalenders
+                           <br>gegeben worden. Ich habe nur wenig Urtheile darüber gelesen, die v. mir
+                           <br>gelesenen sind empfehlend aber sie scheinen mir nicht von Kennern
+                           <br>herzurühren. Uberhaupt fühle ich, daß diese Zerstückelung
+                           <br>und dieses Aussetzen in die Fündelhäuser der Journale doch
+                           <br>nicht viel taugt. Daß es bei der Bearbeitung (größtentheils) auf neues
+                           <br>Quellenstudium angelegt war, versteht sich, und ich wünschte Urtheile
+                           <br>der Kenner darüber.
+                           <br>Wenn nicht besondere Verbindlichkeiten, die meine durch anderwärtige
+                           <br>Berufsgeschäffte schon nicht wenig besetzte Zeit zu viel in Anspruch
+                           <br>nähmen, bei der historischen Gesellschaft, deren Mitglied Sie sind, einzu-
+                           <br>gehen seyn dürften, so ließ ich mich als Freiwilliger nicht ungerne
+                           <br>aufnehmen, und übersendete da an diese so hin u. so was etwas als
+                           <br>Resultat meiner Forschungen in diesem Felde oder Anfrage, oder Bemerkung.
+                           <br>Was halten Sie davon. Leben Sie wohl und brechen Sie einmal Ihr langes Stillschweigen
+                           <br>gegen Ihren Verehrer u. Freund Conz</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Tübingen d. 14 Apr.
+                           1821.
+                           Verehrtester Freund!
+                           Nur eine kurze Anfrage! Sind Sie krank? grollen Sie mir?
+                           Oder sind Sie so tief in Ihre literarischen Arbeiten versenkt? daß
+                           ich nun schon seit drey - Vier Monathen keine Zeile von Ihnen
+                           erhalte, und mein lezter Brief ist doch gewiß in Ihre Hände ge-
+                           kom̄en. Den̄ gestorben kön̄en Sie doch nicht wohl seyn. Da seyen
+                           Gott und die Musen davor! Und das hätten die Zeitungsschrei-
+                           ber im gebührenden Leideton angekündiget; auch nach
+                           Italien, Frankreich oder sonst wohin sind Sie gewiß in dieser
+                           stürmischen und auch sonst bisher durch Jahrszeit und Witte
+                           rung wenig einladenden Periode gereißt.
+                           Fast dieselben Anfragen machte neulich mittelbar an mich Pf.
+                           Pfister, dem ich nichts antworten kon̄te, als daß ich selbst</p>
+                        
+                        <p>
+                           von Ihnen so lange Zeit schon keine Sylbe erhalten.
+                           Ich rüste mich gegenwärtig, im Laufe künftiger Woche mit meiner
+                           Familie eine kleine Reise auf Vettern- und Baasenbesuch
+                           in die Gegend von Nürtingen und weiter hinab zu machen,
+                           und dan für meine Person noch einige wahrscheinlich genuß-
+                           reichere Tage in Stuttgardt bei guten Freunden zuzu-
+                           bringen. Wie sehr sollte es mich freuen, wen ich nach meiner
+                           Hieherkunft oder doch bald darauf ein Lebenszeichen von
+                           meinem theuren Freunde, schwarz auf weiß, zu sehen
+                           erhielte! Meine Minneburg liegt immer noch ungedruckt
+                           da. Roth in München hat nicht Wort gehalten und mir
+                           weder den Münchnercodex geschickt, noch Auskunft gegeben,
+                           wie er doch versprach, ob und wie ich ihn erhalten könte</p>
+                        
+                        <p>
+                           So blieb unterdeß alles beim alten: und wen ich schon diesen Winter
+                           nicht unfleißig gewesen, und allerlei abwechselnd, manches mit Eifer
+                           und Lust trieb – um die Langeweile des Winters und – Lebens
+                           zu tödten; so war ich doch zufällig – Ihre Aufmunterung fehlte – nicht
+                           sehr fleißig für altdeutsche Literatur, und zur Vermehrung des
+                           Meßkatalogen und der Bücherwelt spendete ich gar nichts, eine
+                           abgenöthigte Vorrede ausgenomen. In älterer und mittlerer
+                           Geschichte, sogar Kirchengeschichte und Patristik, habe ich manches
+                           gelesen und auch studirt. Ein paar früher gehaltene lateinische Reden,
+                           darunter eine mit Liebe gearbeitete de Henrico aucupe wollte
+                           ich eben drucken lassen, als aufeinmal der Gedanke des Korrigirens,
+                           das bei Nachtzeit im Winter mir besonders beschwerlich wird – oder
+                           war es sonst Apollo vellicans auriculam – mich wieder davon
+                           zurückschrökte. Vielleicht werden sie diesen Somer gedruckt, und dan sollen sie
+                           sich sogleich zu Ihnen wandern. Auch an meiner längst angefangenen</p>
+                        
+                        <p>
+                           Hohenstauffische Geschichte bin ich diesen Winter wieder gekommen. Proben
+                           davon sind früher im Morgenblatte, in den Europaeischen Annalen
+                           im Jason und später in 2 Jahrgängen des Rheinischen Kalenders
+                           gegeben worden. Ich habe nur wenig Urtheile darüber gelesen, die v. mir
+                           gelesenen sind empfehlend aber sie scheinen mir nicht von Kennern
+                           herzurühren. Uberhaupt fühle ich, daß diese Zerstückelung
+                           und dieses Aussetzen in die Fündelhäuser der Journale doch
+                           nicht viel taugt. Daß es bei der Bearbeitung (größtentheils) auf neues
+                           Quellenstudium angelegt war, versteht sich, und ich wünschte Urtheile
+                           der Kenner darüber.
+                           Wenn nicht besondere Verbindlichkeiten, die meine durch anderwärtige
+                           Berufsgeschäffte schon nicht wenig besetzte Zeit zu viel in Anspruch
+                           nähmen, bei der historischen Gesellschaft, deren Mitglied Sie sind, einzu-
+                           gehen seyn dürften, so ließ ich mich als Freiwilliger nicht ungerne
+                           aufnehmen, und übersendete da an diese so hin u. so was etwas als
+                           Resultat meiner Forschungen in diesem Felde oder Anfrage, oder Bemerkung.
+                           Was halten Sie davon. Leben Sie wohl und brechen Sie einmal Ihr langes Stillschweigen
+                           gegen Ihren Verehrer u. Freund Conz</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.52,9.055556], label: "Tübingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

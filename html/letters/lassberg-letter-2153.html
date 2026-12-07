@@ -1,0 +1,300 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von August Ludwig Reyscher an Joseph von Laßberg (09.01.1840).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11536 (HS00865668)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2678</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochwohlgeborner Freiherr!
+                           <br>Ich hoffte meiner Antwort auf Ihre verehrliche Zuschrift die fehlenden Bogen
+                           <br>des Schwabenspiegels beifügen zu können; allein da Fues neuerlich in
+                           <br>dieser Sache etwas langsamer Natur geworden, so muß ich mich begnü-
+                           <br>gen, Ihnen die beiden Bogen der Vorrede vorzulegen, was noch
+                           <br>vor dem Druke im Msc. selbst geschehen wäre, wenn ich nicht gefürchtet
+                           <br>hätte, dadurch abermals aufzuhalten. Heute habe ich wieder eine
+                           <br>Correctur von dem Handschriften-Verzeichniß erhalten, außer
+                           <br>welchem nun nur noch 1 Bogen zu druken ist, was hoffentlich in
+                           <br>den nächsten 14 Tagen geschehen wird.
+                           <br>Ob Sie mit der Vorrede zufrieden sind. Einen Fehler habe
+                           <br>ich S. VIII gemacht, indem ich von keinem zweiten Sohn wußte
+                           <br>und Frau v. Laßberg überdiß wünschte, daß (mit Rüksicht auf
+                           <br>den Fürsten) der Schluß des Nekrolog geändert würde. Ich hatte
+                           <br>vor dem Druk Herrn v. Schönweiler in Rottenburg den Bo-
+                           <br>gen mitgetheilt, der nichts zu ändern wußte. Nun wird
+                           <br>das Blatt umgedrukt werden. Sollten Euer Hochwohlge-
+                           <br>boren noch einen Anstand finden, so könnte hierauf immer
+                           <br>noch Rüksicht genommen werden, da vor 14 Tagen die Bogen
+                           <br>nicht ausgegeben werden. Jedenfalls bitte ich ganz</p>
+                        
+                        <p>
+                           <br>ergebenst, mir Ihre Meinung unverholen mitzutheilen, da
+                           <br>ich wohl jezt einsehe, daß bei weniger Eile der Aufsaz
+                           <br>besser hätte werden kön̄en, und daß es überhaupt besser
+                           <br>gewesen wäre, wen̄ Sie Sich demselben unterzogen
+                           <br>hätten.
+                           <br>In dem Abdruke des Rechtsbuchs habe ich zwar wirkliche
+                           <br>Unrichtigkeiten gefunden, zB. statt Nu Au und ich würde
+                           <br>mir deswegen die Mühe genommen haben, eine genaue
+                           <br>Vergleichung mit der Handschrift zu treffen, wen̄ sich diß
+                           <br>auch hinsichtlich der Zürcher Handschrift hätte ausführen
+                           <br>lassen. Allein diese hat Wakernagel noch. Daher
+                           <br>unterlies ich denn auch das drukehler-Verzeichniß
+                           <br>ganz, zumal da es scheint, daß Sie solches nicht für
+                           <br>streng nothwendig gehalten haben.
+                           <br>Die Handschriften, den Grosfolio-druk und sämt-
+                           <br>liche Papiere Ihres Herrn Sohnes habe ich Ihrer Frau
+                           <br>Schwiegertochter bei ihrer lezten Anwesenheit mitge-
+                           <br>geben.
+                           <br>Der Plan des literarischen Vereins in Stuttgart hat
+                           <br>mich nicht sehr erquikt. Noch nie – ausser in Frankreich –
+                           <br>ist wohl etwas der Art mehr in's Blaue hinein unter-
+                           <br>nom̄en worden. Ich habe mehrere Bedenken bei der
+                           <br>Sache, die mich abhalten, dem meisterlosen Schiffe meine
+                           <br>11 fl. anzuvertrauen: 1, ist nur einer bei der Sache, der
+                           <br>von alten Dingen weiß: Kausler. 2, wollen die Herren
+                           <br>wie ich höre 6 Bände jährlich druken lassen, worunter sehr
+                           <br>viele Gesandtschaftsberichte u. andere unwichtige u. wohl
+                           <br>auch unwahre Dinge. 3. ist der Plan zu umfassend. 4, schliessen</p>
+                        
+                        <p>
+                           <br>sie kritische Ausgaben aus - also werden am Ende sämtliche Manuscripte
+                           <br>eines Codex gedrukt werden, denn die kritische Ausgabe soll ja die
+                           <br>verschiedenen verglichenen Handschriften entbehrlich machen, und eine
+                           <br>allein ohne Varianten ersezt den Druk der andern nicht. 5. Soll für den
+                           <br>Bogen höchstens 3 fl. gegeben werden. Dafür finden sie, wenn es glükt,
+                           <br>hie und da einen reichen Liebhaber, aber wenig Gelehrte, die
+                           <br>von ihrem Fleiße leben.
+                           <br>Gescheidter wäre es gewesen, einen Verein für schwäbische Geschichte
+                           <br>und Alterthümer zu gründen, der leider noch nicht besteht, und
+                           <br>der so viele Schäze noch bekannt machen könte. Begierig bin ich, die
+                           <br>Ansicht Eurer Hochwohlgeboren hierüber zu hören, und ob Sie nicht
+                           <br>glauben, daß gerade in dieser specielleren Richtung entweder den
+                           <br>Stuttgarter Herrn ein Vorschlag gemacht, oder ein besonderer
+                           <br>Verein gegründet werden sollte? Uhland und Keller hier würden
+                           <br>einem solchen Verein gewiß auch eher beitreten, während sie
+                           <br>auf die Stuttgarter Sache, so wie sie jezt ist, gleich mir nichts
+                           <br>halten.
+                           <br>Indem ich innigst wünsche, daß Gott Sie und die Ihrigen
+                           <br>im neuen Jahre gnädig behüten möge, verharre ich mit
+                           <br>der alten Verehrung
+                           <br>Euer Hochwohlgeboren
+                           <br>Tübgn 9. Jan 1840.
+                           <br>gehorsamster Diener
+                           <br>L. Reyscher.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwohlgeboren
+                           <br>Herrn Oberforstmeister Freiherrn
+                           <br>von Laßberg
+                           <br>in
+                           <br>Meersburg
+                           <br>am Bodensee</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochwohlgeborner Freiherr!
+                           Ich hoffte meiner Antwort auf Ihre verehrliche Zuschrift die fehlenden Bogen
+                           des Schwabenspiegels beifügen zu können; allein da Fues neuerlich in
+                           dieser Sache etwas langsamer Natur geworden, so muß ich mich begnü-
+                           gen, Ihnen die beiden Bogen der Vorrede vorzulegen, was noch
+                           vor dem Druke im Msc. selbst geschehen wäre, wenn ich nicht gefürchtet
+                           hätte, dadurch abermals aufzuhalten. Heute habe ich wieder eine
+                           Correctur von dem Handschriften-Verzeichniß erhalten, außer
+                           welchem nun nur noch 1 Bogen zu druken ist, was hoffentlich in
+                           den nächsten 14 Tagen geschehen wird.
+                           Ob Sie mit der Vorrede zufrieden sind. Einen Fehler habe
+                           ich S. VIII gemacht, indem ich von keinem zweiten Sohn wußte
+                           und Frau v. Laßberg überdiß wünschte, daß (mit Rüksicht auf
+                           den Fürsten) der Schluß des Nekrolog geändert würde. Ich hatte
+                           vor dem Druk Herrn v. Schönweiler in Rottenburg den Bo-
+                           gen mitgetheilt, der nichts zu ändern wußte. Nun wird
+                           das Blatt umgedrukt werden. Sollten Euer Hochwohlge-
+                           boren noch einen Anstand finden, so könnte hierauf immer
+                           noch Rüksicht genommen werden, da vor 14 Tagen die Bogen
+                           nicht ausgegeben werden. Jedenfalls bitte ich ganz</p>
+                        
+                        <p>
+                           ergebenst, mir Ihre Meinung unverholen mitzutheilen, da
+                           ich wohl jezt einsehe, daß bei weniger Eile der Aufsaz
+                           besser hätte werden kön̄en, und daß es überhaupt besser
+                           gewesen wäre, wen̄ Sie Sich demselben unterzogen
+                           hätten.
+                           In dem Abdruke des Rechtsbuchs habe ich zwar wirkliche
+                           Unrichtigkeiten gefunden, zB. statt Nu Au und ich würde
+                           mir deswegen die Mühe genommen haben, eine genaue
+                           Vergleichung mit der Handschrift zu treffen, wen̄ sich diß
+                           auch hinsichtlich der Zürcher Handschrift hätte ausführen
+                           lassen. Allein diese hat Wakernagel noch. Daher
+                           unterlies ich denn auch das drukehler-Verzeichniß
+                           ganz, zumal da es scheint, daß Sie solches nicht für
+                           streng nothwendig gehalten haben.
+                           Die Handschriften, den Grosfolio-druk und sämt-
+                           liche Papiere Ihres Herrn Sohnes habe ich Ihrer Frau
+                           Schwiegertochter bei ihrer lezten Anwesenheit mitge-
+                           geben.
+                           Der Plan des literarischen Vereins in Stuttgart hat
+                           mich nicht sehr erquikt. Noch nie – ausser in Frankreich –
+                           ist wohl etwas der Art mehr in's Blaue hinein unter-
+                           nom̄en worden. Ich habe mehrere Bedenken bei der
+                           Sache, die mich abhalten, dem meisterlosen Schiffe meine
+                           11 fl. anzuvertrauen: 1, ist nur einer bei der Sache, der
+                           von alten Dingen weiß: Kausler. 2, wollen die Herren
+                           wie ich höre 6 Bände jährlich druken lassen, worunter sehr
+                           viele Gesandtschaftsberichte u. andere unwichtige u. wohl
+                           auch unwahre Dinge. 3. ist der Plan zu umfassend. 4, schliessen</p>
+                        
+                        <p>
+                           sie kritische Ausgaben aus - also werden am Ende sämtliche Manuscripte
+                           eines Codex gedrukt werden, denn die kritische Ausgabe soll ja die
+                           verschiedenen verglichenen Handschriften entbehrlich machen, und eine
+                           allein ohne Varianten ersezt den Druk der andern nicht. 5. Soll für den
+                           Bogen höchstens 3 fl. gegeben werden. Dafür finden sie, wenn es glükt,
+                           hie und da einen reichen Liebhaber, aber wenig Gelehrte, die
+                           von ihrem Fleiße leben.
+                           Gescheidter wäre es gewesen, einen Verein für schwäbische Geschichte
+                           und Alterthümer zu gründen, der leider noch nicht besteht, und
+                           der so viele Schäze noch bekannt machen könte. Begierig bin ich, die
+                           Ansicht Eurer Hochwohlgeboren hierüber zu hören, und ob Sie nicht
+                           glauben, daß gerade in dieser specielleren Richtung entweder den
+                           Stuttgarter Herrn ein Vorschlag gemacht, oder ein besonderer
+                           Verein gegründet werden sollte? Uhland und Keller hier würden
+                           einem solchen Verein gewiß auch eher beitreten, während sie
+                           auf die Stuttgarter Sache, so wie sie jezt ist, gleich mir nichts
+                           halten.
+                           Indem ich innigst wünsche, daß Gott Sie und die Ihrigen
+                           im neuen Jahre gnädig behüten möge, verharre ich mit
+                           der alten Verehrung
+                           Euer Hochwohlgeboren
+                           Tübgn 9. Jan 1840.
+                           gehorsamster Diener
+                           L. Reyscher.</p>
+                        
+                        <p>
+                           Sr. Hochwohlgeboren
+                           Herrn Oberforstmeister Freiherrn
+                           von Laßberg
+                           in
+                           Meersburg
+                           am Bodensee</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.52,9.055556], label: "Tübingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

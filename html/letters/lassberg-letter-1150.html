@@ -1,0 +1,403 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Melchior Kirchhofer an Joseph von Laßberg (28.02.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1639</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2155</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1639/">https://dl.ub.uni-freiburg.de/diglit/autogr1639/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stein d. 28. Fbr. 1827.
+                           <br>Aeußerst angenehm war es mir von Ewr Hochwohlgeb, wieder nicht
+                           <br>nur einige Zeilen sondern eine so angenehme und belehrende Epistel
+                           <br>zu erhalten in Begleit der mir besonders der voran stehenden Waapen-
+                           <br>bücher wegen so wichtigen Chronic, die ich Ihnen vor acht Tagen schon zu-
+                           <br>rükgesendet hätte, wenn unser Constanzer bey gefrornem See, wie er sonst
+                           <br>zu thun pflegt. den Landweg eingeschlagen. Schon die Sprache des Chronisten
+                           <br>zog mich an, dan seine ehrliche Erzählung. Er verläugnet allen clericalischen
+                           <br>Geist, da er Heinrich IV. Parthey nimt u. steht immer auf der Seite der Aebte,
+                           <br>die die Wißenschaften pflegten. Uebrigens ist die Geschichte des Cls warnend
+                           <br>genug wie die herrlichsten Kräfte verschleudert wurden. Wie komt es, daß der
+                           <br>Vfr so plözlich abbricht ohne ein Ende anzukündigen?
+                           <br>Der mir unentbehrliche Cod D. Alem, für deßen Anerbietung ich Ih-
+                           <br>nen danke, steht immer an meiner Seite aber ich habe denselben nur, freilich
+                           <br>seit Jahr und Tagen, aus unserer Prediger Bibliothec, (die den Rest der
+                           <br>Bibliothec von A. Heiligen in sich enthält) entlehnt, und dieses Lehen hätte
+                           <br>ich gern gegen einen Erbbesiz vertauscht. Ich bedaure, daß die Fortsezung,
+                           <br>wie mir auch Herr von Müllinen berichtet, noch unbenuzt in Freiburg
+                           <br>liegt.
+                           <br>Warum ich Salemsweiler schreibe? Zuerst könte ich sagen, daß ich von
+                           <br>Jugend an daran gewöhnt wurde, da mein Vater sehr lang in diesem Closter
+                           <br>bekant und Freund des lezten Abtes war, aber ich schrieb da würklich nach</p>
+                        
+                        <p>
+                           <br>der Urkunde Salem. Die Mönche müßen diesen biblischen Nahmen dem allge-
+                           <br>mein bekannten vorgezogen haben.
+                           <br>Die Nahmen der Edelleute und Bürger welche den Verkauf des
+                           <br>Salzlehens unterschrieben sind:
+                           <br>C. Schultheis
+                           <br>Egbrecht der Aeltere
+                           <br>von Randenburg.
+                           <br>H. am Stad.
+                           <br>H. Hün
+                           <br>B. Brümßi
+                           <br>Willhelm von Tüfen.
+                           <br>H. Būri, der Rothe.
+                           <br>B. Magzer (vom Werd)
+                           <br>Egbr. Rot (v. Randenburg)
+                           <br>C. Schwager.
+                           <br>B. von Urlingen Ritter.
+                           <br>Ulr. von Zurzach od. Urzach.
+                           <br>H. an dem Stade der Stachter.
+                           <br>Fr. Knüllenbrod.
+                           <br>H. Tregel.
+                           <br>H. Taban.
+                           <br>H. Brūmßi.
+                           <br>Ulr. von Jestetten.
+                           <br>C. Greflinower.
+                           <br>C. von Hemendal.
+                           <br>Herre Schriber.
+                           <br>B. Stumerlin.
+                           <br>H. von Tūngen.
+                           <br>Fribold.
+                           <br>Peter von Tüffen.
+                           <br>Hans u. Peter die Löwen.
+                           <br>H. Roder.
+                           <br>Willhelm Heggizi.
+                           <br>Willhelm u. Rūder Gebrüder
+                           <br>Im Thurn.
+                           <br>H. Werler.
+                           <br>Waldher Mul.
+                           <br>Der Roder.
+                           <br>Der Wolhūser.
+                           <br>Der Krenkinger.
+                           <br>B. von Füla.
+                           <br>B. Gutjaar.
+                           <br>B. Lupfe.
+                           <br>Walther Rinower.
+                           <br>B. von Stūlingen.
+                           <br>Burk von Bußlingen
+                           <br>H. Wiß der junger.
+                           <br>Burk. Sūfina.
+                           <br>Bertold Kūlline.
+                           <br>Burkard Mezger u. sin Sun
+                           <br>Cun. H...brand, wahrscheinlich
+                           <br>Hildbrand.</p>
+                        
+                        <p>
+                           <br>Die von Stülingen kommen schon in unsern ältesten Urkunden vor: Gerung 1093.
+                           <br>Lutold 1131. Rupert, Friderich. Bertold 1253. als Bürgen. Hans Ott ist 1390
+                           <br>Bürge für die Stadt. Rüeger nent noch 1414 einen Heinrich seßhaft auf
+                           <br>Blumberg. Wo lebte die Nonne dieses Geschlechts, die so schöne Gemählde
+                           <br>machte? –. Die von Krenkingen u. Weißenburg kommen in unsern Schriften
+                           <br>sehr oft vor. Rüeger führt Viele an, auch aus dem Grund, weil Stumph sie
+                           <br>kaum berührt und Lazius sie ganz übergangen. Ich habe noch weit mehrern
+                           <br>als Rüeger von diesem Geschlecht zusamengezogen, aber weder über seine Ab-
+                           <br>stammung noch Verwandtschaft bin ich im Reinen. Beede Geschlechter kommen schon
+                           <br>im Anfang des zwölften Jahrhunderts vor. – Da "abelan" noch bey mindern
+                           <br>oder nach mindern, nachlaßen steht, und auch fallen laßen bedeütet, habe ich
+                           <br>leztere Bedeütung um so viel lieber angenommen, weil der Gang unserer
+                           <br>Strafgeseze jzt noch der gleiche ist. Man läßt zuerst nach u. dan läßt man
+                           <br>sie fallen. Wegen der Abstamung des Wortes Kehlhof und seiner Recht-
+                           <br>schreibung nach dem Stammwort haben Sie ganz recht. Woher der Nahme
+                           <br>Hegau kommen möge ist mir noch nicht klar und darum bleibe ich bey der
+                           <br>gewöhnlichen Schreibart. Ihre Ableitung will mir nicht ganz einleüchten.
+                           <br>Sollte es so zu verwerfen seyn, daß ein Hego das Land bewohnt habe?
+                           <br>Der so seltene Nahme Hego wohl gleichbedeütend mit Ego ist ja in dem
+                           <br>benachbarten Fürstenberg. Stam uralt. –. Guntmadingen im Klettgau, ehe-
+                           <br>mals Guntmaringen, verwechslen Sie wahrscheinlich mit Gotterdingen,
+                           <br>in unserer Volkssprache Gottmadingen, Götmadingen in dem Codex
+                           <br>Tradit. von A. Heiligen. Solche Leser wünsche ich mir imer aus deren Be-
+                           <br>merkungen Belehrung geschöpft werden kann. –. Der B. Otto, von dem Sie
+                           <br>den angeführten Rodel besizen residirte um 1430 in Schafh., wohin er
+                           <br>sich wegen in Constanz ausgebrochener bürgerlicher Unruhen flüchtete.
+                           <br>T hic fuit Comes de Stülingen, dedicationi ecclae Alpirsbach año 1099 adfuit. Neugart
+                           episc. Constant I. 428.</p>
+                        
+                        <p>
+                           <br>Hefterspüel. in spätern Zeiten eine Besizung mehrerer Edeln von Schafh.
+                           <br>habe ich in unsern Schriften nur zweÿmal gefunden, nehmlich 1317 der Ritter
+                           <br>Hans, welcher dem Niclaus von Fülach einen Hof verkaufte. # Johann soll 1373.
+                           <br>der lezte dieses Geschlechts gewesen seyn. Nach Werdmüllers Memorabilien war
+                           <br># und Ulrich von Hefterspüel der 1278 Bürger in Schafh war. Er war
+                           <br>unter jenen 150, welche nach Neujahrsblatt V. p. 5. (unten) unterzeichneten.
+                           <br>Adelheid von H. 1259 die erste Aebtißin in Wurmspach am obern Zürichersee.
+                           <br>Das dem Schloß H. so nahe liegende Rheinau enthilt gewis genauere Nachrichten,
+                           <br>aber ich glaube nicht, daß jezt ein Mönch dort sey, der über solche Dinge Aus-
+                           <br>kunft geben könte. Wißenschaft muß man in unsern Klöstern keine suchen – In
+                           <br>Herrlibergers Topographie sind der Hof u. die Ruinen von H. abgebildet, nebst
+                           <br>dem doppelten Wappen, das eine wie 449 (Reichenauer Wappen) das andere dreÿ
+                           <br>schwarze Posthörner im gelben Feld. Singen u. dichten könte man dort wohl, denn
+                           <br>der Wein von H. ist jezt noch als vortreflich bekant –.
+                           <br>Ich verglich die Wappen, die vor der Reichen. Chronik stehen mit den
+                           <br>Wappen, die Rüger in seinem adelichen Geschlechter=buch abgebildet hat und
+                           <br>fand nur beÿ Wenigen Unterschied. Klingenberg hat beÿ Rgr. im schwarzen
+                           <br>= Reich. W. Feld kleine gelbe Flämchen u. über dem Schild ein gelbes Rad. Henkart
+                           ist beÿ Rgr.
+                           <br>194. ganz verschieden es hat in dem größern weißen einen kleinern schwarzen Schild.
+                           Die
+                           <br>Sicheln von Hüfingen (Reich. W. 488) sind beÿ Rgr. nicht zakicht u. gehen nicht ins
+                           schwarze
+                           <br>Feld, den es ist oben nur ein schwarzer Balke Ein anderes Wappen von Hüfingen
+                           <br>hat im rothen Feld einen schiefen gewürfelten Querbalken. Gachnang (Reich. W. 96)
+                           beÿ
+                           <br>Rgr. statt eines Steinbocks ein Einhorn in weißem Feld. Göberg (Reich. W. 243)</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stein d. 28. Fbr. 1827.
+                           Aeußerst angenehm war es mir von Ewr Hochwohlgeb, wieder nicht
+                           nur einige Zeilen sondern eine so angenehme und belehrende Epistel
+                           zu erhalten in Begleit der mir besonders der voran stehenden Waapen-
+                           bücher wegen so wichtigen Chronic, die ich Ihnen vor acht Tagen schon zu-
+                           rükgesendet hätte, wenn unser Constanzer bey gefrornem See, wie er sonst
+                           zu thun pflegt. den Landweg eingeschlagen. Schon die Sprache des Chronisten
+                           zog mich an, dan seine ehrliche Erzählung. Er verläugnet allen clericalischen
+                           Geist, da er Heinrich IV. Parthey nimt u. steht immer auf der Seite der Aebte,
+                           die die Wißenschaften pflegten. Uebrigens ist die Geschichte des Cls warnend
+                           genug wie die herrlichsten Kräfte verschleudert wurden. Wie komt es, daß der
+                           Vfr so plözlich abbricht ohne ein Ende anzukündigen?
+                           Der mir unentbehrliche Cod D. Alem, für deßen Anerbietung ich Ih-
+                           nen danke, steht immer an meiner Seite aber ich habe denselben nur, freilich
+                           seit Jahr und Tagen, aus unserer Prediger Bibliothec, (die den Rest der
+                           Bibliothec von A. Heiligen in sich enthält) entlehnt, und dieses Lehen hätte
+                           ich gern gegen einen Erbbesiz vertauscht. Ich bedaure, daß die Fortsezung,
+                           wie mir auch Herr von Müllinen berichtet, noch unbenuzt in Freiburg
+                           liegt.
+                           Warum ich Salemsweiler schreibe? Zuerst könte ich sagen, daß ich von
+                           Jugend an daran gewöhnt wurde, da mein Vater sehr lang in diesem Closter
+                           bekant und Freund des lezten Abtes war, aber ich schrieb da würklich nach</p>
+                        
+                        <p>
+                           der Urkunde Salem. Die Mönche müßen diesen biblischen Nahmen dem allge-
+                           mein bekannten vorgezogen haben.
+                           Die Nahmen der Edelleute und Bürger welche den Verkauf des
+                           Salzlehens unterschrieben sind:
+                           C. Schultheis
+                           Egbrecht der Aeltere
+                           von Randenburg.
+                           H. am Stad.
+                           H. Hün
+                           B. Brümßi
+                           Willhelm von Tüfen.
+                           H. Būri, der Rothe.
+                           B. Magzer (vom Werd)
+                           Egbr. Rot (v. Randenburg)
+                           C. Schwager.
+                           B. von Urlingen Ritter.
+                           Ulr. von Zurzach od. Urzach.
+                           H. an dem Stade der Stachter.
+                           Fr. Knüllenbrod.
+                           H. Tregel.
+                           H. Taban.
+                           H. Brūmßi.
+                           Ulr. von Jestetten.
+                           C. Greflinower.
+                           C. von Hemendal.
+                           Herre Schriber.
+                           B. Stumerlin.
+                           H. von Tūngen.
+                           Fribold.
+                           Peter von Tüffen.
+                           Hans u. Peter die Löwen.
+                           H. Roder.
+                           Willhelm Heggizi.
+                           Willhelm u. Rūder Gebrüder
+                           Im Thurn.
+                           H. Werler.
+                           Waldher Mul.
+                           Der Roder.
+                           Der Wolhūser.
+                           Der Krenkinger.
+                           B. von Füla.
+                           B. Gutjaar.
+                           B. Lupfe.
+                           Walther Rinower.
+                           B. von Stūlingen.
+                           Burk von Bußlingen
+                           H. Wiß der junger.
+                           Burk. Sūfina.
+                           Bertold Kūlline.
+                           Burkard Mezger u. sin Sun
+                           Cun. H...brand, wahrscheinlich
+                           Hildbrand.</p>
+                        
+                        <p>
+                           Die von Stülingen kommen schon in unsern ältesten Urkunden vor: Gerung 1093.
+                           Lutold 1131. Rupert, Friderich. Bertold 1253. als Bürgen. Hans Ott ist 1390
+                           Bürge für die Stadt. Rüeger nent noch 1414 einen Heinrich seßhaft auf
+                           Blumberg. Wo lebte die Nonne dieses Geschlechts, die so schöne Gemählde
+                           machte? –. Die von Krenkingen u. Weißenburg kommen in unsern Schriften
+                           sehr oft vor. Rüeger führt Viele an, auch aus dem Grund, weil Stumph sie
+                           kaum berührt und Lazius sie ganz übergangen. Ich habe noch weit mehrern
+                           als Rüeger von diesem Geschlecht zusamengezogen, aber weder über seine Ab-
+                           stammung noch Verwandtschaft bin ich im Reinen. Beede Geschlechter kommen schon
+                           im Anfang des zwölften Jahrhunderts vor. – Da "abelan" noch bey mindern
+                           oder nach mindern, nachlaßen steht, und auch fallen laßen bedeütet, habe ich
+                           leztere Bedeütung um so viel lieber angenommen, weil der Gang unserer
+                           Strafgeseze jzt noch der gleiche ist. Man läßt zuerst nach u. dan läßt man
+                           sie fallen. Wegen der Abstamung des Wortes Kehlhof und seiner Recht-
+                           schreibung nach dem Stammwort haben Sie ganz recht. Woher der Nahme
+                           Hegau kommen möge ist mir noch nicht klar und darum bleibe ich bey der
+                           gewöhnlichen Schreibart. Ihre Ableitung will mir nicht ganz einleüchten.
+                           Sollte es so zu verwerfen seyn, daß ein Hego das Land bewohnt habe?
+                           Der so seltene Nahme Hego wohl gleichbedeütend mit Ego ist ja in dem
+                           benachbarten Fürstenberg. Stam uralt. –. Guntmadingen im Klettgau, ehe-
+                           mals Guntmaringen, verwechslen Sie wahrscheinlich mit Gotterdingen,
+                           in unserer Volkssprache Gottmadingen, Götmadingen in dem Codex
+                           Tradit. von A. Heiligen. Solche Leser wünsche ich mir imer aus deren Be-
+                           merkungen Belehrung geschöpft werden kann. –. Der B. Otto, von dem Sie
+                           den angeführten Rodel besizen residirte um 1430 in Schafh., wohin er
+                           sich wegen in Constanz ausgebrochener bürgerlicher Unruhen flüchtete.
+                           T hic fuit Comes de Stülingen, dedicationi ecclae Alpirsbach año 1099 adfuit. Neugart
+                           episc. Constant I. 428.</p>
+                        
+                        <p>
+                           Hefterspüel. in spätern Zeiten eine Besizung mehrerer Edeln von Schafh.
+                           habe ich in unsern Schriften nur zweÿmal gefunden, nehmlich 1317 der Ritter
+                           Hans, welcher dem Niclaus von Fülach einen Hof verkaufte. # Johann soll 1373.
+                           der lezte dieses Geschlechts gewesen seyn. Nach Werdmüllers Memorabilien war
+                           # und Ulrich von Hefterspüel der 1278 Bürger in Schafh war. Er war
+                           unter jenen 150, welche nach Neujahrsblatt V. p. 5. (unten) unterzeichneten.
+                           Adelheid von H. 1259 die erste Aebtißin in Wurmspach am obern Zürichersee.
+                           Das dem Schloß H. so nahe liegende Rheinau enthilt gewis genauere Nachrichten,
+                           aber ich glaube nicht, daß jezt ein Mönch dort sey, der über solche Dinge Aus-
+                           kunft geben könte. Wißenschaft muß man in unsern Klöstern keine suchen – In
+                           Herrlibergers Topographie sind der Hof u. die Ruinen von H. abgebildet, nebst
+                           dem doppelten Wappen, das eine wie 449 (Reichenauer Wappen) das andere dreÿ
+                           schwarze Posthörner im gelben Feld. Singen u. dichten könte man dort wohl, denn
+                           der Wein von H. ist jezt noch als vortreflich bekant –.
+                           Ich verglich die Wappen, die vor der Reichen. Chronik stehen mit den
+                           Wappen, die Rüger in seinem adelichen Geschlechter=buch abgebildet hat und
+                           fand nur beÿ Wenigen Unterschied. Klingenberg hat beÿ Rgr. im schwarzen
+                           = Reich. W. Feld kleine gelbe Flämchen u. über dem Schild ein gelbes Rad. Henkart
+                           ist beÿ Rgr.
+                           194. ganz verschieden es hat in dem größern weißen einen kleinern schwarzen Schild.
+                           Die
+                           Sicheln von Hüfingen (Reich. W. 488) sind beÿ Rgr. nicht zakicht u. gehen nicht ins
+                           schwarze
+                           Feld, den es ist oben nur ein schwarzer Balke Ein anderes Wappen von Hüfingen
+                           hat im rothen Feld einen schiefen gewürfelten Querbalken. Gachnang (Reich. W. 96)
+                           beÿ
+                           Rgr. statt eines Steinbocks ein Einhorn in weißem Feld. Göberg (Reich. W. 243)</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.659444,8.859167], label: "Stein", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

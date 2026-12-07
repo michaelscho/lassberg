@@ -1,0 +1,394 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (11.12.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11441 (HS00900346)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2276</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>den 15n Januar 1830. 6 figorate und die zeichnungen
+                           <br>aus dem pariser codex per constanz franco geschikt.
+                           <br>Stuttgart den 11 ten Decbr. 1829.
+                           <br>freitag abends.
+                           <br>Innigst verehrter Herr Baron!
+                           <br>So eben läuft Ihre dritte gütige Sendung, die in purem Gelde besteht, ein;
+                           <br>Ihre lieben, lieben Briefe sind, der erste ziemlich spät, letzten Samstag, der zweite
+                           <br>viel schneller am Sontag eingetroffen; auf alles wollte ich nicht antworten, bis
+                           <br>ich Cotta's Entschließung als das wichtigste melden könnte.
+                           <br>Jetzt kan ich's und thu's mit leichtem Herzen. Cotta will in Alles
+                           <br>eingehen, der Freiburger Universität die Exemplare des isten Theils
+                           <br>abkaufen, die übrigen Stipulationen ihr, so wie Herrn Grafen v. Mülinen
+                           <br>und Ihnen, in Beziehung auf Freiexemplare, zusichern; will sogar, obwohl
+                           <br>ihm das etwas sauer zu geschehen scheint, den Druck durch Herrn Ban-
+                           <br>hard in Constanz, der unter den angegebenen Bedingungen für
+                           <br>12 f per Bogen in Quart, für Druck und Papier zu sorgen hat, veran-
+                           <br>stalten lassen und stellt alles auf diese Weise Ihnen anheim;
+                           <br>nur bittet er Sie, sich zu versichern daß der Druckherr nicht
+                           <br>mehr Exemplare druckt, und frägt noch an, ob Sie nicht glauben
+                           <br>daß die Auflage etwas kleiner (vielleicht 750) gemacht wer-
+                           <br>den sollte, was dann natürlich die Druckkosten auch um etwas
+                           <br>vermindern würde. doch ist das nur Anfrage. Sie könnten
+                           <br>also sogleich mit dem Drucke beginnen lassen. Uhland und
+                           <br>ich sind ganz vergnügt über diese Wendung. Ein doppelter
+                           <br>Titel, wie Sie ihn vorschlagen, ist gewiß sehr zweckmäßig.
+                           <br>Aber Ihr Name, das bedingt Cotta, muß voranstehen. Ich
+                           <br>glaube er würde den seinigen gern auf irgend eine
+                           <br>Weise dem Ihrigen aßociren zb. sumtibus J. de Laßberg*)
+                           <br>et J. F. de Cotta. In libraria J. G. Cottæ. oder so etwas.
+                           <br>doch sind das nur Vermuthungen von mir, und Sie werden
+                           <br>sich ja doch in unmittelbarere Berührung mit ihm oder
+                           <br>der Handlung setzen. Da lassen Sie seine Wünsche an sich
+                           <br>kommen und ich bitte Sie nichts von dem, was ich Ihnen
+                           <br>*) nur sofern Sie ds Mscrpt u. die Mühe schenken ohne alle weitere
+                           <br>Beziehung oder Verbindlichkeit. Den Druck und
+                           <br>Alles zahlt Cotta ganz.</p>
+                        
+                        <p>
+                           <br>hier darüber schriebe, zu erwähnen.
+                           <br>Ich hoffte imer einen solchen Erfolg bei Cotta; den Ihr Anerbieten
+                           <br>ist gar zu großmüthig und nobel, als daß es nicht reizen
+                           <br>sollte. Das Probeblatt ist recht schön; darf ich einen kleinen
+                           <br>Nachtrag zur Correctur beisteuern? L. 10 von unten steht
+                           <br>consitutus st. constitutus; und L. 3 von unten (in den Noten) Lec.
+                           <br>statt Jer.
+                           <br>Nun zu dem übrigen Inhalt Ihrer theuren Briefe. Daß Sophie
+                           <br>mit der Mlle Stoll Sie so übel berathen, bedauert sie herzlich; so hat
+                           <br>sie sich dieselbe freilich keineswegs gedacht; eine andere, wie es
+                           <br>scheint tauglichere Person hat ihr wieder abgesagt, weil ihre
+                           <br>Verwandte sie nicht so entfernt haben wollen; darüber ist viele
+                           <br>Zeit verloren gegangen. Sophie, die sich Ihnen voll inniger Ver-
+                           <br>ehrung empfiehlt und selbst schreiben würde wen es ihr nicht
+                           <br>aus übrigens erfreulichen Gründen (die nur die Mailänder
+                           <br>Reise verbieten werden) unaufhörlich übel wäre, —
+                           <br>Sophie bittet Sie nun, sie nur wissen zu lassen, auf wel-
+                           <br>chen Termin eine gewünschte und erwünschte Person bei Ihnen
+                           <br>einzutreten hätte dann will sie neue Schritte namentlich
+                           <br>bei der wie sie glaubt auf dem Schwarzwalde befindlichen
+                           <br>Jungfer Weisser versuchen; übrigens bittet sie Sie, falls Sie
+                           <br>inzwischen jemand taugliches fänden, zuzugreifen, den sie
+                           <br>wird nichts definitiv abschließen, ohne Sie vorher gefragt zu haben.
+                           <br>Das Schreiben der Frau Doctorin hat meine l.
+                           <br>Frau nicht weniger gefreut, als Ihre lieben Zeilen; wir
+                           <br>beide haben sie als eine biedre, treffliche Frau kennen
+                           <br>gelernt und empfehlen uns Ihr, wen Sie noch in der Villa
+                           <br>ist, aufs herzlichste.
+                           <br>Vom herrlichen Donauthal denke ich allerdings
+                           <br>gelegentlich im Morgenblatt zu sprechen. Wen ich</p>
+                        
+                        <p>
+                           <br>noch einige kleine critische Arbeiten hinter mir habe, will ich auch
+                           <br>an den reichen poet. Stoff, den ich aus Ihrem Horte mitgenom-
+                           <br>men habe, gehen; zunächst an die altengl. Romanzen und
+                           <br>an den Adalgis. den Sigenot hat Schönhut noch immer, der
+                           <br>thut, als wenn er nicht existirte.
+                           <br>Ihre Notiz über den Schweickhard war mir ganz grausig;
+                           <br>davon hatte ich freilich keine Ahnung; meiner Frau war er aber
+                           <br>immer ein wenig unheimlich. der Schlingel sprach so unbe-
+                           <br>fangen über Poesie, als wenn er ein integer vitae scelerisque
+                           <br>purus wäre!!
+                           <br>Denken Sie, lieber Herr Baron! wie angenehm wir letzten
+                           <br>Sonntag durch einen Besuch Ihres verehrten Sohnes, des Regierungs-
+                           <br>raths, überrascht wurden, der mit seiner Frau, dem Hexenmeister
+                           <br>Paganini zu Ehren, von Sigmaringen heruntergeflogen
+                           <br>war, und uns besuchen wollte, während wir gerade in Degerloch
+                           <br>blauen Aether athmeten. Er nahm am Montag ein Mittagessen
+                           <br>bei uns an, zu dem ich unsern geliebten Uhland (der Sie
+                           <br>aufs innigste grüßt, auch so oft ich es vergesse zu schreiben) und
+                           <br>seinen Freund Dr. juris und Landstand Walz einlud;
+                           <br>wir waren recht herzlich beisammen und Uhland erfreute
+                           <br>sich, wie er mir selbst sagte, "seiner tüchtigen, biedern
+                           <br>"Gesinnung wie seines gesunden Verstandes."
+                           <br>Ja wohl ist Uhland jetzt der höchste Titel in Schwaben;
+                           <br>wenn man es nur in Schwaben selbst auch einsehen wollte!
+                           <br>doch jetzt scheint es endlich erkannt werden zu wollen;
+                           <br>der Senat hat ihn jetzt unanim zu Prof. Conzens Stelle
+                           <br>vorgeschlagen "als einen Gelehrten, auf welchen das Inland
+                           <br>"und das Ausland, als auf eine Zierde "schaut". außer
+                           <br>Uhland hat man noch pro forma meinen Namen genannt
+                           <br>was mir immer wohlthut, wenn ich mir auch sagen muß:
+                           <br>longo sed proximus intervallo.
+                           <br>Ich hoffe nun Ihnen unseres theuren Freundes Beför-
+                           <br>derung nach Tübingen, welche Sie prophezeien, bald melden
+                           <br>zu können.</p>
+                        
+                        <p>
+                           <br>Der Besuch Ihres lieben Sohnes hat uns Eppishausen wieder
+                           <br>ganz vor die Seele gerufen. Wie innig froh waren wir
+                           <br>bei Ihnen.
+                           <br>Von dem wackern Puppikofer habe ich vor wenigen
+                           <br>Tagen die Steinerburg als Beitrag für Dalps Burgen-
+                           <br>werk erhalten mit recht herzlichen Zeilen; ich lege ein
+                           <br>Blättchen Antwort bei, daß Sie vielleicht geneigt nach
+                           <br>Bischofszell befördern. —
+                           <br>Daß ich Lebret nicht vergesse; meine Frau war bei sr Schwester,
+                           <br>diese weiß aber gar nichts von einem Friedericus II aureus,
+                           <br>Seine Sachen sind noch alle versiegelt. Von ihrer eignen
+                           <br>Schwester, der Staatsräthin Kielmeyer hörte Sophie, daß er in
+                           <br>den letzten Tagen von Gold gesprochen womit man nach sr
+                           <br>Genesung den Arzt etc. bezahlen solle. Dießes Gold hat sich
+                           <br>bis jezt nicht vorgefunden; vielleicht ist die Münze dabei.
+                           <br>Wird sie vorgefunden, so ist sie Ihnen zugesichert.
+                           <br>Für Orelli will ich, sobald die Bibliothecarii den Kopf,
+                           <br>den sie in Lebret verloren zu haben scheinen, wieder gefunden
+                           <br>haben, nach Cicerone forschen. Etwas (ich glaube Cod.
+                           <br>cartaceus Ciceronis de natura Deorum) ist auf
+                           <br>der Privatbibliothek. Bald mehr davon.
+                           <br>Jezt nur noch die innigsten, dankbarsten Empfehlungen
+                           <br>von Sophie und Ihrem voll Liebe und Verehrung
+                           <br>im Herzen ergebensten
+                           <br>G. Schwab.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           den 15n Januar 1830. 6 figorate und die zeichnungen
+                           aus dem pariser codex per constanz franco geschikt.
+                           Stuttgart den 11 ten Decbr. 1829.
+                           freitag abends.
+                           Innigst verehrter Herr Baron!
+                           So eben läuft Ihre dritte gütige Sendung, die in purem Gelde besteht, ein;
+                           Ihre lieben, lieben Briefe sind, der erste ziemlich spät, letzten Samstag, der zweite
+                           viel schneller am Sontag eingetroffen; auf alles wollte ich nicht antworten, bis
+                           ich Cotta's Entschließung als das wichtigste melden könnte.
+                           Jetzt kan ich's und thu's mit leichtem Herzen. Cotta will in Alles
+                           eingehen, der Freiburger Universität die Exemplare des isten Theils
+                           abkaufen, die übrigen Stipulationen ihr, so wie Herrn Grafen v. Mülinen
+                           und Ihnen, in Beziehung auf Freiexemplare, zusichern; will sogar, obwohl
+                           ihm das etwas sauer zu geschehen scheint, den Druck durch Herrn Ban-
+                           hard in Constanz, der unter den angegebenen Bedingungen für
+                           12 f per Bogen in Quart, für Druck und Papier zu sorgen hat, veran-
+                           stalten lassen und stellt alles auf diese Weise Ihnen anheim;
+                           nur bittet er Sie, sich zu versichern daß der Druckherr nicht
+                           mehr Exemplare druckt, und frägt noch an, ob Sie nicht glauben
+                           daß die Auflage etwas kleiner (vielleicht 750) gemacht wer-
+                           den sollte, was dann natürlich die Druckkosten auch um etwas
+                           vermindern würde. doch ist das nur Anfrage. Sie könnten
+                           also sogleich mit dem Drucke beginnen lassen. Uhland und
+                           ich sind ganz vergnügt über diese Wendung. Ein doppelter
+                           Titel, wie Sie ihn vorschlagen, ist gewiß sehr zweckmäßig.
+                           Aber Ihr Name, das bedingt Cotta, muß voranstehen. Ich
+                           glaube er würde den seinigen gern auf irgend eine
+                           Weise dem Ihrigen aßociren zb. sumtibus J. de Laßberg*)
+                           et J. F. de Cotta. In libraria J. G. Cottæ. oder so etwas.
+                           doch sind das nur Vermuthungen von mir, und Sie werden
+                           sich ja doch in unmittelbarere Berührung mit ihm oder
+                           der Handlung setzen. Da lassen Sie seine Wünsche an sich
+                           kommen und ich bitte Sie nichts von dem, was ich Ihnen
+                           *) nur sofern Sie ds Mscrpt u. die Mühe schenken ohne alle weitere
+                           Beziehung oder Verbindlichkeit. Den Druck und
+                           Alles zahlt Cotta ganz.</p>
+                        
+                        <p>
+                           hier darüber schriebe, zu erwähnen.
+                           Ich hoffte imer einen solchen Erfolg bei Cotta; den Ihr Anerbieten
+                           ist gar zu großmüthig und nobel, als daß es nicht reizen
+                           sollte. Das Probeblatt ist recht schön; darf ich einen kleinen
+                           Nachtrag zur Correctur beisteuern? L. 10 von unten steht
+                           consitutus st. constitutus; und L. 3 von unten (in den Noten) Lec.
+                           statt Jer.
+                           Nun zu dem übrigen Inhalt Ihrer theuren Briefe. Daß Sophie
+                           mit der Mlle Stoll Sie so übel berathen, bedauert sie herzlich; so hat
+                           sie sich dieselbe freilich keineswegs gedacht; eine andere, wie es
+                           scheint tauglichere Person hat ihr wieder abgesagt, weil ihre
+                           Verwandte sie nicht so entfernt haben wollen; darüber ist viele
+                           Zeit verloren gegangen. Sophie, die sich Ihnen voll inniger Ver-
+                           ehrung empfiehlt und selbst schreiben würde wen es ihr nicht
+                           aus übrigens erfreulichen Gründen (die nur die Mailänder
+                           Reise verbieten werden) unaufhörlich übel wäre, —
+                           Sophie bittet Sie nun, sie nur wissen zu lassen, auf wel-
+                           chen Termin eine gewünschte und erwünschte Person bei Ihnen
+                           einzutreten hätte dann will sie neue Schritte namentlich
+                           bei der wie sie glaubt auf dem Schwarzwalde befindlichen
+                           Jungfer Weisser versuchen; übrigens bittet sie Sie, falls Sie
+                           inzwischen jemand taugliches fänden, zuzugreifen, den sie
+                           wird nichts definitiv abschließen, ohne Sie vorher gefragt zu haben.
+                           Das Schreiben der Frau Doctorin hat meine l.
+                           Frau nicht weniger gefreut, als Ihre lieben Zeilen; wir
+                           beide haben sie als eine biedre, treffliche Frau kennen
+                           gelernt und empfehlen uns Ihr, wen Sie noch in der Villa
+                           ist, aufs herzlichste.
+                           Vom herrlichen Donauthal denke ich allerdings
+                           gelegentlich im Morgenblatt zu sprechen. Wen ich</p>
+                        
+                        <p>
+                           noch einige kleine critische Arbeiten hinter mir habe, will ich auch
+                           an den reichen poet. Stoff, den ich aus Ihrem Horte mitgenom-
+                           men habe, gehen; zunächst an die altengl. Romanzen und
+                           an den Adalgis. den Sigenot hat Schönhut noch immer, der
+                           thut, als wenn er nicht existirte.
+                           Ihre Notiz über den Schweickhard war mir ganz grausig;
+                           davon hatte ich freilich keine Ahnung; meiner Frau war er aber
+                           immer ein wenig unheimlich. der Schlingel sprach so unbe-
+                           fangen über Poesie, als wenn er ein integer vitae scelerisque
+                           purus wäre!!
+                           Denken Sie, lieber Herr Baron! wie angenehm wir letzten
+                           Sonntag durch einen Besuch Ihres verehrten Sohnes, des Regierungs-
+                           raths, überrascht wurden, der mit seiner Frau, dem Hexenmeister
+                           Paganini zu Ehren, von Sigmaringen heruntergeflogen
+                           war, und uns besuchen wollte, während wir gerade in Degerloch
+                           blauen Aether athmeten. Er nahm am Montag ein Mittagessen
+                           bei uns an, zu dem ich unsern geliebten Uhland (der Sie
+                           aufs innigste grüßt, auch so oft ich es vergesse zu schreiben) und
+                           seinen Freund Dr. juris und Landstand Walz einlud;
+                           wir waren recht herzlich beisammen und Uhland erfreute
+                           sich, wie er mir selbst sagte, "seiner tüchtigen, biedern
+                           "Gesinnung wie seines gesunden Verstandes."
+                           Ja wohl ist Uhland jetzt der höchste Titel in Schwaben;
+                           wenn man es nur in Schwaben selbst auch einsehen wollte!
+                           doch jetzt scheint es endlich erkannt werden zu wollen;
+                           der Senat hat ihn jetzt unanim zu Prof. Conzens Stelle
+                           vorgeschlagen "als einen Gelehrten, auf welchen das Inland
+                           "und das Ausland, als auf eine Zierde "schaut". außer
+                           Uhland hat man noch pro forma meinen Namen genannt
+                           was mir immer wohlthut, wenn ich mir auch sagen muß:
+                           longo sed proximus intervallo.
+                           Ich hoffe nun Ihnen unseres theuren Freundes Beför-
+                           derung nach Tübingen, welche Sie prophezeien, bald melden
+                           zu können.</p>
+                        
+                        <p>
+                           Der Besuch Ihres lieben Sohnes hat uns Eppishausen wieder
+                           ganz vor die Seele gerufen. Wie innig froh waren wir
+                           bei Ihnen.
+                           Von dem wackern Puppikofer habe ich vor wenigen
+                           Tagen die Steinerburg als Beitrag für Dalps Burgen-
+                           werk erhalten mit recht herzlichen Zeilen; ich lege ein
+                           Blättchen Antwort bei, daß Sie vielleicht geneigt nach
+                           Bischofszell befördern. —
+                           Daß ich Lebret nicht vergesse; meine Frau war bei sr Schwester,
+                           diese weiß aber gar nichts von einem Friedericus II aureus,
+                           Seine Sachen sind noch alle versiegelt. Von ihrer eignen
+                           Schwester, der Staatsräthin Kielmeyer hörte Sophie, daß er in
+                           den letzten Tagen von Gold gesprochen womit man nach sr
+                           Genesung den Arzt etc. bezahlen solle. Dießes Gold hat sich
+                           bis jezt nicht vorgefunden; vielleicht ist die Münze dabei.
+                           Wird sie vorgefunden, so ist sie Ihnen zugesichert.
+                           Für Orelli will ich, sobald die Bibliothecarii den Kopf,
+                           den sie in Lebret verloren zu haben scheinen, wieder gefunden
+                           haben, nach Cicerone forschen. Etwas (ich glaube Cod.
+                           cartaceus Ciceronis de natura Deorum) ist auf
+                           der Privatbibliothek. Bald mehr davon.
+                           Jezt nur noch die innigsten, dankbarsten Empfehlungen
+                           von Sophie und Ihrem voll Liebe und Verehrung
+                           im Herzen ergebensten
+                           G. Schwab.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

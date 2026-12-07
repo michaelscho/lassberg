@@ -1,0 +1,235 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Jakob Horner (10.12.1819).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong>488</p>
+                        <p><strong>Registernummer (Harris): </strong>331</p>
+                        <p><strong>Gedruck in: </strong><a href="-">H. Blümmer, Aus Briefen an J.J. Horner (1773-1831). In: Zürcher Taschenbuch NP 14
+                              (1891), S. 1-26, S. 19/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>488.
+                           <br>Eppishausen am 10tn Dezbr 1819.
+                           <br>Euer Wolgeboren!
+                           <br>Sage ich für die bei der Friesischen bücheraukzion
+                           <br>so freundlich übernommene bemühung den verbindlichsten dank und lege hier den betrag
+                           <br>der fl: 16. 24 Xr bei: allein, nun ist den 16 &amp; 17t dieses wieder eine Aukzion bei
+                           Wuest.
+                           <br>Heißt das nicht die Unbescheidenheit zu weit treiben, wenn ich Ihre Gefälligkeit schon
+                           <br>wieder in Anspruch nehme, und bitte, durch einen Ihrer bekannten die auf der
+                           <br>beilage verzeichnete Kommission gelegenheitlich besorgen zu laßen? Hauptsächlich
+                           <br>ist es mir um meinen liebling Luzian, und um meinen Landsmann P.
+                           <br>Abraham Megerle von Krähenheinstetten, sonst a Sancta Clara genannt dabei
+                           <br>zu tun. Abwesend von Aukzionen kann man nicht wol d. Preise vorhinein
+                           <br>bestimmen; weil so viel dabei v. der Konkurrenz der bücherliebhaber abhängt,
+                           <br>am liebsten verläßt man sich auf die Einsicht seiner Freunde.
+                           <br>Ihre gütige Nachweisung in betref meiner 7 oriental: Manuskripte, werde
+                           <br>ich dankbar benuzen. So viel weiß ich schon daß eines davon persisch ist u. den Rosen-
+                           <br>garten ds Sadi enthält. Wenn sie einigen Werth haben; so werde ich sie einmal
+                           <br>einer öffentlich bibliotheke schenken; denn mich nügen sie nichts und kosten auch</p>
+                        
+                        <p>
+                           <br>nicht viel; ich habe sie einem Hauptmann abgekauft, der sie meist aus Spanien
+                           <br>mitgebracht hat.
+                           <br>Sie haben mich in betref ds Nibelungen Liedes wieder getröstet und
+                           <br>ich fürchte nicht dß die Sache ins Stoken gerate, so lange Sie Ihre freundschaftliche
+                           <br>Hand nicht davon abziehen.
+                           <br>H. M. Usterj wird Ihnen gesagt haben, was H. Minister
+                           <br>v. Stein, rüksichtlich einer neuen Ausgabe der Maneß'schen Sammlung
+                           <br>für ein Ansinnen an mich macht. Ich habe ihm geantwortet, daß er vorläufig
+                           <br>für die Herbeischaffung der Handschrift sorgen solle, welche die Franzosen dem
+                           <br>nommé Stein vielleicht nicht gerne anvertrauen werden; aber er hat schon
+                           <br>Leute hinter sich, welche sie an seiner Statt verlangen können, u. denen man
+                           <br>sie nicht abschlagen wird. Bekömmt Er die Handschrift; so wollen wir dann
+                           <br>die Ausgabe in der Schweiz machen, und ich zäle dabei vorzüglich auf
+                           <br>Ihren und Herren Usterj's Beistand. Daß die Heidelberger, Colmarer,
+                           <br>Jenenser, Leipziger und Dresdner, u. besonders der Codex Weingartensis in</p>
+                        
+                        <p>
+                           <br>Stuttgardt müßen verglichen und die erheblichen lesarten beigedrukt werden, versteht
+                           <br>sich. So könnte man am Ende zu einer teutschen Anthologie ds Mittelalters
+                           <br>gelangen. Sehr begierig bin ich auf die Probe in Steindruk von meinem Nibl:
+                           <br>Kodx. von München habe ich sehr schöne Schriftproben in Sen̄efelders Anleitung
+                           <br>zum Steindruk gesehen: allein, sie sind alle von großer Schrift, und ds Reine
+                           <br>und Scharfe der kleinen Fraktur im Steindruke zu geben, bleibt noch immer eine
+                           <br>große Schwierigkeit.
+                           <br>So eben erhalte ich von H. Usterj die Versicherung dß H. Hegj mir ds Kästce
+                           <br>noch zum Neujar senden will. Gottlob!
+                           <br>Leben Sie recht wol, aufrichtig verehrt von
+                           <br>Ihrem
+                           <br>ergebensten
+                           <br>J: v: Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           488.
+                           Eppishausen am 10tn Dezbr 1819.
+                           Euer Wolgeboren!
+                           Sage ich für die bei der Friesischen bücheraukzion
+                           so freundlich übernommene bemühung den verbindlichsten dank und lege hier den betrag
+                           der fl: 16. 24 Xr bei: allein, nun ist den 16 &amp; 17t dieses wieder eine Aukzion bei
+                           Wuest.
+                           Heißt das nicht die Unbescheidenheit zu weit treiben, wenn ich Ihre Gefälligkeit schon
+                           wieder in Anspruch nehme, und bitte, durch einen Ihrer bekannten die auf der
+                           beilage verzeichnete Kommission gelegenheitlich besorgen zu laßen? Hauptsächlich
+                           ist es mir um meinen liebling Luzian, und um meinen Landsmann P.
+                           Abraham Megerle von Krähenheinstetten, sonst a Sancta Clara genannt dabei
+                           zu tun. Abwesend von Aukzionen kann man nicht wol d. Preise vorhinein
+                           bestimmen; weil so viel dabei v. der Konkurrenz der bücherliebhaber abhängt,
+                           am liebsten verläßt man sich auf die Einsicht seiner Freunde.
+                           Ihre gütige Nachweisung in betref meiner 7 oriental: Manuskripte, werde
+                           ich dankbar benuzen. So viel weiß ich schon daß eines davon persisch ist u. den Rosen-
+                           garten ds Sadi enthält. Wenn sie einigen Werth haben; so werde ich sie einmal
+                           einer öffentlich bibliotheke schenken; denn mich nügen sie nichts und kosten auch</p>
+                        
+                        <p>
+                           nicht viel; ich habe sie einem Hauptmann abgekauft, der sie meist aus Spanien
+                           mitgebracht hat.
+                           Sie haben mich in betref ds Nibelungen Liedes wieder getröstet und
+                           ich fürchte nicht dß die Sache ins Stoken gerate, so lange Sie Ihre freundschaftliche
+                           Hand nicht davon abziehen.
+                           H. M. Usterj wird Ihnen gesagt haben, was H. Minister
+                           v. Stein, rüksichtlich einer neuen Ausgabe der Maneß'schen Sammlung
+                           für ein Ansinnen an mich macht. Ich habe ihm geantwortet, daß er vorläufig
+                           für die Herbeischaffung der Handschrift sorgen solle, welche die Franzosen dem
+                           nommé Stein vielleicht nicht gerne anvertrauen werden; aber er hat schon
+                           Leute hinter sich, welche sie an seiner Statt verlangen können, u. denen man
+                           sie nicht abschlagen wird. Bekömmt Er die Handschrift; so wollen wir dann
+                           die Ausgabe in der Schweiz machen, und ich zäle dabei vorzüglich auf
+                           Ihren und Herren Usterj's Beistand. Daß die Heidelberger, Colmarer,
+                           Jenenser, Leipziger und Dresdner, u. besonders der Codex Weingartensis in</p>
+                        
+                        <p>
+                           Stuttgardt müßen verglichen und die erheblichen lesarten beigedrukt werden, versteht
+                           sich. So könnte man am Ende zu einer teutschen Anthologie ds Mittelalters
+                           gelangen. Sehr begierig bin ich auf die Probe in Steindruk von meinem Nibl:
+                           Kodx. von München habe ich sehr schöne Schriftproben in Sen̄efelders Anleitung
+                           zum Steindruk gesehen: allein, sie sind alle von großer Schrift, und ds Reine
+                           und Scharfe der kleinen Fraktur im Steindruke zu geben, bleibt noch immer eine
+                           große Schwierigkeit.
+                           So eben erhalte ich von H. Usterj die Versicherung dß H. Hegj mir ds Kästce
+                           noch zum Neujar senden will. Gottlob!
+                           Leben Sie recht wol, aufrichtig verehrt von
+                           Ihrem
+                           ergebensten
+                           J: v: Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

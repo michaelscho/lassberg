@@ -1,0 +1,304 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (06.06.1834).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11450 (HS00900359)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2499</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Lieber, theurer Herr Baron!
+                           <br>Was werden Sie von mir denken, daß ich so spät erst daran gehe, Ihnen
+                           <br>für alle die Liebe zu danken die ich mit meinen Knaben abermals
+                           <br>bei Ihnen und durch Sie genossen habe? Gewiß ist mein Reisegesell-
+                           <br>schafter, der von denselben Gefühlen der Dankbarkeit durchdrungen
+                           <br>ist, mir längst hierin zuvorgekommen. Aber er traf auch nicht
+                           <br>wie ich, eine Epistel aus Bremen von der fernen Hausfrau und
+                           <br>Tochter, neben fünf Druckcorrecturen und zehnerlei Amts- und
+                           <br>andern Geschäften an. Jener erfreuliche Brief, der mir von
+                           <br>meinen entfernten Lieben die allerbesten Nachrichten brachte
+                           <br>und in welchem Ihrer, hochzuverehrender Freund, ganz besonders
+                           <br>gedacht ist, bedurfte einer schleunigen Antwort, und da sich
+                           <br>in diese eine ganze Reisebeschreibung verwob, so hatte ich
+                           <br>drei Tage lang daran zu schreiben, was mir freilich eine Lust
+                           <br>und keine Arbeit war. Nun ist der Brief auf der Post,
+                           <br>und ich erfülle eine ebenso angenehme und ebenso heilige
+                           <br>Pflicht, indem ich gegen Sie, edler, aufopfernder Freund,
+                           <br>den selbst körperliches Leiden nicht abhalten konnte, sich
+                           <br>uns, die Sie so lang umlagert hielten, rücksichtslos zu
+                           <br>widmen, ein ganzes Herz voll Dank auszuschütten.</p>
+                        
+                        <p>
+                           <br>Da ich weiß, daß Sie auch an unsern weiteren Reiseschritten
+                           <br>noch Antheil nehmen, so erzähle ich Ihnen kürzlich, daß es uns auch
+                           <br>auf dem Rückweg noch sehr gut gegangen ist. An dem Tage da
+                           <br>wir Sie verließen, kamen wir noch bis in ds altwurtembergsche
+                           <br>Dorf Neuhausen ob Eck, wo der greise Kronenwirth Storz in
+                           <br>einem seiner Fenster eine hübsche gemalte Glasscheibe besitzt,
+                           <br>die sein Urahn, ebenfalls Kronenwirth Storz, im J. 1689
+                           <br>von dem kathol. Pfarrer von Schwandorf, seinem befreundeten
+                           <br>Nachbar, geschenkt erhielt, und welche die ganze Familie dieses
+                           <br>Wirths darstellt; auf dem untern großen Felde die Wirthin
+                           <br>und ihn, einen Schwarzwälder, in schöner spanischer Tracht mit
+                           <br>natürlichem Haar, schwarzem Wams, weißer Halskrause
+                           <br>und violetten Strümpfen; im obern kleinern Felde seine
+                           <br>Kinder, die ältern Söhne schon in Allonge perukken
+                           <br>und französischen LeibRökken; Alles recht schmuck wie
+                           <br>noch jezt diese stattliche BauernHerberge reinlich und nobel
+                           <br>war.
+                           <br>Den andern Tag durchstreiften wir beim heitersten
+                           <br>Himel das köstliche Donauthal mit seinen Burgen
+                           <br>bis Werbenwag und Beuren, zum Theil gefahren noch
+                           <br>bis Hechingen, wo uns im Speiseziuner eine herrliche
+                           <br>Nachtigall Tafelmusik machte.
+                           <br>Am dritten Nachmittag war ich mit den imer
+                           <br>rüstigen, in Gedanken unaufhörlich von Eppishausen
+                           <br>zehrenden Jungen schon bei meinem lieben
+                           <br>Uhland und seiner Hausfrau, denen ich nicht
+                           <br>genug von Ihnen erzählen konnte. Uhland wird</p>
+                        
+                        <p>
+                           <br>Ihnen vielleicht in diesem Augenblicke schon geschrieben haben.
+                           <br>er hofft, so zuversichtlich wie ich, daß Sie bei Ihrer glücklichen
+                           <br>Rückkehr aus Westphalen bei uns einkehren werden! Uhland
+                           <br>hat gottlob wieder gedichtet, sechserlei herrliche, ganz seinen Geist
+                           <br>und sein Gemüth athmende Lieder, unter andern eine
+                           <br>„Geisterkelter“, die der Nachtwächter von Weinsberg sieht, der
+                           <br>von neuem Weine träumt, weil er den alten im Kopfe hat.
+                           <br>Seine 8te Auflage wird nun nächstens gedruckt werden.
+                           <br>Bei dieser Gelegenheit wollte ich auch, hier am Sonntag an-
+                           <br>gekommen, bei Cotta wegen Ihres Liederbandes anklopfen.
+                           <br>er war aber auf seine Güter verreist: sobald er zurück-
+                           <br>kommt, werde ich die Sache wieder aufnehmen.
+                           <br>Mein armer Freund, Hofkaplan Grüneisen, der sich zu
+                           <br>einer literarischen Reise in die Schweiz vorbereitete, wird
+                           <br>durch den höchstwahrscheinlichen Verlust eines geliebten Sohns
+                           <br>der ihm droht in schwerem Kummer zurückgehalten. Darf ich
+                           <br>Ihrem Gedächtniß die liter. Anfrage, einen Reformations-
+                           <br>schriftsteller betreffend, zurückrufen welche ich mir erlaubt
+                           <br>habe, Ihnen bei unsrer ersten Ankunft schriftlich von ihm
+                           <br>zu übergeben.
+                           <br>Meine Kleinen, Emilie und Ludwig, fand ich so wohl
+                           <br>daß ich sie mit dem Hausmädchen bereits auf einige Tage
+                           <br>nach Tübingen entlassen habe. –
+                           <br>Darf ich Sie bitten mich dem liebenswürdigen Herrn
+                           <br>dem treuen Beschützer meiner Söhne mit
+                           <br>diesen aufs dankbarste und wärmste zu empfehlen?
+                           <br>Zugleich ergreifen die Jungens Ihre liebe Hand und
+                           <br>küssen sie voll innigem Danke, und ich zeichne in
+                           <br>der angenehmen und sichern Hoffnung baldigen
+                           <br>Wiedersehens unter meinem Dache, innigst
+                           <br>verehrter, theurer Mann, als
+                           <br>Stuttgart den 8ten Juny 1834.
+                           <br>Ihr
+                           <br>ewig verpflichteter
+                           <br>G. Schwab.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Lieber, theurer Herr Baron!
+                           Was werden Sie von mir denken, daß ich so spät erst daran gehe, Ihnen
+                           für alle die Liebe zu danken die ich mit meinen Knaben abermals
+                           bei Ihnen und durch Sie genossen habe? Gewiß ist mein Reisegesell-
+                           schafter, der von denselben Gefühlen der Dankbarkeit durchdrungen
+                           ist, mir längst hierin zuvorgekommen. Aber er traf auch nicht
+                           wie ich, eine Epistel aus Bremen von der fernen Hausfrau und
+                           Tochter, neben fünf Druckcorrecturen und zehnerlei Amts- und
+                           andern Geschäften an. Jener erfreuliche Brief, der mir von
+                           meinen entfernten Lieben die allerbesten Nachrichten brachte
+                           und in welchem Ihrer, hochzuverehrender Freund, ganz besonders
+                           gedacht ist, bedurfte einer schleunigen Antwort, und da sich
+                           in diese eine ganze Reisebeschreibung verwob, so hatte ich
+                           drei Tage lang daran zu schreiben, was mir freilich eine Lust
+                           und keine Arbeit war. Nun ist der Brief auf der Post,
+                           und ich erfülle eine ebenso angenehme und ebenso heilige
+                           Pflicht, indem ich gegen Sie, edler, aufopfernder Freund,
+                           den selbst körperliches Leiden nicht abhalten konnte, sich
+                           uns, die Sie so lang umlagert hielten, rücksichtslos zu
+                           widmen, ein ganzes Herz voll Dank auszuschütten.</p>
+                        
+                        <p>
+                           Da ich weiß, daß Sie auch an unsern weiteren Reiseschritten
+                           noch Antheil nehmen, so erzähle ich Ihnen kürzlich, daß es uns auch
+                           auf dem Rückweg noch sehr gut gegangen ist. An dem Tage da
+                           wir Sie verließen, kamen wir noch bis in ds altwurtembergsche
+                           Dorf Neuhausen ob Eck, wo der greise Kronenwirth Storz in
+                           einem seiner Fenster eine hübsche gemalte Glasscheibe besitzt,
+                           die sein Urahn, ebenfalls Kronenwirth Storz, im J. 1689
+                           von dem kathol. Pfarrer von Schwandorf, seinem befreundeten
+                           Nachbar, geschenkt erhielt, und welche die ganze Familie dieses
+                           Wirths darstellt; auf dem untern großen Felde die Wirthin
+                           und ihn, einen Schwarzwälder, in schöner spanischer Tracht mit
+                           natürlichem Haar, schwarzem Wams, weißer Halskrause
+                           und violetten Strümpfen; im obern kleinern Felde seine
+                           Kinder, die ältern Söhne schon in Allonge perukken
+                           und französischen LeibRökken; Alles recht schmuck wie
+                           noch jezt diese stattliche BauernHerberge reinlich und nobel
+                           war.
+                           Den andern Tag durchstreiften wir beim heitersten
+                           Himel das köstliche Donauthal mit seinen Burgen
+                           bis Werbenwag und Beuren, zum Theil gefahren noch
+                           bis Hechingen, wo uns im Speiseziuner eine herrliche
+                           Nachtigall Tafelmusik machte.
+                           Am dritten Nachmittag war ich mit den imer
+                           rüstigen, in Gedanken unaufhörlich von Eppishausen
+                           zehrenden Jungen schon bei meinem lieben
+                           Uhland und seiner Hausfrau, denen ich nicht
+                           genug von Ihnen erzählen konnte. Uhland wird</p>
+                        
+                        <p>
+                           Ihnen vielleicht in diesem Augenblicke schon geschrieben haben.
+                           er hofft, so zuversichtlich wie ich, daß Sie bei Ihrer glücklichen
+                           Rückkehr aus Westphalen bei uns einkehren werden! Uhland
+                           hat gottlob wieder gedichtet, sechserlei herrliche, ganz seinen Geist
+                           und sein Gemüth athmende Lieder, unter andern eine
+                           „Geisterkelter“, die der Nachtwächter von Weinsberg sieht, der
+                           von neuem Weine träumt, weil er den alten im Kopfe hat.
+                           Seine 8te Auflage wird nun nächstens gedruckt werden.
+                           Bei dieser Gelegenheit wollte ich auch, hier am Sonntag an-
+                           gekommen, bei Cotta wegen Ihres Liederbandes anklopfen.
+                           er war aber auf seine Güter verreist: sobald er zurück-
+                           kommt, werde ich die Sache wieder aufnehmen.
+                           Mein armer Freund, Hofkaplan Grüneisen, der sich zu
+                           einer literarischen Reise in die Schweiz vorbereitete, wird
+                           durch den höchstwahrscheinlichen Verlust eines geliebten Sohns
+                           der ihm droht in schwerem Kummer zurückgehalten. Darf ich
+                           Ihrem Gedächtniß die liter. Anfrage, einen Reformations-
+                           schriftsteller betreffend, zurückrufen welche ich mir erlaubt
+                           habe, Ihnen bei unsrer ersten Ankunft schriftlich von ihm
+                           zu übergeben.
+                           Meine Kleinen, Emilie und Ludwig, fand ich so wohl
+                           daß ich sie mit dem Hausmädchen bereits auf einige Tage
+                           nach Tübingen entlassen habe. –
+                           Darf ich Sie bitten mich dem liebenswürdigen Herrn
+                           dem treuen Beschützer meiner Söhne mit
+                           diesen aufs dankbarste und wärmste zu empfehlen?
+                           Zugleich ergreifen die Jungens Ihre liebe Hand und
+                           küssen sie voll innigem Danke, und ich zeichne in
+                           der angenehmen und sichern Hoffnung baldigen
+                           Wiedersehens unter meinem Dache, innigst
+                           verehrter, theurer Mann, als
+                           Stuttgart den 8ten Juny 1834.
+                           Ihr
+                           ewig verpflichteter
+                           G. Schwab.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

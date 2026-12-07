@@ -1,0 +1,587 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Heinrich Tanner (14.09.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0002, Band 1, 7 u 12b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>151</p>
+                        <p><strong>Registernummer (Harris): </strong>591</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 110-14/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Zürich d. 29. Juni 1828.
+                           <br>8.,
+                           <br>Mein l. Freund!
+                           <br>Vor allem muß ich mich entschuldigen, daß ich Dir die Acta über den Schw. Schü-
+                           <br>tzenverein noch nicht zurückgeschickt habe. Jene Arbeit ist durch Anderes unter-
+                           <br>brochen, aber keineswegs aufgegeben worden. – Die erste Numer der Schw-
+                           <br>Ex Villa Epponis, 14 Septbr. 1827.
+                           <br>Es hat mich recht ser gefreut, mein vererter Tannerus! auch wieder
+                           <br>einmal Ire schriftzüge zu erbliken und zu hören, dß Ire guten
+                           <br>gesinnungen für mich noch immer die alten sind: ich zweifelte,
+                           <br>ungeachtet Ires etwas langen stillschweigens, nicht daran; weil
+                           <br>ich auch mich selbst keiner änderung fähig halte; aber, es war
+                           <br>mir doch lieber es von Irer eigenen hand zu lesen.
+                           <br>Ich habe äusserst unangenemer familien verhältnisse wegen, schon
+                           <br>im May meinen herd verlassen müssen und bin erst im august
+                           <br>wieder in meine Waldeinsamkeit zurukgekert. Jch habe inzwischen
+                           <br>allerlei gesehen, das merkwürdigste darunter, war mir der ort, wo
+                           <br>der viel besungene herzog Ernst v: Schwaben, der son hermanns
+                           <br>u. der kaiserin Gisela, und werner von Kyburg iren freundes-
+                           <br>bund mit irem heldenblute besiegelten /: 1034 :/. In einer
+                           <br>tiefen wilden schlucht, wo drei felsentäler mit rauschenden
+                           <br>waldbächen zusammenfliessen, stehen hoch auf granit-
+                           <br>felsen die trümmer der aller welt verborgenen burg Falkenstein:
+                           <br>gegen über auf einem grasigen niedern hügel, wo das treffen
+                           <br>vorgieng in dem diese teutschen heroen teutscher freundschaft mit
+                           <br>iren feinden fielen, erhebt sich ein uraltes kirchlein, vermut-
+                           <br>lich von der betrübten mutter den manen des unglüklichen sones
+                           <br>auf der todes stätte errichtet; das ganze von den schwarzen
+                           <br>für Dich bey; Andern wirst
+                           <br>u. darum wird man
+                           <br>Post beziehen können.
+                           <br>habe ich an Häusler ge-
+                           <br>er laßen; kein Bern
+                           <br>ein wichtiger Anlaß zeigt,
+                           <br>man sich auf den kleinen
+                           <br>in der M. Lhr. beschränken.
+                           <br>auch Anekdötchen u. dergl.,
+                           <br>Zusammenkunft in Baden
+                           <br>haben. Wir sind auf ei-
+                           <br>für meine Person gehe späte
+                           <br>Hinausschieben der Zusam-
+                           <br>Appenzeller-Zeitung bey
+                           <br>des Monathblattes?
+                           <br>Dein Nüscheler.
+                           <br>zu
+                           <br>u.
+                           <br>er
+                           <br>Ingenium!
+                           <br>ort</p>
+                        
+                        <p>
+                           <br>des M
+                           <br>Aarau
+                           <br>schatten düsterer tannenwälder umgeben. Lange stand ich da
+                           <br>und liess die traurige geschichte noch einmal vor meinen augen
+                           <br>vorüber gehen. Ich sahe die Kriegsleute des graven mangold
+                           <br>v. Nellenburg u. des bischofs Warman v. Constanz /: er selbst aus eine
+                           <br>zweige des Kyburg: hauses, v. Dillingen :/ zuerst auf der höhe des
+                           <br>gegenüberstehenden berges erscheinen, dann langsam u. vorsichtig
+                           <br>nach dem tale herabsteigen, sich in demselben ausbreiten und
+                           <br>vestsezen – dann nach und nach eine höhe nach der andern,
+                           <br>einen fels nach dem andern besezen und die kleine burg zu-
+                           <br>lezt ganz umzingeln: auf dem grünen hügel sah ich den graven
+                           <br>mangold eine stellung nemen und wo jezt die kappelle stehet,
+                           <br>das banner des reichs aufpflanzen. Ich hörte wie es anfieng in
+                           <br>der burg sich zu regen, wie der Türmer auf dr höchsten zinne über mir
+                           <br>mit dem horn ein zeichen gab, dß feinde sich sehen lassen, bald sah ich auf
+                           <br>dem obersten söller zwei reken erscheinen, unbewegt wie zwei junge Aren
+                           <br>standen sie da, jeder den arm um die Schultern des andern geschlungen und
+                           <br>trozig hinabschauend auf das gewimmel im tale. Im innern der burg
+                           <br>hörte ich die mannen auf und absteigen, die türen auf u. zuschlagen,
+                           <br>dann das rasslen der waffen, dann das zusammenrennen, endlich lauter
+                           <br>gespräche, die stimme der beiden freunde, den todesschwur: sich durchzu-
+                           <br>schlagen; oder mit d. feinden unterzugehen; vernemlich hörte ich die</p>
+                        
+                        <p>
+                           <br>Zürich d. 29. Juni 1828.
+                           <br>8.
+                           <br>Mein l. Freund.
+                           <br>Vor allem muß ich mich entschuldigen, daß ich Dir die Acta über den Schz. Schü-
+                           <br>tzenverein noch nicht zurückgeschickt habe. Jene Arbeit ist durch Anderes unter-
+                           <br>brochen, aber keineswegs
+                           <br>- Die erste Numer der Schz.-
+                           <br>zugbrüke fallen und die wakern hinabstürzen nach dem tale, ein kleiner
+                           <br>sie für Dich bey; Andere wirst
+                           <br>sen, u. darum wird man
+                           <br>haufe, aber alle für einen, wie 1444 bei S. Jakob; ich sahe sie ankommen in
+                           <br>Post beziehen können.
+                           <br>habe ich an Häusler ge-
+                           <br>dem tale, rasch den über felsen sich hinstürzenden waldbach über-
+                           <br>igen lassen; kein Baum
+                           <br>er ein wichtiger Anlaß zeigt,
+                           <br>schreiten, und aufwärts nach dem grünen rasenplaz dringen, wo der
+                           <br>man sich auf den kleinen
+                           <br>in der M. Chr. beschränken.
+                           <br>feind am diksten stand, ich sahe das alte Banner von Schwaben
+                           <br>, auch Anekdötchen u. dergl.,
+                           <br>voranwehen und den helmbusch des biedern Ernst, ich sahe die hinter
+                           <br>Zusammenkunft in Baden
+                           <br>inen aufgestellten krieger von iren felsen herabsteigen und im tale sich
+                           <br>ten haben. Wir sind auf ei-
+                           <br>in irem rüken schliessen, wie eine woge die vom felsufer zurükkeret.
+                           <br>für meine Person gehe späte-
+                           <br>es hinausschieben der Zusam-
+                           <br>Wie die edlen degen immer vorwärts dringen, den feindlichen Mangold
+                           <br>bey".
+                           <br>Appenzeller-Zeitung bey
+                           <br>erreichen, wie Ernsts schwert in niederschmettert den keiserknecht, und der
+                           <br>nr des Monathblattes.
+                           <br>kleine keil der falkensteiner die dichten, und immer dichteren scharen
+                           <br>der feinde zu durchbrechen strebt, wie sie endlich von der hinderhut
+                           <br>Dein Nüscheler.
+                           <br>erreicht, wieder hinabgezogen werden in die flut der schlacht, das
+                           <br>wogen hin und her, das erheben und versinken des schwäb. banners,
+                           <br>und endlich einen ungeheuren allgemeinen schrei, den die oeden klüfte
+                           <br>der felsen klagend zurükgeben - darauf die tiefe stille des
+                           <br>grabes - da mein freund! sah und hörte ich nichts mer; als den ran-
+                           <br>kenden epheu an dem turme von falkenstein und das ängstliche geschrei
+                           <br>der falken, die seine zinnen umkreisten. Das gesicht war aus und
+                           <br>ich stieg wieder herab in die wirkliche welt, wo mich der gute messner bei
+                           <br>der kleinen kapelle, mit einer schüssel voll milch erquikte; denn es war
+                           <br>mir ein ser heisser tag.
+                           <br>Ingenium!</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>Wenige wochen nach meiner nachhausekunft, überfielen mich der dichter unsers
+                           <br>herzogs Ernst Ludwig Uhland mit seiner lieben frau, eines abends als ich
+                           <br>eben an jenen genußreichen tag zu falkenstein dachte. Seit lange hat
+                           <br>mich nichts so erfreut! wir brachten vergnügte stunden mit einander
+                           <br>zu. Zu hause fand ich eine menge briefe, ich möchte sagen, beinahe aus
+                           <br>allen gegenden von Teutschland. Beneke aus Göttingen. Lachmann aus Berlin
+                           <br>Lang aus Ansbach /: dessen hamelburger reise Sie kennen :/ Schwab aus Stuttgard,
+                           <br>schikten mir ire jüngsten kinder zu. Grimm der Grimmatiker aus Kassel
+                           <br>Meusebach aus Berlin, Schmeller aus München, Maßmann und der
+                           <br>gute liebe Graff schrieben und schikten mir manches, so wie auch
+                           <br>mein guter nachbar Wessenberg seine christl: Bilder. Ich bin mit den
+                           <br>antworten noch nicht zu ende. ausser 2 grossos von Kais: Otto dem I
+                           <br>aus Graubündten ist mir nichts merkwürdiges in der Nummismatik
+                           <br>vorgekommen. Ein herr, der sich auf dem titelblatte Junius Faber
+                           <br>nennt schikte mir ein büchlein: Synglosse, oder grundsäze der sprach=
+                           <br>forschung, zu mit der bitte: es zu recensiren: da ich aber weder neueres,
+                           <br>noch besseres, als schon bekannt ist, darinn finde; werde ich mich dessen
+                           <br>wol enthalten. Allerdings recensire ich wol alles, was ich lese; aber
+                           <br>nur in gedanken, und mir ist nichts mer zuwieder als das: digito monstrari.
+                           <br>Adieu lieber Tannerus! meine augen sind ganz caput, aber wenn
+                           <br>ich auch blind werde, bleibe ich doch Ir alter ergebener freund
+                           <br>Josef Laßberg
+                           <br>Aarau</p>
+                        
+                        <p>
+                           <br>Herrn
+                           <br>Herrn Dr. u. Rathsherrn Tanner
+                           <br>zu Aarau
+                           <br>Gedrucktes.</p>
+                        
+                        <p>
+                           <br>Zürich d. 13. Sept.
+                           <br>1829.
+                           <br>13.,
+                           <br>Mein l. Freund.
+                           <br>„Was du nicht willst, daß dir geschieht, das thu' auch einem Andern nicht“ – muß ich
+                           nicht dir zwar, aber mir selbst
+                           <br>hinsichtlich deiner lezten Sendung zurufen. Es ist mir als Redakteur des Beobachters
+                           auch begegnet,
+                           <br>daß mir Einsendungen ohne meinen Willen, ja ein Mahl gegen meinen Willen in ein an=
+                           <br>12b 5.
+                           <br>Ich habe schon vor ankunft Ires briefes gehört, dß der Sempacher Verein
+                           <br>künftigen sommer im Thurgau die schlacht im Schwaderloch /: lege
+                           <br>melius Schwaderlohe :/ feiren will. Es tut mir leid Inen sagen
+                           <br>zu müßen, daß gar keine schlacht in Schwaderlohe war, und dß
+                           <br>das ganze sich auf einen erfolglosen scharmüzel /: 18 april 1499 :/ bei
+                           <br>Ermatingen beschränkt, den der einzige Stumpf, von allen schweizerisch
+                           <br>geschichtschreibern zu einer schlacht machen will. wo ist nun das
+                           <br>schlachtfeld? wo will der Verein sich versammeln und sein Fest
+                           <br>halten? auf der landstraße zwischen Ermattingen u. Constanz? aber
+                           <br>wo auf der 2 stunden langen linie? warscheinlich ist nicht einer
+                           <br>aus dem Vereine im stande den ort anzugeben, wo die von Ermat=
+                           <br>tingen zurükkerenden Schwaben v. d. Schweizern überfallen wurden.
+                           <br>Ich werde nicht bei diesem feste erscheinen; denn es ist angenomen
+                           <br>daß grav Wolf v. Fürstenberg im Schwaderloch geblieben, obschon er
+                           <br>urkundlich erwiesener maßen noch am 28 July, also mer als 100 tage
+                           <br>nach der sogenannten Schwaderloch schlacht, an den rat zu Basel schrieb
+                           <br>und um den leichnam seines bei Dornach gebliebenen Bruders Heinrich,
+                           <br>ansuchte: auch möchte ich nicht gerne mit eigenen oren über die
+                           <br>Schwaben schimpfen hören; worin meiner meinung nach die
+                           <br>freiheit nun und nimmer mer bestehet. aber daß Sie dann doch
+                           <br>auch auf ein par tage zu mir kommen, darauf zäle ich ganz
+                           <br>zuversichtlich.
+                           <br>sünden sehr ungehalten darüber. Also
+                           <br>er zu oder wünscht, daß sie anderwärts
+                           <br>ienen, obwohl der Suspensions artikel
+                           <br>in dieser Zeit kein bequemer
+                           <br>ie mir scheint, nicht an dem Staatsschrei=
+                           <br>inrichtung, daß man eine untergeord=
+                           <br>ich u. streng seyn wegen der Obern.
+                           <br>r in Zensurwacc, auch kein Beamter
+                           <br>it lang eine ähnliche Einrichtung
+                           <br>wenig vorsichtiger fahren, die Saß=
+                           <br>t, daß er eine größere Opposition
+                           <br>r der Fall war. Ein Streit mit
+                           <br>fatale Diversion. Grüße mir freund=
+                           <br>ihn siehst.
+                           <br>Dein Nüscheler.</p>
+                        
+                        <p>
+                           <br>Den alten franz: aureus, den Sie erhalten haben, wäre ich ser begierig
+                           <br>zu sehen, besonders wen er aus der fränk: Periode; oder derselben nahe
+                           <br>stehet. Jch habe jezt ein ser gutes werk über die münzen des mittelalters
+                           <br>vom Prof: Mader aus Prag in 6. Bänden. Daß Amsler geheuratet hat,
+                           <br>freuet mich um so mer, als er nun warscheinl: im Lande bleiben wird,
+                           <br>grüßsen Sie in und Troxler von mir. Was Sie mir von Frölich
+                           <br>schreiben befremdet mich; ich hielt in für einen durchaus geraden und
+                           <br>rüksichtslosen mann: ich habe kürzlich ein heftlein lieder von im
+                           <br>gelesen, wovon mir aber nur ser weniges gefallen hat.
+                           <br>Die Weinlese nähert sich uns mit schnellen schritten und verspricht
+                           <br>in unsern gegenden gut zu werden: warum koennen sie nicht zu
+                           <br>mir kommen, und mit mir singen: nunc est bibendum, nunc
+                           <br>pede libero pulsanda tellus! wir wollten dann etwas von dem
+                           <br>guten elfer ausgießsen, sub testudine fagi. Meine gicht=
+                           <br>schmerzen haben mich diesen ganzen somer frei gelassen: aber mit
+                           <br>meinen augen gehet es desto schlechter: Lumen oculorum meorum,
+                           <br>et ipsum non est mecum! Leben Sie wol und schreiben Sie
+                           <br>bald wieder Jrem
+                           <br>alten einsiedler am
+                           <br>fuße der alpen
+                           <br>Lasberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Zürich d. 29. Juni 1828.
+                           8.,
+                           Mein l. Freund!
+                           Vor allem muß ich mich entschuldigen, daß ich Dir die Acta über den Schw. Schü-
+                           tzenverein noch nicht zurückgeschickt habe. Jene Arbeit ist durch Anderes unter-
+                           brochen, aber keineswegs aufgegeben worden. – Die erste Numer der Schw-
+                           Ex Villa Epponis, 14 Septbr. 1827.
+                           Es hat mich recht ser gefreut, mein vererter Tannerus! auch wieder
+                           einmal Ire schriftzüge zu erbliken und zu hören, dß Ire guten
+                           gesinnungen für mich noch immer die alten sind: ich zweifelte,
+                           ungeachtet Ires etwas langen stillschweigens, nicht daran; weil
+                           ich auch mich selbst keiner änderung fähig halte; aber, es war
+                           mir doch lieber es von Irer eigenen hand zu lesen.
+                           Ich habe äusserst unangenemer familien verhältnisse wegen, schon
+                           im May meinen herd verlassen müssen und bin erst im august
+                           wieder in meine Waldeinsamkeit zurukgekert. Jch habe inzwischen
+                           allerlei gesehen, das merkwürdigste darunter, war mir der ort, wo
+                           der viel besungene herzog Ernst v: Schwaben, der son hermanns
+                           u. der kaiserin Gisela, und werner von Kyburg iren freundes-
+                           bund mit irem heldenblute besiegelten /: 1034 :/. In einer
+                           tiefen wilden schlucht, wo drei felsentäler mit rauschenden
+                           waldbächen zusammenfliessen, stehen hoch auf granit-
+                           felsen die trümmer der aller welt verborgenen burg Falkenstein:
+                           gegen über auf einem grasigen niedern hügel, wo das treffen
+                           vorgieng in dem diese teutschen heroen teutscher freundschaft mit
+                           iren feinden fielen, erhebt sich ein uraltes kirchlein, vermut-
+                           lich von der betrübten mutter den manen des unglüklichen sones
+                           auf der todes stätte errichtet; das ganze von den schwarzen
+                           für Dich bey; Andern wirst
+                           u. darum wird man
+                           Post beziehen können.
+                           habe ich an Häusler ge-
+                           er laßen; kein Bern
+                           ein wichtiger Anlaß zeigt,
+                           man sich auf den kleinen
+                           in der M. Lhr. beschränken.
+                           auch Anekdötchen u. dergl.,
+                           Zusammenkunft in Baden
+                           haben. Wir sind auf ei-
+                           für meine Person gehe späte
+                           Hinausschieben der Zusam-
+                           Appenzeller-Zeitung bey
+                           des Monathblattes?
+                           Dein Nüscheler.
+                           zu
+                           u.
+                           er
+                           Ingenium!
+                           ort</p>
+                        
+                        <p>
+                           des M
+                           Aarau
+                           schatten düsterer tannenwälder umgeben. Lange stand ich da
+                           und liess die traurige geschichte noch einmal vor meinen augen
+                           vorüber gehen. Ich sahe die Kriegsleute des graven mangold
+                           v. Nellenburg u. des bischofs Warman v. Constanz /: er selbst aus eine
+                           zweige des Kyburg: hauses, v. Dillingen :/ zuerst auf der höhe des
+                           gegenüberstehenden berges erscheinen, dann langsam u. vorsichtig
+                           nach dem tale herabsteigen, sich in demselben ausbreiten und
+                           vestsezen – dann nach und nach eine höhe nach der andern,
+                           einen fels nach dem andern besezen und die kleine burg zu-
+                           lezt ganz umzingeln: auf dem grünen hügel sah ich den graven
+                           mangold eine stellung nemen und wo jezt die kappelle stehet,
+                           das banner des reichs aufpflanzen. Ich hörte wie es anfieng in
+                           der burg sich zu regen, wie der Türmer auf dr höchsten zinne über mir
+                           mit dem horn ein zeichen gab, dß feinde sich sehen lassen, bald sah ich auf
+                           dem obersten söller zwei reken erscheinen, unbewegt wie zwei junge Aren
+                           standen sie da, jeder den arm um die Schultern des andern geschlungen und
+                           trozig hinabschauend auf das gewimmel im tale. Im innern der burg
+                           hörte ich die mannen auf und absteigen, die türen auf u. zuschlagen,
+                           dann das rasslen der waffen, dann das zusammenrennen, endlich lauter
+                           gespräche, die stimme der beiden freunde, den todesschwur: sich durchzu-
+                           schlagen; oder mit d. feinden unterzugehen; vernemlich hörte ich die</p>
+                        
+                        <p>
+                           Zürich d. 29. Juni 1828.
+                           8.
+                           Mein l. Freund.
+                           Vor allem muß ich mich entschuldigen, daß ich Dir die Acta über den Schz. Schü-
+                           tzenverein noch nicht zurückgeschickt habe. Jene Arbeit ist durch Anderes unter-
+                           brochen, aber keineswegs
+                           - Die erste Numer der Schz.-
+                           zugbrüke fallen und die wakern hinabstürzen nach dem tale, ein kleiner
+                           sie für Dich bey; Andere wirst
+                           sen, u. darum wird man
+                           haufe, aber alle für einen, wie 1444 bei S. Jakob; ich sahe sie ankommen in
+                           Post beziehen können.
+                           habe ich an Häusler ge-
+                           dem tale, rasch den über felsen sich hinstürzenden waldbach über-
+                           igen lassen; kein Baum
+                           er ein wichtiger Anlaß zeigt,
+                           schreiten, und aufwärts nach dem grünen rasenplaz dringen, wo der
+                           man sich auf den kleinen
+                           in der M. Chr. beschränken.
+                           feind am diksten stand, ich sahe das alte Banner von Schwaben
+                           , auch Anekdötchen u. dergl.,
+                           voranwehen und den helmbusch des biedern Ernst, ich sahe die hinter
+                           Zusammenkunft in Baden
+                           inen aufgestellten krieger von iren felsen herabsteigen und im tale sich
+                           ten haben. Wir sind auf ei-
+                           in irem rüken schliessen, wie eine woge die vom felsufer zurükkeret.
+                           für meine Person gehe späte-
+                           es hinausschieben der Zusam-
+                           Wie die edlen degen immer vorwärts dringen, den feindlichen Mangold
+                           bey".
+                           Appenzeller-Zeitung bey
+                           erreichen, wie Ernsts schwert in niederschmettert den keiserknecht, und der
+                           nr des Monathblattes.
+                           kleine keil der falkensteiner die dichten, und immer dichteren scharen
+                           der feinde zu durchbrechen strebt, wie sie endlich von der hinderhut
+                           Dein Nüscheler.
+                           erreicht, wieder hinabgezogen werden in die flut der schlacht, das
+                           wogen hin und her, das erheben und versinken des schwäb. banners,
+                           und endlich einen ungeheuren allgemeinen schrei, den die oeden klüfte
+                           der felsen klagend zurükgeben - darauf die tiefe stille des
+                           grabes - da mein freund! sah und hörte ich nichts mer; als den ran-
+                           kenden epheu an dem turme von falkenstein und das ängstliche geschrei
+                           der falken, die seine zinnen umkreisten. Das gesicht war aus und
+                           ich stieg wieder herab in die wirkliche welt, wo mich der gute messner bei
+                           der kleinen kapelle, mit einer schüssel voll milch erquikte; denn es war
+                           mir ein ser heisser tag.
+                           Ingenium!</p>
+                        
+                        <p>
+                           4.
+                           Wenige wochen nach meiner nachhausekunft, überfielen mich der dichter unsers
+                           herzogs Ernst Ludwig Uhland mit seiner lieben frau, eines abends als ich
+                           eben an jenen genußreichen tag zu falkenstein dachte. Seit lange hat
+                           mich nichts so erfreut! wir brachten vergnügte stunden mit einander
+                           zu. Zu hause fand ich eine menge briefe, ich möchte sagen, beinahe aus
+                           allen gegenden von Teutschland. Beneke aus Göttingen. Lachmann aus Berlin
+                           Lang aus Ansbach /: dessen hamelburger reise Sie kennen :/ Schwab aus Stuttgard,
+                           schikten mir ire jüngsten kinder zu. Grimm der Grimmatiker aus Kassel
+                           Meusebach aus Berlin, Schmeller aus München, Maßmann und der
+                           gute liebe Graff schrieben und schikten mir manches, so wie auch
+                           mein guter nachbar Wessenberg seine christl: Bilder. Ich bin mit den
+                           antworten noch nicht zu ende. ausser 2 grossos von Kais: Otto dem I
+                           aus Graubündten ist mir nichts merkwürdiges in der Nummismatik
+                           vorgekommen. Ein herr, der sich auf dem titelblatte Junius Faber
+                           nennt schikte mir ein büchlein: Synglosse, oder grundsäze der sprach=
+                           forschung, zu mit der bitte: es zu recensiren: da ich aber weder neueres,
+                           noch besseres, als schon bekannt ist, darinn finde; werde ich mich dessen
+                           wol enthalten. Allerdings recensire ich wol alles, was ich lese; aber
+                           nur in gedanken, und mir ist nichts mer zuwieder als das: digito monstrari.
+                           Adieu lieber Tannerus! meine augen sind ganz caput, aber wenn
+                           ich auch blind werde, bleibe ich doch Ir alter ergebener freund
+                           Josef Laßberg
+                           Aarau</p>
+                        
+                        <p>
+                           Herrn
+                           Herrn Dr. u. Rathsherrn Tanner
+                           zu Aarau
+                           Gedrucktes.</p>
+                        
+                        <p>
+                           Zürich d. 13. Sept.
+                           1829.
+                           13.,
+                           Mein l. Freund.
+                           „Was du nicht willst, daß dir geschieht, das thu' auch einem Andern nicht“ – muß ich
+                           nicht dir zwar, aber mir selbst
+                           hinsichtlich deiner lezten Sendung zurufen. Es ist mir als Redakteur des Beobachters
+                           auch begegnet,
+                           daß mir Einsendungen ohne meinen Willen, ja ein Mahl gegen meinen Willen in ein an=
+                           12b 5.
+                           Ich habe schon vor ankunft Ires briefes gehört, dß der Sempacher Verein
+                           künftigen sommer im Thurgau die schlacht im Schwaderloch /: lege
+                           melius Schwaderlohe :/ feiren will. Es tut mir leid Inen sagen
+                           zu müßen, daß gar keine schlacht in Schwaderlohe war, und dß
+                           das ganze sich auf einen erfolglosen scharmüzel /: 18 april 1499 :/ bei
+                           Ermatingen beschränkt, den der einzige Stumpf, von allen schweizerisch
+                           geschichtschreibern zu einer schlacht machen will. wo ist nun das
+                           schlachtfeld? wo will der Verein sich versammeln und sein Fest
+                           halten? auf der landstraße zwischen Ermattingen u. Constanz? aber
+                           wo auf der 2 stunden langen linie? warscheinlich ist nicht einer
+                           aus dem Vereine im stande den ort anzugeben, wo die von Ermat=
+                           tingen zurükkerenden Schwaben v. d. Schweizern überfallen wurden.
+                           Ich werde nicht bei diesem feste erscheinen; denn es ist angenomen
+                           daß grav Wolf v. Fürstenberg im Schwaderloch geblieben, obschon er
+                           urkundlich erwiesener maßen noch am 28 July, also mer als 100 tage
+                           nach der sogenannten Schwaderloch schlacht, an den rat zu Basel schrieb
+                           und um den leichnam seines bei Dornach gebliebenen Bruders Heinrich,
+                           ansuchte: auch möchte ich nicht gerne mit eigenen oren über die
+                           Schwaben schimpfen hören; worin meiner meinung nach die
+                           freiheit nun und nimmer mer bestehet. aber daß Sie dann doch
+                           auch auf ein par tage zu mir kommen, darauf zäle ich ganz
+                           zuversichtlich.
+                           sünden sehr ungehalten darüber. Also
+                           er zu oder wünscht, daß sie anderwärts
+                           ienen, obwohl der Suspensions artikel
+                           in dieser Zeit kein bequemer
+                           ie mir scheint, nicht an dem Staatsschrei=
+                           inrichtung, daß man eine untergeord=
+                           ich u. streng seyn wegen der Obern.
+                           r in Zensurwacc, auch kein Beamter
+                           it lang eine ähnliche Einrichtung
+                           wenig vorsichtiger fahren, die Saß=
+                           t, daß er eine größere Opposition
+                           r der Fall war. Ein Streit mit
+                           fatale Diversion. Grüße mir freund=
+                           ihn siehst.
+                           Dein Nüscheler.</p>
+                        
+                        <p>
+                           Den alten franz: aureus, den Sie erhalten haben, wäre ich ser begierig
+                           zu sehen, besonders wen er aus der fränk: Periode; oder derselben nahe
+                           stehet. Jch habe jezt ein ser gutes werk über die münzen des mittelalters
+                           vom Prof: Mader aus Prag in 6. Bänden. Daß Amsler geheuratet hat,
+                           freuet mich um so mer, als er nun warscheinl: im Lande bleiben wird,
+                           grüßsen Sie in und Troxler von mir. Was Sie mir von Frölich
+                           schreiben befremdet mich; ich hielt in für einen durchaus geraden und
+                           rüksichtslosen mann: ich habe kürzlich ein heftlein lieder von im
+                           gelesen, wovon mir aber nur ser weniges gefallen hat.
+                           Die Weinlese nähert sich uns mit schnellen schritten und verspricht
+                           in unsern gegenden gut zu werden: warum koennen sie nicht zu
+                           mir kommen, und mit mir singen: nunc est bibendum, nunc
+                           pede libero pulsanda tellus! wir wollten dann etwas von dem
+                           guten elfer ausgießsen, sub testudine fagi. Meine gicht=
+                           schmerzen haben mich diesen ganzen somer frei gelassen: aber mit
+                           meinen augen gehet es desto schlechter: Lumen oculorum meorum,
+                           et ipsum non est mecum! Leben Sie wol und schreiben Sie
+                           bald wieder Jrem
+                           alten einsiedler am
+                           fuße der alpen
+                           Lasberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

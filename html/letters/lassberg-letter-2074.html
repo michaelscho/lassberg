@@ -1,0 +1,358 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an August Ludwig Reyscher (24.09.1838).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.fol.767,X,2</p>
+                        <p><strong>Registernummer (Laßberg): </strong>260</p>
+                        <p><strong>Registernummer (Harris): </strong>1019</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>365. Cod. hist. 2° 767, X, 2
+                           <br>1838. 24 Sept
+                           <br>Wolgeborner, hochzůvererender Herr Profeſſor!
+                           <br>Durch meine Schwiegertochter, welche deshalb eigens auf irer reiſe nach Würzburg,
+                           den weg über
+                           <br>Tübingen nimmt, werden Sie hochzuvererender Herre! nebſt den drei pergament handſchriften
+                           des Schwaben=
+                           <br>Spiegels, den ganzen von meinem ſeligen ſone friedrich, für die herausgabe deſſelben,
+                           geſammelten und vorbereiteten
+                           <br>Apparat erhalten. mir bleibt nun noch die beantwortung Dero vererlichen ſchreibens,
+                           das mir am 6.tn
+                           <br>dieſes zugekommen, übrig; weil ich ſolche wegen 14 tägiger abweſenheit in Meersburg,
+                           verſchieben
+                           <br>mußte. Vor allem bitte ich meinen beſten und herzlichſten dank zu genemigen, für die
+                           freundliche
+                           <br>bereitwilligkeit, mit welcher Eůer Wolgeboren ſich zur leitung und berichtigung des
+                           drukes und der heraus=
+                           <br>gabe, dieſer lezten arbeit meines geliebten ſones, angebotten haben. Es gereicht mir
+                           zu einem unbeſchreiblichen
+                           <br>troſte, die ſache in ſo guten händen zu wiſſen, und ich habe urſache zu glauben, daß
+                           es herren Fues
+                           <br>nicht weniger lieb ſein wird, daß Sie vererter Herre! ſich derſelben zu unterziehen
+                           die große güte hatten.
+                           <br>Wenn Sie nur erſt alles geleſen haben; ſo hoffe ich, daß Inen die übrige arbeit nimmer
+                           ſo groß und weitläufig
+                           <br>erſcheinen wird und H. Fues rükſichtlich der zeit, binnen welcher er das werk in den
+                           handel zu bringen wünſcht,
+                           <br>ſchon ſelbſt gerne nachgeben wird. " Ob aber die Einleitung nebſt vorwort nicht längere
+                           zeit erfordert als worüber ich
+                           <br>" disponiren kann? " ſagen Eůer Wolgeboren: darüber kann ich nur ſagen: wenn Sie den
+                           plan, den mein ſon der
+                           <br>herausgabe zugrunde gelegt hat, aus dem ſchriftlichen aparate entnommen haben; ſo
+                           ſcheint mir, werden Sie ſehen
+                           <br>daß es Inen leicht werden wird denſelben zu verfolgen und das Vorwort glaube ich ſollte
+                           eine biographiſche
+                           <br>Notize über den Verſtorbenen enthalten, welche ich liefern werde. Ganz richtig haben
+                           Sie die anſicht aufgefaßt,
+                           <br>" daß mein Son in der Einleitung nicht eine zuſamenſtellung der variarum lectionum;
+                           ſondern eine beſchreibende
+                           <br>" characteristik der Handſchriften u. älteſten ausgaben, im ſinne hatte. " obſchon
+                           es in ſeinem apparate an ſolchen
+                           <br>1</p>
+                        
+                        <p>
+                           <br>Harmonien, wie Sie selbst ersehen werden, nicht felet. „ daß es eine schwierige sache
+                           seie, sich in den plan und
+                           <br>in die Excerpten eines andern bei einer arbeit dieser art einzuarbeiten „ gebe ich
+                           gerne zu; allein eben so gerne
+                           <br>glaube ich, daß es Inen, keinen andern aufwand verursachen wird, als den von etwelcher
+                           zeit, welche Sie ia,
+                           <br>wie Sie selbst die güte haben zu äussern, gerne dieser verdienstlichen arbeit wiedmen
+                           wollen.
+                           <br>Ich kann mich nicht entschliessen einer andern furcht plaz zu geben, als iener Irer
+                           großen gefälligkeit,
+                           <br>die ich so gerne eine freundschaftliche nennen möchte, eine zu große zu viel zeitraubende
+                           last angemutet zu
+                           <br>haben; aber ich glaube ich würde mich ser irren, wenn ich Sie nicht zu den teutschen
+                           Männern zälen
+                           <br>sollte, die alles ganz und nichts halb tun wollen. Und so denke ich, kann ich mich
+                           getrost dem gedanken
+                           <br>hingeben, daß die meriärige arbeit unsers guten Friz, weder für seine nachwelt verloren
+                           gehen, noch sein
+                           <br>ehemaliges dasein eines denkmales entberen wird, würdig eines nach Kopf und herzen
+                           teutschen mannes, durch die
+                           <br>freundliche unterstüzung eines gelerten landsmannes, dessen name im Vaterlande und
+                           auser demselben mit so
+                           <br>vieler hochachtung ausgesprochen wird. Das bild des verstorbenen wird in München lithographirt
+                           und von der wittwe
+                           <br>desselben dem werke, one kosten des Verlegers, beigefügt werden. Noch habe ich die
+                           bitte dem H. Fues bei gelegen=
+                           <br>heit zu sagen, daß ich noch nicht zeit habe finden können seinen brief zu beantworten,
+                           was nächstens geschehen
+                           <br>soll; indessen kann er durch Dero gefällige mitteilung, alles wesentliche aus dem
+                           gegenwärtigen erfaren.
+                           <br>Die Veranlassung, welche mir die ere Irer bekanntschaft Hochvererter Herre! verschaft
+                           hat, ist allerdings
+                           <br>eine höchst traurige: nicht nur verlor ich die liebe eines geliebten, guten und edeln
+                           Sones; sondern auch meine
+                           <br>liebsten plane für die zukunft sind mit einem male zernichtet und ich stehe nun da,
+                           wie ein alter baum,
+                           <br>dem der bliz die Krone abschlagen hat; denn mein rum und meine krone war dieser son!
+                           –</p>
+                        
+                        <p>
+                           <br>men. für wen habe ich nun gesammelt und gearbeitet? meine bücher, meine handschriften,
+                           meine arbeiten
+                           <br>und übrige sammelungen, im bestimmt, werden nun nach meinem tode fremde herren finden.
+                           noch einige
+                           <br>wenige iare wollte er dienen, dann sich auf das land zurük ziehen und ganz den wissenschaften
+                           leben.
+                           <br>Ich hatte ein großes geraumiges hauß am bodensee gekauft, da hätten wir beide für
+                           uns und unsere
+                           <br>besuchende freunde überflüssig plaz gehabt und vereint arbeiten können: und was bleibt
+                           mir nun mer
+                           <br>übrig? Διος δ’ ετελειετο βουλη!
+                           <br>Verzeihen Sie verereter Herr Professor! einem alten manne diese unwillkürlichen ausbrüche,
+                           der seinen
+                           <br>schmerz erst spät wird verwinden können, seinen verlust nie! und genemigen Sie den
+                           ausdruk der
+                           <br>vollkommensten hochachtung; so wie des tiefgefülten dankes, von
+                           <br>Euer Wolgeboren!
+                           <br>Eppishausen bei Constanz am bodensee,
+                           <br>am 24 Septbrs 1838.
+                           <br>gehorsamen und verbundenen Diener
+                           <br>Joseph von Laßberg.
+                           <br>Sollten Euer Wolgeboren notwendig finden mich ferner mit zuschrift zu beeren; so bitte
+                           ich nach
+                           <br>Meersburg am bodensee zu addressiren.</p>
+                        
+                        <p>
+                           <br>Seiner Wolgeboren,
+                           <br>Dem Herren Professor Juris Dr. Reÿscher
+                           <br>zu Tübingen.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           365. Cod. hist. 2° 767, X, 2
+                           1838. 24 Sept
+                           Wolgeborner, hochzůvererender Herr Profeſſor!
+                           Durch meine Schwiegertochter, welche deshalb eigens auf irer reiſe nach Würzburg,
+                           den weg über
+                           Tübingen nimmt, werden Sie hochzuvererender Herre! nebſt den drei pergament handſchriften
+                           des Schwaben=
+                           Spiegels, den ganzen von meinem ſeligen ſone friedrich, für die herausgabe deſſelben,
+                           geſammelten und vorbereiteten
+                           Apparat erhalten. mir bleibt nun noch die beantwortung Dero vererlichen ſchreibens,
+                           das mir am 6.tn
+                           dieſes zugekommen, übrig; weil ich ſolche wegen 14 tägiger abweſenheit in Meersburg,
+                           verſchieben
+                           mußte. Vor allem bitte ich meinen beſten und herzlichſten dank zu genemigen, für die
+                           freundliche
+                           bereitwilligkeit, mit welcher Eůer Wolgeboren ſich zur leitung und berichtigung des
+                           drukes und der heraus=
+                           gabe, dieſer lezten arbeit meines geliebten ſones, angebotten haben. Es gereicht mir
+                           zu einem unbeſchreiblichen
+                           troſte, die ſache in ſo guten händen zu wiſſen, und ich habe urſache zu glauben, daß
+                           es herren Fues
+                           nicht weniger lieb ſein wird, daß Sie vererter Herre! ſich derſelben zu unterziehen
+                           die große güte hatten.
+                           Wenn Sie nur erſt alles geleſen haben; ſo hoffe ich, daß Inen die übrige arbeit nimmer
+                           ſo groß und weitläufig
+                           erſcheinen wird und H. Fues rükſichtlich der zeit, binnen welcher er das werk in den
+                           handel zu bringen wünſcht,
+                           ſchon ſelbſt gerne nachgeben wird. " Ob aber die Einleitung nebſt vorwort nicht längere
+                           zeit erfordert als worüber ich
+                           " disponiren kann? " ſagen Eůer Wolgeboren: darüber kann ich nur ſagen: wenn Sie den
+                           plan, den mein ſon der
+                           herausgabe zugrunde gelegt hat, aus dem ſchriftlichen aparate entnommen haben; ſo
+                           ſcheint mir, werden Sie ſehen
+                           daß es Inen leicht werden wird denſelben zu verfolgen und das Vorwort glaube ich ſollte
+                           eine biographiſche
+                           Notize über den Verſtorbenen enthalten, welche ich liefern werde. Ganz richtig haben
+                           Sie die anſicht aufgefaßt,
+                           " daß mein Son in der Einleitung nicht eine zuſamenſtellung der variarum lectionum;
+                           ſondern eine beſchreibende
+                           " characteristik der Handſchriften u. älteſten ausgaben, im ſinne hatte. " obſchon
+                           es in ſeinem apparate an ſolchen
+                           1</p>
+                        
+                        <p>
+                           Harmonien, wie Sie selbst ersehen werden, nicht felet. „ daß es eine schwierige sache
+                           seie, sich in den plan und
+                           in die Excerpten eines andern bei einer arbeit dieser art einzuarbeiten „ gebe ich
+                           gerne zu; allein eben so gerne
+                           glaube ich, daß es Inen, keinen andern aufwand verursachen wird, als den von etwelcher
+                           zeit, welche Sie ia,
+                           wie Sie selbst die güte haben zu äussern, gerne dieser verdienstlichen arbeit wiedmen
+                           wollen.
+                           Ich kann mich nicht entschliessen einer andern furcht plaz zu geben, als iener Irer
+                           großen gefälligkeit,
+                           die ich so gerne eine freundschaftliche nennen möchte, eine zu große zu viel zeitraubende
+                           last angemutet zu
+                           haben; aber ich glaube ich würde mich ser irren, wenn ich Sie nicht zu den teutschen
+                           Männern zälen
+                           sollte, die alles ganz und nichts halb tun wollen. Und so denke ich, kann ich mich
+                           getrost dem gedanken
+                           hingeben, daß die meriärige arbeit unsers guten Friz, weder für seine nachwelt verloren
+                           gehen, noch sein
+                           ehemaliges dasein eines denkmales entberen wird, würdig eines nach Kopf und herzen
+                           teutschen mannes, durch die
+                           freundliche unterstüzung eines gelerten landsmannes, dessen name im Vaterlande und
+                           auser demselben mit so
+                           vieler hochachtung ausgesprochen wird. Das bild des verstorbenen wird in München lithographirt
+                           und von der wittwe
+                           desselben dem werke, one kosten des Verlegers, beigefügt werden. Noch habe ich die
+                           bitte dem H. Fues bei gelegen=
+                           heit zu sagen, daß ich noch nicht zeit habe finden können seinen brief zu beantworten,
+                           was nächstens geschehen
+                           soll; indessen kann er durch Dero gefällige mitteilung, alles wesentliche aus dem
+                           gegenwärtigen erfaren.
+                           Die Veranlassung, welche mir die ere Irer bekanntschaft Hochvererter Herre! verschaft
+                           hat, ist allerdings
+                           eine höchst traurige: nicht nur verlor ich die liebe eines geliebten, guten und edeln
+                           Sones; sondern auch meine
+                           liebsten plane für die zukunft sind mit einem male zernichtet und ich stehe nun da,
+                           wie ein alter baum,
+                           dem der bliz die Krone abschlagen hat; denn mein rum und meine krone war dieser son!
+                           –</p>
+                        
+                        <p>
+                           men. für wen habe ich nun gesammelt und gearbeitet? meine bücher, meine handschriften,
+                           meine arbeiten
+                           und übrige sammelungen, im bestimmt, werden nun nach meinem tode fremde herren finden.
+                           noch einige
+                           wenige iare wollte er dienen, dann sich auf das land zurük ziehen und ganz den wissenschaften
+                           leben.
+                           Ich hatte ein großes geraumiges hauß am bodensee gekauft, da hätten wir beide für
+                           uns und unsere
+                           besuchende freunde überflüssig plaz gehabt und vereint arbeiten können: und was bleibt
+                           mir nun mer
+                           übrig? Διος δ’ ετελειετο βουλη!
+                           Verzeihen Sie verereter Herr Professor! einem alten manne diese unwillkürlichen ausbrüche,
+                           der seinen
+                           schmerz erst spät wird verwinden können, seinen verlust nie! und genemigen Sie den
+                           ausdruk der
+                           vollkommensten hochachtung; so wie des tiefgefülten dankes, von
+                           Euer Wolgeboren!
+                           Eppishausen bei Constanz am bodensee,
+                           am 24 Septbrs 1838.
+                           gehorsamen und verbundenen Diener
+                           Joseph von Laßberg.
+                           Sollten Euer Wolgeboren notwendig finden mich ferner mit zuschrift zu beeren; so bitte
+                           ich nach
+                           Meersburg am bodensee zu addressiren.</p>
+                        
+                        <p>
+                           Seiner Wolgeboren,
+                           Dem Herren Professor Juris Dr. Reÿscher
+                           zu Tübingen.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

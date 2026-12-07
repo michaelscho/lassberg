@@ -1,0 +1,256 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Rudolf Wyss an Joseph von Laßberg (14.03.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.7</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2003</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Respd. Nro 84.
+                           <br>Bern d 14t März 1824.
+                           <br>Recht vielen und herzlich Dank, mein hochverehrter
+                           <br>Herr und Gönner! für die schöne Zusendung eines
+                           <br>neuen Bandes Ihrer altdeutsch Samlung. Ich wünsche
+                           <br>Ihnen Glück zu der wiedergewonnen Thätigkeit nach
+                           <br>dem schwer betrübend Schlage, dess Gewicht, so we-
+                           <br>nig ich es ganz ermess konnte, mir dennoch selbst als
+                           <br>ein lastendes erschien ist.
+                           <br>Ich eile heut' - in allerley Dinge verflocht - nur
+                           <br>das Wesentlste Ihnen zu sag, u. entschuldige mich,
+                           <br>ein so schön gemüthvolln Brief mit so flüchtiger
+                           <br>Hast zu erwiedern.
+                           <br>Hr. Burgdorfer - Sohn - ist bereit Ihn einen
+                           <br>Kupferstich in 2 Monate fertig zu mach v. dem
+                           <br>Augenblicke an, da er ihn übernimt. Den Preis
+                           <br>bestimt er je nachdem die Zeichnung in ein
+                           <br>andres Format zu reducirn sey, od. nicht, u. je
+                           <br>nachdem sie fleißig gemacht sey, od. leicht u. skizzenhaft.</p>
+                        
+                        <p>
+                           <br>Immer werde der Betrag auf 4–5 Louis d'or kommen;
+                           <br>doch lasse sich erst nach der Zeichnung Alles bestimmen.
+                           <br>Unsre schweiz. Alterthümer sind in 4 Heften für
+                           <br>1823 erschienen, u. werden wieder in 4en f. 1824 her=
+                           <br>auskommen, jedesmal nach 3 Monat 1 Heft mit 3 à 4
+                           <br>Lithographieen u. 1 Bogen Text. Gern sendete ich
+                           <br>ein Exemplar an Sie, wenn ich versehen wäre; aber der
+                           <br>Verleger hält mich äusserst knapp, u. kann nach den
+                           <br>Umständen nicht wohl anders. Der Jahrgang kostet
+                           <br>3 Laubthaler. Doch wo wir Unterstützung finden,
+                           <br>um die ich Sie herzl. ansuche, da kann ich wohl
+                           <br>ein billiges frey-Exemplar erhalten u. würde mich
+                           <br>innig freuen es so gut anzuwenden. Auch wohl zur
+                           <br>Einsicht steht Ihnen 1 Exempl. zu Gebote. Sonst
+                           <br>könnten Sie das Werk v der füßlischen Kunsthandlung
+                           <br>in Zürich beziehen. – Gefällige Zusendung v irgend
+                           <br>etwas schweizerisch. Altem möchten Sie nur an mich
+                           <br>addressiren, wir werden alle Sorgfalt tragen, u. alle=
+                           <br>mal v dem betreffenden Blat Ihnen Abdrüke senden.
+                           <br>Demnächst wird endl. die Chronik d. Valer. Anshelm
+                           <br>im Druk beginnen, v der ich Ihnen 1 Exemplar bestimmt
+                           <br>habe; auch steht Ihnen 1 Ex. v Tschachtlan zu Dienst;
+                           <br>den Justinger, glaube ich, besitzen Sie.
+                           <br>H. Ochs – Antiquar – übergab mir Beyliegendes,
+                           <br>als dero complete Rechnung.
+                           <br>Um d Ritter v Staufenberg wollte ich gern gebeten
+                           <br>haben, wenn ich es Ihnen vergüten könnte.
+                           <br>H. v Arnim ist sehr wohl, u mit 1em jungen
+                           <br>Töchterlein beschenkt worden.
+                           <br>Wir erwarten in diesen Tagen Hrn Zellweger</p>
+                        
+                        <p>
+                           <br>hier, auf d ich mich innig freue. Meine Vereh-
+                           <br>rung für ihn u. für Sie ist recht groß und
+                           <br>warm; ich danke beyden jedesmal herrliche Anre-
+                           <br>gung - wenn mir Worte od. Zeilen von Ihnen
+                           <br>nur zuklangen.
+                           <br>Herzliche Versicherungen meiner Hoch-
+                           <br>achtung!
+                           <br>dero ergebenster Dr.
+                           <br>JR Wyß prof.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Respd. Nro 84.
+                           Bern d 14t März 1824.
+                           Recht vielen und herzlich Dank, mein hochverehrter
+                           Herr und Gönner! für die schöne Zusendung eines
+                           neuen Bandes Ihrer altdeutsch Samlung. Ich wünsche
+                           Ihnen Glück zu der wiedergewonnen Thätigkeit nach
+                           dem schwer betrübend Schlage, dess Gewicht, so we-
+                           nig ich es ganz ermess konnte, mir dennoch selbst als
+                           ein lastendes erschien ist.
+                           Ich eile heut' - in allerley Dinge verflocht - nur
+                           das Wesentlste Ihnen zu sag, u. entschuldige mich,
+                           ein so schön gemüthvolln Brief mit so flüchtiger
+                           Hast zu erwiedern.
+                           Hr. Burgdorfer - Sohn - ist bereit Ihn einen
+                           Kupferstich in 2 Monate fertig zu mach v. dem
+                           Augenblicke an, da er ihn übernimt. Den Preis
+                           bestimt er je nachdem die Zeichnung in ein
+                           andres Format zu reducirn sey, od. nicht, u. je
+                           nachdem sie fleißig gemacht sey, od. leicht u. skizzenhaft.</p>
+                        
+                        <p>
+                           Immer werde der Betrag auf 4–5 Louis d'or kommen;
+                           doch lasse sich erst nach der Zeichnung Alles bestimmen.
+                           Unsre schweiz. Alterthümer sind in 4 Heften für
+                           1823 erschienen, u. werden wieder in 4en f. 1824 her=
+                           auskommen, jedesmal nach 3 Monat 1 Heft mit 3 à 4
+                           Lithographieen u. 1 Bogen Text. Gern sendete ich
+                           ein Exemplar an Sie, wenn ich versehen wäre; aber der
+                           Verleger hält mich äusserst knapp, u. kann nach den
+                           Umständen nicht wohl anders. Der Jahrgang kostet
+                           3 Laubthaler. Doch wo wir Unterstützung finden,
+                           um die ich Sie herzl. ansuche, da kann ich wohl
+                           ein billiges frey-Exemplar erhalten u. würde mich
+                           innig freuen es so gut anzuwenden. Auch wohl zur
+                           Einsicht steht Ihnen 1 Exempl. zu Gebote. Sonst
+                           könnten Sie das Werk v der füßlischen Kunsthandlung
+                           in Zürich beziehen. – Gefällige Zusendung v irgend
+                           etwas schweizerisch. Altem möchten Sie nur an mich
+                           addressiren, wir werden alle Sorgfalt tragen, u. alle=
+                           mal v dem betreffenden Blat Ihnen Abdrüke senden.
+                           Demnächst wird endl. die Chronik d. Valer. Anshelm
+                           im Druk beginnen, v der ich Ihnen 1 Exemplar bestimmt
+                           habe; auch steht Ihnen 1 Ex. v Tschachtlan zu Dienst;
+                           den Justinger, glaube ich, besitzen Sie.
+                           H. Ochs – Antiquar – übergab mir Beyliegendes,
+                           als dero complete Rechnung.
+                           Um d Ritter v Staufenberg wollte ich gern gebeten
+                           haben, wenn ich es Ihnen vergüten könnte.
+                           H. v Arnim ist sehr wohl, u mit 1em jungen
+                           Töchterlein beschenkt worden.
+                           Wir erwarten in diesen Tagen Hrn Zellweger</p>
+                        
+                        <p>
+                           hier, auf d ich mich innig freue. Meine Vereh-
+                           rung für ihn u. für Sie ist recht groß und
+                           warm; ich danke beyden jedesmal herrliche Anre-
+                           gung - wenn mir Worte od. Zeilen von Ihnen
+                           nur zuklangen.
+                           Herzliche Versicherungen meiner Hoch-
+                           achtung!
+                           dero ergebenster Dr.
+                           JR Wyß prof.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

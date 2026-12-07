@@ -1,0 +1,506 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Philipp Conz an Joseph von Laßberg (06.05.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11481 (HS00642629)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1859</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Euer Hochwohlgebohren
+                           <br>Tübingen d. 6 März
+                           <br>1820.
+                           <br>werden die mündlichen Beantwortungen Ihrer Anfragen an mich, die ich Ihrem Herrn Sohne
+                           <br>mittheilte, durch diesen bereits erhalten haben. Erlauben Sie mir nun noch einige
+                           schriftliche,
+                           <br>zu denen mir Ihr letztes Verehrungswerthes Schreiben Veranlassung giebt, so wie das
+                           mir
+                           <br>so schätzbare literarische Geschenk, von dem es begleitet war, und zugleich ein paar
+                           <br>Anfragen!
+                           <br>Die ersten Bogen, die Sie mir früher durch Herrn Kammerrath Müller von Ihrem Liedersaal
+                           <br>zusenden die Güte hatten, habe ich nun in meinem Schreibtische gefunden. Es sind die
+                           beyden
+                           <br>ersten. Wenn Sie also für die hiesige Universitätsbibliothek, wie Sie mir schrieben,
+                           ein Exem
+                           <br>plar bestimmt haben, so werde ich die folgenden Bogen von jenen aus, die gut und wie
+                           neu
+                           <br>bei mir erhalten sind, mit diesen vereinigen und der Bibl. in Ihrem Nahmen übergeben
+                           Ich
+                           <br>möchte nicht gerne durch meine Nachläßigkeit einen solchen Schatz derselben entzogen
+                           haben. Wir sind
+                           <br>ohnehin arm an derley Erzeugnißen. Nicht einmal die Müllersche Sammlung ist ganz hier;
+                           nur
+                           <br>einige wenige Abtheilungen davon.
+                           <br>Zugleich fand ich in dem daneben aufbewahrten Briefe von Ihrem Geschäftsträger, Herrn
+                           <br>Müller, daß Sie den ersten Band nicht in den öffentlichen Buchhandel vor der Hand
+                           kommen
+                           <br>zu laßen im Sinn hätten. Sollte dies noch Ihr Entschluß seyn? Es wäre doch Schade.
+                           Da
+                           <br>ich Ihnen letzthin schrieb, ich hätte Lust eine Anzeige davon in die Hallesche Zeitung
+                           einrücken
+                           <br>zu laßen, so liegt mir allerdings ob, um Ihre Genehmigung dißfalls auch in die ser
+                           <br>Rücksicht voraus anzufragen. Ich habe die Anzeige schon entworfen und möchte sie,
+                           wenn
+                           <br>es Ihnen genehm ist, bald abgehen laßen. Sie werden hoff ich mit mir, dem Dilettanten
+                           mehr
+                           <br>als eigentlichen Kenner ex professo, zufrieden seyn und keinen Kritikaster, der nur
+                           beßer
+                           <br>machen will, was gut gemacht ist, ohne es zu können, wie jetzt so viele auch in diesem
+                           Fache</p>
+                        
+                        <p>
+                           <br>der Litteratur sich umhertummeln, in mir scheuen dürfen. Ich referire vorzüglich,
+                           mehr das Geleistete
+                           <br>und so gut Geleistete, mehr als ich recensire. Daß Sie die Gedichte in derselben Ordnung,
+                           wie Sie in
+                           <br>Ihrem cd. dieselben fanden, abdrucken ließen, billige ich ganz. Die etwas bunte Stellung
+                           giebt
+                           <br>uns so jetzt auch gewißermassen ein illusorisches Gemählde von dem bunten Zeitalter,
+                           woraus sie
+                           <br>datiren, ein Panorama, möchte ich sagen. Daß keine Noten beigegeben sind tadle ich
+                           aus Ihren
+                           <br>angeführten Gründen nicht. Nur den Wunsch unterdrücke ich nicht ganz, daß Sie am Schluße
+                           oder etwa
+                           <br>in einem Vorberichte zu einem der folgenden Theile etwa nur im Allgemeinen über den
+                           Landesdialekt
+                           <br>Ihrer Umgebungen, soferne derselbe zur alten Sprache der Dichter dieser Gegenden Aufschluß
+                           giebt,
+                           <br>uns weitere Bemerkungen, wen̄ Muße und Lust es gestatten, mittheilen kön̄en. Viel
+                           be-
+                           <br>sondern Detail von einem Man̄e, der unter so viel andern Geschäfften mit solcher Uneigennützig-
+                           <br>keit und Liebe für die Sache so viel für die alte Lit. thut, zu fodern, wäre unbillig.
+                           <br>Ihre Inhaltsanzeigen finde ich sehr gut und zweckmäßig. Über Eine zum XVII. Gedicht
+                           erlaube
+                           <br>ich mir doch eine Anmerkung und Anfrage. Sie sagen dort von einem eben so unabschreibbaren
+                           <br>als unerklärlichen lat. Text. Ist dies ein anderer als das wirklich im Gedichte vorkom̄ende
+                           Brocardicon
+                           <br>das dem Virgil. drolligt genug zugeschrieben wird:
+                           <br>Cor videle laeditur etc.
+                           <br>Dies finde ich wenigstens nicht unerklärlich, nur im cd. (und Sie wollten ja gleichsam
+                           einen authentisch-dipl-
+                           <br>matischen Abdruck desselben geben) irrig geschrieben. Wen̄ gelesen wird,
+                           <br>Cor fidele læditur, si odium conceditur ab eo, cui fides datur, &amp; uterq; —
+                           <br>so ist vollkom̄en der Sin̄ da, den der Dichter auch in seiner gleich folgenden nur
+                           etwas umschreibenden Ver-
+                           <br>teutschung giebt. – odium conceditur (Haß wird erzeugt) ist freilich nicht gut Latein,
+                           aber wir haben ja
+                           <br>hier blos mit Mönchslatein zu thun. Ich hatte auch den Gedanken alterum zu lesen,
+                           das entgegengesetzte;</p>
+                        
+                        <p>
+                           <br>aber ich stime doch eher für die L. A. odium. Diese Min̄egedichte mit den lateinischen
+                           Broken, wie auch
+                           <br>S. 89, u. 99 solche vorkom̄en, solten sie nicht nach dem Anfange des 15t. Jahrhunderts
+                           hindeuten, aus
+                           <br>welchem der Gott Amur ist, in welchem ich ebenfalls solche lateinische Elegantias
+                           mit vielem Behagen
+                           <br>angetroffen habe. Ich las ihn zuerst in dem Min̄es. Cd. der K. Bibl. v. Stuttg. den
+                           Sie jetzt er-
+                           <br>warten und, ich zweifle nicht, auf dem eingeschlagenen Wege erhalten werden; später
+                           erst gedrukt wieder
+                           <br>in der Myllerschen Sam̄l. - Köstlich sind auch in diesem Ihrem Liedersaal so manche
+                           treffliche Apologen;
+                           <br>überaus anmutig auch die so mancherley naiven dogmatischen Ansichten, und die treuherzige
+                           Naivität, mit
+                           <br>der die Dichter sich die Mysterien der Religion von Menschwerdung des Sohnes Gottes,
+                           Empfängniß, u. s. w
+                           <br>gleichsam mundgerecht machen, so daß die from̄e Unschuld fast von selbst zur Parodie
+                           wird,
+                           <br>wie z. b. am Schlusse s. 85 n. LXXIV hiemit empfil ich dich — und bitt, so es werd
+                           alt p. Ähnliches findet sich schon
+                           <br>n. LXXIV
+                           <br>im Maneß. Cd. v. Bodmer und auch in der Myllerschen Sam̄lung. Auch die freiern Scherze,
+                           wie
+                           <br>die Mönche von Kolmar (sie mahnen an die 3 Buklichten in Le Grands fabliaux aus dem
+                           X u. XI. J)
+                           <br>der Sperber, (wo ich nicht sehr irre, auch dort, aus einem alten franz. trouveur)
+                           u. a. erfreuen Daß dieser
+                           <br>nach einer etwas andern, aber nur in Einzelnheiten des Ausdruks u. Reims verschiednen
+                           Bearbeitung oder
+                           <br>Recension, wie das Kunstwort der Kritiker lautet in Braga und Hermode III. B. 1te
+                           Abthl. gedrukt
+                           <br>die Ihrige
+                           <br>ist laut einer Handschrift der K. Bibl. zu Wien, wißen Sie wohl selbst. Ich halte
+                           Ihren Abdruk für
+                           <br>älter u. besser. Manches mag auch aus Nachlässigkeit des Abschreibers in Braga gefehlt
+                           seyn. auch sind
+                           <br>die wenigen Noten gröstentheils falsch. Wo heißt achten schelten! Ihre L. A. gibt
+                           den besten Aufschluß.
+                           <br>Schaw S. 157. oder schowe (um sich umzuschauen) heißt auch nicht eigentl. Vergnügen;
+                           es ist offenbar vom
+                           <br>Notenmacher mit Schoye, das bisweilen nach dem fr. joye von alten Dichtern gebraucht
+                           vorkōmt – mals
+                           <br>verwechselt. – Hat nicht la fontaine auch in s. Contes den Sperberkauf bearbeitet?
+                           Ich müste mich sehr</p>
+                        
+                        <p>
+                           <br>Ns.
+                           <br># Den cd. wovon ich unten schrieb betreffend, so ist das nähere, das ich in mein Schreibtafel
+                           <br>flüchtig angemerkt finde: „ Er ist in folio auf starkes Papier, mit gemalten Anfangs
+                           <br>buchstaben geschrieben, wie am Schlusse sich findet a. 1478 von Johannes Lebzelter
+                           <br>Gegenschreiber am Zoll zu Geißlingen.“ das buch nam ain Endt
+                           <br>do man zelt die Zit behendt
+                           <br>&amp; In der nünten Stunt v. X. Geburt 1478 Jar
+                           <br>Hab ich gezalt mit minen do wardt das buch vollendet gar
+                           <br>munt an dem Pfingstaubent das geschach
+                           <br>Johannes Lebzelter &amp;c &amp;c. do man den monat moyen schinen sach &amp;c
+                           <br>irren wir nicht. In der etwas glatteren Petulanz die Kolben S. 372. verstehe ich am
+                           Schluße eine
+                           <br>Wendung nicht: die vier vorletzten V. wär diß mär wol der gelych die sum̄ertok, die
+                           stat
+                           <br>schelltz u. s. w – Irre ich, wen ich die Worte so nehme? - Es würde diese M. wohl
+                           so geachtet, wie
+                           <br>die Sum̄ertoke (diese Benennung ist doch wohl von unsern Som̄erfleken – Som̄ersprossen
+                           auf das
+                           <br>bezeichnete übergetragen?) die Stadt schölt es d. i. würde es schelten. Kunft wird
+                           ds genon̄en hier
+                           <br>und mein hand in faust =
+                           <br>wie kuntschaft approbatio. „diese Mähre wird wenig beifall finden: darum mache ich
+                           meine
+                           <br>Kugel
+                           <br>Hand zu; oder ich höre auf zu schreiben – Ist das recht gerathen? Doch zu viel über
+                           diese
+                           <br>die übrige
+                           <br>nugas! Ich will Ihnen nicht anmuthen, wen Sie nicht gerade Zeit haben – Sie kön̄en
+                           sie besser anwenden –
+                           <br>auf dise Kleinigkeiten mir zu antworten, wen Sie nur mit Wenigem mir auf die ersten
+                           Fragen
+                           <br>wollen antworten, oder auch die Antwort durch Ihren Herrn Sohn mittelbar wollen ertheilen
+                           <br>Daß Sie nun auch einen cd. des romantischen Gedichtes Herzog Friedrich von Schwaben
+                           erhalten
+                           <br>haben, ist mir sehr interessant zu vernehmen. Dieses Gedicht, reich an grossen romantischen
+                           Zügen
+                           <br>voll Bedeutsamkeit, und wen̄ ich nicht irre in den Cyclus der Titurels u. a. eingreifend,
+                           wenigstens
+                           <br>davon aufnehmend u. Nahes Historisches mit älterer Sage u. Dichtung verbindend, verdiente
+                           <br>mehr bekan̄t zu werden, als es ist. O daß Sie sich auch entschliessen kön̄ten, es
+                           abdruken zu lassen
+                           <br># Das St. Msc. ist vom Schluße des 15ten Jahrhunderts in Geißlingen von einem Zollschreiber
+                           <br>geschrieben in folio, ziemlich gut erhalten, hinter einem sehr (ziemlich) ausführlichen
+                           Ritter Pontus
+                           <br>in Prosa, (den im Kleinen auch die Reutlinger Volksbücher ähnlicher Art haben) in
+                           Prosa
+                           <br>von eben demselben Zollschreiber früher abgeschrieben. Die Langersche mehr bibliogr.
+                           Beschreibung
+                           <br>des ehmal. Wolfenb. nun Götting. cd ist unbedeutend.
+                           <br>Das Gedicht – unter dem Nahmen Min̄eburg bei Hagen u. Büsch (Museum) aufgeführt, das
+                           ich druken
+                           <br>zu lassen im Sin̄e habe, ist schwerlich Eines mit dem Min̄ekloster. – Die ganze Allegorie
+                           geht von
+                           <br>einer Burg u. und ritterthümlichen Einkleidung aus. Ich erwarte den cd. von München,
+                           aber er kom̄t
+                           <br>nicht, und so wird wohl disen Som̄er der Druk schwerlich anfangen kön̄en Wollen Sie
+                           nähere Beschreibung, so steht
+                           <br>sie Ihnen zu dienste Verzeihung meinem langen Geschreibe! Mit aller Verehrung Ihr
+                           Ergebner
+                           <br>Conz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Euer Hochwohlgebohren
+                           Tübingen d. 6 März
+                           1820.
+                           werden die mündlichen Beantwortungen Ihrer Anfragen an mich, die ich Ihrem Herrn Sohne
+                           mittheilte, durch diesen bereits erhalten haben. Erlauben Sie mir nun noch einige
+                           schriftliche,
+                           zu denen mir Ihr letztes Verehrungswerthes Schreiben Veranlassung giebt, so wie das
+                           mir
+                           so schätzbare literarische Geschenk, von dem es begleitet war, und zugleich ein paar
+                           Anfragen!
+                           Die ersten Bogen, die Sie mir früher durch Herrn Kammerrath Müller von Ihrem Liedersaal
+                           zusenden die Güte hatten, habe ich nun in meinem Schreibtische gefunden. Es sind die
+                           beyden
+                           ersten. Wenn Sie also für die hiesige Universitätsbibliothek, wie Sie mir schrieben,
+                           ein Exem
+                           plar bestimmt haben, so werde ich die folgenden Bogen von jenen aus, die gut und wie
+                           neu
+                           bei mir erhalten sind, mit diesen vereinigen und der Bibl. in Ihrem Nahmen übergeben
+                           Ich
+                           möchte nicht gerne durch meine Nachläßigkeit einen solchen Schatz derselben entzogen
+                           haben. Wir sind
+                           ohnehin arm an derley Erzeugnißen. Nicht einmal die Müllersche Sammlung ist ganz hier;
+                           nur
+                           einige wenige Abtheilungen davon.
+                           Zugleich fand ich in dem daneben aufbewahrten Briefe von Ihrem Geschäftsträger, Herrn
+                           Müller, daß Sie den ersten Band nicht in den öffentlichen Buchhandel vor der Hand
+                           kommen
+                           zu laßen im Sinn hätten. Sollte dies noch Ihr Entschluß seyn? Es wäre doch Schade.
+                           Da
+                           ich Ihnen letzthin schrieb, ich hätte Lust eine Anzeige davon in die Hallesche Zeitung
+                           einrücken
+                           zu laßen, so liegt mir allerdings ob, um Ihre Genehmigung dißfalls auch in die ser
+                           Rücksicht voraus anzufragen. Ich habe die Anzeige schon entworfen und möchte sie,
+                           wenn
+                           es Ihnen genehm ist, bald abgehen laßen. Sie werden hoff ich mit mir, dem Dilettanten
+                           mehr
+                           als eigentlichen Kenner ex professo, zufrieden seyn und keinen Kritikaster, der nur
+                           beßer
+                           machen will, was gut gemacht ist, ohne es zu können, wie jetzt so viele auch in diesem
+                           Fache</p>
+                        
+                        <p>
+                           der Litteratur sich umhertummeln, in mir scheuen dürfen. Ich referire vorzüglich,
+                           mehr das Geleistete
+                           und so gut Geleistete, mehr als ich recensire. Daß Sie die Gedichte in derselben Ordnung,
+                           wie Sie in
+                           Ihrem cd. dieselben fanden, abdrucken ließen, billige ich ganz. Die etwas bunte Stellung
+                           giebt
+                           uns so jetzt auch gewißermassen ein illusorisches Gemählde von dem bunten Zeitalter,
+                           woraus sie
+                           datiren, ein Panorama, möchte ich sagen. Daß keine Noten beigegeben sind tadle ich
+                           aus Ihren
+                           angeführten Gründen nicht. Nur den Wunsch unterdrücke ich nicht ganz, daß Sie am Schluße
+                           oder etwa
+                           in einem Vorberichte zu einem der folgenden Theile etwa nur im Allgemeinen über den
+                           Landesdialekt
+                           Ihrer Umgebungen, soferne derselbe zur alten Sprache der Dichter dieser Gegenden Aufschluß
+                           giebt,
+                           uns weitere Bemerkungen, wen̄ Muße und Lust es gestatten, mittheilen kön̄en. Viel
+                           be-
+                           sondern Detail von einem Man̄e, der unter so viel andern Geschäfften mit solcher Uneigennützig-
+                           keit und Liebe für die Sache so viel für die alte Lit. thut, zu fodern, wäre unbillig.
+                           Ihre Inhaltsanzeigen finde ich sehr gut und zweckmäßig. Über Eine zum XVII. Gedicht
+                           erlaube
+                           ich mir doch eine Anmerkung und Anfrage. Sie sagen dort von einem eben so unabschreibbaren
+                           als unerklärlichen lat. Text. Ist dies ein anderer als das wirklich im Gedichte vorkom̄ende
+                           Brocardicon
+                           das dem Virgil. drolligt genug zugeschrieben wird:
+                           Cor videle laeditur etc.
+                           Dies finde ich wenigstens nicht unerklärlich, nur im cd. (und Sie wollten ja gleichsam
+                           einen authentisch-dipl-
+                           matischen Abdruck desselben geben) irrig geschrieben. Wen̄ gelesen wird,
+                           Cor fidele læditur, si odium conceditur ab eo, cui fides datur, &amp; uterq; —
+                           so ist vollkom̄en der Sin̄ da, den der Dichter auch in seiner gleich folgenden nur
+                           etwas umschreibenden Ver-
+                           teutschung giebt. – odium conceditur (Haß wird erzeugt) ist freilich nicht gut Latein,
+                           aber wir haben ja
+                           hier blos mit Mönchslatein zu thun. Ich hatte auch den Gedanken alterum zu lesen,
+                           das entgegengesetzte;</p>
+                        
+                        <p>
+                           aber ich stime doch eher für die L. A. odium. Diese Min̄egedichte mit den lateinischen
+                           Broken, wie auch
+                           S. 89, u. 99 solche vorkom̄en, solten sie nicht nach dem Anfange des 15t. Jahrhunderts
+                           hindeuten, aus
+                           welchem der Gott Amur ist, in welchem ich ebenfalls solche lateinische Elegantias
+                           mit vielem Behagen
+                           angetroffen habe. Ich las ihn zuerst in dem Min̄es. Cd. der K. Bibl. v. Stuttg. den
+                           Sie jetzt er-
+                           warten und, ich zweifle nicht, auf dem eingeschlagenen Wege erhalten werden; später
+                           erst gedrukt wieder
+                           in der Myllerschen Sam̄l. - Köstlich sind auch in diesem Ihrem Liedersaal so manche
+                           treffliche Apologen;
+                           überaus anmutig auch die so mancherley naiven dogmatischen Ansichten, und die treuherzige
+                           Naivität, mit
+                           der die Dichter sich die Mysterien der Religion von Menschwerdung des Sohnes Gottes,
+                           Empfängniß, u. s. w
+                           gleichsam mundgerecht machen, so daß die from̄e Unschuld fast von selbst zur Parodie
+                           wird,
+                           wie z. b. am Schlusse s. 85 n. LXXIV hiemit empfil ich dich — und bitt, so es werd
+                           alt p. Ähnliches findet sich schon
+                           n. LXXIV
+                           im Maneß. Cd. v. Bodmer und auch in der Myllerschen Sam̄lung. Auch die freiern Scherze,
+                           wie
+                           die Mönche von Kolmar (sie mahnen an die 3 Buklichten in Le Grands fabliaux aus dem
+                           X u. XI. J)
+                           der Sperber, (wo ich nicht sehr irre, auch dort, aus einem alten franz. trouveur)
+                           u. a. erfreuen Daß dieser
+                           nach einer etwas andern, aber nur in Einzelnheiten des Ausdruks u. Reims verschiednen
+                           Bearbeitung oder
+                           Recension, wie das Kunstwort der Kritiker lautet in Braga und Hermode III. B. 1te
+                           Abthl. gedrukt
+                           die Ihrige
+                           ist laut einer Handschrift der K. Bibl. zu Wien, wißen Sie wohl selbst. Ich halte
+                           Ihren Abdruk für
+                           älter u. besser. Manches mag auch aus Nachlässigkeit des Abschreibers in Braga gefehlt
+                           seyn. auch sind
+                           die wenigen Noten gröstentheils falsch. Wo heißt achten schelten! Ihre L. A. gibt
+                           den besten Aufschluß.
+                           Schaw S. 157. oder schowe (um sich umzuschauen) heißt auch nicht eigentl. Vergnügen;
+                           es ist offenbar vom
+                           Notenmacher mit Schoye, das bisweilen nach dem fr. joye von alten Dichtern gebraucht
+                           vorkōmt – mals
+                           verwechselt. – Hat nicht la fontaine auch in s. Contes den Sperberkauf bearbeitet?
+                           Ich müste mich sehr</p>
+                        
+                        <p>
+                           Ns.
+                           # Den cd. wovon ich unten schrieb betreffend, so ist das nähere, das ich in mein Schreibtafel
+                           flüchtig angemerkt finde: „ Er ist in folio auf starkes Papier, mit gemalten Anfangs
+                           buchstaben geschrieben, wie am Schlusse sich findet a. 1478 von Johannes Lebzelter
+                           Gegenschreiber am Zoll zu Geißlingen.“ das buch nam ain Endt
+                           do man zelt die Zit behendt
+                           &amp; In der nünten Stunt v. X. Geburt 1478 Jar
+                           Hab ich gezalt mit minen do wardt das buch vollendet gar
+                           munt an dem Pfingstaubent das geschach
+                           Johannes Lebzelter &amp;c &amp;c. do man den monat moyen schinen sach &amp;c
+                           irren wir nicht. In der etwas glatteren Petulanz die Kolben S. 372. verstehe ich am
+                           Schluße eine
+                           Wendung nicht: die vier vorletzten V. wär diß mär wol der gelych die sum̄ertok, die
+                           stat
+                           schelltz u. s. w – Irre ich, wen ich die Worte so nehme? - Es würde diese M. wohl
+                           so geachtet, wie
+                           die Sum̄ertoke (diese Benennung ist doch wohl von unsern Som̄erfleken – Som̄ersprossen
+                           auf das
+                           bezeichnete übergetragen?) die Stadt schölt es d. i. würde es schelten. Kunft wird
+                           ds genon̄en hier
+                           und mein hand in faust =
+                           wie kuntschaft approbatio. „diese Mähre wird wenig beifall finden: darum mache ich
+                           meine
+                           Kugel
+                           Hand zu; oder ich höre auf zu schreiben – Ist das recht gerathen? Doch zu viel über
+                           diese
+                           die übrige
+                           nugas! Ich will Ihnen nicht anmuthen, wen Sie nicht gerade Zeit haben – Sie kön̄en
+                           sie besser anwenden –
+                           auf dise Kleinigkeiten mir zu antworten, wen Sie nur mit Wenigem mir auf die ersten
+                           Fragen
+                           wollen antworten, oder auch die Antwort durch Ihren Herrn Sohn mittelbar wollen ertheilen
+                           Daß Sie nun auch einen cd. des romantischen Gedichtes Herzog Friedrich von Schwaben
+                           erhalten
+                           haben, ist mir sehr interessant zu vernehmen. Dieses Gedicht, reich an grossen romantischen
+                           Zügen
+                           voll Bedeutsamkeit, und wen̄ ich nicht irre in den Cyclus der Titurels u. a. eingreifend,
+                           wenigstens
+                           davon aufnehmend u. Nahes Historisches mit älterer Sage u. Dichtung verbindend, verdiente
+                           mehr bekan̄t zu werden, als es ist. O daß Sie sich auch entschliessen kön̄ten, es
+                           abdruken zu lassen
+                           # Das St. Msc. ist vom Schluße des 15ten Jahrhunderts in Geißlingen von einem Zollschreiber
+                           geschrieben in folio, ziemlich gut erhalten, hinter einem sehr (ziemlich) ausführlichen
+                           Ritter Pontus
+                           in Prosa, (den im Kleinen auch die Reutlinger Volksbücher ähnlicher Art haben) in
+                           Prosa
+                           von eben demselben Zollschreiber früher abgeschrieben. Die Langersche mehr bibliogr.
+                           Beschreibung
+                           des ehmal. Wolfenb. nun Götting. cd ist unbedeutend.
+                           Das Gedicht – unter dem Nahmen Min̄eburg bei Hagen u. Büsch (Museum) aufgeführt, das
+                           ich druken
+                           zu lassen im Sin̄e habe, ist schwerlich Eines mit dem Min̄ekloster. – Die ganze Allegorie
+                           geht von
+                           einer Burg u. und ritterthümlichen Einkleidung aus. Ich erwarte den cd. von München,
+                           aber er kom̄t
+                           nicht, und so wird wohl disen Som̄er der Druk schwerlich anfangen kön̄en Wollen Sie
+                           nähere Beschreibung, so steht
+                           sie Ihnen zu dienste Verzeihung meinem langen Geschreibe! Mit aller Verehrung Ihr
+                           Ergebner
+                           Conz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.52,9.055556], label: "Tübingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

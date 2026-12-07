@@ -1,0 +1,289 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (06.06.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>222</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0338">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0338</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Euere Durchlaucht!
+                           <br>Haben hoffentlich mein Schreiben vom lezten Dienstag gestern richtig erhalten. Mit
+                           der Rükfuhr
+                           <br>der von Heiligenberg hieher gebrachten Betten sandte ich heute früh 6 große Kisten
+                           mit einem
+                           <br>Teile meines Hausrates dahin ab, u. wagte es in der Hofnung der gnädigsten Erlaubniß
+                           Euerer
+                           <br>Durchlaucht, H. Secretair Herzogenrath um einstweilige Aufnahme derselben in das Fürstl.
+                           Schloß
+                           <br>zu ersuchen. Gestern abends kam auch mein Bruder Alexander hier an. Der arme Teufel
+                           <br>war sehr verblüfft über die Nachricht, daß Serenissimus, ohne seine Erklärung über
+                           Annahme oder
+                           <br>Nicht annahme des Oberjägermeister dienstes abzuwarten, bereits einen andern an seine
+                           bis-
+                           <br>herige Stelle ernannt habe. Die ganze Zeit seines lezten Hierseins hatte der Fürst
+                           ihn
+                           <br>äußerst kalt behandelt, nie anders als im blos befehlenden Tone, und auch das nur
+                           <br>zwei oder drei mal mit u. zu ihm gesprochen. Nach seiner Zuhause kunft hatte er sich
+                           <br>die Sache erst recht reiflich überlegt und war besonders in Bezug auf seine Gesundheits
+                           <br>Umstände mit seinem Arzte Dr. Duttlinger zu Rate gegangen, welcher ihm frei
+                           <br>heraus sagte: er könne ihm bei seinem Brustdefecte u. wegen den feuchten</p>
+                        
+                        <p>
+                           <br>und rauhen Klima von Donauösching einmal nicht raten, diesen dienstPosten so
+                           <br>unbedingt anzunehmen, er könne es höchstens einige Zeit versuchen, ob seine brust=
+                           <br>und manchmal wiederkehrende Gicht=schmerzen ihm diese Veränderung in die
+                           <br>länge gestatten werden, woran er Doctor aber zur Zeit noch zweifeln müße.
+                           <br>dieser Ausspruch aus dem Munde eines Arztes, wäre schon hinreichend, wenn auch
+                           <br>Ehrgeiz u. Eigennutz hiebei eine Stimme gehabt hätten, dieselben schweigen
+                           <br>zu machen: allein Alexander ist mit seinem gegenwärtigen Zustande zufrieden
+                           <br>u. wünscht sich keinen andern, wenn er mit der Genehmigung seines gnädigsten
+                           <br>Fürsten darin verbleiben kann, um so mehr als er den Jägermsterdienst nicht nachgesucht
+                           <br>und der Meinung ist, daß der Fürst selbst bei dieser Veränderung in eine sehr
+                           <br>beträchtliche Ausgaben Vermehrung gesetzet, u. andererseits das so wichtige
+                           <br>Floßhandels Geschäfte unter den Händen eines hierinn ganz unwißenden Menschen
+                           <br>eine offenbare Verminderung ds järlichen Ertrages leiden müßte.</p>
+                        
+                        <p>
+                           <br>Zu deme konmmt noch die betrachtung, daß Baden nach der wegen der ent zogenen
+                           <br>Jurisdiction gepflogenen Liquidation, rüksichtlich der Forstgerichtsbarkeit u. der
+                           Staats-
+                           <br>gemeinde – Kirchen – und Privat waldungen ds Wolfacher oberforstes, an der über 1700
+                           fl
+                           <br>gewerteten besoldung des Oberforstmeisters 2/3 Teile zu übernehmen und folglich bei
+                           <br>einer abänderung des Subjectes u. Anstellung eines Neuen, auch ein Wort mitzu-
+                           <br>sprechen haben dürfte; so daß H v. Schrikenstein dabei selbst in einige Verlegenheit
+                           <br>geraten könnte. Dies alles konnten u. wollten Serenissimus nicht wißen; da Sie
+                           <br>dem Obforstmstr v. Lasberg weder zu einer Überlegung, noch zu einer Erklärung Zeit
+                           ließen.
+                           <br>Euere Durchlaucht sehen hieraus, daß wir beide dem armen Alexander keinen großen
+                           <br>Dienst geleistet haben, da wir uns so sehr um seine Ernennung zum OfJgermeister bewarben,
+                           <br>welche der Fürst doch nur mit Wiederwillen eingieng, da er, wie Hochdenselben wolbewußt
+                           ist,
+                           <br>bereits einen andern hiezu im Sinne hatte. Er wünscht nichts anders als für immer
+                           in Wolfach
+                           <br>zu bleiben: allein, er fürchtet durch diese Aüßerung die Gnade seines durchlauchtigsten</p>
+                        
+                        <p>
+                           <br>Fürsten zu verlieren u. ist dahero in nicht kleiner Verlegenheit. Euerer Durch-
+                           <br>laucht wird er für Ihre wolgemeinte gnädige Verwendung zeitlebens dankbar
+                           <br>sein, noch mehr aber wenn Sie etwas zu Erreichung seiner eigenen
+                           <br>Wünsche, welche einzig auf Erhaltung seiner gegenwärtigen Dienstverhält-
+                           <br>niße gehen, beitragen könnten. Überlegen Sie gnädigste Frau! Dieses
+                           <br>mit Ihrem vortreflich Geiste u. mit Ihrem noch vortreflicheren Herzen und
+                           <br>haben Sie die gnade mir Ihre gedanken hierüber zu eröfnen.
+                           <br>Wer Geschäfte übergeben und zugleich einpaken soll, kann keine lange Briefe
+                           <br>schreiben und die Zeit ist hier eben so schnell als traurig, so daß ich mich täglich
+                           <br>mit dem Wunsche niederlege: möchte ich doch morgen abreisen können!
+                           <br>Erlauben E. D. daß ich mit den Ihnen bekannten Empfindung die Hand küße,
+                           <br>die mich allein aufrecht erhielt, erhält u. erhalten wird! von der ankunft des
+                           <br>durchl Fürsten ist nichts bekannt. Joseph Rehman der Chinese ist heute nach Baden
+                           abge-
+                           <br>reiset. Koller will sein Hauß u. Güter in einer Loterie ausspielen u. nach österreich
+                           <br>ziehen. Voila les Nouvelles de Donau:-
+                           <br>Euerer Durchlaucht
+                           <br>Donaueshing den 6tn Juny 1817.
+                           <br>unterthänigst dankbarster
+                           <br>LSchalberg Mpria</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Euere Durchlaucht!
+                           Haben hoffentlich mein Schreiben vom lezten Dienstag gestern richtig erhalten. Mit
+                           der Rükfuhr
+                           der von Heiligenberg hieher gebrachten Betten sandte ich heute früh 6 große Kisten
+                           mit einem
+                           Teile meines Hausrates dahin ab, u. wagte es in der Hofnung der gnädigsten Erlaubniß
+                           Euerer
+                           Durchlaucht, H. Secretair Herzogenrath um einstweilige Aufnahme derselben in das Fürstl.
+                           Schloß
+                           zu ersuchen. Gestern abends kam auch mein Bruder Alexander hier an. Der arme Teufel
+                           war sehr verblüfft über die Nachricht, daß Serenissimus, ohne seine Erklärung über
+                           Annahme oder
+                           Nicht annahme des Oberjägermeister dienstes abzuwarten, bereits einen andern an seine
+                           bis-
+                           herige Stelle ernannt habe. Die ganze Zeit seines lezten Hierseins hatte der Fürst
+                           ihn
+                           äußerst kalt behandelt, nie anders als im blos befehlenden Tone, und auch das nur
+                           zwei oder drei mal mit u. zu ihm gesprochen. Nach seiner Zuhause kunft hatte er sich
+                           die Sache erst recht reiflich überlegt und war besonders in Bezug auf seine Gesundheits
+                           Umstände mit seinem Arzte Dr. Duttlinger zu Rate gegangen, welcher ihm frei
+                           heraus sagte: er könne ihm bei seinem Brustdefecte u. wegen den feuchten</p>
+                        
+                        <p>
+                           und rauhen Klima von Donauösching einmal nicht raten, diesen dienstPosten so
+                           unbedingt anzunehmen, er könne es höchstens einige Zeit versuchen, ob seine brust=
+                           und manchmal wiederkehrende Gicht=schmerzen ihm diese Veränderung in die
+                           länge gestatten werden, woran er Doctor aber zur Zeit noch zweifeln müße.
+                           dieser Ausspruch aus dem Munde eines Arztes, wäre schon hinreichend, wenn auch
+                           Ehrgeiz u. Eigennutz hiebei eine Stimme gehabt hätten, dieselben schweigen
+                           zu machen: allein Alexander ist mit seinem gegenwärtigen Zustande zufrieden
+                           u. wünscht sich keinen andern, wenn er mit der Genehmigung seines gnädigsten
+                           Fürsten darin verbleiben kann, um so mehr als er den Jägermsterdienst nicht nachgesucht
+                           und der Meinung ist, daß der Fürst selbst bei dieser Veränderung in eine sehr
+                           beträchtliche Ausgaben Vermehrung gesetzet, u. andererseits das so wichtige
+                           Floßhandels Geschäfte unter den Händen eines hierinn ganz unwißenden Menschen
+                           eine offenbare Verminderung ds järlichen Ertrages leiden müßte.</p>
+                        
+                        <p>
+                           Zu deme konmmt noch die betrachtung, daß Baden nach der wegen der ent zogenen
+                           Jurisdiction gepflogenen Liquidation, rüksichtlich der Forstgerichtsbarkeit u. der
+                           Staats-
+                           gemeinde – Kirchen – und Privat waldungen ds Wolfacher oberforstes, an der über 1700
+                           fl
+                           gewerteten besoldung des Oberforstmeisters 2/3 Teile zu übernehmen und folglich bei
+                           einer abänderung des Subjectes u. Anstellung eines Neuen, auch ein Wort mitzu-
+                           sprechen haben dürfte; so daß H v. Schrikenstein dabei selbst in einige Verlegenheit
+                           geraten könnte. Dies alles konnten u. wollten Serenissimus nicht wißen; da Sie
+                           dem Obforstmstr v. Lasberg weder zu einer Überlegung, noch zu einer Erklärung Zeit
+                           ließen.
+                           Euere Durchlaucht sehen hieraus, daß wir beide dem armen Alexander keinen großen
+                           Dienst geleistet haben, da wir uns so sehr um seine Ernennung zum OfJgermeister bewarben,
+                           welche der Fürst doch nur mit Wiederwillen eingieng, da er, wie Hochdenselben wolbewußt
+                           ist,
+                           bereits einen andern hiezu im Sinne hatte. Er wünscht nichts anders als für immer
+                           in Wolfach
+                           zu bleiben: allein, er fürchtet durch diese Aüßerung die Gnade seines durchlauchtigsten</p>
+                        
+                        <p>
+                           Fürsten zu verlieren u. ist dahero in nicht kleiner Verlegenheit. Euerer Durch-
+                           laucht wird er für Ihre wolgemeinte gnädige Verwendung zeitlebens dankbar
+                           sein, noch mehr aber wenn Sie etwas zu Erreichung seiner eigenen
+                           Wünsche, welche einzig auf Erhaltung seiner gegenwärtigen Dienstverhält-
+                           niße gehen, beitragen könnten. Überlegen Sie gnädigste Frau! Dieses
+                           mit Ihrem vortreflich Geiste u. mit Ihrem noch vortreflicheren Herzen und
+                           haben Sie die gnade mir Ihre gedanken hierüber zu eröfnen.
+                           Wer Geschäfte übergeben und zugleich einpaken soll, kann keine lange Briefe
+                           schreiben und die Zeit ist hier eben so schnell als traurig, so daß ich mich täglich
+                           mit dem Wunsche niederlege: möchte ich doch morgen abreisen können!
+                           Erlauben E. D. daß ich mit den Ihnen bekannten Empfindung die Hand küße,
+                           die mich allein aufrecht erhielt, erhält u. erhalten wird! von der ankunft des
+                           durchl Fürsten ist nichts bekannt. Joseph Rehman der Chinese ist heute nach Baden
+                           abge-
+                           reiset. Koller will sein Hauß u. Güter in einer Loterie ausspielen u. nach österreich
+                           ziehen. Voila les Nouvelles de Donau:-
+                           Euerer Durchlaucht
+                           Donaueshing den 6tn Juny 1817.
+                           unterthänigst dankbarster
+                           LSchalberg Mpria</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

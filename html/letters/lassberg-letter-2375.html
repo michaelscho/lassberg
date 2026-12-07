@@ -1,0 +1,354 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an August Ludwig Reyscher (30.09.1842).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.fol.767,X,8</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1197</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=EN1DAAAAcAAJ">August Ludwig Reyscher, Die neuesten Ausgaben des Schwabenspiegels. Nebst einer Erklärung
+                              des Freiherrn Joseph von Laßberg. In: Zeitschrift für deutsches Recht und deutsche
+                              Rechtswissenschaft 7 (1842) 156-72, S. 161/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Cod. hist. 2° 767, X, 8
+                           <br>30. Dez. 42
+                           <br>Euer Wolgeboren!
+                           <br>Vgl. Zeitschrift für deutsches Recht
+                           <br>Bd. 7 S. 157.
+                           <br>[danke ich vor allem auf das verbindlichste für Ir Schreiben vom 20ten dieses, welches
+                           leider in meinem hause
+                           <br>liegen blieb, bis ich vor ein par tagen aus dem bade Überlingen zurükkam, und da ich
+                           gaeste antraf, erst
+                           <br>gestern abends dazu kommen konnte solches mit der erforderlichen aufmerksamkeit zu
+                           lesen. Da Sie verertester
+                           <br>Weg-
+                           <br>zu-
+                           <br>lassen
+                           <br>Herr! darauf dringen bald meine antwort zu haben, so benuzze ich den abgang der heutigen
+                           post, um
+                           <br>Inen meine ansicht über die Bluntschlische Recension, welche mir ane viele besonnenheit
+                           aus dem ermel-
+                           <br>geschüttelt zu sein scheint, mit zu teilen.]
+                           <br>H. Prof. Wakernagel, welcher mich diesen herbst besucht hat und mit dem ich seit mereren
+                           iaren in freundl:
+                           <br>briefwechsel stehe, wird seinem schwager, für eine so aengstlich empfelende Recension,
+                           wol wenig dank wissen.
+                           <br>"bono vino non opus est hedera!" aber Bluntschli ist nicht nur Wakernagels schwager;
+                           sondern als inhaber
+                           <br>der Beyelschen drukerei zu Frauenfeld, selbstverleger des buches, und sein Operat
+                           folglich gewissermassen
+                           <br>eine selbstrecension. das möchte nun, mit andern heutzutage so haeufigen selbstrecensionen
+                           hingehen; aber daß
+                           <br>das selbstlob auf Kosten eines verstorbenen, eines verteidigungslosen geschehen soll,
+                           mit dem Blunts: selbst in
+                           <br>freundlichen verhaeltnissen stund, ist zu arg, als daß man dazu schweigen koennte.
+                           "absentem, qui rodit,
+                           <br>hic niger est." Was der anfeindung der Laßbergschen ausgabe des Schwabenspiegels,
+                           allen wert und glauben
+                           <br>rauben muß, ist der umstand, daß Bluntsch: aus der Reyscherschen vorrede unvollständige
+                           stellen aushebt und
+                           <br>inen einen ganz fremdartigen sinn unterlegt, daß die aus seinen praemissen gezogene
+                           schlüsse meist ganz
+                           <br>unlogisch sind, ia, daß diese praemissen zuweilen offenbare unwarheiten enthalten,
+                           wie z. B. Seite 60s. zeile. 6.
+                           <br>von unten.+] stehen sie aus nachlaessigkeit; oder absichtlich so da? iedenfalls erweken
+                           sie wenig zutrauen zu der arbeit
+                           <br>+ Hier wird
+                           <br>1</p>
+                        
+                        <p>
+                           <br>des Recensenten. loc. cit. stehet ein in tiefster unwissenheit wurzelnder schluß:
+                           die schreiber des Laßberg und Zürcher codex
+                           <br>sollen ein nur wenige decennien früher gebrauchtes wort: ellich /: alliglich = allieglich
+                           :/ nicht mer verstanden haben? – da ellich
+                           <br>noch heut zu tage noch im munde des schwaebischen volkes lebet und zwar in derselben
+                           bedeutung, in welcher der Ambraser codex
+                           <br>dasselbe brauchet. dergleichen mißgriffe kommen in der merzal vor.
+                           <br>Daran hat Bluntschli ganz recht „daß die Laßbergische ausgabe keinen anspruch darauf
+                           macht eine kritische
+                           <br>„bearbeitung dieses Rechtsbuches zu sein.” eben darum sollte sie auch nicht in dieser
+                           beziehung beurteilt werden! sie ist
+                           <br>die arbeit eines Rechtsgelerten und die Wackernagelsche ist die arbeit eines Sprachgelerten:
+                           wenn leztere einmal
+                           <br>vollendet ist; dann erst wird sich zeigen: ob und wieviel die rechtsgelerten gegen
+                           dieselbe einzuwenden haben!
+                           <br>Das fragezeichen ? seite 598. zeile 4. von unten, ist eine unverschaemtheit; oder
+                           noch etwas schlimmeres. H. Bluntschli.
+                           <br>wußte wol, daß der verstorbene Rggs director v. Laßberg ausser stande war ein falsum
+                           zu begehen und dem colophon
+                           <br>des schreibers Conrad v. Lüzelenhein ein falsches datum unterzuschieben. Wer gegen
+                           seine eigene überzeugung spricht, der lüget
+                           <br>oder verlaeumdet; dafür haben wir Schwaben keinen andern namen. Es mangelt mir an
+                           zeit, ad specialia zu gehen.
+                           <br>noch eines will ich bemerken. [die iarzal 1840. auf der Wakernagelschen ausgabe, ist
+                           eine gewaltige licentia poëtica! sie
+                           <br>erschien lange nach dem die Laßbergg. schon ausgegeben war und wurde erst ende 1841.
+                           oder anfangs 1842. fertig.]
+                           <br>Seite: 598. zeile: 2. sqq. „Die ausgabe von W. Wackernagel macht, in der tat ienen
+                           anspruch /: eine kritische bearbeitung zu sein :/.”
+                           <br>eine ausgabe des Schwabenspiegels kann in zweierlei beziehung kritisch sein, in beziehung
+                           auf die Sprache, und in beziehung
+                           <br>auf das rechts verhaeltniß. meint H. Bluntschl. eine oder die andere; oder beide?
+                           er spricht von derselben als von einem opus
+                           <br>absolutum, und doch ist erst der erste teil erschienen, und doch sagt er: Seite 599.
+                           „Wackernagel werde im II. teile seine be-
+                           <br>„hauptung: der S. Sp. seie erst um 1276. entstanden, naeher begründen.” Seite: 600.
+                           zeile: 7. „Es stehet zu erwarten, daß
+                           <br>„Wackernagel diese, /: das alter des Sch. Sp. bestimmende gründe :/ liefern werde.”
+                           Seite 602. zeile 16. v. unten. „Im einzelnen
+                           <br>moegen hie und da noch zweifel sein, manches auch nachtraeglich ergaenzt werden.”
+                           loc. cit. „Eines fehlt der ausgabe iezt noch sqq.”</p>
+                        
+                        <p>
+                           <br>„beides ist indessen versprochen“ „hoffen wir, daß diese Arbeit bald nachfolge“ Je
+                           nun, alles das wollen wir also erwarten,
+                           <br>und dann erst sehen, was für ein urteil wir über den Wakernagelschen Schwaben Spiegel,
+                           an dem übrigens der iuristische
+                           <br>teil der bearbeitung des H. Dr. Bluntschli heimfaellt, zu faellen haben. Bis dahin
+                           bleibt aber die recension des
+                           <br>lezteren ein Trompeter stükchen, welches der Recensent dem buchhaendler in einer und
+                           derselben person geblasen hat.
+                           <br>Ich überlasse es ganz Irem befinden verertester Herr! von diesen zeilen beliebigen
+                           gebrauch zu machen,
+                           <br>ich stehe als ein freier schwäbischer mann zu meinem worte. Erhalten Sie mir Ir mir
+                           so schaezbares
+                           <br>wolwollen, und leben Sie recht wol! gott befolen! von
+                           <br>Irem
+                           <br>auf der alten Meersburg am BodenSee. 30.) Sptbrs.
+                           <br>1842.
+                           <br>ganz ergebensten
+                           <br>JosephvonLaßberg
+                           <br>[Meine Schwieger tochter Helene, welche gestern zu uns kam, und meine frau, empfelen
+                           sich freundlichst.]</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Cod. hist. 2° 767, X, 8
+                           30. Dez. 42
+                           Euer Wolgeboren!
+                           Vgl. Zeitschrift für deutsches Recht
+                           Bd. 7 S. 157.
+                           [danke ich vor allem auf das verbindlichste für Ir Schreiben vom 20ten dieses, welches
+                           leider in meinem hause
+                           liegen blieb, bis ich vor ein par tagen aus dem bade Überlingen zurükkam, und da ich
+                           gaeste antraf, erst
+                           gestern abends dazu kommen konnte solches mit der erforderlichen aufmerksamkeit zu
+                           lesen. Da Sie verertester
+                           Weg-
+                           zu-
+                           lassen
+                           Herr! darauf dringen bald meine antwort zu haben, so benuzze ich den abgang der heutigen
+                           post, um
+                           Inen meine ansicht über die Bluntschlische Recension, welche mir ane viele besonnenheit
+                           aus dem ermel-
+                           geschüttelt zu sein scheint, mit zu teilen.]
+                           H. Prof. Wakernagel, welcher mich diesen herbst besucht hat und mit dem ich seit mereren
+                           iaren in freundl:
+                           briefwechsel stehe, wird seinem schwager, für eine so aengstlich empfelende Recension,
+                           wol wenig dank wissen.
+                           "bono vino non opus est hedera!" aber Bluntschli ist nicht nur Wakernagels schwager;
+                           sondern als inhaber
+                           der Beyelschen drukerei zu Frauenfeld, selbstverleger des buches, und sein Operat
+                           folglich gewissermassen
+                           eine selbstrecension. das möchte nun, mit andern heutzutage so haeufigen selbstrecensionen
+                           hingehen; aber daß
+                           das selbstlob auf Kosten eines verstorbenen, eines verteidigungslosen geschehen soll,
+                           mit dem Blunts: selbst in
+                           freundlichen verhaeltnissen stund, ist zu arg, als daß man dazu schweigen koennte.
+                           "absentem, qui rodit,
+                           hic niger est." Was der anfeindung der Laßbergschen ausgabe des Schwabenspiegels,
+                           allen wert und glauben
+                           rauben muß, ist der umstand, daß Bluntsch: aus der Reyscherschen vorrede unvollständige
+                           stellen aushebt und
+                           inen einen ganz fremdartigen sinn unterlegt, daß die aus seinen praemissen gezogene
+                           schlüsse meist ganz
+                           unlogisch sind, ia, daß diese praemissen zuweilen offenbare unwarheiten enthalten,
+                           wie z. B. Seite 60s. zeile. 6.
+                           von unten.+] stehen sie aus nachlaessigkeit; oder absichtlich so da? iedenfalls erweken
+                           sie wenig zutrauen zu der arbeit
+                           + Hier wird
+                           1</p>
+                        
+                        <p>
+                           des Recensenten. loc. cit. stehet ein in tiefster unwissenheit wurzelnder schluß:
+                           die schreiber des Laßberg und Zürcher codex
+                           sollen ein nur wenige decennien früher gebrauchtes wort: ellich /: alliglich = allieglich
+                           :/ nicht mer verstanden haben? – da ellich
+                           noch heut zu tage noch im munde des schwaebischen volkes lebet und zwar in derselben
+                           bedeutung, in welcher der Ambraser codex
+                           dasselbe brauchet. dergleichen mißgriffe kommen in der merzal vor.
+                           Daran hat Bluntschli ganz recht „daß die Laßbergische ausgabe keinen anspruch darauf
+                           macht eine kritische
+                           „bearbeitung dieses Rechtsbuches zu sein.” eben darum sollte sie auch nicht in dieser
+                           beziehung beurteilt werden! sie ist
+                           die arbeit eines Rechtsgelerten und die Wackernagelsche ist die arbeit eines Sprachgelerten:
+                           wenn leztere einmal
+                           vollendet ist; dann erst wird sich zeigen: ob und wieviel die rechtsgelerten gegen
+                           dieselbe einzuwenden haben!
+                           Das fragezeichen ? seite 598. zeile 4. von unten, ist eine unverschaemtheit; oder
+                           noch etwas schlimmeres. H. Bluntschli.
+                           wußte wol, daß der verstorbene Rggs director v. Laßberg ausser stande war ein falsum
+                           zu begehen und dem colophon
+                           des schreibers Conrad v. Lüzelenhein ein falsches datum unterzuschieben. Wer gegen
+                           seine eigene überzeugung spricht, der lüget
+                           oder verlaeumdet; dafür haben wir Schwaben keinen andern namen. Es mangelt mir an
+                           zeit, ad specialia zu gehen.
+                           noch eines will ich bemerken. [die iarzal 1840. auf der Wakernagelschen ausgabe, ist
+                           eine gewaltige licentia poëtica! sie
+                           erschien lange nach dem die Laßbergg. schon ausgegeben war und wurde erst ende 1841.
+                           oder anfangs 1842. fertig.]
+                           Seite: 598. zeile: 2. sqq. „Die ausgabe von W. Wackernagel macht, in der tat ienen
+                           anspruch /: eine kritische bearbeitung zu sein :/.”
+                           eine ausgabe des Schwabenspiegels kann in zweierlei beziehung kritisch sein, in beziehung
+                           auf die Sprache, und in beziehung
+                           auf das rechts verhaeltniß. meint H. Bluntschl. eine oder die andere; oder beide?
+                           er spricht von derselben als von einem opus
+                           absolutum, und doch ist erst der erste teil erschienen, und doch sagt er: Seite 599.
+                           „Wackernagel werde im II. teile seine be-
+                           „hauptung: der S. Sp. seie erst um 1276. entstanden, naeher begründen.” Seite: 600.
+                           zeile: 7. „Es stehet zu erwarten, daß
+                           „Wackernagel diese, /: das alter des Sch. Sp. bestimmende gründe :/ liefern werde.”
+                           Seite 602. zeile 16. v. unten. „Im einzelnen
+                           moegen hie und da noch zweifel sein, manches auch nachtraeglich ergaenzt werden.”
+                           loc. cit. „Eines fehlt der ausgabe iezt noch sqq.”</p>
+                        
+                        <p>
+                           „beides ist indessen versprochen“ „hoffen wir, daß diese Arbeit bald nachfolge“ Je
+                           nun, alles das wollen wir also erwarten,
+                           und dann erst sehen, was für ein urteil wir über den Wakernagelschen Schwaben Spiegel,
+                           an dem übrigens der iuristische
+                           teil der bearbeitung des H. Dr. Bluntschli heimfaellt, zu faellen haben. Bis dahin
+                           bleibt aber die recension des
+                           lezteren ein Trompeter stükchen, welches der Recensent dem buchhaendler in einer und
+                           derselben person geblasen hat.
+                           Ich überlasse es ganz Irem befinden verertester Herr! von diesen zeilen beliebigen
+                           gebrauch zu machen,
+                           ich stehe als ein freier schwäbischer mann zu meinem worte. Erhalten Sie mir Ir mir
+                           so schaezbares
+                           wolwollen, und leben Sie recht wol! gott befolen! von
+                           Irem
+                           auf der alten Meersburg am BodenSee. 30.) Sptbrs.
+                           1842.
+                           ganz ergebensten
+                           JosephvonLaßberg
+                           [Meine Schwieger tochter Helene, welche gestern zu uns kam, und meine frau, empfelen
+                           sich freundlichst.]</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

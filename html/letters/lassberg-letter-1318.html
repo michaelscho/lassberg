@@ -1,0 +1,296 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (01.06.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>121</p>
+                        <p><strong>Registernummer (Harris): </strong>651</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>121.
+                           <br>1829. 1r Juny.
+                           <br>Freiherr v. Laßberg.
+                           <br>Eppishausen am 1. Juny. 1829.
+                           <br>Hochgeborner,
+                           <br>Hochverertester Freund!
+                           <br>Ich kann es mir einmal nicht versagen Inen mit der ersten abgehenden post zu melden,
+                           daß ich seit
+                           <br>drei tagen der rechtmässige eigentümer des schönen und vortreflichen Wasserburger
+                           codex bin, dessen
+                           <br>entdekung ich einzig Irer freundschaftlichen mitteilung vom vergangenen herbste schuldig
+                           bin, und
+                           <br>für welche ich mich Inen stets verbunden erkennen werde. Nun zur erzälung, wie dieser
+                           ware
+                           <br>hort vom schwäbischen ufer des bodensee's auf das helvetische herüber kam.
+                           <br>Ein tübinger magister Schönhut der sich viel mit altteutscher literatur abgiebt und
+                           auch ein
+                           <br>stük vom Renner des Hugo von Trimberg herausgegeben hat, schrieb mir, daß er nächstens
+                           <br>über Lindau ins Thurgau kommen und mich besuchen werde; ich bat in in Wasserburg
+                           <br>bei dem pfarrer einzusprechen und nach dem befragl. codex sich zu erkundigen.
+                           <br>Lezten montag brachte er mir die erste nachricht von der wirklichen existenz und dem
+                           in=
+                           <br>halte dieser membrane; und am dienstag reiste er wieder dahin zurük, um für mich den
+                           <br>handel zuschliessen; am donnerstag brachte er mir auch wirklich diese schäzbare hand=
+                           <br>schrift als mein titulo emti et venditi erworbenes besiztum ins haus.
+                           <br>Die handschrift ist in klein folio, pergament, gewiss aus der ersten hälfte des XIII.
+                           iarhundert
+                           <br>mit der kleinsten und zierlichsten schrift ser enge geschrieben, sie enthält über
+                           23000 verse,
+                           <br>und zwar 5 ser gute gedichte. Wilhelm v. Orliens von dem benachbarten sänger
+                           <br>Rudolf v. Ems, dienstmann zu Montfort. Mariae leben und die kindheit Jesu
+                           <br>ein wunderliebliches gedicht von Conrad v. Fuozizbrunnen /: giebts keinen solchen
+                           ort in der
+                           <br>Schweiz? :/ Mariae himmelfart von pfaff Conrad von Himmelsfurt. Der Riese Siegenot,
+                           <br>und zulezt Ekkenausfart. Die beiden lezten gedichte, welche dem fabelkreise des
+                           <br>heldenbuches angehören, sind höchst wichtig; weil man bisher keine andere
+                           <br>als papierhandschriften aus dem XV. jarhunderte davon kannte. Da der pfarrer
+                           <br>z. wasserburg nicht ganz one bibliograph: kenntnisse ist; so gieng der handel nicht
+                           so</p>
+                        
+                        <p>
+                           <br>leicht und auch der preis war nicht ganz so niedrig wie er vielleicht bei einem unerfarnen
+                           <br>besizer gewesen wäre; doch noch immer so daß ich zufrieden sein kann.
+                           <br>Bei diesem anlasse bin ich so frei wieder auf die französichen handschriften zu Bern
+                           zurük
+                           <br>zu kommen, von denen ich Inen Hochverertester freund! unterm 5 may geschrieben
+                           <br>habe. Es würde diesen sommer ein freund zu mir kommen und mir zu beschleunigung
+                           <br>der sache im abschreiben, excerpiren und vergleichen helfen. Die sache ist von wichtig-
+                           <br>keit für die geschichte der teutschen Literatur. Es handelt sich darum zu erforschen:
+                           ob im mittelalter
+                           <br>die franz: Dichter von uns; oder unsere Lyrischen sänger von Inen entlenet haben.
+                           Der gegenstand
+                           <br>ist bisher noch nicht behandelt worden; vermutlich weil bis nun noch niemand eine
+                           idée davon
+                           <br>gehabt hat; aber es ist nichts weniger als gleichgiltig die sache zu untersuchen und
+                           das kann
+                           <br>nur durch die vergleichung der vorhandenen exempla geschehen. keine bibliotheke in
+                           teutschland
+                           <br>besizt solche wie Bern. ich bin bereit alle wünschenswerte sicherheit zu geben: durch
+                           urkund-
+                           <br>liche verschreibung; oder durch andere schäzbare handschriften von werte, ja selbst
+                           durch geld
+                           <br>wenn man eine solche Hinterlage fodern sollte. Sie sehen aus dem gesagten, mein vor-
+                           <br>trefflicher gönner und freund! daß Sie mich durch Ire beförderliche verwendung in
+                           dieser
+                           <br>sache ungemein hoch verbinden werden. Die universität zu Heidelberg, die seit der
+                           lezten
+                           <br>recuperation aus dem Vatican, 1815., reicher an wichtigen handschriften ist, als keine
+                           andere,
+                           <br>sendet mir ire codices, welche ich verlange, blos gegen einen postschein: möchte ich
+                           doch
+                           <br>auch dies zutrauen bei der bibliotheke zu Bern erwerben können.
+                           <br>Für heute nicht mer als dieses, da die post im begriffe ist, abzugehen. von dem episcopatus
+                           <br>constantiensis würde ich Inen einen probebogen gesendet haben, wen ich nicht fürchtete
+                           das briefporto
+                           <br>unnötig zu vermeren, und wenn ich nicht denselben verworfen hätte, da die typen welche
+                           der buch-
+                           <br>druker gegen sein interesse gewält hat, zu klein sind. Wessenberg, der wirklich in
+                           Zürich ist,
+                           <br>erwartet seine mutter aus Dresden und gehet mit Ir und seinem bruder nach Pfäfers.
+                           <br>Tausend herzliche gute wünsche für Ire gesundheit, von Irem ganz ergebensten
+                           <br>Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           121.
+                           1829. 1r Juny.
+                           Freiherr v. Laßberg.
+                           Eppishausen am 1. Juny. 1829.
+                           Hochgeborner,
+                           Hochverertester Freund!
+                           Ich kann es mir einmal nicht versagen Inen mit der ersten abgehenden post zu melden,
+                           daß ich seit
+                           drei tagen der rechtmässige eigentümer des schönen und vortreflichen Wasserburger
+                           codex bin, dessen
+                           entdekung ich einzig Irer freundschaftlichen mitteilung vom vergangenen herbste schuldig
+                           bin, und
+                           für welche ich mich Inen stets verbunden erkennen werde. Nun zur erzälung, wie dieser
+                           ware
+                           hort vom schwäbischen ufer des bodensee's auf das helvetische herüber kam.
+                           Ein tübinger magister Schönhut der sich viel mit altteutscher literatur abgiebt und
+                           auch ein
+                           stük vom Renner des Hugo von Trimberg herausgegeben hat, schrieb mir, daß er nächstens
+                           über Lindau ins Thurgau kommen und mich besuchen werde; ich bat in in Wasserburg
+                           bei dem pfarrer einzusprechen und nach dem befragl. codex sich zu erkundigen.
+                           Lezten montag brachte er mir die erste nachricht von der wirklichen existenz und dem
+                           in=
+                           halte dieser membrane; und am dienstag reiste er wieder dahin zurük, um für mich den
+                           handel zuschliessen; am donnerstag brachte er mir auch wirklich diese schäzbare hand=
+                           schrift als mein titulo emti et venditi erworbenes besiztum ins haus.
+                           Die handschrift ist in klein folio, pergament, gewiss aus der ersten hälfte des XIII.
+                           iarhundert
+                           mit der kleinsten und zierlichsten schrift ser enge geschrieben, sie enthält über
+                           23000 verse,
+                           und zwar 5 ser gute gedichte. Wilhelm v. Orliens von dem benachbarten sänger
+                           Rudolf v. Ems, dienstmann zu Montfort. Mariae leben und die kindheit Jesu
+                           ein wunderliebliches gedicht von Conrad v. Fuozizbrunnen /: giebts keinen solchen
+                           ort in der
+                           Schweiz? :/ Mariae himmelfart von pfaff Conrad von Himmelsfurt. Der Riese Siegenot,
+                           und zulezt Ekkenausfart. Die beiden lezten gedichte, welche dem fabelkreise des
+                           heldenbuches angehören, sind höchst wichtig; weil man bisher keine andere
+                           als papierhandschriften aus dem XV. jarhunderte davon kannte. Da der pfarrer
+                           z. wasserburg nicht ganz one bibliograph: kenntnisse ist; so gieng der handel nicht
+                           so</p>
+                        
+                        <p>
+                           leicht und auch der preis war nicht ganz so niedrig wie er vielleicht bei einem unerfarnen
+                           besizer gewesen wäre; doch noch immer so daß ich zufrieden sein kann.
+                           Bei diesem anlasse bin ich so frei wieder auf die französichen handschriften zu Bern
+                           zurük
+                           zu kommen, von denen ich Inen Hochverertester freund! unterm 5 may geschrieben
+                           habe. Es würde diesen sommer ein freund zu mir kommen und mir zu beschleunigung
+                           der sache im abschreiben, excerpiren und vergleichen helfen. Die sache ist von wichtig-
+                           keit für die geschichte der teutschen Literatur. Es handelt sich darum zu erforschen:
+                           ob im mittelalter
+                           die franz: Dichter von uns; oder unsere Lyrischen sänger von Inen entlenet haben.
+                           Der gegenstand
+                           ist bisher noch nicht behandelt worden; vermutlich weil bis nun noch niemand eine
+                           idée davon
+                           gehabt hat; aber es ist nichts weniger als gleichgiltig die sache zu untersuchen und
+                           das kann
+                           nur durch die vergleichung der vorhandenen exempla geschehen. keine bibliotheke in
+                           teutschland
+                           besizt solche wie Bern. ich bin bereit alle wünschenswerte sicherheit zu geben: durch
+                           urkund-
+                           liche verschreibung; oder durch andere schäzbare handschriften von werte, ja selbst
+                           durch geld
+                           wenn man eine solche Hinterlage fodern sollte. Sie sehen aus dem gesagten, mein vor-
+                           trefflicher gönner und freund! daß Sie mich durch Ire beförderliche verwendung in
+                           dieser
+                           sache ungemein hoch verbinden werden. Die universität zu Heidelberg, die seit der
+                           lezten
+                           recuperation aus dem Vatican, 1815., reicher an wichtigen handschriften ist, als keine
+                           andere,
+                           sendet mir ire codices, welche ich verlange, blos gegen einen postschein: möchte ich
+                           doch
+                           auch dies zutrauen bei der bibliotheke zu Bern erwerben können.
+                           Für heute nicht mer als dieses, da die post im begriffe ist, abzugehen. von dem episcopatus
+                           constantiensis würde ich Inen einen probebogen gesendet haben, wen ich nicht fürchtete
+                           das briefporto
+                           unnötig zu vermeren, und wenn ich nicht denselben verworfen hätte, da die typen welche
+                           der buch-
+                           druker gegen sein interesse gewält hat, zu klein sind. Wessenberg, der wirklich in
+                           Zürich ist,
+                           erwartet seine mutter aus Dresden und gehet mit Ir und seinem bruder nach Pfäfers.
+                           Tausend herzliche gute wünsche für Ire gesundheit, von Irem ganz ergebensten
+                           Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

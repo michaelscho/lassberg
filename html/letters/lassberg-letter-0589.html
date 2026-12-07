@@ -1,0 +1,252 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Martin Usteri (03.12.1819).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms V 312.78</p>
+                        <p><strong>Registernummer (Laßberg): </strong>475</p>
+                        <p><strong>Registernummer (Harris): </strong>328</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>475.
+                           <br>16
+                           <br>Wolgeborner
+                           <br>hochverehrtester Herr und Freünd!
+                           <br>Mein Wunsch war, meinen Freünden und bekannten, wenigstens zum neuen Jare, den
+                           <br>ersten band meiner liedersammelung zu übersenden, dazu wäre mir ds gestochene
+                           <br>Titelblatt wenigstens binnen 3 Wochen nötig: kann Hr Hegi es bisdahin nicht liefern,
+                           <br>so lassen wir es lieber gar bleiben, und ds büchlein mag dann ohne diesen Schmuk
+                           <br>seine Reise antretten. Die Zeichnung d. Hr Hegi, welche Sie die Güte hatten mir beizulegen,
+                           <br>giebt für die Türe, ein so unangenehmes Verhältniß, daß ich derselben unmöglich meinen
+                           <br>beifall geben kann; ich muß vielmehr darauf bestehen, daß ds von mir angegebene Ver-
+                           <br>hältniß im bogen und Seiten beibehalten werde. Läßt sich, demselben unbeschadet, oben
+                           in dr
+                           <br>Elipsis ein Abschnitt, u. in demselb, ohne Überladung, Figuren anbringen; so bin ich
+                           es zufrieden,
+                           <br>nur darfen die beiden Inschriften: liedersaal u. Eppishausen M.DcccXIX. nicht fehlen,
+                           u.
+                           <br>die beiden Schilde mit dem Zwikel, u. dem Kreüze, müßen oben, erster rechts /: im
+                           heraldischen
+                           <br>Verstande :/ u. der zweite links angebracht sein. Dies alles versteht sich blos auf
+                           den Fall, dß Hr
+                           <br>Hegi gesint wäre mir die 300 Abdrüke auf Schreib Velin noch vor Neujahr zu liefern.
+                           <br>Man kann auch, da es schon auf Neujar fällt, die Jarzal: M.DcccXX. sezen.</p>
+                        
+                        <p>
+                           <br>Empfangen Sie meinen verbindlichsten dank für die gefällige Übersendung der manes'schen
+                           <br>zeichnungen, ich werde sie mit der grösten Sorgfalt bewaren, u. nach genommener abschrift,
+                           <br>unversehrt zurüksenden. Mit H. Engelhardt in Straßburg, ist, so viel ich sehe, nichts
+                           anzu-
+                           <br>fangen. Durch H. Minister v. Stein bin ich aufs neue aufgefordert, eine neue Ausgabe
+                           d.
+                           <br>Manes'schen Codex veranstalten zu helfen. Ich habe ihm geantwortet, daß er nur für
+                           die
+                           <br>Herbeischaffung der Handschrift, sorgen solle; daß übrige werde ich mir mit Hilfe
+                           einiger
+                           <br>Freunde, zu bewerkstelligen angelegen sein lassen. Auch die Frau Gräfin Caroline von
+                           <br>Schaumburg Lippe hat an mich geschrieben, ob H. M. Usteri die Idée zu dieser Herausgabe
+                           <br>ganz aufgegeben habe? was kann ich ihr antworten? Sie sehen verehrtester Herr! daß
+                           <br>man den Schweizern zutraut, sie werden diesem vaterländschen Denkmale die wolverdiente
+                           <br>Ehre einer guten Ausgabe, sich nicht durch andere rauben lassen! H. v. Stein will
+                           durch-
+                           <br>aus nur von einer Ausgabe mit allen Gemälden, hören. Ich würde die besorgung eines
+                           <br>korrekten Textes, und der verschiedenen Lesearten, aus den übrig in Teutschland zerstreuten
+                           <br>Handschriften, übernehmen; würden Sie wol die Copirung der Gemälde, wie sie der Kupfer-</p>
+                        
+                        <p>
+                           <br>stechen und Illuminiren braucht, Sorge tragen? H. Horner würde uns hoffentlich mit
+                           Noten und beiträg
+                           <br>zu den lebensbeschreibungen der dichter, an die hand gehen und so könnte endlich einmal
+                           eine
+                           <br>teutsche Anthologie ds Mittelalters zu stande kommen.
+                           <br>Vor mehr als 4. Wochen erhielt ich aus der Fürstlich.
+                           <br>drukerei die ersten 2 Bogen von meinem Nibelungen Liede, wenn es so fort geht; so
+                           kann in
+                           <br>einigen Jaren ds Ganze vielleicht wol zustande kommen!!! O Buchdruker u. buchhändler!
+                           <br>wer in eure Hände fällt, hat ds Fegefeuer hienieden schon überstanden!
+                           <br>Leben Sie recht wol und zürnen Sie nicht auf Ihren alten Plagegeist, und
+                           <br>verbundensten Diener
+                           <br>JvLaßberg
+                           <br>Eppishausen am 3n Xbrs. 1819.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           475.
+                           16
+                           Wolgeborner
+                           hochverehrtester Herr und Freünd!
+                           Mein Wunsch war, meinen Freünden und bekannten, wenigstens zum neuen Jare, den
+                           ersten band meiner liedersammelung zu übersenden, dazu wäre mir ds gestochene
+                           Titelblatt wenigstens binnen 3 Wochen nötig: kann Hr Hegi es bisdahin nicht liefern,
+                           so lassen wir es lieber gar bleiben, und ds büchlein mag dann ohne diesen Schmuk
+                           seine Reise antretten. Die Zeichnung d. Hr Hegi, welche Sie die Güte hatten mir beizulegen,
+                           giebt für die Türe, ein so unangenehmes Verhältniß, daß ich derselben unmöglich meinen
+                           beifall geben kann; ich muß vielmehr darauf bestehen, daß ds von mir angegebene Ver-
+                           hältniß im bogen und Seiten beibehalten werde. Läßt sich, demselben unbeschadet, oben
+                           in dr
+                           Elipsis ein Abschnitt, u. in demselb, ohne Überladung, Figuren anbringen; so bin ich
+                           es zufrieden,
+                           nur darfen die beiden Inschriften: liedersaal u. Eppishausen M.DcccXIX. nicht fehlen,
+                           u.
+                           die beiden Schilde mit dem Zwikel, u. dem Kreüze, müßen oben, erster rechts /: im
+                           heraldischen
+                           Verstande :/ u. der zweite links angebracht sein. Dies alles versteht sich blos auf
+                           den Fall, dß Hr
+                           Hegi gesint wäre mir die 300 Abdrüke auf Schreib Velin noch vor Neujahr zu liefern.
+                           Man kann auch, da es schon auf Neujar fällt, die Jarzal: M.DcccXX. sezen.</p>
+                        
+                        <p>
+                           Empfangen Sie meinen verbindlichsten dank für die gefällige Übersendung der manes'schen
+                           zeichnungen, ich werde sie mit der grösten Sorgfalt bewaren, u. nach genommener abschrift,
+                           unversehrt zurüksenden. Mit H. Engelhardt in Straßburg, ist, so viel ich sehe, nichts
+                           anzu-
+                           fangen. Durch H. Minister v. Stein bin ich aufs neue aufgefordert, eine neue Ausgabe
+                           d.
+                           Manes'schen Codex veranstalten zu helfen. Ich habe ihm geantwortet, daß er nur für
+                           die
+                           Herbeischaffung der Handschrift, sorgen solle; daß übrige werde ich mir mit Hilfe
+                           einiger
+                           Freunde, zu bewerkstelligen angelegen sein lassen. Auch die Frau Gräfin Caroline von
+                           Schaumburg Lippe hat an mich geschrieben, ob H. M. Usteri die Idée zu dieser Herausgabe
+                           ganz aufgegeben habe? was kann ich ihr antworten? Sie sehen verehrtester Herr! daß
+                           man den Schweizern zutraut, sie werden diesem vaterländschen Denkmale die wolverdiente
+                           Ehre einer guten Ausgabe, sich nicht durch andere rauben lassen! H. v. Stein will
+                           durch-
+                           aus nur von einer Ausgabe mit allen Gemälden, hören. Ich würde die besorgung eines
+                           korrekten Textes, und der verschiedenen Lesearten, aus den übrig in Teutschland zerstreuten
+                           Handschriften, übernehmen; würden Sie wol die Copirung der Gemälde, wie sie der Kupfer-</p>
+                        
+                        <p>
+                           stechen und Illuminiren braucht, Sorge tragen? H. Horner würde uns hoffentlich mit
+                           Noten und beiträg
+                           zu den lebensbeschreibungen der dichter, an die hand gehen und so könnte endlich einmal
+                           eine
+                           teutsche Anthologie ds Mittelalters zu stande kommen.
+                           Vor mehr als 4. Wochen erhielt ich aus der Fürstlich.
+                           drukerei die ersten 2 Bogen von meinem Nibelungen Liede, wenn es so fort geht; so
+                           kann in
+                           einigen Jaren ds Ganze vielleicht wol zustande kommen!!! O Buchdruker u. buchhändler!
+                           wer in eure Hände fällt, hat ds Fegefeuer hienieden schon überstanden!
+                           Leben Sie recht wol und zürnen Sie nicht auf Ihren alten Plagegeist, und
+                           verbundensten Diener
+                           JvLaßberg
+                           Eppishausen am 3n Xbrs. 1819.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

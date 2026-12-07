@@ -1,0 +1,289 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Heinrich Tanner (30.05.1822).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0002, Band 1, 134</p>
+                        <p><strong>Registernummer (Laßberg): </strong>84</p>
+                        <p><strong>Registernummer (Harris): </strong>407</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 101f</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Zürich 4 Juli 1840.
+                           <br>135.,
+                           <br>Hochgeachteter Herr und Freund.
+                           <br>1841 (sich Poststempel)
+                           <br>Noch einmal muß ich an Sie mich wenden, ohne Ihnen etwas
+                           <br>Neues sagen zukönnen. Ich wiederhohle, was ich Ihnen schon im letzten
+                           <br>Schreiben meldete; nur ist Alles jetzt wichtiger und gefährlicher.
+                           <br>Unter unsern Freunden der Länder, sagt man sich in das Ohr,
+                           <br>Aargau nicht entspreche und die Tagsatzung zögere, werde
+                           <br>oder vielmehr ein Hauptschlag aus den
+                           <br>134.,
+                           <br>Tannero, Viro humanissimo,
+                           <br>Laßbergius salutem &amp; omne bonum!
+                           <br>Gestern Mittags in der Villa Epponis angekommen,
+                           <br>beeile ich mich heute, Inen mein gegebenes Wort zu
+                           <br>halten, u. sende Inen hier die heilige Dorothea, welcher
+                           <br>ein Knabe /: Jesus :/ ein Körbchen mit Erdbeeren überreicht,
+                           <br>u. die heilige Katerina mit irem Rad; von welcher ich dieser
+                           <br>Tage in Konstanz eine Pergament Handschrift aus dem xiv. J: H:,
+                           <br>enthaltend ihre noch unbekannte Legende in Teütschen Versen,
+                           <br>aufgefunden habe. Ich sende Inen lieber Tannerus! diese
+                           <br>2 Jungfrauen, pour charmer vos loisirs, wie die Franzosen
+                           <br>sagen. Rükwärts ist die Geschichte ds Sones der armen
+                           <br>Wittwe von Naim gemalt: alles noch im byzantischen
+                           <br>Her geschehen.
+                           <br>werde sich
+                           <br>alten
+                           <br>stützen,
+                           <br>ler dem reform
+                           <br>gefährlich; allein w
+                           <br>t ist, so könten die
+                           <br>us den Bezirken Mu-
+                           <br>würden, nicht als
+                           <br>s aus dem Zeughause
+                           <br>sehener Heerhaufe un-
+                           <br>und ich frage ob es
+                           <br>Hausväter und Fami-
+                           <br>hirten Rotten zu be-
+                           <br>kostbares Bürgerblut
+                           <br>ch Raub und Gewalt-
+                           <br>her bringen könten.
+                           <br>ie in einem solchen
+                           <br>s auf zureden und
+                           <br>lernen zu retten, und
+                           <br>Verluste wieder ein
+                           <br>l von Solothurn dürfen</p>
+                        
+                        <p>
+                           <br>Stile entworfen, aus den lezten Dezennien d. XV. Jarhunderts
+                           <br>aber leider von einem Münchner Maler gewaltig übermalt
+                           <br>wie ich Ihnen in Arau schon vorläufig sagte. Nemen Sie die
+                           <br>Tafel, wie sie ist, als ein Andenken eines teutschen Mannes
+                           <br>auf, der Ihnen von Herzen Gutes wünscht u. dem die
+                           <br>Güte, Nachsicht u. Gefälligkeit, mit welcher Sie sich seiner
+                           <br>unter so traurigen Verhältnißen, so freundschaftlich an
+                           <br>namen, stets in dankbarer Erinnerung bleiben wird.
+                           <br>Mir war diesen Morgen beim Erwachen, als ob ich einen
+                           <br>langen traurigen Traum gehabt u. mit Abschüttlung
+                           <br>der bösen Dämonen, die mein Gemüte gebunden hatten
+                           <br>auf einmal zu einem neuen Leben erwacht wäre.
+                           <br>„da singe ich von der Heide u. von dem grünen Klee!
+                           <br>„daz soltu stäten milter Gott, daß ez mir iht zerge!..
+                           <br>Die gute Fürstin habe ich vor ein Par Tage in der Mitte ihr</p>
+                        
+                        <p>
+                           <br>Geschwister, Kinder u. Enkel verlaßen, u. ich hoffe daß die Freude
+                           <br>so ganz unter den Ihrigen zu sein, nicht wenig zu befestigung
+                           <br>ihrer Gesundheit beitragen wird. Nach einer Abwesenheit von
+                           <br>drei Vierteljaren, giebt es denn in einer so weitläufigen
+                           <br>Haushaltung als die Meinige hier ist, Manches zu tun;
+                           <br>ich verlaße Sie daher für heute u. bitte Sie nur noch
+                           <br>mich allen denen in Arau, welche sich meiner erinnern
+                           <br>mögen, zu geneigtem Andenken zu empfelen, selbst
+                           <br>aber auch zuweilen mit Wolwollen zu denken
+                           <br>an Ihren
+                           <br>verbundenen
+                           <br>JosephvLaßberg
+                           <br>Eppishausen am 30.t May. 1822.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Zürich 4 Juli 1840.
+                           135.,
+                           Hochgeachteter Herr und Freund.
+                           1841 (sich Poststempel)
+                           Noch einmal muß ich an Sie mich wenden, ohne Ihnen etwas
+                           Neues sagen zukönnen. Ich wiederhohle, was ich Ihnen schon im letzten
+                           Schreiben meldete; nur ist Alles jetzt wichtiger und gefährlicher.
+                           Unter unsern Freunden der Länder, sagt man sich in das Ohr,
+                           Aargau nicht entspreche und die Tagsatzung zögere, werde
+                           oder vielmehr ein Hauptschlag aus den
+                           134.,
+                           Tannero, Viro humanissimo,
+                           Laßbergius salutem &amp; omne bonum!
+                           Gestern Mittags in der Villa Epponis angekommen,
+                           beeile ich mich heute, Inen mein gegebenes Wort zu
+                           halten, u. sende Inen hier die heilige Dorothea, welcher
+                           ein Knabe /: Jesus :/ ein Körbchen mit Erdbeeren überreicht,
+                           u. die heilige Katerina mit irem Rad; von welcher ich dieser
+                           Tage in Konstanz eine Pergament Handschrift aus dem xiv. J: H:,
+                           enthaltend ihre noch unbekannte Legende in Teütschen Versen,
+                           aufgefunden habe. Ich sende Inen lieber Tannerus! diese
+                           2 Jungfrauen, pour charmer vos loisirs, wie die Franzosen
+                           sagen. Rükwärts ist die Geschichte ds Sones der armen
+                           Wittwe von Naim gemalt: alles noch im byzantischen
+                           Her geschehen.
+                           werde sich
+                           alten
+                           stützen,
+                           ler dem reform
+                           gefährlich; allein w
+                           t ist, so könten die
+                           us den Bezirken Mu-
+                           würden, nicht als
+                           s aus dem Zeughause
+                           sehener Heerhaufe un-
+                           und ich frage ob es
+                           Hausväter und Fami-
+                           hirten Rotten zu be-
+                           kostbares Bürgerblut
+                           ch Raub und Gewalt-
+                           her bringen könten.
+                           ie in einem solchen
+                           s auf zureden und
+                           lernen zu retten, und
+                           Verluste wieder ein
+                           l von Solothurn dürfen</p>
+                        
+                        <p>
+                           Stile entworfen, aus den lezten Dezennien d. XV. Jarhunderts
+                           aber leider von einem Münchner Maler gewaltig übermalt
+                           wie ich Ihnen in Arau schon vorläufig sagte. Nemen Sie die
+                           Tafel, wie sie ist, als ein Andenken eines teutschen Mannes
+                           auf, der Ihnen von Herzen Gutes wünscht u. dem die
+                           Güte, Nachsicht u. Gefälligkeit, mit welcher Sie sich seiner
+                           unter so traurigen Verhältnißen, so freundschaftlich an
+                           namen, stets in dankbarer Erinnerung bleiben wird.
+                           Mir war diesen Morgen beim Erwachen, als ob ich einen
+                           langen traurigen Traum gehabt u. mit Abschüttlung
+                           der bösen Dämonen, die mein Gemüte gebunden hatten
+                           auf einmal zu einem neuen Leben erwacht wäre.
+                           „da singe ich von der Heide u. von dem grünen Klee!
+                           „daz soltu stäten milter Gott, daß ez mir iht zerge!..
+                           Die gute Fürstin habe ich vor ein Par Tage in der Mitte ihr</p>
+                        
+                        <p>
+                           Geschwister, Kinder u. Enkel verlaßen, u. ich hoffe daß die Freude
+                           so ganz unter den Ihrigen zu sein, nicht wenig zu befestigung
+                           ihrer Gesundheit beitragen wird. Nach einer Abwesenheit von
+                           drei Vierteljaren, giebt es denn in einer so weitläufigen
+                           Haushaltung als die Meinige hier ist, Manches zu tun;
+                           ich verlaße Sie daher für heute u. bitte Sie nur noch
+                           mich allen denen in Arau, welche sich meiner erinnern
+                           mögen, zu geneigtem Andenken zu empfelen, selbst
+                           aber auch zuweilen mit Wolwollen zu denken
+                           an Ihren
+                           verbundenen
+                           JosephvLaßberg
+                           Eppishausen am 30.t May. 1822.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

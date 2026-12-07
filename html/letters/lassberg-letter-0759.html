@@ -1,0 +1,266 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Martin Usteri (14.12.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms V 312.78</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>398</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Wolgeborner!
+                           <br>Hochverehrter Herr und Freund!
+                           <br>Die beste und liebenswürdigste aller Fürstinnen, dankt Ihnen hochverehrter Herr und
+                           Freund! herzlich und freundlich
+                           <br>für Ihre Teilname und für Ihr Andenken; die freundliche Erkundigung nach ihrem Befinden,
+                           hat die Vortrefliche
+                           <br>recht sehr gerüret; denn was kann Leidenden tröstlicher sein als die Teilname derjenigen,
+                           an deren Wolsein
+                           <br>man selbst Teil nimmt! Das befinden ist seit einigen Tagen besser: allein das öftere
+                           Wechseln ds Zustandes
+                           <br>wärend der Krankheit, hat uns furchtsam und mißtrauisch gegen ds besser befinden gemacht.
+                           Die mit beinahe
+                           <br>unerträglichen Schmerzen begleitete Wut der Krampfanfälle, hat zwar nachgelassen,
+                           auch fangen dieselbe an,
+                           <br>sich seltener einzustellen: allein, dies war auch schon früher der Fall, und der gegenwärtige
+                           Zustand der Ab-
+                           <br>spannung u. Schwäche giebt uns, bei noch immer anhaltender Abwesenheit aller Eßlußt,
+                           keine beruhigende
+                           <br>Bürgschaft vor Rükfällen. Wenn die Krampfanfälle gänzlich ausbleiben; so hoffen wir,
+                           daß der bis jezt am meisten
+                           <br>affizirte Magen, nach und nach seine Rechte wieder ausüben und sodann wirkliche Genesung
+                           eintreten werde.
+                           <br>Wir haben hier einen geschikten Arzt, (: Dr. Fehr :/ eine gute Apotheke, und einen
+                           guten Gasthof /: zum Ochsen :/
+                           <br>gefunden, dessen Inhaber sehr gutmütige u. gefällige Leute sind; es geht also unserer
+                           durchl. Kranken nichts,
+                           <br>was ihr zustand wesentlich erfordert, ab und wir haben bei allem Unglüke noch von
+                           glük zu sagen.</p>
+                        
+                        <p>
+                           <br>Die Teilname der guten Zürcher, Ihrer, der biedern Escherischen, H. u. Frau v. Siedler,
+                           ds H. D. Heß, H. Obrist Breitinger p
+                           <br>tut dem Herzen unserer so zartfülenden Fürstin, ungemein wol; schenkt ihr der Himmel
+                           Genesung, so ist ihr vester Entschluß
+                           <br>einen Aufenthalt in Zürich zu machen und ihnen Allen persönlich für so viel Liebe
+                           zu danken. Von mir sage ich Ihnen
+                           <br>nichts; denn es würde mir nicht möglich sein Ihnen den Zustand meines Gemütes zu schildern:
+                           ich komme mir vor wie die
+                           <br>durch ds Erdbeben verschüttete Frau in Calabrien: Ich warte! Gott wird uns weiter
+                           helfen!
+                           <br>Meine literar: Arbeiten liegen alle darnieder und werden bei dieser Seelenunruhe auch
+                           noch lange liegen bleiben;
+                           <br>sind wir einmal aus dem Unglüke heraus, so soll es dann mit verjüngtem Mute, vorwärts
+                           gehen.
+                           <br>Als interessante Neuigkeit im Fache dr altteutschen Literatur, kann ich Ihnen ds H.
+                           v. Groote zu Cölln Ausgabe ds
+                           <br>Tristan, vom Gottfried v. Straßburg. Berlin. 4to bei Reimer nennen. Hr. Engelhardt
+                           in Straßburg, wird uns
+                           <br>nächstens den Ritter v. Staufenberg, von Egenolf, geben: soll ich Sie nicht auf die
+                           SubscriptionsListe sezen?
+                           <br>H Inspector Horner eine Menge freundlicher Grüße: unterm 2.n 8brs sandte ich ihm eine
+                           Anweisung auf 50. Z. Gulden; ich hoffe
+                           <br>er hat sie erhalten: dagegen stehe ich noch immer in dr Erwartung der Risse v. dr
+                           Kirche zu Greiffensée. Sagen Sie ihm, dß
+                           <br>im Elsasse sich 2 solche dreieggikte Kirchen befinden, von denen dr alte Prof: Schweighaeuser
+                           in Straßburg Zeichnungen hat.
+                           <br>Ich grüße Sie herzlich und bin Euer Wolgeboren!
+                           <br>gehorsamer Diener und Freund
+                           <br>JLaßberg
+                           <br>Aarau am 14. Xbrs. 1821.</p>
+                        
+                        <p>
+                           <br>Seiner Wolgeboren
+                           <br>Dem Herrn Martin Usteri
+                           <br>d. Raths p.p.
+                           <br>Im Thalegg.
+                           <br>Zürich.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Wolgeborner!
+                           Hochverehrter Herr und Freund!
+                           Die beste und liebenswürdigste aller Fürstinnen, dankt Ihnen hochverehrter Herr und
+                           Freund! herzlich und freundlich
+                           für Ihre Teilname und für Ihr Andenken; die freundliche Erkundigung nach ihrem Befinden,
+                           hat die Vortrefliche
+                           recht sehr gerüret; denn was kann Leidenden tröstlicher sein als die Teilname derjenigen,
+                           an deren Wolsein
+                           man selbst Teil nimmt! Das befinden ist seit einigen Tagen besser: allein das öftere
+                           Wechseln ds Zustandes
+                           wärend der Krankheit, hat uns furchtsam und mißtrauisch gegen ds besser befinden gemacht.
+                           Die mit beinahe
+                           unerträglichen Schmerzen begleitete Wut der Krampfanfälle, hat zwar nachgelassen,
+                           auch fangen dieselbe an,
+                           sich seltener einzustellen: allein, dies war auch schon früher der Fall, und der gegenwärtige
+                           Zustand der Ab-
+                           spannung u. Schwäche giebt uns, bei noch immer anhaltender Abwesenheit aller Eßlußt,
+                           keine beruhigende
+                           Bürgschaft vor Rükfällen. Wenn die Krampfanfälle gänzlich ausbleiben; so hoffen wir,
+                           daß der bis jezt am meisten
+                           affizirte Magen, nach und nach seine Rechte wieder ausüben und sodann wirkliche Genesung
+                           eintreten werde.
+                           Wir haben hier einen geschikten Arzt, (: Dr. Fehr :/ eine gute Apotheke, und einen
+                           guten Gasthof /: zum Ochsen :/
+                           gefunden, dessen Inhaber sehr gutmütige u. gefällige Leute sind; es geht also unserer
+                           durchl. Kranken nichts,
+                           was ihr zustand wesentlich erfordert, ab und wir haben bei allem Unglüke noch von
+                           glük zu sagen.</p>
+                        
+                        <p>
+                           Die Teilname der guten Zürcher, Ihrer, der biedern Escherischen, H. u. Frau v. Siedler,
+                           ds H. D. Heß, H. Obrist Breitinger p
+                           tut dem Herzen unserer so zartfülenden Fürstin, ungemein wol; schenkt ihr der Himmel
+                           Genesung, so ist ihr vester Entschluß
+                           einen Aufenthalt in Zürich zu machen und ihnen Allen persönlich für so viel Liebe
+                           zu danken. Von mir sage ich Ihnen
+                           nichts; denn es würde mir nicht möglich sein Ihnen den Zustand meines Gemütes zu schildern:
+                           ich komme mir vor wie die
+                           durch ds Erdbeben verschüttete Frau in Calabrien: Ich warte! Gott wird uns weiter
+                           helfen!
+                           Meine literar: Arbeiten liegen alle darnieder und werden bei dieser Seelenunruhe auch
+                           noch lange liegen bleiben;
+                           sind wir einmal aus dem Unglüke heraus, so soll es dann mit verjüngtem Mute, vorwärts
+                           gehen.
+                           Als interessante Neuigkeit im Fache dr altteutschen Literatur, kann ich Ihnen ds H.
+                           v. Groote zu Cölln Ausgabe ds
+                           Tristan, vom Gottfried v. Straßburg. Berlin. 4to bei Reimer nennen. Hr. Engelhardt
+                           in Straßburg, wird uns
+                           nächstens den Ritter v. Staufenberg, von Egenolf, geben: soll ich Sie nicht auf die
+                           SubscriptionsListe sezen?
+                           H Inspector Horner eine Menge freundlicher Grüße: unterm 2.n 8brs sandte ich ihm eine
+                           Anweisung auf 50. Z. Gulden; ich hoffe
+                           er hat sie erhalten: dagegen stehe ich noch immer in dr Erwartung der Risse v. dr
+                           Kirche zu Greiffensée. Sagen Sie ihm, dß
+                           im Elsasse sich 2 solche dreieggikte Kirchen befinden, von denen dr alte Prof: Schweighaeuser
+                           in Straßburg Zeichnungen hat.
+                           Ich grüße Sie herzlich und bin Euer Wolgeboren!
+                           gehorsamer Diener und Freund
+                           JLaßberg
+                           Aarau am 14. Xbrs. 1821.</p>
+                        
+                        <p>
+                           Seiner Wolgeboren
+                           Dem Herrn Martin Usteri
+                           d. Raths p.p.
+                           Im Thalegg.
+                           Zürich.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4,8.05], label: "Aarau", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

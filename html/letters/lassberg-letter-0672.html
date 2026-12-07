@@ -1,0 +1,339 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Heinrich Nepomuk Schreiber an Joseph von Laßberg (11.11.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1550</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1876</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1550/">https://dl.ub.uni-freiburg.de/diglit/autogr1550/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten am 18 Novbrs. 1820.
+                           <br>Hochwohlgeborner
+                           <br>Gnädiger Herr!
+                           <br>Wie mir Herr Archivrath Leichtlen aus einem Briefe
+                           <br>von Ihnen mittheilte, beschäftigen Sich Eu. Hochwohlg. mit einem
+                           <br>Plane, dem auch ich schon seit längerer Zeit manche Stunde widme-
+                           <br>te, und den ich sehr gerne ausgeführt sehen möchte. Hat unser
+                           <br>Deutschland in wahrlich sehr raschen Uebergängen seine philoso-
+                           <br>phische, ästhetische und politische Periode durchlebt, so scheint nun die
+                           <br>historische gekommen zu seyn; auf wie lange, läßt sich wohl bei
+                           <br>dem imer fortgesetzten gährenden Treiben kaum bestimmen. In-
+                           <br>dessen muß es Jedem, dem es redlich um sein Vaterland oder um
+                           <br>sein engeres heimathliches Gebieth zu thun ist, daran liegen, der
+                           <br>flüchtigen Periode und dem Wechsel ihrer Erscheinungen so viel
+                           <br>Bleibendes als nur möglich, abgewinnen zu helfen. Mit Vergnü-
+                           <br>gen muß daher jeder Unbefangene das Wirken des Frank-
+                           <br>furter Vereines für unsere Geschichte ansehen und anerkennen;
+                           <br>wen er gleich überzeugt ist, daß schwerlich viel Neues gewonnen
+                           <br>werden wird oder kan. Es ist schon genug, daß nur die allgemeinen
+                           <br>Quellen zusammengeleitet, gereiniget, und zugänglicher, dadurch
+                           <br>in jedem Falle für den künftigen Geschichtschreiber Deutschlands
+                           <br>brauchbarer gemacht werden.
+                           <br>Aber, wie Ew. Hochwohlg. wohl wissen, ist das deutsche</p>
+                        
+                        <p>
+                           <br>Mittelalter weniger einem Strome oder einem Zuſammenfluſse
+                           <br>vieler Quellen und Bäche als vielmehr einem weiten Land-
+                           <br>striche zu vergleichen, auf dem hunderte von Quellen aus
+                           <br>eigener Kraft hervorsprudeln, bisweilen sich vereinigen, häu-
+                           <br>figer aber lange ihren eigenthümlichen Weg fortsetzen, und
+                           <br>dadurch eine Fülle selbstständigen Lebens zeigen, die, ohne nächste
+                           <br>Beziehung auf das Ganze, erst in höherem Sinne das große
+                           <br>freudige Bild eines allgemeinen Lebens giebt. Wer möchte
+                           <br>nicht hier an die Menge selbstständig aufblühender und wirkender
+                           <br>Edelsitze, an die ersten Niederlaſsungen und Einflüſse der Klö-
+                           <br>ster, dan an das gewaltig ausströmende Leben denken, als da
+                           <br>und dort die Städte sich erhoben; die sämtlich ursprünglich und ihrer
+                           <br>nächsten historischen Bedeutung nach, für sich vereinzelt wirkten,
+                           <br>und erst in weiter Uebersicht das Bild des deutschen Lebens über-
+                           <br>haupt geben.
+                           <br>Die deutsche Geschichte vorzugsweise aus allgemeinen Quellen
+                           <br>entwikeln zu wollen, scheint mir daher vergebliche Mühe. Deutsch-
+                           <br>land hat kein Rom oder Paris in dem sich seine Nation vereinigte;
+                           <br>sein Kaiser war wohl ein Verbindungsglied, aber ein sehr schwaches;
+                           <br>häufig both ihm eine Stadt oder ein Edler Trotz, und er war mit
+                           <br>aller Anstrengung kaum, oder auch nicht vermögend, das unge-
+                           <br>bunden aufstrebende besondere Leben in den Gang eines erwünschten
+                           <br>allgemeinen hineinzuzwingen. Daher ist, was wohl so oft übersehen
+                           <br>wird, für Deutschland die Geschichte jeder Stadt, fast jedes edeln
+                           <br>Hauses von Wichtigkeit, und man wird die allgemeine Geschichte</p>
+                        
+                        <p>
+                           <br>erst recht übersehen lernen, wen man sich in der speziellsten
+                           <br>auf das eifrigste umgesehn hat.
+                           <br>Darum waren mir auch sogleich die da und dort entstehen-
+                           <br>den Provinzialvereine für deutsche Geschichte von höchster Wich-
+                           <br>tigkeit, und ich bin noch jetzt geneigt, von gehörig geleiteten
+                           <br>Provinzialvereinen mehr für das Interesse der deutschen Geschich-
+                           <br>te zu erwarten, als von jenem allgemeinen in Frankfurt.
+                           <br>Die Töchter, hoffe ich, werden die Mutter übertreffen; oder doch
+                           <br>gewiß, bei hinreichender Unterstützung, sehr würdig ihr zur
+                           <br>Seite stehen. Wird nur einmal alles, was die einzelne Stadt,
+                           <br>das einzelne edle Haus, Kloster oder Landesarchiv besitzt, ge-
+                           <br>hörig zu Tage gefördert, so wird der Geschichtschreiber erst
+                           <br>im Stande seyn, die Züge zum grossen Bilde Deutschlands zu-
+                           <br>samenzureihen.
+                           <br>Ich sprach daher auch in dieser Beziehung schon öfter mit
+                           <br>mehreren Freunden, besonders aber über die Art und Weise, wie
+                           <br>ein solcher Verein eingerichtet werden, und was er sich zum Zwecke
+                           <br>setzen möge. Die Antwort hierauf scheint sehr leicht; aber durch
+                           <br>viele Beobachtungen glaube ich mich überzeugt zu haben, daß man
+                           <br>den bisher eingeschlagenen Weg gröstentheils verlassen müsse,
+                           <br>um den Foderungen der Sache genügend zu entsprechen.
+                           <br>Soll ein Provinzialverein wieder blose Materialien (Chroniken,
+                           <br>Urkunden u. s. w.) zu Tage fördern? Die gegenwärtige Einrichtung
+                           <br>mehrerer bereits bestehender Vereine scheint mir ganz dahin
+                           <br>abzuzielen, und der deutsche Charakter entspricht auch dieser</p>
+                        
+                        <p>
+                           <br>Einrichtung vollkommen. Wir sind einmal gewöhnt, mit unsäglichem
+                           <br>Fleiße zu sameln, ängstlich nach allen Seiten hinzublicken ob nicht
+                           <br>noch etwas vergessen seyn möchte, Bände auf Bände zu häufen,
+                           <br>kurz: wir bereiten lieber vor, als wir ausarbeiten. Aber
+                           <br>was gewinen wir hiemit? – Vollgepfropfte Bibliotheken, die kaum durch-
+                           <br>gangen werden, hunderte von Folianten, die kaum nach Jahrhun-
+                           <br>derten erst einen Johanes von Müller als Bearbeiter finden.
+                           <br>Ew. Hochwohlg. wissen, um nur ein kleines Beispiel anzuführen
+                           <br>wie es mit der sächsischen Geschichte steht. Die hiesige Bibliothek
+                           <br>zählt mehrere Schränke von solchen dahin einschlagenden Materialien
+                           <br>Chroniken, Urkunden u. s. w. aber noch ist mir keine Geschichte von
+                           <br>Sachsen bekant, die nur im Geringsten dieser Materialien würdig
+                           <br>wäre. Sollen wir es nun bei den übrigen Ländern auch so fortfahren,
+                           <br>Bücher auf Bücher häufen, und Massen aufschichten, die nicht einmal
+                           <br>mehr ein Joh. v. Müller bemeistern könte? – Ich glaube nicht.
+                           <br>Bei Provinzialvereinen könen zugleich die Materialien verarbei-
+                           <br>tet werden, und darum, meines Erachtens, sollen sie es auch. Den
+                           <br>erstens: liegt jetzt hiefür der regere Trieb in der Zeit selbst, die
+                           <br>trefflichsten Mäner unterziehen sich gegenwärtig mit Vorliebe histo-
+                           <br>rischen Arbeiten, was sie vielleicht in einem Jahrzehend schon nicht mehr
+                           <br>thun werden. Zweitens: kan der Bearbeiter eines einzelnen Ge-
+                           <br>schlechtes, Klosters, einer Stadt u. s. w. leicht bei mehrjährigem Eifer
+                           <br>die gehörigen Materialien sameln und ordnen. Provinzialvereine
+                           <br>könen ihr Gebieth übersehen. Ich habe die Geschichte von Freiburg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten am 18 Novbrs. 1820.
+                           Hochwohlgeborner
+                           Gnädiger Herr!
+                           Wie mir Herr Archivrath Leichtlen aus einem Briefe
+                           von Ihnen mittheilte, beschäftigen Sich Eu. Hochwohlg. mit einem
+                           Plane, dem auch ich schon seit längerer Zeit manche Stunde widme-
+                           te, und den ich sehr gerne ausgeführt sehen möchte. Hat unser
+                           Deutschland in wahrlich sehr raschen Uebergängen seine philoso-
+                           phische, ästhetische und politische Periode durchlebt, so scheint nun die
+                           historische gekommen zu seyn; auf wie lange, läßt sich wohl bei
+                           dem imer fortgesetzten gährenden Treiben kaum bestimmen. In-
+                           dessen muß es Jedem, dem es redlich um sein Vaterland oder um
+                           sein engeres heimathliches Gebieth zu thun ist, daran liegen, der
+                           flüchtigen Periode und dem Wechsel ihrer Erscheinungen so viel
+                           Bleibendes als nur möglich, abgewinnen zu helfen. Mit Vergnü-
+                           gen muß daher jeder Unbefangene das Wirken des Frank-
+                           furter Vereines für unsere Geschichte ansehen und anerkennen;
+                           wen er gleich überzeugt ist, daß schwerlich viel Neues gewonnen
+                           werden wird oder kan. Es ist schon genug, daß nur die allgemeinen
+                           Quellen zusammengeleitet, gereiniget, und zugänglicher, dadurch
+                           in jedem Falle für den künftigen Geschichtschreiber Deutschlands
+                           brauchbarer gemacht werden.
+                           Aber, wie Ew. Hochwohlg. wohl wissen, ist das deutsche</p>
+                        
+                        <p>
+                           Mittelalter weniger einem Strome oder einem Zuſammenfluſse
+                           vieler Quellen und Bäche als vielmehr einem weiten Land-
+                           striche zu vergleichen, auf dem hunderte von Quellen aus
+                           eigener Kraft hervorsprudeln, bisweilen sich vereinigen, häu-
+                           figer aber lange ihren eigenthümlichen Weg fortsetzen, und
+                           dadurch eine Fülle selbstständigen Lebens zeigen, die, ohne nächste
+                           Beziehung auf das Ganze, erst in höherem Sinne das große
+                           freudige Bild eines allgemeinen Lebens giebt. Wer möchte
+                           nicht hier an die Menge selbstständig aufblühender und wirkender
+                           Edelsitze, an die ersten Niederlaſsungen und Einflüſse der Klö-
+                           ster, dan an das gewaltig ausströmende Leben denken, als da
+                           und dort die Städte sich erhoben; die sämtlich ursprünglich und ihrer
+                           nächsten historischen Bedeutung nach, für sich vereinzelt wirkten,
+                           und erst in weiter Uebersicht das Bild des deutschen Lebens über-
+                           haupt geben.
+                           Die deutsche Geschichte vorzugsweise aus allgemeinen Quellen
+                           entwikeln zu wollen, scheint mir daher vergebliche Mühe. Deutsch-
+                           land hat kein Rom oder Paris in dem sich seine Nation vereinigte;
+                           sein Kaiser war wohl ein Verbindungsglied, aber ein sehr schwaches;
+                           häufig both ihm eine Stadt oder ein Edler Trotz, und er war mit
+                           aller Anstrengung kaum, oder auch nicht vermögend, das unge-
+                           bunden aufstrebende besondere Leben in den Gang eines erwünschten
+                           allgemeinen hineinzuzwingen. Daher ist, was wohl so oft übersehen
+                           wird, für Deutschland die Geschichte jeder Stadt, fast jedes edeln
+                           Hauses von Wichtigkeit, und man wird die allgemeine Geschichte</p>
+                        
+                        <p>
+                           erst recht übersehen lernen, wen man sich in der speziellsten
+                           auf das eifrigste umgesehn hat.
+                           Darum waren mir auch sogleich die da und dort entstehen-
+                           den Provinzialvereine für deutsche Geschichte von höchster Wich-
+                           tigkeit, und ich bin noch jetzt geneigt, von gehörig geleiteten
+                           Provinzialvereinen mehr für das Interesse der deutschen Geschich-
+                           te zu erwarten, als von jenem allgemeinen in Frankfurt.
+                           Die Töchter, hoffe ich, werden die Mutter übertreffen; oder doch
+                           gewiß, bei hinreichender Unterstützung, sehr würdig ihr zur
+                           Seite stehen. Wird nur einmal alles, was die einzelne Stadt,
+                           das einzelne edle Haus, Kloster oder Landesarchiv besitzt, ge-
+                           hörig zu Tage gefördert, so wird der Geschichtschreiber erst
+                           im Stande seyn, die Züge zum grossen Bilde Deutschlands zu-
+                           samenzureihen.
+                           Ich sprach daher auch in dieser Beziehung schon öfter mit
+                           mehreren Freunden, besonders aber über die Art und Weise, wie
+                           ein solcher Verein eingerichtet werden, und was er sich zum Zwecke
+                           setzen möge. Die Antwort hierauf scheint sehr leicht; aber durch
+                           viele Beobachtungen glaube ich mich überzeugt zu haben, daß man
+                           den bisher eingeschlagenen Weg gröstentheils verlassen müsse,
+                           um den Foderungen der Sache genügend zu entsprechen.
+                           Soll ein Provinzialverein wieder blose Materialien (Chroniken,
+                           Urkunden u. s. w.) zu Tage fördern? Die gegenwärtige Einrichtung
+                           mehrerer bereits bestehender Vereine scheint mir ganz dahin
+                           abzuzielen, und der deutsche Charakter entspricht auch dieser</p>
+                        
+                        <p>
+                           Einrichtung vollkommen. Wir sind einmal gewöhnt, mit unsäglichem
+                           Fleiße zu sameln, ängstlich nach allen Seiten hinzublicken ob nicht
+                           noch etwas vergessen seyn möchte, Bände auf Bände zu häufen,
+                           kurz: wir bereiten lieber vor, als wir ausarbeiten. Aber
+                           was gewinen wir hiemit? – Vollgepfropfte Bibliotheken, die kaum durch-
+                           gangen werden, hunderte von Folianten, die kaum nach Jahrhun-
+                           derten erst einen Johanes von Müller als Bearbeiter finden.
+                           Ew. Hochwohlg. wissen, um nur ein kleines Beispiel anzuführen
+                           wie es mit der sächsischen Geschichte steht. Die hiesige Bibliothek
+                           zählt mehrere Schränke von solchen dahin einschlagenden Materialien
+                           Chroniken, Urkunden u. s. w. aber noch ist mir keine Geschichte von
+                           Sachsen bekant, die nur im Geringsten dieser Materialien würdig
+                           wäre. Sollen wir es nun bei den übrigen Ländern auch so fortfahren,
+                           Bücher auf Bücher häufen, und Massen aufschichten, die nicht einmal
+                           mehr ein Joh. v. Müller bemeistern könte? – Ich glaube nicht.
+                           Bei Provinzialvereinen könen zugleich die Materialien verarbei-
+                           tet werden, und darum, meines Erachtens, sollen sie es auch. Den
+                           erstens: liegt jetzt hiefür der regere Trieb in der Zeit selbst, die
+                           trefflichsten Mäner unterziehen sich gegenwärtig mit Vorliebe histo-
+                           rischen Arbeiten, was sie vielleicht in einem Jahrzehend schon nicht mehr
+                           thun werden. Zweitens: kan der Bearbeiter eines einzelnen Ge-
+                           schlechtes, Klosters, einer Stadt u. s. w. leicht bei mehrjährigem Eifer
+                           die gehörigen Materialien sameln und ordnen. Provinzialvereine
+                           könen ihr Gebieth übersehen. Ich habe die Geschichte von Freiburg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.994828,7.849881], label: "Freiburg i. Brsg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

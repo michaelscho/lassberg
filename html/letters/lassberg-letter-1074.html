@@ -1,0 +1,442 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Philipp Conz an Joseph von Laßberg (03.03.1826).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11494 (HS00642648)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2113</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>den
+                           <br>Tüb d 3 Merz
+                           <br>1826.
+                           <br>Wie soll ich mich, verehrungswürdigster Freund
+                           <br>vor Ihnen entschuldigen, daß ich Ihren mir
+                           <br>Zeit
+                           <br>so schätzbaren s. so lange erhaltenen Brief
+                           <br>so spät erst beantworte? Aber, wen ich dies
+                           <br>Winterhalbjahr hindurch auch wie ein Ham-
+                           <br>ster oder sonst dem Winterschlaf unterworfe-
+                           <br>nes Thier (nec male vivunt, qui ita vivunt)
+                           <br>in meiner Höhle augenblind und schreibescheu
+                           <br>– ich möchte fast sagen – verschlumert habe, so
+                           <br>will ich doch, da ich mit der kehrenden
+                           <br>Frühlingsluft jene Indolenz abzuschütteln beginne,
+                           <br>auch Schuld und Schaam nun vor Ihnen abschüt-
+                           <br>teln, und einer meiner ersten Briefe nach
+                           <br>langer Zeit – abgedrungene kleine Geschäfts- und</p>
+                        
+                        <p>
+                           <br>Familienbriefe nenne ich deine Briefe – sey
+                           <br>die Antwort an meinen lieben Freund von
+                           <br>Laßberg! – Wollte ich wizeln, wie unsre alt
+                           <br>deutschen Väter und Poeten wizelten, z. B
+                           <br>der Schulmeister Haug von Trymberg, so könte
+                           <br>selbsten
+                           <br>ich sagen, ich war unterdessen einer nur
+                           <br>kein wackerer adelicher und untadelicher von
+                           <br>Laßberg. – Sie erinnern sich des Capitels, wo
+                           <br>in lieblichen Wortspielen die von Laßbe
+                           <br>Laßberg, Faulberg, Lasterberg u.s.w. aufge
+                           <br>führt werden. Aber gewiß in Gedanken habe
+                           <br>ich Ihnen oft geschrieben. Nur Schade, daß
+                           <br>unsre Gedanken nicht sogleich sich in Worte ver
+                           <br>wandeln, und ein Gnom oder Genius, wenn diese
+                           <br>Wesen anders schreiben können, sich nicht die</p>
+                        
+                        <p>
+                           <br>Mühe nim̄t, sie aufzuzeichnen auf was im̄er
+                           <br>für Material, und sie an Ort und Stelle zu spe
+                           <br>diren bemüht sind.
+                           <br>Im Herbste war ich (vielleicht schrieb ich Ihnen
+                           <br>schon davon im Eingange des Halbjahrs) nahe daran
+                           <br>Sie zu besuchen. Mein Sohn machte mit seiner
+                           <br>jungen Frau eine kleine Reise ins Ausland
+                           <br>sogleich nach der Copulation. Es war vom Boden-
+                           <br>see die Rede oder vom Rhein, wohin das
+                           <br>junge Paar wollte, und ich ward aufgefordert
+                           <br>die jungen Leute wenigstens einen Theil des
+                           <br>Weges zu begleiten. Ich war für den Boden
+                           <br>see, und hätte dan̄ das junge liebende Pärchen
+                           <br>an den Ufern desselben einige Tage sich selbst</p>
+                        
+                        <p>
+                           <br>mich fragen, wie geht es mit Ihren literarischen Arbei-
+                           <br>ten. Ist der Liedersaal erweitert worden unterdeß?
+                           <br>Und was ist gedruckt von den versprochenen feinen
+                           <br>Mährlein des fahrenden Schülers? Erfreuen Sie mich
+                           <br>bald mit einer Antwort darüber, und laßen Sie mich
+                           <br>nicht weichristlich mein langes ruchloses Stillschweigen
+                           <br>entgelten! – Was ich treibe? In altdeutscher Litera-
+                           <br>tur ist wenig diesen Winter von mir gethan worden.
+                           <br>Zwar machte ich Zurüstungen dazu, und nahm mir
+                           <br>im Herbste von der Stutgarter Bibl. den dort befindlichen
+                           <br>alten Druck von Wolfram v. Eschenbachs Titurel
+                           <br>(1477) in folio mit: Allein ich erlag bald dem
+                           <br>unerfreulichen Geschäfte durch diesen Ocean von
+                           <br>Strophen, zumal in diesem Abdrucke und dieser
+                           <br>Form mich durchzuarbeiten, zumal besonders da bald
+                           <br>bald in den ersten Wintermonathen mein
+                           <br>Augenübel, von dem ich nun ziemlich wieder
+                           <br>befreit bin, eintrat. Ich kam nicht viel über</p>
+                        
+                        <p>
+                           <br>und seinen neuen Sohn machte, und die jungen
+                           <br>Leute ließen wir dann allein nach Frankfurt
+                           <br>und von dort in die Rheingegenden bis
+                           <br>12
+                           <br>Biberich hin u. s. w. kreuzen. Nach 10 Tagen
+                           <br>waren sie schon wieder bei mir in Tübingen und
+                           <br>verbrachten den Rest der Vacanzzeit in meinem
+                           <br>Hause. Sehr wahrscheinlich ist es nun, daß ich diesen
+                           <br>Sommer sie besuche. In der bevorstehenden Ostervacanz zwar nicht,
+                           <br>denn sie ist zu kurz, die Witterung um diese Zeit nicht einfreundlich
+                           <br>oder doch ungewiß; auch habe ich für die paar Tage
+                           <br>Exkursion, meinem Sohn in Göppingen, der wegen seines
+                           <br>Schul-
+                           <br>doppelten Amtes als Prediger und Lehrer, da er für
+                           <br>Ostern keine Ferien hat, mich selbst um diese Zeit nicht
+                           <br>besuchen kann, in Begleitung meiner Frau einen Besuch ver-
+                           <br>sprochen; wohl aber auf den Sommer oder den nächsten Herbst,
+                           <br>so wir leben und gesund sind. - Und nun lassen Sie</p>
+                        
+                        <p>
+                           <br>überlassen, die ich allein mit meinem bidern
+                           <br>Lassberg auf seinem SchweizerTuskulum verlebt
+                           <br>hätte; als aber von der Familie der Braut noch
+                           <br>Einige mitreisen wollten die Reise zu complizirt
+                           <br>zu werden drohete, und ich in meinem Privat-
+                           <br>plane gefährdet schien, so entschied ich schnell
+                           <br>für den Rhein; fuhr mit den Leutchen
+                           <br>in Begleitung des Schwiegerpapa nach Heidelberg
+                           <br>über Karlsruhe, wo ich bei Hebel einen angeneh
+                           <br>men Abend zubrachte, hielt über den Samstag
+                           <br>und Sontag mich dort auf, während mein
+                           <br>Schwiegerpapa in der Gegend Excursionen mit Tochter</p>
+                        
+                        <p>
+                           <br>eine Vergleichung der Fragmente hinaus, die Docen 1810
+                           <br>von diesem interessanten Gedichte drucken ließ, im
+                           <br>ersten Sendschreiben über d. Titurel, das ich besitze.
+                           <br>(Ein Zweites besitze ich nicht, weiß auch nicht, ob eins
+                           <br>herausgekomen? Geben Sie mir doch Auskunft darüber)
+                           <br>In einem cd möchte ich dieses Gedicht lieber studiren!
+                           <br>Haben Sie keinen davon? - Für jetzt beschränkt sich meine
+                           <br>ganze Beschäftigug mit altd. L. darauf ein, daß ich,
+                           <br>weil ich seit einiger Zeit wider arabisch treibe und
+                           <br>die Fabeln Bidpais oder Kalilah u. Dimnah nach
+                           <br>der De Sacyschen Ausgabe dabei studire, zugleich
+                           <br>eine altdeutsche Uebersetzung, die aber aus dem Lateini-
+                           <br>schen des Joanes d. Capua mit allerlei Zusätzen genomen
+                           <br>ist, damit vergleiche. Es ist dieselbe Ausgabe, die auf
+                           <br>Veranstaltung H. Eberhards in Urach gedruckt wurde,
+                           <br>wovon auch Pfister in sr. Biogr. Eberh. S. 249 - 50 eine
+                           <br>wiewohl nicht ganz richtiggenaue Nachricht giebt
+                           <br>Wir haben sie hier (das Buch ist sine die &amp; cons. gedruckt)
+                           <br>auf u. Bibl. Sodann bin ich durch einen Zufall -
+                           <br>wider in meinen alten Renner hineingeführt worden
+                           <br>d Ich finde in diesen alten aus Indien stamenden Fabeln manches
+                           <br>was Barlaam und auch Renner u sonst komt</p>
+                        
+                        <p>
+                           <br>Ein junger Mann im evang. Stifte der viele Freude an altdeut-
+                           <br>scher Literatur hat, kam durch meinen Aufsatz über
+                           <br>Boner auf den Gedanken, das, was ich dort einst noch
+                           <br>auszuführen versprach, anticipando auf eigene Hand zu
+                           <br>übernehmen, nehmlich eine Anthologie der Fabeln und
+                           <br>Apologen auch Schwänke aus Boner zu samlen; die brachte
+                           <br>er mir nun, mit Bitte, seine Bearbeitung und notulas
+                           <br>durchzugehen, und ihm einen Verleger zu bekomen. Da
+                           <br>ich an jene Arbeit für mich selbst nicht sobald komen werde
+                           <br>so that ich ihm den Gefallen, und nahm das Original
+                           <br>dazu, aber einen Verleger fand ich ihm zur Zeit noch nicht.
+                           <br>Wüßten Sie ihm keinen in der Schweitz? Das Werkchen würde
+                           <br>kaum 6–8 Bogen betragen. Der junge Man heißt
+                           <br>Schönhut, und, zwar noch etwas unreif, verspricht er doch
+                           <br>b seiner warmen Liebe für die Zukunft etwas. – Ist
+                           <br>Maßman auch auf seinen Wanderungen bei Ihnen ge-
+                           <br>wesen? Ich lernte ihn hier kenen, wo er mich besuchte.
+                           <br>Von Uhland höre ich lange schon nichts. Um Weinachten
+                           <br>war er hier und bei mir. Er setzt seine Arbeiten
+                           <br>über die Minesänger fort; aber mit langsamer Eile, wie
+                           <br>recht u. billig. Und nun, carissime Laßbergi!
+                           <br>leben Sie wohl und seyen Sie vielmals gegrüßt
+                           <br>von Ihrem alten Freunde Conz</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           den
+                           Tüb d 3 Merz
+                           1826.
+                           Wie soll ich mich, verehrungswürdigster Freund
+                           vor Ihnen entschuldigen, daß ich Ihren mir
+                           Zeit
+                           so schätzbaren s. so lange erhaltenen Brief
+                           so spät erst beantworte? Aber, wen ich dies
+                           Winterhalbjahr hindurch auch wie ein Ham-
+                           ster oder sonst dem Winterschlaf unterworfe-
+                           nes Thier (nec male vivunt, qui ita vivunt)
+                           in meiner Höhle augenblind und schreibescheu
+                           – ich möchte fast sagen – verschlumert habe, so
+                           will ich doch, da ich mit der kehrenden
+                           Frühlingsluft jene Indolenz abzuschütteln beginne,
+                           auch Schuld und Schaam nun vor Ihnen abschüt-
+                           teln, und einer meiner ersten Briefe nach
+                           langer Zeit – abgedrungene kleine Geschäfts- und</p>
+                        
+                        <p>
+                           Familienbriefe nenne ich deine Briefe – sey
+                           die Antwort an meinen lieben Freund von
+                           Laßberg! – Wollte ich wizeln, wie unsre alt
+                           deutschen Väter und Poeten wizelten, z. B
+                           der Schulmeister Haug von Trymberg, so könte
+                           selbsten
+                           ich sagen, ich war unterdessen einer nur
+                           kein wackerer adelicher und untadelicher von
+                           Laßberg. – Sie erinnern sich des Capitels, wo
+                           in lieblichen Wortspielen die von Laßbe
+                           Laßberg, Faulberg, Lasterberg u.s.w. aufge
+                           führt werden. Aber gewiß in Gedanken habe
+                           ich Ihnen oft geschrieben. Nur Schade, daß
+                           unsre Gedanken nicht sogleich sich in Worte ver
+                           wandeln, und ein Gnom oder Genius, wenn diese
+                           Wesen anders schreiben können, sich nicht die</p>
+                        
+                        <p>
+                           Mühe nim̄t, sie aufzuzeichnen auf was im̄er
+                           für Material, und sie an Ort und Stelle zu spe
+                           diren bemüht sind.
+                           Im Herbste war ich (vielleicht schrieb ich Ihnen
+                           schon davon im Eingange des Halbjahrs) nahe daran
+                           Sie zu besuchen. Mein Sohn machte mit seiner
+                           jungen Frau eine kleine Reise ins Ausland
+                           sogleich nach der Copulation. Es war vom Boden-
+                           see die Rede oder vom Rhein, wohin das
+                           junge Paar wollte, und ich ward aufgefordert
+                           die jungen Leute wenigstens einen Theil des
+                           Weges zu begleiten. Ich war für den Boden
+                           see, und hätte dan̄ das junge liebende Pärchen
+                           an den Ufern desselben einige Tage sich selbst</p>
+                        
+                        <p>
+                           mich fragen, wie geht es mit Ihren literarischen Arbei-
+                           ten. Ist der Liedersaal erweitert worden unterdeß?
+                           Und was ist gedruckt von den versprochenen feinen
+                           Mährlein des fahrenden Schülers? Erfreuen Sie mich
+                           bald mit einer Antwort darüber, und laßen Sie mich
+                           nicht weichristlich mein langes ruchloses Stillschweigen
+                           entgelten! – Was ich treibe? In altdeutscher Litera-
+                           tur ist wenig diesen Winter von mir gethan worden.
+                           Zwar machte ich Zurüstungen dazu, und nahm mir
+                           im Herbste von der Stutgarter Bibl. den dort befindlichen
+                           alten Druck von Wolfram v. Eschenbachs Titurel
+                           (1477) in folio mit: Allein ich erlag bald dem
+                           unerfreulichen Geschäfte durch diesen Ocean von
+                           Strophen, zumal in diesem Abdrucke und dieser
+                           Form mich durchzuarbeiten, zumal besonders da bald
+                           bald in den ersten Wintermonathen mein
+                           Augenübel, von dem ich nun ziemlich wieder
+                           befreit bin, eintrat. Ich kam nicht viel über</p>
+                        
+                        <p>
+                           und seinen neuen Sohn machte, und die jungen
+                           Leute ließen wir dann allein nach Frankfurt
+                           und von dort in die Rheingegenden bis
+                           12
+                           Biberich hin u. s. w. kreuzen. Nach 10 Tagen
+                           waren sie schon wieder bei mir in Tübingen und
+                           verbrachten den Rest der Vacanzzeit in meinem
+                           Hause. Sehr wahrscheinlich ist es nun, daß ich diesen
+                           Sommer sie besuche. In der bevorstehenden Ostervacanz zwar nicht,
+                           denn sie ist zu kurz, die Witterung um diese Zeit nicht einfreundlich
+                           oder doch ungewiß; auch habe ich für die paar Tage
+                           Exkursion, meinem Sohn in Göppingen, der wegen seines
+                           Schul-
+                           doppelten Amtes als Prediger und Lehrer, da er für
+                           Ostern keine Ferien hat, mich selbst um diese Zeit nicht
+                           besuchen kann, in Begleitung meiner Frau einen Besuch ver-
+                           sprochen; wohl aber auf den Sommer oder den nächsten Herbst,
+                           so wir leben und gesund sind. - Und nun lassen Sie</p>
+                        
+                        <p>
+                           überlassen, die ich allein mit meinem bidern
+                           Lassberg auf seinem SchweizerTuskulum verlebt
+                           hätte; als aber von der Familie der Braut noch
+                           Einige mitreisen wollten die Reise zu complizirt
+                           zu werden drohete, und ich in meinem Privat-
+                           plane gefährdet schien, so entschied ich schnell
+                           für den Rhein; fuhr mit den Leutchen
+                           in Begleitung des Schwiegerpapa nach Heidelberg
+                           über Karlsruhe, wo ich bei Hebel einen angeneh
+                           men Abend zubrachte, hielt über den Samstag
+                           und Sontag mich dort auf, während mein
+                           Schwiegerpapa in der Gegend Excursionen mit Tochter</p>
+                        
+                        <p>
+                           eine Vergleichung der Fragmente hinaus, die Docen 1810
+                           von diesem interessanten Gedichte drucken ließ, im
+                           ersten Sendschreiben über d. Titurel, das ich besitze.
+                           (Ein Zweites besitze ich nicht, weiß auch nicht, ob eins
+                           herausgekomen? Geben Sie mir doch Auskunft darüber)
+                           In einem cd möchte ich dieses Gedicht lieber studiren!
+                           Haben Sie keinen davon? - Für jetzt beschränkt sich meine
+                           ganze Beschäftigug mit altd. L. darauf ein, daß ich,
+                           weil ich seit einiger Zeit wider arabisch treibe und
+                           die Fabeln Bidpais oder Kalilah u. Dimnah nach
+                           der De Sacyschen Ausgabe dabei studire, zugleich
+                           eine altdeutsche Uebersetzung, die aber aus dem Lateini-
+                           schen des Joanes d. Capua mit allerlei Zusätzen genomen
+                           ist, damit vergleiche. Es ist dieselbe Ausgabe, die auf
+                           Veranstaltung H. Eberhards in Urach gedruckt wurde,
+                           wovon auch Pfister in sr. Biogr. Eberh. S. 249 - 50 eine
+                           wiewohl nicht ganz richtiggenaue Nachricht giebt
+                           Wir haben sie hier (das Buch ist sine die &amp; cons. gedruckt)
+                           auf u. Bibl. Sodann bin ich durch einen Zufall -
+                           wider in meinen alten Renner hineingeführt worden
+                           d Ich finde in diesen alten aus Indien stamenden Fabeln manches
+                           was Barlaam und auch Renner u sonst komt</p>
+                        
+                        <p>
+                           Ein junger Mann im evang. Stifte der viele Freude an altdeut-
+                           scher Literatur hat, kam durch meinen Aufsatz über
+                           Boner auf den Gedanken, das, was ich dort einst noch
+                           auszuführen versprach, anticipando auf eigene Hand zu
+                           übernehmen, nehmlich eine Anthologie der Fabeln und
+                           Apologen auch Schwänke aus Boner zu samlen; die brachte
+                           er mir nun, mit Bitte, seine Bearbeitung und notulas
+                           durchzugehen, und ihm einen Verleger zu bekomen. Da
+                           ich an jene Arbeit für mich selbst nicht sobald komen werde
+                           so that ich ihm den Gefallen, und nahm das Original
+                           dazu, aber einen Verleger fand ich ihm zur Zeit noch nicht.
+                           Wüßten Sie ihm keinen in der Schweitz? Das Werkchen würde
+                           kaum 6–8 Bogen betragen. Der junge Man heißt
+                           Schönhut, und, zwar noch etwas unreif, verspricht er doch
+                           b seiner warmen Liebe für die Zukunft etwas. – Ist
+                           Maßman auch auf seinen Wanderungen bei Ihnen ge-
+                           wesen? Ich lernte ihn hier kenen, wo er mich besuchte.
+                           Von Uhland höre ich lange schon nichts. Um Weinachten
+                           war er hier und bei mir. Er setzt seine Arbeiten
+                           über die Minesänger fort; aber mit langsamer Eile, wie
+                           recht u. billig. Und nun, carissime Laßbergi!
+                           leben Sie wohl und seyen Sie vielmals gegrüßt
+                           von Ihrem alten Freunde Conz</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.52,9.055556], label: "Tübingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

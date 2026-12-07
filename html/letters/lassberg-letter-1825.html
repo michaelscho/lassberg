@@ -1,0 +1,291 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Melchior Kirchhofer an Joseph von Laßberg (30.12.1835).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1659</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2527</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1659/">https://dl.ub.uni-freiburg.de/diglit/autogr1659/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Ewr. Hochwohlgeboren
+                           <br>sende ich den gewöhnlichen Neujahrs-
+                           <br>gruß. Möge er Sie, Ihre Gattin,
+                           <br>Ihre Hausgenoßen im besten Wohl-
+                           <br>seyn antreffen, und ein glükliches
+                           <br>Jahr für Sie beginnen!
+                           <br>Ich freue mich immer noch der Stun-
+                           <br>den, die ich bey Ihnen zubrachte. Es
+                           <br>war mir eigentlich wohlthuend
+                           <br>wieder einmal im Kreiße deutscher
+                           <br>Frauen zu seyn, die ich unendlich
+                           <br>hochachte, da mir dieselben einst
+                           <br>manchen Tag meines Lebens verschö-
+                           <br>nerten.
+                           <br>Hier waren die von Meyenburg
+                           <br>von denen einer am Ende des Neujahr-</p>
+                        
+                        <p>
+                           <br>blattes vorkom̄t. In einer Urkunde der Catharinen-
+                           <br>Thals finde ich 1277. einen Friderich von Me-
+                           <br>genbuch, der nebst Lütold von Regensberg,
+                           <br>einer von Eschenbach u. mehrern Schaffh. Edeln
+                           <br>Zeuge für den Grafen Magold von Nellen-
+                           <br>burg war. Wer waren die von Branden-
+                           <br>burg? A. 1313. war einer dieses Geschlechts
+                           <br>Abt zu Aller Heiligen zu Schaffh., den
+                           <br>man bisher für einen v. Landenberg
+                           <br>gehalten. Es ist mir gelungen aus ver-
+                           <br>schiedenen Monaten etwa 160 Tage des
+                           <br>Necrologs zu Aller Heiligen aus einzelen
+                           <br>Blättern zusam̄en zusezen, die als Vor-
+                           <br>oder Hinterblätter mehrern Codicib. un-
+                           <br>serer Ministerialbibliothek beigebun-
+                           <br>den sind, doch berührt dieser Necrolog
+                           <br>mehr die mittlere Zeit des Closters.
+                           <br>Haben Sie über den Städte Krieg, in</p>
+                        
+                        <p>
+                           <br>welchen Schafhausen, wie der Erfolg zeigen
+                           <br>wird, so gefährlich verwickelt wurde,
+                           <br>keine Gedichte? In Hormayers Jahr-
+                           <br>büchern soll ein Gedicht eines Frauen-
+                           <br>zimmers darüber abgedrukt seyn. Dieser
+                           <br>Krieg hat noch keinen Geschichtschreiber
+                           <br>gefunden. Das Archiv der Städte in
+                           <br>Ulm verfaulte in einer alten Kapelle
+                           <br>und wurde als Maculatur verkauft!
+                           <br>Den Ueberrest rettete Prälat Schmid.
+                           <br>Mit andern seinen Schriften kam derselbe
+                           <br>nach Studtgart. So schrieb mir Hr. Rector
+                           <br>Moser.
+                           <br>Meinen Nachbar habe ich nicht mehr
+                           <br>gesehen, seitdem ich ihn bei Ihnen sahe.
+                           <br>Er hat hier eine eigene Erwerbung ge-
+                           <br>macht, die große schöne Berner Scheibe,
+                           <br>welche nebst andern bangen der Eidge-</p>
+                        
+                        <p>
+                           <br>wappen auf der untern Stube oder Herren-
+                           <br>stube hier glänzet, doch soll er dieselbe
+                           <br>erst erhalten, wan mit seiner Beihülfe,
+                           <br>da der Weg durch seine Güter gehet,
+                           <br>die Straße von hier nach Frauenfeld
+                           <br>gemacht seÿn wird, also in unbestim-
+                           <br>ter und ungewißer Frist.
+                           <br>Bald hätte ich Ihnen Ende Octob. einen
+                           <br>Gast gebracht, der mich besuchte, von
+                           <br>Müllinen, alt Ob. Amtman, der besorgte,
+                           <br>Sie möchten wegen des Neugart. Codex
+                           <br>etwas ungehalten über ihn seÿn, allein er
+                           <br>eilte nach Bern zurück.
+                           <br>Darf ich die besten Empfehlungen an
+                           <br>Ihre Damen bitten wie um die Fort-
+                           <br>dauer Ihrer freundschaftl. Gewogenheit
+                           <br>Hochachtungsvoll
+                           <br>Ew. Hochwohlgeb. ganz
+                           <br>ergebener
+                           <br>Kirchhofer.
+                           <br>Stein d. 30. XII. 35.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Ewr. Hochwohlgeboren
+                           sende ich den gewöhnlichen Neujahrs-
+                           gruß. Möge er Sie, Ihre Gattin,
+                           Ihre Hausgenoßen im besten Wohl-
+                           seyn antreffen, und ein glükliches
+                           Jahr für Sie beginnen!
+                           Ich freue mich immer noch der Stun-
+                           den, die ich bey Ihnen zubrachte. Es
+                           war mir eigentlich wohlthuend
+                           wieder einmal im Kreiße deutscher
+                           Frauen zu seyn, die ich unendlich
+                           hochachte, da mir dieselben einst
+                           manchen Tag meines Lebens verschö-
+                           nerten.
+                           Hier waren die von Meyenburg
+                           von denen einer am Ende des Neujahr-</p>
+                        
+                        <p>
+                           blattes vorkom̄t. In einer Urkunde der Catharinen-
+                           Thals finde ich 1277. einen Friderich von Me-
+                           genbuch, der nebst Lütold von Regensberg,
+                           einer von Eschenbach u. mehrern Schaffh. Edeln
+                           Zeuge für den Grafen Magold von Nellen-
+                           burg war. Wer waren die von Branden-
+                           burg? A. 1313. war einer dieses Geschlechts
+                           Abt zu Aller Heiligen zu Schaffh., den
+                           man bisher für einen v. Landenberg
+                           gehalten. Es ist mir gelungen aus ver-
+                           schiedenen Monaten etwa 160 Tage des
+                           Necrologs zu Aller Heiligen aus einzelen
+                           Blättern zusam̄en zusezen, die als Vor-
+                           oder Hinterblätter mehrern Codicib. un-
+                           serer Ministerialbibliothek beigebun-
+                           den sind, doch berührt dieser Necrolog
+                           mehr die mittlere Zeit des Closters.
+                           Haben Sie über den Städte Krieg, in</p>
+                        
+                        <p>
+                           welchen Schafhausen, wie der Erfolg zeigen
+                           wird, so gefährlich verwickelt wurde,
+                           keine Gedichte? In Hormayers Jahr-
+                           büchern soll ein Gedicht eines Frauen-
+                           zimmers darüber abgedrukt seyn. Dieser
+                           Krieg hat noch keinen Geschichtschreiber
+                           gefunden. Das Archiv der Städte in
+                           Ulm verfaulte in einer alten Kapelle
+                           und wurde als Maculatur verkauft!
+                           Den Ueberrest rettete Prälat Schmid.
+                           Mit andern seinen Schriften kam derselbe
+                           nach Studtgart. So schrieb mir Hr. Rector
+                           Moser.
+                           Meinen Nachbar habe ich nicht mehr
+                           gesehen, seitdem ich ihn bei Ihnen sahe.
+                           Er hat hier eine eigene Erwerbung ge-
+                           macht, die große schöne Berner Scheibe,
+                           welche nebst andern bangen der Eidge-</p>
+                        
+                        <p>
+                           wappen auf der untern Stube oder Herren-
+                           stube hier glänzet, doch soll er dieselbe
+                           erst erhalten, wan mit seiner Beihülfe,
+                           da der Weg durch seine Güter gehet,
+                           die Straße von hier nach Frauenfeld
+                           gemacht seÿn wird, also in unbestim-
+                           ter und ungewißer Frist.
+                           Bald hätte ich Ihnen Ende Octob. einen
+                           Gast gebracht, der mich besuchte, von
+                           Müllinen, alt Ob. Amtman, der besorgte,
+                           Sie möchten wegen des Neugart. Codex
+                           etwas ungehalten über ihn seÿn, allein er
+                           eilte nach Bern zurück.
+                           Darf ich die besten Empfehlungen an
+                           Ihre Damen bitten wie um die Fort-
+                           dauer Ihrer freundschaftl. Gewogenheit
+                           Hochachtungsvoll
+                           Ew. Hochwohlgeb. ganz
+                           ergebener
+                           Kirchhofer.
+                           Stein d. 30. XII. 35.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.659444,8.859167], label: "Stein", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

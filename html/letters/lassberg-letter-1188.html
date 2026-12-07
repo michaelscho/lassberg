@@ -1,0 +1,384 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Ulrich Hegner (09.08.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms UHBr 170</p>
+                        <p><strong>Registernummer (Laßberg): </strong>134</p>
+                        <p><strong>Registernummer (Harris): </strong>586</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>134.
+                           <br>Euer Wolgeboren!
+                           <br>Sage ich den verbindlichsten dank für das schöne und schazbare Geschenk, das Sie
+                           <br>mir mit Irem treflichen buche von Hans Holbein zu machen die güte hatten.
+                           <br>Vor wenig tagen, nach einer abwesenheit von 9 wochen, in meine waldklause zurük-
+                           <br>gekeret, finde ich Hochverereter Herr! Ire werteste zeilen vom 18 Juny l. J. und
+                           <br>schon am ersten abende meines hierseins machte ich mich mit lust und liebe, an das
+                           buch,
+                           <br>dessen erscheinung, ich und viele andere mit sehnsucht entgegen gesehen hatten.
+                           <br>Was mir beim ersten lesen auf- und ein-fiel, werden Sie aus der beilage und damit
+                           <br>ersehen, daß es an aufmerksamkeit auf den verf: und seinen gegenstand nicht gefelet
+                           <br>hat; eine andere absicht soll diese mitteilung nicht haben.
+                           <br>daß Euer Wolgeboren viel geschichtliches hinein gebracht haben, wird Inen jeder ver-
+                           <br>ständige leser aufrichtig verdanken, und niemand wird finden, dß dessen zuviel seie.
+                           <br>Bei dem bilde jedes merkwürdigen mannes, sollte ein teil d. geschichte seiner zeit,
+                           <br>den hintergrund machen, um das gemälde in sein wares licht zu bringen.
+                           <br>Der gemässigte, anspruchlose ton, in welchem Sie conjecturen vorgetragen</p>
+                        
+                        <p>
+                           <br>welche mancher schon als erwiesene säze würde aufgestellt haben, muss jeden
+                           <br>waren geschichtsfreund erfreuen: mit Inen aber wird jeder bedauren, dass in der
+                           <br>lezten lebensepoche unseres Holbein, d. geschichtl: Quellen nicht reichlicher
+                           <br>geflossen sind, und wol einsehen wird der billige mann, wie schwer es ist, dem
+                           <br>vor beinahe 300 jaren verstorbenen, in ein so entfferntes land zu folgen; oder da
+                           noch
+                           <br>viele notizen über in zu entdeken; wenn er nicht eine welthistorische person war.
+                           <br>So reinlich und nett das bild von Lips gefertiget ist; so will es mir doch an
+                           <br>einigen stellen vast etwas schwach vorkommen, und scheint diesem künstler, obschon
+                           <br>bereits in der zweiten generation, noch immer etwas aus der Mechelschen schule anzu-
+                           <br>kleben: Amsler in Wildegg scheint mir ein glüchlicherer nachamer der alten
+                           <br>teutschen kunst zu sein. Verzeihen sie mir doch, mein verertester Herr! meine
+                           <br>freimütigen äusserungen; sie sind mir leider angeboren, und machen durchaus
+                           <br>keinen anspruch auf irgend eine rüksichtname. Unter nochmaliger wiederholung
+                           <br>meines herzlichen dankes
+                           <br>Euer Wolgeboren!
+                           <br>Eppishausen am 9 August 1827.
+                           <br>gehorsamer diener
+                           <br>Josef v. Laßberg.</p>
+                        
+                        <p>
+                           <br>Die Tessera, welche ich hier beizulegen die freiheit neme, ist von so geringem
+                           <br>werte, daß ich derselben nichts anderes beifügen zu dürfen glaube, als die
+                           <br>bitte, den guten willen für das werk aufzunemen.</p>
+                        
+                        <p>
+                           <br>Seite. Zeile. 5a
+                           <br>Anmerkungen
+                           <br>zu Herren Ulr. Hegners: Johann Holbein.
+                           <br>29„ 19„ entweder muß es heissen: quae nomen habet Babest;
+                           <br>oder: quam nunc habet Babest.
+                           <br>33„ 1„ flgde. Daß aus der Seite 31 angefürten stelle hervorgehe,
+                           <br>daß die Vorfarer des Philipp Holbein früher und an-
+                           <br>fänglich ausser der Schweiz gewonet, kann ich darin
+                           <br>nicht finden.
+                           <br>48
+                           <br>49
+                           <br>50 9. hier scheint der Verf. sich selbst zu widersprechen.
+                           <br>Holbein ward nicht zuerst bürger und hernach erst Zunft-
+                           <br>genosse zu Basel, wenn er, nach d. Verf. angabe dienstag vor
+                           <br>Ulrici 1520 bürger wurde, nach dem er zuvor schon sonntag
+                           <br>vor Michaëlis 1519 in die Maler zunft aufgenommen worden.
+                           <br>Also ist auch d. folgerung, ds er früher: Bürger v. Augsburg,
+                           <br>später aber nicht mer so in der Urkunde genennt werde, unrichtig.
+                           <br>79„ 14„ Wenn man diese Passion one Passion betrachtet, und mit d. übrigen
+                           <br>in diesem saale aufgehangenen arbeiten dieses künstlers, mit nicht-
+                           <br>verholbeinten augen vergleicht; so kann man sich kaum überreden;
+                           <br>aber wol nicht überzeugen, daß solche von derselben hand und mit
+                           <br>demselben geiste gemalt worden seien.
+                           <br>121„ 5„ Wenn man in betrachtung ziehet, wie manch mal an einem orte,
+                           <br>wo Holbein nur einen vorübergehenden aufenthalt gemacht,
+                           <br>so viele von seinen arbeiten zurükgeblieben sind, /: zu Meßkirch</p>
+                        
+                        <p>
+                           <br>4 altäre groß und klein und mer als 20 Täfelchen, in der benach=
+                           <br>barten burg Wildenstein ein altar, in der nahen kirche z. grumbach
+                           <br>ein großes Exvoto des Ritters Ortolf v. Höwdorf mit 18 kindern:/
+                           <br>welche zwar nicht alle v. seiner hand; aber doch gewiß technisch
+                           <br>u. geistig aus seiner schule sind; so kann man beinahe nicht
+                           <br>anders glauben, als dß holbein eine anzal gesellen u. schüler mit
+                           <br>sich gefüret habe. Seite: 175 scheint der Verf. selbst so etwas
+                           <br>zu vermuten, was man nicht anderst als eine schule nennen
+                           <br>kann.
+                           <br>123. 11 u Jeanne d'Albret heiratete d. 20 octbrs 1548 im 20ten altersiare,
+                           <br>und starb 44 iare alt.
+                           <br>124 u 21 u dieser todentanz mag alt gewesen sein; wurde aber im 17.tn iar=
+                           <br>hundert ganz übermalet.
+                           <br>123 u 18 u das gemälde in der DomSacristei z. Cönstanz, ist offenbar
+                           <br>nicht von Holbein; sondern in einem ganz andern steifen und
+                           <br>kalten stil gemalt.
+                           <br>125 u 1. der angefürte Domherr hieß Hans v. Bözheim, war ein
+                           <br>Elsässer aus d. gegend v. Schlettstadt, und bekam /: vermut=
+                           <br>lich v. seinem Freunde Erasmus:/ den beinamen: Abstemius
+                           <br>weil er keinen wein trank: er war heimlich ein großer beförderer
+                           <br>der Reformation u. Freund v. Ambros: u. Augustin Blarer.
+                           <br>132 u 11 u Das bild welches Waagen für Holbeins arbeit ausgiebt, stellt
+                           <br>nicht karl den künen vor, und hat mit ime nicht die ent=
+                           <br>fernteste physiognomch: änlichkeit, es ist das Portrait</p>
+                        
+                        <p>
+                           <br>Antons des Bastards v. Burgund u. sons Philipp des guten; er wurde
+                           <br>1477 in d. Schlacht bei Nancy v. den Schweizern gefangen. Das bild
+                           <br>ist, wie d. Verf. bemerket, unzweifelhaft keine copie und kan von
+                           <br>keiner andern hand, als v. der des trefflichen H. Hemling sein.
+                           <br>In Montfaucons Monuments français ist es in kupfer gestochen.
+                           <br>174 " 1 " freund Wocher macht zuweilen von dem alten: Pictoribus atque
+                           <br>Poëtis multa licent! zur unzeit gebrauch: dies unglük wieder=
+                           <br>fur auch hier dem restaurator, welcher innig durchdrungen von
+                           <br>dem gefüle, dies niedliche kleine bild könne nur Holbein gemalt
+                           <br>haben, was auch niemand widersprechen wird, glaubte, im auch
+                           <br>eine etiquette anheften zu müssen. So sahe ich bei im einen ser
+                           <br>schönen heil: Hyeronimus, dem er ein: Hans Hemmelink
+                           <br>mit mönchsschrift aufgesezt hat, da doch dieser maler seinen
+                           <br>namen stets Hemeling zu schreiben pflegte.
+                           <br>178 " 6 " bei dem sogenannten antiquar Kastell in Constanz sahe ich ein bild v.
+                           <br>dem reformator Leo Juda, das unbestreitbar von H. Asper, aber
+                           <br>eben so unwiederherstellbar verdorben ist. Maler Herrich in Ravens=
+                           <br>burg hat ein ziemlich gut erhaltenes bild einer grävin v. Montfort,
+                           <br>das auch H. Asper gemalt hat.
+                           <br>179 " 14 " die bilder in der Helvetia sancta, haben so viel modernes, sind
+                           <br>schon so auffallend im Haarbeutelstyle gezeichnet, daß es unbe=
+                           <br>greiflich ist, wie jemand einfallen konnte sie dem bleistifte
+                           <br>des H. Aspers zuzuschreiben.
+                           <br>251 " 24 " auf dem gang, da man zu der Bibliothek und naturaliensam=
+                           <br>lung gehet /: zu Bern :/ ist ein heil: Christoph v. Sigmund Holbein,
+                           <br>der den werken seines Neffen, an kraft u. küner erfindung in
+                           <br>nichts nachstehet.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           134.
+                           Euer Wolgeboren!
+                           Sage ich den verbindlichsten dank für das schöne und schazbare Geschenk, das Sie
+                           mir mit Irem treflichen buche von Hans Holbein zu machen die güte hatten.
+                           Vor wenig tagen, nach einer abwesenheit von 9 wochen, in meine waldklause zurük-
+                           gekeret, finde ich Hochverereter Herr! Ire werteste zeilen vom 18 Juny l. J. und
+                           schon am ersten abende meines hierseins machte ich mich mit lust und liebe, an das
+                           buch,
+                           dessen erscheinung, ich und viele andere mit sehnsucht entgegen gesehen hatten.
+                           Was mir beim ersten lesen auf- und ein-fiel, werden Sie aus der beilage und damit
+                           ersehen, daß es an aufmerksamkeit auf den verf: und seinen gegenstand nicht gefelet
+                           hat; eine andere absicht soll diese mitteilung nicht haben.
+                           daß Euer Wolgeboren viel geschichtliches hinein gebracht haben, wird Inen jeder ver-
+                           ständige leser aufrichtig verdanken, und niemand wird finden, dß dessen zuviel seie.
+                           Bei dem bilde jedes merkwürdigen mannes, sollte ein teil d. geschichte seiner zeit,
+                           den hintergrund machen, um das gemälde in sein wares licht zu bringen.
+                           Der gemässigte, anspruchlose ton, in welchem Sie conjecturen vorgetragen</p>
+                        
+                        <p>
+                           welche mancher schon als erwiesene säze würde aufgestellt haben, muss jeden
+                           waren geschichtsfreund erfreuen: mit Inen aber wird jeder bedauren, dass in der
+                           lezten lebensepoche unseres Holbein, d. geschichtl: Quellen nicht reichlicher
+                           geflossen sind, und wol einsehen wird der billige mann, wie schwer es ist, dem
+                           vor beinahe 300 jaren verstorbenen, in ein so entfferntes land zu folgen; oder da
+                           noch
+                           viele notizen über in zu entdeken; wenn er nicht eine welthistorische person war.
+                           So reinlich und nett das bild von Lips gefertiget ist; so will es mir doch an
+                           einigen stellen vast etwas schwach vorkommen, und scheint diesem künstler, obschon
+                           bereits in der zweiten generation, noch immer etwas aus der Mechelschen schule anzu-
+                           kleben: Amsler in Wildegg scheint mir ein glüchlicherer nachamer der alten
+                           teutschen kunst zu sein. Verzeihen sie mir doch, mein verertester Herr! meine
+                           freimütigen äusserungen; sie sind mir leider angeboren, und machen durchaus
+                           keinen anspruch auf irgend eine rüksichtname. Unter nochmaliger wiederholung
+                           meines herzlichen dankes
+                           Euer Wolgeboren!
+                           Eppishausen am 9 August 1827.
+                           gehorsamer diener
+                           Josef v. Laßberg.</p>
+                        
+                        <p>
+                           Die Tessera, welche ich hier beizulegen die freiheit neme, ist von so geringem
+                           werte, daß ich derselben nichts anderes beifügen zu dürfen glaube, als die
+                           bitte, den guten willen für das werk aufzunemen.</p>
+                        
+                        <p>
+                           Seite. Zeile. 5a
+                           Anmerkungen
+                           zu Herren Ulr. Hegners: Johann Holbein.
+                           29„ 19„ entweder muß es heissen: quae nomen habet Babest;
+                           oder: quam nunc habet Babest.
+                           33„ 1„ flgde. Daß aus der Seite 31 angefürten stelle hervorgehe,
+                           daß die Vorfarer des Philipp Holbein früher und an-
+                           fänglich ausser der Schweiz gewonet, kann ich darin
+                           nicht finden.
+                           48
+                           49
+                           50 9. hier scheint der Verf. sich selbst zu widersprechen.
+                           Holbein ward nicht zuerst bürger und hernach erst Zunft-
+                           genosse zu Basel, wenn er, nach d. Verf. angabe dienstag vor
+                           Ulrici 1520 bürger wurde, nach dem er zuvor schon sonntag
+                           vor Michaëlis 1519 in die Maler zunft aufgenommen worden.
+                           Also ist auch d. folgerung, ds er früher: Bürger v. Augsburg,
+                           später aber nicht mer so in der Urkunde genennt werde, unrichtig.
+                           79„ 14„ Wenn man diese Passion one Passion betrachtet, und mit d. übrigen
+                           in diesem saale aufgehangenen arbeiten dieses künstlers, mit nicht-
+                           verholbeinten augen vergleicht; so kann man sich kaum überreden;
+                           aber wol nicht überzeugen, daß solche von derselben hand und mit
+                           demselben geiste gemalt worden seien.
+                           121„ 5„ Wenn man in betrachtung ziehet, wie manch mal an einem orte,
+                           wo Holbein nur einen vorübergehenden aufenthalt gemacht,
+                           so viele von seinen arbeiten zurükgeblieben sind, /: zu Meßkirch</p>
+                        
+                        <p>
+                           4 altäre groß und klein und mer als 20 Täfelchen, in der benach=
+                           barten burg Wildenstein ein altar, in der nahen kirche z. grumbach
+                           ein großes Exvoto des Ritters Ortolf v. Höwdorf mit 18 kindern:/
+                           welche zwar nicht alle v. seiner hand; aber doch gewiß technisch
+                           u. geistig aus seiner schule sind; so kann man beinahe nicht
+                           anders glauben, als dß holbein eine anzal gesellen u. schüler mit
+                           sich gefüret habe. Seite: 175 scheint der Verf. selbst so etwas
+                           zu vermuten, was man nicht anderst als eine schule nennen
+                           kann.
+                           123. 11 u Jeanne d'Albret heiratete d. 20 octbrs 1548 im 20ten altersiare,
+                           und starb 44 iare alt.
+                           124 u 21 u dieser todentanz mag alt gewesen sein; wurde aber im 17.tn iar=
+                           hundert ganz übermalet.
+                           123 u 18 u das gemälde in der DomSacristei z. Cönstanz, ist offenbar
+                           nicht von Holbein; sondern in einem ganz andern steifen und
+                           kalten stil gemalt.
+                           125 u 1. der angefürte Domherr hieß Hans v. Bözheim, war ein
+                           Elsässer aus d. gegend v. Schlettstadt, und bekam /: vermut=
+                           lich v. seinem Freunde Erasmus:/ den beinamen: Abstemius
+                           weil er keinen wein trank: er war heimlich ein großer beförderer
+                           der Reformation u. Freund v. Ambros: u. Augustin Blarer.
+                           132 u 11 u Das bild welches Waagen für Holbeins arbeit ausgiebt, stellt
+                           nicht karl den künen vor, und hat mit ime nicht die ent=
+                           fernteste physiognomch: änlichkeit, es ist das Portrait</p>
+                        
+                        <p>
+                           Antons des Bastards v. Burgund u. sons Philipp des guten; er wurde
+                           1477 in d. Schlacht bei Nancy v. den Schweizern gefangen. Das bild
+                           ist, wie d. Verf. bemerket, unzweifelhaft keine copie und kan von
+                           keiner andern hand, als v. der des trefflichen H. Hemling sein.
+                           In Montfaucons Monuments français ist es in kupfer gestochen.
+                           174 " 1 " freund Wocher macht zuweilen von dem alten: Pictoribus atque
+                           Poëtis multa licent! zur unzeit gebrauch: dies unglük wieder=
+                           fur auch hier dem restaurator, welcher innig durchdrungen von
+                           dem gefüle, dies niedliche kleine bild könne nur Holbein gemalt
+                           haben, was auch niemand widersprechen wird, glaubte, im auch
+                           eine etiquette anheften zu müssen. So sahe ich bei im einen ser
+                           schönen heil: Hyeronimus, dem er ein: Hans Hemmelink
+                           mit mönchsschrift aufgesezt hat, da doch dieser maler seinen
+                           namen stets Hemeling zu schreiben pflegte.
+                           178 " 6 " bei dem sogenannten antiquar Kastell in Constanz sahe ich ein bild v.
+                           dem reformator Leo Juda, das unbestreitbar von H. Asper, aber
+                           eben so unwiederherstellbar verdorben ist. Maler Herrich in Ravens=
+                           burg hat ein ziemlich gut erhaltenes bild einer grävin v. Montfort,
+                           das auch H. Asper gemalt hat.
+                           179 " 14 " die bilder in der Helvetia sancta, haben so viel modernes, sind
+                           schon so auffallend im Haarbeutelstyle gezeichnet, daß es unbe=
+                           greiflich ist, wie jemand einfallen konnte sie dem bleistifte
+                           des H. Aspers zuzuschreiben.
+                           251 " 24 " auf dem gang, da man zu der Bibliothek und naturaliensam=
+                           lung gehet /: zu Bern :/ ist ein heil: Christoph v. Sigmund Holbein,
+                           der den werken seines Neffen, an kraft u. küner erfindung in
+                           nichts nachstehet.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

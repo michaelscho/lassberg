@@ -1,0 +1,412 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (27.10.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11443 (HS00900343)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2268</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten den 27 octobers. 1829. morgens. /
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Obgleich ich eigentlich die Ankunft unsres Gepäckes abwarten sollte, mit
+                           <br>welchem wir Ihnen erst Nachricht von der glücklichen Ankunft der mir
+                           <br>für unsern Uhland anvertrauten Handschrift geben kañ, so darf
+                           <br>doch der Posttag nicht vorübergehen ohne daß er Ihnen, theurer Mañ,
+                           <br>ein Wort des wiederholten iñigsten Dankes von uns beiden
+                           <br>brächte und Ihnen mit wenigem sagte, wie gut und reich an Genuß
+                           <br>unsre Heimreise war. Aber so glänzenden Him̃el wir auch auf
+                           <br>derselben größtentheils über uns hatten, so stehen doch die Tage, die
+                           <br>wir unter Ihrem gastlichen Dache und in Ihrem liebevollen Um-
+                           <br>gange verleben durften, während der Him̃el draußen trauerte
+                           <br>in nicht weniger hellen Farben vor unsrer Eriñrung.
+                           <br>Was wir in Constanz und auf dem Hohen Thurm Schönes gesehen
+                           <br>wird Ihnen Ihr lieber Gast, Frau Doctorin der wir uns recht
+                           <br>warm empfehlen, berichtet haben. Nachher sahen wir noch auf jenem
+                           <br>herrlichen Thurme die Soñe wolkenlos untergehen und See und
+                           <br>Hochgebirge in wahrer Verklärung. Am andern Morgen besuchten
+                           <br>wir Herrn v. Wessenberg der uns aufs freundlichste empfing u.
+                           <br>bewunderten seine Gemälde. Das Kaffeebäumchen bei Graf Thurns
+                           <br>Gut gewährte uns eine herrliche Aussicht, die Mainau strahlte von
+                           <br>Glanz und auf den einzig schönen Heiligenberg kamen wir
+                           <br>in der prächtigsten Beleuchtung an und erreichten die Felsenhölen
+                           <br>die Ihr Werk sind, noch ehe die Soñe sich hinter einer verdächtigen
+                           <br>Windwolke versteckte. Hier nach dem unsre Augen sich an der
+                           <br>Herrlichkeit gesättigt, ließ ich meine l. Sophie die ihrigen schließen</p>
+                        
+                        <p>
+                           <br>sen und steckte ihr das Andenken, welches Sie im Uebermas Ihrer Güte mir
+                           <br>für sie eingehändigt an den Finger. Sie sah mich ganz überrascht an und
+                           <br>rief endlich recht gerührt: das ist gewiß auch noch vom Herrn von Laßberg!
+                           <br>doch sie soll Ihnen selbst ihren Dank ausdrücken. –
+                           <br>Die kommende Nacht brachte Sturm u. Regen u. wir eilten am folgenden
+                           <br>Morgen zu Wagen nach Sigmaringen, das wir aber schon wieder im schönsten
+                           <br>Sonnenschein erreichten, daher wir Ihren Donauthalplan schnell wieder aufnahmen,
+                           <br>Ihren verehrten Herrn Sohn und seine liebenswürdige Frau in Inzigkofen
+                           <br>begrüßten und von Ihm eine Strecke begleitet das höchst romantische
+                           <br>Donauthal das meine Erwartungen noch weit übertroffen hat hinauf wanderten.
+                           <br>Im Thiergarten vortrefflich beherbergt spazierten wir am andern Morgen
+                           <br>bei 4 Grad Kälte aber dem schönsten Himmelsblau weiter u. hatten unsere
+                           <br>Freude an den ungeheuren Felsen mit ihren Ritternestern bes. Hausen
+                           <br>Werenwag (das wir bestiegen u. uns über den furchtbar schönen Nieder-
+                           <br>blick ebenso wunderten, wie über die furchtbar säuische Haushaltung
+                           <br>des Herrn Bewohners) und Wildenstein. Bei Kloster Beuron wandten
+                           <br>wir uns, von der Zeit bedrängt, rechts ins Beerenthal; übernachteten
+                           <br>von der Nacht und den schlechtesten Wegen überrascht etwas abentheuerlich
+                           <br>in einer Bauernherberge des Heuberges zu Egesheim, hatten jedoch
+                           <br>die Freude die lieben Berge immer vor dem Auge zu haben, u. im Geiste
+                           <br>sandten wir tausend Dankesgrüße hinüber zu Ihnen an den Fuß des
+                           <br>ragenden Säntis. Am Samstag eilten wir über Ebingen u. Hechingen
+                           <br>nach Rottenburg, spazierten noch am Sontag nach Niedernau u. Abends
+                           <br>waren wir wieder bei unsern Lieben hier u. fanden alles gesund u.
+                           <br>wohl bis auf meines Bruders Frau, welche auf ihrer Bodenseereise durch
+                           <br>einen unglücklichen Sprung aus dem Wagen eine Fußflechse zerrissen
+                           <br>hatte u. recht ernstlich krank lag, gottlob aber wieder in der Besserung
+                           <br>ist.
+                           <br>Ich schließe, damit Sophie noch Zeit findet vor Postabgang Ihnen Bescheid
+                           <br>über Ihre Aufträge zu geben und Ihnen u. der Frau Doctorin unser
+                           <br>beider Dank, so gut es in Worten geht auszudrücken. Nie wird aus unserm
+                           <br>Herzen die Erinnerung an so viel Güte und Liebe weichen, nie das Gefühl
+                           <br>dankbarer, ehrerbietiger Liebe, mit diesem Gefühle nenne
+                           <br>ich mich mit ganzer Seele Ihren Gustav S.
+                           <br>Erlauben Sie, verehrtester Herr Baron, daß auch ich Ihnen noch mit wenigen
+                           <br>Worten den inigsten Dank ausdrücke, den mein Herz empfindet. Mit wah=
+                           <br>rer Rührung habe ich das theure Geschenk, das Sie mir durch meinen l. Man an
+                           <br>so schöner Stelle, zukomen ließen, erhalten; der schöne Ring wird mir eine be=
+                           <br>ständige Erinerung an Ihre unerschöpfliche Güte seyn.
+                           <br>Ihrem Auftrage gemäß habe ich mich nach einer Person für Ihre Küche u. Haus-
+                           <br>halt umgesehen u. da die Zeit schon zimlich nahe ist, wo Sie eine solche nöthig
+                           <br>haben, so beeile ich mich, Ihnen das Resultat darüber vorzulegen. Meine Schwä=</p>
+                        
+                        <p>
+                           <br>gerin, Prof, Jäger, ist in der Klingenfußischen sehr ehrenwerthen Familie bekant
+                           <br>dort hat man ihr von einem Frauenzimer gesagt, die sich, aller Beschreibung
+                           <br>nach, ganz für die Stelle bei Ihnen eignen würde. Sie soll eine gute Köchin
+                           <br>seyn, überhaupt sehr thätig, im Alter in den dreißigen, u: hält sich in Lindau
+                           <br>auf. In moralischer Hinsicht ist gewiß ganz auf sie zu bauen, sonst würde
+                           <br>sie gewiß diese Familie nicht empfohlen haben. Ihre Adreße ist: Jungfer
+                           <br>Nane Stoll bei Herrn Architect Küngele zu Lindau am Bodensee.
+                           <br>Es hängt nun von Ihnen ab, verehrter Herr Baron, ob Sie wünschen
+                           <br>daß ich mit ihr in Unterhandlung treten soll, oder ob Sie es vorziehen
+                           <br>würden, um der Kürze der Zeit willen, selbst an sie zu schreiben, in die-
+                           <br>sem Fall wäre es dan villeicht gut, wen Sie ihr sagen wollten, daß
+                           <br>Sie durch die Klingenfußische Familie von ihr gehört hätten.
+                           <br>(Pfeiffer)
+                           <br>Ferner ist mir eine Pfarrerstochter die älteste von vielen Geschwistern
+                           <br>sehr empfohlen worden, als vorzüglich geschickt in der Haushaltung, die
+                           <br>sich vor keiner Arbeit scheue u: die einen Vater gehabt habe, der sie aufs
+                           <br>sorgfälligste erzogen habe; diese wäre zwar erst 24 Jahre alt, es ist mir
+                           <br>aber von Solchen die sie genau kenen, versichert worden, daß ihr die Einsam=
+                           <br>keit gewiß keine Last seye, den das arme Mädchen muß schon sehr viel Trau=
+                           <br>riges erfahren haben, – auch sie ist mir von sehr glaubwürdigen Leuten
+                           <br>sehr gelobt worden. Dan habe ich drittens noch von einer Jungfer
+                           <br>gehört, einer Namensschwester von mir, sie heißt Gmelin, auch diese
+                           <br>wird von Leuten, bei denen sie war, vorzüglich gelobt.
+                           <br>Sie sehen, lieber Herr Baron, daß es an Subjecten nicht fehlt, u: ich
+                           <br>hoffe gewiß, daß wir Jemand finden könen, mit dem Sie zufrieden
+                           <br>seyn werden. Wen Sie sich bald entschließen könten, so wäre es, wegen
+                           <br>der Kürze der Zeit, sehr gut.
+                           <br>Gar zu gerne hätte ich der lieben Frau Docktorin auch noch geschrieben
+                           <br>aber die Zeit reicht dies mal nicht; ihr Hut ist bestellt. – Unter das viele
+                           <br>Angenehme, was wir von unserer Reise Ihnen zu verdanken haben, rechnen
+                           <br>wir besonders auch die Bekantschaft mit dieser lieben Frau.
+                           <br>Indem ich mich Ihnen voll iniger Dankbarkeit empfehle, bitte ich Sie dringend die
+                           <br>Frau Docktorin mit ihrer lieben Adelhaid aufs herzlichste von uns beiden zu grüßen.
+                           <br>Voll Verehrung die Ihrige Sophie Schwab</p>
+                        
+                        <p>
+                           <br>zwei Groß=Töchter in der Klingenfußischen sehr ehrenwerthen Familie unter.
+                           <br>dort hat man ihr eine Fräulein gezeigt die sich, der Beschreibung
+                           <br>nach, ganz für die Stelle bei Ihnen eignen würde. Sie soll eine gute Köchin
+                           <br>seyn, überhaupt sehr thätig, im Altern in den dreißigern, u. hält sich in Lindau
+                           <br>auf. In moralischer Hinsicht ist gewiß ganz auf sie zu bauen, sonst würde
+                           <br>sie gewiß diese Familie nicht empfohlen haben. Ihre Adresse ist: Jungfer
+                           <br>Maria Noll bei Herrn Architekt Kunkler zu Lindau am Bodensee.
+                           <br>Es frägt nun von Ihnen ab verehrter Herr Baron ob Sie wünschen
+                           <br>daß ich mit ihr in Unterhandlung treten soll, oder ob Sie es vorziehen
+                           <br>würden, um der Kürze der Zeit willen, selbst an sie zu schreiben, in die=
+                           <br>sem Fall wäre es den vielleicht gut, wen Sie ihr zu sagen wollten, daß
+                           <br>Sie durch die Klingenfußische Familie von ihr gehört hätten.
+                           <br>Ferner ist mir eine Pfarrerstochter die älteste von vielen Geschwistern
+                           <br>sehr empfohlen worden als vorzüglich geschickt in der Haushaltung, die
+                           <br>sich vor keiner Arbeit scheue u. die einen Vater gehabt habe der sie aufs
+                           <br>sorgfältigste erzogen habe; diese wäre zwar erst 24 Jahre alt, es ist mir
+                           <br>aber von solchen die sie genau kenen, versichert worden, daß ihr die Einsam=
+                           <br>keit gewiß keine Last seye, da das arme Mädchen mit ihrer sehr viel Trau=
+                           <br>riges erfahren haben. – auch sie ist mir von sehr glaubwürdigen Leuten
+                           <br>sehr gelobt worden. dan habe ich drittens noch von einer Jungfer
+                           <br>gehört, einer Meiers=Schwester von mir, sie heißt Gmelin, auch diese
+                           <br>wird von Leuten, bei denen sie war vorzüglich gelobt.
+                           <br>Sie sehen, lieber Herr Baron, daß es an Subjekten nicht fehlt, u. ich
+                           <br>hoffe gewiß daß wir Jemand finden könen, mit dem Sie zufrieden
+                           <br>seyn werden. Wenn Sie sich bald entschließen könten, so wäre es, wegen
+                           <br>der Kürze der Zeit sehr gut.
+                           <br>Gar zu gerne hätte ich der lieben Frau vLaßberg auch noch geschrieben
+                           <br>aber die Zeit reicht dießmal nicht, so gut ist bestellt. Unter das viele
+                           <br>Angenehme, was wir vor kurzem auf Ihrer Burg zu verdanken habe, rechnen
+                           <br>wir besonders auch die Bekantschaft Ihrer lieben Frau.
+                           <br>Indem ich mich Ihnen voll inniger Dankbarkeit empfehle bitte ich Sie dringend die
+                           <br>Frau vLaßberg mit ihren lieben Enkelinnen aufs herzlichste von uns beiden zu grüßen.
+                           <br>Nette Uhland.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten den 27 octobers. 1829. morgens. /
+                           Innigst verehrter Herr Baron!
+                           Obgleich ich eigentlich die Ankunft unsres Gepäckes abwarten sollte, mit
+                           welchem wir Ihnen erst Nachricht von der glücklichen Ankunft der mir
+                           für unsern Uhland anvertrauten Handschrift geben kañ, so darf
+                           doch der Posttag nicht vorübergehen ohne daß er Ihnen, theurer Mañ,
+                           ein Wort des wiederholten iñigsten Dankes von uns beiden
+                           brächte und Ihnen mit wenigem sagte, wie gut und reich an Genuß
+                           unsre Heimreise war. Aber so glänzenden Him̃el wir auch auf
+                           derselben größtentheils über uns hatten, so stehen doch die Tage, die
+                           wir unter Ihrem gastlichen Dache und in Ihrem liebevollen Um-
+                           gange verleben durften, während der Him̃el draußen trauerte
+                           in nicht weniger hellen Farben vor unsrer Eriñrung.
+                           Was wir in Constanz und auf dem Hohen Thurm Schönes gesehen
+                           wird Ihnen Ihr lieber Gast, Frau Doctorin der wir uns recht
+                           warm empfehlen, berichtet haben. Nachher sahen wir noch auf jenem
+                           herrlichen Thurme die Soñe wolkenlos untergehen und See und
+                           Hochgebirge in wahrer Verklärung. Am andern Morgen besuchten
+                           wir Herrn v. Wessenberg der uns aufs freundlichste empfing u.
+                           bewunderten seine Gemälde. Das Kaffeebäumchen bei Graf Thurns
+                           Gut gewährte uns eine herrliche Aussicht, die Mainau strahlte von
+                           Glanz und auf den einzig schönen Heiligenberg kamen wir
+                           in der prächtigsten Beleuchtung an und erreichten die Felsenhölen
+                           die Ihr Werk sind, noch ehe die Soñe sich hinter einer verdächtigen
+                           Windwolke versteckte. Hier nach dem unsre Augen sich an der
+                           Herrlichkeit gesättigt, ließ ich meine l. Sophie die ihrigen schließen</p>
+                        
+                        <p>
+                           sen und steckte ihr das Andenken, welches Sie im Uebermas Ihrer Güte mir
+                           für sie eingehändigt an den Finger. Sie sah mich ganz überrascht an und
+                           rief endlich recht gerührt: das ist gewiß auch noch vom Herrn von Laßberg!
+                           doch sie soll Ihnen selbst ihren Dank ausdrücken. –
+                           Die kommende Nacht brachte Sturm u. Regen u. wir eilten am folgenden
+                           Morgen zu Wagen nach Sigmaringen, das wir aber schon wieder im schönsten
+                           Sonnenschein erreichten, daher wir Ihren Donauthalplan schnell wieder aufnahmen,
+                           Ihren verehrten Herrn Sohn und seine liebenswürdige Frau in Inzigkofen
+                           begrüßten und von Ihm eine Strecke begleitet das höchst romantische
+                           Donauthal das meine Erwartungen noch weit übertroffen hat hinauf wanderten.
+                           Im Thiergarten vortrefflich beherbergt spazierten wir am andern Morgen
+                           bei 4 Grad Kälte aber dem schönsten Himmelsblau weiter u. hatten unsere
+                           Freude an den ungeheuren Felsen mit ihren Ritternestern bes. Hausen
+                           Werenwag (das wir bestiegen u. uns über den furchtbar schönen Nieder-
+                           blick ebenso wunderten, wie über die furchtbar säuische Haushaltung
+                           des Herrn Bewohners) und Wildenstein. Bei Kloster Beuron wandten
+                           wir uns, von der Zeit bedrängt, rechts ins Beerenthal; übernachteten
+                           von der Nacht und den schlechtesten Wegen überrascht etwas abentheuerlich
+                           in einer Bauernherberge des Heuberges zu Egesheim, hatten jedoch
+                           die Freude die lieben Berge immer vor dem Auge zu haben, u. im Geiste
+                           sandten wir tausend Dankesgrüße hinüber zu Ihnen an den Fuß des
+                           ragenden Säntis. Am Samstag eilten wir über Ebingen u. Hechingen
+                           nach Rottenburg, spazierten noch am Sontag nach Niedernau u. Abends
+                           waren wir wieder bei unsern Lieben hier u. fanden alles gesund u.
+                           wohl bis auf meines Bruders Frau, welche auf ihrer Bodenseereise durch
+                           einen unglücklichen Sprung aus dem Wagen eine Fußflechse zerrissen
+                           hatte u. recht ernstlich krank lag, gottlob aber wieder in der Besserung
+                           ist.
+                           Ich schließe, damit Sophie noch Zeit findet vor Postabgang Ihnen Bescheid
+                           über Ihre Aufträge zu geben und Ihnen u. der Frau Doctorin unser
+                           beider Dank, so gut es in Worten geht auszudrücken. Nie wird aus unserm
+                           Herzen die Erinnerung an so viel Güte und Liebe weichen, nie das Gefühl
+                           dankbarer, ehrerbietiger Liebe, mit diesem Gefühle nenne
+                           ich mich mit ganzer Seele Ihren Gustav S.
+                           Erlauben Sie, verehrtester Herr Baron, daß auch ich Ihnen noch mit wenigen
+                           Worten den inigsten Dank ausdrücke, den mein Herz empfindet. Mit wah=
+                           rer Rührung habe ich das theure Geschenk, das Sie mir durch meinen l. Man an
+                           so schöner Stelle, zukomen ließen, erhalten; der schöne Ring wird mir eine be=
+                           ständige Erinerung an Ihre unerschöpfliche Güte seyn.
+                           Ihrem Auftrage gemäß habe ich mich nach einer Person für Ihre Küche u. Haus-
+                           halt umgesehen u. da die Zeit schon zimlich nahe ist, wo Sie eine solche nöthig
+                           haben, so beeile ich mich, Ihnen das Resultat darüber vorzulegen. Meine Schwä=</p>
+                        
+                        <p>
+                           gerin, Prof, Jäger, ist in der Klingenfußischen sehr ehrenwerthen Familie bekant
+                           dort hat man ihr von einem Frauenzimer gesagt, die sich, aller Beschreibung
+                           nach, ganz für die Stelle bei Ihnen eignen würde. Sie soll eine gute Köchin
+                           seyn, überhaupt sehr thätig, im Alter in den dreißigen, u: hält sich in Lindau
+                           auf. In moralischer Hinsicht ist gewiß ganz auf sie zu bauen, sonst würde
+                           sie gewiß diese Familie nicht empfohlen haben. Ihre Adreße ist: Jungfer
+                           Nane Stoll bei Herrn Architect Küngele zu Lindau am Bodensee.
+                           Es hängt nun von Ihnen ab, verehrter Herr Baron, ob Sie wünschen
+                           daß ich mit ihr in Unterhandlung treten soll, oder ob Sie es vorziehen
+                           würden, um der Kürze der Zeit willen, selbst an sie zu schreiben, in die-
+                           sem Fall wäre es dan villeicht gut, wen Sie ihr sagen wollten, daß
+                           Sie durch die Klingenfußische Familie von ihr gehört hätten.
+                           (Pfeiffer)
+                           Ferner ist mir eine Pfarrerstochter die älteste von vielen Geschwistern
+                           sehr empfohlen worden, als vorzüglich geschickt in der Haushaltung, die
+                           sich vor keiner Arbeit scheue u: die einen Vater gehabt habe, der sie aufs
+                           sorgfälligste erzogen habe; diese wäre zwar erst 24 Jahre alt, es ist mir
+                           aber von Solchen die sie genau kenen, versichert worden, daß ihr die Einsam=
+                           keit gewiß keine Last seye, den das arme Mädchen muß schon sehr viel Trau=
+                           riges erfahren haben, – auch sie ist mir von sehr glaubwürdigen Leuten
+                           sehr gelobt worden. Dan habe ich drittens noch von einer Jungfer
+                           gehört, einer Namensschwester von mir, sie heißt Gmelin, auch diese
+                           wird von Leuten, bei denen sie war, vorzüglich gelobt.
+                           Sie sehen, lieber Herr Baron, daß es an Subjecten nicht fehlt, u: ich
+                           hoffe gewiß, daß wir Jemand finden könen, mit dem Sie zufrieden
+                           seyn werden. Wen Sie sich bald entschließen könten, so wäre es, wegen
+                           der Kürze der Zeit, sehr gut.
+                           Gar zu gerne hätte ich der lieben Frau Docktorin auch noch geschrieben
+                           aber die Zeit reicht dies mal nicht; ihr Hut ist bestellt. – Unter das viele
+                           Angenehme, was wir von unserer Reise Ihnen zu verdanken haben, rechnen
+                           wir besonders auch die Bekantschaft mit dieser lieben Frau.
+                           Indem ich mich Ihnen voll iniger Dankbarkeit empfehle, bitte ich Sie dringend die
+                           Frau Docktorin mit ihrer lieben Adelhaid aufs herzlichste von uns beiden zu grüßen.
+                           Voll Verehrung die Ihrige Sophie Schwab</p>
+                        
+                        <p>
+                           zwei Groß=Töchter in der Klingenfußischen sehr ehrenwerthen Familie unter.
+                           dort hat man ihr eine Fräulein gezeigt die sich, der Beschreibung
+                           nach, ganz für die Stelle bei Ihnen eignen würde. Sie soll eine gute Köchin
+                           seyn, überhaupt sehr thätig, im Altern in den dreißigern, u. hält sich in Lindau
+                           auf. In moralischer Hinsicht ist gewiß ganz auf sie zu bauen, sonst würde
+                           sie gewiß diese Familie nicht empfohlen haben. Ihre Adresse ist: Jungfer
+                           Maria Noll bei Herrn Architekt Kunkler zu Lindau am Bodensee.
+                           Es frägt nun von Ihnen ab verehrter Herr Baron ob Sie wünschen
+                           daß ich mit ihr in Unterhandlung treten soll, oder ob Sie es vorziehen
+                           würden, um der Kürze der Zeit willen, selbst an sie zu schreiben, in die=
+                           sem Fall wäre es den vielleicht gut, wen Sie ihr zu sagen wollten, daß
+                           Sie durch die Klingenfußische Familie von ihr gehört hätten.
+                           Ferner ist mir eine Pfarrerstochter die älteste von vielen Geschwistern
+                           sehr empfohlen worden als vorzüglich geschickt in der Haushaltung, die
+                           sich vor keiner Arbeit scheue u. die einen Vater gehabt habe der sie aufs
+                           sorgfältigste erzogen habe; diese wäre zwar erst 24 Jahre alt, es ist mir
+                           aber von solchen die sie genau kenen, versichert worden, daß ihr die Einsam=
+                           keit gewiß keine Last seye, da das arme Mädchen mit ihrer sehr viel Trau=
+                           riges erfahren haben. – auch sie ist mir von sehr glaubwürdigen Leuten
+                           sehr gelobt worden. dan habe ich drittens noch von einer Jungfer
+                           gehört, einer Meiers=Schwester von mir, sie heißt Gmelin, auch diese
+                           wird von Leuten, bei denen sie war vorzüglich gelobt.
+                           Sie sehen, lieber Herr Baron, daß es an Subjekten nicht fehlt, u. ich
+                           hoffe gewiß daß wir Jemand finden könen, mit dem Sie zufrieden
+                           seyn werden. Wenn Sie sich bald entschließen könten, so wäre es, wegen
+                           der Kürze der Zeit sehr gut.
+                           Gar zu gerne hätte ich der lieben Frau vLaßberg auch noch geschrieben
+                           aber die Zeit reicht dießmal nicht, so gut ist bestellt. Unter das viele
+                           Angenehme, was wir vor kurzem auf Ihrer Burg zu verdanken habe, rechnen
+                           wir besonders auch die Bekantschaft Ihrer lieben Frau.
+                           Indem ich mich Ihnen voll inniger Dankbarkeit empfehle bitte ich Sie dringend die
+                           Frau vLaßberg mit ihren lieben Enkelinnen aufs herzlichste von uns beiden zu grüßen.
+                           Nette Uhland.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

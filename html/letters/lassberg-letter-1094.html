@@ -1,0 +1,342 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (31.05.1826).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11433 (HS00900324)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2124</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochwohlgeborner,
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Mit großer Betrübniß ersehe ich soeben aus Ihrem Brief an
+                           <br>Uhland vom 26sten dieses M. daß eine ernstliche Unpäß-
+                           <br>lichkeit Sie auf dem schönen Heiligenberg feßelt; gebe
+                           <br>Gott, daß dieser Brief Sie genesen, oder in voller Gene-
+                           <br>sung begriffen antreffe!
+                           <br>Meinen Bodensee verfolgt der Unstern; ich habe vor
+                           <br>etwa 12 Tagen wieder eine Sendung (das topographische, so
+                           <br>weit es fertig ist) an Sie nach Eppishausen mit einem
+                           <br>Briefe abgeschickt, weil ich Sie, Ihrem letzten Schreiben nach
+                           <br>mir dort denken mußte. Vielleicht liegt dieses noch jetzt
+                           <br>dort auf der Villa und harret vergebens auf Sie.
+                           <br>Und nun fängt mein Verleger, der bisher zu schlummern
+                           <br>schien, auf einmal an, Bogen um Bogen von dem Manuscript,
+                           <br>das er von mir in Händen hat, leider nicht hier wie er
+                           <br>mir versprochen hatte, sondern zu Augsburg mit seiner Dampf-
+                           <br>preße eiligst zu drucken (doch so, daß ich die Revision
+                           <br>erhalte). Dadurch bin ich nun genöthigt worden, das Ge-
+                           <br>schichtliche sogleich aufs Landschaftliche folgen zu laßen.
+                           <br>Ich habe in Eile den Anfang des histor. Manuscripts
+                           <br>nach Ihren Animadversionen ausgeputzt und abgesandt,</p>
+                        
+                        <p>
+                           <br>und bin nur in Dankbarkeit froh, daß Sie mir über den
+                           <br>zweiten Theil dieses Aufsatzes die Augen geöffnet und ich
+                           <br>nun noch, freilich sehr gedrängt durch die Zeit, wenigstens
+                           <br>das nothwendigste thun und namentlich den Bauern-
+                           <br>krieg ganz umarbeiten kann. Die Begebenheiten
+                           <br>der französ. Revolution, meint Uhland, solle ich ganz
+                           <br>kurz faßen, da bei neuen Vorfällen das Detail für
+                           <br>die Phantasie kein Interesse habe. Dieser Rath ist mir sehr
+                           <br>willkommen; er verkürzt den dickleibigen Aufsatz
+                           <br>und setzt mich weniger Irrthümern aus.
+                           <br>Bei dem jetzigen Gange des Druckes, wo ich in 3-4
+                           <br>Wochen auch des topographischen Theils benöthigt seyn
+                           <br>werde, und bei Ihrer leidenden Gesundheit, theurer
+                           <br>Herr Baron werde ich nun leider auf Ihre Durchsicht
+                           <br>meines topogr. Manuscriptes verzichten müßen, und
+                           <br>muß es mir eben in Statu quo zurückerbitten, kann
+                           <br>auch die Fortsetzung nicht mehr abschicken. Es wird mir
+                           <br>also nichts Andres mehr übrig bleiben, als Ihnen
+                           <br>später die Aushängebogen fascikelweise zuzuschicken, und
+                           <br>Sie um die große Güte zu bitten, mir Ihre Zu-
+                           <br>sätze und Verbeßerungen mit demjenigen
+                           <br>aufopfernden Wohlwollen, das Sie bisher mir be-
+                           <br>wiesen haben, gewogenst mittheilen zu wollen daß
+                           <br>ich dieselben dem Schluße des Buches als Nachtrag
+                           <br>einverleiben kann. Nur über Heiligenberg und
+                           <br>Ihre edle, verewigte Gebieterin möchte ich, wenn es mög-
+                           <br>lich wäre etwas gleich in den Text. Doch muß ich ja das
+                           <br>ganz auf Sie und besonders auf Ihr Wohlbefinden ausge-
+                           <br>setzt seyn laßen. Rühren Sie doch mir zu lieb ja</p>
+                        
+                        <p>
+                           <br>nicht früher eine Feder an, als Sie ohnehin gethan haben
+                           <br>würden.
+                           <br>Ich will nun bei der Topographie des Schweizer Ufers
+                           <br>und den Blicken ins Rheinthal, wozu ich ordentliche Bücher
+                           <br>habe: (Fähsi, Füeßlin, Normann, Ebel, Stalder) alles
+                           <br>weglassen, was ich nicht positives finde, ehe ich etwas fal=
+                           <br>sches hinsetze, und mich, besonders was den jetzigen
+                           <br>Zustand der alten Burgen betrifft, fest auf Ihre Nachträge
+                           <br>verlassen. In dem Manuscript was Sie in Händen haben
+                           <br>oder von Eppishausen aus bekomen werden, sind mir
+                           <br>seitdem auch einige Nachlässigkeiten eingefallen; z. B.
+                           <br>daß ich beim Höhgäu sage, daß mehreres Würtember=
+                           <br>gische darin enclavirt sey, während es doch nur
+                           <br>Hohentwiel ist; das soll verbessert werden. Vor allen
+                           <br>Dingen muß ich aber jetzt an die Überarbeitung des
+                           <br>Historischen gehen.
+                           <br>Die vorige Woche habe ich alles liegen lassen und
+                           <br>bin fleißig hinter dem lieben, herrlichen Weingart=
+                           <br>ner Codex gewesen. Ich habe auf schönes, weißes, breit
+                           <br>liniirtes endloses Papier, in folio + abzuschreiben ange=
+                           <br>+ mit latein.
+                           <br>Lettern
+                           <br>fangen und bin bis Seite 89. des Codex gekomen;
+                           <br>dann habe ich es dem von Tübingen zurückgekehrten
+                           <br>Uhland übergeben, dieser hat es bis S. 130 fortge=
+                           <br>setzt u wird noch einiges abschreiben, dann komt es wie=
+                           <br>der an mich. In 3 Wochen spätestens soll der Codex
+                           <br>mit Ausnahme des angehängten sogenanten Gottes
+                           <br>Amur (wo Uhland eine Vergleichung mit dem
+                           <br>Müllerischen Drucke für hinreichend hält) in</p>
+                        
+                        <p>
+                           <br>einer saubern und pünktlichen Abschrift, mit der wir
+                           <br>Hoffnung haben, daß Sie zufrieden seyn werden, für Sie,
+                           <br>innigst verehrter Herr Baron, bereit liegen, und
+                           <br>wir hoffen gewiß, daß Ihre Gesundheit Ihnen gestatten
+                           <br>wird, denselben bei uns abzuholen, und selbst mit
+                           <br>dem Original zu vergleichen. Ja ich wünsche sehnlich,
+                           <br>daß schon diese Zeilen Sie gesundet antreffen
+                           <br>mögen.
+                           <br>Voll inniger Verehrung und Liebe
+                           <br>Euer Hochwohlgeboren
+                           <br>Stuttgart
+                           <br>den 31sten Mai
+                           <br>1826.
+                           <br>unterthäniger Diener
+                           <br>G. Schwab.
+                           <br>PS. Wenn ich mein topogr. Manuscr. nur zu Ende
+                           <br>Junius habe, so ist es noch zeitig genug, es
+                           <br>wäre gar zu schön, wenn Sie es selbst brächten!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochwohlgeborner,
+                           Innigst verehrter Herr Baron!
+                           Mit großer Betrübniß ersehe ich soeben aus Ihrem Brief an
+                           Uhland vom 26sten dieses M. daß eine ernstliche Unpäß-
+                           lichkeit Sie auf dem schönen Heiligenberg feßelt; gebe
+                           Gott, daß dieser Brief Sie genesen, oder in voller Gene-
+                           sung begriffen antreffe!
+                           Meinen Bodensee verfolgt der Unstern; ich habe vor
+                           etwa 12 Tagen wieder eine Sendung (das topographische, so
+                           weit es fertig ist) an Sie nach Eppishausen mit einem
+                           Briefe abgeschickt, weil ich Sie, Ihrem letzten Schreiben nach
+                           mir dort denken mußte. Vielleicht liegt dieses noch jetzt
+                           dort auf der Villa und harret vergebens auf Sie.
+                           Und nun fängt mein Verleger, der bisher zu schlummern
+                           schien, auf einmal an, Bogen um Bogen von dem Manuscript,
+                           das er von mir in Händen hat, leider nicht hier wie er
+                           mir versprochen hatte, sondern zu Augsburg mit seiner Dampf-
+                           preße eiligst zu drucken (doch so, daß ich die Revision
+                           erhalte). Dadurch bin ich nun genöthigt worden, das Ge-
+                           schichtliche sogleich aufs Landschaftliche folgen zu laßen.
+                           Ich habe in Eile den Anfang des histor. Manuscripts
+                           nach Ihren Animadversionen ausgeputzt und abgesandt,</p>
+                        
+                        <p>
+                           und bin nur in Dankbarkeit froh, daß Sie mir über den
+                           zweiten Theil dieses Aufsatzes die Augen geöffnet und ich
+                           nun noch, freilich sehr gedrängt durch die Zeit, wenigstens
+                           das nothwendigste thun und namentlich den Bauern-
+                           krieg ganz umarbeiten kann. Die Begebenheiten
+                           der französ. Revolution, meint Uhland, solle ich ganz
+                           kurz faßen, da bei neuen Vorfällen das Detail für
+                           die Phantasie kein Interesse habe. Dieser Rath ist mir sehr
+                           willkommen; er verkürzt den dickleibigen Aufsatz
+                           und setzt mich weniger Irrthümern aus.
+                           Bei dem jetzigen Gange des Druckes, wo ich in 3-4
+                           Wochen auch des topographischen Theils benöthigt seyn
+                           werde, und bei Ihrer leidenden Gesundheit, theurer
+                           Herr Baron werde ich nun leider auf Ihre Durchsicht
+                           meines topogr. Manuscriptes verzichten müßen, und
+                           muß es mir eben in Statu quo zurückerbitten, kann
+                           auch die Fortsetzung nicht mehr abschicken. Es wird mir
+                           also nichts Andres mehr übrig bleiben, als Ihnen
+                           später die Aushängebogen fascikelweise zuzuschicken, und
+                           Sie um die große Güte zu bitten, mir Ihre Zu-
+                           sätze und Verbeßerungen mit demjenigen
+                           aufopfernden Wohlwollen, das Sie bisher mir be-
+                           wiesen haben, gewogenst mittheilen zu wollen daß
+                           ich dieselben dem Schluße des Buches als Nachtrag
+                           einverleiben kann. Nur über Heiligenberg und
+                           Ihre edle, verewigte Gebieterin möchte ich, wenn es mög-
+                           lich wäre etwas gleich in den Text. Doch muß ich ja das
+                           ganz auf Sie und besonders auf Ihr Wohlbefinden ausge-
+                           setzt seyn laßen. Rühren Sie doch mir zu lieb ja</p>
+                        
+                        <p>
+                           nicht früher eine Feder an, als Sie ohnehin gethan haben
+                           würden.
+                           Ich will nun bei der Topographie des Schweizer Ufers
+                           und den Blicken ins Rheinthal, wozu ich ordentliche Bücher
+                           habe: (Fähsi, Füeßlin, Normann, Ebel, Stalder) alles
+                           weglassen, was ich nicht positives finde, ehe ich etwas fal=
+                           sches hinsetze, und mich, besonders was den jetzigen
+                           Zustand der alten Burgen betrifft, fest auf Ihre Nachträge
+                           verlassen. In dem Manuscript was Sie in Händen haben
+                           oder von Eppishausen aus bekomen werden, sind mir
+                           seitdem auch einige Nachlässigkeiten eingefallen; z. B.
+                           daß ich beim Höhgäu sage, daß mehreres Würtember=
+                           gische darin enclavirt sey, während es doch nur
+                           Hohentwiel ist; das soll verbessert werden. Vor allen
+                           Dingen muß ich aber jetzt an die Überarbeitung des
+                           Historischen gehen.
+                           Die vorige Woche habe ich alles liegen lassen und
+                           bin fleißig hinter dem lieben, herrlichen Weingart=
+                           ner Codex gewesen. Ich habe auf schönes, weißes, breit
+                           liniirtes endloses Papier, in folio + abzuschreiben ange=
+                           + mit latein.
+                           Lettern
+                           fangen und bin bis Seite 89. des Codex gekomen;
+                           dann habe ich es dem von Tübingen zurückgekehrten
+                           Uhland übergeben, dieser hat es bis S. 130 fortge=
+                           setzt u wird noch einiges abschreiben, dann komt es wie=
+                           der an mich. In 3 Wochen spätestens soll der Codex
+                           mit Ausnahme des angehängten sogenanten Gottes
+                           Amur (wo Uhland eine Vergleichung mit dem
+                           Müllerischen Drucke für hinreichend hält) in</p>
+                        
+                        <p>
+                           einer saubern und pünktlichen Abschrift, mit der wir
+                           Hoffnung haben, daß Sie zufrieden seyn werden, für Sie,
+                           innigst verehrter Herr Baron, bereit liegen, und
+                           wir hoffen gewiß, daß Ihre Gesundheit Ihnen gestatten
+                           wird, denselben bei uns abzuholen, und selbst mit
+                           dem Original zu vergleichen. Ja ich wünsche sehnlich,
+                           daß schon diese Zeilen Sie gesundet antreffen
+                           mögen.
+                           Voll inniger Verehrung und Liebe
+                           Euer Hochwohlgeboren
+                           Stuttgart
+                           den 31sten Mai
+                           1826.
+                           unterthäniger Diener
+                           G. Schwab.
+                           PS. Wenn ich mein topogr. Manuscr. nur zu Ende
+                           Junius habe, so ist es noch zeitig genug, es
+                           wäre gar zu schön, wenn Sie es selbst brächten!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

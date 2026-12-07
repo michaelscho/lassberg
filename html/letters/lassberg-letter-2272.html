@@ -1,0 +1,490 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Albert Lucian Constans Schott (20.09.1841).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.qt.462,XXX,7</p>
+                        <p><strong>Registernummer (Laßberg): </strong>249</p>
+                        <p><strong>Registernummer (Harris): </strong>1144</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>249.
+                           <br>Auf der alten Meersburg am 20n Sptbrs. 1841.
+                           <br>7
+                           <br>Wolgeborner Herr Professor!
+                           <br>Gestern nach mittag kam ich von einer ausflucht nach Hohen Schwangau zurük, und diesen
+                           morgen erhalte
+                           <br>ich Iren mir so werten brief, mit dem post stempel: Reutlingen 17. Sept. Meine frau
+                           ist mit den kindern am 3.n august
+                           <br>nach Westphalen verreiset und koemmt in 8 tagen wieder zu hause; ich aber bleib in
+                           meinen 4 pfälen sizzen; weil ich
+                           <br>mit einem lamen fuße und 72 iaren auf dem naken, große reisen nicht mer zu machen
+                           wage. Ser freute mich der schoene
+                           <br>und nüzliche zwek, welcher Sie zu ausflügen im vaterlande bewegt. moegen Sie überall
+                           reiche ernden antreffen.
+                           <br>Daß einige mitglieder des Stuttgarter vereines, das glükhafte Schif nach Coelln begleiten
+                           wollen, scheint mir
+                           <br>eine an sich unschuldige sache; doch meine ich, daß man dadurch unserm unternemen
+                           eine wichtigkeit anhefte, welche
+                           <br>dasselbe, wenigstens iezt noch, nicht anzusprechen hat. einem homo inglorius, wie
+                           ich; der das digito monstrari et dicier
+                           <br>hic est, sein ganzes leben lang geflohen hat, muß man eine solche meinung zu gute
+                           halten und eben von mir denken:
+                           <br>„er ist aus einer früheren, anderen welt!„ Sie sehen schon vererter Herr! aus dieser
+                           äusserung, daß ich der gütigen
+                           <br>einladung: die fart mitzumachen, nicht entsprechen kann, obschon ich sie verdanke;
+                           zu dem stellt sich bei mir im October
+                           <br>gewoenlich der herbsthusten ein, der mir dann alles reisen verbietet: mit vergnügen
+                           aber und mit herzlichstem danke
+                           <br>für die gegebene erlaubniß, werde ich erklaeren, daß ich dem ver eine angehoere, der
+                           einen so schoenen zwek hat und wie ich
+                           <br>hoffe, bei dem kirchenfenster nicht stehen bleiben wird, vorzüglich aber wünsche ich,
+                           daß derselbe sich auch über alle landes
+                           <br>teile des ehemaligen Herzogtums Schwaben ausbreiten und auch andern mitgliedern des
+                           alten volksstammes gelegenheit geben
+                           <br>moege, ire liebe zum schoenen und guten und für die ere unseres schwäbischen vaterlandes,
+                           auch hierin zu betätigen.
+                           <br>Ich habe das mir zugesandte musterbild Bührlens, den Archimedes, gekauft und durch
+                           meine frau, Irer mutter
+                           <br>nach Westphalen gesendt: meine frau kann mir nicht genug sagen, wie allgemein und
+                           hoechlich es von den Münsterländern
+                           <br>bewundert wurde, und warscheinlich den H. H. Bührlen manche bestellung zuziehen wird.
+                           ich verlangte von
+                           <br>diesen auch den heiligen Mauritius zur ansicht, und aus einem schreiben derselben
+                           vom 13.n dieses erfare ich, daß sie
+                           <br>Cod. hist. 4° 462, XXX, 7</p>
+                        
+                        <p>
+                           <br>schon vor 7 wochen eine kiste mit 3 glaßgemälden an mich versendet haben; leider musste
+                           ich auf ire anfrage antworten, daß
+                           <br>die kiste hier nicht angelangt ist. Indessen habe ich das Bührlensche glaßgemälde
+                           genau untersucht und gefunden, daß diese
+                           <br>leute zuerst für das ganze einen grauen grund machen, und dann erst die farben auftragen,
+                           statt daß bei den alten das entgegen gesezte
+                           <br>verfaren statt fand, welche nur die umrisse schwarz auftrugen. das verfaren der Bührlen,
+                           hat das angeneme, daß es die glasmalerei
+                           <br>der oelmalerei näher und also auch liebliche mitteltoene hervorbringt, was in einem
+                           zimmer ganz gut lässt; aber für grose fenster,
+                           <br>die das iar hindurch aller witterung ausgesezt sind, mir weniger tauglich scheint;
+                           weil zu befürchten ist, daß die aufgetragenen farben
+                           <br>sich durch einwirkung der witterung, nach einer reihe von iaren, von der grundfarbe
+                           abloesen moechten.
+                           <br>Dr. Stantz traktirt aber die sache ganz nach art der alten. er ist eben bei mir und
+                           zeigte nicht nur die größte
+                           <br>bereitwilligkeit; sondern auch die größte freude, etwas in den Coelner Dom liefern
+                           zu koennen. er ist mit
+                           <br>haus und hof in Constanz angesessen, und gehoert also auch zu den Schwaben. er treibt
+                           als ein vermöglicher
+                           <br>und unabhängig lebender mann, diese edle kunst blos zu seinem vergnügen, und wird
+                           sich, wenn
+                           <br>der verein im diese arbeit übertragen sollte, wie ich hoffe, billig behandeln lassen.
+                           dann aber wird es,
+                           <br>wenn auch fragliche arbeit erst spaeter vorgenommen werden sollte, unumgänglich notwendig
+                           sein,
+                           <br>den von Coeln erhaltenen fensterriß hieher zu senden, damit vorläufig von H. Stanz
+                           merere zeichnungen
+                           <br>koennen entworfen werden, und der verein dann eine auswal hat. was Sie mir von dem
+                           proiecte einiger
+                           <br>vereinsmitglieder: ire eigene wappen dem fraglichen fenster einverleiben zu lassen,
+                           schrieben, hat mich ser be-
+                           <br>trübt. welche kindische eitelkeit, seine kleine individualitaet verewigen zu wollen,
+                           wo es sich darum
+                           <br>handelt seinem volksstamme ein erenhaftes denkmal zu errichten! und dann der erbaermliche
+                           grund: weil der
+                           <br>eine einige gulden mer aus der fike zuziehen hatte. Gott beware mich in der gesellschaft
+                           solcher leute genannt zu werden!
+                           <br>das sind keine Schwaben! Keiner soll genannt werden! die Schwaben haben es getan!
+                           und damit Basta!
+                           <br>wenn die persischen könige goldne ziegel zum tempel nach Delphi sandten, liessen sie
+                           nicht einmal ire namen drauf
+                           <br>sezzen; und das waren doch die Monarchen κατ' ἐξοχήν! So gehet es doch heut zu tage
+                           überall zu, immer nur
+                           <br>Ich, und Ich und wieder Ich, und dann, wenn nicht alle beifallen, sogleich eine Itio
+                           in partes! nicht umsonst
+                           <br>hat schon Tacitus gesagt: Quam diu erunt Germani, tam diu erunt Iurgia!</p>
+                        
+                        <p>
+                           <br>am 24ten Sptbrs.
+                           <br>Gestern, als ich eben mich hinsezte, um an diesem briefe fortzuschreiben, ward ich
+                           plözlich durch einen ser angenemen besuch
+                           <br>überrascht. Der Capnio phorcensis, mit Herrn Bibliothecar Klüpfel aus Tübingen und
+                           seiner iungen frau der tochter
+                           <br>Gustav Schwabs, traten in meine stube und furen nach 7 ur abends wieder nach Friederichshafen
+                           zurük. Herr Reuchlin
+                           <br>gefiel mir besonders wol; es ist eine kraeftige und freundliche natur in diesem manne,
+                           und ein gesundes wort und mit
+                           <br>leuten, bei denen man bald weiß, wo man daran ist, befreunde auch ich mich ser gerne.
+                           ich hoffe, daß wir aus nahen
+                           <br>nachbaren auch bald gute freunde werden sollen.
+                           <br>Ich soll Inen vererter Herr! etwas über Heraldik und wappen kunde sagen? ia, da müsste
+                           ich eine ganze Dissertation
+                           <br>schreiben. unsere Litteratur ist in diesem fache nicht so reich, als die der Franzosen
+                           und Engellaender, und unsere Heraldik
+                           <br>hat sich im mittelalter meist nach iener der Franzosen ausgebildet. große und umfassende
+                           werke über die Heroldskunst
+                           <br>besizzen wir nicht. der alte Ruxner ist nur mit großer vorsicht zu gebrauchen; denn
+                           eigentlichen historischen wert
+                           <br>hat dieser foliant nicht. Wer Triers Wappenkunde und den Gatterer hat, kann sich übrigens
+                           in dieser wissenschaft
+                           <br>schon zu rechtfinden, auch die vorreden zur zweiten ausgabe von Siebmachers Wappenbuch
+                           /: das beste das wir haben :/
+                           <br>Nürnberg bei Paulus Fürst, moechte ich iedem zu lesen empfelen, sie enthalten gute
+                           historische notizen. Es kam, wie
+                           <br>mich daeucht, ganz natürlich, daß die leute wappen, Signa, Sigla, haben wollten, um
+                           sich erst im kriege und nach
+                           <br>diesem, auch im frieden von einander zu unterscheiden und kenntlich zu machen. Schon
+                           in der bibel finden sich ia spuren
+                           <br>davon, auch bei den Homerischen helden. Die in der Notitia Imperii utriusque, abgemalten
+                           Legions = und Cohorten
+                           <br>schilde gaben warscheinlich im 5ten iarhunderte schon den Galliern veranlaßung zu
+                           den spaeteren wappenschilden.
+                           <br>Tazitus sagt, daß die alten germanen ire großen beinahe den ganzen mann dekenden schilde,
+                           mit blumen und auch
+                           <br>sonst mit ser schreienden farben bemalt haben, und da man damal im treffen familien
+                           weise beisamen stand; so moegen
+                           <br>diese bemalten schilde wol stabil geworden, und förmliche geschlechts wappen geworden
+                           sein. vor dem XIVten Iarhundert
+                           <br>findet man die wappen auf Siegel, noch nicht durch schrafirung iren farben nach angedeutet,
+                           sondern blos in farblosen
+                           <br>umrissen. Mythische, historische und sinnbildliche wappen zeichen gab es und gibt
+                           es wol noch viele, zu diesen moechten
+                           <br>Als bestes buch f. heraldische Zeichnung empfiehlt Fellner Jost Amans Wappenbuch Frankf.
+                           <br>1580.
+                           <br>2</p>
+                        
+                        <p>
+                           <br>wol auch die von den Franzosen so genannten Armes parlantes, zu zaelen sein; welche
+                           immer eine anspielung
+                           <br>auf den namen des besizzers enthalten. Doch, ich fürchte von dingen zu sprechen, welche
+                           Inen längst bekannt sind
+                           <br>Ich erinnere mich aus meiner iugend zeit, daß vor 60 iaren auf den schwäbischen edelhöfen,
+                           sogar die Toechter des
+                           <br>hauses die wappenkunde erlernen mussten, und in den Niederlanden, wie ich hoere, soll
+                           es noch der brauch sein.
+                           <br>Noch muß ich Inen als gute subsidien zu Iren vorhabenden studien anfüren: Speneri,
+                           Insignium theoria, seu
+                           <br>operis heraldici pars generalis. dann: ejusdem Speneri historia Insignium, seu Operis
+                           heraldici pars spetialis. 2 folio
+                           <br>bände. ferner: Im Hof Notitia S. R. Imperii procerum. fol, und endlich, als ser gut:
+                           J. A. Rudolphi, Heraldica
+                           <br>Curiosa, fol. mit k.k. So eben, diesen morgen den 28.t Spt. schreibt mir meine frau
+                           vom 23.n auf der heim=
+                           <br>reise aus Bonn, daß sie am 25 bei meinem Sone in Mainz eintreffen, und dann ununterbrochen
+                           durch den
+                           <br>Schwarzwald hieher reisen will; sie kann also iede stunde hier eintreffen und, mich
+                           zum entgegen reisen
+                           <br>gürtend, neme ich abschied von Inen, grüßen Sie mir weib und Kind, und bleiben Sie,
+                           gott befolen,
+                           <br>wolwollend geneigt
+                           <br>Irem
+                           <br>ganz ergebenen
+                           <br>Joseph von Laßberg.
+                           <br>Sollte H.r v. Cotta die Coelner zeichnung des Domfensters nicht gerne abgeben; so
+                           bitte ich in zu erlauben, daß
+                           <br>wenigstens auf meine kosten, eine copie mit maßstab gemacht werden darf. meine frau
+                           schreibt mir, daß
+                           <br>sie am 22.n dieses den Dom zu Coeln wieder besucht, und dabei bedauert habe, daß sie
+                           das Schwabenfenster noch nicht
+                           <br>darinne glaenzen sahe.
+                           <br>explicit am 28.t Herbstmonats 1841.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           249.
+                           Auf der alten Meersburg am 20n Sptbrs. 1841.
+                           7
+                           Wolgeborner Herr Professor!
+                           Gestern nach mittag kam ich von einer ausflucht nach Hohen Schwangau zurük, und diesen
+                           morgen erhalte
+                           ich Iren mir so werten brief, mit dem post stempel: Reutlingen 17. Sept. Meine frau
+                           ist mit den kindern am 3.n august
+                           nach Westphalen verreiset und koemmt in 8 tagen wieder zu hause; ich aber bleib in
+                           meinen 4 pfälen sizzen; weil ich
+                           mit einem lamen fuße und 72 iaren auf dem naken, große reisen nicht mer zu machen
+                           wage. Ser freute mich der schoene
+                           und nüzliche zwek, welcher Sie zu ausflügen im vaterlande bewegt. moegen Sie überall
+                           reiche ernden antreffen.
+                           Daß einige mitglieder des Stuttgarter vereines, das glükhafte Schif nach Coelln begleiten
+                           wollen, scheint mir
+                           eine an sich unschuldige sache; doch meine ich, daß man dadurch unserm unternemen
+                           eine wichtigkeit anhefte, welche
+                           dasselbe, wenigstens iezt noch, nicht anzusprechen hat. einem homo inglorius, wie
+                           ich; der das digito monstrari et dicier
+                           hic est, sein ganzes leben lang geflohen hat, muß man eine solche meinung zu gute
+                           halten und eben von mir denken:
+                           „er ist aus einer früheren, anderen welt!„ Sie sehen schon vererter Herr! aus dieser
+                           äusserung, daß ich der gütigen
+                           einladung: die fart mitzumachen, nicht entsprechen kann, obschon ich sie verdanke;
+                           zu dem stellt sich bei mir im October
+                           gewoenlich der herbsthusten ein, der mir dann alles reisen verbietet: mit vergnügen
+                           aber und mit herzlichstem danke
+                           für die gegebene erlaubniß, werde ich erklaeren, daß ich dem ver eine angehoere, der
+                           einen so schoenen zwek hat und wie ich
+                           hoffe, bei dem kirchenfenster nicht stehen bleiben wird, vorzüglich aber wünsche ich,
+                           daß derselbe sich auch über alle landes
+                           teile des ehemaligen Herzogtums Schwaben ausbreiten und auch andern mitgliedern des
+                           alten volksstammes gelegenheit geben
+                           moege, ire liebe zum schoenen und guten und für die ere unseres schwäbischen vaterlandes,
+                           auch hierin zu betätigen.
+                           Ich habe das mir zugesandte musterbild Bührlens, den Archimedes, gekauft und durch
+                           meine frau, Irer mutter
+                           nach Westphalen gesendt: meine frau kann mir nicht genug sagen, wie allgemein und
+                           hoechlich es von den Münsterländern
+                           bewundert wurde, und warscheinlich den H. H. Bührlen manche bestellung zuziehen wird.
+                           ich verlangte von
+                           diesen auch den heiligen Mauritius zur ansicht, und aus einem schreiben derselben
+                           vom 13.n dieses erfare ich, daß sie
+                           Cod. hist. 4° 462, XXX, 7</p>
+                        
+                        <p>
+                           schon vor 7 wochen eine kiste mit 3 glaßgemälden an mich versendet haben; leider musste
+                           ich auf ire anfrage antworten, daß
+                           die kiste hier nicht angelangt ist. Indessen habe ich das Bührlensche glaßgemälde
+                           genau untersucht und gefunden, daß diese
+                           leute zuerst für das ganze einen grauen grund machen, und dann erst die farben auftragen,
+                           statt daß bei den alten das entgegen gesezte
+                           verfaren statt fand, welche nur die umrisse schwarz auftrugen. das verfaren der Bührlen,
+                           hat das angeneme, daß es die glasmalerei
+                           der oelmalerei näher und also auch liebliche mitteltoene hervorbringt, was in einem
+                           zimmer ganz gut lässt; aber für grose fenster,
+                           die das iar hindurch aller witterung ausgesezt sind, mir weniger tauglich scheint;
+                           weil zu befürchten ist, daß die aufgetragenen farben
+                           sich durch einwirkung der witterung, nach einer reihe von iaren, von der grundfarbe
+                           abloesen moechten.
+                           Dr. Stantz traktirt aber die sache ganz nach art der alten. er ist eben bei mir und
+                           zeigte nicht nur die größte
+                           bereitwilligkeit; sondern auch die größte freude, etwas in den Coelner Dom liefern
+                           zu koennen. er ist mit
+                           haus und hof in Constanz angesessen, und gehoert also auch zu den Schwaben. er treibt
+                           als ein vermöglicher
+                           und unabhängig lebender mann, diese edle kunst blos zu seinem vergnügen, und wird
+                           sich, wenn
+                           der verein im diese arbeit übertragen sollte, wie ich hoffe, billig behandeln lassen.
+                           dann aber wird es,
+                           wenn auch fragliche arbeit erst spaeter vorgenommen werden sollte, unumgänglich notwendig
+                           sein,
+                           den von Coeln erhaltenen fensterriß hieher zu senden, damit vorläufig von H. Stanz
+                           merere zeichnungen
+                           koennen entworfen werden, und der verein dann eine auswal hat. was Sie mir von dem
+                           proiecte einiger
+                           vereinsmitglieder: ire eigene wappen dem fraglichen fenster einverleiben zu lassen,
+                           schrieben, hat mich ser be-
+                           trübt. welche kindische eitelkeit, seine kleine individualitaet verewigen zu wollen,
+                           wo es sich darum
+                           handelt seinem volksstamme ein erenhaftes denkmal zu errichten! und dann der erbaermliche
+                           grund: weil der
+                           eine einige gulden mer aus der fike zuziehen hatte. Gott beware mich in der gesellschaft
+                           solcher leute genannt zu werden!
+                           das sind keine Schwaben! Keiner soll genannt werden! die Schwaben haben es getan!
+                           und damit Basta!
+                           wenn die persischen könige goldne ziegel zum tempel nach Delphi sandten, liessen sie
+                           nicht einmal ire namen drauf
+                           sezzen; und das waren doch die Monarchen κατ' ἐξοχήν! So gehet es doch heut zu tage
+                           überall zu, immer nur
+                           Ich, und Ich und wieder Ich, und dann, wenn nicht alle beifallen, sogleich eine Itio
+                           in partes! nicht umsonst
+                           hat schon Tacitus gesagt: Quam diu erunt Germani, tam diu erunt Iurgia!</p>
+                        
+                        <p>
+                           am 24ten Sptbrs.
+                           Gestern, als ich eben mich hinsezte, um an diesem briefe fortzuschreiben, ward ich
+                           plözlich durch einen ser angenemen besuch
+                           überrascht. Der Capnio phorcensis, mit Herrn Bibliothecar Klüpfel aus Tübingen und
+                           seiner iungen frau der tochter
+                           Gustav Schwabs, traten in meine stube und furen nach 7 ur abends wieder nach Friederichshafen
+                           zurük. Herr Reuchlin
+                           gefiel mir besonders wol; es ist eine kraeftige und freundliche natur in diesem manne,
+                           und ein gesundes wort und mit
+                           leuten, bei denen man bald weiß, wo man daran ist, befreunde auch ich mich ser gerne.
+                           ich hoffe, daß wir aus nahen
+                           nachbaren auch bald gute freunde werden sollen.
+                           Ich soll Inen vererter Herr! etwas über Heraldik und wappen kunde sagen? ia, da müsste
+                           ich eine ganze Dissertation
+                           schreiben. unsere Litteratur ist in diesem fache nicht so reich, als die der Franzosen
+                           und Engellaender, und unsere Heraldik
+                           hat sich im mittelalter meist nach iener der Franzosen ausgebildet. große und umfassende
+                           werke über die Heroldskunst
+                           besizzen wir nicht. der alte Ruxner ist nur mit großer vorsicht zu gebrauchen; denn
+                           eigentlichen historischen wert
+                           hat dieser foliant nicht. Wer Triers Wappenkunde und den Gatterer hat, kann sich übrigens
+                           in dieser wissenschaft
+                           schon zu rechtfinden, auch die vorreden zur zweiten ausgabe von Siebmachers Wappenbuch
+                           /: das beste das wir haben :/
+                           Nürnberg bei Paulus Fürst, moechte ich iedem zu lesen empfelen, sie enthalten gute
+                           historische notizen. Es kam, wie
+                           mich daeucht, ganz natürlich, daß die leute wappen, Signa, Sigla, haben wollten, um
+                           sich erst im kriege und nach
+                           diesem, auch im frieden von einander zu unterscheiden und kenntlich zu machen. Schon
+                           in der bibel finden sich ia spuren
+                           davon, auch bei den Homerischen helden. Die in der Notitia Imperii utriusque, abgemalten
+                           Legions = und Cohorten
+                           schilde gaben warscheinlich im 5ten iarhunderte schon den Galliern veranlaßung zu
+                           den spaeteren wappenschilden.
+                           Tazitus sagt, daß die alten germanen ire großen beinahe den ganzen mann dekenden schilde,
+                           mit blumen und auch
+                           sonst mit ser schreienden farben bemalt haben, und da man damal im treffen familien
+                           weise beisamen stand; so moegen
+                           diese bemalten schilde wol stabil geworden, und förmliche geschlechts wappen geworden
+                           sein. vor dem XIVten Iarhundert
+                           findet man die wappen auf Siegel, noch nicht durch schrafirung iren farben nach angedeutet,
+                           sondern blos in farblosen
+                           umrissen. Mythische, historische und sinnbildliche wappen zeichen gab es und gibt
+                           es wol noch viele, zu diesen moechten
+                           Als bestes buch f. heraldische Zeichnung empfiehlt Fellner Jost Amans Wappenbuch Frankf.
+                           1580.
+                           2</p>
+                        
+                        <p>
+                           wol auch die von den Franzosen so genannten Armes parlantes, zu zaelen sein; welche
+                           immer eine anspielung
+                           auf den namen des besizzers enthalten. Doch, ich fürchte von dingen zu sprechen, welche
+                           Inen längst bekannt sind
+                           Ich erinnere mich aus meiner iugend zeit, daß vor 60 iaren auf den schwäbischen edelhöfen,
+                           sogar die Toechter des
+                           hauses die wappenkunde erlernen mussten, und in den Niederlanden, wie ich hoere, soll
+                           es noch der brauch sein.
+                           Noch muß ich Inen als gute subsidien zu Iren vorhabenden studien anfüren: Speneri,
+                           Insignium theoria, seu
+                           operis heraldici pars generalis. dann: ejusdem Speneri historia Insignium, seu Operis
+                           heraldici pars spetialis. 2 folio
+                           bände. ferner: Im Hof Notitia S. R. Imperii procerum. fol, und endlich, als ser gut:
+                           J. A. Rudolphi, Heraldica
+                           Curiosa, fol. mit k.k. So eben, diesen morgen den 28.t Spt. schreibt mir meine frau
+                           vom 23.n auf der heim=
+                           reise aus Bonn, daß sie am 25 bei meinem Sone in Mainz eintreffen, und dann ununterbrochen
+                           durch den
+                           Schwarzwald hieher reisen will; sie kann also iede stunde hier eintreffen und, mich
+                           zum entgegen reisen
+                           gürtend, neme ich abschied von Inen, grüßen Sie mir weib und Kind, und bleiben Sie,
+                           gott befolen,
+                           wolwollend geneigt
+                           Irem
+                           ganz ergebenen
+                           Joseph von Laßberg.
+                           Sollte H.r v. Cotta die Coelner zeichnung des Domfensters nicht gerne abgeben; so
+                           bitte ich in zu erlauben, daß
+                           wenigstens auf meine kosten, eine copie mit maßstab gemacht werden darf. meine frau
+                           schreibt mir, daß
+                           sie am 22.n dieses den Dom zu Coeln wieder besucht, und dabei bedauert habe, daß sie
+                           das Schwabenfenster noch nicht
+                           darinne glaenzen sahe.
+                           explicit am 28.t Herbstmonats 1841.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

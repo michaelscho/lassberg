@@ -1,0 +1,643 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (13.07.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>104</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0168">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0168</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>I.
+                           <br>D. den 13ten July 1808
+                           <br>Nein, meine Theuerste! meine ewig und einzig angebetete
+                           <br>Helene! so unglüklich ist dein Solgar nicht als Du ihn
+                           <br>wähnst: aber ungeachtet dessen, gewärte ihm dein Brief
+                           <br>v. Vorgestern unnennbaren, süssen Genuß, oh fare fort
+                           <br>meine hofnung, mein Leben! fare fort mir so viel und so
+                           <br>oft zu Schreiben, fare fort immer Standhaft und mutig
+                           <br>zu sein, und meine Lage ist eher Beneidens = als Be-
+                           <br>klagens = wert. Dann mein Süsser Himmel! wenn
+                           <br>du so bleibest, dann kann, ich beruhigt den Augen-
+                           <br>blik erwarten, an dem ich dir wieder zurufen darf:
+                           <br>Guten Morgen mein Alles! ich komme diesen
+                           <br>Augenblik v. einer Damhirsch Jagd zurük, die mein</p>
+                        
+                        <p>
+                           <br>Vater meinem Bruder und mir gab. Wir gingen um
+                           <br>3 Uhr Morgens hier ab – und als gegen 4 Uhr die godne
+                           <br>sonne aufging rief ich ihr einen freundlichen guten Tag zu;
+                           <br>denn sie kam v. deiner seite. Wir haben gejagdt,
+                           <br>wir haben geschoßsen, ich war sehr glüklich; denn ich
+                           <br>war im Walde, allein, bei Dir du Einzige!
+                           <br>Freie, reine, unverdorbne vaterländsche Luft
+                           <br>wehte mich an, Eichen und Buchen beschatteten mich
+                           <br>und dein Brief lag auf meinem Herzen; ich zog
+                           <br>ihn mehr als einmal hervor, und jedes deiner süßsen
+                           <br>Worte, ward mit Innbrunst geküßst und verschlung.
+                           <br>Ach, wenn ich nichts hätte, als deine Briefe –
+                           <br>ich wäre glüklich beneidenswert selig.</p>
+                        
+                        <p>
+                           <br>II.
+                           <br>im Schatten unsrer Buche, spricht dieser dieselben Empfin=
+                           <br>dungen für mich aus! diese Worte du Meine! sind so
+                           <br>ganz aus meiner Seele genommen, daß ich sie für mein
+                           <br>Gefühl erkannt haben würde, wenn du sie auch, ohne
+                           <br>bekannte schriftzeichen, bloß durch Striche dem
+                           <br>Papir anvertraut hättest. Hier meine Einzige! sendet
+                           <br>dir dein Salgar, eine liebe, treue Gefärtin seiner seeligsten
+                           <br>Tage, der Tage, da du in den Gebirgen Savoiens nicht
+                           <br>erröthetest ihn ganz in die süssen Zeiten seiner unbefangnen
+                           <br>Kindheit zurükkehren zu sehen, der Tage da deine
+                           <br>holden Lippen diese liebe Schale für ihn zur unschäz=
+                           <br>baren Reliquie weihten, da er den Schwur tat, sich
+                           <br>nie von der theuren zu trennen: auch jezt, da er dir
+                           <br>dieselbe überläßt, verlezt er dieß heilige Gelübde nicht;</p>
+                        
+                        <p>
+                           <br>denn die teure Reisegefärtin wandert ja nur in die Hände
+                           <br>seines bessern Ich, und du gewärest mir ja die vielleicht
+                           <br>kindische aber ernstlich gemeinte Bitte: daß nie andre
+                           <br>Lippen als Colma und Salgars sie berühren sollen! –
+                           <br>Ich sehe dich schon im Geiste an H. Quelle, mit
+                           <br>der lieblichgeformten die reine Nymphe schöpfen, und
+                           <br>erst eine Schale voll für Mich ausgiessen, und die zweite
+                           <br>mit süsser Erinnerung an den Geber langsam
+                           <br>schlürfen, langsam, wie wir nach gelerter Schale des
+                           <br>süssesten Genusses, die unnennbaren Küsse schlürften,
+                           <br>die allein uns erinnerten, daß wir nicht Götter, nur
+                           <br>Menschen sind, denen nach süsser Ermattung,
+                           <br>süsse Küsse neue Kraft zu leben und zu lieben
+                           <br>geben. Süße Colma! vergiss dise Augenblike nie! –</p>
+                        
+                        <p>
+                           <br>Über daß, was du mir v. Kl. schreibst, kann ich dir in diesem
+                           <br>Augenblike nicht umständlich antworten: um so mehr
+                           <br>als unsre Meinungen über disen Man̄ mehr als je verschieden
+                           <br>sind, und ich mich neuerdings streng prüfen muß, ob ich
+                           <br>ihm nicht zuviel thue? Mir scheint er je länger je weniger
+                           <br>ein guter Mensch zu sein! – Sollte diese Meinung zur
+                           <br>Überzeugung werden; so sind alle Kammern meines Herzens
+                           <br>auf ewig vor ihm verschloßen – denn ich fühle es lebendig,
+                           <br>daß ich eher sterben als die Warheit verläugnen könnte.
+                           <br>Ich wünsche dir Glük zu dem Herzen, daß du in Salem
+                           <br>fandest, ich wünsche dir den Mut es zu ertragen, wenn dis
+                           <br>Herz nicht Alles ist was du in ihm erwartest. Wer bei
+                           <br>dem anblike deines Innern, nicht die ganze lästige Hülle
+                           <br>v. Rang und Hoheit v. sich werfen, und ganz rein =</p>
+                        
+                        <p>
+                           <br>menschlich in deine Arme eilen kann, das scheint mir
+                           <br>mir doch nicht alles zu sein, worauf dein Herz
+                           <br>Anspruch machen darf. Indessen – auch
+                           <br>fragmente eines alten, ehrwürdigen Gefässes werden,
+                           <br>mit frommer Andacht v. uns gesamelt, und
+                           <br>wert gehalten. so seie es! und dabei laß
+                           <br>uns bedauren, daß die Scherbe nicht ganz die
+                           <br>herrliche Vase ist, die sie sein könnte. Begierig, recht
+                           <br>sehr begierig bin ich, was dein mündlicher Commentar einst
+                           <br>zu vervolständigung des Textes thun wird, den du mir in
+                           <br>den engen Gränzen eines Briefes über diesen Gegenstand
+                           <br>freilich nicht weitläuftiger geben konntest.
+                           <br>Ich habe hier viele liegen gebliebene Current geschäffte ange=
+                           <br>trofen, welche wieder so viele Einholung nötiger Notizen</p>
+                        
+                        <p>
+                           <br>III.
+                           <br>von aussen notwendig machen, daß ich selbst, wenn mir Hrr von
+                           <br>Sensburg auch nicht meine beiden Schreiber Ekhard weggenomen
+                           <br>hätte, 10 arme und Augen haben müßte, um so bald fertig zu
+                           <br>werden, als meine gute Colma wähnt. Auch habe ich noch
+                           <br>ein Stükchen Arbeit für den H. Fürsten v. Thurn und Taxis zu
+                           <br>fertigen, daß mir manche schöne Stunde wegnehmen wird.
+                           <br>Indem ich diesen Namen nenne, kann ich mich des Dankes nicht
+                           <br>erwehren, daß du mir v. W. Briefe kunde gegeben hast hast.
+                           <br>Ich gieng lang mit dem Gedanken um, Th. durch einen
+                           <br>anony̆men Brief v. der Entdekung Nachricht zu geben,
+                           <br>die ich dir vo am vorAbend meiner Abreise v. Sch. meldete –
+                           <br>W. Brief reißt mich aus aller Verlegenheit, und wenn
+                           <br>Mr Max sichs nicht absichtlich vorgesezt hat Th. zu
+                           <br>verderben; so darf ich auf ein behutsameres Benehmen hofen,</p>
+                        
+                        <p>
+                           <br>III
+                           <br>Daß man für sein Einziges und Liebstes, jauchzend in den Tod gehen
+                           <br>kann, daß ist mir leicht begreiflich: aber daß man diejenige
+                           <br>die einem alles, was Götter und Menschen zu geben im stande
+                           <br>sind, willig opferte, mit gegenwärtigem Sinne, betrügen,
+                           <br>entehren, verderben kann, das, ihr unergründlichen
+                           <br>Menschen! bleibt mir ein ewig unergründlicher Graeuel!
+                           <br>Laß mich wieder auf deinen lieben, theuren Brief
+                           <br>zurük kommen. Du erwähntest darinn meines unvergeslichen
+                           <br>freundes Schrekenstein – als ich bei dir war wähnte ich dich
+                           <br>ziemlich gleichgiltig über diesen Verlurst, und ich ver=
+                           <br>zieh es dir; weil du ihn nicht kanntest wie ich: allein
+                           <br>nun meine Colma! muß ich dir v. ihm Sprechen, denn
+                           <br>meine Seele ist voll v. ihm und mein herz drängt mich
+                           <br>zu dir. Es hat vielleicht selten eine reinere und</p>
+                        
+                        <p>
+                           <br>edlere Freundschaft gegeben, als die unsrige war. Von unsern
+                           <br>persönlichen, v. unsern häusslichen Verhältnissen, war selten
+                           <br>oder beinah gar nie die Sprache zwischen uns: allein
+                           <br>solche Menschen verraten schon in den äusserungen ihrer
+                           <br>Gefüle, die Geschichte ihres herzens und keiner durfte vor dem
+                           <br>andern erröthen; S. sagte mir oft mit andern Worten,
+                           <br>was der alte Terenz, so einfach als schön sagte: homo
+                           <br>sum, nil humani a me alienum puto! und mein
+                           <br>herz sezte immer hinzu: Ja du bist ein Mensch, aber
+                           <br>einer der edelsten, die je hienieden wandelten! und so glaube
+                           <br>ich kannten wir uns wechselweise, one daß wir uns je um
+                           <br>unsre beiderseitigen persönlichkeiten bekümmert hatten.
+                           <br>Die Vereinigung unserer Herzen hatte eine höhre, eine gött=
+                           <br>lichere Tendenz. Das Vaterland kennen lernen und ihm</p>
+                        
+                        <p>
+                           <br>nüzen, war der hohe Walspruch, denn mein Verklärter
+                           <br>unserer bescheidenen kleinen Gesellschaft gegeben hatte, es
+                           <br>war auch standhaft der seinige und sein stetes Bestreben
+                           <br>bewieß daß er es war. S. war in seiner Iugend Freimaurer
+                           <br>und Illuminat gewesen, und stund in lezterm Orden auf
+                           <br>einer hohen Stufe – mich hatte in meinem ganzen Leben
+                           <br>nie eine Lust angewandelt in eine geheime, viel weniger in
+                           <br>eine geheimnißvolle Verbindung zu treten; denn ich war nie
+                           <br>neugierig; ich wäre vielleicht jezt mehr geneigt mich einem solchen
+                           <br>Bunde anzuschliessen: allein, er müßte Rettung des Vater=
+                           <br>landes zum einzigen und unwandelbaren Zweke haben.
+                           <br>Darinn waren wir also sehr v. einander zerschieden:
+                           <br>allein, S. liebte sein Vaterland, seinen Namen, die Ehre
+                           <br>der Nation, Warheit und Recht nicht weniger als ich,</p>
+                        
+                        <p>
+                           <br>IV.
+                           <br>er hatte diesen heiligsten aller Gottheiten mehr als ein Opfer
+                           <br>gebracht, er war vorurteilfrei, wenn je ein Mensch es war,
+                           <br>er ward darum verkannt und wie es denn hienieden
+                           <br>gebräuchlich ist, gelästert. Darinn also waren wir
+                           <br>einander sehr ähnlich: aber S. verteidigte die Warheit, mit
+                           <br>Sanftmut, bescheiden, ohne in Eifer zu geraten, seine
+                           <br>Äusserungen waren meißt Bitten, Vorstellungen, sein
+                           <br>weiser Ernst wurde nie Bitterkeit, keine Hartnäkigkeit
+                           <br>konnte, seine Geduld, die Milde seines Herzens ermüden,
+                           <br>und er gieng wen̄ auch nicht stets siegreich, doch immer
+                           <br>unbesiegt aus dem Streite; weil nichts im Stande war
+                           <br>den Gleichmut seiner grosen Seele zu erschüttern.
+                           <br>Er verband mit einer ruhigen und scharfsinnigen Betrachtung</p>
+                        
+                        <p>
+                           <br>der Dinge, eine tiefe Wissenschaft und eine mannigfaltige
+                           <br>Erfahrung, durch Gemütsruhe und Alter zu weisem
+                           <br>Urteile gereift. Dies Alles hatte er vor mir voraus, er war
+                           <br>als praktischer Mensch weit vollkommner als ich, und ich
+                           <br>ging nie von ihm, ohne daß meine innige Verehrung für
+                           <br>den Seltenen, zugenommen hätte. In diesem Abstande,
+                           <br>war eine innige Vereinigung unserer Seelen, wenigstens von
+                           <br>seiner Seite, nicht zu erwarten: und dennoch, obschon sie
+                           <br>sich selten in einem andern Zeichen als einem kräftigern
+                           <br>Händedruk äusserte, lebe ich in der süssen Überzeugung
+                           <br>daß sein Herz dem meinigen näher war, als einem aus allen
+                           <br>mit denen er Umgang pflog. Ich laß oft in seinem redlichen
+                           <br>Auge, was sein Mund nicht sprach, und in mancher
+                           <br>vertraulichen Stunde, lag sein schönes Herz, daß alles</p>
+                        
+                        <p>
+                           <br>Schöne und Gute mit Liebe umfaste, wie ein ofnes Buch
+                           <br>vor meinem geistigen Auge. Wir kannten, wir liebten
+                           <br>uns, ohne es uns zu betheuren, und die Liebe zur War-
+                           <br>heit; oder was gleich ist, die Liebe zum Guten und Schönen,
+                           <br>hatte ihre mächtigen Bande um uns geschlungen, und
+                           <br>unsre Herzen unzertrennbar vereint indem wir nach gleichem
+                           <br>Ziele strebten.
+                           <br>„Dies ist einer von uns: dies ist ein Fremder!" So sprechen
+                           <br>Niedere Seelen. Die Welt ist nur ein einziges Haus!
+                           <br>Wer die Sache des Menschengeschlechts als seine betrachtet,
+                           <br>Nimt an der Götter Geschäft, nimmt am Verhängnisse Teil.
+                           <br>So sagt Herder, so dachten wir, so denkst du meine Colma,
+                           <br>so denken alle gute Menschen, und nur das sind gute
+                           <br>Menschen, die so denken, und darnach handeln.</p>
+                        
+                        <p>
+                           <br>Ich sage dir nichts v. seinem Geiste, v. seiner Liebenswürdigkeit,
+                           <br>diese kanntest du und alle Menschen die seinen Um=
+                           <br>gang genossen. Genug - ich liebte ihn wie einen Bruder,
+                           <br>und verehrte ihn wie einen Vater. Er war, und ich darf
+                           <br>mit Claudius sagen: Ach sie haben einen guten Mann
+                           <br>begraben, und mir war er mehr! Ich werde noch lange
+                           <br>um ihn trauren und ihn ewig vermissen – und ja
+                           <br>meine Einzige! ich glaubte deiner nicht wert zu sein,
+                           <br>wen ich das nicht thäte. Nun aber z. Schlusse noch Eines
+                           <br>und zwar nichts Unwichtiges. Du raubst dir den Schlaf -
+                           <br>um mir z. schreiben, ist das nicht gegen unsre Abrede,
+                           <br>wird das keine nachteilige Folgen für deine Gesundheit,
+                           <br>für dein Leben haben, das nicht mehr allein dein Leben
+                           <br>ist! Colma! denk an Wikon und an deinen dich unaus=
+                           <br>sprechlich liebenden, treuen Salgar.</p>
+                        
+                        <p>
+                           <br>Oh liebe mich immer so meine Coline! dann ist mein
+                           <br>Leben wenigstens ein süsser Traum, der so oft zur
+                           <br>Wirklichkeit, als ich meine liebenden Arme um dich
+                           <br>schlingen und ausrufen kann: Sie ist wirklich mein!
+                           <br>Zweifle nicht meine Süsse Einzige! das Volle, ungeteilte
+                           <br>Vertrauen daß du v. mir forderst, soll, muß dir werden –:
+                           <br>aber laß mir Zeit gewinnen, laß mich überlegen, damit ich
+                           <br>dir nichts als Warheit, reine Warheit schreibe; denn
+                           <br>wenn ich mit dir spreche, ist mirs als wenn ich vor
+                           <br>der Gottheit stünde, wo auch nicht eine silbe un-
+                           <br>war oder zweifelhaft sein darf. Dein, ewig und
+                           <br>einzig, ganz und Allein dein – daß ist mein steter,
+                           <br>mein einziger Gedanke – in diesem Gedanken lebe</p>
+                        
+                        <p>
+                           <br>ich, in diesem Gedanken sterbe ich, und Gott, der mir
+                           <br>meine Liebe, der mir deine Liebe und mit ihr hienieden
+                           <br>den Himmel gab – Er weiß es, daß ich in diesem
+                           <br>Gedanken lebe und sterbe. Dies Hochgefühl erhebt mich
+                           <br>so sehr über alles Armselige, was mich unter diesen elenden
+                           <br>Menschen unglüklich machen könnte, wenn ich nicht
+                           <br>dein wäre und Du nicht mein, daß ich kaum durch
+                           <br>meine Augen erfare, daß ich nicht bei dir bin; denn
+                           <br>meine Ohren hören nichts v. den Armseligkeiten,
+                           <br>die hienieden vorgehen. Ich bin in meinen Gedanken
+                           <br>bei dir, einzig bei Dir du Holde, ewig bei dir mein
+                           <br>süsses Leben! o wie innig, wie kräftig, wie rein
+                           <br>spricht dein Hymmnus, gesungen dem Einzigen Erwälten</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           I.
+                           D. den 13ten July 1808
+                           Nein, meine Theuerste! meine ewig und einzig angebetete
+                           Helene! so unglüklich ist dein Solgar nicht als Du ihn
+                           wähnst: aber ungeachtet dessen, gewärte ihm dein Brief
+                           v. Vorgestern unnennbaren, süssen Genuß, oh fare fort
+                           meine hofnung, mein Leben! fare fort mir so viel und so
+                           oft zu Schreiben, fare fort immer Standhaft und mutig
+                           zu sein, und meine Lage ist eher Beneidens = als Be-
+                           klagens = wert. Dann mein Süsser Himmel! wenn
+                           du so bleibest, dann kann, ich beruhigt den Augen-
+                           blik erwarten, an dem ich dir wieder zurufen darf:
+                           Guten Morgen mein Alles! ich komme diesen
+                           Augenblik v. einer Damhirsch Jagd zurük, die mein</p>
+                        
+                        <p>
+                           Vater meinem Bruder und mir gab. Wir gingen um
+                           3 Uhr Morgens hier ab – und als gegen 4 Uhr die godne
+                           sonne aufging rief ich ihr einen freundlichen guten Tag zu;
+                           denn sie kam v. deiner seite. Wir haben gejagdt,
+                           wir haben geschoßsen, ich war sehr glüklich; denn ich
+                           war im Walde, allein, bei Dir du Einzige!
+                           Freie, reine, unverdorbne vaterländsche Luft
+                           wehte mich an, Eichen und Buchen beschatteten mich
+                           und dein Brief lag auf meinem Herzen; ich zog
+                           ihn mehr als einmal hervor, und jedes deiner süßsen
+                           Worte, ward mit Innbrunst geküßst und verschlung.
+                           Ach, wenn ich nichts hätte, als deine Briefe –
+                           ich wäre glüklich beneidenswert selig.</p>
+                        
+                        <p>
+                           II.
+                           im Schatten unsrer Buche, spricht dieser dieselben Empfin=
+                           dungen für mich aus! diese Worte du Meine! sind so
+                           ganz aus meiner Seele genommen, daß ich sie für mein
+                           Gefühl erkannt haben würde, wenn du sie auch, ohne
+                           bekannte schriftzeichen, bloß durch Striche dem
+                           Papir anvertraut hättest. Hier meine Einzige! sendet
+                           dir dein Salgar, eine liebe, treue Gefärtin seiner seeligsten
+                           Tage, der Tage, da du in den Gebirgen Savoiens nicht
+                           erröthetest ihn ganz in die süssen Zeiten seiner unbefangnen
+                           Kindheit zurükkehren zu sehen, der Tage da deine
+                           holden Lippen diese liebe Schale für ihn zur unschäz=
+                           baren Reliquie weihten, da er den Schwur tat, sich
+                           nie von der theuren zu trennen: auch jezt, da er dir
+                           dieselbe überläßt, verlezt er dieß heilige Gelübde nicht;</p>
+                        
+                        <p>
+                           denn die teure Reisegefärtin wandert ja nur in die Hände
+                           seines bessern Ich, und du gewärest mir ja die vielleicht
+                           kindische aber ernstlich gemeinte Bitte: daß nie andre
+                           Lippen als Colma und Salgars sie berühren sollen! –
+                           Ich sehe dich schon im Geiste an H. Quelle, mit
+                           der lieblichgeformten die reine Nymphe schöpfen, und
+                           erst eine Schale voll für Mich ausgiessen, und die zweite
+                           mit süsser Erinnerung an den Geber langsam
+                           schlürfen, langsam, wie wir nach gelerter Schale des
+                           süssesten Genusses, die unnennbaren Küsse schlürften,
+                           die allein uns erinnerten, daß wir nicht Götter, nur
+                           Menschen sind, denen nach süsser Ermattung,
+                           süsse Küsse neue Kraft zu leben und zu lieben
+                           geben. Süße Colma! vergiss dise Augenblike nie! –</p>
+                        
+                        <p>
+                           Über daß, was du mir v. Kl. schreibst, kann ich dir in diesem
+                           Augenblike nicht umständlich antworten: um so mehr
+                           als unsre Meinungen über disen Man̄ mehr als je verschieden
+                           sind, und ich mich neuerdings streng prüfen muß, ob ich
+                           ihm nicht zuviel thue? Mir scheint er je länger je weniger
+                           ein guter Mensch zu sein! – Sollte diese Meinung zur
+                           Überzeugung werden; so sind alle Kammern meines Herzens
+                           auf ewig vor ihm verschloßen – denn ich fühle es lebendig,
+                           daß ich eher sterben als die Warheit verläugnen könnte.
+                           Ich wünsche dir Glük zu dem Herzen, daß du in Salem
+                           fandest, ich wünsche dir den Mut es zu ertragen, wenn dis
+                           Herz nicht Alles ist was du in ihm erwartest. Wer bei
+                           dem anblike deines Innern, nicht die ganze lästige Hülle
+                           v. Rang und Hoheit v. sich werfen, und ganz rein =</p>
+                        
+                        <p>
+                           menschlich in deine Arme eilen kann, das scheint mir
+                           mir doch nicht alles zu sein, worauf dein Herz
+                           Anspruch machen darf. Indessen – auch
+                           fragmente eines alten, ehrwürdigen Gefässes werden,
+                           mit frommer Andacht v. uns gesamelt, und
+                           wert gehalten. so seie es! und dabei laß
+                           uns bedauren, daß die Scherbe nicht ganz die
+                           herrliche Vase ist, die sie sein könnte. Begierig, recht
+                           sehr begierig bin ich, was dein mündlicher Commentar einst
+                           zu vervolständigung des Textes thun wird, den du mir in
+                           den engen Gränzen eines Briefes über diesen Gegenstand
+                           freilich nicht weitläuftiger geben konntest.
+                           Ich habe hier viele liegen gebliebene Current geschäffte ange=
+                           trofen, welche wieder so viele Einholung nötiger Notizen</p>
+                        
+                        <p>
+                           III.
+                           von aussen notwendig machen, daß ich selbst, wenn mir Hrr von
+                           Sensburg auch nicht meine beiden Schreiber Ekhard weggenomen
+                           hätte, 10 arme und Augen haben müßte, um so bald fertig zu
+                           werden, als meine gute Colma wähnt. Auch habe ich noch
+                           ein Stükchen Arbeit für den H. Fürsten v. Thurn und Taxis zu
+                           fertigen, daß mir manche schöne Stunde wegnehmen wird.
+                           Indem ich diesen Namen nenne, kann ich mich des Dankes nicht
+                           erwehren, daß du mir v. W. Briefe kunde gegeben hast hast.
+                           Ich gieng lang mit dem Gedanken um, Th. durch einen
+                           anony̆men Brief v. der Entdekung Nachricht zu geben,
+                           die ich dir vo am vorAbend meiner Abreise v. Sch. meldete –
+                           W. Brief reißt mich aus aller Verlegenheit, und wenn
+                           Mr Max sichs nicht absichtlich vorgesezt hat Th. zu
+                           verderben; so darf ich auf ein behutsameres Benehmen hofen,</p>
+                        
+                        <p>
+                           III
+                           Daß man für sein Einziges und Liebstes, jauchzend in den Tod gehen
+                           kann, daß ist mir leicht begreiflich: aber daß man diejenige
+                           die einem alles, was Götter und Menschen zu geben im stande
+                           sind, willig opferte, mit gegenwärtigem Sinne, betrügen,
+                           entehren, verderben kann, das, ihr unergründlichen
+                           Menschen! bleibt mir ein ewig unergründlicher Graeuel!
+                           Laß mich wieder auf deinen lieben, theuren Brief
+                           zurük kommen. Du erwähntest darinn meines unvergeslichen
+                           freundes Schrekenstein – als ich bei dir war wähnte ich dich
+                           ziemlich gleichgiltig über diesen Verlurst, und ich ver=
+                           zieh es dir; weil du ihn nicht kanntest wie ich: allein
+                           nun meine Colma! muß ich dir v. ihm Sprechen, denn
+                           meine Seele ist voll v. ihm und mein herz drängt mich
+                           zu dir. Es hat vielleicht selten eine reinere und</p>
+                        
+                        <p>
+                           edlere Freundschaft gegeben, als die unsrige war. Von unsern
+                           persönlichen, v. unsern häusslichen Verhältnissen, war selten
+                           oder beinah gar nie die Sprache zwischen uns: allein
+                           solche Menschen verraten schon in den äusserungen ihrer
+                           Gefüle, die Geschichte ihres herzens und keiner durfte vor dem
+                           andern erröthen; S. sagte mir oft mit andern Worten,
+                           was der alte Terenz, so einfach als schön sagte: homo
+                           sum, nil humani a me alienum puto! und mein
+                           herz sezte immer hinzu: Ja du bist ein Mensch, aber
+                           einer der edelsten, die je hienieden wandelten! und so glaube
+                           ich kannten wir uns wechselweise, one daß wir uns je um
+                           unsre beiderseitigen persönlichkeiten bekümmert hatten.
+                           Die Vereinigung unserer Herzen hatte eine höhre, eine gött=
+                           lichere Tendenz. Das Vaterland kennen lernen und ihm</p>
+                        
+                        <p>
+                           nüzen, war der hohe Walspruch, denn mein Verklärter
+                           unserer bescheidenen kleinen Gesellschaft gegeben hatte, es
+                           war auch standhaft der seinige und sein stetes Bestreben
+                           bewieß daß er es war. S. war in seiner Iugend Freimaurer
+                           und Illuminat gewesen, und stund in lezterm Orden auf
+                           einer hohen Stufe – mich hatte in meinem ganzen Leben
+                           nie eine Lust angewandelt in eine geheime, viel weniger in
+                           eine geheimnißvolle Verbindung zu treten; denn ich war nie
+                           neugierig; ich wäre vielleicht jezt mehr geneigt mich einem solchen
+                           Bunde anzuschliessen: allein, er müßte Rettung des Vater=
+                           landes zum einzigen und unwandelbaren Zweke haben.
+                           Darinn waren wir also sehr v. einander zerschieden:
+                           allein, S. liebte sein Vaterland, seinen Namen, die Ehre
+                           der Nation, Warheit und Recht nicht weniger als ich,</p>
+                        
+                        <p>
+                           IV.
+                           er hatte diesen heiligsten aller Gottheiten mehr als ein Opfer
+                           gebracht, er war vorurteilfrei, wenn je ein Mensch es war,
+                           er ward darum verkannt und wie es denn hienieden
+                           gebräuchlich ist, gelästert. Darinn also waren wir
+                           einander sehr ähnlich: aber S. verteidigte die Warheit, mit
+                           Sanftmut, bescheiden, ohne in Eifer zu geraten, seine
+                           Äusserungen waren meißt Bitten, Vorstellungen, sein
+                           weiser Ernst wurde nie Bitterkeit, keine Hartnäkigkeit
+                           konnte, seine Geduld, die Milde seines Herzens ermüden,
+                           und er gieng wen̄ auch nicht stets siegreich, doch immer
+                           unbesiegt aus dem Streite; weil nichts im Stande war
+                           den Gleichmut seiner grosen Seele zu erschüttern.
+                           Er verband mit einer ruhigen und scharfsinnigen Betrachtung</p>
+                        
+                        <p>
+                           der Dinge, eine tiefe Wissenschaft und eine mannigfaltige
+                           Erfahrung, durch Gemütsruhe und Alter zu weisem
+                           Urteile gereift. Dies Alles hatte er vor mir voraus, er war
+                           als praktischer Mensch weit vollkommner als ich, und ich
+                           ging nie von ihm, ohne daß meine innige Verehrung für
+                           den Seltenen, zugenommen hätte. In diesem Abstande,
+                           war eine innige Vereinigung unserer Seelen, wenigstens von
+                           seiner Seite, nicht zu erwarten: und dennoch, obschon sie
+                           sich selten in einem andern Zeichen als einem kräftigern
+                           Händedruk äusserte, lebe ich in der süssen Überzeugung
+                           daß sein Herz dem meinigen näher war, als einem aus allen
+                           mit denen er Umgang pflog. Ich laß oft in seinem redlichen
+                           Auge, was sein Mund nicht sprach, und in mancher
+                           vertraulichen Stunde, lag sein schönes Herz, daß alles</p>
+                        
+                        <p>
+                           Schöne und Gute mit Liebe umfaste, wie ein ofnes Buch
+                           vor meinem geistigen Auge. Wir kannten, wir liebten
+                           uns, ohne es uns zu betheuren, und die Liebe zur War-
+                           heit; oder was gleich ist, die Liebe zum Guten und Schönen,
+                           hatte ihre mächtigen Bande um uns geschlungen, und
+                           unsre Herzen unzertrennbar vereint indem wir nach gleichem
+                           Ziele strebten.
+                           „Dies ist einer von uns: dies ist ein Fremder!" So sprechen
+                           Niedere Seelen. Die Welt ist nur ein einziges Haus!
+                           Wer die Sache des Menschengeschlechts als seine betrachtet,
+                           Nimt an der Götter Geschäft, nimmt am Verhängnisse Teil.
+                           So sagt Herder, so dachten wir, so denkst du meine Colma,
+                           so denken alle gute Menschen, und nur das sind gute
+                           Menschen, die so denken, und darnach handeln.</p>
+                        
+                        <p>
+                           Ich sage dir nichts v. seinem Geiste, v. seiner Liebenswürdigkeit,
+                           diese kanntest du und alle Menschen die seinen Um=
+                           gang genossen. Genug - ich liebte ihn wie einen Bruder,
+                           und verehrte ihn wie einen Vater. Er war, und ich darf
+                           mit Claudius sagen: Ach sie haben einen guten Mann
+                           begraben, und mir war er mehr! Ich werde noch lange
+                           um ihn trauren und ihn ewig vermissen – und ja
+                           meine Einzige! ich glaubte deiner nicht wert zu sein,
+                           wen ich das nicht thäte. Nun aber z. Schlusse noch Eines
+                           und zwar nichts Unwichtiges. Du raubst dir den Schlaf -
+                           um mir z. schreiben, ist das nicht gegen unsre Abrede,
+                           wird das keine nachteilige Folgen für deine Gesundheit,
+                           für dein Leben haben, das nicht mehr allein dein Leben
+                           ist! Colma! denk an Wikon und an deinen dich unaus=
+                           sprechlich liebenden, treuen Salgar.</p>
+                        
+                        <p>
+                           Oh liebe mich immer so meine Coline! dann ist mein
+                           Leben wenigstens ein süsser Traum, der so oft zur
+                           Wirklichkeit, als ich meine liebenden Arme um dich
+                           schlingen und ausrufen kann: Sie ist wirklich mein!
+                           Zweifle nicht meine Süsse Einzige! das Volle, ungeteilte
+                           Vertrauen daß du v. mir forderst, soll, muß dir werden –:
+                           aber laß mir Zeit gewinnen, laß mich überlegen, damit ich
+                           dir nichts als Warheit, reine Warheit schreibe; denn
+                           wenn ich mit dir spreche, ist mirs als wenn ich vor
+                           der Gottheit stünde, wo auch nicht eine silbe un-
+                           war oder zweifelhaft sein darf. Dein, ewig und
+                           einzig, ganz und Allein dein – daß ist mein steter,
+                           mein einziger Gedanke – in diesem Gedanken lebe</p>
+                        
+                        <p>
+                           ich, in diesem Gedanken sterbe ich, und Gott, der mir
+                           meine Liebe, der mir deine Liebe und mit ihr hienieden
+                           den Himmel gab – Er weiß es, daß ich in diesem
+                           Gedanken lebe und sterbe. Dies Hochgefühl erhebt mich
+                           so sehr über alles Armselige, was mich unter diesen elenden
+                           Menschen unglüklich machen könnte, wenn ich nicht
+                           dein wäre und Du nicht mein, daß ich kaum durch
+                           meine Augen erfare, daß ich nicht bei dir bin; denn
+                           meine Ohren hören nichts v. den Armseligkeiten,
+                           die hienieden vorgehen. Ich bin in meinen Gedanken
+                           bei dir, einzig bei Dir du Holde, ewig bei dir mein
+                           süsses Leben! o wie innig, wie kräftig, wie rein
+                           spricht dein Hymmnus, gesungen dem Einzigen Erwälten</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

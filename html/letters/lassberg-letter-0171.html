@@ -1,0 +1,553 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (21.07.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>107</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0171">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0171</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>I.
+                           <br>D. 21 July 1808.
+                           <br>Il n'y a que heur et malheur ! — gestern
+                           <br>konnte ich dir nur ein par Zeilen Schreiben, meine
+                           <br>angebethete Colma! und doch musste auch darinn das
+                           <br>feindselige Schiksal seine Tüke zeigen, daß es so=
+                           <br>gar diese abzugehen verhinderte. Mein sonst so
+                           <br>pünktlicher Max, wurde in Küchen Angelegenheiten
+                           <br>verschikt, kam zu Spät nach Hause und versäumte
+                           <br>die Post. Diesen Morgen ging endlich Alles von
+                           <br>hier weg, Kollers und meine Frau begleiteten Fr. v.
+                           <br>Deuring bis Immendingen und ich bin also Allein,</p>
+                        
+                        <p>
+                           <br>den lieben ganzen Tag Allein, mit dir du Einzige
+                           <br>und mir ist dabej so wohl, daß ich wähne wirklich
+                           <br>bei Dir zu sein. Ich ging diesen Morgen in dein
+                           <br>verwaistes Gärtchen, um das Einpaken der Pflanzen,
+                           <br>die ich dir Schiken will, zubetreiben; es ist ein miss=
+                           <br>liches Unternehmen, die Frühlings und Vorsommer=
+                           <br>Periode ist vorbei, was also noch nicht verblüht hat, komt
+                           <br>erst spät in die Blüte; da ich aber voraus seze daß du
+                           <br>diese Pflanzen künftiges Jar auch wirst in Hei=
+                           <br>ligenberg blühen sehen wollen: so habe ich lauter solche</p>
+                        
+                        <p>
+                           <br>II.
+                           <br>dabei gehabt hast und sie teilen. Nicht wahr Liebchen!
+                           <br>du erlaubest mirs? – Ich sezte mich diesen morgen in
+                           <br>deinem Gärtchen auf die grüne Bank, auf dr ich mit dir
+                           <br>einige mal das frühstük eingenomen, sie war noch
+                           <br>etwas feuchte v. dem nächtlichen Regen, allein diese
+                           <br>Lehne, diesen Siz - hatte dein holder Leib berührt und
+                           <br>süsse Schauer furen durch meine Glieder, als ich
+                           <br>die Augen schloß und dich im leichten Morgen an-
+                           <br>zuge neben mir erblikte. Du Einzige!
+                           <br>Nach Tische war ich eine Weile in der Promenade mit
+                           <br>dir du Holde, doppelt mit dir; denn dein Portrait
+                           <br>begleitete mich – o meine Colma! es war ein köst=</p>
+                        
+                        <p>
+                           <br>licher Augenblik! – dann gieng ich auf unsre Bank
+                           <br>zu sizen – wo an jenem Abend dein Herz das
+                           <br>meinige erkannte; ach, sie ist mir unvergesslich
+                           <br>diese Bank! die Worte die ich da so absichtlos, so
+                           <br>unbefangen aus meinem innigen Gefüle sprach,
+                           <br>diese Worte trafen wie ein elektrischer Funke in deine
+                           <br>Engelseele und ich ward Dir theuer! Gott sei Dank!
+                           <br>ewiger inniger Dank, daß er uns zusamen fürte;
+                           <br>denn, das tat Er – und nie werde ich einen andren
+                           <br>Glauben haben; als den, daß Er es tat. Der Regen
+                           <br>den ein Gewitter herabgos, trieb mich v. unserer Bank
+                           <br>in mein Dachstübchen, und da bin ich nun, wie Du</p>
+                        
+                        <p>
+                           <br>siehst, wider bei dir und immer und einzig nur bei
+                           <br>Dir. Wie kömmt das, du Zauberin, daß nicht nur
+                           <br>bei Nennung deines Namens; sondern selbst wenn
+                           <br>ich nur Dir, oder Du, schreibe die Feder in meiner
+                           <br>Hand zittert, und eine unaussprechliche Sehnsucht
+                           <br>mich befällt. Ich stehe oft unwillkürlich auf von
+                           <br>meinem Stuhle, möchte die Türe in die Hand nehmen,
+                           <br>und fort – hinauf zu dir auf deinen Berg, wo man
+                           <br>dem Himmel näher ist als im Himmel selbst. –
+                           <br>Ich sollte Dir, v. mir und v. demjenigen Sprechen worüber
+                           <br>du Gute mir geschrieben hast: allein, ich kann nicht,
+                           <br>ich bin zu voll v. dir, als daß ich an etwas anderes</p>
+                        
+                        <p>
+                           <br>denken könnte, als an dich – an dich allein, und das
+                           <br>Glük Dein zu sein, und dich zu besizen. Könnte
+                           <br>ich nur so vile Minuten bei dir sein, du Wonne =
+                           <br>geberin! als Küße v. meinen – deinen Lippen auf
+                           <br>diesen Blättern haften – so – doch, stille von
+                           <br>Unmöglichkeiten!
+                           <br>den 22.t Abends.
+                           <br>Heute war wie du weist, Session, und ich kam erst
+                           <br>gegen 1. Uhr zuhause – gleich nach Tische gieng
+                           <br>ich mit Fidel in deinen Blumen Garten und schnitt
+                           <br>mit ihm die schönsten Blumen ab, die gerade da sind.
+                           <br>Schade, daß ich dir die prächtige Volkameria nicht
+                           <br>senden kann, die mit ihrem köstlichen Geruche den</p>
+                        
+                        <p>
+                           <br>III
+                           <br>ganzen Garten parfumirt: allein, man hätte den ganzen
+                           <br>Stam̄ abschneiden müssen. Auch Orangen Blüten holten
+                           <br>wir v. den Bäumen an dr Donauquelle. So daß dein
+                           <br>Sacellum /: so nannten d. Römer jedes kleine Heiligtum,
+                           <br>das einer eigenen Gottheit geweiht war :/ nun auf lange
+                           <br>mit schönen Blumen v. der Hand des Priesters ge=
+                           <br>ziert sein wird, dem allein das Recht zustehet in diesem
+                           <br>kleinen Tempel zu opfern. Oh wie freue ich mich in
+                           <br>Gedanken Liebe Einzige! dich diese Blumen auspaken,
+                           <br>in verschiedene Gefässe verteilen und in deinem -</p>
+                        
+                        <p>
+                           <br>unserem Kämmerlein herumstellen zu sehen, zu
+                           <br>hören, wie du den Gärtner um den Namen jeder
+                           <br>fremden Blume fragest, und wenn du Allein bist
+                           <br>sie eine nach der andern aus dem Gefässe heraus =
+                           <br>nimmst und Sie mit Vergnügen, mit süsser Erinnerung
+                           <br>an deinen Salgar betrachtest. O, dann möchte ich
+                           <br>in deinem geschmückten Tempel bei dir sein und unter
+                           <br>tausend heissen Liebesküssen dir um den Hals fallen!
+                           <br>Doch, stille, stille davon, sonst geräth all mein
+                           <br>Leben in Aufruhr. Du süsse, himmlische!</p>
+                        
+                        <p>
+                           <br>IV.
+                           <br>dem nun zurükgekommenen Fürsten dieses wol erfaren.
+                           <br>Ich halte es für wichtig und notwendig, daß du Th. v
+                           <br>diesem Allem schleunig unterrichtest; denn wenn diese
+                           <br>Schlange nach R–g–bg kömmt; so fürchte ich für Sie
+                           <br>selbst. Der wakere K. sezt hinzu: Ich hätte viel auf dem
+                           <br>herzen: aber der Trauerende verschließt es. Ich weiß daß Er
+                           <br>Th. aufrichtig ergeben ist, seine Winke kommen gewiß aus
+                           <br>reiner Quelle. Säume also nicht Sie Ihr schleunig mit=
+                           <br>zuteilen und sie aufzufordern, es zu verhindern daß
+                           <br>der schlechte elende Mensch nicht in das Collegium z. R.
+                           <br>aufgenommen werde; denn gewiß muß Sie es einst büßen.</p>
+                        
+                        <p>
+                           <br>Oh! du arme Betty! rief ich so eben beim Empfang
+                           <br>deines Briefes v. gestern aus, wie schmerzlich
+                           <br>wirst du bei Ankunft v. R. Boten getäuschet ge=
+                           <br>wesen sein! und was gäbe ich darum wenn mein
+                           <br>obgleich Kurzes send s end schreiben gestern nicht die Post
+                           <br>versäumt hätte. Nun erhältst du diesen Brief erst
+                           <br>übermorgen Mittags – Du, die Keine Minute ver=
+                           <br>saeumt, um mir die Freude v. dir zu lesen, zu
+                           <br>verschaffen. Ich bin recht betrübt darüber meine
+                           <br>Colma! das glaubest du mir. Tausend Dank für die
+                           <br>holden Erstlinge deines Jasmin, der nun, so schön er</p>
+                        
+                        <p>
+                           <br>auch sein mag, seine Stelle dem Gesandten deines Salgar
+                           <br>wird abtreten müssen. – Es ist mir eingefallen, wenn du
+                           <br>den kleinen Ofen in d. Cabinettchen ganz wegräumen,
+                           <br>und die Nische zu einem Bücherschranke mit einem
+                           <br>weissen Vorhange zurichten liessest, ob das nicht schöner
+                           <br>wäre? ein ganz kleine ofen liesse sich dann in dem Winkel
+                           <br>links an der Thüre anbringen. Du hast in Prag einige schöne
+                           <br>Bücher, die beinahe ein Land Bibliothekchen abgäben,
+                           <br>darf ich nicht die Auswal davon kommen lassen? –
+                           <br>allein die schöne Edition v. Wieland, fand ich nicht in
+                           <br>dem Catalog und glaubte doch gehört z haben, dß du sie hast.</p>
+                        
+                        <p>
+                           <br>Nun noch ein herzliches, inniges, Gute Nacht! meine
+                           <br>Einzige, angebetete Colma! möchte ich dir doch bald
+                           <br>ein süsses: Guten Tag! zurufen können! doch, geduld,
+                           <br>unersättliches Herz, der selige Augenblik wird auch
+                           <br>kommen und dann Colma! auch dann doch nicht
+                           <br>mehr Dein, als in diesem Augenblike, in dem
+                           <br>meine nach dir ausgestrekten Arme nur Luft um-
+                           <br>armen. Gottes frommer Engel der Liebe schwebe
+                           <br>über Dir, Weib meines Herzens! und süsse Träume
+                           <br>gewebt aus Erinnerung und Zukunft, umgaukeln
+                           <br>deine Seele, meine Seele, Uns. Ich umarme dich
+                           <br>tausend mal mit dem heiligen Kusse der Liebe.
+                           <br>Salgar</p>
+                        
+                        <p>
+                           <br>Mit dem fuhr Mann habe ich 33 f. für den Transport
+                           <br>accordirt, die Du ihm bezalen musst, Zoll und Chaussée
+                           <br>geld gehen extra, die ich ihm bei seiner zurükkunft er-
+                           <br>sezen und dir verrechnen werde, dem Gärtner Fidel
+                           <br>gab ich einen Louisd'ors auf die Reise, einen andern
+                           <br>habe ich für das 2te Ührchen in Scheer bezalt; diese 22 f
+                           <br>bitte ich mir durch d. furmann zu senden.
+                           <br>Den Augenblik erhalte ich einen Brief v. dem biedern
+                           <br>H. Kayser aus Regensburg, er schreibt mir, daß Wstrhlt den
+                           <br>boshaften Imhof durchaus bei dr neuen Organisation in</p>
+                        
+                        <p>
+                           <br>Rgbg angestellt haben wolle, und ds es geschehen werde,
+                           <br>wenn nicht Ich, nicht ein Interdict von seiner Fürstin,
+                           <br>und zwar im donnernden Tone veranlassen könne.
+                           <br>Zugleich schreibt mir jemand dem ich Comission gab sich
+                           <br>zu erkundigen, daß Imhof zu Baden, wohin er vorgab
+                           <br>zu reisen, nie gesehen worden seie, es könnte also
+                           <br>doch wahr sein, was Aichner behauptete, daß dieser
+                           <br>intriguante Mensch, Th. nach gereiset ist, um sie
+                           <br>zu beobachten. In Scher hörte ich daß Imhof in
+                           <br>Sigmaringen Dienste gesucht habe, du könntest von</p>
+                        
+                        <p>
+                           <br>gewält, die noch öfters hier sind, und da man sie mit
+                           <br>samt d. Topfen, wegen mangel an Raum, nicht trans=
+                           <br>portiren konnte; so habe ich den jungen Gärtner dazu
+                           <br>commandirt, damit die Pflanzen Oben, wieder ordentlich
+                           <br>versezt werden; da du immer noch fort fährst neue An=
+                           <br>lagen zu machen; ihm hier das Kostgeld zalen mußt und
+                           <br>der Andre welcher hier ist, nicht ein mal genug Beschäftigung
+                           <br>hat; so dachte ich könnte man ihn oben gut verwenden,
+                           <br>und alle Tage 36x die m. einem Taglöhner geben muß,
+                           <br>ersparen. Besonders kann er bei Anlegung dr Laube</p>
+                        
+                        <p>
+                           <br>gute Dienste leisten: da, ich aber nicht weiß, ob du ihn oben
+                           <br>behalten willst, so habe ich ihm nichts vorläufiges gesagt.
+                           <br>Heute sollte der ganze Transport abgehen: allein, die
+                           <br>Kisten z. paken sind erst fertig geworden, der Furman
+                           <br>hat erst heu einzufaren; also morgen.
+                           <br>Die Deforges, hat mir: la Vie de Leon X, 4 Bände gesandt
+                           <br>um sie dir beizuschliefsen: allein, da ich weiß daß du sie
+                           <br>schon gelesen; so nehme ich mir die Freiheit, sie auch zu
+                           <br>geniessen, ich sage geniessen; denn bei jeder schönen
+                           <br>stelle werde ich an die Empfindungen denken die Du</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           I.
+                           D. 21 July 1808.
+                           Il n'y a que heur et malheur ! — gestern
+                           konnte ich dir nur ein par Zeilen Schreiben, meine
+                           angebethete Colma! und doch musste auch darinn das
+                           feindselige Schiksal seine Tüke zeigen, daß es so=
+                           gar diese abzugehen verhinderte. Mein sonst so
+                           pünktlicher Max, wurde in Küchen Angelegenheiten
+                           verschikt, kam zu Spät nach Hause und versäumte
+                           die Post. Diesen Morgen ging endlich Alles von
+                           hier weg, Kollers und meine Frau begleiteten Fr. v.
+                           Deuring bis Immendingen und ich bin also Allein,</p>
+                        
+                        <p>
+                           den lieben ganzen Tag Allein, mit dir du Einzige
+                           und mir ist dabej so wohl, daß ich wähne wirklich
+                           bei Dir zu sein. Ich ging diesen Morgen in dein
+                           verwaistes Gärtchen, um das Einpaken der Pflanzen,
+                           die ich dir Schiken will, zubetreiben; es ist ein miss=
+                           liches Unternehmen, die Frühlings und Vorsommer=
+                           Periode ist vorbei, was also noch nicht verblüht hat, komt
+                           erst spät in die Blüte; da ich aber voraus seze daß du
+                           diese Pflanzen künftiges Jar auch wirst in Hei=
+                           ligenberg blühen sehen wollen: so habe ich lauter solche</p>
+                        
+                        <p>
+                           II.
+                           dabei gehabt hast und sie teilen. Nicht wahr Liebchen!
+                           du erlaubest mirs? – Ich sezte mich diesen morgen in
+                           deinem Gärtchen auf die grüne Bank, auf dr ich mit dir
+                           einige mal das frühstük eingenomen, sie war noch
+                           etwas feuchte v. dem nächtlichen Regen, allein diese
+                           Lehne, diesen Siz - hatte dein holder Leib berührt und
+                           süsse Schauer furen durch meine Glieder, als ich
+                           die Augen schloß und dich im leichten Morgen an-
+                           zuge neben mir erblikte. Du Einzige!
+                           Nach Tische war ich eine Weile in der Promenade mit
+                           dir du Holde, doppelt mit dir; denn dein Portrait
+                           begleitete mich – o meine Colma! es war ein köst=</p>
+                        
+                        <p>
+                           licher Augenblik! – dann gieng ich auf unsre Bank
+                           zu sizen – wo an jenem Abend dein Herz das
+                           meinige erkannte; ach, sie ist mir unvergesslich
+                           diese Bank! die Worte die ich da so absichtlos, so
+                           unbefangen aus meinem innigen Gefüle sprach,
+                           diese Worte trafen wie ein elektrischer Funke in deine
+                           Engelseele und ich ward Dir theuer! Gott sei Dank!
+                           ewiger inniger Dank, daß er uns zusamen fürte;
+                           denn, das tat Er – und nie werde ich einen andren
+                           Glauben haben; als den, daß Er es tat. Der Regen
+                           den ein Gewitter herabgos, trieb mich v. unserer Bank
+                           in mein Dachstübchen, und da bin ich nun, wie Du</p>
+                        
+                        <p>
+                           siehst, wider bei dir und immer und einzig nur bei
+                           Dir. Wie kömmt das, du Zauberin, daß nicht nur
+                           bei Nennung deines Namens; sondern selbst wenn
+                           ich nur Dir, oder Du, schreibe die Feder in meiner
+                           Hand zittert, und eine unaussprechliche Sehnsucht
+                           mich befällt. Ich stehe oft unwillkürlich auf von
+                           meinem Stuhle, möchte die Türe in die Hand nehmen,
+                           und fort – hinauf zu dir auf deinen Berg, wo man
+                           dem Himmel näher ist als im Himmel selbst. –
+                           Ich sollte Dir, v. mir und v. demjenigen Sprechen worüber
+                           du Gute mir geschrieben hast: allein, ich kann nicht,
+                           ich bin zu voll v. dir, als daß ich an etwas anderes</p>
+                        
+                        <p>
+                           denken könnte, als an dich – an dich allein, und das
+                           Glük Dein zu sein, und dich zu besizen. Könnte
+                           ich nur so vile Minuten bei dir sein, du Wonne =
+                           geberin! als Küße v. meinen – deinen Lippen auf
+                           diesen Blättern haften – so – doch, stille von
+                           Unmöglichkeiten!
+                           den 22.t Abends.
+                           Heute war wie du weist, Session, und ich kam erst
+                           gegen 1. Uhr zuhause – gleich nach Tische gieng
+                           ich mit Fidel in deinen Blumen Garten und schnitt
+                           mit ihm die schönsten Blumen ab, die gerade da sind.
+                           Schade, daß ich dir die prächtige Volkameria nicht
+                           senden kann, die mit ihrem köstlichen Geruche den</p>
+                        
+                        <p>
+                           III
+                           ganzen Garten parfumirt: allein, man hätte den ganzen
+                           Stam̄ abschneiden müssen. Auch Orangen Blüten holten
+                           wir v. den Bäumen an dr Donauquelle. So daß dein
+                           Sacellum /: so nannten d. Römer jedes kleine Heiligtum,
+                           das einer eigenen Gottheit geweiht war :/ nun auf lange
+                           mit schönen Blumen v. der Hand des Priesters ge=
+                           ziert sein wird, dem allein das Recht zustehet in diesem
+                           kleinen Tempel zu opfern. Oh wie freue ich mich in
+                           Gedanken Liebe Einzige! dich diese Blumen auspaken,
+                           in verschiedene Gefässe verteilen und in deinem -</p>
+                        
+                        <p>
+                           unserem Kämmerlein herumstellen zu sehen, zu
+                           hören, wie du den Gärtner um den Namen jeder
+                           fremden Blume fragest, und wenn du Allein bist
+                           sie eine nach der andern aus dem Gefässe heraus =
+                           nimmst und Sie mit Vergnügen, mit süsser Erinnerung
+                           an deinen Salgar betrachtest. O, dann möchte ich
+                           in deinem geschmückten Tempel bei dir sein und unter
+                           tausend heissen Liebesküssen dir um den Hals fallen!
+                           Doch, stille, stille davon, sonst geräth all mein
+                           Leben in Aufruhr. Du süsse, himmlische!</p>
+                        
+                        <p>
+                           IV.
+                           dem nun zurükgekommenen Fürsten dieses wol erfaren.
+                           Ich halte es für wichtig und notwendig, daß du Th. v
+                           diesem Allem schleunig unterrichtest; denn wenn diese
+                           Schlange nach R–g–bg kömmt; so fürchte ich für Sie
+                           selbst. Der wakere K. sezt hinzu: Ich hätte viel auf dem
+                           herzen: aber der Trauerende verschließt es. Ich weiß daß Er
+                           Th. aufrichtig ergeben ist, seine Winke kommen gewiß aus
+                           reiner Quelle. Säume also nicht Sie Ihr schleunig mit=
+                           zuteilen und sie aufzufordern, es zu verhindern daß
+                           der schlechte elende Mensch nicht in das Collegium z. R.
+                           aufgenommen werde; denn gewiß muß Sie es einst büßen.</p>
+                        
+                        <p>
+                           Oh! du arme Betty! rief ich so eben beim Empfang
+                           deines Briefes v. gestern aus, wie schmerzlich
+                           wirst du bei Ankunft v. R. Boten getäuschet ge=
+                           wesen sein! und was gäbe ich darum wenn mein
+                           obgleich Kurzes send s end schreiben gestern nicht die Post
+                           versäumt hätte. Nun erhältst du diesen Brief erst
+                           übermorgen Mittags – Du, die Keine Minute ver=
+                           saeumt, um mir die Freude v. dir zu lesen, zu
+                           verschaffen. Ich bin recht betrübt darüber meine
+                           Colma! das glaubest du mir. Tausend Dank für die
+                           holden Erstlinge deines Jasmin, der nun, so schön er</p>
+                        
+                        <p>
+                           auch sein mag, seine Stelle dem Gesandten deines Salgar
+                           wird abtreten müssen. – Es ist mir eingefallen, wenn du
+                           den kleinen Ofen in d. Cabinettchen ganz wegräumen,
+                           und die Nische zu einem Bücherschranke mit einem
+                           weissen Vorhange zurichten liessest, ob das nicht schöner
+                           wäre? ein ganz kleine ofen liesse sich dann in dem Winkel
+                           links an der Thüre anbringen. Du hast in Prag einige schöne
+                           Bücher, die beinahe ein Land Bibliothekchen abgäben,
+                           darf ich nicht die Auswal davon kommen lassen? –
+                           allein die schöne Edition v. Wieland, fand ich nicht in
+                           dem Catalog und glaubte doch gehört z haben, dß du sie hast.</p>
+                        
+                        <p>
+                           Nun noch ein herzliches, inniges, Gute Nacht! meine
+                           Einzige, angebetete Colma! möchte ich dir doch bald
+                           ein süsses: Guten Tag! zurufen können! doch, geduld,
+                           unersättliches Herz, der selige Augenblik wird auch
+                           kommen und dann Colma! auch dann doch nicht
+                           mehr Dein, als in diesem Augenblike, in dem
+                           meine nach dir ausgestrekten Arme nur Luft um-
+                           armen. Gottes frommer Engel der Liebe schwebe
+                           über Dir, Weib meines Herzens! und süsse Träume
+                           gewebt aus Erinnerung und Zukunft, umgaukeln
+                           deine Seele, meine Seele, Uns. Ich umarme dich
+                           tausend mal mit dem heiligen Kusse der Liebe.
+                           Salgar</p>
+                        
+                        <p>
+                           Mit dem fuhr Mann habe ich 33 f. für den Transport
+                           accordirt, die Du ihm bezalen musst, Zoll und Chaussée
+                           geld gehen extra, die ich ihm bei seiner zurükkunft er-
+                           sezen und dir verrechnen werde, dem Gärtner Fidel
+                           gab ich einen Louisd'ors auf die Reise, einen andern
+                           habe ich für das 2te Ührchen in Scheer bezalt; diese 22 f
+                           bitte ich mir durch d. furmann zu senden.
+                           Den Augenblik erhalte ich einen Brief v. dem biedern
+                           H. Kayser aus Regensburg, er schreibt mir, daß Wstrhlt den
+                           boshaften Imhof durchaus bei dr neuen Organisation in</p>
+                        
+                        <p>
+                           Rgbg angestellt haben wolle, und ds es geschehen werde,
+                           wenn nicht Ich, nicht ein Interdict von seiner Fürstin,
+                           und zwar im donnernden Tone veranlassen könne.
+                           Zugleich schreibt mir jemand dem ich Comission gab sich
+                           zu erkundigen, daß Imhof zu Baden, wohin er vorgab
+                           zu reisen, nie gesehen worden seie, es könnte also
+                           doch wahr sein, was Aichner behauptete, daß dieser
+                           intriguante Mensch, Th. nach gereiset ist, um sie
+                           zu beobachten. In Scher hörte ich daß Imhof in
+                           Sigmaringen Dienste gesucht habe, du könntest von</p>
+                        
+                        <p>
+                           gewält, die noch öfters hier sind, und da man sie mit
+                           samt d. Topfen, wegen mangel an Raum, nicht trans=
+                           portiren konnte; so habe ich den jungen Gärtner dazu
+                           commandirt, damit die Pflanzen Oben, wieder ordentlich
+                           versezt werden; da du immer noch fort fährst neue An=
+                           lagen zu machen; ihm hier das Kostgeld zalen mußt und
+                           der Andre welcher hier ist, nicht ein mal genug Beschäftigung
+                           hat; so dachte ich könnte man ihn oben gut verwenden,
+                           und alle Tage 36x die m. einem Taglöhner geben muß,
+                           ersparen. Besonders kann er bei Anlegung dr Laube</p>
+                        
+                        <p>
+                           gute Dienste leisten: da, ich aber nicht weiß, ob du ihn oben
+                           behalten willst, so habe ich ihm nichts vorläufiges gesagt.
+                           Heute sollte der ganze Transport abgehen: allein, die
+                           Kisten z. paken sind erst fertig geworden, der Furman
+                           hat erst heu einzufaren; also morgen.
+                           Die Deforges, hat mir: la Vie de Leon X, 4 Bände gesandt
+                           um sie dir beizuschliefsen: allein, da ich weiß daß du sie
+                           schon gelesen; so nehme ich mir die Freiheit, sie auch zu
+                           geniessen, ich sage geniessen; denn bei jeder schönen
+                           stelle werde ich an die Empfindungen denken die Du</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

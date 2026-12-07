@@ -1,0 +1,313 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (15.06.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>94</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0157">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0157</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Mittwochs den 15ten Juny 1808.
+                           <br>Diesen Morgen um 4 Uhr wurde ich, durch deinen lieben Brief so
+                           <br>angenehm aus dem Schlafe gewekt, daß ich um diesen Preis
+                           <br>alle Tage gerne um die nämliche Stunde aufstehen wollte.
+                           <br>Glükliche Ankunft des böhmischen Anacharsis, der mir die
+                           <br>theuren Zeilen, meiner angebetheten Betty verschafte; ich besize
+                           <br>zwar diese nämliche Ausgabe v. Anacharsis schon einmal,
+                           <br>aber das Andenken v. der guten, treuen Peppy that meinem
+                           <br>herzen innig wohl, sage ihr das, Liebe! und daß ich die erste
+                           <br>eigne Mussestunde dazu benuzen werde, um es ihr selbst
+                           <br>zu sagen und ihr zu danken. Dein Billet an Fr. v. Aichner
+                           <br>sandte ich Montags v. Taffretsweiler durch einen eignen
+                           <br>Boten dahin, es ist mir unbegreiflich, was diese Leute
+                           <br>treiben, Betrug kann doch keiner darunter steken, er wäre
+                           <br>gar zu plump. Ich schliesse dir hier den schon erwähnten
+                           <br>Brief v. dem Schreiner Schellenberg aus Constanz bei, mit
+                           <br>der Bitte, die Sache doch ja bald durch H. Hempel be=
+                           <br>richtigen zu lassen. Die Postmeisterin z. Stokach hat
+                           <br>deine Anweisung erhalten, dank dir dafür du Gute!
+                           <br>Ich glaube in den ersten Tagen der künftigen Woche v. hier
+                           <br>nach hause reisen z. können; du darfst also v. Hechingen
+                           <br>aus deine Briefe nur durch die Max Couvertiren zu lassen,</p>
+                        
+                        <p>
+                           <br>mir schreibest du ein Par unbedeutende Worte, und
+                           <br>schliessest mir, das was mein eigen gehört, unter einer
+                           <br>addresse an den Fürst Max, die Grävin Ahlefeldt,
+                           <br>Grävin v. Siegmaringen, Inspektor Wittinger zu hischburg,
+                           <br>oder Fr. v. Unruh, bei; so glaube ich wird es wohl
+                           <br>sicher genug gehen. Wenn du v. Monrepos gerade in
+                           <br>den Wald hinein gehest, bei dem Weg der links nach Bellevue
+                           <br>führt, noch immer gerade aus gehest, und dann am Ende
+                           <br>des hohen Steins den ersten Weg links wählest; so fürt
+                           <br>dich dieser Etwas bergab, dann nimmst du den kleinen
+                           <br>Fusweg, der rechts längs dem Farwege sich hinzieht, bis
+                           <br>wo du rechts eine öfnung und unbetretenen Pfad im
+                           <br>Wald findest, dieser füret dich auf einem kleinen Bergrüken
+                           <br>bis auf ein rundes helles Pläzchen, v. dem du den jenseits
+                           <br>des Tales befindlichen Wald erblikest, v. diesem Pläzchen links
+                           <br>hinab durch dichtes Gestrüppe, kömmst du z. dem heilig
+                           <br>Baume. O, ich wollte ihn mit verbundenen Augen finden!
+                           <br>so lebhaft steht die Erinnerung der in Seinem Schatten
+                           <br>genossenen himmlischen Momente, vor mir!
+                           <br>Nun scheint das Wetter besser werden zu wollen und du kannst
+                           <br>doch ein bisschen Spazieren gehen, und manch mal allein</p>
+                        
+                        <p>
+                           <br>an mich denken; dann bin ich bei dir du Holde! dann
+                           <br>umschlingt dich unsichtbar mein Arm, und mancher Kuß,
+                           <br>den du v. Zephiren geraubt wähnest, ist die leise Ver=
+                           <br>einigung meines Geistes mit dem deinigen. Mir bleibt
+                           <br>hier nichts als die süsse Erinnerung, der süssen Stunden
+                           <br>die ich seit dem 20t May, gelebt habe; aber sie ist so
+                           <br>süsse, so lebendig, daß ich nur die Augen schliessen darf
+                           <br>um alle die Seligen Augenblike mir wieder so nahe zu
+                           <br>bringen, daß ich zwischen Traum und Wirklichkeit oft
+                           <br>im Zweifel bleibe. Nun kömmt wieder die Zeit der Ent=
+                           <br>behrung, der Prüfung - lass uns Sie mutig tragen, das
+                           <br>Andenken der Vergangenheit giebt uns so reichen Stof
+                           <br>zum Troste, und die Hofnung des Wiedersehens, Kraft
+                           <br>zu entbehren. Schreibe mir auch noch einmal Theure!
+                           <br>vor du nach Huhingen abgehest, und v. dort schreibe
+                           <br>mir wie es dort zugehet. Dem armen Feldwaebel Burg,
+                           <br>der mir deinen Brief gebracht hat, bitte ich ein gutes Botenlohn
+                           <br>zu geben, er hat eine zalreiche Famille und nur 6 f monatlich.
+                           <br>Die Materiaux pour servir à l’histoire, und die Söhne des Tales,
+                           <br>werde ich bei meiner Abreise an Aichner's senden, da ich
+                           <br>Frl. v. Lützow dort vermute. Du Liebe, Gute! bist immer be=</p>
+                        
+                        <p>
+                           <br>sorgt, mir wo du nur kannst, ein Vergnügen zu machen.
+                           <br>Dank dir mein holdes Leben! —
+                           <br>Hie folgt denn auch eine Anweisung des hiesigen Renntamts,
+                           <br>an den Wirt Anton Winter zu Heiligenberg, dir die 700 f aus=
+                           <br>zubezalen; da man in Rüksicht der Ökonomie in beständiger
+                           <br>Berechnung mit ihme ist; so würde ich die Anweisung an
+                           <br>Hr. Hempel geben, um sie nach und nach durch Abrechnung
+                           <br>zu realisiren. Wenn hempel nur einen guten Punkt zu
+                           <br>dem Prospekte v. Heiligenberg wählt; mir schien immer
+                           <br>der Standpunkt v. dem alten heiligenberg der vorzüglichste zu
+                           <br>sein. Ein anderer schöner Standpunkt ist beim hohlen Steine,
+                           <br>und der schönste v. allen, auf dem Göhrenberge.
+                           <br>Vergiss doch nicht wegen Hersberg an den Prasidenten zu schreiben
+                           <br>die Sache liesse sich sehr leicht durch die Prager Papiere abthun,
+                           <br>und die Acquisition wäre für d. Fürsten gewiss vorteilhaft.
+                           <br>Wenn man eine Menge unüzer Gebäulichkeiten verkaufte, so
+                           <br>könnte man einen Teil des Kaufschillings wieder herein bringen,
+                           <br>auch wollte ich mehrere taussend Gulden aus einzelnen kleinen
+                           <br>Waldstüken lösen, die im heiligenbergschen liegen und d. Fürsten
+                           <br>keinen heller tragen. Lebe wohl Einzige! ich umarme dich
+                           <br>mit dem heiligen Kusse; mit morgiger Post mehr.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Mittwochs den 15ten Juny 1808.
+                           Diesen Morgen um 4 Uhr wurde ich, durch deinen lieben Brief so
+                           angenehm aus dem Schlafe gewekt, daß ich um diesen Preis
+                           alle Tage gerne um die nämliche Stunde aufstehen wollte.
+                           Glükliche Ankunft des böhmischen Anacharsis, der mir die
+                           theuren Zeilen, meiner angebetheten Betty verschafte; ich besize
+                           zwar diese nämliche Ausgabe v. Anacharsis schon einmal,
+                           aber das Andenken v. der guten, treuen Peppy that meinem
+                           herzen innig wohl, sage ihr das, Liebe! und daß ich die erste
+                           eigne Mussestunde dazu benuzen werde, um es ihr selbst
+                           zu sagen und ihr zu danken. Dein Billet an Fr. v. Aichner
+                           sandte ich Montags v. Taffretsweiler durch einen eignen
+                           Boten dahin, es ist mir unbegreiflich, was diese Leute
+                           treiben, Betrug kann doch keiner darunter steken, er wäre
+                           gar zu plump. Ich schliesse dir hier den schon erwähnten
+                           Brief v. dem Schreiner Schellenberg aus Constanz bei, mit
+                           der Bitte, die Sache doch ja bald durch H. Hempel be=
+                           richtigen zu lassen. Die Postmeisterin z. Stokach hat
+                           deine Anweisung erhalten, dank dir dafür du Gute!
+                           Ich glaube in den ersten Tagen der künftigen Woche v. hier
+                           nach hause reisen z. können; du darfst also v. Hechingen
+                           aus deine Briefe nur durch die Max Couvertiren zu lassen,</p>
+                        
+                        <p>
+                           mir schreibest du ein Par unbedeutende Worte, und
+                           schliessest mir, das was mein eigen gehört, unter einer
+                           addresse an den Fürst Max, die Grävin Ahlefeldt,
+                           Grävin v. Siegmaringen, Inspektor Wittinger zu hischburg,
+                           oder Fr. v. Unruh, bei; so glaube ich wird es wohl
+                           sicher genug gehen. Wenn du v. Monrepos gerade in
+                           den Wald hinein gehest, bei dem Weg der links nach Bellevue
+                           führt, noch immer gerade aus gehest, und dann am Ende
+                           des hohen Steins den ersten Weg links wählest; so fürt
+                           dich dieser Etwas bergab, dann nimmst du den kleinen
+                           Fusweg, der rechts längs dem Farwege sich hinzieht, bis
+                           wo du rechts eine öfnung und unbetretenen Pfad im
+                           Wald findest, dieser füret dich auf einem kleinen Bergrüken
+                           bis auf ein rundes helles Pläzchen, v. dem du den jenseits
+                           des Tales befindlichen Wald erblikest, v. diesem Pläzchen links
+                           hinab durch dichtes Gestrüppe, kömmst du z. dem heilig
+                           Baume. O, ich wollte ihn mit verbundenen Augen finden!
+                           so lebhaft steht die Erinnerung der in Seinem Schatten
+                           genossenen himmlischen Momente, vor mir!
+                           Nun scheint das Wetter besser werden zu wollen und du kannst
+                           doch ein bisschen Spazieren gehen, und manch mal allein</p>
+                        
+                        <p>
+                           an mich denken; dann bin ich bei dir du Holde! dann
+                           umschlingt dich unsichtbar mein Arm, und mancher Kuß,
+                           den du v. Zephiren geraubt wähnest, ist die leise Ver=
+                           einigung meines Geistes mit dem deinigen. Mir bleibt
+                           hier nichts als die süsse Erinnerung, der süssen Stunden
+                           die ich seit dem 20t May, gelebt habe; aber sie ist so
+                           süsse, so lebendig, daß ich nur die Augen schliessen darf
+                           um alle die Seligen Augenblike mir wieder so nahe zu
+                           bringen, daß ich zwischen Traum und Wirklichkeit oft
+                           im Zweifel bleibe. Nun kömmt wieder die Zeit der Ent=
+                           behrung, der Prüfung - lass uns Sie mutig tragen, das
+                           Andenken der Vergangenheit giebt uns so reichen Stof
+                           zum Troste, und die Hofnung des Wiedersehens, Kraft
+                           zu entbehren. Schreibe mir auch noch einmal Theure!
+                           vor du nach Huhingen abgehest, und v. dort schreibe
+                           mir wie es dort zugehet. Dem armen Feldwaebel Burg,
+                           der mir deinen Brief gebracht hat, bitte ich ein gutes Botenlohn
+                           zu geben, er hat eine zalreiche Famille und nur 6 f monatlich.
+                           Die Materiaux pour servir à l’histoire, und die Söhne des Tales,
+                           werde ich bei meiner Abreise an Aichner's senden, da ich
+                           Frl. v. Lützow dort vermute. Du Liebe, Gute! bist immer be=</p>
+                        
+                        <p>
+                           sorgt, mir wo du nur kannst, ein Vergnügen zu machen.
+                           Dank dir mein holdes Leben! —
+                           Hie folgt denn auch eine Anweisung des hiesigen Renntamts,
+                           an den Wirt Anton Winter zu Heiligenberg, dir die 700 f aus=
+                           zubezalen; da man in Rüksicht der Ökonomie in beständiger
+                           Berechnung mit ihme ist; so würde ich die Anweisung an
+                           Hr. Hempel geben, um sie nach und nach durch Abrechnung
+                           zu realisiren. Wenn hempel nur einen guten Punkt zu
+                           dem Prospekte v. Heiligenberg wählt; mir schien immer
+                           der Standpunkt v. dem alten heiligenberg der vorzüglichste zu
+                           sein. Ein anderer schöner Standpunkt ist beim hohlen Steine,
+                           und der schönste v. allen, auf dem Göhrenberge.
+                           Vergiss doch nicht wegen Hersberg an den Prasidenten zu schreiben
+                           die Sache liesse sich sehr leicht durch die Prager Papiere abthun,
+                           und die Acquisition wäre für d. Fürsten gewiss vorteilhaft.
+                           Wenn man eine Menge unüzer Gebäulichkeiten verkaufte, so
+                           könnte man einen Teil des Kaufschillings wieder herein bringen,
+                           auch wollte ich mehrere taussend Gulden aus einzelnen kleinen
+                           Waldstüken lösen, die im heiligenbergschen liegen und d. Fürsten
+                           keinen heller tragen. Lebe wohl Einzige! ich umarme dich
+                           mit dem heiligen Kusse; mit morgiger Post mehr.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

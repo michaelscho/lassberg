@@ -1,0 +1,255 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (23.09.1805).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>7/94</p>
+                        <p><strong>Registernummer (Harris): </strong>37</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0078">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0078</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>N. 94.
+                           <br>Möskirch den 23 Septbrs 1805.
+                           <br>Auf deine englische Zeilen vom 18 dieses, nur wenig Worte Theuerste! denn ich mus
+                           <br>in den Wald und komme erst zurük, wenn die Post schon abgegangen ist.
+                           <br>Noch immer traurig, noch immer unruhig! Geliebte meiner Seele! dein schönes
+                           <br>Lahna gefällt dir nicht mehr wie sonst, du denkst nur an mich Unglük=
+                           <br>lichen, der nichts ist, nichts war und nichts sein wird, als ein Ball des un=
+                           <br>erbittlichen Schiksals, du bist bekümmert ob ich deinen Brief aus Dischingen
+                           <br>erhalten habe, du bereuest ihn geschrieben zu haben. Ich habe ihn erhalten,
+                           <br>tausendmal an meine Lippen gedrükt, mit süssen Traenen benezt und
+                           <br>bin glüklich gewesen im seligen bewustsein deiner Liebe: aber immer immer
+                           <br>mehr sehe ich ein daß diese Liebe dich unglüklich macht, deine Aengstlichkeit,
+                           <br>deine Unruhe, dein Wanken, ach, alles deutet mir an das Elisens Gefühl
+                           <br>dem meinigen nicht gleicht. Du willst mir den Namen Bruder geben,
+                           <br>beten willst du daß unser Gefühl sich in friedenvolle Bruderliebe um=
+                           <br>wandle, nenne mich wie du willst Elise! wenn du nur glüklich bist,
+                           <br>wenn du nur aufhörest zu leiden, an mich denke gar nicht, ich mus
+                           <br>wünschen, daß du aufhörest mich zu lieben; denn lieber die Martern
+                           <br>des schmerzlichsten Todes über mich, als das Bewustsein deine Ruhe zer=
+                           <br>stört zu haben, o das ich mit meinem Blute dir deine Zufriedenheit wieder
+                           <br>schaffen könnte! dies elende Leben, hat ohnedies keinen Werth mehr für</p>
+                        
+                        <p>
+                           <br>mich und ich sehe wieder mehr als je ein, das mein Gefül für diese Welt
+                           <br>nicht taugt, ich kenne nur eine Liebe, das mehr oder minder haben die
+                           <br>Menschen mit den Namen Geliebter, Vater, Bruder, freund belegt, für die
+                           <br>meinige passt keiner v. all diesen Namen, sie ist unnennbar, wie der
+                           <br>ausdruk ihrer Empfindung unaussprechlich; diese Liebe lass mir Elise!
+                           <br>ich habe sie ja nur einmal empfunden, lass mich sie wieder hinüber
+                           <br>bringen in die hände dessen der ihre heilige flamme in meine Seele legte,
+                           <br>sie sollte mich vielleicht glüklich machen, aber der Engel dessen him=
+                           <br>lische fakel sie anzündete, erschien zu spät, und unter Verhältnissen
+                           <br>die sie vielleicht in eine fakel des Todes wandelen; aber, ich klage nicht
+                           <br>darüber, nur erlaube Theuerste das mein Herz dich so liebe wie es mus.
+                           <br>Nie Elise! will ich dir mit einer Klage beschwerlich fallen, darf ich
+                           <br>noch klagen, da ich einen Tag gelebt habe, einen Tag der Jarhunderte voll
+                           <br>Leiden aufwiegt? Um Alles was dir theuer ist, bekämpfe dein Ge=
+                           <br>fühl, zerstreue dich, thu Alles was ich dir leider nicht sagen kann –
+                           <br>Zeit und Entfernung koennen nur auf mich nicht wirken, auf alle andre
+                           <br>Menschen haben sie einen wolthätigen Einfluss. Von nun an angebethete
+                           <br>freundin! wage ich es nicht mehr dir von Liebe, von meiner Liebe etwas zu
+                           <br>schreiben, sage, ich beschwöre dich! wie ich mit dir sprechen soll? ich will</p>
+                        
+                        <p>
+                           <br>es ja lernen , glaube daß für deine Ruhe mir nichts unmöglich ist , als
+                           <br>aufzuhören dich anzubeten , Verzeih du Gute ! deinem Freunde die trüben
+                           <br>Stunden die er überdich gebracht hat . ach – ich hätte früher bedenken
+                           <br>sollen ! aber, wer kann so viell Liebenswürdigkeit in seinen Armen halten
+                           <br>und dabei an die Zukunft denken ? Dank, daß du den zauberischen
+                           <br>Schleier von meinem Auge gezogen und mich daran erinnert hast
+                           <br>was ich bin und was ich nicht sein kann ! o wie war es möglich ,
+                           <br>daß ich nicht sah wie es kommen musste , da es doch nicht anders
+                           <br>kommen konnte . Noch einmal Verzeihung, für die schmerzlichen
+                           <br>Augenblike die du um meinetwillen gelebt hast ! mögen deine übrigen
+                           <br>Tage durch keine Erinnerung getrübt werden ! lebe wol , verzeih
+                           <br>ich fühle daß ich aufhören muss . Ewig dein . J
+                           <br>L.
+                           <br>Briefe an mich gehen am sichersten unter meiner teutschen Adresse
+                           <br>nach Donau Eschingen , dort habe ich niemanden dem ich ein
+                           <br>Geheimniß anvertrauen möchte am wenigsten die Ruhe des Engels ,
+                           <br>der mir mehr als Glük und Leben ist .</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           N. 94.
+                           Möskirch den 23 Septbrs 1805.
+                           Auf deine englische Zeilen vom 18 dieses, nur wenig Worte Theuerste! denn ich mus
+                           in den Wald und komme erst zurük, wenn die Post schon abgegangen ist.
+                           Noch immer traurig, noch immer unruhig! Geliebte meiner Seele! dein schönes
+                           Lahna gefällt dir nicht mehr wie sonst, du denkst nur an mich Unglük=
+                           lichen, der nichts ist, nichts war und nichts sein wird, als ein Ball des un=
+                           erbittlichen Schiksals, du bist bekümmert ob ich deinen Brief aus Dischingen
+                           erhalten habe, du bereuest ihn geschrieben zu haben. Ich habe ihn erhalten,
+                           tausendmal an meine Lippen gedrükt, mit süssen Traenen benezt und
+                           bin glüklich gewesen im seligen bewustsein deiner Liebe: aber immer immer
+                           mehr sehe ich ein daß diese Liebe dich unglüklich macht, deine Aengstlichkeit,
+                           deine Unruhe, dein Wanken, ach, alles deutet mir an das Elisens Gefühl
+                           dem meinigen nicht gleicht. Du willst mir den Namen Bruder geben,
+                           beten willst du daß unser Gefühl sich in friedenvolle Bruderliebe um=
+                           wandle, nenne mich wie du willst Elise! wenn du nur glüklich bist,
+                           wenn du nur aufhörest zu leiden, an mich denke gar nicht, ich mus
+                           wünschen, daß du aufhörest mich zu lieben; denn lieber die Martern
+                           des schmerzlichsten Todes über mich, als das Bewustsein deine Ruhe zer=
+                           stört zu haben, o das ich mit meinem Blute dir deine Zufriedenheit wieder
+                           schaffen könnte! dies elende Leben, hat ohnedies keinen Werth mehr für</p>
+                        
+                        <p>
+                           mich und ich sehe wieder mehr als je ein, das mein Gefül für diese Welt
+                           nicht taugt, ich kenne nur eine Liebe, das mehr oder minder haben die
+                           Menschen mit den Namen Geliebter, Vater, Bruder, freund belegt, für die
+                           meinige passt keiner v. all diesen Namen, sie ist unnennbar, wie der
+                           ausdruk ihrer Empfindung unaussprechlich; diese Liebe lass mir Elise!
+                           ich habe sie ja nur einmal empfunden, lass mich sie wieder hinüber
+                           bringen in die hände dessen der ihre heilige flamme in meine Seele legte,
+                           sie sollte mich vielleicht glüklich machen, aber der Engel dessen him=
+                           lische fakel sie anzündete, erschien zu spät, und unter Verhältnissen
+                           die sie vielleicht in eine fakel des Todes wandelen; aber, ich klage nicht
+                           darüber, nur erlaube Theuerste das mein Herz dich so liebe wie es mus.
+                           Nie Elise! will ich dir mit einer Klage beschwerlich fallen, darf ich
+                           noch klagen, da ich einen Tag gelebt habe, einen Tag der Jarhunderte voll
+                           Leiden aufwiegt? Um Alles was dir theuer ist, bekämpfe dein Ge=
+                           fühl, zerstreue dich, thu Alles was ich dir leider nicht sagen kann –
+                           Zeit und Entfernung koennen nur auf mich nicht wirken, auf alle andre
+                           Menschen haben sie einen wolthätigen Einfluss. Von nun an angebethete
+                           freundin! wage ich es nicht mehr dir von Liebe, von meiner Liebe etwas zu
+                           schreiben, sage, ich beschwöre dich! wie ich mit dir sprechen soll? ich will</p>
+                        
+                        <p>
+                           es ja lernen , glaube daß für deine Ruhe mir nichts unmöglich ist , als
+                           aufzuhören dich anzubeten , Verzeih du Gute ! deinem Freunde die trüben
+                           Stunden die er überdich gebracht hat . ach – ich hätte früher bedenken
+                           sollen ! aber, wer kann so viell Liebenswürdigkeit in seinen Armen halten
+                           und dabei an die Zukunft denken ? Dank, daß du den zauberischen
+                           Schleier von meinem Auge gezogen und mich daran erinnert hast
+                           was ich bin und was ich nicht sein kann ! o wie war es möglich ,
+                           daß ich nicht sah wie es kommen musste , da es doch nicht anders
+                           kommen konnte . Noch einmal Verzeihung, für die schmerzlichen
+                           Augenblike die du um meinetwillen gelebt hast ! mögen deine übrigen
+                           Tage durch keine Erinnerung getrübt werden ! lebe wol , verzeih
+                           ich fühle daß ich aufhören muss . Ewig dein . J
+                           L.
+                           Briefe an mich gehen am sichersten unter meiner teutschen Adresse
+                           nach Donau Eschingen , dort habe ich niemanden dem ich ein
+                           Geheimniß anvertrauen möchte am wenigsten die Ruhe des Engels ,
+                           der mir mehr als Glük und Leben ist .</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.992778,9.1125], label: "Möskirch", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

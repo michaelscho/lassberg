@@ -1,0 +1,361 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Andreas Schmeller an Joseph von Laßberg (18.11.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1698</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2332</p>
+                        <p><strong>Gedruck in: </strong><a href="https://upload.wikimedia.org/wikipedia/commons/a/a8/Germania_13_1868.pdf">Franz Pfeiffer, Zur Geschichte der deutschen Philologie. Briefe an Joseph Freiherrn
+                              von Laßberg. Postum hg. von Joseph Maria Wagner. In: Germania 13 (1868), S. 118-27,
+                              244-49, 365-84 und 487-508, S. 496</a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1698/">https://dl.ub.uni-freiburg.de/diglit/autogr1698/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>beantwortet d. 3 december 1830.
+                           <br>München 18t. November 1830
+                           <br>Edler Lazbergare
+                           <br>Es hat nichts Geringeres gebraucht als die Reise
+                           <br>der liebenswürdigsten Constanzerin nach München,
+                           <br>um den in der Ferne wie in der Nähe schweigsamen Gast
+                           <br>endlich zur Erfüllung einer Pflicht zu bringen, die ihm
+                           <br>schon lange mahnend vorgeschwebt hatte, nemlich dir,
+                           <br>seinem über jedes Epitheton erhabenen Wirth
+                           <br>für die genußvollen Eppishauser Tage herzinniglich
+                           <br>zu danken.
+                           <br>Auf den trotz seines unfreundlichen Him̄els für
+                           <br>mich so freundlichen September hat sich der october
+                           <br>mit seinem bibliothecarischen Einerley sehr ungewohnt
+                           <br>angelassen. Folianten sind einmal keine Schweizerberge,
+                           <br>und die schönsten altdeutschen Dichtungen in schönster
+                           <br>Pergamentschrift sind doch nur etwas Todtes gegen
+                           <br>Männer und Frauen, die lebend darstellen was
+                           <br>eben an denen der vaterländischen Vorzeit so anziehend
+                           <br>ist.</p>
+                        
+                        <p>
+                           <br>Unter den altdeutschen Hss., die mir gerade zur Catalogirung
+                           <br>unter die Hände kommen, findet sich ein großes gemaltes
+                           <br>Wappenbuch auf Pergament aus den beden letzten Jahrzehnden
+                           <br>des XV Sec., das mich in mehrfacher Rücksicht an den
+                           <br>ritterlichen Eppishuser mahnt. Einmal ist dessen Autor
+                           <br>ein Cunrad Grünenberg Ritter Burger zu Costentz,
+                           <br>von dem ich wol Näheres wissen möchte, als was er
+                           <br>einmal gelegenheitlich, beym Wappen eines Clade von
+                           <br>Wadre, sagt, daß er nemlich selbst gesehen habe, wie
+                           <br>diser "fürnem vnd streng ritter zu paris in der konigk-
+                           <br>lichn̄ Krönung (Carls VIII ao. 1484?) ainliff tag nach einander
+                           <br>mit wem der daz begert hat zuo rosz sich geschlagn hat. vntter
+                           <br>denselbn̄ er auch bey achten jre schwert genōmen vnd ander
+                           <br>dergleichen tatten vil volbracht."
+                           <br>Dan̄ bringt er am Schluß seiner Wappensam̄lung, welche
+                           <br>Heiden &amp; Christen, alte &amp; neue Zeit umfaßt u. aus
+                           <br>allerley alten "pletern, püechern u. gemälden der gotz-
+                           <br>heuser" - (aus Montevilla, Marco Polo udgl.)
+                           <br>"zusamen geraspet" ist, noch 10 Wappen vor, die "gefundenn
+                           <br>wordenn in ainem puoch das zuo schatzenn ist wol IIIIc
+                           <br>jar alt." Es sind die Wappen v.
+                           <br>Ulrich von Gutnburg
+                           <br>Bliger von Samnach
+                           <br>Albrecht von Jansdorf
+                           <br>Dietmar von Astde
+                           <br>Heinrich von Rugche
+                           <br>Heinrich von Morungen
+                           <br>Wachsmuot von Kuntzich
+                           <br>Hartman von Owe
+                           <br>Wilhalm von Heintburch.
+                           <br>von Schopfln das in der reichen aw ligt</p>
+                        
+                        <p>
+                           <br>Nun sind diese Herren lauter Dichter, nemlich, die Ortho-
+                           <br>graphie des Constanzer Ritters etwas umgeändert,:
+                           <br>Ulr. von Guotenburg. V. d. Hagen Grundriß, Altd. Museum. Koch.
+                           <br>469. 481 . . . . I. 1. 233. (Adelung.
+                           <br>Bligge v. Steinach . . . . . . 471. 480 . . . . . . 232
+                           <br>Albrecht v. Johansdorf . . . . . . . . 471. 481 . . . . . . 232
+                           <br>Dietmar v. Ast . . . . . . . . . 468. 481 . . . . . 226
+                           <br>Heinrich v. Rugge . . . . . . . 470. 479. 480. 492 . . . 228
+                           <br>Heinrich v. Morunge . . . . . . 469. 479. 481 . . . . . 228
+                           <br>Wachsmuot v. Künzingen . . . . 470. 481. 492 . . . . 226
+                           <br>Hartman v. Owe . . . . . . . . 118. 281. 313. 471. 481 . . 230
+                           <br>Wilhelm v. Heinzenburg . . . . . 471. 481 . . . . . 228
+                           <br>Den v. Schopfla auf der Reichenau finde ich nicht.
+                           <br>Ist der Schluß erlaubt, daß des Constanzers altes Buch
+                           <br>irgend ein Minnesinger-Codex gewesen?
+                           <br>Auf dem letzten Folium des Wappenbuchs, u. vielleicht nicht mehr
+                           <br>aus obigem alten Buch entnom̄en, sind noch fünf Wappen, mit
+                           <br>folgender Uberschrift:
+                           <br>Der edl moringer, der zw leips begraben ligt.
+                           <br>Der Neithart der paurnveind vō Zeiffslmaur der zw wien
+                           <br>an s. stefflturen begraben ligt.
+                           <br>Her hanns de montevilla von englland der groß landfarer.
+                           <br>Haymo der helt der zw wiltaw begraben ligt
+                           <br>Hanns Vilshofer der den ersten helffant jn teutsche land
+                           <br>pracht hat.
+                           <br>Unter diesen würde freylich, außer dem Neithart, keiner
+                           <br>zu obiger Annahme passen.</p>
+                        
+                        <p>
+                           <br>daß übrigens auch unter den in Grünenbergs Buch
+                           <br>(Turnier-)
+                           <br>aufgeführten Wappen der 12 Gesellschaften der 4 Lande
+                           <br>Schwaben, Franken, Rheinländer &amp; Bayern manche
+                           <br>v. alten Sängern vorkommen, versteht sich.
+                           <br>Herr Emil Braun, der mit Prof. Maß-
+                           <br>mann mich auf ihrem besungenen Sängerschloß
+                           <br>ablöste, bethätigt seine dankbare Erinnerung
+                           <br>an jenen Aufenthalt durch die Abschrift eines
+                           <br>frommen Gedichtes, von welcher er hofft, daß
+                           <br>sie Ihnen nicht unwillkommen seyn werde.
+                           <br>Prof. Maßmann selbst, der, weit gesprächsamer
+                           <br>als ich, nächstens seinerseits u., wie immer, reich-
+                           <br>haltiger schreiben wird, trägt mir die schönsten
+                           <br>Empfehlungen auf. Ich aber bitte, wie früher,
+                           <br>einen stummen Händedruck für das was meine
+                           <br>Feder so wenig als meine Zunge zu sagen geübt
+                           <br>ist, genügsam hinzunehmen u. in wohlwollendem
+                           <br>Andenken zu behalten
+                           <br>Hr H. v. L. wird den Empfang
+                           <br>des Übersendeten an Frau Dr L.
+                           <br>welcher ich mich, falls sie noch in
+                           <br>Ihrer Nähe sich befände, freundlichst
+                           <br>zu empfehlen bitte, wol längst
+                           <br>angezeigt haben.
+                           <br>Ihren
+                           <br>Schmeller
+                           <br>Prof. u. Custos der K.
+                           <br>Biblioth.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           beantwortet d. 3 december 1830.
+                           München 18t. November 1830
+                           Edler Lazbergare
+                           Es hat nichts Geringeres gebraucht als die Reise
+                           der liebenswürdigsten Constanzerin nach München,
+                           um den in der Ferne wie in der Nähe schweigsamen Gast
+                           endlich zur Erfüllung einer Pflicht zu bringen, die ihm
+                           schon lange mahnend vorgeschwebt hatte, nemlich dir,
+                           seinem über jedes Epitheton erhabenen Wirth
+                           für die genußvollen Eppishauser Tage herzinniglich
+                           zu danken.
+                           Auf den trotz seines unfreundlichen Him̄els für
+                           mich so freundlichen September hat sich der october
+                           mit seinem bibliothecarischen Einerley sehr ungewohnt
+                           angelassen. Folianten sind einmal keine Schweizerberge,
+                           und die schönsten altdeutschen Dichtungen in schönster
+                           Pergamentschrift sind doch nur etwas Todtes gegen
+                           Männer und Frauen, die lebend darstellen was
+                           eben an denen der vaterländischen Vorzeit so anziehend
+                           ist.</p>
+                        
+                        <p>
+                           Unter den altdeutschen Hss., die mir gerade zur Catalogirung
+                           unter die Hände kommen, findet sich ein großes gemaltes
+                           Wappenbuch auf Pergament aus den beden letzten Jahrzehnden
+                           des XV Sec., das mich in mehrfacher Rücksicht an den
+                           ritterlichen Eppishuser mahnt. Einmal ist dessen Autor
+                           ein Cunrad Grünenberg Ritter Burger zu Costentz,
+                           von dem ich wol Näheres wissen möchte, als was er
+                           einmal gelegenheitlich, beym Wappen eines Clade von
+                           Wadre, sagt, daß er nemlich selbst gesehen habe, wie
+                           diser "fürnem vnd streng ritter zu paris in der konigk-
+                           lichn̄ Krönung (Carls VIII ao. 1484?) ainliff tag nach einander
+                           mit wem der daz begert hat zuo rosz sich geschlagn hat. vntter
+                           denselbn̄ er auch bey achten jre schwert genōmen vnd ander
+                           dergleichen tatten vil volbracht."
+                           Dan̄ bringt er am Schluß seiner Wappensam̄lung, welche
+                           Heiden &amp; Christen, alte &amp; neue Zeit umfaßt u. aus
+                           allerley alten "pletern, püechern u. gemälden der gotz-
+                           heuser" - (aus Montevilla, Marco Polo udgl.)
+                           "zusamen geraspet" ist, noch 10 Wappen vor, die "gefundenn
+                           wordenn in ainem puoch das zuo schatzenn ist wol IIIIc
+                           jar alt." Es sind die Wappen v.
+                           Ulrich von Gutnburg
+                           Bliger von Samnach
+                           Albrecht von Jansdorf
+                           Dietmar von Astde
+                           Heinrich von Rugche
+                           Heinrich von Morungen
+                           Wachsmuot von Kuntzich
+                           Hartman von Owe
+                           Wilhalm von Heintburch.
+                           von Schopfln das in der reichen aw ligt</p>
+                        
+                        <p>
+                           Nun sind diese Herren lauter Dichter, nemlich, die Ortho-
+                           graphie des Constanzer Ritters etwas umgeändert,:
+                           Ulr. von Guotenburg. V. d. Hagen Grundriß, Altd. Museum. Koch.
+                           469. 481 . . . . I. 1. 233. (Adelung.
+                           Bligge v. Steinach . . . . . . 471. 480 . . . . . . 232
+                           Albrecht v. Johansdorf . . . . . . . . 471. 481 . . . . . . 232
+                           Dietmar v. Ast . . . . . . . . . 468. 481 . . . . . 226
+                           Heinrich v. Rugge . . . . . . . 470. 479. 480. 492 . . . 228
+                           Heinrich v. Morunge . . . . . . 469. 479. 481 . . . . . 228
+                           Wachsmuot v. Künzingen . . . . 470. 481. 492 . . . . 226
+                           Hartman v. Owe . . . . . . . . 118. 281. 313. 471. 481 . . 230
+                           Wilhelm v. Heinzenburg . . . . . 471. 481 . . . . . 228
+                           Den v. Schopfla auf der Reichenau finde ich nicht.
+                           Ist der Schluß erlaubt, daß des Constanzers altes Buch
+                           irgend ein Minnesinger-Codex gewesen?
+                           Auf dem letzten Folium des Wappenbuchs, u. vielleicht nicht mehr
+                           aus obigem alten Buch entnom̄en, sind noch fünf Wappen, mit
+                           folgender Uberschrift:
+                           Der edl moringer, der zw leips begraben ligt.
+                           Der Neithart der paurnveind vō Zeiffslmaur der zw wien
+                           an s. stefflturen begraben ligt.
+                           Her hanns de montevilla von englland der groß landfarer.
+                           Haymo der helt der zw wiltaw begraben ligt
+                           Hanns Vilshofer der den ersten helffant jn teutsche land
+                           pracht hat.
+                           Unter diesen würde freylich, außer dem Neithart, keiner
+                           zu obiger Annahme passen.</p>
+                        
+                        <p>
+                           daß übrigens auch unter den in Grünenbergs Buch
+                           (Turnier-)
+                           aufgeführten Wappen der 12 Gesellschaften der 4 Lande
+                           Schwaben, Franken, Rheinländer &amp; Bayern manche
+                           v. alten Sängern vorkommen, versteht sich.
+                           Herr Emil Braun, der mit Prof. Maß-
+                           mann mich auf ihrem besungenen Sängerschloß
+                           ablöste, bethätigt seine dankbare Erinnerung
+                           an jenen Aufenthalt durch die Abschrift eines
+                           frommen Gedichtes, von welcher er hofft, daß
+                           sie Ihnen nicht unwillkommen seyn werde.
+                           Prof. Maßmann selbst, der, weit gesprächsamer
+                           als ich, nächstens seinerseits u., wie immer, reich-
+                           haltiger schreiben wird, trägt mir die schönsten
+                           Empfehlungen auf. Ich aber bitte, wie früher,
+                           einen stummen Händedruck für das was meine
+                           Feder so wenig als meine Zunge zu sagen geübt
+                           ist, genügsam hinzunehmen u. in wohlwollendem
+                           Andenken zu behalten
+                           Hr H. v. L. wird den Empfang
+                           des Übersendeten an Frau Dr L.
+                           welcher ich mich, falls sie noch in
+                           Ihrer Nähe sich befände, freundlichst
+                           zu empfehlen bitte, wol längst
+                           angezeigt haben.
+                           Ihren
+                           Schmeller
+                           Prof. u. Custos der K.
+                           Biblioth.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.139722,11.574444], label: "München", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,319 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (23.11.1836).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2555</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 163</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten am 25 Novbrs 1836.
+                           <br>Trogen den 23. November 1836
+                           <br>Verehrtester Freund!
+                           <br>Endlich erhalte ich wieder einen Brief mit der zierlichen Handschrift, die
+                           <br>er nie verändert, wenn er auch noch so viel schreibt. Seltene Eigenschaft
+                           <br>eines Gelehrten!
+                           <br>Da ich von Herrn Professor Jacob Grimm schon seine Grammatick, seine
+                           <br>Rechts Alterthümer und seine deutsche Mythologie besitze, so muß ich
+                           <br>Ihnen den Reinecke Fuchs nennen, als dasjenige seiner mir bekannten
+                           <br>Werke, die ich noch nicht besitze. Wenn Sie ihm schreiben, so grüssen
+                           <br>Sie ihn mir recht herzlich und sagen Sie ihm, ich werde nächstens an Huber
+                           <br>etc in St. Gallen den neuen Band Urkunden übergeben, daß sie ihn
+                           <br>Ihm durch Buchhändler Gelegenheit schicken. Indessen erhalten
+                           <br>Sie ihn für sich mit diesem Brief. Es werden noch zwei solcher
+                           <br>Bände und ein Theil Geschichte in zwei Abtheilungen nachfolgen,
+                           <br>womit dann dieses Werk beendiget ist. Ob ich dann die
+                           <br>Geschichte der äusseren Roden bis 1798 noch werde schreiben können,
+                           <br>wird nicht nur von meinem Leben, sondern auch von meinen Kräften
+                           <br>abhangen, die seit Baden sehr gelitten hatten, nun aber sich
+                           <br>allmälig wieder herstellen.
+                           <br>Kaum waren Sie von Baden verreißt, mit Ihrer liebenswürdigen
+                           <br>Gattin, so überfielen mich Ohnmachten, Erbrechen, Schwindel
+                           <br>und zu Hause dann eine Entzündung des kleinen Gehirns, die mich
+                           <br>zwang einen Monat lang ganz müssig zu bleiben und mich
+                           <br>solchergestalt schwächte, daß zwei Personen mich führen musten.
+                           <br>Jetzt kann ich G. D. des Morgens wieder arbeiten, aber
+                           <br>Nachmittags muß ich gewaltsam den Müssiggang erlernen.
+                           <br>Mich freut es herzlich von Ihnen so viel erfreuliches zu
+                           <br>vernehmen, besonders aber soll es mir angenehm sein, Sie und
+                           <br>Ihre Gattin, welcher ich bitte mich bestens zu empfehlen, bei mir
+                           <br>künftiges Frühjahr zu sehen. Richten Sie sich aber ein, einige
+                           <br>Zeit bei uns zu bleiben, damit wir Ihrer Gattin die schönen
+                           <br>Ansichten und das Appenzellerland zeigen können; denn
+                           <br>Verlassen Sie einmal Ihre Waldklause, so werden Sie wohl
+                           <br>nach Westphalen ziehen und dann sind wir für Zeit unsers
+                           <br>Lebens getrennt, darum geitze ich noch Sie länger zu besitzen
+                           <br>und von Ihrer Munterkeit belebt zu werden.
+                           <br>Der Graf Waldk. ist so sehr herum irrender Ritter, daß
+                           <br>mich nicht wundert, wenn Sie noch keine Antwort von ihm
+                           <br>haben. Ich erwarte nach dem neuen Jahr Lebenszeichen
+                           <br>von ihm. Dann werde ich doch von Ihnen ihm sprechen.
+                           <br>Wie doch der revolutionäre Geist sich auf Alles ausdehnt!
+                           <br>Das dachte ich mir, als ich letzthin die Rechnung über ein paar Hosen
+                           <br>erhielt, von – einem Kleidermacher, pourquoi pas Professeur
+                           <br>tailleur, aber das hätte ich mir doch nicht geträumt, daß ein
+                           <br>Franzose in Afrika sich mit altdeutscher Poesie beschäftige und</p>
+                        
+                        <p>
+                           <br>sie ins Französische übersetze. Der Mann muß ein muthvoller
+                           <br>Soldat sein, denn schon dazu, altdeutsche Poesie ins Französische
+                           <br>zu übersetzen, braucht es viel Muth. Die Minne wird nun
+                           <br>Amour, Tendresse und was Alles so schöne Worte sich im Dictionaire
+                           <br>de l'Académie vorfinden, heissen. Da Ihr junger Verehrer
+                           <br>ein Militär ist, so sollte ich glauben, der Brief käme ihm am
+                           <br>wohlfeilsten durch die französische Gesandtschaft zu. Hätten Sie
+                           <br>hiezu keine Gelegenheit, so anbiete ich mich den Kanzler Am Rhyn
+                           <br>zu ersuchen, daß er Ihren Brief der franz. Kanzlei übergebe,
+                           <br>da wir nun wieder im Frieden leben mit der grossen
+                           <br>Nation.
+                           <br>Der hiesige Herr Rathsherr Peyer ist kein sehr
+                           <br>bemittelter aber haushälterischer Mann, der sich und
+                           <br>seine Familie ehrenhaft durchbringt und das einzige was
+                           <br>man ihm vorwerfen könnte, wäre etwas knickerich zu
+                           <br>sein, sonst ist seine Aufführung in allen Theilen untadel=
+                           <br>haft. Er hat nicht nur einen reichen Bruder, sonder auch
+                           <br>noch andere reiche Verwandte, von denen ich vernahm,
+                           <br>daß sie ihm ihre Unterstützung zugesagt haben, sodaß
+                           <br>ich keinen Augenblick zweifle, die Zahlung die im
+                           <br>ersten Jahr entrichtet werden soll, werde sehr richtig
+                           <br>bezalt werden. Für die folgenden Zahlungen, werden
+                           <br>Sie wohl sich die Güter verschreiben lassen, wo Sie dann
+                           <br>keine andere Gefahr laufen, als diese um ¼ wohlfeiler
+                           <br>wieder an sich ziehen zu müssen, was aber wohl nicht
+                           <br>der Fall sein wird. So viel unter uns und ohne meine
+                           <br>Verbindlichkeit.
+                           <br>Ich habe vor wenigen Tagen die Zeit des ewigen
+                           <br>Friedens mit Franz I. bearbeitet und sage, daß ich
+                           <br>jene Epoche als den Wendepunkt betrachte, zwischen
+                           <br>der alten und der neuern Zeit. Von da an wuchsen
+                           <br>Uneinigkeit, Schwäche, Egoismus immer zu bis 1798.
+                           <br>In diesem Jahr begann eine neue Epoche. Möge der einstige
+                           <br>Geschichtschreiber sie nicht, die des Untergangs nennen
+                           <br>müssen! Es fehlt jetzt in der Schweitz, was in Republiken so
+                           <br>sehr Noth thut, daß irgend eine Idee so allgemein seie, daß wenn
+                           <br>diese angeregt wird, sie wie einen electrischen Schlag alle
+                           <br>Gemüther enthusiasmire.</p>
+                        
+                        <p>
+                           <br>Alle die Meinigen verbinden sich mit mir, Ihnen recht viel
+                           <br>freundschaftliches zu sagen. Aufs Wiedersehen im Frühjahr
+                           <br>Ihr alter, Hirnkranker
+                           <br>Freund
+                           <br>Joh. Csp. Zellweger</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten am 25 Novbrs 1836.
+                           Trogen den 23. November 1836
+                           Verehrtester Freund!
+                           Endlich erhalte ich wieder einen Brief mit der zierlichen Handschrift, die
+                           er nie verändert, wenn er auch noch so viel schreibt. Seltene Eigenschaft
+                           eines Gelehrten!
+                           Da ich von Herrn Professor Jacob Grimm schon seine Grammatick, seine
+                           Rechts Alterthümer und seine deutsche Mythologie besitze, so muß ich
+                           Ihnen den Reinecke Fuchs nennen, als dasjenige seiner mir bekannten
+                           Werke, die ich noch nicht besitze. Wenn Sie ihm schreiben, so grüssen
+                           Sie ihn mir recht herzlich und sagen Sie ihm, ich werde nächstens an Huber
+                           etc in St. Gallen den neuen Band Urkunden übergeben, daß sie ihn
+                           Ihm durch Buchhändler Gelegenheit schicken. Indessen erhalten
+                           Sie ihn für sich mit diesem Brief. Es werden noch zwei solcher
+                           Bände und ein Theil Geschichte in zwei Abtheilungen nachfolgen,
+                           womit dann dieses Werk beendiget ist. Ob ich dann die
+                           Geschichte der äusseren Roden bis 1798 noch werde schreiben können,
+                           wird nicht nur von meinem Leben, sondern auch von meinen Kräften
+                           abhangen, die seit Baden sehr gelitten hatten, nun aber sich
+                           allmälig wieder herstellen.
+                           Kaum waren Sie von Baden verreißt, mit Ihrer liebenswürdigen
+                           Gattin, so überfielen mich Ohnmachten, Erbrechen, Schwindel
+                           und zu Hause dann eine Entzündung des kleinen Gehirns, die mich
+                           zwang einen Monat lang ganz müssig zu bleiben und mich
+                           solchergestalt schwächte, daß zwei Personen mich führen musten.
+                           Jetzt kann ich G. D. des Morgens wieder arbeiten, aber
+                           Nachmittags muß ich gewaltsam den Müssiggang erlernen.
+                           Mich freut es herzlich von Ihnen so viel erfreuliches zu
+                           vernehmen, besonders aber soll es mir angenehm sein, Sie und
+                           Ihre Gattin, welcher ich bitte mich bestens zu empfehlen, bei mir
+                           künftiges Frühjahr zu sehen. Richten Sie sich aber ein, einige
+                           Zeit bei uns zu bleiben, damit wir Ihrer Gattin die schönen
+                           Ansichten und das Appenzellerland zeigen können; denn
+                           Verlassen Sie einmal Ihre Waldklause, so werden Sie wohl
+                           nach Westphalen ziehen und dann sind wir für Zeit unsers
+                           Lebens getrennt, darum geitze ich noch Sie länger zu besitzen
+                           und von Ihrer Munterkeit belebt zu werden.
+                           Der Graf Waldk. ist so sehr herum irrender Ritter, daß
+                           mich nicht wundert, wenn Sie noch keine Antwort von ihm
+                           haben. Ich erwarte nach dem neuen Jahr Lebenszeichen
+                           von ihm. Dann werde ich doch von Ihnen ihm sprechen.
+                           Wie doch der revolutionäre Geist sich auf Alles ausdehnt!
+                           Das dachte ich mir, als ich letzthin die Rechnung über ein paar Hosen
+                           erhielt, von – einem Kleidermacher, pourquoi pas Professeur
+                           tailleur, aber das hätte ich mir doch nicht geträumt, daß ein
+                           Franzose in Afrika sich mit altdeutscher Poesie beschäftige und</p>
+                        
+                        <p>
+                           sie ins Französische übersetze. Der Mann muß ein muthvoller
+                           Soldat sein, denn schon dazu, altdeutsche Poesie ins Französische
+                           zu übersetzen, braucht es viel Muth. Die Minne wird nun
+                           Amour, Tendresse und was Alles so schöne Worte sich im Dictionaire
+                           de l'Académie vorfinden, heissen. Da Ihr junger Verehrer
+                           ein Militär ist, so sollte ich glauben, der Brief käme ihm am
+                           wohlfeilsten durch die französische Gesandtschaft zu. Hätten Sie
+                           hiezu keine Gelegenheit, so anbiete ich mich den Kanzler Am Rhyn
+                           zu ersuchen, daß er Ihren Brief der franz. Kanzlei übergebe,
+                           da wir nun wieder im Frieden leben mit der grossen
+                           Nation.
+                           Der hiesige Herr Rathsherr Peyer ist kein sehr
+                           bemittelter aber haushälterischer Mann, der sich und
+                           seine Familie ehrenhaft durchbringt und das einzige was
+                           man ihm vorwerfen könnte, wäre etwas knickerich zu
+                           sein, sonst ist seine Aufführung in allen Theilen untadel=
+                           haft. Er hat nicht nur einen reichen Bruder, sonder auch
+                           noch andere reiche Verwandte, von denen ich vernahm,
+                           daß sie ihm ihre Unterstützung zugesagt haben, sodaß
+                           ich keinen Augenblick zweifle, die Zahlung die im
+                           ersten Jahr entrichtet werden soll, werde sehr richtig
+                           bezalt werden. Für die folgenden Zahlungen, werden
+                           Sie wohl sich die Güter verschreiben lassen, wo Sie dann
+                           keine andere Gefahr laufen, als diese um ¼ wohlfeiler
+                           wieder an sich ziehen zu müssen, was aber wohl nicht
+                           der Fall sein wird. So viel unter uns und ohne meine
+                           Verbindlichkeit.
+                           Ich habe vor wenigen Tagen die Zeit des ewigen
+                           Friedens mit Franz I. bearbeitet und sage, daß ich
+                           jene Epoche als den Wendepunkt betrachte, zwischen
+                           der alten und der neuern Zeit. Von da an wuchsen
+                           Uneinigkeit, Schwäche, Egoismus immer zu bis 1798.
+                           In diesem Jahr begann eine neue Epoche. Möge der einstige
+                           Geschichtschreiber sie nicht, die des Untergangs nennen
+                           müssen! Es fehlt jetzt in der Schweitz, was in Republiken so
+                           sehr Noth thut, daß irgend eine Idee so allgemein seie, daß wenn
+                           diese angeregt wird, sie wie einen electrischen Schlag alle
+                           Gemüther enthusiasmire.</p>
+                        
+                        <p>
+                           Alle die Meinigen verbinden sich mit mir, Ihnen recht viel
+                           freundschaftliches zu sagen. Aufs Wiedersehen im Frühjahr
+                           Ihr alter, Hirnkranker
+                           Freund
+                           Joh. Csp. Zellweger</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

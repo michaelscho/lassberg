@@ -1,0 +1,334 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Niklaus Friedrich von Mülinen an Joseph von Laßberg (03.05.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.6</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2307</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Bern d. 3t. May 1830.
+                           <br>(erhalten dch 7. May abends.)
+                           <br>Hochwolgeborner Freyherr
+                           <br>Verehrtester Freund
+                           <br>Ich kome von einer kleinen Reise zurük, die ich von Nidau aus,
+                           <br>mit meinem Sohn und seiner Familie nach Basel zum Besuch einiger
+                           <br>dortigen Freunde gemacht habe, und habe bey meiner Rukkehr
+                           <br>mein hochverehrter Freund, Ihren schäzbaren Brief und das Kistchen
+                           <br>mit den schönen Glasgemählden hier gefunden. So war es lieber
+                           <br>Laßberg, mit meinem Anliegen wegen den leztern nicht gemeint,
+                           <br>sie von Ihnen Geschenksweise zu verlangen, und ich muß Sie -
+                           <br>dringend bitten mir zu sagen, was von ähnlichem Werthe -
+                           <br>Ihnen an Büchern oder Glas, und andern Gemählden angenehm
+                           <br>sein könte. Ihre beiden Glasscheiben sind sehr wohl erhalten
+                           <br>und freuen mich sehr wohl. Ich danke Ihnen herzlich für -
+                           <br>dieselben, und nehme mit denselben, wie mit meinen -
+                           <br>meisten andern die operation vor, sie hinten und vornen -
+                           <br>mit schönem weißem Glas bedeken, und dan in Holz einfassen
+                           <br>zu lassen, auf diese Weise sind sie von verderblichen -
+                           <br>Zufällen am besten geborgen.
+                           <br>Was Sie mir lieber Baron von den Ihnen lezthin zugekommenen
+                           <br>literarischen Schäzen melden, freut mich sehr für Sie. Von -
+                           <br>dem Schwabenspiegel liegt ein sehr schönes altes Exemplar -
+                           <br>zu Freyburg in Üchtland, im dortigen Staatsarchiv, das -
+                           <br>wie ich glaube niemals von irgend einem Gelehrten
+                           <br>eingesehen worden ist, und das ich zufällig dort erblikt habe.</p>
+                        
+                        <p>
+                           <br>Von dem St Galler Codex Traditionum, habe ich auch das Glük
+                           <br>gehabt ein Exemplar für unsre Burgerbibliothek zu erhalt.
+                           <br>Ein andrer Cod. dipl. von alten St Gallischen Urkund., den der
+                           <br>Rheinauer Prior Hauntinger abgeschrieben und unsrer geschicht-
+                           <br>forschenden Gesellschaft geschenkt hat, solte mit dem gedrukt
+                           <br>entgegengchalten werden, mit welchem, so viel ich mich zu
+                           <br>erinnern glaube, er nicht ganz gleichlautend ist. Solten
+                           <br>Sie ihn mit dem Ihrigen zu vergleichen wünschen, so könte
+                           <br>ich Ihnen denselben übersenden.
+                           <br>Das Solothurner Wochenblatt enthält besonders in den leztern
+                           <br>Bänden einen reichen Schaz von Urkunden, In den ältern
+                           <br>Jahrgängen befinden sich nur eigentliche Solodorensia
+                           <br>und zwar mehrentheils nur in Auszügen. Dr. Scherer
+                           <br>der Urkundio des Rathsherrn Lüthi, gibt sich viele Mühe
+                           <br>allenthalben ungedrukte Akten aufzustöbern, er hat
+                           <br>aber selbst wenig geschichtliche Kentniße, und alle oft sehr
+                           <br>absprechende Noten sind von Lüthi. Ich habe erstern
+                           <br>vorgestern in Solothurn gesprochen, und er hat mich auch
+                           <br>zu einigen Mittheilungen angesprochen, ist auch gesinnet
+                           <br>deßhalb nach Thurn zu komen.
+                           <br>Auch mir ist bei durchlesung von Münchs Gesch. v Fürstenberg
+                           <br>die Flüchtigkeit aufgefallen mit welcher dieses Werk
+                           <br>geschrieben ist. Obschon mit der Schwäbischen Geschichte nicht
+                           <br>so bekant wie Sie, so sind mir doch mehrere Irrthümer
+                           <br>aufgefallen, und da der Verfasser mich ersucht hat ihm
+                           <br>meine Bemerkungen mitzutheilen, so werde ich sie zusamenschreib
+                           <br>und ihm sie mittheilen wen er diesen Somer wie er es
+                           <br>vorhabens ist, nach der Schweiz komt. Münch schreibt fürs Geld
+                           <br>wie Pfr. Lutz v Läuffelfingen, und ist daher eben so flüchtig und
+                           <br>unzuverläßig.
+                           <br>Ich bin nicht ganz Ihrer Meynung rüksichtlich der Herrn von Klingen.
+                           <br>Altenklingen war ihre Stamburg und sie schrieben sich bis zum 14
+                           <br>Jahrhundert nur von Klingen. Ich glaube daß sie Hohenklingen
+                           <br>im Anfange des 13t Jahrhunderts gebaut haben und die ältere Linie
+                           <br>sich daselbst ansiedelte. Es lebten 1250 drey Brüder. Ulrich H. zu
+                           <br>Stein 2. Walter H zu Klingnau und 3. Ulrich d. jüngere H. zu Twiel.
+                           <br>2. Walter hatte gleichfalls 3. Söhne 1. der berühmte Walter Stifter v
+                           <br>Klingenthal der nur Töchter hinterlies. 2. Ulrich H. zu Neuenburg
+                           <br>den ich für den Stifter der Hohenklingen halte, und 3. Ulrich Walter
+                           <br>den höchstvermutlichen Stam̄vater der v. Alten Klingen. Die
+                           <br>Hohenklingen sind wie es scheint mit Ulrich dem Landrichter
+                           <br>im Thurgau der seinen Sohn und Enkel überlebte, ums
+                           <br>Jahr 1434. ausgestorben, die Alten Klingen mit
+                           <br>Walter Oestreichischem Landvogt etwa 30. Jahre früher.
+                           <br>Ich will verehrtester Freund die Hofnung nicht aufgeben Sie diesen
+                           <br>Somer in unsern Gegenden zu sehn. Cotta scheint mir mit unsrer
+                           <br>Constantia Sacra nicht eilen zu wollen, und so wird Ihnen wohl
+                           <br>einige Zeit bleiben um eine Reise in unsre Gegenden zu
+                           <br>unternehmen. Gehen Sie nach Schinznacht oder Baden so ist vor oder nach
+                           <br>der Kur, die Hälfte des Weges gemacht. Sehr viele Freude würde
+                           <br>Ihre Herreise Ihren hiesigen Freunden verursachen. Der hiesige Aufent
+                           <br>halt meines Schwiegersohns H Rthr. von Wyß der sich in Eidgenößisch
+                           <br>Geschäften seit mehreren Wochen hie befindet hat meine Abreise
+                           <br>nach der Karthause bisher verhindert, doch hoffe ich in 8. Tagen von hie
+                           <br>abreisen zu könen.
+                           <br>Auf meiner Reise durch das Bistum Basel habe ich
+                           <br>einige der bekanten Bellelay Käse aufgefischt. Ich gebe H. von Wyß
+                           <br>wen er nach Zürich abreist einen derselben mit, um Ihnen denselben
+                           <br>von dorther zuzusenden. Sie wißen daß man ihn wie die größern Käse behandelt
+                           <br>die obere Kruste wegschneidet, und dan das inre nach und nach mit einem scharfen
+                           <br>Löffel aushöhlt. um den Käs aufzubewahren, schlächt man ihn in ein feuchtes Tuch
+                           <br>u. legt ihn in eine irdene Schüßel. Sind Sie kein Liebhaber von solchem Käse, so biete
+                           <br>ich Ihnen für auf Ihr Landgut etwas von meinem selbstgezogenen Waadt-
+                           <br>länder an. Leben Sie recht wohl theurster Freund, emphelen Sie mich Ihrer verehrten
+                           <br>Gattin und Fäulein Tochter u. erfreuen Sie bald wieder mit einigen Zeilen Ihren ergebensten
+                           <br>H. v. Mülinen</p>
+                        
+                        <p>
+                           <br>dem Hochwohlgebornen Herrn
+                           <br>Herrn Freyherrn von Laßberg
+                           <br>in
+                           <br>Eppishausen
+                           <br>Cant. Thurgau</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Bern d. 3t. May 1830.
+                           (erhalten dch 7. May abends.)
+                           Hochwolgeborner Freyherr
+                           Verehrtester Freund
+                           Ich kome von einer kleinen Reise zurük, die ich von Nidau aus,
+                           mit meinem Sohn und seiner Familie nach Basel zum Besuch einiger
+                           dortigen Freunde gemacht habe, und habe bey meiner Rukkehr
+                           mein hochverehrter Freund, Ihren schäzbaren Brief und das Kistchen
+                           mit den schönen Glasgemählden hier gefunden. So war es lieber
+                           Laßberg, mit meinem Anliegen wegen den leztern nicht gemeint,
+                           sie von Ihnen Geschenksweise zu verlangen, und ich muß Sie -
+                           dringend bitten mir zu sagen, was von ähnlichem Werthe -
+                           Ihnen an Büchern oder Glas, und andern Gemählden angenehm
+                           sein könte. Ihre beiden Glasscheiben sind sehr wohl erhalten
+                           und freuen mich sehr wohl. Ich danke Ihnen herzlich für -
+                           dieselben, und nehme mit denselben, wie mit meinen -
+                           meisten andern die operation vor, sie hinten und vornen -
+                           mit schönem weißem Glas bedeken, und dan in Holz einfassen
+                           zu lassen, auf diese Weise sind sie von verderblichen -
+                           Zufällen am besten geborgen.
+                           Was Sie mir lieber Baron von den Ihnen lezthin zugekommenen
+                           literarischen Schäzen melden, freut mich sehr für Sie. Von -
+                           dem Schwabenspiegel liegt ein sehr schönes altes Exemplar -
+                           zu Freyburg in Üchtland, im dortigen Staatsarchiv, das -
+                           wie ich glaube niemals von irgend einem Gelehrten
+                           eingesehen worden ist, und das ich zufällig dort erblikt habe.</p>
+                        
+                        <p>
+                           Von dem St Galler Codex Traditionum, habe ich auch das Glük
+                           gehabt ein Exemplar für unsre Burgerbibliothek zu erhalt.
+                           Ein andrer Cod. dipl. von alten St Gallischen Urkund., den der
+                           Rheinauer Prior Hauntinger abgeschrieben und unsrer geschicht-
+                           forschenden Gesellschaft geschenkt hat, solte mit dem gedrukt
+                           entgegengchalten werden, mit welchem, so viel ich mich zu
+                           erinnern glaube, er nicht ganz gleichlautend ist. Solten
+                           Sie ihn mit dem Ihrigen zu vergleichen wünschen, so könte
+                           ich Ihnen denselben übersenden.
+                           Das Solothurner Wochenblatt enthält besonders in den leztern
+                           Bänden einen reichen Schaz von Urkunden, In den ältern
+                           Jahrgängen befinden sich nur eigentliche Solodorensia
+                           und zwar mehrentheils nur in Auszügen. Dr. Scherer
+                           der Urkundio des Rathsherrn Lüthi, gibt sich viele Mühe
+                           allenthalben ungedrukte Akten aufzustöbern, er hat
+                           aber selbst wenig geschichtliche Kentniße, und alle oft sehr
+                           absprechende Noten sind von Lüthi. Ich habe erstern
+                           vorgestern in Solothurn gesprochen, und er hat mich auch
+                           zu einigen Mittheilungen angesprochen, ist auch gesinnet
+                           deßhalb nach Thurn zu komen.
+                           Auch mir ist bei durchlesung von Münchs Gesch. v Fürstenberg
+                           die Flüchtigkeit aufgefallen mit welcher dieses Werk
+                           geschrieben ist. Obschon mit der Schwäbischen Geschichte nicht
+                           so bekant wie Sie, so sind mir doch mehrere Irrthümer
+                           aufgefallen, und da der Verfasser mich ersucht hat ihm
+                           meine Bemerkungen mitzutheilen, so werde ich sie zusamenschreib
+                           und ihm sie mittheilen wen er diesen Somer wie er es
+                           vorhabens ist, nach der Schweiz komt. Münch schreibt fürs Geld
+                           wie Pfr. Lutz v Läuffelfingen, und ist daher eben so flüchtig und
+                           unzuverläßig.
+                           Ich bin nicht ganz Ihrer Meynung rüksichtlich der Herrn von Klingen.
+                           Altenklingen war ihre Stamburg und sie schrieben sich bis zum 14
+                           Jahrhundert nur von Klingen. Ich glaube daß sie Hohenklingen
+                           im Anfange des 13t Jahrhunderts gebaut haben und die ältere Linie
+                           sich daselbst ansiedelte. Es lebten 1250 drey Brüder. Ulrich H. zu
+                           Stein 2. Walter H zu Klingnau und 3. Ulrich d. jüngere H. zu Twiel.
+                           2. Walter hatte gleichfalls 3. Söhne 1. der berühmte Walter Stifter v
+                           Klingenthal der nur Töchter hinterlies. 2. Ulrich H. zu Neuenburg
+                           den ich für den Stifter der Hohenklingen halte, und 3. Ulrich Walter
+                           den höchstvermutlichen Stam̄vater der v. Alten Klingen. Die
+                           Hohenklingen sind wie es scheint mit Ulrich dem Landrichter
+                           im Thurgau der seinen Sohn und Enkel überlebte, ums
+                           Jahr 1434. ausgestorben, die Alten Klingen mit
+                           Walter Oestreichischem Landvogt etwa 30. Jahre früher.
+                           Ich will verehrtester Freund die Hofnung nicht aufgeben Sie diesen
+                           Somer in unsern Gegenden zu sehn. Cotta scheint mir mit unsrer
+                           Constantia Sacra nicht eilen zu wollen, und so wird Ihnen wohl
+                           einige Zeit bleiben um eine Reise in unsre Gegenden zu
+                           unternehmen. Gehen Sie nach Schinznacht oder Baden so ist vor oder nach
+                           der Kur, die Hälfte des Weges gemacht. Sehr viele Freude würde
+                           Ihre Herreise Ihren hiesigen Freunden verursachen. Der hiesige Aufent
+                           halt meines Schwiegersohns H Rthr. von Wyß der sich in Eidgenößisch
+                           Geschäften seit mehreren Wochen hie befindet hat meine Abreise
+                           nach der Karthause bisher verhindert, doch hoffe ich in 8. Tagen von hie
+                           abreisen zu könen.
+                           Auf meiner Reise durch das Bistum Basel habe ich
+                           einige der bekanten Bellelay Käse aufgefischt. Ich gebe H. von Wyß
+                           wen er nach Zürich abreist einen derselben mit, um Ihnen denselben
+                           von dorther zuzusenden. Sie wißen daß man ihn wie die größern Käse behandelt
+                           die obere Kruste wegschneidet, und dan das inre nach und nach mit einem scharfen
+                           Löffel aushöhlt. um den Käs aufzubewahren, schlächt man ihn in ein feuchtes Tuch
+                           u. legt ihn in eine irdene Schüßel. Sind Sie kein Liebhaber von solchem Käse, so biete
+                           ich Ihnen für auf Ihr Landgut etwas von meinem selbstgezogenen Waadt-
+                           länder an. Leben Sie recht wohl theurster Freund, emphelen Sie mich Ihrer verehrten
+                           Gattin und Fäulein Tochter u. erfreuen Sie bald wieder mit einigen Zeilen Ihren ergebensten
+                           H. v. Mülinen</p>
+                        
+                        <p>
+                           dem Hochwohlgebornen Herrn
+                           Herrn Freyherrn von Laßberg
+                           in
+                           Eppishausen
+                           Cant. Thurgau</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

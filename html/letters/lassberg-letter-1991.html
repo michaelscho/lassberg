@@ -1,0 +1,277 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Friedrich Heinrich Bothe an Joseph von Laßberg (11.03.1838).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1587</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2606</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1587/">https://dl.ub.uni-freiburg.de/diglit/autogr1587/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochwohlgeborner Herr,
+                           <br>Hochzuverehrender Herr Baron pp.,
+                           <br>Mit verbindlichstem Dank sende
+                           <br>ich den Festkalender zurück, der
+                           <br>soviel Schönes enthält. †)
+                           <br>Nehmen Sie den schwachen
+                           <br>Ausdruck meiner Empfindungen
+                           <br>für Eppishausen gütig auf!
+                           <br>desgleichen „Mitternacht“ aus
+                           <br>dem Herzen einer jungen Dichte-
+                           <br>rin, Sophie Opiz, die zu Leipzig
+                           <br>†) Meine Frauenzimmer, die sich Ihrem
+                           <br>verehrten Hause gehorsamst empfeh-
+                           <br>len, singen schon einige Lieder da-
+                           <br>raus. Bei Gelegenheit auch die übri-
+                           <br>gen Hefte durch Ihre Güte zu erhalten,
+                           <br>würde uns sehr angenehm sein.</p>
+                        
+                        <p>
+                           <br>bei ihrem Oheim, dem Historien-
+                           <br>maler G. Opiz, lebt! Dieses
+                           <br>Gedicht gefiel neulich, als ich
+                           <br>es einer kleinen Gesellschaft
+                           <br>beim Freih. von Wessenberg
+                           <br>vorlas, und derselbe meinte,
+                           <br>es möchte Viele ansprechen; da-
+                           <br>her ich es vor Kurzem an
+                           <br>Dr. Hauff fürs Morgenblatt
+                           <br>schickte, mit der Bitte, das
+                           <br>Honorar der Verfasserin zu
+                           <br>übermachen. Nach dem Durchlesen
+                           <br>bitte ich mir gelegentlich diese
+                           <br>Originalabschrift wieder aus, da
+                           <br>ich interessante Facsimile's samle,
+                           <br>dergl. ich z. B. von Schiller, Klop-
+                           <br>stock, Hölty, F. L. von Stolberg
+                           <br>und andern Berühmten, aufbewahre.</p>
+                        
+                        <p>
+                           <br>J. Grimms Buch behalte
+                           <br>ich mit Ihrer Erlaubniß
+                           <br>noch einige Zeit, da es
+                           <br>Studium erfodert.
+                           <br>Haben Sie die Güte,
+                           <br>mich Ihrer verehrungswürdigen
+                           <br>Familie gehorsamst zu em-
+                           <br>pfehlen, und genehmigen Sie
+                           <br>die Versicherung der gefühltesten
+                           <br>Hochachtung
+                           <br>Konstanz, d 11.
+                           <br>März 1838.
+                           <br>Ihres L.
+                           <br>P. S.
+                           <br>Noch lege ich die bewußte
+                           <br>Schaumünze bei, um Ihr Ur-
+                           <br>theil darüber zu gewinnen.
+                           <br>Kaiser</p>
+                        
+                        <p>
+                           <br>NB. Kaiſer Friedrichs Jagdbuch
+                           <br>ward sogleich bestellt, und
+                           <br>darf in kurzer Zeit —
+                           <br>freilich wohl von Leipzig
+                           <br>— erwartet werden.
+                           <br>Endlich (pour comble
+                           <br>de post-scriptums) bemerke
+                           <br>Schneeglöckchen,
+                           <br>ich das beigelegte Weberlied,
+                           <br>und das, Ihnen nacherzählte, Bonum vinus,
+                           <br>Nochmals bestens
+                           <br>empfohlen!
+                           <br>1929 C 719</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochwohlgeborner Herr,
+                           Hochzuverehrender Herr Baron pp.,
+                           Mit verbindlichstem Dank sende
+                           ich den Festkalender zurück, der
+                           soviel Schönes enthält. †)
+                           Nehmen Sie den schwachen
+                           Ausdruck meiner Empfindungen
+                           für Eppishausen gütig auf!
+                           desgleichen „Mitternacht“ aus
+                           dem Herzen einer jungen Dichte-
+                           rin, Sophie Opiz, die zu Leipzig
+                           †) Meine Frauenzimmer, die sich Ihrem
+                           verehrten Hause gehorsamst empfeh-
+                           len, singen schon einige Lieder da-
+                           raus. Bei Gelegenheit auch die übri-
+                           gen Hefte durch Ihre Güte zu erhalten,
+                           würde uns sehr angenehm sein.</p>
+                        
+                        <p>
+                           bei ihrem Oheim, dem Historien-
+                           maler G. Opiz, lebt! Dieses
+                           Gedicht gefiel neulich, als ich
+                           es einer kleinen Gesellschaft
+                           beim Freih. von Wessenberg
+                           vorlas, und derselbe meinte,
+                           es möchte Viele ansprechen; da-
+                           her ich es vor Kurzem an
+                           Dr. Hauff fürs Morgenblatt
+                           schickte, mit der Bitte, das
+                           Honorar der Verfasserin zu
+                           übermachen. Nach dem Durchlesen
+                           bitte ich mir gelegentlich diese
+                           Originalabschrift wieder aus, da
+                           ich interessante Facsimile's samle,
+                           dergl. ich z. B. von Schiller, Klop-
+                           stock, Hölty, F. L. von Stolberg
+                           und andern Berühmten, aufbewahre.</p>
+                        
+                        <p>
+                           J. Grimms Buch behalte
+                           ich mit Ihrer Erlaubniß
+                           noch einige Zeit, da es
+                           Studium erfodert.
+                           Haben Sie die Güte,
+                           mich Ihrer verehrungswürdigen
+                           Familie gehorsamst zu em-
+                           pfehlen, und genehmigen Sie
+                           die Versicherung der gefühltesten
+                           Hochachtung
+                           Konstanz, d 11.
+                           März 1838.
+                           Ihres L.
+                           P. S.
+                           Noch lege ich die bewußte
+                           Schaumünze bei, um Ihr Ur-
+                           theil darüber zu gewinnen.
+                           Kaiser</p>
+                        
+                        <p>
+                           NB. Kaiſer Friedrichs Jagdbuch
+                           ward sogleich bestellt, und
+                           darf in kurzer Zeit —
+                           freilich wohl von Leipzig
+                           — erwartet werden.
+                           Endlich (pour comble
+                           de post-scriptums) bemerke
+                           Schneeglöckchen,
+                           ich das beigelegte Weberlied,
+                           und das, Ihnen nacherzählte, Bonum vinus,
+                           Nochmals bestens
+                           empfohlen!
+                           1929 C 719</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.66666667,9.18333333], label: "Konstanz", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

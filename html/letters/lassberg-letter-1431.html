@@ -1,0 +1,363 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Heinrich von Lang an Joseph von Laßberg (29.03.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1686</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2300</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1686/">https://dl.ub.uni-freiburg.de/diglit/autogr1686/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Ansbach 29. März 1830.
+                           <br>Verehrtester Herr und Freund,
+                           <br>Der Kirch. Sigenot hat mir Ihren köstlichen Becher überreicht. Was kann ich Ihnen
+                           <br>dargegen bieten? - eine alte Mappe, von den Baierischen Gauen - nicht ohne böses Ge-
+                           <br>wissen, daß Sie aus Ihrem Terrain vieles daran zu bessern und zu tadeln finden dürften.
+                           Auch
+                           <br>dieses wird mir angenehm und nüzlich seyn. Wäre nur Ihr Episcopatus Constantiensis
+                           schon
+                           <br>erschienen gewesen.
+                           <br>Und nun erst das schöne Bild, das ich aus Ihrem Brief von Ihnen und Ihrem Leben erhalten,
+                           <br>wie gern mögt ichs aufhängen in einen Bildersaal, da aber dieses ungeweihten Augen
+                           doch un-
+                           <br>sichtbar bliebe, so habe ichs eingelegt in das Reliquienkästlein des Liedersaals.
+                           Im ganzen
+                           <br>sind wir allebeide wohl keine Unglükliche Menschen. Der Sterbliche hat sein Schiksal
+                           viel,
+                           <br>recht viel in der eigenen Hand.
+                           <br>Aufs Jahr schik ich Ihnen den II. Band, der nun die Grafschaften u. Territorien beschreibt,
+                           <br>welche sich bis 1180, wo die Wittelsbacher Herzoge wurden, aus diesen Gauen entwikelt
+                           hatten.
+                           <br>Auf diese Art geht die Geschichte des baierischen Bodens, ich verstehe darunter das
+                           itzige ge-
+                           <br>samte Königreich hervor: 1.) aus den Gauen, und diese aus den Diöcesangrenzen; 2.)
+                           aus den
+                           <br>erblichen Grafschaften, die aus diesen Gauen sich gleichsam herausgeschält und dann
+                           3.) durch An-
+                           <br>fall, Erbschaft, Ankauf, Eroberung, Entschädigung, die Masse des itzt vereinigten
+                           ganzen Landes</p>
+                        
+                        <p>
+                           <br>gebildet haben. Das ist der Grund u. Boden, auf den kann hernach ieder seine andern
+                           <br>Kriegs- Staats- Regenten- Culturgeschichten unter Dach bringen.
+                           <br>Da Sie nun so glüklich sind, die Monumenta Boica zu besihzen, so will ich Ihnen dazu
+                           <br>doch auch mein kleines Stek- Vehm- und Uriasbrieflein nachsenden.
+                           <br>Sie sind mir aber ein schöner Herr mit den Registern über die Regesten, wenn man sie
+                           bis
+                           <br>Rom trägt, und dann den faulen Menschen noch auszanken! Die Regesten an sich sind
+                           <br>selbst schon Register, noch neue dazu, Rerum, locorum Personarum, Nominum &amp;c.
+                           <br>so angenehm sie mir selber wären, laßsen sich auf etlichen Bogen nicht machen, auch
+                           nicht mit
+                           <br>einigen Louisdor; ieder Bogen der Regesten hat 16 f 30 xr Druk u. Papier gekostet.
+                           Der Staat
+                           <br>selbst will nichts mehr daran wenden, als blos auf Bauen, Statüen, Monumente &amp;c. Inzwischen
+                           <br>hoffe ich, denen Herrn im Innland, welche die Regesten am nothwendigsten brauchen,
+                           wird
+                           <br>die Noth schon beten lernen. Drum schon hat mir Koch-Sternfeld Hofnung gemacht, Hand
+                           <br>anzulegen.
+                           <br>Pupikofer kenne ich, ia! hat mir sehr gefallen und hab auch alsbald Grimm Anzeigen
+                           <br>von den vielen Ehehaften u. Weisthümern Nachricht gegeben, die dort in den Büschen
+                           steken,
+                           <br>daß er hingehe u. sie fange. Freu mich auf die 2.te Auflage.</p>
+                        
+                        <p>
+                           <br>Münchs Fürstenbergr Geschichte hab ich nun auch gesehen. Er ist ein Vielschreiber;
+                           doch
+                           <br>hab ich mir es nicht einmal so vermuthet. Es muß ihm viel dazu gegeben worden seyn,
+                           das
+                           <br>schon reif u. vorgearbeitet war. Wir beide hättens indeßen doch beßer gemacht, vorausgesezt,
+                           <br>daß ich erst ein paar Jahr mich an Ort und Stelle herumgetrieben hätte, denn ohne
+                           Lokal=
+                           <br>kenntniß ist die Specialgeschichte tod.
+                           <br>Am Ende werd ich noch in der Geschichte ein Laborant und Schwindler, der aus alten
+                           Küchen=
+                           <br>blech noch Gold machen möchte, Zeug beiliegender Rede. Es ist Ernst und Schäkerei
+                           beisammen,
+                           <br>auch ein kleiner Muthwillen gegen die Akademie, deren Mitglied ich allerdings bin,
+                           die ich aber
+                           <br>wegen ihrer Mattheit u. Erbärmlichkeit verleugne.
+                           <br>Zschokke ist auch gegen mich stumm geworden; es scheint er hat sich überboten und
+                           ab=
+                           <br>gemattet im Ueberarbeiten, im Ueberhoffen, im Uebervertrauen auf die Menschen – in
+                           <br>Ueberschätzung des bürgerlichen Treibens und will nun ein historischer Trappist werden.
+                           <br>So kommts mir vor, ich weiß nicht. Vieleicht gefällt es Ihnen, meine Gaugeschichten
+                           u. Reden
+                           <br>ihm mitzutheilen. Es scheint mir aber, er hat sein Kebsweib der Baierischen Geschichte
+                           von sich gestoßen.
+                           <br>Hans Aufses zu Aufses, zwischen Erlang u. Bamberg liegend, ist etwa 30. Jahr alt,
+                           <br>verheirathet wenn ich nicht irre mit einer Wöllwarth aus Stuttgard, stammt aus einem
+                           alten Ritter=
+                           <br>geschlecht, deßen Katholisch. Zweige (er ist ein Protestant) dem Hochstift Bamberg
+                           schon mehrere
+                           <br>Fürstbischöffe gegeben. Er ist nicht, was man reich nennen kann, aber auch nicht arm
+                           und als
+                           <br>Guts=</p>
+                        
+                        <p>
+                           <br>besitzt, passabel rangirt; sucht keine Dienste u. beschäftigt sich mit vieler Vorliebe
+                           mit
+                           <br>alter Kunst u. Literatur; hat mir mit vielen Frohworten gemeldet, daß er sich wider
+                           meine Be-
+                           <br>denklichkeit sich um Ihren Liedersaal zu melden, weil ichs beynah für indiscret hielt,
+                           gleichwohl
+                           <br>Brief und Gabe erhalten. Sie haben Ihre Großmuth keinem Unwürdigen bewiesen. Vergessen
+                           <br>Sie nur nicht, daß es auch noch Leute giebt, welche den 3ten Theil nicht haben
+                           <br>In der Münchener Bibliothek sind sie neidische Hunde und Knochenvergraber – wollen
+                           alles selber
+                           <br>herausgeben u. sind zu faul dazu oder verstehens nicht – verstecken hernach die Sachen,
+                           oder verkaufens.
+                           <br>Mit der lezten Manier haben früherhin die Engländer viel ausgerichtet. Schmeller wäre
+                           der einzige, der
+                           <br>die Sachen versteht, er darf sich aber wohl nicht viel rühren, und ist überdieß ein
+                           gar bescheidener
+                           <br>und im Milltär submiß gewöhnter Mann. Warum Sie Lachmann nachstehen sollten, wüßt
+                           ich wahrl.
+                           <br>nicht. Inzwischen Sie haben sich in den Füetrer genug ausgestellt.
+                           <br>Wer weiß, ob sich unsere Enkel so schöner Zeiten werden rühmen können, wo alte Ritter
+                           <br>und freye Männer in solchem behaglichen Wohlseyn sich den Musen u. Wißenschaften gewidmet,
+                           <br>und sich unter einander aufgesucht, geschäzt u. geliebt haben. Es ist kein schlechtes
+                           Bild, und
+                           <br>selbst eines Liedleins werth. Für dießmal die Hand zum Abschied von
+                           <br>Ihrem
+                           <br>alten Freund
+                           <br>(und Nachbar, in der Wißenschaft nemlich,
+                           <br>da kommts ein paar Meilen mehr oder weniger
+                           <br>dem fliegenden Geist nicht an)</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Ansbach 29. März 1830.
+                           Verehrtester Herr und Freund,
+                           Der Kirch. Sigenot hat mir Ihren köstlichen Becher überreicht. Was kann ich Ihnen
+                           dargegen bieten? - eine alte Mappe, von den Baierischen Gauen - nicht ohne böses Ge-
+                           wissen, daß Sie aus Ihrem Terrain vieles daran zu bessern und zu tadeln finden dürften.
+                           Auch
+                           dieses wird mir angenehm und nüzlich seyn. Wäre nur Ihr Episcopatus Constantiensis
+                           schon
+                           erschienen gewesen.
+                           Und nun erst das schöne Bild, das ich aus Ihrem Brief von Ihnen und Ihrem Leben erhalten,
+                           wie gern mögt ichs aufhängen in einen Bildersaal, da aber dieses ungeweihten Augen
+                           doch un-
+                           sichtbar bliebe, so habe ichs eingelegt in das Reliquienkästlein des Liedersaals.
+                           Im ganzen
+                           sind wir allebeide wohl keine Unglükliche Menschen. Der Sterbliche hat sein Schiksal
+                           viel,
+                           recht viel in der eigenen Hand.
+                           Aufs Jahr schik ich Ihnen den II. Band, der nun die Grafschaften u. Territorien beschreibt,
+                           welche sich bis 1180, wo die Wittelsbacher Herzoge wurden, aus diesen Gauen entwikelt
+                           hatten.
+                           Auf diese Art geht die Geschichte des baierischen Bodens, ich verstehe darunter das
+                           itzige ge-
+                           samte Königreich hervor: 1.) aus den Gauen, und diese aus den Diöcesangrenzen; 2.)
+                           aus den
+                           erblichen Grafschaften, die aus diesen Gauen sich gleichsam herausgeschält und dann
+                           3.) durch An-
+                           fall, Erbschaft, Ankauf, Eroberung, Entschädigung, die Masse des itzt vereinigten
+                           ganzen Landes</p>
+                        
+                        <p>
+                           gebildet haben. Das ist der Grund u. Boden, auf den kann hernach ieder seine andern
+                           Kriegs- Staats- Regenten- Culturgeschichten unter Dach bringen.
+                           Da Sie nun so glüklich sind, die Monumenta Boica zu besihzen, so will ich Ihnen dazu
+                           doch auch mein kleines Stek- Vehm- und Uriasbrieflein nachsenden.
+                           Sie sind mir aber ein schöner Herr mit den Registern über die Regesten, wenn man sie
+                           bis
+                           Rom trägt, und dann den faulen Menschen noch auszanken! Die Regesten an sich sind
+                           selbst schon Register, noch neue dazu, Rerum, locorum Personarum, Nominum &amp;c.
+                           so angenehm sie mir selber wären, laßsen sich auf etlichen Bogen nicht machen, auch
+                           nicht mit
+                           einigen Louisdor; ieder Bogen der Regesten hat 16 f 30 xr Druk u. Papier gekostet.
+                           Der Staat
+                           selbst will nichts mehr daran wenden, als blos auf Bauen, Statüen, Monumente &amp;c. Inzwischen
+                           hoffe ich, denen Herrn im Innland, welche die Regesten am nothwendigsten brauchen,
+                           wird
+                           die Noth schon beten lernen. Drum schon hat mir Koch-Sternfeld Hofnung gemacht, Hand
+                           anzulegen.
+                           Pupikofer kenne ich, ia! hat mir sehr gefallen und hab auch alsbald Grimm Anzeigen
+                           von den vielen Ehehaften u. Weisthümern Nachricht gegeben, die dort in den Büschen
+                           steken,
+                           daß er hingehe u. sie fange. Freu mich auf die 2.te Auflage.</p>
+                        
+                        <p>
+                           Münchs Fürstenbergr Geschichte hab ich nun auch gesehen. Er ist ein Vielschreiber;
+                           doch
+                           hab ich mir es nicht einmal so vermuthet. Es muß ihm viel dazu gegeben worden seyn,
+                           das
+                           schon reif u. vorgearbeitet war. Wir beide hättens indeßen doch beßer gemacht, vorausgesezt,
+                           daß ich erst ein paar Jahr mich an Ort und Stelle herumgetrieben hätte, denn ohne
+                           Lokal=
+                           kenntniß ist die Specialgeschichte tod.
+                           Am Ende werd ich noch in der Geschichte ein Laborant und Schwindler, der aus alten
+                           Küchen=
+                           blech noch Gold machen möchte, Zeug beiliegender Rede. Es ist Ernst und Schäkerei
+                           beisammen,
+                           auch ein kleiner Muthwillen gegen die Akademie, deren Mitglied ich allerdings bin,
+                           die ich aber
+                           wegen ihrer Mattheit u. Erbärmlichkeit verleugne.
+                           Zschokke ist auch gegen mich stumm geworden; es scheint er hat sich überboten und
+                           ab=
+                           gemattet im Ueberarbeiten, im Ueberhoffen, im Uebervertrauen auf die Menschen – in
+                           Ueberschätzung des bürgerlichen Treibens und will nun ein historischer Trappist werden.
+                           So kommts mir vor, ich weiß nicht. Vieleicht gefällt es Ihnen, meine Gaugeschichten
+                           u. Reden
+                           ihm mitzutheilen. Es scheint mir aber, er hat sein Kebsweib der Baierischen Geschichte
+                           von sich gestoßen.
+                           Hans Aufses zu Aufses, zwischen Erlang u. Bamberg liegend, ist etwa 30. Jahr alt,
+                           verheirathet wenn ich nicht irre mit einer Wöllwarth aus Stuttgard, stammt aus einem
+                           alten Ritter=
+                           geschlecht, deßen Katholisch. Zweige (er ist ein Protestant) dem Hochstift Bamberg
+                           schon mehrere
+                           Fürstbischöffe gegeben. Er ist nicht, was man reich nennen kann, aber auch nicht arm
+                           und als
+                           Guts=</p>
+                        
+                        <p>
+                           besitzt, passabel rangirt; sucht keine Dienste u. beschäftigt sich mit vieler Vorliebe
+                           mit
+                           alter Kunst u. Literatur; hat mir mit vielen Frohworten gemeldet, daß er sich wider
+                           meine Be-
+                           denklichkeit sich um Ihren Liedersaal zu melden, weil ichs beynah für indiscret hielt,
+                           gleichwohl
+                           Brief und Gabe erhalten. Sie haben Ihre Großmuth keinem Unwürdigen bewiesen. Vergessen
+                           Sie nur nicht, daß es auch noch Leute giebt, welche den 3ten Theil nicht haben
+                           In der Münchener Bibliothek sind sie neidische Hunde und Knochenvergraber – wollen
+                           alles selber
+                           herausgeben u. sind zu faul dazu oder verstehens nicht – verstecken hernach die Sachen,
+                           oder verkaufens.
+                           Mit der lezten Manier haben früherhin die Engländer viel ausgerichtet. Schmeller wäre
+                           der einzige, der
+                           die Sachen versteht, er darf sich aber wohl nicht viel rühren, und ist überdieß ein
+                           gar bescheidener
+                           und im Milltär submiß gewöhnter Mann. Warum Sie Lachmann nachstehen sollten, wüßt
+                           ich wahrl.
+                           nicht. Inzwischen Sie haben sich in den Füetrer genug ausgestellt.
+                           Wer weiß, ob sich unsere Enkel so schöner Zeiten werden rühmen können, wo alte Ritter
+                           und freye Männer in solchem behaglichen Wohlseyn sich den Musen u. Wißenschaften gewidmet,
+                           und sich unter einander aufgesucht, geschäzt u. geliebt haben. Es ist kein schlechtes
+                           Bild, und
+                           selbst eines Liedleins werth. Für dießmal die Hand zum Abschied von
+                           Ihrem
+                           alten Freund
+                           (und Nachbar, in der Wißenschaft nemlich,
+                           da kommts ein paar Meilen mehr oder weniger
+                           dem fliegenden Geist nicht an)</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.3,10.58333333], label: "Ansbach", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

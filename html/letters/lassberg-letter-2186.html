@@ -1,0 +1,330 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Ludwig Uhland (02.06.1840).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Uhland, Zug.-Nr. 47219 (HS00787953)</p>
+                        <p><strong>Registernummer (Laßberg): </strong>108</p>
+                        <p><strong>Registernummer (Harris): </strong>1093</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>108.
+                           <br>488a
+                           <br>Auf der alten Meersburg am 2 Juny 1840.
+                           <br>Mein hochvererter Freund!
+                           <br>Es ist mir da eine kleine handschrifft zugekommen, welche, wie Sie sehen, lieder in
+                           niederteutscher
+                           <br>mundart enthalt: ich dachte es möchte Inen vieleicht angenem sein auch diese ganz
+                           kleine sammlung
+                           <br>kennen zu lernen, wenn sie gleich zu Irer größeren wol wenig beiträge liefern wird,
+                           und sende sie
+                           <br>Inen daher, mit der bitte: sie mir in etwa 3 wochen wieder zu senden, da sie mir selbst
+                           nur geliehen wurde.
+                           <br>Mir war dies kleine florilegium schon darum merkwürdig; weil ich daraus einen liederdichter
+                           kennen
+                           <br>lernte, welcher in die verwandtschaft meiner frau gehört. dieser Eberwin Droste zu
+                           Uhlenbroeck /: †
+                           <br>ii hornungs 1611 :/ der son Adelhards, scheint selbst diese sammlung, welche aus lauter
+                           autographis bestehet,
+                           <br>veranstaltet zu haben, und die 6 von seiner hand geschriebene lieder sind auch wol
+                           alle von im selbst
+                           <br>gedichtet: wir erfaren daraus, wer der verfasser des sonst schon gedrukten liedes:
+                           Venus du und dein kind pp
+                           <br>ist, wozu Regnard eine so hübsche weise gesezt hat.
+                           <br>Ir langes stillschweigen, mein teurer freund! hat, wie ich hoffe keinen andern grund,
+                           als daß, seit wir uns sahen,
+                           <br>in Irem häußlichen leben und wolbefinden keine ändrung vorgegangen: anderst ist es
+                           bei mir, das unglük ist mit eisernem
+                           <br>fusse in mein hauß getretten! im Spätherbste wurde meine gute Jenny von einer zu frühen
+                           geburt entbunden, an deren
+                           <br>folgen sie lange zu leiden hatte: am lezten tage des verflossenen iares besuchte uns
+                           mein noch einziger bruder: wir
+                           <br>lebten merere tage in vergnügter stille beisamen, und ich hoffte, er werde den winter
+                           hindurch bei uns bleiben; am 12 Januar
+                           <br>abends fanden meine frau und ich in tod auf seinem zimmer. Das sind harte streiche,
+                           und wenn sie so spät am abend</p>
+                        
+                        <p>
+                           <br>des lebens treffen; so fallen sie doppelt schwer auf: indessen hat sich meine gesundheit
+                           unter allen diesen begebnißen
+                           <br>aufrecht erhalten und endlich, nach so langem warten ist auch der ersehnte frühling
+                           an den Ufern des blauen bodensee's ange-
+                           <br>kommen, was die alte brust auch wieder um etwas breiter macht. unser burghof hat sich
+                           in einen blumengarten verwandelt
+                           <br>und die niedern gebäulichkeiten, welche die aussicht hemmten, sind verschwunden; aber
+                           es bleibt mir noch viel zu bauen übrig,
+                           <br>bis ich sagen kann: es ist nun gut genug. unsere zwei Hilden wachsen zusehends, sind
+                           gesund, stark, und frohe und lustig.
+                           <br>Hildegard weiß schon den größten teil der ersten Aventiure des Nibelungen liedes in
+                           der ursprache auswendig, und Hildegund
+                           <br>arbeitet an Bürgers abt von S. Gallen. Wir hatten diesen sommer eine reise nach Westphalen
+                           vor, da die verwandten meiner
+                           <br>frau, uns lezten sommer hier besucht hatten; allein, da meine gute Jenny wieder gesegneten
+                           leibes gehet; so mußte diese reise
+                           <br>unterbleiben: gott gebe einen glüklicheren ausgang als das lezte mal.
+                           <br>Gearbeitet habe ich in lezter zeit einiges, aber für andere, und so mit doch auch
+                           für mich; denn ich denke: wenn das gute
+                           <br>nur geschiehet, gleichviel wessen namen darunter stehet!. Was wird wol unser guter
+                           G. Schwab von mir denken? - er hat
+                           <br>mir die 2te Ausgabe seines Bodensee's geschickt, und ich habe im noch nicht dafür
+                           gedankt! lieber freund! ich kann es nicht
+                           <br>verhelen: dies buch hat mich nicht erfreut, ja, es hat mich betrübt,; denn diese zweite
+                           ausgabe ist um kein haar besser
+                           <br>als die erste! nicht nur, daß der alte felerhafte plan beibehalten wurde; sondern
+                           es sind auch eine große menge alter feler
+                           <br>und unrichtigkeiten stehen geblieben, und noch manche neue hinzugekommen, kurz, das
+                           buch trägt abermal den stempel einer
+                           <br>großen und unbedachten eile an und in sich. Ich bin in verlegenheit! es ist gegen
+                           meine natur zu solchen dingen zu schweigen,
+                           <br>und wenn ich es denn dem guten freunde sage so wie es ist, habe ich dann nicht das
+                           schiksal zu befürchten, das den guten Gil Blas</p>
+                        
+                        <p>
+                           <br>traf, als er seinem Cardinal die verse recensiren musste? - ich wollte ich wäre aus
+                           dieser verlegenheit heraus.
+                           <br>Ein herr Albert Schott aus Stuttgardt, der mir vor iaren einen brief von Inen bringen
+                           sollte, besuchte uns lezten herbst
+                           <br>auf der reise nach Zürich, wo er am Gymnasium als Oberlerer angestellt war: nun schickt
+                           er mir seine schöne und gute
+                           <br>abhandlung: von den Deutschen am Monte Rosa, die sie wol auch wie ich mit vergnügen
+                           gelesen haben; da sein begleitender
+                           <br>brief aber sine die et consule war, weiß ich nicht, wohin ich im antworten soll? ich
+                           sehe blos aus seinen zeilen, daß er nimmer
+                           <br>in Zürich, sondern wieder in Schwaben ist: wo er sich aber aufhält, wissen wol Sie
+                           lieber freund! für den er voll vererung ist.
+                           <br>darf ich Sie also bitten der inlage den namen seines wonortes beizusezzen und sie
+                           auf die post zu senden?
+                           <br>Der Schwabenspiegel ist nun endlich erschienen und Sie werden von meiner Schwiegertochter
+                           ein exemplar erhalten haben.
+                           <br>meinem armen Friz sollte die freude nicht mer werden dies sein kind ans tages liecht
+                           tretten zu sehen; aber ich hoffe daß
+                           <br>meister und gesellen damit zufrieden sein werden; Prof. Reyscher ist eine gute Hebamme,
+                           und niemand hätte es besser zu tage
+                           <br>fördern können. Wir alle grüßen Sie und die liebe frau Emma auf das herzlichste, möge
+                           es Inen wol gehen!
+                           <br>vermutlich arbeiten Sie emsig an Irem werke über das teutsche volkslied, und lassen
+                           uns bald, wenigstens die ankündigung
+                           <br>deselben in irgend einem Literaturblatte lesen. Glük zu! und gott befolen! von
+                           <br>Irem
+                           <br>JLaßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           108.
+                           488a
+                           Auf der alten Meersburg am 2 Juny 1840.
+                           Mein hochvererter Freund!
+                           Es ist mir da eine kleine handschrifft zugekommen, welche, wie Sie sehen, lieder in
+                           niederteutscher
+                           mundart enthalt: ich dachte es möchte Inen vieleicht angenem sein auch diese ganz
+                           kleine sammlung
+                           kennen zu lernen, wenn sie gleich zu Irer größeren wol wenig beiträge liefern wird,
+                           und sende sie
+                           Inen daher, mit der bitte: sie mir in etwa 3 wochen wieder zu senden, da sie mir selbst
+                           nur geliehen wurde.
+                           Mir war dies kleine florilegium schon darum merkwürdig; weil ich daraus einen liederdichter
+                           kennen
+                           lernte, welcher in die verwandtschaft meiner frau gehört. dieser Eberwin Droste zu
+                           Uhlenbroeck /: †
+                           ii hornungs 1611 :/ der son Adelhards, scheint selbst diese sammlung, welche aus lauter
+                           autographis bestehet,
+                           veranstaltet zu haben, und die 6 von seiner hand geschriebene lieder sind auch wol
+                           alle von im selbst
+                           gedichtet: wir erfaren daraus, wer der verfasser des sonst schon gedrukten liedes:
+                           Venus du und dein kind pp
+                           ist, wozu Regnard eine so hübsche weise gesezt hat.
+                           Ir langes stillschweigen, mein teurer freund! hat, wie ich hoffe keinen andern grund,
+                           als daß, seit wir uns sahen,
+                           in Irem häußlichen leben und wolbefinden keine ändrung vorgegangen: anderst ist es
+                           bei mir, das unglük ist mit eisernem
+                           fusse in mein hauß getretten! im Spätherbste wurde meine gute Jenny von einer zu frühen
+                           geburt entbunden, an deren
+                           folgen sie lange zu leiden hatte: am lezten tage des verflossenen iares besuchte uns
+                           mein noch einziger bruder: wir
+                           lebten merere tage in vergnügter stille beisamen, und ich hoffte, er werde den winter
+                           hindurch bei uns bleiben; am 12 Januar
+                           abends fanden meine frau und ich in tod auf seinem zimmer. Das sind harte streiche,
+                           und wenn sie so spät am abend</p>
+                        
+                        <p>
+                           des lebens treffen; so fallen sie doppelt schwer auf: indessen hat sich meine gesundheit
+                           unter allen diesen begebnißen
+                           aufrecht erhalten und endlich, nach so langem warten ist auch der ersehnte frühling
+                           an den Ufern des blauen bodensee's ange-
+                           kommen, was die alte brust auch wieder um etwas breiter macht. unser burghof hat sich
+                           in einen blumengarten verwandelt
+                           und die niedern gebäulichkeiten, welche die aussicht hemmten, sind verschwunden; aber
+                           es bleibt mir noch viel zu bauen übrig,
+                           bis ich sagen kann: es ist nun gut genug. unsere zwei Hilden wachsen zusehends, sind
+                           gesund, stark, und frohe und lustig.
+                           Hildegard weiß schon den größten teil der ersten Aventiure des Nibelungen liedes in
+                           der ursprache auswendig, und Hildegund
+                           arbeitet an Bürgers abt von S. Gallen. Wir hatten diesen sommer eine reise nach Westphalen
+                           vor, da die verwandten meiner
+                           frau, uns lezten sommer hier besucht hatten; allein, da meine gute Jenny wieder gesegneten
+                           leibes gehet; so mußte diese reise
+                           unterbleiben: gott gebe einen glüklicheren ausgang als das lezte mal.
+                           Gearbeitet habe ich in lezter zeit einiges, aber für andere, und so mit doch auch
+                           für mich; denn ich denke: wenn das gute
+                           nur geschiehet, gleichviel wessen namen darunter stehet!. Was wird wol unser guter
+                           G. Schwab von mir denken? - er hat
+                           mir die 2te Ausgabe seines Bodensee's geschickt, und ich habe im noch nicht dafür
+                           gedankt! lieber freund! ich kann es nicht
+                           verhelen: dies buch hat mich nicht erfreut, ja, es hat mich betrübt,; denn diese zweite
+                           ausgabe ist um kein haar besser
+                           als die erste! nicht nur, daß der alte felerhafte plan beibehalten wurde; sondern
+                           es sind auch eine große menge alter feler
+                           und unrichtigkeiten stehen geblieben, und noch manche neue hinzugekommen, kurz, das
+                           buch trägt abermal den stempel einer
+                           großen und unbedachten eile an und in sich. Ich bin in verlegenheit! es ist gegen
+                           meine natur zu solchen dingen zu schweigen,
+                           und wenn ich es denn dem guten freunde sage so wie es ist, habe ich dann nicht das
+                           schiksal zu befürchten, das den guten Gil Blas</p>
+                        
+                        <p>
+                           traf, als er seinem Cardinal die verse recensiren musste? - ich wollte ich wäre aus
+                           dieser verlegenheit heraus.
+                           Ein herr Albert Schott aus Stuttgardt, der mir vor iaren einen brief von Inen bringen
+                           sollte, besuchte uns lezten herbst
+                           auf der reise nach Zürich, wo er am Gymnasium als Oberlerer angestellt war: nun schickt
+                           er mir seine schöne und gute
+                           abhandlung: von den Deutschen am Monte Rosa, die sie wol auch wie ich mit vergnügen
+                           gelesen haben; da sein begleitender
+                           brief aber sine die et consule war, weiß ich nicht, wohin ich im antworten soll? ich
+                           sehe blos aus seinen zeilen, daß er nimmer
+                           in Zürich, sondern wieder in Schwaben ist: wo er sich aber aufhält, wissen wol Sie
+                           lieber freund! für den er voll vererung ist.
+                           darf ich Sie also bitten der inlage den namen seines wonortes beizusezzen und sie
+                           auf die post zu senden?
+                           Der Schwabenspiegel ist nun endlich erschienen und Sie werden von meiner Schwiegertochter
+                           ein exemplar erhalten haben.
+                           meinem armen Friz sollte die freude nicht mer werden dies sein kind ans tages liecht
+                           tretten zu sehen; aber ich hoffe daß
+                           meister und gesellen damit zufrieden sein werden; Prof. Reyscher ist eine gute Hebamme,
+                           und niemand hätte es besser zu tage
+                           fördern können. Wir alle grüßen Sie und die liebe frau Emma auf das herzlichste, möge
+                           es Inen wol gehen!
+                           vermutlich arbeiten Sie emsig an Irem werke über das teutsche volkslied, und lassen
+                           uns bald, wenigstens die ankündigung
+                           deselben in irgend einem Literaturblatte lesen. Glük zu! und gott befolen! von
+                           Irem
+                           JLaßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,246 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Franz von Elgger (16.05.1848).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Luzern, Staatsarchiv, PA 586/101</p>
+                        <p><strong>Registernummer (Laßberg): </strong>95</p>
+                        <p><strong>Registernummer (Harris): </strong>1365</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1848
+                           <br>95.
+                           <br>J.v.L.
+                           <br>Elgger v. Franz
+                           <br>Hochwolgeborner Herr Oberst!
+                           <br>Hochvererter Herr und Freund!
+                           <br>Was mir der Herr Markgrav Wilhelm von Baden auf mein
+                           <br>Schreiben vom 29.ten dises zu antworten geruhete, wollen Sie
+                           <br>aus dem, zu Irer disposition, beiligendem einschlusse ersehen.
+                           <br>mir scheint, daß unsere regierung den zeitpunkt so vielmöglich
+                           <br>hinauszuschieben sucht, wo man dem volke waffen in
+                           <br>die haende geben muss. haette man schon früher bei der
+                           <br>Linie die errichtung dritter Bataillone decretirt, die leute
+                           <br>stünden iezt unter den waffen, würden exerzirt und
+                           <br>waeren auf den herbst schon disciplinirte soldaten:
+                           <br>werden sie aber erst im augenblike imminenter gefar
+                           <br>berufen; so bleiben sie rohe baurenbuben, kennen ire
+                           <br>offiziere nicht und haben keinen gehorsam und werden
+                           <br>vor dem feinde gerne umkeren, wenn sie nicht, durch lager-
+                           <br>apostel verfürt, gar überlaufen. da also im Badischen
+                           <br>von errichtung einer landwer iezt noch keine rede ist; so</p>
+                        
+                        <p>
+                           <br>frage ich an: ob ich noch mals an Herrn Oberstlieutenant
+                           <br>von Krieg, nach Frankfurt schreiben soll? –
+                           <br>es waere doch möglich, daß derselbe Inen in einem
+                           <br>andern dienste aussichten zu eröffnen im stande waere.
+                           <br>ich erwarte hierüber Ire rukaeusserung.
+                           <br>Hermann, der noch bei uns ist, wurde von hause
+                           <br>geschrieben: Sie befinden sich iezt in Feldkirch; in
+                           <br>der ungewißheit, ob dem so ist, muß ich disen brief dem
+                           <br>guten rittmeister von Rupplin anvertrauen, der, wenn
+                           <br>er Sie in Bregenz nicht treffen sollte, denselben von
+                           <br>da sicher bestellen wird. bedaure daß wir von hier
+                           <br>die briefe nach Oesterreich nicht frankiren koennen.
+                           <br>Vor 14 tagen wurden wir durch die ankunft eines Oestreich.
+                           <br>Grenadier hauptmanns, meines ältesten sones Karl, aus
+                           <br>Boehmen erfreut, der den sommer bei uns bleiben wird.
+                           <br>von uns allen die freundlichsten grüße an Sie und
+                           <br>von mir noch besonders an Ire wakern soene. wir
+                           <br>lasen in den zeitungen, daß das ganze Regiment,
+                           <br>bei welchem Karlos stehet, mit sak und pak, über Rhein
+                           <br>nach der Schweiz desertirt seie; heute aber sagen dieselben
+                           <br>blätter, daß es 7 mann waren, von denen 2. erschossen
+                           <br>wurden. In Italien gehet es auch recht langsam
+                           <br>vorwaerts! die verstärkungen ruken so langsam vor!
+                           <br>davon fällt aber die schuld nicht auf Radezky, sondern
+                           <br>auf den lamen hofkriegsrat. wir haben hier schon
+                           <br>beinahe täglich 18. ° waerme: wie wird es in Italien sein?
+                           <br>ich fürchte es werden bei den Teutschen bald die
+                           <br>lagerfieber ausbrechen, und bei dem vielen bivaquiren,
+                           <br>später die Rur. Seien Sie noch mals von mir auf das
+                           <br>freundschaftlichste gegrüßet.
+                           <br>Euer Hochwolgeboren!
+                           <br>Auf der alten Meersburg, bei Constanz am 16. May. 1848.
+                           <br>aufrichtigst ergebener
+                           <br>Joseph von Laßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1848
+                           95.
+                           J.v.L.
+                           Elgger v. Franz
+                           Hochwolgeborner Herr Oberst!
+                           Hochvererter Herr und Freund!
+                           Was mir der Herr Markgrav Wilhelm von Baden auf mein
+                           Schreiben vom 29.ten dises zu antworten geruhete, wollen Sie
+                           aus dem, zu Irer disposition, beiligendem einschlusse ersehen.
+                           mir scheint, daß unsere regierung den zeitpunkt so vielmöglich
+                           hinauszuschieben sucht, wo man dem volke waffen in
+                           die haende geben muss. haette man schon früher bei der
+                           Linie die errichtung dritter Bataillone decretirt, die leute
+                           stünden iezt unter den waffen, würden exerzirt und
+                           waeren auf den herbst schon disciplinirte soldaten:
+                           werden sie aber erst im augenblike imminenter gefar
+                           berufen; so bleiben sie rohe baurenbuben, kennen ire
+                           offiziere nicht und haben keinen gehorsam und werden
+                           vor dem feinde gerne umkeren, wenn sie nicht, durch lager-
+                           apostel verfürt, gar überlaufen. da also im Badischen
+                           von errichtung einer landwer iezt noch keine rede ist; so</p>
+                        
+                        <p>
+                           frage ich an: ob ich noch mals an Herrn Oberstlieutenant
+                           von Krieg, nach Frankfurt schreiben soll? –
+                           es waere doch möglich, daß derselbe Inen in einem
+                           andern dienste aussichten zu eröffnen im stande waere.
+                           ich erwarte hierüber Ire rukaeusserung.
+                           Hermann, der noch bei uns ist, wurde von hause
+                           geschrieben: Sie befinden sich iezt in Feldkirch; in
+                           der ungewißheit, ob dem so ist, muß ich disen brief dem
+                           guten rittmeister von Rupplin anvertrauen, der, wenn
+                           er Sie in Bregenz nicht treffen sollte, denselben von
+                           da sicher bestellen wird. bedaure daß wir von hier
+                           die briefe nach Oesterreich nicht frankiren koennen.
+                           Vor 14 tagen wurden wir durch die ankunft eines Oestreich.
+                           Grenadier hauptmanns, meines ältesten sones Karl, aus
+                           Boehmen erfreut, der den sommer bei uns bleiben wird.
+                           von uns allen die freundlichsten grüße an Sie und
+                           von mir noch besonders an Ire wakern soene. wir
+                           lasen in den zeitungen, daß das ganze Regiment,
+                           bei welchem Karlos stehet, mit sak und pak, über Rhein
+                           nach der Schweiz desertirt seie; heute aber sagen dieselben
+                           blätter, daß es 7 mann waren, von denen 2. erschossen
+                           wurden. In Italien gehet es auch recht langsam
+                           vorwaerts! die verstärkungen ruken so langsam vor!
+                           davon fällt aber die schuld nicht auf Radezky, sondern
+                           auf den lamen hofkriegsrat. wir haben hier schon
+                           beinahe täglich 18. ° waerme: wie wird es in Italien sein?
+                           ich fürchte es werden bei den Teutschen bald die
+                           lagerfieber ausbrechen, und bei dem vielen bivaquiren,
+                           später die Rur. Seien Sie noch mals von mir auf das
+                           freundschaftlichste gegrüßet.
+                           Euer Hochwolgeboren!
+                           Auf der alten Meersburg, bei Constanz am 16. May. 1848.
+                           aufrichtigst ergebener
+                           Joseph von Laßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

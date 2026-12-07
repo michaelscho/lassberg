@@ -1,0 +1,358 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Carl Gustav Abel an Joseph von Laßberg (18.11.1835).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11524 (HS00588145)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2524</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten am 24 Nov: 1835.
+                           <br>Verehrtester Herr Baron!
+                           <br>Mir ist der sehr angenehme Auftrag geworden, ein officielles Schreiben an Sie zu richten
+                           und
+                           <br>Ihnen eine Bitte vorzutragen, deren Gewährung Sie uns hoffentlich nicht abschlagen
+                           werden.
+                           <br>Sie wißen, daß schon im Jahr 1833. ein Verein für Erhaltung der Alterthümer auf dem
+                           Hohen-
+                           <br>staufen sich gebildet hat, daß Herr Prälat Pfister der Vorstand war und daß in dem
+                           <br>Vereine mehrere Ihrer Bekannten sizen. Wir aber wißen, nicht blos, daß Sie den
+                           <br>Zweck dieser Gesellschaft billigen und ihre Wünsche theilen, sondern auch, daß Niemand
+                           <br>ist, welcher in die Zeiten unseres Mittelalters, namentlich in die der Staufen so
+                           ein-
+                           <br>geweiht ist, wie Sie, und daher so geeignet und im wahren Geist die Aufgaben des Ver-
+                           <br>eins zu lößen Niemand vermag, wie Sie. Wir bitten Sie daher, Verehrtester Herr
+                           <br>Baron! nachdem Herr Prälat Pfister kürzlich gestorben, die Vorstandschaft des Hohenstaufen
+                           <br>Vereins zu übernehmen. Wenden Sie uns nicht die Entfernung von Stuttgart
+                           <br>ein; den Sie sollen Alles, was nur einigermaßen von Intereße ist, stets vorerst zur
+                           <br>Prüfung durch die Post erhalten; Sie sollen an mir einen so getreuen Secretär
+                           <br>finden, daß Sie selbst sagen werden, man sehe aus meinen Briefen, daß sie gerne ge-
+                           <br>schrieben worden seyen. Ich trage Ihnen also hiemit diese Bitte feyerlich im Namen
+                           <br>und aus Auftrag des gesamten Vereins vor, und schmeichle mir, keine abschlägige</p>
+                        
+                        <p>
+                           <br>Antwort referiren zu müßen.
+                           <br>Aber wer sind diese Mitglieder? Wie weit ist die Sache gediehen? werden Sie fragen.
+                           <br>Ich werde über Alles Auskunft geben.
+                           <br>Wer für die Zweke des Vereins thätig ist, kan sich als Mitglied betrachten. Seine
+                           Sizungen hält er zu Stuttgart,
+                           <br>jedes Mitglied kan diesen anwohnen. Zu Berathung wichtiger Gegenstände sind förmliche
+                           Sizungen, wozu we-
+                           <br>nigstens 7. Mitglieder nöthig, erforderlich; das Übrige wird büreaukratisch besorgt
+                           durch Referenten der einzelnen
+                           <br>Fächer in Gemeinschaft mit dem Vorstand. Referenten sind für die Verhältniße mit der
+                           Gemeinde Hohenstaufen u. dem
+                           <br>OberAmt RegRath vWächter – für das Baufach Baurath Fischer – Kunstfach Maler Dietrich
+                           – Secretär für
+                           <br>Com̄unicationen nach Außen Archivar Kausler – sonst Secretär m. Person. – Caßier (früher
+                           Hr Rapp †
+                           <br>jezt Banquier Federer d. j. – Die hier wohnenden Mitglieder sind, außer den schon
+                           Genan̄ten: Elben, Redacteur
+                           <br>des Schwäb. Mercurs. Hofprediger Gruneisen. D. Keller. Reg RathKöstlin. Kaufman̄ Neef,
+                           D. Notter Redacteur
+                           <br>des Unpartheiischen, früher des Auslands. Geh.LegationsRath Pistorius, Uhlands Schwiegervater.
+                           Hofrath Reinbek
+                           <br>G. Schwab. Später bygetreten: Baron v. Berlichingen, -Cotta v. Cottendorf, v Eyb,
+                           vom Holz, Graf Degenfeld Schom-
+                           <br>burg. Prälat Flatt. Graf v Rechberg (jezt Bairischer Gesandter hier.) Prälat Pahl.
+                           Freiherr v. Wöllwarth.
+                           <br>Rector, jezt Archivar Oechslin. H. Zimer, Chemiker aus Heidelberg. –
+                           <br>Bis jezt ist noch ganz wenig geschehen. Die Gemeinde Staufen, störriger u. unvernünftiger
+                           Art, hat keine große
+                           <br>Lust u. Mittel zu Erbauung einer neuen oder kostspieliger Vergrößerung der bisherigen
+                           Kirche. Sie muß aber
+                           <br>bauen, weil es wegen der Volkszahl nöthig ist u. bereits in den Kirchen für sie collectirt
+                           wurde. Da Sie nun von
+                           <br>unserem Verein u. den uns zugefloßenen Beiträgen hörten, meinten sie, diese würden
+                           am besten für ihre
+                           <br>Baukosten verwendet. Das Oberamt hat keinen großen Sin̄ für das Alterthum, u. so kom̄t
+                           es, daß
+                           <br>wir mit der Gemeinde noch nicht im Reinen sind: Wie diese bauen, u. hienach wie u.
+                           was</p>
+                        
+                        <p>
+                           <br>wir zur Erhaltg des Alterthums thun könen. Durch die Ernenung eines neuen Pfarrers
+                           p. durch Fertigg
+                           <br>von Planen etc. dch unser VereinsGlied BauRth Fischer wird nun hoftlch die Präjudicialfrage
+                           hsichtlich des
+                           <br>Bauens durch die Gemeinde bald beantwortet werden u. dan̄ könen wir frisch voran machen.
+                           Bis dahin
+                           <br>aber haben wir die Bekan̄tmachg dr einzelnen Beiträge u. neue Aufforderungen verschoben,
+                           damit man dem
+                           <br>Publicum dan̄ doch sagen kan̄: was man durch das Geld ins Leben rufen wird. Auch haben
+                           wir die Ge
+                           <br>schäftsbehandlg drch Bestellg von Referenten zu vereinfachen u. zu bschleunigen gesucht,
+                           indem nach dem
+                           <br>bisherigen Schlendrian wegen jeder Kleinigkeit eine Sitzung gehalten werden mußte,
+                           u. diese zu
+                           <br>sam̄en zubringen Zeit u. Mühe kostete. Jn der gestrigen Stzg wurde dieß Neue bschloßen,
+                           so wie mir
+                           <br>der Auftrag zu obiger Bitte an Sie ertheilt.
+                           <br>Jch wiederhole diese Bitte und hoffe auf freundliche Zusage.
+                           <br>Nun habe ich meine amtliche Pflicht erfüllt. Erlauben Sie mir, auch noch nicht amtlich
+                           zu schreiben:
+                           <br>Wie sehr es mich freute, Sie u. Jhre verehrte Frau Gemahlin in Eppishausen wen̄ gleich
+                           kurz, zu
+                           <br>besuchen und Sie beyde so wohl u. heiter zu finden, wißen Sie schon. Jn der That,
+                           ich würde mir Vor-
+                           <br>würfe machen, Sie nicht besucht zu haben u. danke der PostEinrichtg daß sie nicht
+                           unmitelbar von Chur nach
+                           <br>Friedrichshafen geht. Jch hoffe, Sie seyen [unlesbar] mit Jhren Gästen wohl auf. Jch
+                           sage es mit Nachdruck, den̄
+                           <br>wir in Stuttgart haben seit 2. Monaten Schleim u. Nervenfieber fast epidemisch. Gott
+                           sey es aber gedankt,
+                           <br>ich und die Meinigen sind verschont geblieben u. gebe Gott, daß wir es bleiben. Auch
+                           Schwabs
+                           <br>sind wohl geblieben. — Meinem Bruder Otto wurde es so gut, Sie in Eppishausen zu besuchen.
+                           <br>Jhm gieng es, wie mir und allen. Man kan̄ sich ungern und kaum von Eppishausen und
+                           seinen</p>
+                        
+                        <p>
+                           <br>bewahren können. Otto mußte uns Alles, Ankunft, Dortseyn u. Abschied erzählen. Sein
+                           <br>Schreiben mit Noten wird wohl angekomen seyn. Er befindet sich wohl.
+                           <br>Für Sie intereßante Neuigkeiten Stuttgarts weiß ich nicht. Etwa das ds Herr ObertribunalRath
+                           <br>Abelen, in deßen Haus Sie statt in das Meinige im v. J. geführt wurden, ist gestern
+                           gestorben.
+                           <br>Die Stände versameln sich am 27. Nov., daher auch Uhland wieder hier seyn wird, übrigens
+                           werden
+                           <br>sie nur einige Wochen beisamenbleiben, um im Frühjahr auf länger zusamen zu treten.
+                           <br>Ihnen beyden Alles Gute wünschend und mich mit den Meinigen angelegentlich empfehlend
+                           <br>bin ich mit bekanten Gesinnungen ganz der Ihrige
+                           <br>J. Abel.
+                           <br>Stuttgardt d. 18. Nov. 1835.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten am 24 Nov: 1835.
+                           Verehrtester Herr Baron!
+                           Mir ist der sehr angenehme Auftrag geworden, ein officielles Schreiben an Sie zu richten
+                           und
+                           Ihnen eine Bitte vorzutragen, deren Gewährung Sie uns hoffentlich nicht abschlagen
+                           werden.
+                           Sie wißen, daß schon im Jahr 1833. ein Verein für Erhaltung der Alterthümer auf dem
+                           Hohen-
+                           staufen sich gebildet hat, daß Herr Prälat Pfister der Vorstand war und daß in dem
+                           Vereine mehrere Ihrer Bekannten sizen. Wir aber wißen, nicht blos, daß Sie den
+                           Zweck dieser Gesellschaft billigen und ihre Wünsche theilen, sondern auch, daß Niemand
+                           ist, welcher in die Zeiten unseres Mittelalters, namentlich in die der Staufen so
+                           ein-
+                           geweiht ist, wie Sie, und daher so geeignet und im wahren Geist die Aufgaben des Ver-
+                           eins zu lößen Niemand vermag, wie Sie. Wir bitten Sie daher, Verehrtester Herr
+                           Baron! nachdem Herr Prälat Pfister kürzlich gestorben, die Vorstandschaft des Hohenstaufen
+                           Vereins zu übernehmen. Wenden Sie uns nicht die Entfernung von Stuttgart
+                           ein; den Sie sollen Alles, was nur einigermaßen von Intereße ist, stets vorerst zur
+                           Prüfung durch die Post erhalten; Sie sollen an mir einen so getreuen Secretär
+                           finden, daß Sie selbst sagen werden, man sehe aus meinen Briefen, daß sie gerne ge-
+                           schrieben worden seyen. Ich trage Ihnen also hiemit diese Bitte feyerlich im Namen
+                           und aus Auftrag des gesamten Vereins vor, und schmeichle mir, keine abschlägige</p>
+                        
+                        <p>
+                           Antwort referiren zu müßen.
+                           Aber wer sind diese Mitglieder? Wie weit ist die Sache gediehen? werden Sie fragen.
+                           Ich werde über Alles Auskunft geben.
+                           Wer für die Zweke des Vereins thätig ist, kan sich als Mitglied betrachten. Seine
+                           Sizungen hält er zu Stuttgart,
+                           jedes Mitglied kan diesen anwohnen. Zu Berathung wichtiger Gegenstände sind förmliche
+                           Sizungen, wozu we-
+                           nigstens 7. Mitglieder nöthig, erforderlich; das Übrige wird büreaukratisch besorgt
+                           durch Referenten der einzelnen
+                           Fächer in Gemeinschaft mit dem Vorstand. Referenten sind für die Verhältniße mit der
+                           Gemeinde Hohenstaufen u. dem
+                           OberAmt RegRath vWächter – für das Baufach Baurath Fischer – Kunstfach Maler Dietrich
+                           – Secretär für
+                           Com̄unicationen nach Außen Archivar Kausler – sonst Secretär m. Person. – Caßier (früher
+                           Hr Rapp †
+                           jezt Banquier Federer d. j. – Die hier wohnenden Mitglieder sind, außer den schon
+                           Genan̄ten: Elben, Redacteur
+                           des Schwäb. Mercurs. Hofprediger Gruneisen. D. Keller. Reg RathKöstlin. Kaufman̄ Neef,
+                           D. Notter Redacteur
+                           des Unpartheiischen, früher des Auslands. Geh.LegationsRath Pistorius, Uhlands Schwiegervater.
+                           Hofrath Reinbek
+                           G. Schwab. Später bygetreten: Baron v. Berlichingen, -Cotta v. Cottendorf, v Eyb,
+                           vom Holz, Graf Degenfeld Schom-
+                           burg. Prälat Flatt. Graf v Rechberg (jezt Bairischer Gesandter hier.) Prälat Pahl.
+                           Freiherr v. Wöllwarth.
+                           Rector, jezt Archivar Oechslin. H. Zimer, Chemiker aus Heidelberg. –
+                           Bis jezt ist noch ganz wenig geschehen. Die Gemeinde Staufen, störriger u. unvernünftiger
+                           Art, hat keine große
+                           Lust u. Mittel zu Erbauung einer neuen oder kostspieliger Vergrößerung der bisherigen
+                           Kirche. Sie muß aber
+                           bauen, weil es wegen der Volkszahl nöthig ist u. bereits in den Kirchen für sie collectirt
+                           wurde. Da Sie nun von
+                           unserem Verein u. den uns zugefloßenen Beiträgen hörten, meinten sie, diese würden
+                           am besten für ihre
+                           Baukosten verwendet. Das Oberamt hat keinen großen Sin̄ für das Alterthum, u. so kom̄t
+                           es, daß
+                           wir mit der Gemeinde noch nicht im Reinen sind: Wie diese bauen, u. hienach wie u.
+                           was</p>
+                        
+                        <p>
+                           wir zur Erhaltg des Alterthums thun könen. Durch die Ernenung eines neuen Pfarrers
+                           p. durch Fertigg
+                           von Planen etc. dch unser VereinsGlied BauRth Fischer wird nun hoftlch die Präjudicialfrage
+                           hsichtlich des
+                           Bauens durch die Gemeinde bald beantwortet werden u. dan̄ könen wir frisch voran machen.
+                           Bis dahin
+                           aber haben wir die Bekan̄tmachg dr einzelnen Beiträge u. neue Aufforderungen verschoben,
+                           damit man dem
+                           Publicum dan̄ doch sagen kan̄: was man durch das Geld ins Leben rufen wird. Auch haben
+                           wir die Ge
+                           schäftsbehandlg drch Bestellg von Referenten zu vereinfachen u. zu bschleunigen gesucht,
+                           indem nach dem
+                           bisherigen Schlendrian wegen jeder Kleinigkeit eine Sitzung gehalten werden mußte,
+                           u. diese zu
+                           sam̄en zubringen Zeit u. Mühe kostete. Jn der gestrigen Stzg wurde dieß Neue bschloßen,
+                           so wie mir
+                           der Auftrag zu obiger Bitte an Sie ertheilt.
+                           Jch wiederhole diese Bitte und hoffe auf freundliche Zusage.
+                           Nun habe ich meine amtliche Pflicht erfüllt. Erlauben Sie mir, auch noch nicht amtlich
+                           zu schreiben:
+                           Wie sehr es mich freute, Sie u. Jhre verehrte Frau Gemahlin in Eppishausen wen̄ gleich
+                           kurz, zu
+                           besuchen und Sie beyde so wohl u. heiter zu finden, wißen Sie schon. Jn der That,
+                           ich würde mir Vor-
+                           würfe machen, Sie nicht besucht zu haben u. danke der PostEinrichtg daß sie nicht
+                           unmitelbar von Chur nach
+                           Friedrichshafen geht. Jch hoffe, Sie seyen [unlesbar] mit Jhren Gästen wohl auf. Jch
+                           sage es mit Nachdruck, den̄
+                           wir in Stuttgart haben seit 2. Monaten Schleim u. Nervenfieber fast epidemisch. Gott
+                           sey es aber gedankt,
+                           ich und die Meinigen sind verschont geblieben u. gebe Gott, daß wir es bleiben. Auch
+                           Schwabs
+                           sind wohl geblieben. — Meinem Bruder Otto wurde es so gut, Sie in Eppishausen zu besuchen.
+                           Jhm gieng es, wie mir und allen. Man kan̄ sich ungern und kaum von Eppishausen und
+                           seinen</p>
+                        
+                        <p>
+                           bewahren können. Otto mußte uns Alles, Ankunft, Dortseyn u. Abschied erzählen. Sein
+                           Schreiben mit Noten wird wohl angekomen seyn. Er befindet sich wohl.
+                           Für Sie intereßante Neuigkeiten Stuttgarts weiß ich nicht. Etwa das ds Herr ObertribunalRath
+                           Abelen, in deßen Haus Sie statt in das Meinige im v. J. geführt wurden, ist gestern
+                           gestorben.
+                           Die Stände versameln sich am 27. Nov., daher auch Uhland wieder hier seyn wird, übrigens
+                           werden
+                           sie nur einige Wochen beisamenbleiben, um im Frühjahr auf länger zusamen zu treten.
+                           Ihnen beyden Alles Gute wünschend und mich mit den Meinigen angelegentlich empfehlend
+                           bin ich mit bekanten Gesinnungen ganz der Ihrige
+                           J. Abel.
+                           Stuttgardt d. 18. Nov. 1835.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

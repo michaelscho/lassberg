@@ -1,0 +1,362 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (17.05.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>109</p>
+                        <p><strong>Registernummer (Harris): </strong>582</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1827. 17! May
+                           <br>Freiherr von Laßberg.
+                           <br>Excellenz, Hochgeborner Grav!
+                           <br>hochveretester Herr und Freund!
+                           <br>Was ich für die handschrift unseres erwürdigen Trutpert Neugart gleich anfangs
+                           <br>befürchtete, ist nun auch wirklich eingetroffen: herr Walchner, welcher die
+                           <br>handsr: iezt beinahe ein iar lang in seinen händen hat, konnte auf keine
+                           <br>weise für die herausgabe derselben wirken. Er hat: vitas episcoporum
+                           <br>constantiensium angekündiget, wozu er die msspta S. Blasiana als quellen
+                           <br>benuzen will; allein, er hat auch hiezu keine subscribenten gefunden
+                           <br>und die sache ist, wie andere seiner unternemungen, wieder in sich selbst
+                           <br>zerfallen. Jezt liegt unser guter Trutpert wieder in seinem alten schlafe,
+                           <br>aus dem er, so lange er in Freiburg bleibt, wol schwerlich zu erweken sein
+                           <br>wird. Ich habe zwar bei dem professor Hug, dem Decan der theologischen
+                           <br>Facultät der alma Albertina, der mich diesen herbst hier besuchte, starke
+                           <br>instanzen und der hochschule, welche den verlag sämmtl: S. Blasiana hat,
+                           <br>es gewissermassen zur gewissenssache gemacht, die herausgabe dieses unent-
+                           <br>berlichen geschichtswerkes zu veranstalten und er hat mir auch seine bona</p>
+                        
+                        <p>
+                           <br>officia hiezu auf das ernstlichste versprochen: allein, man weiß wie es bei
+                           <br>collegialischen verhandlungen zu gehen pflegt, wo jeder votant schon seinen
+                           <br>eigenen Plan im sak mitbringt. Ich erwarte nun, verereter Herr und Freund,
+                           <br>daß Sie mich fragen werden, was der langen rede kurzer sinn seie?
+                           <br>Antwort: daß ich glaube man müße sich nun keine hofnung mer machen,
+                           <br>daß es in Freiburg zu einer Herausgabe Neugarts kommen werde, und es wäre zu
+                           <br>wünschen, daß die handschrift je eher je lieber zurükgenommen werde, um
+                           <br>zu sehen, ob nicht auf einem andern wege etwas dafür bewirkt werden könne.
+                           <br>Wollten Sie hochverertester Freund! mir die handschrift überlassen; so würde
+                           <br>es an meinem bestreben nicht ermangeln die Herausgabe zu bewirken: vielleicht
+                           <br>gelänge es mir den H. v. Cotta zu Stuttgart zum verlage zu bereden; er ist ob
+                           <br>gleich Buchhändler, nicht ganz unempfindlich für die ere, ein vaterländisches
+                           <br>unternemen befördert zu haben.
+                           <br>am 17 May 1827.
+                           <br>Bis hieher hatte ich geschrieben, als mich diesen winter die böse gicht mich bei beiden
+                           <br>schultern ergriff und am ende sich in meinem rechten arme vestsezte; so daß mir alles
+                           <br>Schreiben äuserst beschwerlich wurde; mit der mildern frülingsluft ist nun dieses
+                           <br>übel zwar gewichen und die schmerzen haben aufgehört; allein ich füle doch noch
+                           <br>eine bleierne schwere in meinem arme, und werde daher wol zu irgend einer heilquelle
+                           <br>meine zuflucht nemen müßen. Inzwischen hat sich manches ereignet; was mir zum
+                           <br>teil erfreulich war, darunter zäle ich vor allem, daß Sie vererungswürdiger herr und
+                           <br>Freund! endlich ein mal den stein des Sisyphus abgeworfen haben und nun einzig
+                           <br>Irer lieben, würdigen familie und den Inen so vertrauten und lieben wissenschaften
+                           <br>leben können. Ich sehe Sie schon im geiste auf Irem reizenden land size, wie einen
+                           <br>zweiten Xenophon in seinem einsamen Scillonte herum gehen, und die begebenheiten
+                           <br>einer sturmerfüllten zeit, an der Sie leidend und wirkend anteil genommen haben, noch
+                           ein
+                           <br>mal vor Irem geistigen auge vorüber gehen lassen; ich sehe wie Inen die ernste Klio
+                           die feder
+                           <br>in die hand schiebt und Sie den edlen entschluß fassen die geschichte jener begebenheiten
+                           nieder-
+                           <br>zu schreiben, von denen Sie mit vollem recht sagen können: quarum magna pars fui.
+                           <br>Aber nicht nur die geschichte Irer zeit erwarten wir von Inen; über so manche dunkle
+                           stelle
+                           <br>der älteren geschichte, sind allein Sie verertester! im stande aufklärung zu geben.
+                           So finden
+                           <br>wir zum beispiele über die ereignisse, die dem tod kais. Albrechts. I. vorangiengen
+                           und den-
+                           <br>selben eigentlich veranlassten, bei den geschichtschreibern wenig trost; die gleichzeitigen
+                           wagten
+                           <br>aus furcht vor den mächtigen Habsburgern, nicht den schleier, der diese unglükliche
+                           begeben-
+                           <br>heit dekt, zu lüften, sie lebten nicht in jener: rara temporum felicitate, ubi sentire
+                           quae
+                           <br>velis et quae sentias, dicere licebat; sie begnügten sich die Blutrache zu erzälen,
+                           welche
+                           <br>uns um so unbegreiflicher und abscheulicher erscheint, als wir den grund derselben
+                           nicht ganz
+                           <br>kennen: die späteren schriftsteller aber, hatten von der waren ursache dieser handlungen
+                           <br>keine andung. Gewiß Sie würden der geschichte einen wichtigen dienst erweisen, wenn
+                           Sie
+                           <br>sich entschließen wollten jene grosse verschwörung gegen Albrecht und sein haus zu
+                           erzälen, die
+                           <br>ire verzweigungen vielleicht nicht blos in der heutigen Schweiz hatte.
+                           <br>Die nachrichten, welche ich seit mereren iaren über die teutschen dichter des mittelalters
+                           <br>gesammelt habe, sind mir unter der hand so angewachsen, daß sie schon iezt bei irer
+                           zusamen-
+                           <br>stellung ein buch ausmachen würden, und ich habe große lust auch in der folge eines
+                           daraus
+                           <br>zu machen; wenn nämlich die guten Götter und die böse Gicht es gestatten.
+                           <br>Vor einiger zeit bin ich auf die, wie ich hoffe nicht ungegründete, vermutung gekommen,
+                           daß
+                           <br>einer unser vorzüglichsten dichter, Hartmann v. Owe nämlich, über dessen heimat schon
+                           so
+                           <br>viel vergebliches und unstatthaftes gesagt u. geschrieben worden, ein Schweizer sein
+                           möchte.
+                           <br>Sein wappen macht in zu einem Herren von Wesperspül, welche auch lehenmänner der
+                           <br>Reichenau waren; er selbst sagt wiederholt in seinen gedichten, daß er ein dienstmann
+                           <br>zu Owe war. Die burg lag nicht weit vom zusamenflusse der Thur und des Rheines.</p>
+                        
+                        <p>
+                           <br>Sollte in Iren sammlungen etwas über die v. Wesperspül sich vorfinden; so würden Sie,
+                           hochvererter
+                           <br>Freund! mich durch mitteilung desselben zu höchstem danke verbinden. Das wappen sind
+                           drei
+                           <br>weisse Geyer= oder Sperber= köpfe im schwarzen felde. So kommt es im Codex Weingartensis
+                           zu
+                           <br>Stuttgart, in dem sogenannten Maneß. Codex zu Paris, in dem Reichenauischen Schildbuche
+                           bei
+                           <br>Gallus Ohein, und im Stumpf übereinstimend vor: die ersten beiden urkunden schreiben
+                           es dem
+                           <br>Hartmann v. Owe zu, und die lezten beiden denen v. Wesperspül.
+                           <br>Im II. Band des Liedersaales Seite XLIV. berufe ich mich auf eine Notiz in betref
+                           der Manessischen
+                           <br>sammlung, die ich Irer güte verdanke; darf ich wol die bitte, um etwas nähere und
+                           mit d. quellen
+                           <br>belegte auskunft über diese stelle, wagen?
+                           <br>Der Himmel segne Sie und die Irigen, mein vererungswürdiger Herr und Freund! und
+                           <br>lasse Sie Ir Otium cum dignitate noch viele iare in freuden und frieden geniessen.
+                           <br>Dies ist der herzliche wunsch
+                           <br>Ires
+                           <br>untertänigen dieners und Freundes
+                           <br>Eppishausen am 17 May 1827
+                           <br>Josef v: Laßberg.
+                           <br>109.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1827. 17! May
+                           Freiherr von Laßberg.
+                           Excellenz, Hochgeborner Grav!
+                           hochveretester Herr und Freund!
+                           Was ich für die handschrift unseres erwürdigen Trutpert Neugart gleich anfangs
+                           befürchtete, ist nun auch wirklich eingetroffen: herr Walchner, welcher die
+                           handsr: iezt beinahe ein iar lang in seinen händen hat, konnte auf keine
+                           weise für die herausgabe derselben wirken. Er hat: vitas episcoporum
+                           constantiensium angekündiget, wozu er die msspta S. Blasiana als quellen
+                           benuzen will; allein, er hat auch hiezu keine subscribenten gefunden
+                           und die sache ist, wie andere seiner unternemungen, wieder in sich selbst
+                           zerfallen. Jezt liegt unser guter Trutpert wieder in seinem alten schlafe,
+                           aus dem er, so lange er in Freiburg bleibt, wol schwerlich zu erweken sein
+                           wird. Ich habe zwar bei dem professor Hug, dem Decan der theologischen
+                           Facultät der alma Albertina, der mich diesen herbst hier besuchte, starke
+                           instanzen und der hochschule, welche den verlag sämmtl: S. Blasiana hat,
+                           es gewissermassen zur gewissenssache gemacht, die herausgabe dieses unent-
+                           berlichen geschichtswerkes zu veranstalten und er hat mir auch seine bona</p>
+                        
+                        <p>
+                           officia hiezu auf das ernstlichste versprochen: allein, man weiß wie es bei
+                           collegialischen verhandlungen zu gehen pflegt, wo jeder votant schon seinen
+                           eigenen Plan im sak mitbringt. Ich erwarte nun, verereter Herr und Freund,
+                           daß Sie mich fragen werden, was der langen rede kurzer sinn seie?
+                           Antwort: daß ich glaube man müße sich nun keine hofnung mer machen,
+                           daß es in Freiburg zu einer Herausgabe Neugarts kommen werde, und es wäre zu
+                           wünschen, daß die handschrift je eher je lieber zurükgenommen werde, um
+                           zu sehen, ob nicht auf einem andern wege etwas dafür bewirkt werden könne.
+                           Wollten Sie hochverertester Freund! mir die handschrift überlassen; so würde
+                           es an meinem bestreben nicht ermangeln die Herausgabe zu bewirken: vielleicht
+                           gelänge es mir den H. v. Cotta zu Stuttgart zum verlage zu bereden; er ist ob
+                           gleich Buchhändler, nicht ganz unempfindlich für die ere, ein vaterländisches
+                           unternemen befördert zu haben.
+                           am 17 May 1827.
+                           Bis hieher hatte ich geschrieben, als mich diesen winter die böse gicht mich bei beiden
+                           schultern ergriff und am ende sich in meinem rechten arme vestsezte; so daß mir alles
+                           Schreiben äuserst beschwerlich wurde; mit der mildern frülingsluft ist nun dieses
+                           übel zwar gewichen und die schmerzen haben aufgehört; allein ich füle doch noch
+                           eine bleierne schwere in meinem arme, und werde daher wol zu irgend einer heilquelle
+                           meine zuflucht nemen müßen. Inzwischen hat sich manches ereignet; was mir zum
+                           teil erfreulich war, darunter zäle ich vor allem, daß Sie vererungswürdiger herr und
+                           Freund! endlich ein mal den stein des Sisyphus abgeworfen haben und nun einzig
+                           Irer lieben, würdigen familie und den Inen so vertrauten und lieben wissenschaften
+                           leben können. Ich sehe Sie schon im geiste auf Irem reizenden land size, wie einen
+                           zweiten Xenophon in seinem einsamen Scillonte herum gehen, und die begebenheiten
+                           einer sturmerfüllten zeit, an der Sie leidend und wirkend anteil genommen haben, noch
+                           ein
+                           mal vor Irem geistigen auge vorüber gehen lassen; ich sehe wie Inen die ernste Klio
+                           die feder
+                           in die hand schiebt und Sie den edlen entschluß fassen die geschichte jener begebenheiten
+                           nieder-
+                           zu schreiben, von denen Sie mit vollem recht sagen können: quarum magna pars fui.
+                           Aber nicht nur die geschichte Irer zeit erwarten wir von Inen; über so manche dunkle
+                           stelle
+                           der älteren geschichte, sind allein Sie verertester! im stande aufklärung zu geben.
+                           So finden
+                           wir zum beispiele über die ereignisse, die dem tod kais. Albrechts. I. vorangiengen
+                           und den-
+                           selben eigentlich veranlassten, bei den geschichtschreibern wenig trost; die gleichzeitigen
+                           wagten
+                           aus furcht vor den mächtigen Habsburgern, nicht den schleier, der diese unglükliche
+                           begeben-
+                           heit dekt, zu lüften, sie lebten nicht in jener: rara temporum felicitate, ubi sentire
+                           quae
+                           velis et quae sentias, dicere licebat; sie begnügten sich die Blutrache zu erzälen,
+                           welche
+                           uns um so unbegreiflicher und abscheulicher erscheint, als wir den grund derselben
+                           nicht ganz
+                           kennen: die späteren schriftsteller aber, hatten von der waren ursache dieser handlungen
+                           keine andung. Gewiß Sie würden der geschichte einen wichtigen dienst erweisen, wenn
+                           Sie
+                           sich entschließen wollten jene grosse verschwörung gegen Albrecht und sein haus zu
+                           erzälen, die
+                           ire verzweigungen vielleicht nicht blos in der heutigen Schweiz hatte.
+                           Die nachrichten, welche ich seit mereren iaren über die teutschen dichter des mittelalters
+                           gesammelt habe, sind mir unter der hand so angewachsen, daß sie schon iezt bei irer
+                           zusamen-
+                           stellung ein buch ausmachen würden, und ich habe große lust auch in der folge eines
+                           daraus
+                           zu machen; wenn nämlich die guten Götter und die böse Gicht es gestatten.
+                           Vor einiger zeit bin ich auf die, wie ich hoffe nicht ungegründete, vermutung gekommen,
+                           daß
+                           einer unser vorzüglichsten dichter, Hartmann v. Owe nämlich, über dessen heimat schon
+                           so
+                           viel vergebliches und unstatthaftes gesagt u. geschrieben worden, ein Schweizer sein
+                           möchte.
+                           Sein wappen macht in zu einem Herren von Wesperspül, welche auch lehenmänner der
+                           Reichenau waren; er selbst sagt wiederholt in seinen gedichten, daß er ein dienstmann
+                           zu Owe war. Die burg lag nicht weit vom zusamenflusse der Thur und des Rheines.</p>
+                        
+                        <p>
+                           Sollte in Iren sammlungen etwas über die v. Wesperspül sich vorfinden; so würden Sie,
+                           hochvererter
+                           Freund! mich durch mitteilung desselben zu höchstem danke verbinden. Das wappen sind
+                           drei
+                           weisse Geyer= oder Sperber= köpfe im schwarzen felde. So kommt es im Codex Weingartensis
+                           zu
+                           Stuttgart, in dem sogenannten Maneß. Codex zu Paris, in dem Reichenauischen Schildbuche
+                           bei
+                           Gallus Ohein, und im Stumpf übereinstimend vor: die ersten beiden urkunden schreiben
+                           es dem
+                           Hartmann v. Owe zu, und die lezten beiden denen v. Wesperspül.
+                           Im II. Band des Liedersaales Seite XLIV. berufe ich mich auf eine Notiz in betref
+                           der Manessischen
+                           sammlung, die ich Irer güte verdanke; darf ich wol die bitte, um etwas nähere und
+                           mit d. quellen
+                           belegte auskunft über diese stelle, wagen?
+                           Der Himmel segne Sie und die Irigen, mein vererungswürdiger Herr und Freund! und
+                           lasse Sie Ir Otium cum dignitate noch viele iare in freuden und frieden geniessen.
+                           Dies ist der herzliche wunsch
+                           Ires
+                           untertänigen dieners und Freundes
+                           Eppishausen am 17 May 1827
+                           Josef v: Laßberg.
+                           109.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

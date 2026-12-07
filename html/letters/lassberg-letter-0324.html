@@ -1,0 +1,293 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (11.02.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>120</p>
+                        <p><strong>Registernummer (Harris): </strong>217</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0324">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0324</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>120.
+                           <br>Heiligenberg
+                           <br>H. d 11 Hornungs 1827.
+                           <br>Quelle Idée mon aimable Lisette! de jetter tant d'argent par la
+                           <br>fenêtre pour des riens! – jammais Vous me persuaderez que ces
+                           <br>Cadeaux puissent prouver que Vous avez pensé a moi, il aurait
+                           <br>fallu que je fusse un homme tout autrement constitué que
+                           <br>moi pour que ces choses la puissent lui plaire. Je suis donc
+                           <br>faché de Vous avouer que ces très jolies Bagatelles ne m'ont
+                           <br>fait aucun plaisir et que Vous m'auriez obligé bien d'avantage,
+                           <br>repondu
+                           <br>si Vous m'aviez a ma Lettre No. 95 du 1er du Courant, Vu que
+                           <br>son Contenu me doit extrèmement tenir au Coeur, et que le Tems
+                           <br>propre pour faire la chose, passé, il peut en resulter du desagrement
+                           <br>pour moi.
+                           <br>Gestern früh kommt Lienhard für mein Bett u. bittet mich
+                           <br>ihm z'erlauben zu dem d. Förster Schanz /: der früher 10 Jahr lang
+                           <br>in meinen Diensten stand :/ auf einen Besuch nach Allerheiligen
+                           <br>reiten zu dörfen; ich that es gern u. gab ihm meinen Rappen
+                           <br>dazu. Wer gestern nicht heim kam, ds war der saubere Page,
+                           <br>u. in diesem Augenblik /: es ist halb zwölf Uhr :/ läßt er sich noch nicht
+                           <br>sehen. Ich weiß nicht ob ich Zorn oder Angst über den Buben</p>
+                        
+                        <p>
+                           <br>soll verwalten laßen. Wenn er bis zu Tisch zeit nicht kommt; so
+                           <br>seze ich mich selbst auf um ihn zu suchen, denn da kann ich
+                           <br>nimmer anders glauben, als es ist ihm ein Unglük begegnet.
+                           <br>Ich hätte dir dies vielleicht nicht sagen sollen; allein wem kann ich be-
+                           <br>kümmerter Mann es dan sagen, als dir. Seit gestern abend habe ich
+                           <br>alle minuten nach der Thüre gesehen, ob er noch nicht kömmt u. diese
+                           <br>Nacht wenig geschlafen.
+                           <br>Abends. 5 Uhr.
+                           <br>Nun ist Er wieder da, u. macht sich gar nichts daraus daß
+                           <br>er mich so in Aengsten versezt hat; es sei ihm gestern
+                           <br>Nachts das Pferd entloffen u. diesen Morgen hätte ihn der Jäger
+                           <br>u. seine Frau gebeten noch über Mittag zu bleiben.
+                           <br>Da er nun wieder gefunden ist; so kommt mir die
+                           <br>Sache weit weniger bedeutend vor als vor ein Par
+                           <br>Stunden. Wir wollen ein mal darüber schlafen
+                           <br>u. dann sehen was dabei ferner zu thun ist.
+                           <br>Gute Nacht liebe Theure! kömmte ich doch in deinen
+                           <br>Armen u. mich Raths erholen! –</p>
+                        
+                        <p>
+                           <br>den 12ten Hornungs 1817.
+                           <br>Welche angenehme Überraschung! – Diesen Morgen um 7
+                           <br>Uhr als ich eben im Begriffe war auf zu stehen und meinem
+                           <br>Spiritus familiaris zu pfeifen, brachte mir derselbe die liebe
+                           <br>Carlsruher Estafette übers Bett – hat mir recht wol
+                           <br>geschmekt!!! Also alles über Erwartung gut u. schnell
+                           <br>abgemacht! Victoria! so bald hatte ich Euch nicht zurük
+                           <br>erwartet u. ohne die Ungeschiklichkeit meines Leonhards v.
+                           <br>gestern, wäre ich diesen Morgen um 6 Uhr nach Eppishausen
+                           <br>abgereiset u. hätte die Estafette erst diesen abend dorten
+                           <br>erhalten, da siecht man: malheur a quelque chose est bon!
+                           <br>Du liebes, gutes, holtes Liebele! hast ja deine Sachen so tre-
+                           <br>treflich gemacht, dß man gar nicht merkt, dß ich nicht bei dir war!
+                           <br>Ich gratulire u. möchte jezt schon auf den Fittigen des
+                           <br>Sturmes der eben gerade v. Sigmaring her weht, an
+                           <br>dein treues Herz fliegen: allein, es kann nicht sein, ich
+                           <br>komme nicht nach Sigmaringen, aus Ursachen die ich dir münd-
+                           <br>lich beßer sagen kann. Ds Souper laße ich aber übermorn</p>
+                        
+                        <p>
+                           <br>auf alle fälle um die gewönliche Stunde bestellen u.
+                           <br>sende deine Pferde nach Schollendorff.
+                           <br>Indeßen sende ich dieße Zeilen von taußend heißen Küßen
+                           <br>der treusten Liebe beschwert voraus nach Hechingen
+                           <br>u. zähle morgen alle Stunden, über morgen aber wenigstes
+                           <br>alle Minuten bis zu Deiner Ankunft. Wie will ich
+                           <br>mich erst freuen wenn Du einmal wirklich da bist! Gott geleite
+                           <br>dich auf deiner Reiße u. gebe dir beßer Wetter als wir heute
+                           <br>hier haben, wo mich der Sturm v. meinem Kanape vertrieb
+                           <br>u. gezwungen hat ds schreibende Hauptquartier beim ofen
+                           <br>auf zu schlagen. Taußend mal willkommen liebes Herzens-
+                           <br>weib! u. nun nimmer v. einander, bis eins dem andern
+                           <br>die Augen zuschließet. Nicht wahr Lieberle? Lebewol u.
+                           <br>komme gesund u. munter in die Arme deines dich unaufhörlich
+                           <br>liebenden
+                           <br>Henrichs</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           120.
+                           Heiligenberg
+                           H. d 11 Hornungs 1827.
+                           Quelle Idée mon aimable Lisette! de jetter tant d'argent par la
+                           fenêtre pour des riens! – jammais Vous me persuaderez que ces
+                           Cadeaux puissent prouver que Vous avez pensé a moi, il aurait
+                           fallu que je fusse un homme tout autrement constitué que
+                           moi pour que ces choses la puissent lui plaire. Je suis donc
+                           faché de Vous avouer que ces très jolies Bagatelles ne m'ont
+                           fait aucun plaisir et que Vous m'auriez obligé bien d'avantage,
+                           repondu
+                           si Vous m'aviez a ma Lettre No. 95 du 1er du Courant, Vu que
+                           son Contenu me doit extrèmement tenir au Coeur, et que le Tems
+                           propre pour faire la chose, passé, il peut en resulter du desagrement
+                           pour moi.
+                           Gestern früh kommt Lienhard für mein Bett u. bittet mich
+                           ihm z'erlauben zu dem d. Förster Schanz /: der früher 10 Jahr lang
+                           in meinen Diensten stand :/ auf einen Besuch nach Allerheiligen
+                           reiten zu dörfen; ich that es gern u. gab ihm meinen Rappen
+                           dazu. Wer gestern nicht heim kam, ds war der saubere Page,
+                           u. in diesem Augenblik /: es ist halb zwölf Uhr :/ läßt er sich noch nicht
+                           sehen. Ich weiß nicht ob ich Zorn oder Angst über den Buben</p>
+                        
+                        <p>
+                           soll verwalten laßen. Wenn er bis zu Tisch zeit nicht kommt; so
+                           seze ich mich selbst auf um ihn zu suchen, denn da kann ich
+                           nimmer anders glauben, als es ist ihm ein Unglük begegnet.
+                           Ich hätte dir dies vielleicht nicht sagen sollen; allein wem kann ich be-
+                           kümmerter Mann es dan sagen, als dir. Seit gestern abend habe ich
+                           alle minuten nach der Thüre gesehen, ob er noch nicht kömmt u. diese
+                           Nacht wenig geschlafen.
+                           Abends. 5 Uhr.
+                           Nun ist Er wieder da, u. macht sich gar nichts daraus daß
+                           er mich so in Aengsten versezt hat; es sei ihm gestern
+                           Nachts das Pferd entloffen u. diesen Morgen hätte ihn der Jäger
+                           u. seine Frau gebeten noch über Mittag zu bleiben.
+                           Da er nun wieder gefunden ist; so kommt mir die
+                           Sache weit weniger bedeutend vor als vor ein Par
+                           Stunden. Wir wollen ein mal darüber schlafen
+                           u. dann sehen was dabei ferner zu thun ist.
+                           Gute Nacht liebe Theure! kömmte ich doch in deinen
+                           Armen u. mich Raths erholen! –</p>
+                        
+                        <p>
+                           den 12ten Hornungs 1817.
+                           Welche angenehme Überraschung! – Diesen Morgen um 7
+                           Uhr als ich eben im Begriffe war auf zu stehen und meinem
+                           Spiritus familiaris zu pfeifen, brachte mir derselbe die liebe
+                           Carlsruher Estafette übers Bett – hat mir recht wol
+                           geschmekt!!! Also alles über Erwartung gut u. schnell
+                           abgemacht! Victoria! so bald hatte ich Euch nicht zurük
+                           erwartet u. ohne die Ungeschiklichkeit meines Leonhards v.
+                           gestern, wäre ich diesen Morgen um 6 Uhr nach Eppishausen
+                           abgereiset u. hätte die Estafette erst diesen abend dorten
+                           erhalten, da siecht man: malheur a quelque chose est bon!
+                           Du liebes, gutes, holtes Liebele! hast ja deine Sachen so tre-
+                           treflich gemacht, dß man gar nicht merkt, dß ich nicht bei dir war!
+                           Ich gratulire u. möchte jezt schon auf den Fittigen des
+                           Sturmes der eben gerade v. Sigmaring her weht, an
+                           dein treues Herz fliegen: allein, es kann nicht sein, ich
+                           komme nicht nach Sigmaringen, aus Ursachen die ich dir münd-
+                           lich beßer sagen kann. Ds Souper laße ich aber übermorn</p>
+                        
+                        <p>
+                           auf alle fälle um die gewönliche Stunde bestellen u.
+                           sende deine Pferde nach Schollendorff.
+                           Indeßen sende ich dieße Zeilen von taußend heißen Küßen
+                           der treusten Liebe beschwert voraus nach Hechingen
+                           u. zähle morgen alle Stunden, über morgen aber wenigstes
+                           alle Minuten bis zu Deiner Ankunft. Wie will ich
+                           mich erst freuen wenn Du einmal wirklich da bist! Gott geleite
+                           dich auf deiner Reiße u. gebe dir beßer Wetter als wir heute
+                           hier haben, wo mich der Sturm v. meinem Kanape vertrieb
+                           u. gezwungen hat ds schreibende Hauptquartier beim ofen
+                           auf zu schlagen. Taußend mal willkommen liebes Herzens-
+                           weib! u. nun nimmer v. einander, bis eins dem andern
+                           die Augen zuschließet. Nicht wahr Lieberle? Lebewol u.
+                           komme gesund u. munter in die Arme deines dich unaufhörlich
+                           liebenden
+                           Henrichs</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>
