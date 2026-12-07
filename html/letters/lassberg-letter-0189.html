@@ -1,0 +1,367 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (14.09.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>13/</p>
+                        <p><strong>Registernummer (Harris): </strong>125</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0189">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0189</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No 13.
+                           <br>D: den 14 Septbrr 1808.
+                           <br>Es ist eine sonderbare Sache um die Menschen und um das
+                           <br>menschliche Leben! ich erwartete gestern mit einer solchen
+                           <br>Zuversicht einen Ruf v. d. Fürsten v. Taxis, durch das
+                           <br>Organ des H. Praesidenten v. Vleiser, daß ich gestern
+                           <br>früh schon meinen seit 8 Jaren gesammelten Not=
+                           <br>pfenning, bei meinem Onkel HofMarschall aus Gold in
+                           <br>Silber umsezte, um die Reise machen zu können; denn
+                           <br>nach deinem Briefe No 12 durfte ich, im fall ich ohne
+                           <br>officielle Weisung nicht gehen könnte, ein Schreiben des
+                           <br>Fürsten an den H. Praesidenten voraussezen;
+                           <br>ich gedachte heute Abend schon in Nendorff einzutreffen
+                           <br>morgen meine Geschäfte dort zu machen und übermorg
+                           <br>früh bey dir an der Quelle des Lebens zu sein!</p>
+                        
+                        <p>
+                           <br>Von meiner angebeteten Celmine hofte ich gestern die schriftliche
+                           <br>Versicherung zu erhalten daß mir endlich diese Seligkeit
+                           <br>zu Teil werden wird. – Die Post kam schon um
+                           <br>halb zwei uhr an; wie ein armer Gefangener wartete ich
+                           <br>1 Stunde auf die entscheidenden Zeilen, endlich kam
+                           <br>der Briefträger – Zeitungen, ein Amtsbericht –
+                           <br>Sonst nichts für mich? nein mein Herr, diesmal
+                           <br>nichts weiters. Lieber, goldner Freund! es kann nicht
+                           <br>sein, heute muß ich einen Brief v. Heiligenberg haben. –
+                           <br>Je nun; so suchen Sie die Post tasche durch, ob Etwas
+                           <br>für Sie darinn ist? – ich suchte, ja warhaftig ich
+                           <br>war undelikat genug zu suchen. Ach aber Ach!
+                           <br>es war nichts für mich darinn. Ich könnte mich</p>
+                        
+                        <p>
+                           <br>nicht beruhigen – /: bin ichs denn izt? :/ ich sandte nach
+                           <br>der Post: der Briefträger hatte mir nichts gebracht
+                           <br>und ich wüßte doch für ganz gewiß daß Briefe v.
+                           <br>Heiligenberg für mich angekommen wären. – Allein
+                           <br>auch hier wollte man v. Nichts wissen. : Ich hatte
+                           <br>den Praesidenten v. der Sache prevenirt, ich hatte ihm gesagt
+                           <br>daß Er warscheinlich ein Schreiben v. H. v. Leykam;
+                           <br>auch dem Fürsten selbst erhalten werde, – und unge-
+                           <br>fär was ich Dir geantwortet hatte: Er erwiderte mir
+                           <br>daß ich recht geantwortet hätte, und /: als ich ihm
+                           <br>Deinen ostensibeln Brief hinreichte :/ er keine fremde
+                           <br>Briefe lese, daß er u. der H. Landgrav schon das lezte-
+                           <br>mal ihn alle Augenblike gefragt habe ob ich denn noch</p>
+                        
+                        <p>
+                           <br>4
+                           <br>nicht v. meiner Comission zurük gekomen seie?
+                           <br>Er könne mir aber auf 4 – 5 Tage Urlaub geben,
+                           <br>wenn es notwendig seie. Zu hause hatte ich schon
+                           <br>gesagt daß ich vielleicht einen dieser Tage zu dem
+                           <br>Fürsten v. Taxis nach Hendorff gehen werde, und
+                           <br>meine Frau hatte mich gebeten Sie mitzunehmen,
+                           <br>um v. da, nach Vellheim z. ihrer Schwester zu gehen.
+                           <br>Hofrath Kaiser hatte mir v. Regensburg geschrieben
+                           <br>die noch in handen habenden schriften an H. v.
+                           <br>Leykamm nach Hendorff z. senden. Ich ant=
+                           <br>wortete ihm daß dies mittwochs /: heute :/ geschehen
+                           <br>werde, wenn ich nicht an diesem Tage, wie ich
+                           <br>hoffe, selbst dahin gehen und dem Fürsten mündlich</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>über die Sache referiren würde. Heute ist Mittwoche
+                           <br>ich weiß nicht was ich thun soll; ich zähte so
+                           <br>sicher darauf abzureisen - ich bin nun auf
+                           <br>allen Seiten Compromittirt, und kann mir die
+                           <br>Ursache nicht denken, aus welcher Du, mein drin=
+                           <br>gendes Schreiben vom Samstag unbeantwortet ließest.
+                           <br>Krank kannst du nicht sein; denn sonst hätten
+                           <br>andre Leute geschrieben, und hier wüßte man es:
+                           <br>allein, man weiß hier nichts. Wie, wenn du
+                           <br>Briefe vom Fuße des Wikon erhalten hättest, wenn
+                           <br>man dir einen Tag bestimmt hätte, an dem Du
+                           <br>eintreffen solltest; wenn dieser Tag so nahe gewesen</p>
+                        
+                        <p>
+                           <br>wäre, daß Du plözlich hättest abreisen müssen...?!—
+                           <br>Auch dann wäre dir wenigstens so viel Zeit geblieben,
+                           <br>es deinem Salgar mit zwei Worten zu sagen.
+                           <br>Diesmal muß ich gestehen, steht mir nach dem
+                           <br>Sprichwort der Verstand still; denn ich bin ausser
+                           <br>stand mir dein Benehmen in dieser Sache zu er-
+                           <br>klären: allein, damit ich Dir nicht Unrecht thue
+                           <br>meine Colma! damit ich in Dir nicht irre
+                           <br>werden möge, bethe ich zu Gott, daß du am
+                           <br>lezten Montag krank gewesen seiest und nicht
+                           <br>habest schreiben können — und doch, auch
+                           <br>dieß will nicht helfen; ich hatte mich so</p>
+                        
+                        <p>
+                           <br>lange schon nach diesem Zeitpunkt gesehnt, ich
+                           <br>sah nun den seligen Moment mit einer Art –
+                           <br>v. Gewißheit vor Augen, und von Dir, ach! von
+                           <br>Dir Solma! wird er mir entrissen!
+                           <br>Ich sende nun die Schriften nicht ab, ich hofe
+                           <br>noch immer auf einen Ruf v. Nendorf, es ist
+                           <br>mir unmöglich die süße Hofnung aufzugeben,
+                           <br>und v. Dir Solma! erwarte ich daß du neuerdings
+                           <br>dieser Hofnung Gewißheit giebst.
+                           <br>Ich wünsche daß deine Gefühle seit leztem Posttag
+                           <br>angenehmer gewesen seien als die meinigen;
+                           <br>alles in meinem Hause bemerkt die Veränderung</p>
+                        
+                        <p>
+                           <br>die mit mir vorgegangen ist: ich gebe vor ich sei
+                           <br>traurig; weil ich mein leztes Geld ausgegeben habe
+                           <br>und nach diesem nicht mehr weiß wo ich
+                           <br>welches hernehmen soll; denn es sind noch 6
+                           <br>Wochen bis die Besoldung ausbezalt wird.
+                           <br>Gib mir Gewissheit Selma! ich bitte dich
+                           <br>gieb mir Gewissheit, Leben oder Tod! – aber
+                           <br>nur Gewissheit. –
+                           <br>Gott sei mit Dir, und gebe Dir frohe
+                           <br>Tage!
+                           <br>Jalgar.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No 13.
+                           D: den 14 Septbrr 1808.
+                           Es ist eine sonderbare Sache um die Menschen und um das
+                           menschliche Leben! ich erwartete gestern mit einer solchen
+                           Zuversicht einen Ruf v. d. Fürsten v. Taxis, durch das
+                           Organ des H. Praesidenten v. Vleiser, daß ich gestern
+                           früh schon meinen seit 8 Jaren gesammelten Not=
+                           pfenning, bei meinem Onkel HofMarschall aus Gold in
+                           Silber umsezte, um die Reise machen zu können; denn
+                           nach deinem Briefe No 12 durfte ich, im fall ich ohne
+                           officielle Weisung nicht gehen könnte, ein Schreiben des
+                           Fürsten an den H. Praesidenten voraussezen;
+                           ich gedachte heute Abend schon in Nendorff einzutreffen
+                           morgen meine Geschäfte dort zu machen und übermorg
+                           früh bey dir an der Quelle des Lebens zu sein!</p>
+                        
+                        <p>
+                           Von meiner angebeteten Celmine hofte ich gestern die schriftliche
+                           Versicherung zu erhalten daß mir endlich diese Seligkeit
+                           zu Teil werden wird. – Die Post kam schon um
+                           halb zwei uhr an; wie ein armer Gefangener wartete ich
+                           1 Stunde auf die entscheidenden Zeilen, endlich kam
+                           der Briefträger – Zeitungen, ein Amtsbericht –
+                           Sonst nichts für mich? nein mein Herr, diesmal
+                           nichts weiters. Lieber, goldner Freund! es kann nicht
+                           sein, heute muß ich einen Brief v. Heiligenberg haben. –
+                           Je nun; so suchen Sie die Post tasche durch, ob Etwas
+                           für Sie darinn ist? – ich suchte, ja warhaftig ich
+                           war undelikat genug zu suchen. Ach aber Ach!
+                           es war nichts für mich darinn. Ich könnte mich</p>
+                        
+                        <p>
+                           nicht beruhigen – /: bin ichs denn izt? :/ ich sandte nach
+                           der Post: der Briefträger hatte mir nichts gebracht
+                           und ich wüßte doch für ganz gewiß daß Briefe v.
+                           Heiligenberg für mich angekommen wären. – Allein
+                           auch hier wollte man v. Nichts wissen. : Ich hatte
+                           den Praesidenten v. der Sache prevenirt, ich hatte ihm gesagt
+                           daß Er warscheinlich ein Schreiben v. H. v. Leykam;
+                           auch dem Fürsten selbst erhalten werde, – und unge-
+                           fär was ich Dir geantwortet hatte: Er erwiderte mir
+                           daß ich recht geantwortet hätte, und /: als ich ihm
+                           Deinen ostensibeln Brief hinreichte :/ er keine fremde
+                           Briefe lese, daß er u. der H. Landgrav schon das lezte-
+                           mal ihn alle Augenblike gefragt habe ob ich denn noch</p>
+                        
+                        <p>
+                           4
+                           nicht v. meiner Comission zurük gekomen seie?
+                           Er könne mir aber auf 4 – 5 Tage Urlaub geben,
+                           wenn es notwendig seie. Zu hause hatte ich schon
+                           gesagt daß ich vielleicht einen dieser Tage zu dem
+                           Fürsten v. Taxis nach Hendorff gehen werde, und
+                           meine Frau hatte mich gebeten Sie mitzunehmen,
+                           um v. da, nach Vellheim z. ihrer Schwester zu gehen.
+                           Hofrath Kaiser hatte mir v. Regensburg geschrieben
+                           die noch in handen habenden schriften an H. v.
+                           Leykamm nach Hendorff z. senden. Ich ant=
+                           wortete ihm daß dies mittwochs /: heute :/ geschehen
+                           werde, wenn ich nicht an diesem Tage, wie ich
+                           hoffe, selbst dahin gehen und dem Fürsten mündlich</p>
+                        
+                        <p>
+                           5.
+                           über die Sache referiren würde. Heute ist Mittwoche
+                           ich weiß nicht was ich thun soll; ich zähte so
+                           sicher darauf abzureisen - ich bin nun auf
+                           allen Seiten Compromittirt, und kann mir die
+                           Ursache nicht denken, aus welcher Du, mein drin=
+                           gendes Schreiben vom Samstag unbeantwortet ließest.
+                           Krank kannst du nicht sein; denn sonst hätten
+                           andre Leute geschrieben, und hier wüßte man es:
+                           allein, man weiß hier nichts. Wie, wenn du
+                           Briefe vom Fuße des Wikon erhalten hättest, wenn
+                           man dir einen Tag bestimmt hätte, an dem Du
+                           eintreffen solltest; wenn dieser Tag so nahe gewesen</p>
+                        
+                        <p>
+                           wäre, daß Du plözlich hättest abreisen müssen...?!—
+                           Auch dann wäre dir wenigstens so viel Zeit geblieben,
+                           es deinem Salgar mit zwei Worten zu sagen.
+                           Diesmal muß ich gestehen, steht mir nach dem
+                           Sprichwort der Verstand still; denn ich bin ausser
+                           stand mir dein Benehmen in dieser Sache zu er-
+                           klären: allein, damit ich Dir nicht Unrecht thue
+                           meine Colma! damit ich in Dir nicht irre
+                           werden möge, bethe ich zu Gott, daß du am
+                           lezten Montag krank gewesen seiest und nicht
+                           habest schreiben können — und doch, auch
+                           dieß will nicht helfen; ich hatte mich so</p>
+                        
+                        <p>
+                           lange schon nach diesem Zeitpunkt gesehnt, ich
+                           sah nun den seligen Moment mit einer Art –
+                           v. Gewißheit vor Augen, und von Dir, ach! von
+                           Dir Solma! wird er mir entrissen!
+                           Ich sende nun die Schriften nicht ab, ich hofe
+                           noch immer auf einen Ruf v. Nendorf, es ist
+                           mir unmöglich die süße Hofnung aufzugeben,
+                           und v. Dir Solma! erwarte ich daß du neuerdings
+                           dieser Hofnung Gewißheit giebst.
+                           Ich wünsche daß deine Gefühle seit leztem Posttag
+                           angenehmer gewesen seien als die meinigen;
+                           alles in meinem Hause bemerkt die Veränderung</p>
+                        
+                        <p>
+                           die mit mir vorgegangen ist: ich gebe vor ich sei
+                           traurig; weil ich mein leztes Geld ausgegeben habe
+                           und nach diesem nicht mehr weiß wo ich
+                           welches hernehmen soll; denn es sind noch 6
+                           Wochen bis die Besoldung ausbezalt wird.
+                           Gib mir Gewissheit Selma! ich bitte dich
+                           gieb mir Gewissheit, Leben oder Tod! – aber
+                           nur Gewissheit. –
+                           Gott sei mit Dir, und gebe Dir frohe
+                           Tage!
+                           Jalgar.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

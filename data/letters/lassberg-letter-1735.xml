@@ -9,12 +9,15 @@
                     <resp>Processing, NER and Topic Modelling</resp>
                     <name>Michael Schonhardt</name>
                 </respStmt>
+                <respStmt xml:id="claude">
+                    <resp>Annotation review, normalization, translation and summary (AI-generated)</resp>
+                    <name>Claude Opus 5.5 (Anthropic)</name>
+                </respStmt>
             </titleStmt>
             <publicationStmt>
-                <p>Textfassung auf Basis der Transkription durch Transkribus korrigiert und in TEI
-                    überführt. Automatisierte NER-Erkennung und Identifikation durch Flair geprüft,
-                    korrigiert und ergänzt. Normalisierung, Zusammenfassung und Übersetzung durch
-                    GPT-4. Lizenz: </p>
+                <p>Textfassung auf Basis der Transkription in Transkribus, korrigiert und in TEI überführt.
+                    Normalisierung, Übersetzung und Zusammenfassung sind KI-erzeugt (siehe @resp der
+                    jeweiligen Fassung). Korrespondenzdaten nach Harris 1991.</p>
                 <availability>
                     <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY
                         4.0</licence>
@@ -25,13 +28,10 @@
                     <msIdentifier>
                         <settlement>Basel</settlement>
                         <repository>Staatsarchiv des Kantons Basel-Stadt</repository>
-                        <idno type="signature"/>
+                        <idno type="signature">PA 82a B 9</idno>
                         <idno type="register-harris">2472</idno>
                         <idno type="register-lassberg"/>
                     </msIdentifier>
-                    <additional>
-                        <surrogates> <bibl type="printed"><ref/></bibl> </surrogates>
-                    </additional>
                 </msDesc>
             </sourceDesc>
         </fileDesc>
@@ -52,46 +52,29 @@
                 </correspAction>
 
                 <!-- modelled using https://encoding-correspondence.bbaw.de/v1/CMIF.html as reference -->
-                <note type="mentioned"> <ref type="cmif:mentionsBibl"
-                    target="../register/lassberg-literature.xml#lassberg-literature-0125"
-                    ><rs>Anzeige einer alten Handschrift der Aeneis des Heinrich von Veldeck, in:
-                    Beyträge zur Geschichte und Literatur, vorzüglich aus den Schätzen der Königl.
-                    Hof- und Centralbibliothek zu München. 7.</rs></ref> <ref type="unknownType"
-                    target=""><rs>Unknown</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0300"
-                    ><rs>Marquard Wocher</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0592"
-                    ><rs>Charlotte Grimm</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0540"
-                    ><rs>Johannes Pupikofer</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0527"><rs>Franz
-                    Joseph Stalder</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0170"><rs>Jacob
-                    Grimm</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0362"
-                    ><rs>Wilhelm Grimm</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0019"
-                    ><rs>Basel</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0226"
-                    ><rs>Raperswil</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0166"
-                    ><rs>Zürich</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0286"><rs>Wasserkirche,
-                    Zürich</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0097"
-                    ><rs>München</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0270"><rs>Muri</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0284"><rs>Rigi</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0287"
-                    ><rs>Beromünster</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0288"><rs>Kloster St.
-                    Urban</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0053"
-                    ><rs>Göttingen</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0285"
-                    ><rs>Wiesbaden</rs></ref> </note>
+                <note type="mentioned">
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0019"><rs>Basel</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0300"><rs>Marquard Wocher</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0226"><rs>Raperswil</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0166"><rs>Zürich</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0286"><rs>Wasserkirche, Zürich</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0593"><rs>Bernhard Joseph Docen</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-literature.xml#lassberg-literature-0125"><rs>Anzeige einer alten Handschrift der Aeneis des Heinrich von Veldeck, in: Beyträge zur Geschichte und Literatur, vorzüglich aus den Schätzen der Königl. Hof- und Centralbibliothek zu München. 7.</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0097"><rs>München</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0001"><rs>Aarau</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0270"><rs>Muri</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0284"><rs>Rigi</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0179"><rs>Johann Adam Pupikofer</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0287"><rs>Beromünster</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0527"><rs>Franz Joseph Stalder</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0288"><rs>Kloster St. Urban</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0053"><rs>Göttingen</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0170"><rs>Jacob Grimm</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0362"><rs>Wilhelm Grimm</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0592"><rs>Charlotte Grimm</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0285"><rs>Wiesbaden</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0367"><rs>Wilhelm Wackernagel</rs></ref>
+                </note>
             </correspDesc>
         </profileDesc>
         <revisionDesc>
@@ -109,219 +92,213 @@
                     proofreading</change>
                 <change when="2025-03-06" who="#MiS" status="done">Finished markup</change>
                 <change when="2026-07-12" who="#status-migration" status="published">Published online (status-model migration: previously register status 'online'; encoding review pending)</change>
+                <change when="2026-11-17" who="#claude" status="done">Annotation review (links, opener/closer, archival notes), normalization, translation and summary regenerated (AI-generated, resp #claude); awaiting editorial review</change>
+                <change when="2026-11-17" who="#MiS" status="reviewed">Editorial review, Wackernagel correspondence package 2 (encoding, links, AI-generated texts accepted)</change>
+                <change when="2026-11-17" who="#sync-letter-status" status="published">Published online</change>
             </listChange>
         </revisionDesc>
     </teiHeader>
     <text>
         <body>
             <div type="original" resp="#transkribus #MiS">
-                <p><pb n="1" corresp="../pagexml/1735/1735-1.xml"/><lb
-                    xml:id="lassberg-letter-1735-1-1" n="1" corresp="tr_1_tl_2"/>Basel 8/8/33. <lb
-                    xml:id="lassberg-letter-1735-1-2" n="2" corresp="tr_1_tl_3"/>Hochwohlgeborner
-                    Herr, <lb xml:id="lassberg-letter-1735-1-3" n="3" corresp="tr_1_tl_4"
-                    />Hochzuvererender Herr Baron! <lb xml:id="lassberg-letter-1735-1-4" n="4"
-                    corresp="tr_1_tl_5"/>Das traurige Ereignis das ich gleich nach meiner Rückehr
-                    hier erlebte, <lb xml:id="lassberg-letter-1735-1-5" n="5" corresp="tr_1_tl_6"
-                    />die Unruhe und Verwirrung, in der sich Alles befindet, hat er mir erst <lb
-                    xml:id="lassberg-letter-1735-1-6" n="6" corresp="tr_1_tl_7"/>jetzt gestattet
-                    Ihrem Befehl zu genügen und zur Wiederlangung <lb
-                    xml:id="lassberg-letter-1735-1-7" n="7" corresp="tr_1_tl_8"/>des bewußten <rs
-                    type="object" key="">Altarbildes</rs> Schritte zu thun. Er steht in der
-                    Stadtgerichts <lb break="no" xml:id="lassberg-letter-1735-1-8" n="8"
-                    corresp="tr_1_tl_9"/>schreibung wohl aufgehoben da und wird mir, sobald ich es
-                    verlange, <lb xml:id="lassberg-letter-1735-1-9" n="9" corresp="tr_1_tl_10"
-                    />ausgeliefert werden. Das ist bloss ungewiss, ob vielleicht noch uner <lb
+<pb n="1" corresp="../pagexml/lassberg-letter-1735/lassberg-letter-1735-1.xml"/> <opener><dateline>
+<lb
+                    xml:id="lassberg-letter-1735-1-1" n="1" corresp="tr_1_tl_2"/><rs type="place" key="../register/lassberg-places.xml#lassberg-place-0019">Basel</rs> <date when="1833-08-08">8/8/33</date>.</dateline> <salute>
+<lb
+                    xml:id="lassberg-letter-1735-1-2" n="2" corresp="tr_1_tl_3"/>Hochwohlgeborner Herr, 
+<lb xml:id="lassberg-letter-1735-1-3" n="3" corresp="tr_1_tl_4"
+                    />Hochzuvererender Herr Baron!</salute></opener> <p>
+<lb xml:id="lassberg-letter-1735-1-4" n="4"
+                    corresp="tr_1_tl_5"/>Das traurige Ereignis das ich gleich nach meiner Rückehr hier erlebte, 
+<lb xml:id="lassberg-letter-1735-1-5" n="5" corresp="tr_1_tl_6"
+                    />die Unruhe und Verwirrung, in der sich Alles befindet, hat es mir erst 
+<lb
+                    xml:id="lassberg-letter-1735-1-6" n="6" corresp="tr_1_tl_7"/>jetzt gestattet Ihrem Befehle zu genügen und zur Wiedererlangung 
+<lb
+                    xml:id="lassberg-letter-1735-1-7" n="7" corresp="tr_1_tl_8"/>des bewußten <rs type="object" key="">Altarbildes</rs> Schritte zu thun. Es steht in der Stadtgerichts 
+<lb break="no" xml:id="lassberg-letter-1735-1-8" n="8"
+                    corresp="tr_1_tl_9"/>schreiberey wohl aufgehoben da und wird mir, sobald ich es verlange, 
+<lb xml:id="lassberg-letter-1735-1-9" n="9" corresp="tr_1_tl_10"
+                    />ausgeliefert werden. Man ist bloss ungewiss, ob vielleicht noch uner 
+<lb
                     break="no" xml:id="lassberg-letter-1735-1-10" n="10" corresp="tr_1_tl_11"
-                    />ledigte Speditionskosten darauf haften: ich soll Sie fragen ob Sie <lb
-                    xml:id="lassberg-letter-1735-1-11" n="11" corresp="tr_1_tl_12"/>sich erinnern,
-                    in welcher Art Sie es hergesendet haben, gleich auf <lb
-                    xml:id="lassberg-letter-1735-1-12" n="12" corresp="tr_1_tl_13"/>Ihre oder auf
-                    der <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0300"
-                    >Verstorbenen</rs> Kosten? Es kommt ganz auf Ihr <lb
-                    xml:id="lassberg-letter-1735-1-13" n="13" corresp="tr_1_tl_14"/>Gedächtnis an.
-                    Wie befehlen Sie nun, geehrtester Herr Baron, <lb
-                    xml:id="lassberg-letter-1735-1-14" n="14" corresp="tr_1_tl_15"/>die Übersendung?
-                    Doch woll mit einer Frachtfuhre? Zur Post <lb xml:id="lassberg-letter-1735-1-15"
-                    n="15" corresp="tr_1_tl_16"/>würde es zu theuer seyn. Und ich denke, den grossen
-                    Querbalken, <lb xml:id="lassberg-letter-1735-1-16" n="16" corresp="tr_1_tl_17"
-                    />den ein Mann kaum erheben kann und auf dem nichts steht als <lb
-                    xml:id="lassberg-letter-1735-1-17" n="17" corresp="tr_1_tl_18"/>ein Vers aus den
-                    Psalmen, brauche ich nicht mit ein zu packen? <pb n="2"
-                    corresp="../pagexml/1735/1735-2.xml"/><lb xml:id="lassberg-letter-1735-2-1"
-                    n="1" corresp="tr_1_tl_1"/>Wie schön war die Reise, wie schön besonders durch
-                    Ihre unverdiente Freundlich <lb break="no" xml:id="lassberg-letter-1735-2-2"
-                    n="2" corresp="tr_1_tl_2"/>keit! Aber Trauer und Verdruss und trübe Erwartungen
-                    stoeren mir seit <lb xml:id="lassberg-letter-1735-2-3" n="3" corresp="tr_1_tl_3"
-                    />jenem unseligen Kriegstage alle Nachfreude der Erinnerung. Morgen wird es <lb
-                    xml:id="lassberg-letter-1735-2-4" n="4" corresp="tr_1_tl_4"/>entschieden werden,
-                    ob <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0019"
-                    >Basel</rs> eine Belagerung wagt oder sich von den Radicalen <lb
-                    xml:id="lassberg-letter-1735-2-5" n="5" corresp="tr_1_tl_5"/>Gesetze
-                    vorschreiben laest, ob wir eidgenössische Truppen einnehmen oder <lb
-                    xml:id="lassberg-letter-1735-2-6" n="6" corresp="tr_1_tl_6"/>nicht. Beides ist
-                    schlimm, aber das Eine schlimmer, und ich fürchte, man werde <lb
-                    xml:id="lassberg-letter-1735-2-7" n="7" corresp="tr_1_tl_7"/>gerade dazu sich
-                    entschliessen. <lb xml:id="lassberg-letter-1735-2-8" n="8" corresp="tr_1_tl_8"
-                    />Von <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0226"
-                    >Rapperschwil</rs> aus gieng ich, weil das schlechte Wetter anhielt, wieder <lb
-                    xml:id="lassberg-letter-1735-2-9" n="9" corresp="tr_1_tl_9"/>nach <rs
-                    type="place" key="../register/lassberg-places.xml#lassberg-place-0166"
-                    >Zürich</rs>. Dort fanden sich auf der <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0286">Wasserkirche</rs> noch
-                    schöne Sachen vor, <lb xml:id="lassberg-letter-1735-2-10" n="10"
-                    corresp="tr_1_tl_10"/>z. B. eine Logik u. Rhetorik aus dem Anfange des XI Jh.
-                    mit deutschen Bei <lb break="no" xml:id="lassberg-letter-1735-2-11" n="11"
-                    corresp="tr_1_tl_11"/>spielen, und auch der Text halb deutsch halb lateinisch.
-                    Unter den Bei <lb break="no" xml:id="lassberg-letter-1735-2-12" n="12"
-                    corresp="tr_1_tl_12"/>spielen auch deutsche Verse, dieselben die <rs
-                    type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0592"
-                    >Docen</rs> in <rs type="bibl"
-                    key="../register/lassberg-literature.xml#lassberg-literature-0125">Archivs
-                    Beiträgen Bd VII</rs>, <lb xml:id="lassberg-letter-1735-2-13" n="13"
-                    corresp="tr_1_tl_13"/>aus virgilianischen Glossen zu <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0097">München</rs> bekannt
-                    gemacht hat. Besitzen <lb xml:id="lassberg-letter-1735-2-14" n="14"
-                    corresp="tr_1_tl_14"/>Sie die Beitr. und dürfte ich Sie dann auf einige Tage
-                    darum bitten, um <lb xml:id="lassberg-letter-1735-2-15" n="15"
-                    corresp="tr_1_tl_15"/>diesen und die folgenden Bände? Von Arau aus begab ich
-                    mich nach <lb xml:id="lassberg-letter-1735-2-16" n="16" corresp="tr_1_tl_16"
-                    /><rs type="place" key="../register/lassberg-places.xml#lassberg-place-0270"
-                    >Muri</rs>; von da, weil nun endlich das Wetter schön war, und wie schön! <lb
-                    xml:id="lassberg-letter-1735-2-17" n="17" corresp="tr_1_tl_17"/>auf den <rs
-                    type="place" key="../register/lassberg-places.xml#lassberg-place-0284"
-                    >Rigi</rs>. Da traf ich auch Herrn <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0540"
-                    >Pupikofer</rs> wieder an. <lb xml:id="lassberg-letter-1735-2-18" n="18"
-                    corresp="tr_1_tl_18"/>Nach <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0287">Beromünster</rs> kam
-                    ich zu spät: <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0527">Stalder</rs>
-                    war einige Stunden vorher begraben <lb xml:id="lassberg-letter-1735-2-19" n="19"
-                    corresp="tr_1_tl_19"/>worden. Auch in <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0288">S. Urban</rs> bin ich
-                    gewesen. Die klösterliche Zucht <lb xml:id="lassberg-letter-1735-2-20" n="20"
-                    corresp="tr_1_tl_20"/>ist da eben nicht gar strenge. <lb
-                    xml:id="lassberg-letter-1735-2-21" n="21" corresp="tr_1_tl_21"/>Von <rs
-                    type="place" key="../register/lassberg-places.xml#lassberg-place-0053"
-                    >Göttingen</rs> habe ich traurige Briefe. Dem Br. <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0170">Grimm</rs>
-                    ist eine <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0592"
-                    >Schwester</rs> <lb xml:id="lassberg-letter-1735-2-22" n="22"
-                    corresp="tr_1_tl_22"/>gestorben. <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0362">Wilhelm</rs>
-                    ist in <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0285">Wiesbaden</rs>. <pb
-                    n="3" corresp="../pagexml/1735/1735-3.xml"/><lb
-                    xml:id="lassberg-letter-1735-3-1" n="1" corresp="tr_1_tl_1"/>Verzeihen Sie mir
-                    geneigtest die schlechte Schrift und die Eilfertigkeit dieses <lb
-                    xml:id="lassberg-letter-1735-3-2" n="2" corresp="tr_1_tl_2"/>Briefes, ich muss
-                    zum Appell u. dann wahrscheinlich auf die Wache. Aus dem <lb
-                    xml:id="lassberg-letter-1735-3-3" n="3" corresp="tr_1_tl_3"/>Studieren wird in
-                    diesen Zeiten nicht viel. <lb xml:id="lassberg-letter-1735-3-4" n="4"
-                    corresp="tr_1_tl_4"/>Darf ich Sie, schon des <rs type="object" key=""
-                    >Altarbildes</rs> wegen, um eine recht baldige Antwort <lb
-                    xml:id="lassberg-letter-1735-3-5" n="5" corresp="tr_1_tl_5"/>bitten. Empfehlen
-                    Sie mich Ihren werthen Hausgenossen bestens und <lb
-                    xml:id="lassberg-letter-1735-3-6" n="6" corresp="tr_1_tl_6"/>erhalten Sie mir
-                    Ihr freundliches Wohlwollen, der ich bin, <lb xml:id="lassberg-letter-1735-3-7"
-                    n="7" corresp="tr_1_tl_7"/>hochzuverehrender Herr Baron <lb
-                    xml:id="lassberg-letter-1735-3-8" n="8" corresp="tr_1_tl_8"/>Ihr gehorsamst
-                    ergebener <lb xml:id="lassberg-letter-1735-3-9" n="9" corresp="tr_1_tl_9"/>Wilh.
-                    Wackernagel. <pb n="4" corresp="../pagexml/1735/1735-4.xml"/><lb
-                    xml:id="lassberg-letter-1735-4-1" n="1" corresp="tr_1_tl_1"/>Quomodo sedes sola
-                    civitas plena populo? <lb xml:id="lassberg-letter-1735-4-2" n="2"
-                    corresp="tr_1_tl_2"/>facta est quare redua domina gentinur. </p>
+                    />ledigte Speditionskosten darauf haften: ich soll Sie fragen ob Sie 
+<lb
+                    xml:id="lassberg-letter-1735-1-11" n="11" corresp="tr_1_tl_12"/>sich erinnern, in welcher Art Sie es hergesendet haben, gleich auf 
+<lb
+                    xml:id="lassberg-letter-1735-1-12" n="12" corresp="tr_1_tl_13"/>Ihre oder auf des <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0300">Verstorbenen</rs> Kosten? Es kommt ganz auf Ihr 
+<lb
+                    xml:id="lassberg-letter-1735-1-13" n="13" corresp="tr_1_tl_14"/>Gedächtnis an. Wie befehlen Sie nun, geehrtester Herr Baron, 
+<lb
+                    xml:id="lassberg-letter-1735-1-14" n="14" corresp="tr_1_tl_15"/>die Übersendung? Doch wohl mit einer Frachtfuhre? Zur Post 
+<lb xml:id="lassberg-letter-1735-1-15"
+                    n="15" corresp="tr_1_tl_16"/>würde es zu theuer seyn. Und ich denke, den grossen Querbalken, 
+<lb xml:id="lassberg-letter-1735-1-16" n="16" corresp="tr_1_tl_17"
+                    />den ein Mann kaum erheben kann und auf dem nichts steht als 
+<lb
+                    xml:id="lassberg-letter-1735-1-17" n="17" corresp="tr_1_tl_18"/>ein Vers aus den Psalmen, brauche ich nicht mit ein zu packen? 
+<pb n="2"
+                    corresp="../pagexml/lassberg-letter-1735/lassberg-letter-1735-2.xml"/> 
+<lb xml:id="lassberg-letter-1735-2-1"
+                    n="1" corresp="tr_1_tl_1"/>Wie schön war die Reise, wie schön besonders durch Ihre unverdiente Freundlich 
+<lb break="no" xml:id="lassberg-letter-1735-2-2"
+                    n="2" corresp="tr_1_tl_2"/>keit! Aber Trauer und Verdruss und trübe Erwartungen stoeren mir seit 
+<lb xml:id="lassberg-letter-1735-2-3" n="3" corresp="tr_1_tl_3"
+                    />jenem unseligen Kriegstage alle Nachfreude der Erinnerung. Morgen wird es 
+<lb
+                    xml:id="lassberg-letter-1735-2-4" n="4" corresp="tr_1_tl_4"/>entschieden werden, ob <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0019">Basel</rs> eine Belagerung wagt oder sich von den Radicalen 
+<lb
+                    xml:id="lassberg-letter-1735-2-5" n="5" corresp="tr_1_tl_5"/>Gesetze vorschreiben laest, ob wir eidgenössische Truppen einnehmen oder 
+<lb
+                    xml:id="lassberg-letter-1735-2-6" n="6" corresp="tr_1_tl_6"/>nicht. Beides ist schlimm, aber das Eine schlimmer, und ich fürchte, man werde 
+<lb
+                    xml:id="lassberg-letter-1735-2-7" n="7" corresp="tr_1_tl_7"/>gerade dazu sich entschliessen. 
+<lb xml:id="lassberg-letter-1735-2-8" n="8" corresp="tr_1_tl_8"
+                    />Von <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0226">Rapperschwil</rs> aus gieng ich, weil das schlechte Wetter anhielt, wieder 
+<lb
+                    xml:id="lassberg-letter-1735-2-9" n="9" corresp="tr_1_tl_9"/>nach <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0166">Zürich</rs>. Dort fanden sich auf der <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0286">Wasserkirche</rs> noch schöne Sachen vor, 
+<lb xml:id="lassberg-letter-1735-2-10" n="10"
+                    corresp="tr_1_tl_10"/>z. B. eine Logik u. Rhetorik aus dem Anfange des XI Jh. mit deutschen Bei 
+<lb break="no" xml:id="lassberg-letter-1735-2-11" n="11"
+                    corresp="tr_1_tl_11"/>spielen, und auch der Text halb deutsch halb lateinisch. Unter den Bei 
+<lb break="no" xml:id="lassberg-letter-1735-2-12" n="12"
+                    corresp="tr_1_tl_12"/>spielen auch deutsche Verse, dieselben die <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0593">Docen</rs> in <rs type="bibl" key="../register/lassberg-literature.xml#lassberg-literature-0125">Archivs Beiträgen Bd VII</rs>, 
+<lb xml:id="lassberg-letter-1735-2-13" n="13"
+                    corresp="tr_1_tl_13"/>aus virgilianischen Glossen zu <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0097">München</rs> bekannt gemacht hat. Besitzen 
+<lb xml:id="lassberg-letter-1735-2-14" n="14"
+                    corresp="tr_1_tl_14"/>Sie die Beitr. und dürfte ich Sie dann auf einige Tage darum bitten, um 
+<lb xml:id="lassberg-letter-1735-2-15" n="15"
+                    corresp="tr_1_tl_15"/>diesen und die folgenden Bände? Von <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0001">Arau</rs> aus begab ich mich nach 
+<lb xml:id="lassberg-letter-1735-2-16" n="16" corresp="tr_1_tl_16"
+                    /><rs type="place" key="../register/lassberg-places.xml#lassberg-place-0270">Muri</rs>; von da, weil nun endlich das Wetter schön war, und wie schön! 
+<lb
+                    xml:id="lassberg-letter-1735-2-17" n="17" corresp="tr_1_tl_17"/>auf den <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0284">Rigi</rs>. Da traf ich auch Herrn <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0179">Pupikofer</rs> wieder an. 
+<lb xml:id="lassberg-letter-1735-2-18" n="18"
+                    corresp="tr_1_tl_18"/>Nach <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0287">Beromünster</rs> kam ich zu spät: <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0527">Stalder</rs> war einige Stunden vorher begraben 
+<lb xml:id="lassberg-letter-1735-2-19" n="19"
+                    corresp="tr_1_tl_19"/>worden. Auch in <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0288">S. Urban</rs> bin ich gewesen. Die klösterliche Zucht 
+<lb xml:id="lassberg-letter-1735-2-20" n="20"
+                    corresp="tr_1_tl_20"/>ist da eben nicht gar strenge. 
+<lb
+                    xml:id="lassberg-letter-1735-2-21" n="21" corresp="tr_1_tl_21"/>Von <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0053">Göttingen</rs> habe ich traurige Briefe. Dem <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0170 ../register/lassberg-persons.xml#lassberg-correspondent-0362">Br. Grimm</rs> ist eine <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0592">Schwester</rs> 
+<lb xml:id="lassberg-letter-1735-2-22" n="22"
+                    corresp="tr_1_tl_22"/>gestorben. <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0362">Wilhelm</rs> ist in <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0285">Wiesbaden</rs>. 
+<pb
+                    n="3" corresp="../pagexml/lassberg-letter-1735/lassberg-letter-1735-3.xml"/> 
+<lb
+                    xml:id="lassberg-letter-1735-3-1" n="1" corresp="tr_1_tl_1"/>Verzeihen Sie mir geneigtest die schlechte Schrift und die Eilfertigkeit dieses 
+<lb
+                    xml:id="lassberg-letter-1735-3-2" n="2" corresp="tr_1_tl_2"/>Briefes, ich muss zum Appell u. dann wahrscheinlich auf die Wache. Aus dem 
+<lb
+                    xml:id="lassberg-letter-1735-3-3" n="3" corresp="tr_1_tl_3"/>Studieren wird in diesen Zeiten nicht viel. 
+<lb xml:id="lassberg-letter-1735-3-4" n="4"
+                    corresp="tr_1_tl_4"/>Darf ich Sie, schon des <rs type="object" key="">Altarbildes</rs> wegen, um eine recht baldige Antwort 
+<lb
+                    xml:id="lassberg-letter-1735-3-5" n="5" corresp="tr_1_tl_5"/>bitten.</p> <closer><salute>Empfehlen Sie mich Ihren werthen Hausgenossen bestens und 
+<lb
+                    xml:id="lassberg-letter-1735-3-6" n="6" corresp="tr_1_tl_6"/>erhalten Sie mir Ihr freundliches Wohlwollen, der ich bin, 
+<lb xml:id="lassberg-letter-1735-3-7"
+                    n="7" corresp="tr_1_tl_7"/>hochzuverehrender Herr Baron 
+<lb
+                    xml:id="lassberg-letter-1735-3-8" n="8" corresp="tr_1_tl_8"/>Ihr gehorsamst ergebener</salute> <signed>
+<lb xml:id="lassberg-letter-1735-3-9" n="9" corresp="tr_1_tl_9"/><rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0367">Wilh. Wackernagel</rs>.</signed></closer> 
+<pb n="4" corresp="../pagexml/lassberg-letter-1735/lassberg-letter-1735-4.xml"/> <postscript><p>
+<lb
+                    xml:id="lassberg-letter-1735-4-1" n="1" corresp="tr_1_tl_1"/>Quomodo sedet sola civitas plena populo? 
+<lb xml:id="lassberg-letter-1735-4-2" n="2"
+                    corresp="tr_1_tl_2"/>facta est quasi vidua domina gentium.</p></postscript>
             </div>
-            <div type="normalized" resp="#GPT4">
-                <p>Basel 8/8/33. Hochwohlgeborener Herr, Hochzuverehrender Herr Baron! Das traurige
-                    Ereignis, das ich gleich nach meiner Rückkehr hier erlebte, die Unruhe und
-                    Verwirrung, in der sich alles befindet, hat es mir erst jetzt gestattet, Ihrem
-                    Befehl zu genügen und zur Wiederlangung des bewussten Altarbildes Schritte zu
-                    tun. Es steht in der Stadtgerichtsschreibung wohl aufgehoben da und wird mir,
-                    sobald ich es verlange, ausgeliefert werden. Es ist bloß ungewiss, ob vielleicht
-                    noch unerledigte Speditionskosten darauf haften: Ich soll Sie fragen, ob Sie
-                    sich erinnern, in welcher Art Sie es hergesendet haben, gleich auf Ihre oder auf
-                    der Verstorbenen Kosten? Es kommt ganz auf Ihr Gedächtnis an. Wie befehlen Sie
-                    nun, geehrtester Herr Baron, die Übersendung? Doch wohl mit einer Frachtfuhre?
-                    Zur Post würde es zu teuer sein. Und ich denke, den großen Querbalken, den ein
-                    Mann kaum erheben kann und auf dem nichts steht als ein Vers aus den Psalmen,
-                    brauche ich nicht mit einzupacken? Wie schön war die Reise, wie schön besonders
-                    durch Ihre unverdiente Freundlichkeit! Aber Trauer und Verdruss und trübe
+            <div type="normalized" resp="#claude">
+                <p>Basel, 8. August 1833. Hochwohlgeborener Herr, hochzuverehrender Herr Baron!
+                    Das traurige Ereignis, das ich gleich nach meiner Rückkehr hier erlebte, die
+                    Unruhe und Verwirrung, in der sich alles befindet, hat es mir erst jetzt
+                    gestattet, Ihrem Befehl zu genügen und zur Wiedererlangung des bewussten
+                    Altarbildes Schritte zu tun. Es steht in der Stadtgerichtsschreiberei wohl
+                    aufgehoben da und wird mir, sobald ich es verlange, ausgeliefert werden. Man ist bloß ungewiss, ob vielleicht noch unerledigte Speditionskosten darauf
+                    haften: Ich soll Sie fragen, ob Sie sich erinnern, in welcher Art Sie es
+                    hergesendet haben, gleich auf Ihre oder auf des Verstorbenen Kosten? Es
+                    kommt ganz auf Ihr Gedächtnis an. Wie befehlen Sie nun, geehrtester Herr
+                    Baron, die Übersendung? Doch wohl mit einer Frachtfuhre? Zur Post würde es
+                    zu teuer sein. Und ich denke, den großen Querbalken, den ein Mann kaum heben
+                    kann und auf dem nichts steht als ein Vers aus den Psalmen, brauche ich
+                    nicht mit einzupacken? Wie schön war die Reise, wie schön besonders durch
+                    Ihre unverdiente Freundlichkeit! Aber Trauer und Verdruss und trübe
                     Erwartungen stören mir seit jenem unseligen Kriegstage alle Nachfreude der
                     Erinnerung. Morgen wird es entschieden werden, ob Basel eine Belagerung wagt
-                    oder sich von den Radikalen Gesetze vorschreiben lässt, ob wir eidgenössische
-                    Truppen einnehmen oder nicht. Beides ist schlimm, aber das eine schlimmer, und
-                    ich fürchte, man werde gerade dazu sich entschließen. Von Rapperswil aus ging
-                    ich, weil das schlechte Wetter anhielt, wieder nach Zürich. Dort fanden sich auf
-                    der Wasserkirche noch schöne Sachen vor, z. B. eine Logik und Rhetorik aus dem
-                    Anfange des XI Jh. mit deutschen Beispielen, und auch der Text halb deutsch halb
-                    lateinisch. Unter den Beispielen auch deutsche Verse, dieselben die Docen in
-                    Archivs Beiträgen Bd VII, aus virgilianischen Glossen zu München bekannt gemacht
-                    hat. Besitzen Sie die Beitr. und dürfte ich Sie dann auf einige Tage darum
+                    oder sich von den Radikalen Gesetze vorschreiben lässt, ob wir
+                    eidgenössische Truppen einnehmen oder nicht. Beides ist schlimm, aber das
+                    eine schlimmer, und ich fürchte, man werde sich gerade dazu entschließen.
+                    Von Rapperswil aus ging ich, weil das schlechte Wetter anhielt, wieder nach
+                    Zürich. Dort fanden sich auf der Wasserkirche noch schöne Sachen vor, zum
+                    Beispiel eine Logik und Rhetorik aus dem Anfange des 11. Jahrhunderts mit
+                    deutschen Beispielen und auch der Text halb deutsch, halb lateinisch. Unter
+                    den Beispielen auch deutsche Verse, dieselben, die Docen in Aretins
+                    Beiträgen Band VII aus vergilischen Glossen zu München bekannt gemacht hat.
+                    Besitzen Sie die Beiträge, und dürfte ich Sie dann auf einige Tage darum
                     bitten, um diesen und die folgenden Bände? Von Aarau aus begab ich mich nach
-                    Muri; von da, weil nun endlich das Wetter schön war, und wie schön! auf den
-                    Rigi. Da traf ich auch Herrn Pupikofer wieder an. Nach Beromünster kam ich zu
-                    spät: Stalder war einige Stunden vorher begraben worden. Auch in S. Urban bin
-                    ich gewesen. Die klösterliche Zucht ist da eben nicht gar strenge. Von Göttingen
-                    habe ich traurige Briefe. Dem Br. Grimm ist eine Schwester gestorben. Wilhelm
-                    ist in Wiesbaden. Verzeihen Sie mir geneigtest die schlechte Schrift und die
-                    Eilfertigkeit dieses Briefes, ich muss zum Appell und dann wahrscheinlich auf
-                    die Wache. Aus dem Studieren wird in diesen Zeiten nicht viel. Darf ich Sie,
-                    schon des Altarbildes wegen, um eine recht baldige Antwort bitten. Empfehlen Sie
-                    mich Ihren werten Hausgenossen bestens und erhalten Sie mir Ihr freundliches
-                    Wohlwollen, der ich bin, hochzuverehrender Herr Baron Ihr gehorsamst ergebener
-                    Wilh. Wackernagel. Quomodo sedes sola civitas plena populo? Facta est quare
-                    redua domina gentium.</p>
+                    Muri, von da, weil nun endlich das Wetter schön war, und wie schön!, auf den
+                    Rigi. Da traf ich auch Herrn Pupikofer wieder an. Nach Beromünster kam ich
+                    zu spät: Stalder war einige Stunden vorher begraben worden. Auch in St.
+                    Urban bin ich gewesen; die klösterliche Zucht ist da eben nicht gar streng.
+                    Von Göttingen habe ich traurige Briefe: Den Brüdern Grimm ist eine Schwester
+                    gestorben. Wilhelm ist in Wiesbaden. Verzeihen Sie mir geneigtest die
+                    schlechte Schrift und die Eilfertigkeit dieses Briefes, ich muss zum Appell
+                    und dann wahrscheinlich auf die Wache. Aus dem Studieren wird in diesen
+                    Zeiten nicht viel. Darf ich Sie, schon des Altarbildes wegen, um eine recht
+                    baldige Antwort bitten? Empfehlen Sie mich Ihren werten Hausgenossen bestens
+                    und erhalten Sie mir Ihr freundliches Wohlwollen, der ich bin,
+                    hochzuverehrender Herr Baron, Ihr gehorsamst ergebener Wilhelm Wackernagel.
+                    Quomodo sedet sola civitas plena populo? facta est quasi vidua domina gentium.</p>
             </div>
-            <div type="translation" resp="#GPT4">
-                <p>Basel 8/8/33. Most Noble Sir, Highly Esteemed Mr. Baron! The sad event that I
-                    experienced immediately after my return here, the unrest and confusion in which
-                    everything finds itself, has only now allowed me to comply with your command and
-                    to take steps to recover the aforementioned altar piece. It is well preserved in
-                    the city's court records and will be delivered to me as soon as I demand it. It
-                    is just uncertain whether there are any pending shipping costs attached to it: I
-                    should ask you if you remember how you sent it here, whether on your own costs
-                    or those of the deceased? It all depends on your memory. How do you wish, most
-                    esteemed Mr. Baron, the transmission to be? Perhaps by freight wagon? Sending it
-                    by post would be too expensive. And I suppose I do not need to include the large
-                    crossbeam, which a man can hardly lift and on which nothing stands except a
-                    verse from the Psalms? How beautiful the journey was, especially made beautiful
-                    by your unmerited kindness! But sorrow and annoyance and bleak expectations have
-                    marred all the joyful memories of recollection since that ill-fated day of war.
-                    Tomorrow it will be decided whether Basel dares a siege or subjects itself to
-                    the laws imposed by the radicals, whether we accept federal troops or not. Both
-                    are bad, but one is worse, and I fear that it will be decided. From Rapperswil,
-                    since the bad weather persisted, I went back to Zurich. There on the
-                    Wasserkirche were still beautiful things to be found, such as a logic and
-                    rhetoric from the beginning of the 11th century with German examples, and also
-                    the text half in German half in Latin. Among the examples there were also German
-                    verses, the same ones that Docen made known in the Archive's Contributions Vol.
-                    VII from Virgilian glosses in Munich. Do you own the Contributions, and may I
-                    then ask you for them for a few days, for this and the following volumes? From
-                    Aarau I went to Muri; from there, as the weather finally became beautiful, and
-                    how beautiful! to the Rigi. There, I met Mr. Pupikofer again. I arrived in
-                    Beromünster too late: Stalder had been buried a few hours earlier. I also
-                    visited St. Urban. The monastic discipline there is not very strict. I have
-                    received sad letters from Göttingen. Mr. Grimm's sister has died. Wilhelm is in
-                    Wiesbaden. Please excuse the poor handwriting and the haste of this letter, I
-                    must go to the roll call and then probably to the watch. During these times,
-                    much studying cannot be done. May I ask you, already for the sake of the altar
-                    piece, for a very prompt reply. Please convey my best regards to your esteemed
-                    household members and maintain your kind goodwill towards me, as I am, Highly
-                    Esteemed Mr. Baron Your most obediently devoted Wilh. Wackernagel. Quomodo sedes
-                    sola civitas plena populo? facta est quare redua domina gentinur.</p>
+            <div type="translation" resp="#claude">
+                <p>Basel, 8 August 1833. Right honourable Sir, most honoured Baron! The sad
+                    event I witnessed here immediately after my return, and the unrest and
+                    confusion in which everything finds itself, have only now allowed me to
+                    carry out your instruction and take steps to recover the altarpiece in
+                    question. It is kept safe in the town court registry and will be handed over
+                    to me as soon as I ask. The only uncertainty is whether unpaid forwarding
+                    costs may still be owed on it: I am to ask you whether you remember how you
+                    sent it here, at your own expense or at that of the deceased. It all depends
+                    on your memory. How do you wish it to be sent, most esteemed Baron? Surely
+                    by carrier's wagon? By post it would be too expensive. And I take it I need
+                    not pack the great crossbeam, which a man can barely lift and on which there
+                    is nothing but a verse from the Psalms? How beautiful the journey was,
+                    especially through your undeserved kindness! But sorrow, vexation and gloomy
+                    expectations have spoiled all the after-joy of memory since that unhappy day
+                    of battle. Tomorrow it will be decided whether Basel risks a siege or lets
+                    the radicals dictate laws to it, whether we admit federal troops or not.
+                    Both are bad, but one is worse, and I fear that is exactly what will be
+                    decided. From Rapperswil I went back to Zurich because the bad weather
+                    continued. There, in the Wasserkirche, I still found fine things, for
+                    example a logic and rhetoric from the beginning of the 11th century with
+                    German examples, and the text itself half German, half Latin. Among the
+                    examples are German verses, the same ones Docen published in Aretin's
+                    Beiträge vol. VII from Virgilian glosses in Munich. Do you own the Beiträge,
+                    and might I then ask you for them for a few days, this volume and the
+                    following ones? From Aarau I went to Muri, and from there, because the
+                    weather was at last fine, and how fine!, up the Rigi. There I met Mr
+                    Pupikofer again. I came to Beromünster too late: Stalder had been buried a
+                    few hours before. I was also at St. Urban; monastic discipline there is not
+                    exactly strict. I have sad letters from Göttingen: a sister of the Brothers
+                    Grimm has died. Wilhelm is in Wiesbaden. Kindly forgive the bad handwriting
+                    and the haste of this letter; I must go to roll call and then probably on
+                    guard duty. Little comes of study in these times. May I ask you, for the
+                    altarpiece's sake alone, for a very early reply? Commend me warmly to your
+                    household and preserve your kind goodwill towards me, who am, most honoured
+                    Baron, your most obediently devoted Wilhelm Wackernagel. How doth the city
+                    sit solitary, that was full of people! how is she become as a widow, she
+                    that was great among the nations!</p>
             </div>
-            <div type="summary" resp="#GPT4">
-                <p>Wilhelm Wackernagel berichtet Joseph von Laßberg über die Wiederbeschaffung eines
-                    Altarbildes, das in Basel sicher verwahrt ist, und bittet um Anweisungen zur
-                    Übersendung. Er schildert die angespannte politische Lage in Basel, die kurz vor
-                    einer Belagerung oder der Übernahme durch radikale Kräfte steht. Zudem berichtet
-                    er von seiner Reise über Zürich, Aarau und den Rigi, bei der er wertvolle
-                    Handschriften entdeckte, aber auch von traurigen Nachrichten aus Göttingen,
-                    insbesondere dem Tod einer Schwester der Brüder Grimm. Er bittet um eine baldige
-                    Antwort bezüglich des Altarbildes.</p>
+            <div type="summary" resp="#claude">
+                <p>Wackernagel berichtet nach seinem Besuch in Eppishausen, dass er sich um die
+                    Rückgabe von Laßbergs Altarbild aus dem Nachlass Wochers kümmert, und fragt
+                    nach Versandart und Kosten. Er schildert die Lage in Basel nach dem Gefecht
+                    vom 3. August 1833 und die bevorstehende Entscheidung über eidgenössische
+                    Truppen. Von seiner Reise meldet er Funde in der Zürcher Wasserkirche,
+                    darunter eine Logik und Rhetorik des 11. Jahrhunderts mit deutschen Versen,
+                    und bittet um Aretins Beiträge. Außerdem berichtet er vom Tod Stalders und
+                    vom Tod einer Schwester der Brüder Grimm. Er schließt mit einem Zitat aus
+                    den Klageliedern auf Basel.</p>
             </div>
         </body>
     </text>

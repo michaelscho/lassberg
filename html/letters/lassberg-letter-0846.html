@@ -1,0 +1,337 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Heinrich Nepomuk Schreiber an Joseph von Laßberg (06.06.1823).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, </p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1981</p>
+                        <p><strong>Gedruck in: </strong><a href="">done</a></p>
+                        <p><strong>Digitalisat: </strong><a href="done">done</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten d: 15 Juny. 1823.
+                           <br>Hochwohlgeborner
+                           <br>Hochverehrtester Herr!
+                           <br>N.o CXXXV. L. S.
+                           <br>Das Gedichtchen, dessen gütige Mittheilung ich Euer
+                           <br>Hochwohlgeb. auf das herzlichste verdanke, ist wirklich
+                           <br>vortrefflich, und leistet jeder Anforderung Genüge. In
+                           <br>Bezug auf die Einleitung nehme ich mir die Freiheit zu
+                           <br>bemerken, daß in diesem Gedichte von keinem Grafen
+                           <br>Conrad von Freiburg u Fürstenberg sondern nur von
+                           <br>Freiburg die Rede seyn kann, da das Urachsche Geschlecht
+                           <br>sich schon unter den Söhnen Egons II. theilte, folglich
+                           <br>dessen Sohn Conrad (I) nur als Comes de Friburg auftritt
+                           <br>(+ 1272). Nach der Zwischenregierung Egons III folgt wie-
+                           <br>der ein Conrad (II), der 1316 Graf zu Freiburg
+                           <br>wird, und 1350 stirbt. Noch ein Graf Conrad erscheint,
+                           <br>nachdem sich bereits die Freiburger 1368 von seinem
+                           <br>Vorfahrer Egon IV losgekauft hatten, in diesem Hause
+                           <br>bis zum J. 1422.
+                           <br>Euer Hochwohlgeboren ermessen leicht, mit welcher
+                           <br>Begierde ich die für meine Untersuchung so wichtigen
+                           <br>Stellen aufsuchte; aber ich muß gestehen, daß ich auch von
+                           <br>dieser Seite einige Bedenklichkeiten nicht ganz abweisen
+                           <br>konnte. Namentlich vermag ich es kaum, mich zu überzeugen,
+                           <br>http://dl.ub.uni-freiburg.de/diglit/autogr1553/0001
+                           <br>© Universitätsbibliothek Freiburg
+                           <br>gefördert durch
+                           <br>Baden-Württemberg</p>
+                        
+                        <p>
+                           <br>daß in der Stelle:
+                           <br>Als remer wol horten,
+                           <br>Das graff konrat
+                           <br>Ze Friburg husz stat
+                           <br>wirklich wie die Einleitung angiebt, Grafen Conrads
+                           <br>Haus gemeint sei. Die Stellung der Wörter ist in dieser
+                           <br>Beziehung sehr unordentlich und sollte natürlich dahin ge-
+                           <br>ändert seyn: Das graff Konrat huss ze friburg stat.
+                           <br>Sollte daher husz nicht etwa hier einen anderen Sinn
+                           <br>haben, und heißen, was es im Munde des Volkes bei uns
+                           <br>heißt: „Er stot huss“ d. i. er steht außen. Diesemnach
+                           <br>würde der Satz den Sinn bekomen: „Wie die Römer
+                           <br>wohl hörten daß Graf Konrad zu Freiburg außen
+                           <br>steht.“ – oder vertrieben ist. Dadurch gewänne unter Ei-
+                           <br>nem die Sache, den offenbar wird dadurch die Stelle saty-
+                           <br>rischer und erhält einen Gegensatz mehr, und die Stel-
+                           <br>lung der Wörter ist ganz richtig. Einige Begünstigung
+                           <br>erhält diese Vermuthung durch das nur einige Verse
+                           <br>Vorangehende:
+                           <br>Min muli gat
+                           <br>Dez bin ich gar husz
+                           <br>Michel ungestrusz &amp;c
+                           <br>Doch dieses auch angenomen, ergäbe sich doch nur</p>
+                        
+                        <p>
+                           <br>eine neue, weit größere Schwierigkeit. Denn, ist hier
+                           <br>von dem Freiburger Titulargrafen Conrad die Rede,
+                           <br>so kann das Gedicht durchaus nicht vor den 90er Jahren
+                           <br>des XIV, und dürfte vielleicht erst im I oder II. Jahr-
+                           <br>zehend des XV Jahrhunderts geschrieben seyn. Und die-
+                           <br>sem widerspricht die in der Einleitung bestimt angege-
+                           <br>bene Jahrzahl der Zusammenschreibung des Codex.
+                           <br>Mir bleibt daher in der Verwiklung dieser Sa-
+                           <br>che nichts übrig, als Euer Hochwohlgeboren dahin auf-
+                           <br>merksam zu machen, ob die im Codex befindliche Jahrzahl
+                           <br>1371 sich wirklich auf jedes Gedicht ausdehnt, oder viel-
+                           <br>leicht gar durch ein leicht mögliches Uebersehen des
+                           <br>Schreibers statt eines C ein L (MCCCCXXI - MCCCLXXI) gesetzt,
+                           <br>folglich der Codex um volle 50 Jahre zurükgerükt wer-
+                           <br>de. Dadurch fiele nun freilich die köstliche Notiz über
+                           <br>den Gebrauch der Büchsen hinweg, da ich aus unsrer Ge-
+                           <br>gend schon frühere Nachrichten habe; allein besser, keine
+                           <br>Notiz als eine unzuverlässige. Auch muß ich gestehen
+                           <br>daß ich, nach dem im I. Bde des Liedersaales gegebe-
+                           <br>nen fac simile zu urtheilen, den Codex eher in den
+                           <br>Anfang des XV. als in die Mitte des XIV. Jahrhunderts
+                           <br>versetzen würde, doch läßt sich darin sehr leicht irren.</p>
+                        
+                        <p>
+                           <br>Euer Hochwohlgeboren werden gerne glauben, daß
+                           <br>ich mit wahrer Ungeduld einer Berichtigung entge-
+                           <br>gensehe, und mir dieselbe recht dringend zu erbitten
+                           <br>die Freiheit nehme. Die gütigen Mittheilungen in Bezug
+                           <br>auf die Alexandreis sind mir sehr erwünscht u. genügend.
+                           <br>ich glaube nach denselben wirklich die älteste unter
+                           <br>den von Ihnen bemerkten vier Epopöen – vielleicht jene
+                           <br>Bertholds v. Herbolzheim – copiert zu haben.
+                           <br>Genehmigen Euer Hochwohlgeboren den Ausdruck
+                           <br>meiner vollkommensten Hochachtung u. Verehrung, und
+                           <br>erlauben Sie mir, Ihnen in Bezug auf die letzten trü-
+                           <br>ben Worte Ihres gütigen Schreibens mit Freund Horaz
+                           <br>der mir eben zur Seite ist, ermunternd zuzurufen
+                           <br>Tu sapiens finire memento
+                           <br>Tristitiam vitaque labores
+                           <br>Molli – mero (dum) –
+                           <br>densa tenebit
+                           <br>Tiburis umbra tui!
+                           <br>Euer Hochwohlgeboren
+                           <br>Freib. den 6. Juni
+                           <br>1823.
+                           <br>ganz gehorsamster
+                           <br>Schreiber</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten d: 15 Juny. 1823.
+                           Hochwohlgeborner
+                           Hochverehrtester Herr!
+                           N.o CXXXV. L. S.
+                           Das Gedichtchen, dessen gütige Mittheilung ich Euer
+                           Hochwohlgeb. auf das herzlichste verdanke, ist wirklich
+                           vortrefflich, und leistet jeder Anforderung Genüge. In
+                           Bezug auf die Einleitung nehme ich mir die Freiheit zu
+                           bemerken, daß in diesem Gedichte von keinem Grafen
+                           Conrad von Freiburg u Fürstenberg sondern nur von
+                           Freiburg die Rede seyn kann, da das Urachsche Geschlecht
+                           sich schon unter den Söhnen Egons II. theilte, folglich
+                           dessen Sohn Conrad (I) nur als Comes de Friburg auftritt
+                           (+ 1272). Nach der Zwischenregierung Egons III folgt wie-
+                           der ein Conrad (II), der 1316 Graf zu Freiburg
+                           wird, und 1350 stirbt. Noch ein Graf Conrad erscheint,
+                           nachdem sich bereits die Freiburger 1368 von seinem
+                           Vorfahrer Egon IV losgekauft hatten, in diesem Hause
+                           bis zum J. 1422.
+                           Euer Hochwohlgeboren ermessen leicht, mit welcher
+                           Begierde ich die für meine Untersuchung so wichtigen
+                           Stellen aufsuchte; aber ich muß gestehen, daß ich auch von
+                           dieser Seite einige Bedenklichkeiten nicht ganz abweisen
+                           konnte. Namentlich vermag ich es kaum, mich zu überzeugen,
+                           http://dl.ub.uni-freiburg.de/diglit/autogr1553/0001
+                           © Universitätsbibliothek Freiburg
+                           gefördert durch
+                           Baden-Württemberg</p>
+                        
+                        <p>
+                           daß in der Stelle:
+                           Als remer wol horten,
+                           Das graff konrat
+                           Ze Friburg husz stat
+                           wirklich wie die Einleitung angiebt, Grafen Conrads
+                           Haus gemeint sei. Die Stellung der Wörter ist in dieser
+                           Beziehung sehr unordentlich und sollte natürlich dahin ge-
+                           ändert seyn: Das graff Konrat huss ze friburg stat.
+                           Sollte daher husz nicht etwa hier einen anderen Sinn
+                           haben, und heißen, was es im Munde des Volkes bei uns
+                           heißt: „Er stot huss“ d. i. er steht außen. Diesemnach
+                           würde der Satz den Sinn bekomen: „Wie die Römer
+                           wohl hörten daß Graf Konrad zu Freiburg außen
+                           steht.“ – oder vertrieben ist. Dadurch gewänne unter Ei-
+                           nem die Sache, den offenbar wird dadurch die Stelle saty-
+                           rischer und erhält einen Gegensatz mehr, und die Stel-
+                           lung der Wörter ist ganz richtig. Einige Begünstigung
+                           erhält diese Vermuthung durch das nur einige Verse
+                           Vorangehende:
+                           Min muli gat
+                           Dez bin ich gar husz
+                           Michel ungestrusz &amp;c
+                           Doch dieses auch angenomen, ergäbe sich doch nur</p>
+                        
+                        <p>
+                           eine neue, weit größere Schwierigkeit. Denn, ist hier
+                           von dem Freiburger Titulargrafen Conrad die Rede,
+                           so kann das Gedicht durchaus nicht vor den 90er Jahren
+                           des XIV, und dürfte vielleicht erst im I oder II. Jahr-
+                           zehend des XV Jahrhunderts geschrieben seyn. Und die-
+                           sem widerspricht die in der Einleitung bestimt angege-
+                           bene Jahrzahl der Zusammenschreibung des Codex.
+                           Mir bleibt daher in der Verwiklung dieser Sa-
+                           che nichts übrig, als Euer Hochwohlgeboren dahin auf-
+                           merksam zu machen, ob die im Codex befindliche Jahrzahl
+                           1371 sich wirklich auf jedes Gedicht ausdehnt, oder viel-
+                           leicht gar durch ein leicht mögliches Uebersehen des
+                           Schreibers statt eines C ein L (MCCCCXXI - MCCCLXXI) gesetzt,
+                           folglich der Codex um volle 50 Jahre zurükgerükt wer-
+                           de. Dadurch fiele nun freilich die köstliche Notiz über
+                           den Gebrauch der Büchsen hinweg, da ich aus unsrer Ge-
+                           gend schon frühere Nachrichten habe; allein besser, keine
+                           Notiz als eine unzuverlässige. Auch muß ich gestehen
+                           daß ich, nach dem im I. Bde des Liedersaales gegebe-
+                           nen fac simile zu urtheilen, den Codex eher in den
+                           Anfang des XV. als in die Mitte des XIV. Jahrhunderts
+                           versetzen würde, doch läßt sich darin sehr leicht irren.</p>
+                        
+                        <p>
+                           Euer Hochwohlgeboren werden gerne glauben, daß
+                           ich mit wahrer Ungeduld einer Berichtigung entge-
+                           gensehe, und mir dieselbe recht dringend zu erbitten
+                           die Freiheit nehme. Die gütigen Mittheilungen in Bezug
+                           auf die Alexandreis sind mir sehr erwünscht u. genügend.
+                           ich glaube nach denselben wirklich die älteste unter
+                           den von Ihnen bemerkten vier Epopöen – vielleicht jene
+                           Bertholds v. Herbolzheim – copiert zu haben.
+                           Genehmigen Euer Hochwohlgeboren den Ausdruck
+                           meiner vollkommensten Hochachtung u. Verehrung, und
+                           erlauben Sie mir, Ihnen in Bezug auf die letzten trü-
+                           ben Worte Ihres gütigen Schreibens mit Freund Horaz
+                           der mir eben zur Seite ist, ermunternd zuzurufen
+                           Tu sapiens finire memento
+                           Tristitiam vitaque labores
+                           Molli – mero (dum) –
+                           densa tenebit
+                           Tiburis umbra tui!
+                           Euer Hochwohlgeboren
+                           Freib. den 6. Juni
+                           1823.
+                           ganz gehorsamster
+                           Schreiber</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.994828,7.849881], label: "Freiburg i. Brsg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

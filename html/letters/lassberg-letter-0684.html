@@ -1,0 +1,338 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Philipp Conz an Joseph von Laßberg (31.12.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11485 (HS00642636)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1884</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten am 3 Januar 1821.
+                           <br>Tübingen,
+                           <br>d. 31. Dec. 1820.
+                           <br>Jch kan̄ das Jahr, das heute sein Haupt in den
+                           <br>alten grauen Schoos der Zeit niederlegen will,
+                           <br>nicht zu seinen Vätern und Brüdern sich sam̄eln
+                           <br>lassen ohne, Jhnen, Verehrungswerthster Freund,
+                           <br>noch einige Zeilen als Antwort auf Jhr schätzba-
+                           <br>res Letztes zuzusenden. Es ist mir auch darum
+                           <br>werth, dieses Jahr, da es mir Jhr persönliche Be-
+                           <br>kantschaft und Freundschaft zugeführt hat. Erhalten
+                           <br>Sie mir dieselbe auch in der neuen Zeit, die Vater
+                           <br>Janus — oder soll ich mit Steckling, Braun u. a
+                           <br>aus deutschthümlicher Pflicht einen alten nordischen Gott
+                           <br>den Heimdal etwa nen̄en? bald eröfnen wird,
+                           <br>und bleiben Sie der meinen gewiß.
+                           <br>Übrigens ohne weiteren Galimathias, Gruß und Heil
+                           <br>und Muth zu ertragen, was kom̄en mag, Vor allem
+                           <br>aber durch keine böse Sieben gestörten fortdauernden
+                           <br>Eifer für alles Edle und Gute und Schöne in Wissen-
+                           <br>schaft, Kunst und Leben für jede Zukunft!
+                           <br>Jch dachte Sie mir während der novazemblaschen Kälte,
+                           <br>die wir diese Ferien über hatten und noch haben, oft</p>
+                        
+                        <p>
+                           <br>auf Ihrer villa Epponis im getäfelten Zim̄er, von
+                           <br>dem Sie mir schrieben, umgeben von altdeutschen
+                           <br>Gemälden und Dichterwerken hinter dem warmen
+                           <br>Ofen am Schreibetische beschäftigt mit der Ausfüh-
+                           <br>rung ihrer früheren und neuen literarischen Ent-
+                           <br>würfe. Ich freue mich, daß Ihr Niebelungenlied bald
+                           <br>das Publikum sehen und auch der 2te th. des Lieder-
+                           <br>saales im̄er mehr vorrückt. Auf baldige Anzeigen
+                           <br>von mir dürfen Sie zählen; aber es ist nicht recht,
+                           <br>daß Sie gar keine gel. Zeitung halten, folglich auch meine
+                           <br>Anzeigen gar nicht lesen. Hielte ich die I. L Z. selbst
+                           <br>so könte ich Ihnen jeder Zeit das Blatt senden, so
+                           <br>aber lese ich sie nur in Gemeinschaft mit den
+                           <br>Mitgliedern einer Museumssocietät, zu der ich gehöre.
+                           <br>Machen Sie mich seiner Zeit auf die Punkte aufmerk-
+                           <br>sam, denen Sie besonders die attention des liter.
+                           <br>Publikums möchten zugewendet wissen, so will ich bei
+                           <br>der Anzeige des N. L. sowohl als des L. Saals davon
+                           <br>Gebrauch machen.
+                           <br>Diese Feiertage wolte ich recht fleißig seyn, weil an die 10
+                           <br>Tage die Collegien sistirt bleiben, und erst übermorgen</p>
+                        
+                        <p>
+                           <br>wieder anfangen, aber es wurde doch, wie es zu gehen pflegt, nicht
+                           <br>so viel daraus, als ich im Sinne hatte. Schon die vertrakke
+                           <br>Kälte hinderte mich viel am Schreiben, weil der kleine Tisch
+                           <br>am Ofen, nicht dafür eingerichtet, und der Ort am Schreibtisch nahe am
+                           <br>Fenster, in einem Zimmer das parterre ist – für Knie u.
+                           <br>Sohlen hinlängliche Wärme gewährte, so las ich und blätterte
+                           <br>oft hinter dem Ofen mehr als ich eigentlich arbeitete. Ein paar
+                           <br>Recensiönchen die ich schuldig bin, wurden fertig, und zu einer andern
+                           <br>grössern gelesen und gesammelt. Diese betrifft ein nicht uninteres-
+                           <br>santes Gedicht, das mich in das frühe deutsche Alterthum
+                           <br>zurükführte – Herrmann der Cherusker in zwölf Ge
+                           <br>sängen von Prof. Braun in Mainz. Sie kennen es wohl
+                           <br>wenigstens den Verf. gewiß, der auch Mitglied der historischen
+                           <br>Gesellschaft ist. Das Buch theilt mit vielen Büchern das Besondere,
+                           <br>daß es anzieht, wie es abstößt. Durchaus anziehend ist der
+                           <br>Stoff, auch die, geistreiche mehr als genialische Behandlung des
+                           <br>kunstsinnigen manichfachgebildeten Verf. in vielen Parthieen. Aber
+                           <br>das Ganze befriediget nicht und wird ermüdend ja abstossend
+                           <br>oft durch die nicht an sich nicht zu sehr billigende und durch eine nicht
+                           <br>genug geschikte oft zwängende Anwendung der nor-
+                           <br>dischen (Edda) Mythologie, mit der Herrmanns Z. A doch ge-
+                           <br>wiß noch wenig zu schaffen hatte. Auch ist diese Maschinerie nicht
+                           <br>durchgreifend, folglich nicht konsequent genug gebraucht. Die
+                           <br>Episoden, die den Müttern von Hohenstaufen meist hergenommen, eingeschaltet</p>
+                        
+                        <p>
+                           <br>auch
+                           <br>sind, sind zu lang, stören und zerstükeln die Aufmerksamkeit auf
+                           <br>die Hauptsache. Ferner schwatzen die Helden zu viel und oft
+                           <br>zur Unzeit. Der Verf. wollte alles, was von Herman die Römer u.
+                           <br>Griechen erzählen, anbringen, und hat also, was auseinander gerükt
+                           <br>ist in der Geschichte, in ein Ganzes, wovon etwa das Thema wäre:
+                           <br>„Herman der Befreier Deutschlands, ein Opfer der Eifersucht seiner
+                           <br>„deutschen Mitfürsten, drängen wollen, wo die eigentliche Hermansschlacht
+                           <br>die Mitte bildet: Aber er verrükte dan die Geschichte, was nicht
+                           <br>gut läßt, und man kan doch über Mangel an Einheit der
+                           <br>Handlung u. des Interesses klagen. Der Hexameter scheint obendrein
+                           <br>an sich nicht gut gewählt und könte durchaus, was auch der darauf
+                           <br>verwendete Fleiß muß gelobt werden, nach Rythmus u. Prosodie
+                           <br>besser behandelt seyn. Bei allem dem hat das Gedicht große
+                           <br>glänzende Detailschönheiten, und die am Schlusse angehängte
+                           <br>Abhandlung über die Religion der alten Deutschen, mit
+                           <br>den weiterhin folgenden historisch literärischen Anmerkungen zum
+                           <br>Gedicht verdienen ebenfalls Lob. Sagen Sie selbst, ob es nicht etwas
+                           <br>Feierliches hat, ein solches Gedicht zu lesen und zu – recensiren
+                           <br>Mit der Lektüre werde ich heute noch fertig werden, mit
+                           <br>der Rec. – Gott weiß, wan? –
+                           <br>Zu lang verweilte ich bei diesem Herman! Nur noch ein paar
+                           <br>Worte! Uhland besuchte mich neulich. Sein Aufsatz über
+                           <br>Walther v. der Vogelweide solle auf Ostern gedrukt werden
+                           <br>Er hoft imer noch auf eine versprochene Notiz v. Ihnen. Ihren
+                           <br>Brief an Pfister habe ich sogleich abgeschikt, dem kleinen wa-
+                           <br>ckeren Bäumlein in Langenburg ebenfalls geschrieben. Ihre Fi-
+                           <br>schartiana &amp;c lassen Sie mir noch ein paar Wochen. Vale et ama
+                           <br>C. Conz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten am 3 Januar 1821.
+                           Tübingen,
+                           d. 31. Dec. 1820.
+                           Jch kan̄ das Jahr, das heute sein Haupt in den
+                           alten grauen Schoos der Zeit niederlegen will,
+                           nicht zu seinen Vätern und Brüdern sich sam̄eln
+                           lassen ohne, Jhnen, Verehrungswerthster Freund,
+                           noch einige Zeilen als Antwort auf Jhr schätzba-
+                           res Letztes zuzusenden. Es ist mir auch darum
+                           werth, dieses Jahr, da es mir Jhr persönliche Be-
+                           kantschaft und Freundschaft zugeführt hat. Erhalten
+                           Sie mir dieselbe auch in der neuen Zeit, die Vater
+                           Janus — oder soll ich mit Steckling, Braun u. a
+                           aus deutschthümlicher Pflicht einen alten nordischen Gott
+                           den Heimdal etwa nen̄en? bald eröfnen wird,
+                           und bleiben Sie der meinen gewiß.
+                           Übrigens ohne weiteren Galimathias, Gruß und Heil
+                           und Muth zu ertragen, was kom̄en mag, Vor allem
+                           aber durch keine böse Sieben gestörten fortdauernden
+                           Eifer für alles Edle und Gute und Schöne in Wissen-
+                           schaft, Kunst und Leben für jede Zukunft!
+                           Jch dachte Sie mir während der novazemblaschen Kälte,
+                           die wir diese Ferien über hatten und noch haben, oft</p>
+                        
+                        <p>
+                           auf Ihrer villa Epponis im getäfelten Zim̄er, von
+                           dem Sie mir schrieben, umgeben von altdeutschen
+                           Gemälden und Dichterwerken hinter dem warmen
+                           Ofen am Schreibetische beschäftigt mit der Ausfüh-
+                           rung ihrer früheren und neuen literarischen Ent-
+                           würfe. Ich freue mich, daß Ihr Niebelungenlied bald
+                           das Publikum sehen und auch der 2te th. des Lieder-
+                           saales im̄er mehr vorrückt. Auf baldige Anzeigen
+                           von mir dürfen Sie zählen; aber es ist nicht recht,
+                           daß Sie gar keine gel. Zeitung halten, folglich auch meine
+                           Anzeigen gar nicht lesen. Hielte ich die I. L Z. selbst
+                           so könte ich Ihnen jeder Zeit das Blatt senden, so
+                           aber lese ich sie nur in Gemeinschaft mit den
+                           Mitgliedern einer Museumssocietät, zu der ich gehöre.
+                           Machen Sie mich seiner Zeit auf die Punkte aufmerk-
+                           sam, denen Sie besonders die attention des liter.
+                           Publikums möchten zugewendet wissen, so will ich bei
+                           der Anzeige des N. L. sowohl als des L. Saals davon
+                           Gebrauch machen.
+                           Diese Feiertage wolte ich recht fleißig seyn, weil an die 10
+                           Tage die Collegien sistirt bleiben, und erst übermorgen</p>
+                        
+                        <p>
+                           wieder anfangen, aber es wurde doch, wie es zu gehen pflegt, nicht
+                           so viel daraus, als ich im Sinne hatte. Schon die vertrakke
+                           Kälte hinderte mich viel am Schreiben, weil der kleine Tisch
+                           am Ofen, nicht dafür eingerichtet, und der Ort am Schreibtisch nahe am
+                           Fenster, in einem Zimmer das parterre ist – für Knie u.
+                           Sohlen hinlängliche Wärme gewährte, so las ich und blätterte
+                           oft hinter dem Ofen mehr als ich eigentlich arbeitete. Ein paar
+                           Recensiönchen die ich schuldig bin, wurden fertig, und zu einer andern
+                           grössern gelesen und gesammelt. Diese betrifft ein nicht uninteres-
+                           santes Gedicht, das mich in das frühe deutsche Alterthum
+                           zurükführte – Herrmann der Cherusker in zwölf Ge
+                           sängen von Prof. Braun in Mainz. Sie kennen es wohl
+                           wenigstens den Verf. gewiß, der auch Mitglied der historischen
+                           Gesellschaft ist. Das Buch theilt mit vielen Büchern das Besondere,
+                           daß es anzieht, wie es abstößt. Durchaus anziehend ist der
+                           Stoff, auch die, geistreiche mehr als genialische Behandlung des
+                           kunstsinnigen manichfachgebildeten Verf. in vielen Parthieen. Aber
+                           das Ganze befriediget nicht und wird ermüdend ja abstossend
+                           oft durch die nicht an sich nicht zu sehr billigende und durch eine nicht
+                           genug geschikte oft zwängende Anwendung der nor-
+                           dischen (Edda) Mythologie, mit der Herrmanns Z. A doch ge-
+                           wiß noch wenig zu schaffen hatte. Auch ist diese Maschinerie nicht
+                           durchgreifend, folglich nicht konsequent genug gebraucht. Die
+                           Episoden, die den Müttern von Hohenstaufen meist hergenommen, eingeschaltet</p>
+                        
+                        <p>
+                           auch
+                           sind, sind zu lang, stören und zerstükeln die Aufmerksamkeit auf
+                           die Hauptsache. Ferner schwatzen die Helden zu viel und oft
+                           zur Unzeit. Der Verf. wollte alles, was von Herman die Römer u.
+                           Griechen erzählen, anbringen, und hat also, was auseinander gerükt
+                           ist in der Geschichte, in ein Ganzes, wovon etwa das Thema wäre:
+                           „Herman der Befreier Deutschlands, ein Opfer der Eifersucht seiner
+                           „deutschen Mitfürsten, drängen wollen, wo die eigentliche Hermansschlacht
+                           die Mitte bildet: Aber er verrükte dan die Geschichte, was nicht
+                           gut läßt, und man kan doch über Mangel an Einheit der
+                           Handlung u. des Interesses klagen. Der Hexameter scheint obendrein
+                           an sich nicht gut gewählt und könte durchaus, was auch der darauf
+                           verwendete Fleiß muß gelobt werden, nach Rythmus u. Prosodie
+                           besser behandelt seyn. Bei allem dem hat das Gedicht große
+                           glänzende Detailschönheiten, und die am Schlusse angehängte
+                           Abhandlung über die Religion der alten Deutschen, mit
+                           den weiterhin folgenden historisch literärischen Anmerkungen zum
+                           Gedicht verdienen ebenfalls Lob. Sagen Sie selbst, ob es nicht etwas
+                           Feierliches hat, ein solches Gedicht zu lesen und zu – recensiren
+                           Mit der Lektüre werde ich heute noch fertig werden, mit
+                           der Rec. – Gott weiß, wan? –
+                           Zu lang verweilte ich bei diesem Herman! Nur noch ein paar
+                           Worte! Uhland besuchte mich neulich. Sein Aufsatz über
+                           Walther v. der Vogelweide solle auf Ostern gedrukt werden
+                           Er hoft imer noch auf eine versprochene Notiz v. Ihnen. Ihren
+                           Brief an Pfister habe ich sogleich abgeschikt, dem kleinen wa-
+                           ckeren Bäumlein in Langenburg ebenfalls geschrieben. Ihre Fi-
+                           schartiana &amp;c lassen Sie mir noch ein paar Wochen. Vale et ama
+                           C. Conz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.52,9.055556], label: "Tübingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

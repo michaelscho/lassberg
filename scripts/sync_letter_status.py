@@ -17,7 +17,8 @@ The model has three axes, each with exactly one hand-maintained home:
   The register additionally carries the hand-maintained <note type="scan"> (none|internal|online).
   Optional <note type="transcription" subtype="external" target="…">: a full text exists that the edition did
   not make (BLB Karlsruhe ALTO), subtype="own" = the edition's Transkribus transcription
-  (scripts/transkribus/sync_gt.py); @ana = text quality gt|silver. Validated: subtype, @ana,
+  (scripts/transkribus/sync_gt.py) or its unchecked machine transcription
+  (scripts/htr/import_production.py); @ana = text quality gt|silver|unchecked. Validated: subtype, @ana,
   @target + scan=online (external), scan!=none (own), at most one note per subtype.
 
 Usage:
@@ -54,8 +55,9 @@ SCAN_VALUES = {"none", "internal", "online"}
 # the edition (BLB Karlsruhe ALTO, CC BY 4.0); it needs a public scan/record to point to
 TRANSCRIPTION_SUBTYPES = {"external", "own"}  # own = the edition's Transkribus document (no @target)
 # text quality: gt = every line checked/corrected against the scan (ground truth, usable for
-# training/evaluation); silver = complete text, not checked line by line (e.g. BLB HTR as delivered)
-TRANSCRIPTION_QUALITY = {"gt", "silver"}
+# training/evaluation); silver = complete text, not checked line by line (e.g. BLB HTR as delivered);
+# unchecked = the edition's machine transcription (Kraken + Gemini), nobody compared it with the scan
+TRANSCRIPTION_QUALITY = {"gt", "silver", "unchecked"}
 
 
 def load_letter_facts() -> dict[str, dict]:

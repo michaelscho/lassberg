@@ -1,0 +1,293 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Heinrich Tanner an Joseph von Laßberg (05.09.1827).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0004, Band 5, 8</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2184</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 144/R</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochzuverehrender Herr!
+                           <br>Ich bin so frey, einmal wieder zu fragen, wo Sie sind,
+                           <br>und was Sie leben? Meine Wünsche beantworten zwar
+                           <br>diese Fragen schon; denn ich nehme an, daß Sie von der
+                           <br>Gicht am Arme gänzlich befreyt sind. Ich unterließ Ihnen
+                           <br>anzuzeigen, wann die Vereinigung am Morgarten statt
+                           <br>fand, denn ich erhielt die Einladung selbst zu spät. Wenn
+                           <br>Sie aber gekommen wären, so hätte ich mich herzlich geschämt,
+                           <br>da das diesjährige Komitté nichts leistete. Ich hätte
+                           <br>selbst lange Weile gehabt, wenn nicht die schöne und
+                           <br>merkwürdige Gegend und ein Paar Freunde mich ent-
+                           <br>schädigt hätten. Der lange Hirzel war auch dort. Das
+                           <br>nächste Jahr soll man ans Schwaderloch kommen, und
+                           <br>dann suche ich Sie, wenn Sie es erlauben, in Ihrer curtis
+                           <br>auf. Die entdekten Boden in Zofingen sind ordentlich.
+                           <br>Wenn ich dorthin komme, kaufe ich Ihnen ein fac simile.
+                           <br>Der Eigenthümer des fundus hat die Hauptmosaike
+                           <br>auf Linenen Nastüchern, die er als Erinnerungs-
+                           <br>stücke verkauft, nachdrucken laßen. Altes habe
+                           <br>ich wenig bekommen. Nur ein kleiner goldener Justinian
+                           <br>und 1. alter französischer aureus ist mir zu Theil
+                           <br>geworden. Gegenwärtig lese ich ein Buch, das mich
+                           <br>anspricht, wie wenn es der intreßanteste Roman
+                           <br>wäre. Errathen Sie was? – Es ist das dogmatische
+                           <br>Compendium von Wegscheider, einem Profeßor
+                           <br>Verhältniße zum Hauße Oestreich entgegengestellt.</p>
+                        
+                        <p>
+                           <br>der Dogmatik zu Halle. dieser Mann, mit hoher
+                           <br>Gelehrsamkeit ausgerüstet, führt die Sprache eine
+                           <br>leidenschaftlosen, unpartheischen Wahrheitsfreund
+                           <br>und durchmustert das Buchstabensystem der Leviten
+                           <br>nach dem reinen Ausdruck des Christenthums
+                           <br>das er im Geiste eines reinen Deismus auffaßt
+                           <br>Unverholener kann sich keine Seele ausdrücken
+                           <br>und ich glaube nicht, daß seit Origines je ein
+                           <br>Theolog von Profeßion sich klarer seines
+                           <br>Lichtes bewußt ist, als dieser Wegscheider
+                           <br>Ich halte sein Buch für eine ausgezeichnete, Gutes
+                           <br>weissagende Erscheinung in dieser Zeit. Henne
+                           <br>der Archivar von Sankt Gallen, war hier. Ich habe
+                           <br>mich aber von ihm ferner gehalten. Er trug,
+                           <br>gegen ein großes Honorar, ein erstaunliches Helden
+                           <br>gedicht als Manuskript, in beliebter Manier, zum
+                           <br>Verkauf an. Ein Camerad, der sich so gut auf den
+                           <br>Trödel mit den Buchhändlern versteht, scheint mir
+                           <br>für den Heldengesang nicht geschaffen. Uiberhaupt
+                           <br>paßt unsre Zeit nicht dafür. Amsler hat sich nun
+                           <br>mit einem liebens würdigen Mädchen, Jungfer
+                           <br>Laué, verheirathet, und kehrt von der Hochzeit-
+                           <br>reise heim. Doctor Troxler hat erstaunlich viel
+                           <br>Praxis. Fröhlich, der Fabulist, ist nun Profeßor
+                           <br>der Teutschen Sprache. Als er den ambitus dafür
+                           <br>machte, habe ich ihn nie gesehen. Er hat gefürchte
+                           <br>durch den Umgang mit mir, an Nock den Gönner
+                           <br>zu verlieren. Ich war sein ältester Freund! so sind</p>
+                        
+                        <p>
+                           <br>die Leute! In der Jenaischen Litteraturzeitung habe
+                           <br>ich zufällig eine Rezension meiner Liederchen gefunden.
+                           <br>Die unbekannte Stimme, deren Lob unverdächtig ist, hat
+                           <br>mich sehr gefreut. Hingegen hat sie die Übertragungen
+                           <br>aus den kirchlichen Hymnen getadelt. Die werde ich,
+                           <br>sehe ich, müßen bleiben laßen. Doch ich schwatze schon zu viel.
+                           <br>Verzeihen Sie mir, und gönnen Sie mir, wenn Sie
+                           <br>so gütig seÿn wollen, ein Lebenszeichen! Mit
+                           <br>unveränderlicher Hochachtung, Dankbarkeit, und
+                           <br>Dienstbeflißenheit
+                           <br>Ihr
+                           <br>gehorsamer Diener
+                           <br>K. R. Tanner.
+                           <br>Arau den fünften Septber
+                           <br>1827.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwohlgebohren
+                           <br>Herrn Rathsherr v. Laßberg
+                           <br>in
+                           <br>Eppishausen
+                           <br>Kant: Thurgau</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochzuverehrender Herr!
+                           Ich bin so frey, einmal wieder zu fragen, wo Sie sind,
+                           und was Sie leben? Meine Wünsche beantworten zwar
+                           diese Fragen schon; denn ich nehme an, daß Sie von der
+                           Gicht am Arme gänzlich befreyt sind. Ich unterließ Ihnen
+                           anzuzeigen, wann die Vereinigung am Morgarten statt
+                           fand, denn ich erhielt die Einladung selbst zu spät. Wenn
+                           Sie aber gekommen wären, so hätte ich mich herzlich geschämt,
+                           da das diesjährige Komitté nichts leistete. Ich hätte
+                           selbst lange Weile gehabt, wenn nicht die schöne und
+                           merkwürdige Gegend und ein Paar Freunde mich ent-
+                           schädigt hätten. Der lange Hirzel war auch dort. Das
+                           nächste Jahr soll man ans Schwaderloch kommen, und
+                           dann suche ich Sie, wenn Sie es erlauben, in Ihrer curtis
+                           auf. Die entdekten Boden in Zofingen sind ordentlich.
+                           Wenn ich dorthin komme, kaufe ich Ihnen ein fac simile.
+                           Der Eigenthümer des fundus hat die Hauptmosaike
+                           auf Linenen Nastüchern, die er als Erinnerungs-
+                           stücke verkauft, nachdrucken laßen. Altes habe
+                           ich wenig bekommen. Nur ein kleiner goldener Justinian
+                           und 1. alter französischer aureus ist mir zu Theil
+                           geworden. Gegenwärtig lese ich ein Buch, das mich
+                           anspricht, wie wenn es der intreßanteste Roman
+                           wäre. Errathen Sie was? – Es ist das dogmatische
+                           Compendium von Wegscheider, einem Profeßor
+                           Verhältniße zum Hauße Oestreich entgegengestellt.</p>
+                        
+                        <p>
+                           der Dogmatik zu Halle. dieser Mann, mit hoher
+                           Gelehrsamkeit ausgerüstet, führt die Sprache eine
+                           leidenschaftlosen, unpartheischen Wahrheitsfreund
+                           und durchmustert das Buchstabensystem der Leviten
+                           nach dem reinen Ausdruck des Christenthums
+                           das er im Geiste eines reinen Deismus auffaßt
+                           Unverholener kann sich keine Seele ausdrücken
+                           und ich glaube nicht, daß seit Origines je ein
+                           Theolog von Profeßion sich klarer seines
+                           Lichtes bewußt ist, als dieser Wegscheider
+                           Ich halte sein Buch für eine ausgezeichnete, Gutes
+                           weissagende Erscheinung in dieser Zeit. Henne
+                           der Archivar von Sankt Gallen, war hier. Ich habe
+                           mich aber von ihm ferner gehalten. Er trug,
+                           gegen ein großes Honorar, ein erstaunliches Helden
+                           gedicht als Manuskript, in beliebter Manier, zum
+                           Verkauf an. Ein Camerad, der sich so gut auf den
+                           Trödel mit den Buchhändlern versteht, scheint mir
+                           für den Heldengesang nicht geschaffen. Uiberhaupt
+                           paßt unsre Zeit nicht dafür. Amsler hat sich nun
+                           mit einem liebens würdigen Mädchen, Jungfer
+                           Laué, verheirathet, und kehrt von der Hochzeit-
+                           reise heim. Doctor Troxler hat erstaunlich viel
+                           Praxis. Fröhlich, der Fabulist, ist nun Profeßor
+                           der Teutschen Sprache. Als er den ambitus dafür
+                           machte, habe ich ihn nie gesehen. Er hat gefürchte
+                           durch den Umgang mit mir, an Nock den Gönner
+                           zu verlieren. Ich war sein ältester Freund! so sind</p>
+                        
+                        <p>
+                           die Leute! In der Jenaischen Litteraturzeitung habe
+                           ich zufällig eine Rezension meiner Liederchen gefunden.
+                           Die unbekannte Stimme, deren Lob unverdächtig ist, hat
+                           mich sehr gefreut. Hingegen hat sie die Übertragungen
+                           aus den kirchlichen Hymnen getadelt. Die werde ich,
+                           sehe ich, müßen bleiben laßen. Doch ich schwatze schon zu viel.
+                           Verzeihen Sie mir, und gönnen Sie mir, wenn Sie
+                           so gütig seÿn wollen, ein Lebenszeichen! Mit
+                           unveränderlicher Hochachtung, Dankbarkeit, und
+                           Dienstbeflißenheit
+                           Ihr
+                           gehorsamer Diener
+                           K. R. Tanner.
+                           Arau den fünften Septber
+                           1827.</p>
+                        
+                        <p>
+                           Sr. Hochwohlgebohren
+                           Herrn Rathsherr v. Laßberg
+                           in
+                           Eppishausen
+                           Kant: Thurgau</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4,8.05], label: "Aarau", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

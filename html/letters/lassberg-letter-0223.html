@@ -1,0 +1,353 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (27.06.1811).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>148</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0223">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0223</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Carlsruhe am 27 Juny 1811.
+                           <br>Ich war eben bei Auffenberg, an dem sich sein Magen für eine
+                           <br>angetanene Unbild, etwas stark gerächt hatte, so daß er z.
+                           <br>bette liegen mußte und seine Donna untröstlich war, als man
+                           <br>mir Abends 7 Uhr d. gnädige Schreiben Euer Durchlaucht
+                           <br>brachte. Einen Augenblik war ich dann doch beghost, über
+                           <br>die ungewönliche Zeit und Wege auf welchem ds Schreiben
+                           <br>E. D. ankame, als ich aber in demselben nichts als einen
+                           <br>Toilettenauftrag fand; so blieb mir nur noch die Ver-
+                           <br>wunderung zurük, die dann noch zunahm als ich durch Ver-
+                           <br>gleichung der Daten fand, daß ein Brief ohne mit Extra-
+                           <br>Post zu reisen in 48 Stunden hier eintreffen kann.
+                           <br>Höchst erfreulich war mir aus E. D. gnädigen Erlasse z.
+                           <br>ersehen, daß Sie, so wie d. übrige Gesellschaft sich im
+                           <br>besten wolsein befinden Von DonauE. aus an
+                           <br>E. D. z. schreiben, war eine platte Unmöglichkeit, denn
+                           <br>ich hatte von 8 Uhr Abends der Stunde unserer Ankunft,
+                           <br>so viel bei H v Klüser, Hofzamt, Hofmarschall amt,
+                           <br>Schneider, Schuster und im Stalle, Post &amp;c. zu tun,</p>
+                        
+                        <p>
+                           <br>daß ich erst um 12 Uhr ins Bette kam aus dem ich mich um
+                           <br>4 Uhr früh wieder erheben mußte. E. D werden
+                           <br>hofentlich inzwischen mein Schreiben vom 22 erhalt
+                           <br>haben. Die Comission v. Trauer Sachen habe ich
+                           <br>in derselben Stunde als der Bote ankam bei einer
+                           <br>Puzmacherin, z. welcher mich Frau v. Aufenberg als
+                           <br>Dragomann z. begleiten die Güte hatte, bestellt.
+                           <br>Spätestens bis diesen Abend soll die Arbeit fertig sein,
+                           <br>ich werde also den Boten v. Uechtriz so lange aufhalten.
+                           <br>Was sich inzwischen ereignet und nicht ereignet hat, werden
+                           <br>E. D. aus meinem gestern abgeschikten Schreiben zu
+                           <br>ersehen geruhen. Der Grosherzog erscheint noch immer
+                           <br>nicht im Publikum, die Fr. Markgrävin Mutter sind
+                           <br>diesen Morgen nach Baden gefaren. Alles politische ist
+                           <br>noch in tiefes Dunkel gehüllt, alle Parteien bemühen
+                           <br>sich Einfluß z. erhalten, oder wenigstens einander denselb
+                           <br>z. entreißen, allein im gegenwärtigen Augenblike
+                           <br>läßt sich noch keine Diagnosis wagen. Wir</p>
+                        
+                        <p>
+                           <br>werden es ja noch früh genug erfaren. Da d. Reise nach
+                           <br>Schwezing, unter d. gegenwärtig Gesundheits Umständen der Fr.
+                           <br>Großherzogin, eine bloße Lust Reise sein würde, und unser all-
+                           <br>seitiger Wunsch sich mehr nach den Natur Anlagen des
+                           <br>heiligen Berges, als nach den künstlichen v. Schwezingen
+                           <br>neiget; so halte ich es für besser d. Zeit welche da-
+                           <br>rauf gehen würde zur Heim Reise z. verwenden – es
+                           <br>müßte denn wieder so gutes Wetter einfallen daß der
+                           <br>Fürst auch einen Genus davon hätte.
+                           <br>Heute werden wir wieder z. ds H. und dr Fr. Markgräfin
+                           <br>Friederich Hoheit gehen.
+                           <br>Für ds gütige Andenken des H. v. Sydow danke ich herzlich, und
+                           <br>damit wird der Gute auch sich begnügen müßen, bis meine poëtische
+                           <br>Ader ein mal anfängt z. fließen, wozu ich hier in Carlsruhe
+                           <br>noch nicht die mindeste Anlage verspüre.
+                           <br>Zum Schlusse muß ich Eur Durchlaucht melden, daß der
+                           <br>durchl Fürst sich im besten Wolsein befindet und seit
+                           <br>seiner Abreise v. Heiligenberg auch nicht die kleinste Un-
+                           <br>päslichkeit verspürt hat; ich kann auch nach allen</p>
+                        
+                        <p>
+                           <br>äußerung, die mir mittelbar und unmittelbar zu Ohren
+                           <br>gekommen sind, nicht anderst glauben als daß sein
+                           <br>öffentliches Benehmen den allgemeinen Beifall habe.
+                           <br>Für das Viele gnädige und schmeichelhafte, was E. D.
+                           <br>mir z. sagen geruhten, sage ich den besten innigsten
+                           <br>Dank, mehr glaube ich nicht hinzusezen zu dürfen, da
+                           <br>E. D. mich kennen und die Feder es doch nie ausdrüken
+                           <br>kann, was ds Herz fühlet, ebenso wenig als das Papier
+                           <br>es gehörig verwahren kann. Mit umgehender Post
+                           <br>werde ich E. D. weitern Bericht von unsern Begeben-
+                           <br>heiten und Hofnungen erstatten, inzwischen erwarte
+                           <br>ich mit Sehnsucht, die bewuste Urkunde um selbe
+                           <br>gehörigen Orts übergeben zu können und ver-
+                           <br>harre in tiefster Verehrung, mit der untertänig-
+                           <br>sten Bitte mich dem ganzen löblich Convente, inclusive
+                           <br>ds P. Beichtigers z. Gnaden z. empfehlen
+                           <br>Euer Durchlaucht
+                           <br>untertänigster treuester
+                           <br>Diener Dalberg</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>Wir haben hier seit 4 Tagen, tägliche, starke Gewitter,
+                           <br>welche in der Nacht anfangen und bis in den Tag hinein
+                           <br>dauren, gegen Mannheim und der Bergstrasse zu
+                           <br>sollen sie viel Schaden getan haben.
+                           <br>Ob und wann wir künftige Woche werden entlassen werden?
+                           <br>bin ich ausser Stande Euer Durchlaucht heute nicht
+                           <br>berichten; so viel weiß ich, daß Morgen oder übermorgen
+                           <br>der FürstBischof v. Basel hier ankommen und Montags in der
+                           <br>katolischen Kirche die Exequien für den Großherzog Carl Friedr:
+                           <br>halten wird. Es ist warscheinlich, daß der Fürst, wenn nicht am
+                           <br>näml: Tage, doch am folgenden seine Abschieds Audienz
+                           <br>bei ds Großherzogs Königl Hoheit erhalten wird, und unsere</p>
+                        
+                        <p>
+                           <br>vor Dienstags oder Mittwoche nicht wird erfolgen können.
+                           <br>Ich habe geglaubt daß bei der Anwesenheit ds Königs v.
+                           <br>Baiern der durchl Fürst nicht wird umhin können
+                           <br>über Baden zu gehn, um demselben en passant seine
+                           <br>Aufwartung zu machen, und bitte Euer Durchlaucht
+                           <br>die Gnade z. haben und mir Höchstdero Gesinnungen
+                           <br>hierüber gnädigst mit zu teilen, der ich mit
+                           <br>vollkommenster, tiefster Verehrung verharre
+                           <br>Euer Durchlaucht!
+                           <br>Carlsruhe am 19 tn Juny 1818
+                           <br>untertänigst, treugehorsamster
+                           <br>vLasberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Carlsruhe am 27 Juny 1811.
+                           Ich war eben bei Auffenberg, an dem sich sein Magen für eine
+                           angetanene Unbild, etwas stark gerächt hatte, so daß er z.
+                           bette liegen mußte und seine Donna untröstlich war, als man
+                           mir Abends 7 Uhr d. gnädige Schreiben Euer Durchlaucht
+                           brachte. Einen Augenblik war ich dann doch beghost, über
+                           die ungewönliche Zeit und Wege auf welchem ds Schreiben
+                           E. D. ankame, als ich aber in demselben nichts als einen
+                           Toilettenauftrag fand; so blieb mir nur noch die Ver-
+                           wunderung zurük, die dann noch zunahm als ich durch Ver-
+                           gleichung der Daten fand, daß ein Brief ohne mit Extra-
+                           Post zu reisen in 48 Stunden hier eintreffen kann.
+                           Höchst erfreulich war mir aus E. D. gnädigen Erlasse z.
+                           ersehen, daß Sie, so wie d. übrige Gesellschaft sich im
+                           besten wolsein befinden Von DonauE. aus an
+                           E. D. z. schreiben, war eine platte Unmöglichkeit, denn
+                           ich hatte von 8 Uhr Abends der Stunde unserer Ankunft,
+                           so viel bei H v Klüser, Hofzamt, Hofmarschall amt,
+                           Schneider, Schuster und im Stalle, Post &amp;c. zu tun,</p>
+                        
+                        <p>
+                           daß ich erst um 12 Uhr ins Bette kam aus dem ich mich um
+                           4 Uhr früh wieder erheben mußte. E. D werden
+                           hofentlich inzwischen mein Schreiben vom 22 erhalt
+                           haben. Die Comission v. Trauer Sachen habe ich
+                           in derselben Stunde als der Bote ankam bei einer
+                           Puzmacherin, z. welcher mich Frau v. Aufenberg als
+                           Dragomann z. begleiten die Güte hatte, bestellt.
+                           Spätestens bis diesen Abend soll die Arbeit fertig sein,
+                           ich werde also den Boten v. Uechtriz so lange aufhalten.
+                           Was sich inzwischen ereignet und nicht ereignet hat, werden
+                           E. D. aus meinem gestern abgeschikten Schreiben zu
+                           ersehen geruhen. Der Grosherzog erscheint noch immer
+                           nicht im Publikum, die Fr. Markgrävin Mutter sind
+                           diesen Morgen nach Baden gefaren. Alles politische ist
+                           noch in tiefes Dunkel gehüllt, alle Parteien bemühen
+                           sich Einfluß z. erhalten, oder wenigstens einander denselb
+                           z. entreißen, allein im gegenwärtigen Augenblike
+                           läßt sich noch keine Diagnosis wagen. Wir</p>
+                        
+                        <p>
+                           werden es ja noch früh genug erfaren. Da d. Reise nach
+                           Schwezing, unter d. gegenwärtig Gesundheits Umständen der Fr.
+                           Großherzogin, eine bloße Lust Reise sein würde, und unser all-
+                           seitiger Wunsch sich mehr nach den Natur Anlagen des
+                           heiligen Berges, als nach den künstlichen v. Schwezingen
+                           neiget; so halte ich es für besser d. Zeit welche da-
+                           rauf gehen würde zur Heim Reise z. verwenden – es
+                           müßte denn wieder so gutes Wetter einfallen daß der
+                           Fürst auch einen Genus davon hätte.
+                           Heute werden wir wieder z. ds H. und dr Fr. Markgräfin
+                           Friederich Hoheit gehen.
+                           Für ds gütige Andenken des H. v. Sydow danke ich herzlich, und
+                           damit wird der Gute auch sich begnügen müßen, bis meine poëtische
+                           Ader ein mal anfängt z. fließen, wozu ich hier in Carlsruhe
+                           noch nicht die mindeste Anlage verspüre.
+                           Zum Schlusse muß ich Eur Durchlaucht melden, daß der
+                           durchl Fürst sich im besten Wolsein befindet und seit
+                           seiner Abreise v. Heiligenberg auch nicht die kleinste Un-
+                           päslichkeit verspürt hat; ich kann auch nach allen</p>
+                        
+                        <p>
+                           äußerung, die mir mittelbar und unmittelbar zu Ohren
+                           gekommen sind, nicht anderst glauben als daß sein
+                           öffentliches Benehmen den allgemeinen Beifall habe.
+                           Für das Viele gnädige und schmeichelhafte, was E. D.
+                           mir z. sagen geruhten, sage ich den besten innigsten
+                           Dank, mehr glaube ich nicht hinzusezen zu dürfen, da
+                           E. D. mich kennen und die Feder es doch nie ausdrüken
+                           kann, was ds Herz fühlet, ebenso wenig als das Papier
+                           es gehörig verwahren kann. Mit umgehender Post
+                           werde ich E. D. weitern Bericht von unsern Begeben-
+                           heiten und Hofnungen erstatten, inzwischen erwarte
+                           ich mit Sehnsucht, die bewuste Urkunde um selbe
+                           gehörigen Orts übergeben zu können und ver-
+                           harre in tiefster Verehrung, mit der untertänig-
+                           sten Bitte mich dem ganzen löblich Convente, inclusive
+                           ds P. Beichtigers z. Gnaden z. empfehlen
+                           Euer Durchlaucht
+                           untertänigster treuester
+                           Diener Dalberg</p>
+                        
+                        <p>
+                           5.
+                           Wir haben hier seit 4 Tagen, tägliche, starke Gewitter,
+                           welche in der Nacht anfangen und bis in den Tag hinein
+                           dauren, gegen Mannheim und der Bergstrasse zu
+                           sollen sie viel Schaden getan haben.
+                           Ob und wann wir künftige Woche werden entlassen werden?
+                           bin ich ausser Stande Euer Durchlaucht heute nicht
+                           berichten; so viel weiß ich, daß Morgen oder übermorgen
+                           der FürstBischof v. Basel hier ankommen und Montags in der
+                           katolischen Kirche die Exequien für den Großherzog Carl Friedr:
+                           halten wird. Es ist warscheinlich, daß der Fürst, wenn nicht am
+                           näml: Tage, doch am folgenden seine Abschieds Audienz
+                           bei ds Großherzogs Königl Hoheit erhalten wird, und unsere</p>
+                        
+                        <p>
+                           vor Dienstags oder Mittwoche nicht wird erfolgen können.
+                           Ich habe geglaubt daß bei der Anwesenheit ds Königs v.
+                           Baiern der durchl Fürst nicht wird umhin können
+                           über Baden zu gehn, um demselben en passant seine
+                           Aufwartung zu machen, und bitte Euer Durchlaucht
+                           die Gnade z. haben und mir Höchstdero Gesinnungen
+                           hierüber gnädigst mit zu teilen, der ich mit
+                           vollkommenster, tiefster Verehrung verharre
+                           Euer Durchlaucht!
+                           Carlsruhe am 19 tn Juny 1818
+                           untertänigst, treugehorsamster
+                           vLasberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.0092097,8.4039514], label: "Karlsruhe", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

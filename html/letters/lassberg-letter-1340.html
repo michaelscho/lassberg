@@ -1,0 +1,309 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Heinrich Tanner an Joseph von Laßberg (31.07.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0004, Band 5, 12</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2257</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 119/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>(erhalten den 7 august 1829)
+                           <br>beantwortet den 12t august (N.o 195)
+                           <br>Hochverehrtester Herr!
+                           <br>In der Anlage übermache ich Ihnen das Jahrzeitenbuch
+                           <br>zu beliebigem Gebrauche, und wünsche daß Sie viele erfreuliche
+                           <br>Notizen finden mögen. Ich lese so eben die Schweizergeschichte
+                           <br>von Rathsherr Meyer von Knonau. Die Gelehrsamkeit
+                           <br>und der vaterländische Sinn dieses hoch über Parthey
+                           <br>stehenden edeln Greises verdient das volleste Lob, und
+                           <br>das Werk ist zugleich ein Beweis, daß der beßere Geist in der
+                           <br>Schweiz Gottlob! im Fortschreiten begriffen ist. In unserm
+                           <br>Kanton, während man in manchem alten Kanton Beßers
+                           <br>bestrebt, herrschen noch imer Reizungen, und alte Revolutions-
+                           <br>männer wenden sich den Krebsen zu. So Herzog. In
+                           <br>besonnener Kraft steht der Fürsprech Feer da, den Sie kennen,
+                           <br>des Doktors Bruder. Die Regierung selbst hat durch Wahlen
+                           <br>gewonnen. Vor einiger Zeit war auch ich heftig angefeindet
+                           <br>und bin es noch, aber ich glaube und hoffe wenigstens, daß
+                           <br>sich die öffentliche Meinung zu meinen Gunsten gewendet
+                           <br>hat. Sie sind so gut in Ostreich bekannt, sagen Sie mir auch
+                           <br>im Vertrauen, stamt Schmiel von adelichen Vorfahren?
+                           <br>Ursprünglich trat er hier im Lande als Bürgerlicher auf,
+                           <br>allmählig fieng er sich an Lüfte zu geben, und jetzt
+                           <br>droht er uns, nachdem alle alten Geschlechter des
+                           <br>Landes hier erloschen und die Hallwyler am Aus-
+                           <br>sterben sind, seine Sippschaft als Patriziat aufzu-
+                           <br>drängen. Ich wäre recht froh, eine feste Überzeugung
+                           <br>über die Würde seiner Herkunft zu haben. Mein
+                           <br>lieber Amsler ist nach München abgereist, als Königlicher
+                           <br>Profeßor. Der Druckfehler in der Dedikation der
+                           <br>Lieder konnte nicht mehr verbeßert werden. Ich bin
+                           <br>nun so frey, Ihnen ein Paar Exemplare zuzusenden;
+                           <br>beurtheilen Sie mich dabey nach dem Willen, und
+                           <br>in so ferne es Ihre Person berührt, nach den Regungen
+                           <br>der Verehrung und Dankbarkeit.</p>
+                        
+                        <p>
+                           <br>42.</p>
+                        
+                        <p>
+                           <br>In der Anlage sehen Sie ein Verzeichniß von Dorfrechten, junge
+                           <br>Erneuerungen alter Rechte. Vielleicht und wahrscheinlich werden
+                           <br>sie in den Kram des Herrn Grim dienen. Befehlen Sie also, ob ich sie
+                           <br>soll abschreiben laßen. Von Wohlen hat Grim ohnehin eine Thatsache
+                           <br>aus den Act. Mur. angeführt. Jüngst war ich eines Zehntgeschäftes
+                           <br>wegen in Merischwanden, wo ich eine Urkundensamlung durch-
+                           <br>stöberte. Ich lege Ihnen einen Auszug der ältesten bey, die viele
+                           <br>Nahmen enthält, und Ihnen vielleicht deßhalb intreßant ist.
+                           <br>Ich habe auch Urkunden von Heinrich (dem Pfeilschützen) Johann
+                           <br>und Hartmann von Hünenberg von 1394. gefunden. Der
+                           <br>letztere wohnte zu Zürich, und hat den Zunahmen „Wolf“.
+                           <br>Wenn er der Stamvater der Wolfe dort ist, woran ich
+                           <br>nicht zweyfle, obgleich ich Leu nicht bey der Hand habe, so hat
+                           <br>meine Frau vom Großvater her und von der Großmuter
+                           <br>Hünenbergisches und Landenbergisches Blut. Beydes ist
+                           <br>für und wider die Freyheit geschichtlich. Heinrich hat sich nicht
+                           <br>nur gegen die bedrohten Schwyzer, sondern auch gegen seine
+                           <br>Leute zu Merischwanden als wahrer Publikola benommen.
+                           <br>Erworben habe ich seither zwey nummi consulares; einen, den
+                           <br>ältern kenne ich nicht, und finde ihn im Patinus nicht; der andre
+                           <br>andre ist der gens Cornelia angehörig, und stellt den Diktator
+                           <br>Sulla dar. Sie sind gut erhalten. Von Seon her habe ich ein
+                           <br>ein Kleinod von feinem Gold, dünn und gepreßt, nach Hohl-
+                           <br>münzen Art; die Verzierung sind indeß aufgelöthet; die
+                           <br>Edelsteine sind ausgefallen, sie waren aber nach Bruchstücken
+                           <br>zu urtheilen falsch. Die Verzierungen haben einen alten,
+                           <br>fast klaßischen Styl. Das Goldblech war, wie man sieht, auf
+                           <br>Kupferblech befestigt. Aus einem Grab von Biberstein habe ich Etwas
+                           <br>ähnliches, und dabey lagen so kleine irdene Korallen, die Sie
+                           <br>keltisch nennen. Die gleiche Grundidee herrscht bey beyden.
+                           <br>Ich zeichne, wie ich kann. No 1. ist silbern; No 2 das goldne Stück.
+                           <br>Den Brief sammt Beylagen habe ich nun Gelegenheit einem Freunde
+                           <br>wenigstens bis nach St Gallen mitzugeben. Das große Packet richte ich
+                           <br>für die Fuhr zurecht. – Wie intressant wäre es, wenn ich jetzt von
+                           <br>meiner Frau einen Knaben hätte, den ich auch als eine Art Antiquität
+                           <br>betrachten könnte.</p>
+                        
+                        <p>
+                           <br>Jetzt, mein theuerster Herr! ende ich diese Zeilen, mit dem
+                           <br>herzlichen Wunsche, daß Sie mir stets ein Plätzchen in Ihrem
+                           <br>großen Herz behalten. Das Wohlwollen solcher Männer ist das
+                           <br>Steuerruder, womit ich die lecke Barke meines Philisterlebens
+                           <br>zwischen Sand und Klippen durchbugsire. Sehen Sie Ihren
+                           <br>Herrn Sohn und Fräulein Therese, dan richten Sie ein bescheidnes
+                           <br>Grüßchen aus. Leben Sie 1000 mal wohl. Ihr
+                           <br>getreuester Diener
+                           <br>Tanner.
+                           <br>Arau d 31 Julij 1829.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           (erhalten den 7 august 1829)
+                           beantwortet den 12t august (N.o 195)
+                           Hochverehrtester Herr!
+                           In der Anlage übermache ich Ihnen das Jahrzeitenbuch
+                           zu beliebigem Gebrauche, und wünsche daß Sie viele erfreuliche
+                           Notizen finden mögen. Ich lese so eben die Schweizergeschichte
+                           von Rathsherr Meyer von Knonau. Die Gelehrsamkeit
+                           und der vaterländische Sinn dieses hoch über Parthey
+                           stehenden edeln Greises verdient das volleste Lob, und
+                           das Werk ist zugleich ein Beweis, daß der beßere Geist in der
+                           Schweiz Gottlob! im Fortschreiten begriffen ist. In unserm
+                           Kanton, während man in manchem alten Kanton Beßers
+                           bestrebt, herrschen noch imer Reizungen, und alte Revolutions-
+                           männer wenden sich den Krebsen zu. So Herzog. In
+                           besonnener Kraft steht der Fürsprech Feer da, den Sie kennen,
+                           des Doktors Bruder. Die Regierung selbst hat durch Wahlen
+                           gewonnen. Vor einiger Zeit war auch ich heftig angefeindet
+                           und bin es noch, aber ich glaube und hoffe wenigstens, daß
+                           sich die öffentliche Meinung zu meinen Gunsten gewendet
+                           hat. Sie sind so gut in Ostreich bekannt, sagen Sie mir auch
+                           im Vertrauen, stamt Schmiel von adelichen Vorfahren?
+                           Ursprünglich trat er hier im Lande als Bürgerlicher auf,
+                           allmählig fieng er sich an Lüfte zu geben, und jetzt
+                           droht er uns, nachdem alle alten Geschlechter des
+                           Landes hier erloschen und die Hallwyler am Aus-
+                           sterben sind, seine Sippschaft als Patriziat aufzu-
+                           drängen. Ich wäre recht froh, eine feste Überzeugung
+                           über die Würde seiner Herkunft zu haben. Mein
+                           lieber Amsler ist nach München abgereist, als Königlicher
+                           Profeßor. Der Druckfehler in der Dedikation der
+                           Lieder konnte nicht mehr verbeßert werden. Ich bin
+                           nun so frey, Ihnen ein Paar Exemplare zuzusenden;
+                           beurtheilen Sie mich dabey nach dem Willen, und
+                           in so ferne es Ihre Person berührt, nach den Regungen
+                           der Verehrung und Dankbarkeit.</p>
+                        
+                        <p>
+                           42.</p>
+                        
+                        <p>
+                           In der Anlage sehen Sie ein Verzeichniß von Dorfrechten, junge
+                           Erneuerungen alter Rechte. Vielleicht und wahrscheinlich werden
+                           sie in den Kram des Herrn Grim dienen. Befehlen Sie also, ob ich sie
+                           soll abschreiben laßen. Von Wohlen hat Grim ohnehin eine Thatsache
+                           aus den Act. Mur. angeführt. Jüngst war ich eines Zehntgeschäftes
+                           wegen in Merischwanden, wo ich eine Urkundensamlung durch-
+                           stöberte. Ich lege Ihnen einen Auszug der ältesten bey, die viele
+                           Nahmen enthält, und Ihnen vielleicht deßhalb intreßant ist.
+                           Ich habe auch Urkunden von Heinrich (dem Pfeilschützen) Johann
+                           und Hartmann von Hünenberg von 1394. gefunden. Der
+                           letztere wohnte zu Zürich, und hat den Zunahmen „Wolf“.
+                           Wenn er der Stamvater der Wolfe dort ist, woran ich
+                           nicht zweyfle, obgleich ich Leu nicht bey der Hand habe, so hat
+                           meine Frau vom Großvater her und von der Großmuter
+                           Hünenbergisches und Landenbergisches Blut. Beydes ist
+                           für und wider die Freyheit geschichtlich. Heinrich hat sich nicht
+                           nur gegen die bedrohten Schwyzer, sondern auch gegen seine
+                           Leute zu Merischwanden als wahrer Publikola benommen.
+                           Erworben habe ich seither zwey nummi consulares; einen, den
+                           ältern kenne ich nicht, und finde ihn im Patinus nicht; der andre
+                           andre ist der gens Cornelia angehörig, und stellt den Diktator
+                           Sulla dar. Sie sind gut erhalten. Von Seon her habe ich ein
+                           ein Kleinod von feinem Gold, dünn und gepreßt, nach Hohl-
+                           münzen Art; die Verzierung sind indeß aufgelöthet; die
+                           Edelsteine sind ausgefallen, sie waren aber nach Bruchstücken
+                           zu urtheilen falsch. Die Verzierungen haben einen alten,
+                           fast klaßischen Styl. Das Goldblech war, wie man sieht, auf
+                           Kupferblech befestigt. Aus einem Grab von Biberstein habe ich Etwas
+                           ähnliches, und dabey lagen so kleine irdene Korallen, die Sie
+                           keltisch nennen. Die gleiche Grundidee herrscht bey beyden.
+                           Ich zeichne, wie ich kann. No 1. ist silbern; No 2 das goldne Stück.
+                           Den Brief sammt Beylagen habe ich nun Gelegenheit einem Freunde
+                           wenigstens bis nach St Gallen mitzugeben. Das große Packet richte ich
+                           für die Fuhr zurecht. – Wie intressant wäre es, wenn ich jetzt von
+                           meiner Frau einen Knaben hätte, den ich auch als eine Art Antiquität
+                           betrachten könnte.</p>
+                        
+                        <p>
+                           Jetzt, mein theuerster Herr! ende ich diese Zeilen, mit dem
+                           herzlichen Wunsche, daß Sie mir stets ein Plätzchen in Ihrem
+                           großen Herz behalten. Das Wohlwollen solcher Männer ist das
+                           Steuerruder, womit ich die lecke Barke meines Philisterlebens
+                           zwischen Sand und Klippen durchbugsire. Sehen Sie Ihren
+                           Herrn Sohn und Fräulein Therese, dan richten Sie ein bescheidnes
+                           Grüßchen aus. Leben Sie 1000 mal wohl. Ihr
+                           getreuester Diener
+                           Tanner.
+                           Arau d 31 Julij 1829.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4,8.05], label: "Aarau", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

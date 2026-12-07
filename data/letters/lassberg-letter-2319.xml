@@ -9,12 +9,15 @@
                     <resp>Processing, NER and Topic Modelling</resp>
                     <name>Michael Schonhardt</name>
                 </respStmt>
+                <respStmt xml:id="claude">
+                    <resp>Annotation review, normalization, translation and summary (AI-generated)</resp>
+                    <name>Claude Opus 5.5 (Anthropic)</name>
+                </respStmt>
             </titleStmt>
             <publicationStmt>
-                <p>Textfassung auf Basis der Transkription durch Transkribus korrigiert und in TEI
-                    überführt. Automatisierte NER-Erkennung und Identifikation durch Flair geprüft,
-                    korrigiert und ergänzt. Normalisierung, Zusammenfassung und Übersetzung durch
-                    GPT-4. Lizenz: </p>
+                <p>Textfassung auf Basis der Transkription in Transkribus, korrigiert und in TEI überführt.
+                    Normalisierung, Übersetzung und Zusammenfassung sind KI-erzeugt (siehe @resp der
+                    jeweiligen Fassung). Korrespondenzdaten nach Harris 1991.</p>
                 <availability>
                     <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY
                         4.0</licence>
@@ -25,7 +28,7 @@
                     <msIdentifier>
                         <settlement>Basel</settlement>
                         <repository>Staatsarchiv des Kantons Basel-Stadt</repository>
-                        <idno type="signature"/>
+                        <idno type="signature">PA 82a B 9</idno>
                         <idno type="register-harris">1169</idno>
                         <idno type="register-lassberg">53</idno>
                     </msIdentifier>
@@ -56,38 +59,26 @@
                 </correspAction>
 
                 <!-- modelled using https://encoding-correspondence.bbaw.de/v1/CMIF.html as reference -->
-                <note type="mentioned"> <ref type="cmif:mentionsBibl"
-                    target="../register/lassberg-literature.xml#lassberg-literature-0220"
-                    ><rs>franzoesches gedicht vom leben Mariae</rs></ref> <ref type="cmif:mentionsBibl"
-                    target="../register/lassberg-literature.xml#lassberg-literature-0121"
-                    ><rs>Deutsches Lesebuch</rs></ref> <ref type="unknownType" target=""
-                    ><rs>Unknown</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0495"><rs>Hans
-                    Ferdinand Maßmann</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0555"
-                    ><rs>Caroline Luise Wackernagel-Bluntschli</rs></ref> <ref
-                    type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0653"
-                    ><rs>Abraham</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0656"
-                    ><rs>Phanuel</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0655"><rs>Anna
-                    (Heilige)</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0654"><rs>Maria
-                    (Mutter Jesu)</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0577"><rs>Jesus
-                    Christus</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0556"
-                    ><rs>Emanuel Burckhardt-Iselin</rs></ref> <ref type="cmif:mentionsPerson"
-                    target="../register/lassberg-persons.xml#lassberg-correspondent-0016"><rs>Anna
-                    Catharina (Line) Burckhardt</rs></ref> <ref type="cmif:mentionsPerson" target=""
-                    ><rs/></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0101"
-                    ><rs>Meersburg</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0155"
-                    ><rs>Würzburg</rs></ref> <ref type="cmif:mentionsPlace"
-                    target="../register/lassberg-places.xml#lassberg-place-0304"
-                    ><rs>Bamberg</rs></ref> <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0296"><rs>Merseburger Missale (Fund Jacob Grimms)</rs></ref> <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0387"><rs>Codex aus dem Dominikanerkloster Bamberg (aus Würzburg erhalten)</rs></ref> </note>
+                <note type="mentioned">
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0101"><rs>Meersburg</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0241"><rs>Bodensee</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0495"><rs>Hans Ferdinand Maßmann</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0555"><rs>Caroline Luise Wackernagel-Bluntschli</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0296"><rs>Merseburger Missale (Fund Jacob Grimms)</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0155"><rs>Würzburg</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0387"><rs>Codex aus dem Dominikanerkloster Bamberg (aus Würzburg erhalten)</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0304"><rs>Bamberg</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0420"><rs>Französisches Gedicht vom Leben Mariens (Handschrift Laßbergs)</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0653"><rs>Abraham</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0656"><rs>Phanuel</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0655"><rs>Anna (Heilige)</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0654"><rs>Maria (Mutter Jesu)</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0577"><rs>Jesus Christus</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0556"><rs>Emanuel Burckhardt-Iselin</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0016"><rs>Anna Catharina (Line) Burckhardt</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-literature.xml#lassberg-literature-0239"><rs>Altdeutsches Lesebuch. Zweyte vermehrte und verbesserte Ausgabe. Mit einem Wörterbuche</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0373"><rs>Joseph von Laßberg</rs></ref>
+                </note>
             </correspDesc>
         </profileDesc>
         <revisionDesc>
@@ -105,180 +96,154 @@
                     proofreading</change>
                 <change when="2025-03-05" who="#MiS" status="done">Finished markup</change>
                 <change when="2026-07-12" who="#status-migration" status="published">Published online (status-model migration: previously register status 'online'; encoding review pending)</change>
+                <change when="2026-11-17" who="#claude" status="done">Annotation review (links, opener/closer, archival notes), normalization, translation and summary regenerated (AI-generated, resp #claude); awaiting editorial review</change>
+                <change when="2026-11-18" who="#MiS" status="reviewed">Editorial review, Wackernagel correspondence package 6 (encoding, links, AI-generated texts accepted)</change>
+                <change when="2026-11-18" who="#sync-letter-status" status="published">Published online</change>
             </listChange>
         </revisionDesc>
     </teiHeader>
     <text>
         <body>
             <div type="original" resp="#transkribus #MiS">
-                <p><pb n="1" corresp="../pagexml/2319/2319-1.xml"/><lb
-                    xml:id="lassberg-letter-2319-1-1" n="1" corresp="tr_1_tl_2"/>Auf der alten
-                    Meersburg am Bodensee den 7 April. 1842. <lb xml:id="lassberg-letter-2319-1-2"
-                    n="2" corresp="tr_1_tl_3"/>Vererter Herr und Freund! <lb
-                    xml:id="lassberg-letter-2319-1-3" n="3" corresp="tr_1_tl_4"/>So eben bringt mir
-                    ein verwandter meiner frau, in einem briefe von <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0495">Maßmann</rs>,
-                    beikommenden <lb xml:id="lassberg-letter-2319-1-4" n="4" corresp="tr_1_tl_5"
-                    />einschluß an Sie, den ich nicht absenden kann, one einen gruß beizufügen.
-                    mögen Sie mit <lb xml:id="lassberg-letter-2319-1-5" n="5" corresp="tr_1_tl_6"
-                    /><rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0555">weib</rs> und
-                    kind recht wol sein! so wol als wir alle auf der alten <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0101">Dagobertsburg</rs> uns
-                    befinden. <lb xml:id="lassberg-letter-2319-1-6" n="6" corresp="tr_1_tl_7"/>one
-                    zweifel schreibt Inen <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0495">Maßmann</rs>
-                    von dem Grimmischen funde, aus einem <rs type="witness" key="../register/lassberg-manuscripts.xml#lassberg-witness-0296" resp="#manuscript-scan">Merseburger
-                    Missale</rs>, <lb xml:id="lassberg-letter-2319-1-7" n="7" corresp="tr_1_tl_8"
-                    />der mir doch nicht so ungeheuer wichtig erscheint, als man ausgeposaunet hat.
-                    ich habe gestern <lb xml:id="lassberg-letter-2319-1-8" n="8" corresp="tr_1_tl_9"
-                    />aus <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0155"
-                    >Würzburg</rs> einen <rs type="witness" key="../register/lassberg-manuscripts.xml#lassberg-witness-0387" resp="#manuscript-scan">codex</rs> erhalten, der einst dem
-                    prediger kloster zu <rs type="place"
-                    key="../register/lassberg-places.xml#lassberg-place-0304">Bamberg</rs> gehoert.
-                    darinne <lb xml:id="lassberg-letter-2319-1-9" n="9" corresp="tr_1_tl_10"
-                    />stehen, von zerschiedenen händen und aus zerschiedenen zeiten, allerlei gute
-                    sachen, des XI. XII. u. <lb xml:id="lassberg-letter-2319-1-10" n="10"
-                    corresp="tr_1_tl_11"/>XIV. Jarhunderts, das beste sind wol 4 stücke zur
-                    Theotisca gehörig auf 12 blättern: ein glaubens <lb break="no"
-                    xml:id="lassberg-letter-2319-1-11" n="11" corresp="tr_1_tl_12"/>bekenntniß, eine
-                    beichte, beschreibung des himmels, beschreibung der hoelle. die teutschen <lb
-                    xml:id="lassberg-letter-2319-1-12" n="12" corresp="tr_1_tl_13"/>sachen sind aus
-                    den ersten Decennien des XII. Jarhunderts; aber man will 500 gulden dafür haben,
-                    <lb xml:id="lassberg-letter-2319-1-13" n="13" corresp="tr_1_tl_14"/>und das
-                    scheint mir doch zuviel für das was es ist. ich werde den <rs type="witness"
-                    key="../register/lassberg-manuscripts.xml#lassberg-witness-0387" resp="#manuscript-scan">codex</rs> nicht kaufen; aber <lb xml:id="lassberg-letter-2319-1-14"
-                    n="14" corresp="tr_1_tl_15"/>für eine Bibliotheke, die nichts altteutsches
-                    besizt, wäre es eine schäzbare erwerbung. <lb xml:id="lassberg-letter-2319-1-15"
-                    n="15" corresp="tr_1_tl_16"/>Ich habe diesen winter <rs type="object" key=""
-                    >merere handschriften</rs> erworben, aber nichts ser altes. darunter ein <lb
-                    xml:id="lassberg-letter-2319-1-16" n="16" corresp="tr_1_tl_17"/><rs type="bibl"
-                    key="../register/lassberg-literature.xml#lassberg-literature-0220">franzoesches
-                    gedicht vom leben Mariae</rs>, das die sonderbarsten verirrungen des
-                    menschlichen <lb xml:id="lassberg-letter-2319-1-17" n="17" corresp="tr_1_tl_18"
-                    />geistes und proben der ausschweifendsten phantasie mit den gröbsten
-                    historischen felern <lb xml:id="lassberg-letter-2319-1-18" n="18"
-                    corresp="tr_1_tl_19"/>vereiniget. z. B. eine tochter <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0653">Abrahams</rs>
-                    gehet in den garten, riecht an einer blume und wird <lb
-                    xml:id="lassberg-letter-2319-1-19" n="19" corresp="tr_1_tl_20"/>davon schwanger,
-                    sie gebaeret einen son, der <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0656">Phanuel</rs>
-                    genennt wird. dieser isset aepfel, <pb n="2"
-                    corresp="../pagexml/2319/2319-2.xml"/><lb xml:id="lassberg-letter-2319-2-1"
-                    n="1" corresp="tr_1_tl_1"/>wischet das messer, womit er sie geschaelet hat, an
-                    seinem schenkel ab, und der schenkel wird von <lb
-                    xml:id="lassberg-letter-2319-2-2" n="2" corresp="tr_1_tl_2"/>dem daran
-                    geschmirten safte schwanger, nach neun monaten koemmt ein mädchen heraus, und
-                    <lb xml:id="lassberg-letter-2319-2-3" n="3" corresp="tr_1_tl_3"/>dies ist <rs
-                    type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0655"
-                    >Anna</rs>, die mutter <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0654">Mariae</rs>,
-                    der mutter des <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0577"
-                    >Heilandes</rs>. etc. etc. etc. <lb xml:id="lassberg-letter-2319-2-4" n="4"
-                    corresp="tr_1_tl_4"/>Sollten Sie einmal zeit finden mich wieder mit einem par
-                    zeilen zu erfreuen; so bitte ich <lb xml:id="lassberg-letter-2319-2-5" n="5"
-                    corresp="tr_1_tl_5"/>mir auch zu sagen, was Ire nachbaren, unsere lieben
-                    freunde, Herr <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0556"
-                    >Burkhardt-Iselin</rs> <lb xml:id="lassberg-letter-2319-2-6" n="6"
-                    corresp="tr_1_tl_6"/>und seine <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0016">liebe
-                    frau</rs> machen? schon so lange hoeren wir nichts mer von inen, und ich <lb
-                    xml:id="lassberg-letter-2319-2-7" n="7" corresp="tr_1_tl_7"/>fürchte, die boese
-                    <rs type="person">Morbona</rs> möchte in dem hause der guten uns so werten leute
-                    eingekeret sein. <lb xml:id="lassberg-letter-2319-2-8" n="8" corresp="tr_1_tl_8"
-                    />und dann bitte ich nicht darauf zu vergessen, und mir auch die vor- und
-                    nach-rede <lb xml:id="lassberg-letter-2319-2-9" n="9" corresp="tr_1_tl_9"/>zur
-                    <rs type="bibl"
-                    key="../register/lassberg-literature.xml#lassberg-literature-0121">2ten ausgabe
-                    ires Lesebuchs</rs> zu senden. Wir alle grüßen Sie und die <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0555">frau
-                    Professorin</rs> <lb xml:id="lassberg-letter-2319-2-10" n="10"
-                    corresp="tr_1_tl_10"/>auf das herzlichste. Leben Sie wol! Gott befolen! von <lb
-                    xml:id="lassberg-letter-2319-2-11" n="11" corresp="tr_1_tl_11"/>Irem <lb
-                    xml:id="lassberg-letter-2319-2-12" n="12" corresp="tr_1_tl_12"/>JvLaßberg. </p>
+<pb n="1" corresp="../pagexml/lassberg-letter-2319/lassberg-letter-2319-1.xml"/> <opener><dateline> 
+<lb
+                    xml:id="lassberg-letter-2319-1-1" n="1" corresp="tr_1_tl_2"/>Auf der <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0101">alten Meersburg</rs> am <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0241">Bodensee</rs> den <date when="1842-04-07">7 April. 1842</date>.</dateline> <salute> 
+<lb xml:id="lassberg-letter-2319-1-2"
+                    n="2" corresp="tr_1_tl_3"/>Vererter Herr und Freund!</salute></opener> <p> 
+<lb
+                    xml:id="lassberg-letter-2319-1-3" n="3" corresp="tr_1_tl_4"/>So eben bringt mir ein verwandter meiner frau, in einem briefe von <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0495">Maßmann</rs>, beikommenden 
+<lb xml:id="lassberg-letter-2319-1-4" n="4" corresp="tr_1_tl_5"
+                    />einschluß an Sie, den ich nicht absenden kann, one einen gruß beizufügen. mögen Sie mit 
+<lb xml:id="lassberg-letter-2319-1-5" n="5" corresp="tr_1_tl_6"
+                    /><rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0555">weib</rs> und kind recht wol sein! so wol als wir alle auf der alten <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0101">Dagobertsburg</rs> uns befinden. 
+<lb xml:id="lassberg-letter-2319-1-6" n="6" corresp="tr_1_tl_7"/>one zweifel schreibt Inen <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0495">Maßmann</rs> von dem Grimmischen funde, aus einem <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0296" resp="#manuscript-scan">Merseburger Missale</rs>, 
+<lb xml:id="lassberg-letter-2319-1-7" n="7" corresp="tr_1_tl_8"
+                    />der mir doch nicht so ungeheuer wichtig erscheint, als man ausgeposaunet hat. ich habe gestern 
+<lb xml:id="lassberg-letter-2319-1-8" n="8" corresp="tr_1_tl_9"
+                    />aus <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0155">Würzburg</rs> einen <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0387" resp="#manuscript-scan">codex</rs> erhalten, der einst dem prediger kloster zu <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0304">Bamberg</rs> gehoert. darinne 
+<lb xml:id="lassberg-letter-2319-1-9" n="9" corresp="tr_1_tl_10"
+                    />stehen, von zerschiedenen händen und aus zerschiedenen zeiten, allerlei gute sachen, des XI. XII. u. 
+<lb xml:id="lassberg-letter-2319-1-10" n="10"
+                    corresp="tr_1_tl_11"/>XIV. Jarhunderts, das beste sind wol 4 stücke zur Theotisca gehörig auf 12 blättern: ein glaubens 
+<lb break="no"
+                    xml:id="lassberg-letter-2319-1-11" n="11" corresp="tr_1_tl_12"/>bekenntniß, eine beichte, beschreibung des himmels, beschreibung der hoelle. die teutschen 
+<lb
+                    xml:id="lassberg-letter-2319-1-12" n="12" corresp="tr_1_tl_13"/>sachen sind aus den ersten Decennien des XII. Jarhunderts; aber man will 500 gulden dafür haben, 
+<lb xml:id="lassberg-letter-2319-1-13" n="13" corresp="tr_1_tl_14"/>und das scheint mir doch zuviel für das was es ist. ich werde den <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0387" resp="#manuscript-scan">codex</rs> nicht kaufen; aber 
+<lb xml:id="lassberg-letter-2319-1-14"
+                    n="14" corresp="tr_1_tl_15"/>für eine Bibliotheke, die nichts altteutsches besizt, wäre es eine schäzbare erwerbung. 
+<lb xml:id="lassberg-letter-2319-1-15"
+                    n="15" corresp="tr_1_tl_16"/>Ich habe diesen winter <rs type="object" key="">merere handschriften</rs> erworben, aber nichts ser altes. darunter ein 
+<lb
+                    xml:id="lassberg-letter-2319-1-16" n="16" corresp="tr_1_tl_17"/><rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0420">franzoesches gedicht vom leben Mariae</rs>, das die sonderbarsten verirrungen des menschlichen 
+<lb xml:id="lassberg-letter-2319-1-17" n="17" corresp="tr_1_tl_18"
+                    />geistes und proben der ausschweifendsten phantasie mit den gröbsten historischen felern 
+<lb xml:id="lassberg-letter-2319-1-18" n="18"
+                    corresp="tr_1_tl_19"/>vereiniget. z. B. eine tochter <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0653">Abrahams</rs> gehet in den garten, riecht an einer blume und wird 
+<lb
+                    xml:id="lassberg-letter-2319-1-19" n="19" corresp="tr_1_tl_20"/>davon schwanger, sie gebaeret einen son, der <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0656">Phanuel</rs> genennt wird. dieser isset aepfel, 
+<pb n="2"
+                    corresp="../pagexml/lassberg-letter-2319/lassberg-letter-2319-2.xml"/> 
+<lb xml:id="lassberg-letter-2319-2-1"
+                    n="1" corresp="tr_1_tl_1"/>wischet das messer, womit er sie geschaelet hat, an seinem schenkel ab, und der schenkel wird von 
+<lb
+                    xml:id="lassberg-letter-2319-2-2" n="2" corresp="tr_1_tl_2"/>dem daran geschmirten safte schwanger, nach neun monaten koemmt ein mädchen heraus, und 
+<lb xml:id="lassberg-letter-2319-2-3" n="3" corresp="tr_1_tl_3"/>dies ist <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0655">Anna</rs>, die mutter <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0654">Mariae</rs>, der mutter des <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0577">Heilandes</rs>. etc. etc. etc. 
+<lb xml:id="lassberg-letter-2319-2-4" n="4"
+                    corresp="tr_1_tl_4"/>Sollten Sie einmal zeit finden mich wieder mit einem par zeilen zu erfreuen; so bitte ich 
+<lb xml:id="lassberg-letter-2319-2-5" n="5"
+                    corresp="tr_1_tl_5"/>mir auch zu sagen, was Ire nachbaren, unsere lieben freunde, Herr <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0556">Burkhardt-Iselin</rs> 
+<lb xml:id="lassberg-letter-2319-2-6" n="6"
+                    corresp="tr_1_tl_6"/>und seine <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0016">liebe frau</rs> machen? schon so lange hoeren wir nichts mer von inen, und ich 
+<lb
+                    xml:id="lassberg-letter-2319-2-7" n="7" corresp="tr_1_tl_7"/>fürchte, die boese Morbona möchte in dem hause der guten uns so werten leute eingekeret sein. 
+<lb xml:id="lassberg-letter-2319-2-8" n="8" corresp="tr_1_tl_8"
+                    />und dann bitte ich nicht darauf zu vergessen, und mir auch die vor- und nach-rede 
+<lb xml:id="lassberg-letter-2319-2-9" n="9" corresp="tr_1_tl_9"/>zur <rs type="bibl" key="../register/lassberg-literature.xml#lassberg-literature-0239">2ten ausgabe ires Lesebuchs</rs> zu senden.</p> <closer><salute>Wir alle grüßen Sie und die <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0555">frau Professorin</rs> 
+<lb xml:id="lassberg-letter-2319-2-10" n="10"
+                    corresp="tr_1_tl_10"/>auf das herzlichste. Leben Sie wol! Gott befolen! von 
+<lb
+                    xml:id="lassberg-letter-2319-2-11" n="11" corresp="tr_1_tl_11"/>Irem</salute> <signed> 
+<lb
+                    xml:id="lassberg-letter-2319-2-12" n="12" corresp="tr_1_tl_12"/><rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0373">JvLaßberg</rs>.</signed></closer>
             </div>
-            <div type="normalized" resp="#GPT4">
+            <div type="normalized" resp="#claude">
                 <p>Auf der alten Meersburg am Bodensee, den 7. April 1842. Verehrter Herr und
-                    Freund! Soeben bringt mir ein Verwandter meiner Frau, in einem Briefe von
-                    Maßmann, beiliegenden Einschluss an Sie, den ich nicht absenden kann, ohne einen
-                    Gruß beizufügen. Mögen Sie mit Weib und Kind recht wohl sein! So wohl als wir
-                    alle auf der alten Dagobertsburg uns befinden. Ohne Zweifel schreibt Ihnen
-                    Maßmann von dem Grimmischen Funde, aus einem Merseburger Missale, der mir doch
-                    nicht so ungeheuer wichtig erscheint, als man ausgeposaunet hat. Ich habe
-                    gestern aus Würzburg einen Codex erhalten, der einst dem Predigerkloster zu
-                    Bamberg gehört. Darin stehen, von verschiedenen Händen und aus verschiedenen
-                    Zeiten, allerlei gute Sachen des XI., XII. u. XIV. Jahrhunderts, das Beste sind
-                    wohl 4 Stücke zur Theotisca gehörig auf 12 Blättern: ein Glaubensbekenntnis,
-                    eine Beichte, Beschreibung des Himmels, Beschreibung der Hölle. Die deutschen
-                    Sachen sind aus den ersten Dezennien des XII. Jahrhunderts; aber man will 500
-                    Gulden dafür haben, und das scheint mir doch zu viel für das, was es ist. Ich
-                    werde den Codex nicht kaufen; aber für eine Bibliothek, die nichts Altdeutsches
-                    besitzt, wäre es eine schätzbare Erwerbung. Ich habe diesen Winter mehrere
-                    Handschriften erworben, aber nichts sehr Altes. Darunter ein französisches
+                    Freund! Soeben bringt mir ein Verwandter meiner Frau in einem Briefe von
+                    Maßmann beikommenden Einschluss an Sie, den ich nicht absenden kann, ohne
+                    einen Gruß beizufügen. Mögen Sie mit Weib und Kind recht wohl sein, so wohl,
+                    wie wir alle uns auf der alten Dagobertsburg befinden! Ohne Zweifel schreibt
+                    Ihnen Maßmann von dem Grimmschen Funde aus einem Merseburger Missale, der
+                    mir doch nicht so ungeheuer wichtig erscheint, wie man ausposaunt hat. Ich
+                    habe gestern aus Würzburg einen Codex erhalten, der einst dem
+                    Predigerkloster zu Bamberg gehört hat. Darin stehen von verschiedenen Händen
+                    und aus verschiedenen Zeiten allerlei gute Sachen des 11., 12. und 14.
+                    Jahrhunderts; das Beste sind wohl vier Stücke zur Theotisca gehörig auf
+                    zwölf Blättern: ein Glaubensbekenntnis, eine Beichte, eine Beschreibung des
+                    Himmels, eine Beschreibung der Hölle. Die deutschen Sachen sind aus den
+                    ersten Dezennien des 12. Jahrhunderts; aber man will 500 Gulden dafür haben,
+                    und das scheint mir doch zu viel für das, was es ist. Ich werde den Codex
+                    nicht kaufen, aber für eine Bibliothek, die nichts Altdeutsches besitzt,
+                    wäre es eine schätzbare Erwerbung. Ich habe diesen Winter mehrere
+                    Handschriften erworben, aber nichts sehr Altes, darunter ein französisches
                     Gedicht vom Leben Mariae, das die sonderbarsten Verirrungen des menschlichen
-                    Geistes und Proben der ausschweifendsten Phantasie mit den gröbsten historischen
-                    Fehlern vereinigt. Z. B. eine Tochter Abrahams geht in den Garten, riecht an
-                    einer Blume und wird davon schwanger, sie gebiert einen Sohn, der Phanuel
-                    genannt wird. Dieser isst Äpfel, wischt das Messer, womit er sie geschält hat,
-                    an seinem Schenkel ab, und der Schenkel wird von dem daran geschmierten Safte
-                    schwanger, nach neun Monaten kommt ein Mädchen heraus, und dies ist Anna, die
-                    Mutter Mariae, der Mutter des Heilandes. etc. etc. etc. Sollten Sie einmal Zeit
-                    finden, mich wieder mit ein paar Zeilen zu erfreuen; so bitte ich, mir auch zu
-                    sagen, was Ihre Nachbarn, unsere lieben Freunde, Herr Burkhardt-Iselin und seine
-                    liebe Frau machen? Schon so lange hören wir nichts mehr von ihnen, und ich
-                    fürchte, die böse Morbona möchte in dem Hause der guten, uns so werten Leute
-                    eingekehrt sein. Und dann bitte ich, nicht darauf zu vergessen, mir auch die
-                    Vor- und Nachrede zur 2ten Ausgabe Ihres Lesebuchs zu senden. Wir alle grüßen
-                    Sie und die Frau Professorin auf das herzlichste. Leben Sie wohl! Gott befohlen!
-                    von Ihrem JvLaßberg.</p>
+                    Geistes und Proben der ausschweifendsten Phantasie mit den gröbsten
+                    historischen Fehlern vereinigt. Zum Beispiel: Eine Tochter Abrahams geht in
+                    den Garten, riecht an einer Blume und wird davon schwanger; sie gebiert
+                    einen Sohn, der Phanuel genannt wird. Dieser isst Äpfel, wischt das Messer,
+                    womit er sie geschält hat, an seinem Schenkel ab, und der Schenkel wird von
+                    dem daran geschmierten Safte schwanger; nach neun Monaten kommt ein Mädchen
+                    heraus, und dies ist Anna, die Mutter Mariae, der Mutter des Heilandes, et
+                    cetera. Sollten Sie einmal Zeit finden, mich wieder mit ein paar Zeilen zu
+                    erfreuen, so bitte ich, mir auch zu sagen, was Ihre Nachbarn, unsere lieben
+                    Freunde, Herr Burckhardt-Iselin und seine liebe Frau, machen. Schon so lange
+                    hören wir nichts mehr von ihnen, und ich fürchte, die böse Morbona möchte in
+                    dem Hause der guten, uns so werten Leute eingekehrt sein. Und dann bitte
+                    ich, nicht zu vergessen, mir auch die Vor- und Nachrede zur zweiten Ausgabe
+                    Ihres Lesebuchs zu senden. Wir alle grüßen Sie und die Frau Professorin auf
+                    das Herzlichste. Leben Sie wohl! Gott befohlen! Von Ihrem J. v. Laßberg.</p>
             </div>
-            <div type="translation" resp="#GPT4">
-                <p>On the old Meersburg at Lake Constance, April 7, 1842. Honored Sir and Friend! A
-                    relative of my wife just brought me, in a letter from Maßmann, the enclosed for
-                    you, which I cannot send without adding a greeting. I hope you, your wife, and
-                    child are very well! As well as all of us at the old Dagobertsburg are doing. No
-                    doubt Maßmann writes to you about the Grimm-inspired discovery from a Merseburg
-                    Missal, which does not seem as immensely important to me as it has been
-                    trumpeted. Yesterday, I received a codex from Würzburg, which once belonged to
-                    the preacher's monastery in Bamberg. Within, written by different hands and from
-                    different times, are all sorts of good things from the 11th, 12th, and 14th
-                    centuries; the best are probably 4 pieces belonging to Theotisca on 12 leaves: a
-                    creed, a confession, a description of heaven, a description of hell. The German
-                    items are from the first decades of the 12th century; but they are asking 500
-                    guilders for it, and that seems too much for what it is. I will not buy the
-                    codex; but for a library that possesses nothing old German, it would be a
-                    valuable acquisition. This winter I have acquired several manuscripts, but
-                    nothing very old. Among them is a French poem about the life of Mary, which
-                    combines the strangest aberrations of the human mind and instances of the most
-                    extravagant imagination with the grossest historical errors. For example, a
-                    daughter of Abraham goes into the garden, smells a flower, and becomes pregnant
-                    from it; she gives birth to a son named Phanuel. This son eats apples, wipes the
-                    knife with which he peeled them on his thigh, and the thigh becomes pregnant
-                    from the juice smeared on it. After nine months, a girl is born, and this is
-                    Anna, the mother of Mary, the mother of the Savior, etc., etc., etc. Should you
-                    ever find time to delight me again with a few lines; please also tell me what
-                    your neighbors, our dear friends, Mr. Burkhardt-Iselin and his dear wife are
-                    doing? For so long we have heard nothing more from them, and I fear that evil
-                    Morbona may have settled in the house of the good and so valued people. And then
-                    please do not forget to send me the preface and afterword to the 2nd edition of
-                    your Reader. We all send you and the professor's wife our warmest greetings.
-                    Live well! God be with you! Your JvLaßberg.</p>
+            <div type="translation" resp="#claude">
+                <p>On the old Meersburg on Lake Constance, 7 April 1842. Esteemed Sir and
+                    friend! A relative of my wife has just brought me, in a letter from Maßmann,
+                    the enclosure for you, which I cannot send off without adding a greeting.
+                    May you, your wife and child be very well, as well as we all are in the old
+                    Dagobert's castle! No doubt Maßmann writes to you of Grimm's find in a
+                    Merseburg missal, which does not seem to me as tremendously important as it
+                    has been trumpeted. Yesterday I received from Würzburg a codex that once
+                    belonged to the Dominican friary at Bamberg. It contains, in various hands
+                    and from various periods, all kinds of good things of the 11th, 12th and
+                    14th centuries; the best are probably four pieces belonging to Old German on
+                    twelve leaves: a creed, a confession, a description of heaven and a
+                    description of hell. The German pieces date from the first decades of the
+                    12th century; but they want 500 florins for it, and that seems to me too
+                    much for what it is. I shall not buy the codex, but for a library that owns
+                    nothing Old German it would be a valuable acquisition. This winter I
+                    acquired several manuscripts, but nothing very old, among them a French poem
+                    on the life of Mary that combines the strangest aberrations of the human
+                    mind and specimens of the wildest imagination with the grossest historical
+                    errors. For example, a daughter of Abraham goes into the garden, smells a
+                    flower and becomes pregnant from it; she bears a son called Phanuel. He eats
+                    apples, wipes the knife with which he peeled them on his thigh, and the
+                    thigh becomes pregnant from the juice smeared on it; after nine months a
+                    girl comes out, and this is Anna, the mother of Mary, the mother of the
+                    Saviour, etc. etc. etc. Should you find time to delight me again with a few
+                    lines, please tell me also how your neighbours, our dear friends Mr
+                    Burckhardt-Iselin and his dear wife, are doing. We have heard nothing from
+                    them for so long, and I fear that wicked Morbona may have entered the house
+                    of these good people so dear to us. And then please do not forget to send me
+                    the preface and afterword to the second edition of your Lesebuch. We all
+                    send you and the Professor's wife our warmest greetings. Farewell! God be
+                    with you! From your J. v. Laßberg.</p>
             </div>
-            <div type="summary" resp="#GPT4">
-                <p>Laßberg übermittelt Wackernagel einen Einschluss von Maßmann und fügt einen
-                    persönlichen Gruß hinzu. Er berichtet von einem neu entdeckten Text in einem
-                    Merseburger Missale, dessen Bedeutung er jedoch für überschätzt hält. Zudem
-                    beschreibt er eine erhaltene Handschrift aus Würzburg mit altdeutschen Texten
-                    aus dem 12. Jahrhundert, die jedoch mit 500 Gulden überteuert sei. Weiterhin
-                    erwähnt er mehrere neue Handschriften in seinem Besitz, darunter ein
-                    französisches Gedicht über das Leben Marias, das sich durch groteske Fantasien
-                    und historische Fehler auszeichnet. Abschließend erkundigt er sich nach dem
-                    Wohlbefinden der gemeinsamen Freunde Burkhardt-Iselin und seiner Frau, die er
-                    seit Langem nicht mehr gehört hat, und bittet Wackernagel um die Vor- und
-                    Nachrede zur zweiten Ausgabe seines Lesebuchs.</p>
+            <div type="summary" resp="#claude">
+                <p>Laßberg leitet einen Brief Maßmanns weiter und hält Jacob Grimms Fund im
+                    Merseburger Missale für überschätzt. Ihm wird aus Würzburg ein Codex aus dem
+                    Bamberger Dominikanerkloster mit althochdeutschen Stücken angeboten, den er
+                    aber zu teuer findet und einer Bibliothek empfiehlt. Er beschreibt spöttisch
+                    ein neu erworbenes französisches Marienleben voller phantastischer
+                    Erfindungen. Er fragt nach dem Ehepaar Burckhardt-Iselin und bittet um Vor-
+                    und Nachrede zur zweiten Auflage des Lesebuchs.</p>
             </div>
         </body>
     </text>

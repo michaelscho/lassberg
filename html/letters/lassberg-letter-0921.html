@@ -1,0 +1,274 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Rudolf Wyss an Joseph von Laßberg (06.07.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.7</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2017</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Bern d. 6tn Jul 1824.
+                           <br>den 16 August 108 f geschikt.
+                           <br>Hochwohlgebohrner, Hochzuverehrender Herr!
+                           <br>Benachrichtigt durch Herrn von Arnim, den ich zwar nicht
+                           <br>selbst sprechen konte, daß Sie einer Zuschrift von mir gewär-
+                           <br>tig seyen, und übrigens auch sonst an Ew. HWGbn zu schrei-
+                           <br>ben veranlaßt, bin ich so frey mit diesem Blätchen ein-
+                           <br>zulangen.
+                           <br>Die Wahrheit zu gestehen war auch ich in der Erwartung
+                           <br>einer Zuschrift von Ew. HWGbn; den ich hatte Ihnen die
+                           <br>kleine Rechnung v. Hrn. Ochs u. ein Exemplar der schwei-
+                           <br>zerisch Alterthümer f. 1823, mit Meldung des Betrages v.
+                           <br>Frk. 12 Schweizergeld, zugesendet, u. stand imer noch in
+                           <br>Ungewißheit, ob Beydes Ihnen zugekommen.
+                           <br>Jetzt ist es eben so gut, daß Ew. HWGbn kein Geld ge-
+                           <br>schikt haben; den eben komt die Rechnung v. Hrn. Jl.</p>
+                        
+                        <p>
+                           <br>Burgdorfer, der die Ansicht v. Eppishausen nun vollendet hat,
+                           <br>und sogar die Platte selbst mir anh überbrachte.
+                           <br>Genehmig nun Ew. HWGn. beykommend die auf alle
+                           <br>Fälle summarisch wiederholte Rechnung v. Ochs, die Rech-
+                           <br>nung v. Burgdr., u. einen Probeabdruck des Kupfer-
+                           <br>stiches; wobey ich nur bemerk muß, daß unser hiesige
+                           <br>Kupferdrucker sein Gewerb nicht z. Besten versteht, und
+                           <br>darum ein zieml. russiges Blatt geliefert hat. Doch sieht
+                           <br>man, daß der Himel hübsch gehalt ist. Den Bildstein habe
+                           <br>ich leider selbst erfind müß, u. Hl. Br modernisirte
+                           <br>mir ihn etwas allzusehr, den zu solch Sach hat er vollends
+                           <br>die Kentniß nicht. Hingeg glaube ich, d. Platte sey nun
+                           <br>weit mehrerer Abdrücke, bis üb 1000, fähig, während die
+                           <br>Aquatinta-Manier u. die radirte Manier kaum die
+                           <br>Hälfte recht sauber gewähren. Über den Preis capitu-
+                           <br>lirte ich nach bestem Vermögen; allein ich brachte ihn
+                           <br>nicht so weit herunter, als ich gewünscht hätte.
+                           <br>Von d. Schweizer. Alterthümern werd bald Heft 5 u. 6 er-
+                           <br>schein; ich bin aber mit den Lithographieen nicht sehr
+                           <br>zufried. Bescheidentl. wollt' ich in die Kunst mich nicht ein-
+                           <br>misch, u. siehe da, nun wird getaglöhnert, daß ich mich
+                           <br>ärgern muß! – Auf diese Weise geräth die Unternehmung wie-
+                           <br>der ins Stocken, u. ich verliere auch schon d. Muth zum Texte.
+                           <br>Möcht indeß Ew. HWGn. mir imerhin – nach Gelegenht
+                           <br>einig Stoff zufließ lass, um allenfalls fortfahren zu könn!
+                           <br>Sind Ihn nicht unter Anderm die alt thönernen Bildch
+                           <br>zu Gesicht gekom, die ein Antiquar, ich glaube Kastel, in
+                           <br>Constanz käuflich – noch Ao. 1819 od 20 ausbot? Sie sollt
+                           <br>aus Graubündt seyn, u. alte Götzen vorstellen.
+                           <br>Doch es ist unrecht, auch nur ein Augenblick Dero
+                           <br>schönes Ehrenwerk – d. altdeutsch Liedersaal – zu unter-
+                           <br>brech, um dessen Fortsetzung wir Alle kräftigst bey Ihn
+                           <br>anhalt sollt. Bey solchem Vorrücken indeß wage ich
+                           <br>die beste Hoffnung zu hegen. Das Schwerste ist geschehn.</p>
+                        
+                        <p>
+                           <br>Unser Valerius Anshelm rückt ebn auch vor, u. ist bereits
+                           <br>auf 10 - 12 Druckbogn angewachsn. Es ist eine sehr tüchtige
+                           <br>Kronik, die auch neb Tschudi Respect verdient, u. für
+                           <br>die ganze Zeit v 1480 - 1510 od 20 wichtig ist.
+                           <br>Zugleich sind unsere Alprosn f. 1825 im Gange, wo ich
+                           <br>gern einmal mich einer kurzn Darstellung unseres alt
+                           <br>schweizerischn Minnesänger-Cyclus von Ihrer geschicktn Hand
+                           <br>erfreuen würde. Das Geklimper von unsern kaum halbgutn
+                           <br>Poesieen, u. die ewig kleinen Romanchn sind lange nicht, was
+                           <br>ich der Lesewelt vorzugsweise gern bietn mag.
+                           <br>Obendrein zu allen Geschichtn kömt eine Kunstausstellung
+                           <br>in die quere, u. zu dieser muß ich als eine Art Oberdrek-
+                           <br>tor in dn Riß tretn. Cogimur - heißt es auch im Lebn
+                           <br>schon; aber freyl nur Thun ist wahrhaft Leben.
+                           <br>Mit herzlichster Ehrerbietung
+                           <br>Ew HWlgn ergebenster Dr.
+                           <br>JRWyß prof.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Bern d. 6tn Jul 1824.
+                           den 16 August 108 f geschikt.
+                           Hochwohlgebohrner, Hochzuverehrender Herr!
+                           Benachrichtigt durch Herrn von Arnim, den ich zwar nicht
+                           selbst sprechen konte, daß Sie einer Zuschrift von mir gewär-
+                           tig seyen, und übrigens auch sonst an Ew. HWGbn zu schrei-
+                           ben veranlaßt, bin ich so frey mit diesem Blätchen ein-
+                           zulangen.
+                           Die Wahrheit zu gestehen war auch ich in der Erwartung
+                           einer Zuschrift von Ew. HWGbn; den ich hatte Ihnen die
+                           kleine Rechnung v. Hrn. Ochs u. ein Exemplar der schwei-
+                           zerisch Alterthümer f. 1823, mit Meldung des Betrages v.
+                           Frk. 12 Schweizergeld, zugesendet, u. stand imer noch in
+                           Ungewißheit, ob Beydes Ihnen zugekommen.
+                           Jetzt ist es eben so gut, daß Ew. HWGbn kein Geld ge-
+                           schikt haben; den eben komt die Rechnung v. Hrn. Jl.</p>
+                        
+                        <p>
+                           Burgdorfer, der die Ansicht v. Eppishausen nun vollendet hat,
+                           und sogar die Platte selbst mir anh überbrachte.
+                           Genehmig nun Ew. HWGn. beykommend die auf alle
+                           Fälle summarisch wiederholte Rechnung v. Ochs, die Rech-
+                           nung v. Burgdr., u. einen Probeabdruck des Kupfer-
+                           stiches; wobey ich nur bemerk muß, daß unser hiesige
+                           Kupferdrucker sein Gewerb nicht z. Besten versteht, und
+                           darum ein zieml. russiges Blatt geliefert hat. Doch sieht
+                           man, daß der Himel hübsch gehalt ist. Den Bildstein habe
+                           ich leider selbst erfind müß, u. Hl. Br modernisirte
+                           mir ihn etwas allzusehr, den zu solch Sach hat er vollends
+                           die Kentniß nicht. Hingeg glaube ich, d. Platte sey nun
+                           weit mehrerer Abdrücke, bis üb 1000, fähig, während die
+                           Aquatinta-Manier u. die radirte Manier kaum die
+                           Hälfte recht sauber gewähren. Über den Preis capitu-
+                           lirte ich nach bestem Vermögen; allein ich brachte ihn
+                           nicht so weit herunter, als ich gewünscht hätte.
+                           Von d. Schweizer. Alterthümern werd bald Heft 5 u. 6 er-
+                           schein; ich bin aber mit den Lithographieen nicht sehr
+                           zufried. Bescheidentl. wollt' ich in die Kunst mich nicht ein-
+                           misch, u. siehe da, nun wird getaglöhnert, daß ich mich
+                           ärgern muß! – Auf diese Weise geräth die Unternehmung wie-
+                           der ins Stocken, u. ich verliere auch schon d. Muth zum Texte.
+                           Möcht indeß Ew. HWGn. mir imerhin – nach Gelegenht
+                           einig Stoff zufließ lass, um allenfalls fortfahren zu könn!
+                           Sind Ihn nicht unter Anderm die alt thönernen Bildch
+                           zu Gesicht gekom, die ein Antiquar, ich glaube Kastel, in
+                           Constanz käuflich – noch Ao. 1819 od 20 ausbot? Sie sollt
+                           aus Graubündt seyn, u. alte Götzen vorstellen.
+                           Doch es ist unrecht, auch nur ein Augenblick Dero
+                           schönes Ehrenwerk – d. altdeutsch Liedersaal – zu unter-
+                           brech, um dessen Fortsetzung wir Alle kräftigst bey Ihn
+                           anhalt sollt. Bey solchem Vorrücken indeß wage ich
+                           die beste Hoffnung zu hegen. Das Schwerste ist geschehn.</p>
+                        
+                        <p>
+                           Unser Valerius Anshelm rückt ebn auch vor, u. ist bereits
+                           auf 10 - 12 Druckbogn angewachsn. Es ist eine sehr tüchtige
+                           Kronik, die auch neb Tschudi Respect verdient, u. für
+                           die ganze Zeit v 1480 - 1510 od 20 wichtig ist.
+                           Zugleich sind unsere Alprosn f. 1825 im Gange, wo ich
+                           gern einmal mich einer kurzn Darstellung unseres alt
+                           schweizerischn Minnesänger-Cyclus von Ihrer geschicktn Hand
+                           erfreuen würde. Das Geklimper von unsern kaum halbgutn
+                           Poesieen, u. die ewig kleinen Romanchn sind lange nicht, was
+                           ich der Lesewelt vorzugsweise gern bietn mag.
+                           Obendrein zu allen Geschichtn kömt eine Kunstausstellung
+                           in die quere, u. zu dieser muß ich als eine Art Oberdrek-
+                           tor in dn Riß tretn. Cogimur - heißt es auch im Lebn
+                           schon; aber freyl nur Thun ist wahrhaft Leben.
+                           Mit herzlichster Ehrerbietung
+                           Ew HWlgn ergebenster Dr.
+                           JRWyß prof.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

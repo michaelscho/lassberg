@@ -1,0 +1,455 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (26.05.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>91</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0153">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0153</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>den 26t May 1808.
+                           <br>Ich muß dir schon wieder schreiben, teure Einzige! – es ist mir so süß
+                           <br>mit dir zu sprechen, im Geiste wenigstens bei dir zusein! –
+                           <br>Bald hast du nun meinen gestrigen brief und ich sehe dich traurig in
+                           <br>irgend einer Läube sizen und miß mutig über die felgeschlagene
+                           <br>Hofnung: aber, darf ich es sagen? – auch dis tut meinem Herzen
+                           <br>wol, ds bewußtsein nämlich, daß du um meine Abwesenheit trauerst.
+                           <br>Glaube mir, holde betty! ich size hier in meinem einsamen Erker
+                           <br>und singe auch keine frölichen Lieder: allein es konnte nicht
+                           <br>sein! leide ich denn weniger darunter, du Süße! von dir ge=
+                           <br>trennt zu sein? ach! ich habe lezthin zu deutlich bemerkt, daß
+                           <br>mein Gefül in deinen Armen mächtiger war als das deinige! –
+                           <br>Laß also mich mehr klagen, daß ich deine Umarmung missen muß:
+                           <br>allein, laße uns auch nicht vergessen, daß wir in der Welt sind,
+                           <br>in einer Welt, wo uns tausend Fesseln angelegt sind, die wir
+                           <br>nicht zerreißen können, one ganz aus der menschlichen Gesellschaft
+                           <br>heraus zutreten. Was würden die Leute in Don: und in Regen:
+                           <br>gesagt haben, zu der Nachricht: die F: v. Th: hat die Commissarien zu
+                           <br>sich berufen, sie haben ihr Geschäft unterbrechen und Ihr /: die doch keinen
+                           <br>officiellen anteil daran zu nemen hat :/ einen besondern Raport darüber
+                           <br>abstatten müßen.</p>
+                        
+                        <p>
+                           <br>der F. welcher sehr eifersüchtig auf seine eingebildete gewalt sein
+                           <br>soll und der F. nur ungern einigen Einfluß einräummt, hätte
+                           <br>vieleicht aus Ärger plözlich seine günstige gesinnungen für Aich:
+                           <br>geändert, dergleichen Ereignisse sollen bei ihm nicht selten sein, und
+                           <br>der F: gute absicht für die Aich: wäre vielleicht durch diesen
+                           <br>Schritt ganz vereitelt worden. Ich möchte so gerne dich in dem schönen
+                           <br>Tisch: besuchen, die dunkeln Schatten des engl: Walds an deiner Seite
+                           <br>durch wandeln, unter tausend heissen Küssen, tausend mal dir wiederholen:
+                           <br>daß ich dein, einzig und ewig dein seie; aber es müßten nicht Kummer
+                           <br>und Reue, aus diesem himmlischen genuße entspringen.
+                           <br>Ach meine unaussprechlich geliebte Betty! das Leben ist leider eine Kette
+                           <br>v. opfern und Entbehrungen: aber es ist auch süß zu dulden, wenn
+                           <br>man einst, wenn auch nur einmal, süssen Lohn unter den seinigen
+                           <br>dafür zu hofen hat! und dieser soll uns ja werden, wenn du die
+                           <br>Sache nur klug und verständig anzugehen weist; so bald der F:
+                           <br>uns befiehlt; oder erlaubt nach Dis: zu gehen, eile ich auf den Flügeln
+                           <br>der Liebe in deine Arme, und dann – o göttliche! – laß die
+                           <br>Feder schweigen, wo nur die Seele zu sprechen vermag! –
+                           <br>Schreibe mir doch öfters l. B. ich bekomme deine briefe immer den andern
+                           <br>Tag, sage mir wie du wohnst, wie du lebest, was du treibest, was du denkst,</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>erreichen hofte – ein plözlicher Donnerschlag mit heftigem Regen begleitet,
+                           <br>wekte mich auf ein mal aus meinen bittersüßen Träumereien, wir
+                           <br>eilten nach Hause zu kommen, wo mein College aus Schar indeßen schon
+                           <br>angekommen war. Ein fürchterliches Gewitter thürmte sich im Westen
+                           <br>auf, in einem augenblike trieb ein rasender Sturm berge von
+                           <br>schwärzlich gelben Wolken mit blizes schnelle über uns hin, nach
+                           <br>der gegend wohin du theure! gefaren warst. Du kannst dir
+                           <br>meinen Kummer, meine besorgniße um dich geliebte! denken,
+                           <br>mit bangem, ängstlichem gefühle gieng ich zu bette /: ich muß dir noch
+                           <br>sagen, daß wir in demselbigen Zimmer wo du, speißten und daß ich
+                           <br>auf dem nämlichen Stule an der nämlichen Stelle saß, wo du
+                           <br>mittags saßest :/ und lange konnte ich vor besorgniß nicht ein=
+                           <br>schlafen, der vorigen Nacht gedenkend. Ein böser Traum trug
+                           <br>mich, zwar zu dir du angebetete! allein, kaum wag ich es dir zu
+                           <br>erzälen, zu einem traurigen Schauspiele. Ich kam in einen
+                           <br>dunkeln, wilden Wald, deßen finsterniß nur zu weilen von der
+                           <br>flame niederfarender blize erhellt wurden. Ein durchdringendes
+                           <br>Geschrei, wie Jammer um hilfe hörte ich – ahndungs voll spornte
+                           <br>ich mein Roß nach der gegend hin, ein umgestürzter Wagen, von flehenden
+                           <br>Weibern und Räubern umringt, fiel mir in die Augen, in ihrer mitte</p>
+                        
+                        <p>
+                           <br>erkannte ich deine hohe, edle Gestalt. Heraus mein gutes Schwert,
+                           <br>und wie die donner Gottes, fiel ich über die Elenden her,
+                           <br>kräftigen Wiederstand fand ich, kräftiger noch fielen meine
+                           <br>Streiche, mehr als ein Feind lag bereits zu meinen Füssen, als ich
+                           <br>den einen, der mir der Anfürer der übrigen zu sein schien, dich
+                           <br>in seine Armefassen und mit dir dem stärksten dikicht zu
+                           <br>rennen sah, wie der bliz ich vom Roße, ihm durch dorn und dikicht
+                           <br>nach – oft war ich ihm so nah, daß ich ein Ende seines gewandes fassen
+                           <br>konnte; wie aus Nebel gewebt, zerfloß es in meiner Hand.
+                           <br>O Geliebte! keine Worte beschreiben meine Wut, meine Verzweiflung,
+                           <br>vergebens rief ich ihm die schimpflichsten benennungen zu, er floh
+                           <br>immer weiter und meine Füsse, blieben wie eingewurzelt, auf ein-
+                           <br>mal schwand Dikicht und Nacht, ich lag kraftlos auf einer Wiese, der
+                           <br>schönste frühlings morgen schimmerte auf tausend Tautrofen des jungen
+                           <br>Grases, wild, wie ein Verwundeter Leu, warf ich meine Augen herum,
+                           <br>dich zu erspähen; da kamst du Betty! hüpfend und lächelnd an dem
+                           <br>Arme des Räubers, auf die Wiese, giengst an mir vorüber und sahst
+                           <br>mich nicht an; ich wollte aufspringen – eine unsichtbare Macht fesselte mich
+                           <br>an den boden, ich wollte rufen, und hatte keine Stimme, konnten
+                           <br>meine Augen blize schleudern, du lagst zerschmettert zu meinen füßen:</p>
+                        
+                        <p>
+                           <br>allein, du hüpftest an mir vorüber und sangest scherzend, das Lied v. dem
+                           <br>Veilchen, ich wollte nach meinem Schwerte greifen, es lag in einen
+                           <br>Dolch verwandelt. Ha, dachte ich, das Ferne soll ich nicht treffen;
+                           <br>also das Nahe und, in dem ich nach meinem Herzen ausholte,
+                           <br>schlug ich warscheinlich mit meiner Linken an den Betteforsten und
+                           <br>erwachte. Es war Tag, und mein Kopfküssen v. Tränen ganz naß.
+                           <br>Das war ein hässlicher Traum liebe Betty! den ich mir noch nicht aus
+                           <br>dem Sinne bringen kann, obschon ich weit entfernt bin an Träume zu
+                           <br>glauben. Was sagst du dazu Liebe? –
+                           <br>Schreibe mir doch bald, ich sehne mich so innig nach deinem süßen Worte,
+                           <br>nach Worten in meiner Sprache, die doch niemand versteht, niemand
+                           <br>redet, auf dem ganzen großen Erdenrund, als du Einzige!
+                           <br>Lebe wol holdes, göttliches Wesen! von einem guten Geiste auf
+                           <br>die Erde gesandt, um die dunkle Nacht meines Lebens zu erhellen –
+                           <br>lebe wol mein Himmel, meine Seligkeit, mein Alles! – dein
+                           <br>holdes Bild, von Duvernois Meisterhand entworfen, liegt in diesem
+                           <br>Augenblike vor mir, und schaut aus seinen seelenvollen Augen so
+                           <br>innig, so schmachtend, so sehnsuchtsvoll auf mich, daß ich den stillen
+                           <br>himmlischen Zuruf deiner Seele, wie eine Geisterstimmme daraus
+                           <br>flüstern höre. Lebe wol Einzige – ewig Einzige! und sprich bald</p>
+                        
+                        <p>
+                           <br>süsse Worte des Lebens, zu dem der stündlich ausrufet:
+                           <br>Je sens trop que mon Existence
+                           <br>Ne tient qu' a Toi,
+                           <br>Avec Toi tout est jouissance,
+                           <br>Et rien sans Toi!</p>
+                        
+                        <p>
+                           <br>alles, ja alles sage mir; denn alles ist mir ja heilig, lieb und theuer an
+                           <br>meiner angebeteten! –
+                           <br>Kaum warst du lezthin v. March: weggefaren,
+                           <br>als ich in den garten lief, um auf jener bank, deinen süssen Kuß ab=
+                           <br>zu holen, mich dauchte die Stelle sei noch feucht als meine lippen sie be=
+                           <br>rürten, und der abdruk deiner Seele bebte elektrisch durch mein
+                           <br>ganzes Wesen, da traf mich der Hofrat an, der nicht bei der Stiftung ds Klosters
+                           <br>gegenwärtig gewesen war, und schlug mir einen Spaziergang längs den Ufern
+                           <br>der lieben Donau vor. Wir giengen eine kleine Stunde weit durch liebliche
+                           <br>Wiesen, links immer die sich in sanften Krümmungen schlängelnde Donau,
+                           <br>rechts ein sanfter abhang mit schattigem Buschwerk bekleidet, wir kamen
+                           <br>nach Unter=March:, mit Wehmut sah ich die brüke, über welche du vor wenig
+                           <br>Minuten gefaren warst, ich warf einige blumen in den Strom und
+                           <br>gab ihnen heimliche Küsse an dich mit, in Ulm solltest du sie sehen
+                           <br>und die boten deines geliebten in ihnen erkennen, so wähnte mein
+                           <br>schwärmender Sinn –: aber nachher fiel mir ein, daß du dort gar
+                           <br>nicht über die Donau kamst und ich ward ganz traurig. Wir giengen
+                           <br>auf der Landstrasse wieder nach March: zurük – ich hätte jeden der
+                           <br>neugepflanzten bäume an derselben fragen mögen: gab Sie dir nicht einen
+                           <br>gruß an mich auf? auf der Landstrasse trafen wir eine Menge Hunde</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>an, die v. ihren Herren nach Hause gefürt wurden, in dem benach-
+                           <br>barten Zwiefalten war diesen Tag Hunds musterung gewesen, welche die
+                           <br>Wirtemberg Forstmeisters järlich halten müßen. Ein schönes weißes Windspiel
+                           <br>war dabei, mit braunen Ohren – da fiel mir ein, wenn ich ein solches
+                           <br>Windspiel wäre, so würde ich flüchtig die Spur deines Wagens verfolgen,
+                           <br>biß ich ihn erreicht hätte, mit freudigem Heulen und wimmern so lange
+                           <br>um denselben herumspringen, bis du mich bemerktest, auf der Reise neben
+                           <br>dir herlaufen und dich beständig ansehen, und wenn du ausstiegest
+                           <br>mich zu deinen Füßen legen und aus keiner Hand Narung nehmen
+                           <br>als aus der deinigen, vielleicht würde mir dann ds Glük einen verstolnen
+                           <br>Kuß auf dieselbe zu drüken, vielleicht behieltest du mich dann bei dir,
+                           <br>vielleicht dürfte ich dich auf deinen einsamen Spaziergängen begleiten,
+                           <br>vielleicht wiesest du mir eine Schlafstelle am Fuße deines Bettchens
+                           <br>an, vielleicht – o Betty! in jenem Augenblike wünschte ich dieser
+                           <br>Hund zu sein, um in deinen Augen zuleben, oder zu deinen Füßen
+                           <br>zu sterben! –
+                           <br>Der Bussen, vor 3 jaren der Leitstern meiner
+                           <br>Sehnsucht, nach der herzzerschneidenden Trennung in Ulm, stand mir
+                           <br>wieder in seiner ganzen Größe gegen über, meine Phantasie trug mich
+                           <br>auf seinen Gipfel, v. dem ich mit spähendem Auge nach deinem Wagen zu</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           den 26t May 1808.
+                           Ich muß dir schon wieder schreiben, teure Einzige! – es ist mir so süß
+                           mit dir zu sprechen, im Geiste wenigstens bei dir zusein! –
+                           Bald hast du nun meinen gestrigen brief und ich sehe dich traurig in
+                           irgend einer Läube sizen und miß mutig über die felgeschlagene
+                           Hofnung: aber, darf ich es sagen? – auch dis tut meinem Herzen
+                           wol, ds bewußtsein nämlich, daß du um meine Abwesenheit trauerst.
+                           Glaube mir, holde betty! ich size hier in meinem einsamen Erker
+                           und singe auch keine frölichen Lieder: allein es konnte nicht
+                           sein! leide ich denn weniger darunter, du Süße! von dir ge=
+                           trennt zu sein? ach! ich habe lezthin zu deutlich bemerkt, daß
+                           mein Gefül in deinen Armen mächtiger war als das deinige! –
+                           Laß also mich mehr klagen, daß ich deine Umarmung missen muß:
+                           allein, laße uns auch nicht vergessen, daß wir in der Welt sind,
+                           in einer Welt, wo uns tausend Fesseln angelegt sind, die wir
+                           nicht zerreißen können, one ganz aus der menschlichen Gesellschaft
+                           heraus zutreten. Was würden die Leute in Don: und in Regen:
+                           gesagt haben, zu der Nachricht: die F: v. Th: hat die Commissarien zu
+                           sich berufen, sie haben ihr Geschäft unterbrechen und Ihr /: die doch keinen
+                           officiellen anteil daran zu nemen hat :/ einen besondern Raport darüber
+                           abstatten müßen.</p>
+                        
+                        <p>
+                           der F. welcher sehr eifersüchtig auf seine eingebildete gewalt sein
+                           soll und der F. nur ungern einigen Einfluß einräummt, hätte
+                           vieleicht aus Ärger plözlich seine günstige gesinnungen für Aich:
+                           geändert, dergleichen Ereignisse sollen bei ihm nicht selten sein, und
+                           der F: gute absicht für die Aich: wäre vielleicht durch diesen
+                           Schritt ganz vereitelt worden. Ich möchte so gerne dich in dem schönen
+                           Tisch: besuchen, die dunkeln Schatten des engl: Walds an deiner Seite
+                           durch wandeln, unter tausend heissen Küssen, tausend mal dir wiederholen:
+                           daß ich dein, einzig und ewig dein seie; aber es müßten nicht Kummer
+                           und Reue, aus diesem himmlischen genuße entspringen.
+                           Ach meine unaussprechlich geliebte Betty! das Leben ist leider eine Kette
+                           v. opfern und Entbehrungen: aber es ist auch süß zu dulden, wenn
+                           man einst, wenn auch nur einmal, süssen Lohn unter den seinigen
+                           dafür zu hofen hat! und dieser soll uns ja werden, wenn du die
+                           Sache nur klug und verständig anzugehen weist; so bald der F:
+                           uns befiehlt; oder erlaubt nach Dis: zu gehen, eile ich auf den Flügeln
+                           der Liebe in deine Arme, und dann – o göttliche! – laß die
+                           Feder schweigen, wo nur die Seele zu sprechen vermag! –
+                           Schreibe mir doch öfters l. B. ich bekomme deine briefe immer den andern
+                           Tag, sage mir wie du wohnst, wie du lebest, was du treibest, was du denkst,</p>
+                        
+                        <p>
+                           5.
+                           erreichen hofte – ein plözlicher Donnerschlag mit heftigem Regen begleitet,
+                           wekte mich auf ein mal aus meinen bittersüßen Träumereien, wir
+                           eilten nach Hause zu kommen, wo mein College aus Schar indeßen schon
+                           angekommen war. Ein fürchterliches Gewitter thürmte sich im Westen
+                           auf, in einem augenblike trieb ein rasender Sturm berge von
+                           schwärzlich gelben Wolken mit blizes schnelle über uns hin, nach
+                           der gegend wohin du theure! gefaren warst. Du kannst dir
+                           meinen Kummer, meine besorgniße um dich geliebte! denken,
+                           mit bangem, ängstlichem gefühle gieng ich zu bette /: ich muß dir noch
+                           sagen, daß wir in demselbigen Zimmer wo du, speißten und daß ich
+                           auf dem nämlichen Stule an der nämlichen Stelle saß, wo du
+                           mittags saßest :/ und lange konnte ich vor besorgniß nicht ein=
+                           schlafen, der vorigen Nacht gedenkend. Ein böser Traum trug
+                           mich, zwar zu dir du angebetete! allein, kaum wag ich es dir zu
+                           erzälen, zu einem traurigen Schauspiele. Ich kam in einen
+                           dunkeln, wilden Wald, deßen finsterniß nur zu weilen von der
+                           flame niederfarender blize erhellt wurden. Ein durchdringendes
+                           Geschrei, wie Jammer um hilfe hörte ich – ahndungs voll spornte
+                           ich mein Roß nach der gegend hin, ein umgestürzter Wagen, von flehenden
+                           Weibern und Räubern umringt, fiel mir in die Augen, in ihrer mitte</p>
+                        
+                        <p>
+                           erkannte ich deine hohe, edle Gestalt. Heraus mein gutes Schwert,
+                           und wie die donner Gottes, fiel ich über die Elenden her,
+                           kräftigen Wiederstand fand ich, kräftiger noch fielen meine
+                           Streiche, mehr als ein Feind lag bereits zu meinen Füssen, als ich
+                           den einen, der mir der Anfürer der übrigen zu sein schien, dich
+                           in seine Armefassen und mit dir dem stärksten dikicht zu
+                           rennen sah, wie der bliz ich vom Roße, ihm durch dorn und dikicht
+                           nach – oft war ich ihm so nah, daß ich ein Ende seines gewandes fassen
+                           konnte; wie aus Nebel gewebt, zerfloß es in meiner Hand.
+                           O Geliebte! keine Worte beschreiben meine Wut, meine Verzweiflung,
+                           vergebens rief ich ihm die schimpflichsten benennungen zu, er floh
+                           immer weiter und meine Füsse, blieben wie eingewurzelt, auf ein-
+                           mal schwand Dikicht und Nacht, ich lag kraftlos auf einer Wiese, der
+                           schönste frühlings morgen schimmerte auf tausend Tautrofen des jungen
+                           Grases, wild, wie ein Verwundeter Leu, warf ich meine Augen herum,
+                           dich zu erspähen; da kamst du Betty! hüpfend und lächelnd an dem
+                           Arme des Räubers, auf die Wiese, giengst an mir vorüber und sahst
+                           mich nicht an; ich wollte aufspringen – eine unsichtbare Macht fesselte mich
+                           an den boden, ich wollte rufen, und hatte keine Stimme, konnten
+                           meine Augen blize schleudern, du lagst zerschmettert zu meinen füßen:</p>
+                        
+                        <p>
+                           allein, du hüpftest an mir vorüber und sangest scherzend, das Lied v. dem
+                           Veilchen, ich wollte nach meinem Schwerte greifen, es lag in einen
+                           Dolch verwandelt. Ha, dachte ich, das Ferne soll ich nicht treffen;
+                           also das Nahe und, in dem ich nach meinem Herzen ausholte,
+                           schlug ich warscheinlich mit meiner Linken an den Betteforsten und
+                           erwachte. Es war Tag, und mein Kopfküssen v. Tränen ganz naß.
+                           Das war ein hässlicher Traum liebe Betty! den ich mir noch nicht aus
+                           dem Sinne bringen kann, obschon ich weit entfernt bin an Träume zu
+                           glauben. Was sagst du dazu Liebe? –
+                           Schreibe mir doch bald, ich sehne mich so innig nach deinem süßen Worte,
+                           nach Worten in meiner Sprache, die doch niemand versteht, niemand
+                           redet, auf dem ganzen großen Erdenrund, als du Einzige!
+                           Lebe wol holdes, göttliches Wesen! von einem guten Geiste auf
+                           die Erde gesandt, um die dunkle Nacht meines Lebens zu erhellen –
+                           lebe wol mein Himmel, meine Seligkeit, mein Alles! – dein
+                           holdes Bild, von Duvernois Meisterhand entworfen, liegt in diesem
+                           Augenblike vor mir, und schaut aus seinen seelenvollen Augen so
+                           innig, so schmachtend, so sehnsuchtsvoll auf mich, daß ich den stillen
+                           himmlischen Zuruf deiner Seele, wie eine Geisterstimmme daraus
+                           flüstern höre. Lebe wol Einzige – ewig Einzige! und sprich bald</p>
+                        
+                        <p>
+                           süsse Worte des Lebens, zu dem der stündlich ausrufet:
+                           Je sens trop que mon Existence
+                           Ne tient qu' a Toi,
+                           Avec Toi tout est jouissance,
+                           Et rien sans Toi!</p>
+                        
+                        <p>
+                           alles, ja alles sage mir; denn alles ist mir ja heilig, lieb und theuer an
+                           meiner angebeteten! –
+                           Kaum warst du lezthin v. March: weggefaren,
+                           als ich in den garten lief, um auf jener bank, deinen süssen Kuß ab=
+                           zu holen, mich dauchte die Stelle sei noch feucht als meine lippen sie be=
+                           rürten, und der abdruk deiner Seele bebte elektrisch durch mein
+                           ganzes Wesen, da traf mich der Hofrat an, der nicht bei der Stiftung ds Klosters
+                           gegenwärtig gewesen war, und schlug mir einen Spaziergang längs den Ufern
+                           der lieben Donau vor. Wir giengen eine kleine Stunde weit durch liebliche
+                           Wiesen, links immer die sich in sanften Krümmungen schlängelnde Donau,
+                           rechts ein sanfter abhang mit schattigem Buschwerk bekleidet, wir kamen
+                           nach Unter=March:, mit Wehmut sah ich die brüke, über welche du vor wenig
+                           Minuten gefaren warst, ich warf einige blumen in den Strom und
+                           gab ihnen heimliche Küsse an dich mit, in Ulm solltest du sie sehen
+                           und die boten deines geliebten in ihnen erkennen, so wähnte mein
+                           schwärmender Sinn –: aber nachher fiel mir ein, daß du dort gar
+                           nicht über die Donau kamst und ich ward ganz traurig. Wir giengen
+                           auf der Landstrasse wieder nach March: zurük – ich hätte jeden der
+                           neugepflanzten bäume an derselben fragen mögen: gab Sie dir nicht einen
+                           gruß an mich auf? auf der Landstrasse trafen wir eine Menge Hunde</p>
+                        
+                        <p>
+                           4.
+                           an, die v. ihren Herren nach Hause gefürt wurden, in dem benach-
+                           barten Zwiefalten war diesen Tag Hunds musterung gewesen, welche die
+                           Wirtemberg Forstmeisters järlich halten müßen. Ein schönes weißes Windspiel
+                           war dabei, mit braunen Ohren – da fiel mir ein, wenn ich ein solches
+                           Windspiel wäre, so würde ich flüchtig die Spur deines Wagens verfolgen,
+                           biß ich ihn erreicht hätte, mit freudigem Heulen und wimmern so lange
+                           um denselben herumspringen, bis du mich bemerktest, auf der Reise neben
+                           dir herlaufen und dich beständig ansehen, und wenn du ausstiegest
+                           mich zu deinen Füßen legen und aus keiner Hand Narung nehmen
+                           als aus der deinigen, vielleicht würde mir dann ds Glük einen verstolnen
+                           Kuß auf dieselbe zu drüken, vielleicht behieltest du mich dann bei dir,
+                           vielleicht dürfte ich dich auf deinen einsamen Spaziergängen begleiten,
+                           vielleicht wiesest du mir eine Schlafstelle am Fuße deines Bettchens
+                           an, vielleicht – o Betty! in jenem Augenblike wünschte ich dieser
+                           Hund zu sein, um in deinen Augen zuleben, oder zu deinen Füßen
+                           zu sterben! –
+                           Der Bussen, vor 3 jaren der Leitstern meiner
+                           Sehnsucht, nach der herzzerschneidenden Trennung in Ulm, stand mir
+                           wieder in seiner ganzen Größe gegen über, meine Phantasie trug mich
+                           auf seinen Gipfel, v. dem ich mit spähendem Auge nach deinem Wagen zu</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

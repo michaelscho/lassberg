@@ -1,0 +1,283 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Alois Fickler an Joseph von Laßberg (14.09.1853).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1614</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>3167</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1614/">https://dl.ub.uni-freiburg.de/diglit/autogr1614/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Man̅heim 14 September
+                           <br>1853.
+                           <br>Hochverehrtester Herr Baron!
+                           <br>Nur die Hoffnung den am 4ten d. M. mir zugekom̅enen
+                           <br>2ten Theil des Episcopat. Constant. v. Neugart in
+                           <br>etwa 8 Tagen bewältigen zu kön̅en, ließ mich die
+                           <br>Absendung eines Briefes mit dankbarster
+                           <br>Empfangsbescheinigung verzögern, indem ich
+                           <br>den Schaz selbst wieder zurückzustellen gedachte.
+                           <br>Nun aber hat einerseits der Umstand, daß
+                           <br>damals gerade die Prüfungen des hiesigen
+                           <br>Lyceums den ganzen Tag mich eine Woche
+                           <br>lang in Anspruch nahmen, andererseits die
+                           <br>Reichhaltigkeit der Ausbeute die Erfüllung
+                           <br>meines Wunsches dergestalt hinausgeschoben,
+                           <br>daß ich mir noch 4-6 Tage ausbitten möchte,
+                           <br>denselben für meine Bischöfe zu excerpiren.
+                           <br>Auch wollte ich denselben zu bearbeiten
+                           <br>nicht begin̅en, bevor ich der Pflicht der
+                           <br>Dankbarkeit durch die Abschrift der Schaffhauser
+                           <br>Urkunden wenigstens einigermassen genügt
+                           <br>hätte.
+                           <br>Nehmen Sie nun beifolgend, gnädigster Herr und
+                           <br>hochverehrtester Gön̅er die leztern in der Anlage</p>
+                        
+                        <p>
+                           <br>freundlich hin u haben Sie die Güte mich
+                           <br>zu benachrichtigen, wen̅ Sie etwa vor der
+                           <br>genan̅ten Zeit der Handschrift bedürftig wären,
+                           <br>daß ich sie ungesäumt zurücksenden und
+                           <br>etwa später noch einmal ausbitten kan̅.
+                           <br>Eine der Urkunden habe ich, da die Maße
+                           <br>für Ihr Papier zu groß war, auf anderes
+                           <br>Papier geschrieben. Noch wären einige
+                           <br>Schenkungen vom Anfang des XII Jahr-
+                           <br>hunderts übrig, die im Auszuge in der Relatio
+                           <br>Burchardi, oder in Kirchhofers „Schenkungen“
+                           <br>bekan̅t gemacht wurden. Wen̅ dieselben Ihnen
+                           <br>anständig sind, so bitte ich, mir einen
+                           <br>Wink zu geben, worauf ich nicht säumen
+                           <br>werde, dieselben der Rüksendung Neugarts'
+                           <br>anzuschließen.
+                           <br>Sie kön̅en kaum glauben, wie sehr mich
+                           <br>Neugarts' Forschergeist u Klarheit anspricht.
+                           <br>Wen̅ auch die geschichtliche und genea-
+                           <br>logische Einleitung jezt man̅igfach
+                           <br>berichtet ist, so bieten die Bischöfe so viel</p>
+                        
+                        <p>
+                           <br>Neues, daß ich erst bei Herman̄ von Arbon
+                           <br>angelangt bin u doch hatte ich geglaubt,
+                           <br>tüchtig gesam̄elt zu haben, da ich bis zum
+                           <br>XVI Jhdt bei 2000 Regesten beisam̄en habe.
+                           <br>Ich schließe, um mit der heutigen Post das
+                           <br>Paket noch fortzubringen, da ich eben,
+                           <br>(8 Uhr Morgens), Ihr verehrtes vom 11 d. M.
+                           <br>erhalte.
+                           <br>Unter Wiederholung meines ergebensten
+                           <br>in̄igsten Dankes begrüße ich Sie auf's
+                           <br>Freundlichste u Ehrerbietigste
+                           <br>Ihr tiefverpflichteter
+                           <br>C B A Fickler.
+                           <br>P. S. Nach dem Wunsche des Conservators H v Baÿer
+                           <br>sollte ich diesen auf einer antiquarischen
+                           <br>Excursion nach dem Bodensee begleiten, kan̄
+                           <br>aber vor Arbeit zu keinem Entschlusse
+                           <br>kom̄en. Doch werde ich gegen den 20t meinen</p>
+                        
+                        <p>
+                           <br>Schreibtisch, auf dem behufs der Siegelzeich-
+                           <br>nung eine Masse Villinger Urkunden des XIV
+                           <br>Jhdts liegen, abzuräumen.
+                           <br>Unter Wiederholung meines Dankes u.
+                           <br>meiner Grüße
+                           <br>d. O.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Man̅heim 14 September
+                           1853.
+                           Hochverehrtester Herr Baron!
+                           Nur die Hoffnung den am 4ten d. M. mir zugekom̅enen
+                           2ten Theil des Episcopat. Constant. v. Neugart in
+                           etwa 8 Tagen bewältigen zu kön̅en, ließ mich die
+                           Absendung eines Briefes mit dankbarster
+                           Empfangsbescheinigung verzögern, indem ich
+                           den Schaz selbst wieder zurückzustellen gedachte.
+                           Nun aber hat einerseits der Umstand, daß
+                           damals gerade die Prüfungen des hiesigen
+                           Lyceums den ganzen Tag mich eine Woche
+                           lang in Anspruch nahmen, andererseits die
+                           Reichhaltigkeit der Ausbeute die Erfüllung
+                           meines Wunsches dergestalt hinausgeschoben,
+                           daß ich mir noch 4-6 Tage ausbitten möchte,
+                           denselben für meine Bischöfe zu excerpiren.
+                           Auch wollte ich denselben zu bearbeiten
+                           nicht begin̅en, bevor ich der Pflicht der
+                           Dankbarkeit durch die Abschrift der Schaffhauser
+                           Urkunden wenigstens einigermassen genügt
+                           hätte.
+                           Nehmen Sie nun beifolgend, gnädigster Herr und
+                           hochverehrtester Gön̅er die leztern in der Anlage</p>
+                        
+                        <p>
+                           freundlich hin u haben Sie die Güte mich
+                           zu benachrichtigen, wen̅ Sie etwa vor der
+                           genan̅ten Zeit der Handschrift bedürftig wären,
+                           daß ich sie ungesäumt zurücksenden und
+                           etwa später noch einmal ausbitten kan̅.
+                           Eine der Urkunden habe ich, da die Maße
+                           für Ihr Papier zu groß war, auf anderes
+                           Papier geschrieben. Noch wären einige
+                           Schenkungen vom Anfang des XII Jahr-
+                           hunderts übrig, die im Auszuge in der Relatio
+                           Burchardi, oder in Kirchhofers „Schenkungen“
+                           bekan̅t gemacht wurden. Wen̅ dieselben Ihnen
+                           anständig sind, so bitte ich, mir einen
+                           Wink zu geben, worauf ich nicht säumen
+                           werde, dieselben der Rüksendung Neugarts'
+                           anzuschließen.
+                           Sie kön̅en kaum glauben, wie sehr mich
+                           Neugarts' Forschergeist u Klarheit anspricht.
+                           Wen̅ auch die geschichtliche und genea-
+                           logische Einleitung jezt man̅igfach
+                           berichtet ist, so bieten die Bischöfe so viel</p>
+                        
+                        <p>
+                           Neues, daß ich erst bei Herman̄ von Arbon
+                           angelangt bin u doch hatte ich geglaubt,
+                           tüchtig gesam̄elt zu haben, da ich bis zum
+                           XVI Jhdt bei 2000 Regesten beisam̄en habe.
+                           Ich schließe, um mit der heutigen Post das
+                           Paket noch fortzubringen, da ich eben,
+                           (8 Uhr Morgens), Ihr verehrtes vom 11 d. M.
+                           erhalte.
+                           Unter Wiederholung meines ergebensten
+                           in̄igsten Dankes begrüße ich Sie auf's
+                           Freundlichste u Ehrerbietigste
+                           Ihr tiefverpflichteter
+                           C B A Fickler.
+                           P. S. Nach dem Wunsche des Conservators H v Baÿer
+                           sollte ich diesen auf einer antiquarischen
+                           Excursion nach dem Bodensee begleiten, kan̄
+                           aber vor Arbeit zu keinem Entschlusse
+                           kom̄en. Doch werde ich gegen den 20t meinen</p>
+                        
+                        <p>
+                           Schreibtisch, auf dem behufs der Siegelzeich-
+                           nung eine Masse Villinger Urkunden des XIV
+                           Jhdts liegen, abzuräumen.
+                           Unter Wiederholung meines Dankes u.
+                           meiner Grüße
+                           d. O.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.48777778,8.46611111], label: "Mannheim", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

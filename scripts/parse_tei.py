@@ -103,6 +103,13 @@ def bare_id(ref: str | None) -> str | None:
     return ref
 
 
+def bare_ids(ref: str | None) -> list[str]:
+    """Like bare_id, but for whitespace-separated multi-value @key/@target (one <rs> naming
+    several register entries at once, e.g. "die Brüder Grimm", docs/TEI.md "Mehrere Personen
+    in einer Erwähnung")."""
+    return [b for b in (bare_id(part) for part in (ref or "").split()) if b]
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     h.update(path.read_bytes())
@@ -477,16 +484,14 @@ def parse_mentions(corresp_desc: etree._Element | None) -> dict:
     }
     for ref_el in note.findall(tei("ref")):
         ref_type = ref_el.get("type")
-        target = bare_id(ref_el.get("target"))
-        if not target:
-            continue
-        if ref_type == "cmif:mentionsBibl":
-            # Disambiguate work vs. witness by id prefix (both use cmif:mentionsBibl per CMIF).
-            bucket = "witnesses" if target.startswith("lassberg-witness-") else "works"
-        else:
-            bucket = type_to_bucket.get(ref_type)
-        if bucket:
-            mentions[bucket].append(target)
+        for target in bare_ids(ref_el.get("target")):
+            if ref_type == "cmif:mentionsBibl":
+                # Disambiguate work vs. witness by id prefix (both use cmif:mentionsBibl per CMIF).
+                bucket = "witnesses" if target.startswith("lassberg-witness-") else "works"
+            else:
+                bucket = type_to_bucket.get(ref_type)
+            if bucket and target not in mentions[bucket]:
+                mentions[bucket].append(target)
     return mentions
 
 
@@ -520,9 +525,9 @@ def parse_letter_file(path: Path, warnings: Warnings) -> dict:
         has_rs = div.find(f".//{tei('rs')}") is not None
         if has_rs:
             for rs in div.iter(tei("rs")):
-                k = bare_id(rs.get("key"))
-                if k:
-                    rs_keys.add(k)
+                ks = bare_ids(rs.get("key"))
+                if ks:
+                    rs_keys.update(ks)
                 elif rs.get("key") == "":
                     pass  # expected placeholder for raw/unreviewed letters
         if div_type == "normalized" and text is None:

@@ -1,0 +1,380 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Carl Gustav Abel an Joseph von Laßberg (21.03.1834).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11523 (HS00588139)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2491</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stuttgart den 21 Mærz 1834
+                           <br>erhalten am 1. April.
+                           <br>Euer Hochwohlgeboren
+                           <br>erinnern sich wohl noch der Durchzeichnungen der Gemälde in der Maneßeschen
+                           <br>Handschrift der Minnesinger auf der Bibliothek zu Paris, welche ich dort machte
+                           <br>und welche Sie nach genom̄ener Einsicht durch Herrn Profeßor Schwab mir
+                           <br>auf Papier aufgezogen zurükzusenden die Güte hatten.
+                           <br>Diese Durchzeichnungen habe ich im Sinn lithographiren und getreu nach den Originalien
+                           <br>malen zu laßen, um diese nicht unintereßanten Darstellungen zum Gemeingut zu machen,
+                           <br>nachdem die Franzosen dieses teutsche Werk von Heidelberg genom̄en und seither,
+                           <br>wenigstens in neuerer Zeit seine Benüzung beschränkt haben. Zu meinem gedachten
+                           <br>Vorhaben wurde mir von mehreren Freunden zugeredet; allein ehe ich dieses Unter-
+                           <br>nehmen wage, muß ich mir den Rath einsichtsvollerer Mañer erbitten. An wen
+                           <br>koñte ich mich aber beßer wenden, als an Euer Hochwohlgeboren, den größten
+                           <br>Ken̄er und Freund unserer vaterländischen Geschichte und Alterthümer?
+                           <br>Ich erlaube mir daher die Bitte um Rath, ob u. wie ich dieses Vorhaben
+                           <br>ausführen solle? Ich habe zur Probe einige Steine zeichnen laßen u. lege hievon
+                           <br>2. Abdrüke gemalt bey. Wünschenswerth schiene mir, einige Notizen über</p>
+                        
+                        <p>
+                           <br>die Verhältniße des Dichters, unten anzufügen. Ich habe sie größten-
+                           <br>theils aus einer Ihrer Schriften, „Schwabs Boden“ see.
+                           <br>Sollten Euer Hochwohlgeboren meinem Plane Beifall schenken,
+                           <br>so wage ich noch eine weitere Bitte, die um Mittheilung von dienlichen
+                           <br>Notizen über die Dichter, von welchen ich Bilder habe, um jenen diese den
+                           <br>unten anfügen zu können. Diese meine Bitte ist allerdings zudringlich
+                           <br>und könte unbescheiden erscheinen, allein ich hoffe, Euer Hochwohlgeboren
+                           <br>werden meinem Eifer für diese Sache und meiner Liebe zu unseren
+                           <br>Staufen u. ihrer Zeit Nachsicht schenken.
+                           <br>Die Probe-Exemplarien bitte ich gütig aufzunehmen u. mir zu erlauben, von
+                           <br>allen Abdrüken dergleichen nachsenden zu dürfen, für deren beßern Aus-
+                           <br>schmükung in Papier u. reiner Zeichnung ich noch sorgen muß.</p>
+                        
+                        <p>
+                           <br>Ich weiß nicht, ob ich das Verzeichniß meiner Durchzeichnungen Euer Hochwohl
+                           <br>geboren zusenden solle, oder ob Dieselben vielleicht von der
+                           <br>Durchsicht derselben her selbst diejenigen Dichter kennen, für welche ich Bilder
+                           <br>habe.
+                           <br>Unser Verein für Erhaltung der Denkmale zu Hohenstaufen, deßen Secretär
+                           <br>ich bin, hat bis jezt noch wenige Lebenszeichen gegeben, weil wir mit der
+                           <br>Gemeinde, die von uns zu ihrer neuen Kirche Beiträge wünschte, noch nicht
+                           <br>ganz im Reinen sind, da wir das uns zufließende Geld blos für das
+                           <br>Alterthum zu verwenden haben.
+                           <br>Euer Hochwohlgeborn Sohn Herrn RegsRath von Laßberg hatte ich das Ver
+                           <br>gnügen während seines hiesigen Aufenthalts zu sprechen, und da er mir
+                           <br>Muth machte, an Sie mit obigen Bitten mich zu wenden, so habe ich nun um
+                           <br>so weniger Anstand genommen, diese hier vorzutragen.</p>
+                        
+                        <p>
+                           <br>Thurgau
+                           <br>Ich bitte um gütige Nachsicht für meine zudringlichen Bitten und
+                           <br>bin mit ausgezeichneter Hochachtung
+                           <br>Euer Hochwohlgeboren
+                           <br>Stuttgart d. 21. März 1834.
+                           <br>N.S. Ein Verzeichniß meiner Dedzeichnungen
+                           <br>habe ich angeschloßen.
+                           <br>geh. Dr.
+                           <br>Ober Tribunal Procurator
+                           <br>Abel.</p>
+                        
+                        <p>
+                           <br>Verzeichniß
+                           <br>der Durchzeichnungen zu den Minnesängern
+                           <br>nr.
+                           <br>1. Kaiser Heinrich
+                           <br>2. König Conrad der Junge.
+                           <br>3. – Tyrol von Schotten.
+                           <br>4. – Wenzel v. Beheim.
+                           <br>6. Markgraf Otto v. Brandenburg.
+                           <br>11. Graf Kraft v. Toggenburg.
+                           <br>12. – Conrad v. Kilchberg
+                           <br>13. – Fridrich v. Liningen.
+                           <br>17. Herr Gottfried v. Nifen.
+                           <br>Graf Wernher v. Honberg.
+                           <br>18. – Albrecht v. Haigerloh.
+                           <br>19. Herr Walther v. Klingen.
+                           <br>20. – Rudolph v. Rotenburg.
+                           <br>24. – Ditmar von Ast.
+                           <br>26. – Wernher v. Tifen.
+                           <br>28. – Christian v. Hamle.
+                           <br>29. – Ulrich v. Gütenberg.
+                           <br>32. Der Schenke von Limburg.
+                           <br>33. – Ulrich v. Winterstetten.
+                           <br>41. Herr Heinrich von Rugge.
+                           <br>42. – Walther v. der Vogelweide.
+                           <br>43. – Hiltbold v. Swanegöu.
+                           <br>nr.
+                           <br>44. Herr Wolfram v. Eschelbach.
+                           <br>47. Wachsmut v. Künzingen.
+                           <br>51. Herr Rubin.
+                           <br>50. – Walter v. Mez.
+                           <br>54. Endilhart v. Adelburg.
+                           <br>58. Der v. Wildonie.
+                           <br>Johans v. Ringgenberg.
+                           <br>Herr Reinmar von Brennenberg
+                           <br>59. Der Gölli v. Ehenheim,
+                           <br>60. von Sunegge
+                           <br>61. von Scharpfenberg.
+                           <br>65. Cristian von Luppin ein Türing.
+                           <br>Klingesor v. Ungerland.
+                           <br>Herr Heinrich Hezbold v. Wißensehe.
+                           <br>66. Der Düring.
+                           <br>69. Herr Conrad v. Altstetten.
+                           <br>71. Herr Hug v. Werbenwag.
+                           <br>73. von Trosberg.
+                           <br>74. Hartman v. Starkenberg.
+                           <br>78. Herr Göli.
+                           <br>79. Der Tanhuser.</p>
+                        
+                        <p>
+                           <br>nr. 81. Herr Nithart.
+                           <br>82. Roſt Kilchherre zu Sarne.
+                           <br>83. der Schulmeister von Eßelingen.
+                           <br>86. der tugendhafte Schreiber.
+                           <br>89. Herr Reinmer der Vidiller.
+                           <br>92. Herr Friderich der Knecht.
+                           <br>93. der burggrave von Regensburg.
+                           <br>100. Suskind der Jude von Trimberg.
+                           <br>101. von Buwenburg.
+                           <br>102. Heinrich v. Tettingen.
+                           <br>105. Meister Johans Hadloub.
+                           <br>107. der Kol von Nüßen.
+                           <br>108. Meister Heinrich Vrouwenlob.
+                           <br>112. Boppo.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stuttgart den 21 Mærz 1834
+                           erhalten am 1. April.
+                           Euer Hochwohlgeboren
+                           erinnern sich wohl noch der Durchzeichnungen der Gemälde in der Maneßeschen
+                           Handschrift der Minnesinger auf der Bibliothek zu Paris, welche ich dort machte
+                           und welche Sie nach genom̄ener Einsicht durch Herrn Profeßor Schwab mir
+                           auf Papier aufgezogen zurükzusenden die Güte hatten.
+                           Diese Durchzeichnungen habe ich im Sinn lithographiren und getreu nach den Originalien
+                           malen zu laßen, um diese nicht unintereßanten Darstellungen zum Gemeingut zu machen,
+                           nachdem die Franzosen dieses teutsche Werk von Heidelberg genom̄en und seither,
+                           wenigstens in neuerer Zeit seine Benüzung beschränkt haben. Zu meinem gedachten
+                           Vorhaben wurde mir von mehreren Freunden zugeredet; allein ehe ich dieses Unter-
+                           nehmen wage, muß ich mir den Rath einsichtsvollerer Mañer erbitten. An wen
+                           koñte ich mich aber beßer wenden, als an Euer Hochwohlgeboren, den größten
+                           Ken̄er und Freund unserer vaterländischen Geschichte und Alterthümer?
+                           Ich erlaube mir daher die Bitte um Rath, ob u. wie ich dieses Vorhaben
+                           ausführen solle? Ich habe zur Probe einige Steine zeichnen laßen u. lege hievon
+                           2. Abdrüke gemalt bey. Wünschenswerth schiene mir, einige Notizen über</p>
+                        
+                        <p>
+                           die Verhältniße des Dichters, unten anzufügen. Ich habe sie größten-
+                           theils aus einer Ihrer Schriften, „Schwabs Boden“ see.
+                           Sollten Euer Hochwohlgeboren meinem Plane Beifall schenken,
+                           so wage ich noch eine weitere Bitte, die um Mittheilung von dienlichen
+                           Notizen über die Dichter, von welchen ich Bilder habe, um jenen diese den
+                           unten anfügen zu können. Diese meine Bitte ist allerdings zudringlich
+                           und könte unbescheiden erscheinen, allein ich hoffe, Euer Hochwohlgeboren
+                           werden meinem Eifer für diese Sache und meiner Liebe zu unseren
+                           Staufen u. ihrer Zeit Nachsicht schenken.
+                           Die Probe-Exemplarien bitte ich gütig aufzunehmen u. mir zu erlauben, von
+                           allen Abdrüken dergleichen nachsenden zu dürfen, für deren beßern Aus-
+                           schmükung in Papier u. reiner Zeichnung ich noch sorgen muß.</p>
+                        
+                        <p>
+                           Ich weiß nicht, ob ich das Verzeichniß meiner Durchzeichnungen Euer Hochwohl
+                           geboren zusenden solle, oder ob Dieselben vielleicht von der
+                           Durchsicht derselben her selbst diejenigen Dichter kennen, für welche ich Bilder
+                           habe.
+                           Unser Verein für Erhaltung der Denkmale zu Hohenstaufen, deßen Secretär
+                           ich bin, hat bis jezt noch wenige Lebenszeichen gegeben, weil wir mit der
+                           Gemeinde, die von uns zu ihrer neuen Kirche Beiträge wünschte, noch nicht
+                           ganz im Reinen sind, da wir das uns zufließende Geld blos für das
+                           Alterthum zu verwenden haben.
+                           Euer Hochwohlgeborn Sohn Herrn RegsRath von Laßberg hatte ich das Ver
+                           gnügen während seines hiesigen Aufenthalts zu sprechen, und da er mir
+                           Muth machte, an Sie mit obigen Bitten mich zu wenden, so habe ich nun um
+                           so weniger Anstand genommen, diese hier vorzutragen.</p>
+                        
+                        <p>
+                           Thurgau
+                           Ich bitte um gütige Nachsicht für meine zudringlichen Bitten und
+                           bin mit ausgezeichneter Hochachtung
+                           Euer Hochwohlgeboren
+                           Stuttgart d. 21. März 1834.
+                           N.S. Ein Verzeichniß meiner Dedzeichnungen
+                           habe ich angeschloßen.
+                           geh. Dr.
+                           Ober Tribunal Procurator
+                           Abel.</p>
+                        
+                        <p>
+                           Verzeichniß
+                           der Durchzeichnungen zu den Minnesängern
+                           nr.
+                           1. Kaiser Heinrich
+                           2. König Conrad der Junge.
+                           3. – Tyrol von Schotten.
+                           4. – Wenzel v. Beheim.
+                           6. Markgraf Otto v. Brandenburg.
+                           11. Graf Kraft v. Toggenburg.
+                           12. – Conrad v. Kilchberg
+                           13. – Fridrich v. Liningen.
+                           17. Herr Gottfried v. Nifen.
+                           Graf Wernher v. Honberg.
+                           18. – Albrecht v. Haigerloh.
+                           19. Herr Walther v. Klingen.
+                           20. – Rudolph v. Rotenburg.
+                           24. – Ditmar von Ast.
+                           26. – Wernher v. Tifen.
+                           28. – Christian v. Hamle.
+                           29. – Ulrich v. Gütenberg.
+                           32. Der Schenke von Limburg.
+                           33. – Ulrich v. Winterstetten.
+                           41. Herr Heinrich von Rugge.
+                           42. – Walther v. der Vogelweide.
+                           43. – Hiltbold v. Swanegöu.
+                           nr.
+                           44. Herr Wolfram v. Eschelbach.
+                           47. Wachsmut v. Künzingen.
+                           51. Herr Rubin.
+                           50. – Walter v. Mez.
+                           54. Endilhart v. Adelburg.
+                           58. Der v. Wildonie.
+                           Johans v. Ringgenberg.
+                           Herr Reinmar von Brennenberg
+                           59. Der Gölli v. Ehenheim,
+                           60. von Sunegge
+                           61. von Scharpfenberg.
+                           65. Cristian von Luppin ein Türing.
+                           Klingesor v. Ungerland.
+                           Herr Heinrich Hezbold v. Wißensehe.
+                           66. Der Düring.
+                           69. Herr Conrad v. Altstetten.
+                           71. Herr Hug v. Werbenwag.
+                           73. von Trosberg.
+                           74. Hartman v. Starkenberg.
+                           78. Herr Göli.
+                           79. Der Tanhuser.</p>
+                        
+                        <p>
+                           nr. 81. Herr Nithart.
+                           82. Roſt Kilchherre zu Sarne.
+                           83. der Schulmeister von Eßelingen.
+                           86. der tugendhafte Schreiber.
+                           89. Herr Reinmer der Vidiller.
+                           92. Herr Friderich der Knecht.
+                           93. der burggrave von Regensburg.
+                           100. Suskind der Jude von Trimberg.
+                           101. von Buwenburg.
+                           102. Heinrich v. Tettingen.
+                           105. Meister Johans Hadloub.
+                           107. der Kol von Nüßen.
+                           108. Meister Heinrich Vrouwenlob.
+                           112. Boppo.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,330 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Niklaus Friedrich von Mülinen an Joseph von Laßberg (07.09.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.6</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2263</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten d 13 Septembers 1829
+                           <br>Karthause beÿ Thun 7e. 7br. 29
+                           <br>Hochwolgeborner Freÿherr
+                           <br>Verehrtester Freund!
+                           <br>dieweilen Sie mein lieber Baron, mit unverdrossener
+                           <br>Thätigkeit sich mit verdienstvollen litterarischen Arbeit
+                           <br>beschäftigten, habe ich meinen Somer in einem Gewirre
+                           <br>von imerwährenden Besuchen, Unnuz und oft
+                           <br>unmuthig zu gebracht. Ich hoffte als ich mich von den
+                           <br>offentlichen Geschäften zurükzog, mir selbst, meiner
+                           <br>Familie, und meiner Lieblings Wissenschaft leben
+                           <br>zu könen, allein "j'ai compté sans mon Hote. Allein
+                           <br>die Tagsatzung in Bern in welcher ich noch viele Bekante
+                           <br>zählte, die vermehrte Militærschule in Thun, die
+                           <br>zahllosen fremden Reisenden von denen einige mir
+                           <br>empfohlen waren, Meiner Frau, meiner Kinder und
+                           <br>meine eigenen Freunde, haben diesen Somer mein
+                           <br>Haus zu einem wahren Caravanserai gemacht,
+                           <br>und wen ich schon hie und da einige Stunden —</p>
+                        
+                        <p>
+                           <br>in meinem Ihnen bekanten Studierzimmerchen zubring[en]
+                           <br>konte, so war ich oft so ermüdet, und meine Musse
+                           <br>so unzusamenhängend, daß ich keine bestimte Arbeit
+                           <br>zu unternehmen oder fortzusezen den Muth gehabt
+                           <br>habe. Hoffentlich geht es mir forthin, beim Eintritte
+                           <br>der sogenant bösern Jahrszeit, besser, jene
+                           <br>gesellschaftliche Ueberschwemung wird ihr Ende erreich[en]
+                           <br>und da ich bis Mitte dezembers hier zu bleiben
+                           <br>gedenke, so werde ich wiederum Athem holen, mich
+                           <br>nüzlich und angenehm beschäftigen, und bisweilen
+                           <br>durch den Besuch einzelner litterarischer Freunde
+                           <br>erfreut und erfrischt werden könen.
+                           <br>Daß der Parcival Ihren Wünschen entspricht –
+                           <br>freut mich recht sehr; die Poesies du 13. et 14. Siecle
+                           <br>habe ich in Bern nicht gefunden. Ich erwarte hier –
+                           <br>auf einige Tage den alten dekan Bridel, Verfaßer
+                           <br>des Conservateur Suisse der mir am besten dazu
+                           <br>verhelfen kan. Bridel arbeitet an einer Geschichte
+                           <br>der berühmten Hirtenfürsten von Greyers,
+                           <br>und hoft nicht vergebens viele Materialien
+                           <br>bey mir zu finden.
+                           <br>Ich kene Hormayers Abhandlung nicht, erinere mich aber ihm
+                           <br>schon vor vielen Jahren eine Abschrift von Herz. Johans Urkund[e]
+                           <br>nebst vielen andern für das Oesterreichische Erzhause –
+                           <br>merkwürdigen Akten, mitgetheilt zu haben.
+                           <br>Meine Vaterländische Geschichte hat durch Hottingers und
+                           <br>Meyers fortsezungen eine schäzbare Vervollkomnung
+                           <br>erhalten. Beyder 2te Bände entsprechen den gegebenen
+                           <br>Hofnungen. Kenen Sie meines jungen Mitbürgers
+                           <br>Anton v. Tillier Geschichte der Europäischen Menschheit
+                           <br>im Mittelalter?. Es war ein gewagtes Unternehmen
+                           <br>das ihm aber durch die Ausführung Ehre machen
+                           <br>wird. Der junge Man ein Enkel jenes Hans
+                           <br>Tilliers der in den Burgundisch[en] Kriegen die Artillerie der
+                           <br>Eydsgenoßen befehligte, wird vermutlich dereinst –
+                           <br>eines der Häubter unseres freystaats.
+                           <br>Was sind Ihre Plane lieber Lasberg für diesen Herbst
+                           <br>und habe ich keine Hoffnung Sie bei mir zu sehen, und
+                           <br>daß Sie den Parcival selbst nach Bern bringen werden
+                           <br>woselbst Sie Armin erwartet?. Ich würde sehr ungern
+                           <br>auf diese Hofnung verzichten, und bitte Sie meiner
+                           <br>aufrichtigen freundschaft und Verehrung versichert zu
+                           <br>seyn.
+                           <br>Ihr ergebenster Freund und
+                           <br>diener
+                           <br>Fr. von Mülinen</p>
+                        
+                        <p>
+                           <br>sich kein Geweber Abhandlung weiß, meiner nicht, der ihm
+                           <br>schon vor Weihnachten eine Abschrift von Hrz. Johans Urkunde,
+                           <br>nebste vielem andern für den Osterrreichischen Plutarch,
+                           <br>wovon die Rede war, mitgetheilt zu haben.
+                           <br>Meine vaterländische Geschichte hat nach zweien und
+                           <br>mehren Fortsezzungen eine merkliche Vervollkomnung
+                           <br>erhalten. Hryd v. Seida wünschte die Epocha von
+                           <br>Lupfen. Kommen Sie mein theurer Mitbürger, ich
+                           <br>besizze: Villieux Geschichte von Europa und Deutschland im
+                           <br>Mittelalter. Er war ein Liebling Johans v. Müller,
+                           <br>der ihn aber durch die Erscheinung der Geschichte unnöthig machen
+                           <br>wird. Der junge Mann war 12. Jahre auf Bibliotheken,
+                           <br>Villieux ist in den Grundsäzzen weniger von Müller in
+                           <br>Epigrammen behülflich, darinn wimmelt der neue v. –
+                           <br>einem Bekannten unserer Großvaters
+                           <br>Nun sind schon Maim u. der Vorabent für diesen Herbst
+                           <br>und habe ich keine Hofnung Sie bei mir zu sehen, und
+                           <br>daß Sie am Kamin selbst nach den wenigen wissen-
+                           <br>schaftlichen in Kamin erlaben?. Ich bin so sehr erkühnen
+                           <br>auf diese Hofnung verziehten, und bitte in meiner
+                           <br>aufrichtigen Freundschaft und Verehrung versichert zu
+                           <br>seyn. Ihr ergebendster Freund u. Br
+                           <br>Wurm
+                           <br>Dr. v. Ittner
+                           <br>Monsieur
+                           <br>Monsieur Jos. Eutych Kopp
+                           <br>Professeur
+                           <br>Canton
+                           <br>Lucerne
+                           <br>Bero-Münster</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten d 13 Septembers 1829
+                           Karthause beÿ Thun 7e. 7br. 29
+                           Hochwolgeborner Freÿherr
+                           Verehrtester Freund!
+                           dieweilen Sie mein lieber Baron, mit unverdrossener
+                           Thätigkeit sich mit verdienstvollen litterarischen Arbeit
+                           beschäftigten, habe ich meinen Somer in einem Gewirre
+                           von imerwährenden Besuchen, Unnuz und oft
+                           unmuthig zu gebracht. Ich hoffte als ich mich von den
+                           offentlichen Geschäften zurükzog, mir selbst, meiner
+                           Familie, und meiner Lieblings Wissenschaft leben
+                           zu könen, allein "j'ai compté sans mon Hote. Allein
+                           die Tagsatzung in Bern in welcher ich noch viele Bekante
+                           zählte, die vermehrte Militærschule in Thun, die
+                           zahllosen fremden Reisenden von denen einige mir
+                           empfohlen waren, Meiner Frau, meiner Kinder und
+                           meine eigenen Freunde, haben diesen Somer mein
+                           Haus zu einem wahren Caravanserai gemacht,
+                           und wen ich schon hie und da einige Stunden —</p>
+                        
+                        <p>
+                           in meinem Ihnen bekanten Studierzimmerchen zubring[en]
+                           konte, so war ich oft so ermüdet, und meine Musse
+                           so unzusamenhängend, daß ich keine bestimte Arbeit
+                           zu unternehmen oder fortzusezen den Muth gehabt
+                           habe. Hoffentlich geht es mir forthin, beim Eintritte
+                           der sogenant bösern Jahrszeit, besser, jene
+                           gesellschaftliche Ueberschwemung wird ihr Ende erreich[en]
+                           und da ich bis Mitte dezembers hier zu bleiben
+                           gedenke, so werde ich wiederum Athem holen, mich
+                           nüzlich und angenehm beschäftigen, und bisweilen
+                           durch den Besuch einzelner litterarischer Freunde
+                           erfreut und erfrischt werden könen.
+                           Daß der Parcival Ihren Wünschen entspricht –
+                           freut mich recht sehr; die Poesies du 13. et 14. Siecle
+                           habe ich in Bern nicht gefunden. Ich erwarte hier –
+                           auf einige Tage den alten dekan Bridel, Verfaßer
+                           des Conservateur Suisse der mir am besten dazu
+                           verhelfen kan. Bridel arbeitet an einer Geschichte
+                           der berühmten Hirtenfürsten von Greyers,
+                           und hoft nicht vergebens viele Materialien
+                           bey mir zu finden.
+                           Ich kene Hormayers Abhandlung nicht, erinere mich aber ihm
+                           schon vor vielen Jahren eine Abschrift von Herz. Johans Urkund[e]
+                           nebst vielen andern für das Oesterreichische Erzhause –
+                           merkwürdigen Akten, mitgetheilt zu haben.
+                           Meine Vaterländische Geschichte hat durch Hottingers und
+                           Meyers fortsezungen eine schäzbare Vervollkomnung
+                           erhalten. Beyder 2te Bände entsprechen den gegebenen
+                           Hofnungen. Kenen Sie meines jungen Mitbürgers
+                           Anton v. Tillier Geschichte der Europäischen Menschheit
+                           im Mittelalter?. Es war ein gewagtes Unternehmen
+                           das ihm aber durch die Ausführung Ehre machen
+                           wird. Der junge Man ein Enkel jenes Hans
+                           Tilliers der in den Burgundisch[en] Kriegen die Artillerie der
+                           Eydsgenoßen befehligte, wird vermutlich dereinst –
+                           eines der Häubter unseres freystaats.
+                           Was sind Ihre Plane lieber Lasberg für diesen Herbst
+                           und habe ich keine Hoffnung Sie bei mir zu sehen, und
+                           daß Sie den Parcival selbst nach Bern bringen werden
+                           woselbst Sie Armin erwartet?. Ich würde sehr ungern
+                           auf diese Hofnung verzichten, und bitte Sie meiner
+                           aufrichtigen freundschaft und Verehrung versichert zu
+                           seyn.
+                           Ihr ergebenster Freund und
+                           diener
+                           Fr. von Mülinen</p>
+                        
+                        <p>
+                           sich kein Geweber Abhandlung weiß, meiner nicht, der ihm
+                           schon vor Weihnachten eine Abschrift von Hrz. Johans Urkunde,
+                           nebste vielem andern für den Osterrreichischen Plutarch,
+                           wovon die Rede war, mitgetheilt zu haben.
+                           Meine vaterländische Geschichte hat nach zweien und
+                           mehren Fortsezzungen eine merkliche Vervollkomnung
+                           erhalten. Hryd v. Seida wünschte die Epocha von
+                           Lupfen. Kommen Sie mein theurer Mitbürger, ich
+                           besizze: Villieux Geschichte von Europa und Deutschland im
+                           Mittelalter. Er war ein Liebling Johans v. Müller,
+                           der ihn aber durch die Erscheinung der Geschichte unnöthig machen
+                           wird. Der junge Mann war 12. Jahre auf Bibliotheken,
+                           Villieux ist in den Grundsäzzen weniger von Müller in
+                           Epigrammen behülflich, darinn wimmelt der neue v. –
+                           einem Bekannten unserer Großvaters
+                           Nun sind schon Maim u. der Vorabent für diesen Herbst
+                           und habe ich keine Hofnung Sie bei mir zu sehen, und
+                           daß Sie am Kamin selbst nach den wenigen wissen-
+                           schaftlichen in Kamin erlaben?. Ich bin so sehr erkühnen
+                           auf diese Hofnung verziehten, und bitte in meiner
+                           aufrichtigen Freundschaft und Verehrung versichert zu
+                           seyn. Ihr ergebendster Freund u. Br
+                           Wurm
+                           Dr. v. Ittner
+                           Monsieur
+                           Monsieur Jos. Eutych Kopp
+                           Professeur
+                           Canton
+                           Lucerne
+                           Bero-Münster</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.76666667,7.63333333], label: "Thun", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

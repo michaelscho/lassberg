@@ -190,6 +190,11 @@ main a:hover, .accordion-body a:hover {
     background-color: rgba(63, 93, 84, 0.12);
 }
 
+.transcription-source.badge-machine {
+    color: #8a4b00;
+    background-color: rgba(214, 137, 16, 0.16);
+}
+
 .transcription-source.badge-print {
     color: var(--print-source);
     background-color: rgba(122, 106, 82, 0.14);
@@ -243,7 +248,7 @@ main a:hover, .accordion-body a:hover {
 
 /* --- ENTITY SPANS --- */
 /* Subtle colored underline instead of solid highlighter backgrounds. */
-span.rs-person, span.rs-place, span.rs-bibl, span.rs-object, span.rs-witness {
+span.rs-person, span.rs-place, span.rs-bibl, span.rs-object, span.rs-witness, span.rs-manuscript {
     background: none;
     padding: 0;
     border-radius: 0;
@@ -258,7 +263,7 @@ span.rs-object  { border-bottom-color: #b8860b; }
 /* witness = a specific manuscript/print/charter exemplar (docs/TEI.md "Handschriften- und
    Druckexemplare, Urkunden") - visually close to rs-bibl (both resolve into
    lassberg-literature.xml) but a distinguishable shade to signal "specific copy, not the work". */
-span.rs-witness { border-bottom-color: #2b6e73; }
+span.rs-witness, span.rs-manuscript { border-bottom-color: #2b6e73; }
 
 #mapid {
     height: 300px;
@@ -835,3 +840,8 @@ table.sparql-results th, table.sparql-results td {
     text-align: left;
 }
 table.sparql-results th { background: var(--paper-alt); }
+
+/* Transcription apparatus inline (catchword, deletion, editorial comment) */
+span.letter-fw-catch { color: #777; font-size: .85em; margin-left: .3em; }
+del.letter-del { color: #777; }
+sup.letter-commentary { color: #2b6e73; cursor: help; margin-left: .15em; }

@@ -6,7 +6,7 @@
 
 PYTHON := .venv-infra/bin/python
 
-.PHONY: blb-harvest blb-alto blb-match blb-download blb-apply transkribus-gt hsp hsp-mirror hsp-index hsp-export test-network all parse embed cluster graph rdf sparql explore frontend cmif graph-json status status-write test clean
+.PHONY: htr-import blb-harvest blb-alto blb-match blb-download blb-apply transkribus-gt hsp hsp-mirror hsp-index hsp-export test-network all parse embed cluster graph rdf sparql explore frontend cmif graph-json status status-write test clean
 
 all: parse embed cluster graph rdf explore
 
@@ -68,6 +68,12 @@ explore: rdf/edition.ttl json/explore/graph.json json/explore/overview.json json
 
 # Backwards-compatible alias (the explore page was a separate frontend/ site until 2026-07).
 frontend: explore
+
+# --- Machine transcriptions (Kraken + Gemini production run; input zip is gitignored) ---
+# Dry run: .venv/bin/python scripts/htr/import_production.py  (report: build/htr/import_report.tsv)
+htr-import:
+	$(PYTHON) scripts/htr/import_production.py --write
+	$(PYTHON) scripts/sync_letter_status.py --write
 
 # --- Manuscripts / Handschriftenportal (network; NOT part of `make all`; data/hsp/ is gitignored) ---
 hsp-mirror:

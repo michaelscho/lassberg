@@ -1,0 +1,379 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Justinus Kerner (22.07.1850).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Kerner, Zug.-Nr. KN 3967 (HS00787922)</p>
+                        <p><strong>Registernummer (Laßberg): </strong>96</p>
+                        <p><strong>Registernummer (Harris): </strong>1450</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=WUk4AQAAIAAJ">Theobald Kerner, Justinus Kerners Briefwechsel mit seinen Freunden. Bd. 2. Stuttgart/Leipzig
+                              1897, S. 334-37</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Mikrofiche
+                           <br>Nr. 265 + bis 266 +
+                           <br>Nachlass Justinus Kerner
+                           <br>Kerner, Justinus
+                           <br>Briefe an ihn von Joseph v. Lassberg
+                           <br>[Meersburg,] 22.II.1850. 2 Bl. 8° KN 3967
+                           <br>[Meersburg,] 23./24.XII.1850. 2 Bl. 8° KN 3968
+                           <br>[Meersburg, Frühjahr 1854]. 1 Bl. 8° KN 3975
+                           <br>Meersburg, 21.VI.1854. 2 Bl. 8°. Eingerissen KN 3968a
+                           <br>Meersburg, 16.VI.[vielm.VII] 1854. 2 Bl. 8° KN 3969
+                           <br>Meersburg, 10.I.1855. 4 Bl. 8°. Diktiert m. U. KN 3970
+                           <br>Meersburg, 5.II.1855. 2 Bl. 4°. Diktiert m. U. KN 3971
+                           <br>Meersburg, 19.II.1855. 2 Bl. 4°. Diktiert m. U. KN 3972
+                           <br>Meersburg, 24.II.1855. 2 Bl. 4°. Diktiert m. U. KN 3973
+                           <br>E. Verse. 1 Bl. 12°. 1 e. Umschlag KN 3974
+                           <br>"Er tat den Leuten..."</p>
+                        
+                        <p>
+                           <br>1850 - 1855
+                           <br>KN 3967 - 3968, 3975,
+                           <br>KN 3968a - 3974;</p>
+                        
+                        <p>
+                           <br>96.
+                           <br>Gott zum Gruße
+                           <br>22. Juni 1850.
+                           <br>„Das ist der Liebe heilger Goetterstrahl,
+                           <br>„Der in die Seelen schlaegt und trift und zündet,
+                           <br>„Wenn sich verwandtes zum verwandten findet:
+                           <br>„Da ist kein widerstand und keine wahl!
+                           <br>„Es loest der Mensch nicht, was der Himmel bindet.“
+                           <br>mit disen, Schillersworten, gieng ich von Irem wagen
+                           <br>wieder in die burg des koenigs Dagobert zurük: die freund-
+                           <br>schaft ist gemacht! sagte mir mein altes, noch immer
+                           <br>herz
+                           <br>grünes und wird dauren so lange bei uns zwei alten knaben
+                           <br>der schwaebische herzschlag noch an unsere rippen pocht.
+                           <br>drauf gieng ich mit Hildegund hinab an den blauen see,
+                           <br>fur hinüber und brachte disen morgen weib und kind und
+                           <br>ein halb duzend Hannoversche Tanten und Basen wieder zu
+                           <br>meinen Laren. iezt sizze ich wieder auf meinem stillen schreib-
+                           <br>zimmer und denke an Sie, mein lieber landsmann und,
+                           <br>erlauben Sie mir hinzusezzen: Freund! denn daß wir auch
+                           <br>freunde geworden sind, habe ich schon an ienem mir unvergess-
+                           <br>lichen abend gefült, da wir wenn auch noch wenige, aber
+                           <br>herzliche worte gewechselt hatten.
+                           <br>der verlust von dem Sie so kurzweg erwaenung taten, hat mich
+                           <br>dise ganze zeit über beschaeftiget: vorzüglich war mir der
+                           <br>gedanke peinlich: daß ein besuch bei mir die veranlassung
+                           <br>dises verlustes sein sollte. das war mir doch gar zu schmerzlich!
+                           <br>wie waere es, dachte ich, wenn er mich für den redlichen
+                           <br>finder dises geldes ansehen, und sich entschliessen koennte,
+                           <br>mich für das schiksal anzusehen, welches in, nach kurzer
+                           <br>entberung, wieder in den genuss seines eigentums einsezzen
+                           <br>will? – alter Biedermann! was sagt Ir herz dazu?
+                           <br>68</p>
+                        
+                        <p>
+                           <br>von Irem Verstande will ich keine antwort. in sachen des
+                           <br>herzens hat er bei mir keine stimme. der verstand ist ein
+                           <br>weltmann, ein hofmann, ein diplomatiker und lasst
+                           <br>herz und freude im leben selten aufkommen.
+                           <br>am 22. Heumonats.
+                           <br>Was ist das? ein brief von dem Manne, den ich kaum
+                           <br>gesehen, so herzlich liebgewonnen habe, der die ere und die liebe
+                           <br>seines vaterlandes ist, dessen zuneigung auch ich so erworben
+                           <br>habe, daß er sogar seinem koenige, von dem alten Laßbergaere
+                           <br>erzaelte! aber, „quid mihi cum principibus terrae?! –“
+                           <br>um das herz des guten, weisen und woltaetigen Weinsberger
+                           <br>mannes ist es mir zu tun, und das ist mir ia hold; so
+                           <br>sagt sein ganzer brief. dank sollen Sie haben, dank aus
+                           <br>vollem herzen für dises liebeszeichen.
+                           <br>Auch das geld hat sich wieder gefunden! nun glük zu!
+                           <br>meinen mir so erfreulichen traum vom erlichen finder,
+                           <br>muß ich nun wieder in den winkel zurükschieben, wo die
+                           <br>übrigen unerfüllten wünsche liegen.
+                           <br>In Constanz habe ich die 4te auflage Irer lyrischen gedichte
+                           <br>gekauft und schenke sie morgen meiner lieben frau Anna
+                           <br>Droste, in zierlichem einbande zu irem namensfeste. ein
+                           <br>großer teil derselben ist ir schon von früher bekannt.
+                           <br>Darf ich es sagen? – zwischen uns beiden scheint mir ein
+                           <br>großer gemütlicher unterschied zu sein, der aber dem vereine
+                           <br>unserer herzen nicht hindernd im wege stehet. ich möchte Sie
+                           <br>einen „Schmerzenreich“ nennen; denn wie Sie selbst sagen,
+                           <br>zwingt der Schmerz Sie zum singen: in meiner brust ist
+                           <br>schon 80. iare hindurch ein unversigbarer quell von froelichkeit.
+                           <br>ich habe Geliebte, Aeltern, Weib, kinder, geschwister und
+                           <br>liebe freunde durch den tod verloren, ich habe sie redlich und
+                           <br>lange, oft iare lang beweint; aber der liebe Gott half mir
+                           <br>immer wieder aus den traenen heraus und in die mir von
+                           <br>ime so woltaetig geschenkte froelichkeit hinüber.</p>
+                        
+                        <p>
+                           <br>„Allach kherim!“ /: Gott ist groß! :/ sagen die Araber,
+                           <br>wenn inen ein unglük begegnet; so sage auch ich und
+                           <br>er hilft mir immer wieder aus meiner trauer heraus.
+                           <br>aber, ich habe das haus voller gaeste, und noch ist ein eng=
+                           <br>lischer edelmann mit seiner tochter hinzugekommen,
+                           <br>einer freundin meiner frau und kinder, die durchaus
+                           <br>mein bild malen will. mir scheint es sei wol niemal
+                           <br>weniger der mühe wert gewesen, als iezt in meinem
+                           <br>81.ten lebensiare. noch eins, ehe ich es wieder vergesse
+                           <br>und die kerzen anzünde. da ich denken kann welche
+                           <br>anstrengung und zeit Sie das briefschreiben kostet; so er=
+                           <br>warte ich keine antwort auf disen; aber wol die erlaubniß
+                           <br>die ich mir, sub spe rati &amp; grati nemen werde, von zeit
+                           <br>zu zeit mich nach Irem befinden zu erkundigen, worauf
+                           <br>Ire liebe so herzgute frau wol die barmherzigkeit haben
+                           <br>wird, mir ein halb duzend zeilen zu antworten.
+                           <br>Und nun für heute Gute nacht! schlafen Sie alle 3. recht wol.
+                           <br>am 25. morgens.
+                           <br>Die namensfeier, die ich mit meiner lieben frau und irer
+                           <br>tante Arnswald begieng ist glüklich vorüber und alles war
+                           <br>frölich. Iren brief konnte ich ganz lesen und obwol ich keine
+                           <br>authographen sammele; so werde ich disen doch so lange ich lebe
+                           <br>aufbewaren, auf daß meine kinder einst iren enkeln sagen
+                           <br>koennen: sehet! ein solc[her] mann hat unsern vater lieb
+                           <br>gehabt. Damit besc[hließ]e ich nun meine, vielleicht
+                           <br>schon zu lange, Epistel und grüße, in meinem und all der
+                           <br>meinigen namen, Sie und die lieben Irigen aufs herzlichste.
+                           <br>leben Sie recht wol! Gott befolen, von
+                           <br>Irem
+                           <br>gewiß treuen freunde
+                           <br>Joseph von Laßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Mikrofiche
+                           Nr. 265 + bis 266 +
+                           Nachlass Justinus Kerner
+                           Kerner, Justinus
+                           Briefe an ihn von Joseph v. Lassberg
+                           [Meersburg,] 22.II.1850. 2 Bl. 8° KN 3967
+                           [Meersburg,] 23./24.XII.1850. 2 Bl. 8° KN 3968
+                           [Meersburg, Frühjahr 1854]. 1 Bl. 8° KN 3975
+                           Meersburg, 21.VI.1854. 2 Bl. 8°. Eingerissen KN 3968a
+                           Meersburg, 16.VI.[vielm.VII] 1854. 2 Bl. 8° KN 3969
+                           Meersburg, 10.I.1855. 4 Bl. 8°. Diktiert m. U. KN 3970
+                           Meersburg, 5.II.1855. 2 Bl. 4°. Diktiert m. U. KN 3971
+                           Meersburg, 19.II.1855. 2 Bl. 4°. Diktiert m. U. KN 3972
+                           Meersburg, 24.II.1855. 2 Bl. 4°. Diktiert m. U. KN 3973
+                           E. Verse. 1 Bl. 12°. 1 e. Umschlag KN 3974
+                           "Er tat den Leuten..."</p>
+                        
+                        <p>
+                           1850 - 1855
+                           KN 3967 - 3968, 3975,
+                           KN 3968a - 3974;</p>
+                        
+                        <p>
+                           96.
+                           Gott zum Gruße
+                           22. Juni 1850.
+                           „Das ist der Liebe heilger Goetterstrahl,
+                           „Der in die Seelen schlaegt und trift und zündet,
+                           „Wenn sich verwandtes zum verwandten findet:
+                           „Da ist kein widerstand und keine wahl!
+                           „Es loest der Mensch nicht, was der Himmel bindet.“
+                           mit disen, Schillersworten, gieng ich von Irem wagen
+                           wieder in die burg des koenigs Dagobert zurük: die freund-
+                           schaft ist gemacht! sagte mir mein altes, noch immer
+                           herz
+                           grünes und wird dauren so lange bei uns zwei alten knaben
+                           der schwaebische herzschlag noch an unsere rippen pocht.
+                           drauf gieng ich mit Hildegund hinab an den blauen see,
+                           fur hinüber und brachte disen morgen weib und kind und
+                           ein halb duzend Hannoversche Tanten und Basen wieder zu
+                           meinen Laren. iezt sizze ich wieder auf meinem stillen schreib-
+                           zimmer und denke an Sie, mein lieber landsmann und,
+                           erlauben Sie mir hinzusezzen: Freund! denn daß wir auch
+                           freunde geworden sind, habe ich schon an ienem mir unvergess-
+                           lichen abend gefült, da wir wenn auch noch wenige, aber
+                           herzliche worte gewechselt hatten.
+                           der verlust von dem Sie so kurzweg erwaenung taten, hat mich
+                           dise ganze zeit über beschaeftiget: vorzüglich war mir der
+                           gedanke peinlich: daß ein besuch bei mir die veranlassung
+                           dises verlustes sein sollte. das war mir doch gar zu schmerzlich!
+                           wie waere es, dachte ich, wenn er mich für den redlichen
+                           finder dises geldes ansehen, und sich entschliessen koennte,
+                           mich für das schiksal anzusehen, welches in, nach kurzer
+                           entberung, wieder in den genuss seines eigentums einsezzen
+                           will? – alter Biedermann! was sagt Ir herz dazu?
+                           68</p>
+                        
+                        <p>
+                           von Irem Verstande will ich keine antwort. in sachen des
+                           herzens hat er bei mir keine stimme. der verstand ist ein
+                           weltmann, ein hofmann, ein diplomatiker und lasst
+                           herz und freude im leben selten aufkommen.
+                           am 22. Heumonats.
+                           Was ist das? ein brief von dem Manne, den ich kaum
+                           gesehen, so herzlich liebgewonnen habe, der die ere und die liebe
+                           seines vaterlandes ist, dessen zuneigung auch ich so erworben
+                           habe, daß er sogar seinem koenige, von dem alten Laßbergaere
+                           erzaelte! aber, „quid mihi cum principibus terrae?! –“
+                           um das herz des guten, weisen und woltaetigen Weinsberger
+                           mannes ist es mir zu tun, und das ist mir ia hold; so
+                           sagt sein ganzer brief. dank sollen Sie haben, dank aus
+                           vollem herzen für dises liebeszeichen.
+                           Auch das geld hat sich wieder gefunden! nun glük zu!
+                           meinen mir so erfreulichen traum vom erlichen finder,
+                           muß ich nun wieder in den winkel zurükschieben, wo die
+                           übrigen unerfüllten wünsche liegen.
+                           In Constanz habe ich die 4te auflage Irer lyrischen gedichte
+                           gekauft und schenke sie morgen meiner lieben frau Anna
+                           Droste, in zierlichem einbande zu irem namensfeste. ein
+                           großer teil derselben ist ir schon von früher bekannt.
+                           Darf ich es sagen? – zwischen uns beiden scheint mir ein
+                           großer gemütlicher unterschied zu sein, der aber dem vereine
+                           unserer herzen nicht hindernd im wege stehet. ich möchte Sie
+                           einen „Schmerzenreich“ nennen; denn wie Sie selbst sagen,
+                           zwingt der Schmerz Sie zum singen: in meiner brust ist
+                           schon 80. iare hindurch ein unversigbarer quell von froelichkeit.
+                           ich habe Geliebte, Aeltern, Weib, kinder, geschwister und
+                           liebe freunde durch den tod verloren, ich habe sie redlich und
+                           lange, oft iare lang beweint; aber der liebe Gott half mir
+                           immer wieder aus den traenen heraus und in die mir von
+                           ime so woltaetig geschenkte froelichkeit hinüber.</p>
+                        
+                        <p>
+                           „Allach kherim!“ /: Gott ist groß! :/ sagen die Araber,
+                           wenn inen ein unglük begegnet; so sage auch ich und
+                           er hilft mir immer wieder aus meiner trauer heraus.
+                           aber, ich habe das haus voller gaeste, und noch ist ein eng=
+                           lischer edelmann mit seiner tochter hinzugekommen,
+                           einer freundin meiner frau und kinder, die durchaus
+                           mein bild malen will. mir scheint es sei wol niemal
+                           weniger der mühe wert gewesen, als iezt in meinem
+                           81.ten lebensiare. noch eins, ehe ich es wieder vergesse
+                           und die kerzen anzünde. da ich denken kann welche
+                           anstrengung und zeit Sie das briefschreiben kostet; so er=
+                           warte ich keine antwort auf disen; aber wol die erlaubniß
+                           die ich mir, sub spe rati &amp; grati nemen werde, von zeit
+                           zu zeit mich nach Irem befinden zu erkundigen, worauf
+                           Ire liebe so herzgute frau wol die barmherzigkeit haben
+                           wird, mir ein halb duzend zeilen zu antworten.
+                           Und nun für heute Gute nacht! schlafen Sie alle 3. recht wol.
+                           am 25. morgens.
+                           Die namensfeier, die ich mit meiner lieben frau und irer
+                           tante Arnswald begieng ist glüklich vorüber und alles war
+                           frölich. Iren brief konnte ich ganz lesen und obwol ich keine
+                           authographen sammele; so werde ich disen doch so lange ich lebe
+                           aufbewaren, auf daß meine kinder einst iren enkeln sagen
+                           koennen: sehet! ein solc[her] mann hat unsern vater lieb
+                           gehabt. Damit besc[hließ]e ich nun meine, vielleicht
+                           schon zu lange, Epistel und grüße, in meinem und all der
+                           meinigen namen, Sie und die lieben Irigen aufs herzlichste.
+                           leben Sie recht wol! Gott befolen, von
+                           Irem
+                           gewiß treuen freunde
+                           Joseph von Laßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,371 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (19.06.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>231</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0347">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0347</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Donh: Donnerstag, wie ich glaube den 19 Juny 1817.
+                           <br>Euere Durchlaucht!
+                           <br>Soll ich doch ds unlängst erhaltene Schreiben
+                           <br>unseres guten, aber faulen Ittners beischließen, damit Sie sehen
+                           <br>daß er auch Ihrer stets mit unwandelbarer Verehrung gedenket.
+                           <br>Die ägyptische Gottheit, die er mir schikte, ist ein Heft der Zeit-
+                           <br>schrift Isis, welches eine Apologie der Universität Freiburg enthält.
+                           <br>Den Schluß seines Briefes werde ich so lange ich lebe, aus allen meinen
+                           <br>Kräften mit Herz, Mund und Arm zu verteidigen wißen, wie es
+                           <br>einem edlen, vesten und getreuen Ritter zukommt.
+                           <br>Haben gleich Aeolus und Neptun sich verschworen, meinen Brief vom
+                           <br>15n nicht wollen über die blauen Fluten ds Podamus kommen zu
+                           <br>laßen; so war er doch am 17n in E. D. Händen und es diene auch
+                           <br>dieses Ereigniß nun zum neuen Beweise, dß die Götter ds Olymps
+                           <br>heut zu tage nichts mehr können, u. die Götter der Erde alle Ge-
+                           <br>walt an sich gerißen haben. Was soll ich Ihnen gnädigste Für-
+                           <br>stin! über die Ausdrüke Ihrer Antwort sagen? sie sind Ihrer
+                           <br>ganz würdig, Ihrer, die sich in allen Lagen und Begebenheiten
+                           <br>eines Ereignißreichen Lebens stets gleich geblieben sind.</p>
+                        
+                        <p>
+                           <br>Alexanders Wunsch u. Absicht waren nie gegen seinen Fürsten aufzu-
+                           <br>treten, nur in dem Falle, daß man ihn zwingen wollte etwas zu thun,
+                           <br>was ihm und seiner Familie zum Verderben gereichen müßte,
+                           <br>nur in diesem Falle müßte auch er das lezte Rettungsmittel
+                           <br>ergreiffen, und ich würde lieber meine drei Söhne zurükrufen
+                           <br>und mit ihnen ds. Feld bauen, um den lezten Heller mit
+                           <br>meinem Bruder u. seinen Kindern teilen zu koennen, als zu-
+                           <br>geben, daß er sich zum Sklaven erniedrige. Ich bin jedoch
+                           <br>weit entfernt die Hofnung aufzugeben, alles noch auf dem
+                           <br>gütlichen Wege beigelegt zu sehen; denn, nachdem ich im
+                           <br>Wege der bescheidensten Vorstellung mit dem H. Chef gesprochen
+                           <br>habe, bleibt mir noch übrig ihm eine Grammatik vorzulegen,
+                           <br>zu welcher er den Schlüßel, in dem Alphabette unserer lezten
+                           <br>in Siegen gehaltenen Unterredung z. finden wißen wird.
+                           <br>Dann wird vielleicht eine Empfindung, die seinem Karakter nicht
+                           <br>fremd zu sein scheint, das Übrige thun, und sein Einfluß auf
+                           <br>die Ansichten ds Fürsten, dürfte dann Gründe zum Umkehren
+                           <br>ds Blattes finden. Ich hoffe dieses; allein ich hoffe nochmehr von
+                           <br>den weisen Vorstellungen der liebenden Mutter und eh diese</p>
+                        
+                        <p>
+                           <br>nicht fehlgeschlagen haben, werde ich keinen weitern Schritt thun.
+                           <br>Dem Louis Schuknecht hat der Fürst ein Schreiben Ev. D. gezeigt, worinn
+                           <br>stehen soll, er möchte, um sich im Respekt zu erhalten, selbst da wo er
+                           <br>in der folge finde Unrecht gehabt zu haben, nicht zurük gehen, um seinem
+                           <br>Worte damit Ansehen zu verschaffen. Ich sagte es seie mit diesem
+                           <br>briefe wie mit der bibel, aus welcher mancher heraus zu finden wiße,
+                           <br>was in seinen Kram taugt, die Fürstin könne solches vernünftiger
+                           <br>weise nur v. solchen Fällen verstanden haben, wo der Fürst durch seine
+                           <br>beharrlichkeit sich selbst Schaden thun könne: dort aber wo er durch
+                           <br>Eigensinn andere zu grunde richte, befehle ihm schon Moral und
+                           <br>Religion, es zu unterlaßen. die Geschäfts übergabe des ober-
+                           <br>jägermeister amtes habe ich heute beendiget – nun will Alex. dem
+                           <br>Fürsten noch eine mündliche Vorstellung machen und um eine Reso-
+                           <br>lution auf seine Eingabe bitten.
+                           <br>Die fürstl Domainen: Kanzlei hat heute dem Fürsten ds Tableau
+                           <br>über die Resultate der Fürstl: Vormundschafts administration vorge-
+                           <br>legt, es ist Summarisch folgendes: GeldVorräthe, Geldausstände,
+                           <br>Fruchtvorräthe, Fruchtausstände, Wein und EisenVorräthe, Erspar-
+                           <br>niße während der Vormundschaft: 786,204 Gulden.</p>
+                        
+                        <p>
+                           <br>Hiebei ist Neufra, deßen Rechnungen noch nicht eingesandt
+                           <br>sind, nicht begriffen; so daß man ds ganze ohne Anstand
+                           <br>auf die runde Summe von Fl: 200.000 annehmen kann.
+                           <br>" Daß dieß glükliche Resultat vorzüglich der Weisheit und
+                           <br>" klugen Umsicht der D. Fürstin Vormünderin und dem Mitbestreben
+                           <br>" des Beistands Rates zu verdanken sei." wurde am Ende
+                           <br>noch hinzugesezt. Was E. D. mir in bezug auf d. fürstl:
+                           <br>Hohenlohsche Famille sagen, ist gewiß ds beste, was hierüber ge-
+                           <br>dacht werden kann. Laßen Sie gnädigste Frau! zu erst Ihre
+                           <br>eigene angelegenheit entschieden sein, eh Sie sich z. etwas definitivem
+                           <br>entschließen. Es wird sich nach u. nach alles zu allerseitiger
+                           <br>beruhigung entwikeln. Die Gesinnungen ds Fürsten sind
+                           <br>hierinn die besten, die man wünschen kann.
+                           <br>den 20. Morgens.
+                           <br>Gestern abends sagte mir der Fürst, ich möchte ihm meinen
+                           <br>brief an E. D. diesen Morgen zum Einschließen schiken;
+                           <br>da ich aber diesen schon gestern angefang hatte; so zog ich vor
+                           <br>einen eignen zu schreiben u. diesen den gewöhnlich
+                           <br>Weg laufen zu laßen. Ich gewinne dabei den theuren</p>
+                        
+                        <p>
+                           <br>Δ
+                           <br>Genuß zweimal an meine gnädigste Gebieterin schreiben zu
+                           <br>dürfen und ds ist mir in meiner Lage kein kleiner Trost.
+                           <br>In den obern Zimmeren meiner ehmaligen Wonung wird über
+                           <br>Halß u. Kopf da Tapeziert – es sollen 4 Zimmer auf fürstl: Kosten
+                           <br>so hergestellt werden, der Garten ist ganz mit einem neuen
+                           <br>Staketen hag umgeben, et il parait qu'on ne manque pas de
+                           <br>Courage pour ces choses la. Auffenberg ist welcher am Mitt-
+                           <br>woch abgereißt war u. am Montag wieder kommen wollte, ist noch
+                           <br>immer nicht zurük. In Freiburg soll ds Getreid lezten
+                           <br>Samstag um 8 f über ein mal abgeschlagen haben. Das vor-
+                           <br>trefliche Wetter welches wir haben, erfüllt alle Herzen mit
+                           <br>neuem Muth. u. Hofnung. Mich aber erfreuet vorzüglich
+                           <br>jene, bald wieder meine gütige anbethungs würdige Fürstin
+                           <br>zu sehen u. ihr mit dem Aus druke des dankbarsten
+                           <br>Herzens sagen zu dürfen wie ewig, innig, unerschütter-
+                           <br>lich ich ihr u. allem was ihr angehört ergeben seie.</p>
+                        
+                        <p>
+                           <br>auf einer alten pergamentnen Bücher deke fand
+                           <br>ich lezthin einige fragmente ds alten gedichts
+                           <br>von Wigoleis vom Rade, welche ich Euerer Durchlaucht
+                           <br>zur Unterhaltung abschrieb u. hier beilege.
+                           <br>In dem edeln BillardSpiele komme
+                           <br>ich hier ganz u. gar aus der übung, so zwar daß ich bei
+                           <br>meiner Zurükkunft nach Heiligenberg als ein wahrer
+                           <br>Schüler gegen E. D. dastehen und mich wol gar
+                           <br>gemüßiget sehen werde Höchstdieselben um einigen
+                           <br>Unterricht in dieser edlen Kunst zu bitten, was
+                           <br>Sie mir dann hofentlich nach Irer gewöhnten
+                           <br>herzens güte auch gewähren werden, besonders
+                           <br>in der so interessanten Partie avec la Bredouille
+                           <br>welche man hier gar nicht spielt.
+                           <br>E. D. untertänigst dankbarster
+                           <br>Hundesh.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Donh: Donnerstag, wie ich glaube den 19 Juny 1817.
+                           Euere Durchlaucht!
+                           Soll ich doch ds unlängst erhaltene Schreiben
+                           unseres guten, aber faulen Ittners beischließen, damit Sie sehen
+                           daß er auch Ihrer stets mit unwandelbarer Verehrung gedenket.
+                           Die ägyptische Gottheit, die er mir schikte, ist ein Heft der Zeit-
+                           schrift Isis, welches eine Apologie der Universität Freiburg enthält.
+                           Den Schluß seines Briefes werde ich so lange ich lebe, aus allen meinen
+                           Kräften mit Herz, Mund und Arm zu verteidigen wißen, wie es
+                           einem edlen, vesten und getreuen Ritter zukommt.
+                           Haben gleich Aeolus und Neptun sich verschworen, meinen Brief vom
+                           15n nicht wollen über die blauen Fluten ds Podamus kommen zu
+                           laßen; so war er doch am 17n in E. D. Händen und es diene auch
+                           dieses Ereigniß nun zum neuen Beweise, dß die Götter ds Olymps
+                           heut zu tage nichts mehr können, u. die Götter der Erde alle Ge-
+                           walt an sich gerißen haben. Was soll ich Ihnen gnädigste Für-
+                           stin! über die Ausdrüke Ihrer Antwort sagen? sie sind Ihrer
+                           ganz würdig, Ihrer, die sich in allen Lagen und Begebenheiten
+                           eines Ereignißreichen Lebens stets gleich geblieben sind.</p>
+                        
+                        <p>
+                           Alexanders Wunsch u. Absicht waren nie gegen seinen Fürsten aufzu-
+                           treten, nur in dem Falle, daß man ihn zwingen wollte etwas zu thun,
+                           was ihm und seiner Familie zum Verderben gereichen müßte,
+                           nur in diesem Falle müßte auch er das lezte Rettungsmittel
+                           ergreiffen, und ich würde lieber meine drei Söhne zurükrufen
+                           und mit ihnen ds. Feld bauen, um den lezten Heller mit
+                           meinem Bruder u. seinen Kindern teilen zu koennen, als zu-
+                           geben, daß er sich zum Sklaven erniedrige. Ich bin jedoch
+                           weit entfernt die Hofnung aufzugeben, alles noch auf dem
+                           gütlichen Wege beigelegt zu sehen; denn, nachdem ich im
+                           Wege der bescheidensten Vorstellung mit dem H. Chef gesprochen
+                           habe, bleibt mir noch übrig ihm eine Grammatik vorzulegen,
+                           zu welcher er den Schlüßel, in dem Alphabette unserer lezten
+                           in Siegen gehaltenen Unterredung z. finden wißen wird.
+                           Dann wird vielleicht eine Empfindung, die seinem Karakter nicht
+                           fremd zu sein scheint, das Übrige thun, und sein Einfluß auf
+                           die Ansichten ds Fürsten, dürfte dann Gründe zum Umkehren
+                           ds Blattes finden. Ich hoffe dieses; allein ich hoffe nochmehr von
+                           den weisen Vorstellungen der liebenden Mutter und eh diese</p>
+                        
+                        <p>
+                           nicht fehlgeschlagen haben, werde ich keinen weitern Schritt thun.
+                           Dem Louis Schuknecht hat der Fürst ein Schreiben Ev. D. gezeigt, worinn
+                           stehen soll, er möchte, um sich im Respekt zu erhalten, selbst da wo er
+                           in der folge finde Unrecht gehabt zu haben, nicht zurük gehen, um seinem
+                           Worte damit Ansehen zu verschaffen. Ich sagte es seie mit diesem
+                           briefe wie mit der bibel, aus welcher mancher heraus zu finden wiße,
+                           was in seinen Kram taugt, die Fürstin könne solches vernünftiger
+                           weise nur v. solchen Fällen verstanden haben, wo der Fürst durch seine
+                           beharrlichkeit sich selbst Schaden thun könne: dort aber wo er durch
+                           Eigensinn andere zu grunde richte, befehle ihm schon Moral und
+                           Religion, es zu unterlaßen. die Geschäfts übergabe des ober-
+                           jägermeister amtes habe ich heute beendiget – nun will Alex. dem
+                           Fürsten noch eine mündliche Vorstellung machen und um eine Reso-
+                           lution auf seine Eingabe bitten.
+                           Die fürstl Domainen: Kanzlei hat heute dem Fürsten ds Tableau
+                           über die Resultate der Fürstl: Vormundschafts administration vorge-
+                           legt, es ist Summarisch folgendes: GeldVorräthe, Geldausstände,
+                           Fruchtvorräthe, Fruchtausstände, Wein und EisenVorräthe, Erspar-
+                           niße während der Vormundschaft: 786,204 Gulden.</p>
+                        
+                        <p>
+                           Hiebei ist Neufra, deßen Rechnungen noch nicht eingesandt
+                           sind, nicht begriffen; so daß man ds ganze ohne Anstand
+                           auf die runde Summe von Fl: 200.000 annehmen kann.
+                           " Daß dieß glükliche Resultat vorzüglich der Weisheit und
+                           " klugen Umsicht der D. Fürstin Vormünderin und dem Mitbestreben
+                           " des Beistands Rates zu verdanken sei." wurde am Ende
+                           noch hinzugesezt. Was E. D. mir in bezug auf d. fürstl:
+                           Hohenlohsche Famille sagen, ist gewiß ds beste, was hierüber ge-
+                           dacht werden kann. Laßen Sie gnädigste Frau! zu erst Ihre
+                           eigene angelegenheit entschieden sein, eh Sie sich z. etwas definitivem
+                           entschließen. Es wird sich nach u. nach alles zu allerseitiger
+                           beruhigung entwikeln. Die Gesinnungen ds Fürsten sind
+                           hierinn die besten, die man wünschen kann.
+                           den 20. Morgens.
+                           Gestern abends sagte mir der Fürst, ich möchte ihm meinen
+                           brief an E. D. diesen Morgen zum Einschließen schiken;
+                           da ich aber diesen schon gestern angefang hatte; so zog ich vor
+                           einen eignen zu schreiben u. diesen den gewöhnlich
+                           Weg laufen zu laßen. Ich gewinne dabei den theuren</p>
+                        
+                        <p>
+                           Δ
+                           Genuß zweimal an meine gnädigste Gebieterin schreiben zu
+                           dürfen und ds ist mir in meiner Lage kein kleiner Trost.
+                           In den obern Zimmeren meiner ehmaligen Wonung wird über
+                           Halß u. Kopf da Tapeziert – es sollen 4 Zimmer auf fürstl: Kosten
+                           so hergestellt werden, der Garten ist ganz mit einem neuen
+                           Staketen hag umgeben, et il parait qu'on ne manque pas de
+                           Courage pour ces choses la. Auffenberg ist welcher am Mitt-
+                           woch abgereißt war u. am Montag wieder kommen wollte, ist noch
+                           immer nicht zurük. In Freiburg soll ds Getreid lezten
+                           Samstag um 8 f über ein mal abgeschlagen haben. Das vor-
+                           trefliche Wetter welches wir haben, erfüllt alle Herzen mit
+                           neuem Muth. u. Hofnung. Mich aber erfreuet vorzüglich
+                           jene, bald wieder meine gütige anbethungs würdige Fürstin
+                           zu sehen u. ihr mit dem Aus druke des dankbarsten
+                           Herzens sagen zu dürfen wie ewig, innig, unerschütter-
+                           lich ich ihr u. allem was ihr angehört ergeben seie.</p>
+                        
+                        <p>
+                           auf einer alten pergamentnen Bücher deke fand
+                           ich lezthin einige fragmente ds alten gedichts
+                           von Wigoleis vom Rade, welche ich Euerer Durchlaucht
+                           zur Unterhaltung abschrieb u. hier beilege.
+                           In dem edeln BillardSpiele komme
+                           ich hier ganz u. gar aus der übung, so zwar daß ich bei
+                           meiner Zurükkunft nach Heiligenberg als ein wahrer
+                           Schüler gegen E. D. dastehen und mich wol gar
+                           gemüßiget sehen werde Höchstdieselben um einigen
+                           Unterricht in dieser edlen Kunst zu bitten, was
+                           Sie mir dann hofentlich nach Irer gewöhnten
+                           herzens güte auch gewähren werden, besonders
+                           in der so interessanten Partie avec la Bredouille
+                           welche man hier gar nicht spielt.
+                           E. D. untertänigst dankbarster
+                           Hundesh.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

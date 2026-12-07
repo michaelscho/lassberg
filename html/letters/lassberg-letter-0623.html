@@ -1,0 +1,366 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (04.04.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Seite 1 wurde von der Texterkennung
+                  nicht erfasst und fehlt. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1847</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 11-14</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p><span class="text-muted fst-italic">[Seite 1 wurde von der Texterkennung nicht erfasst und fehlt]</span></p>
+                        
+                        <p>
+                           <br>in welchen Gegenden die allgemeine Sitte der Teutschen 7. Zeugen
+                           <br>haben zu müßen, auch in unserer Umgegend herrschend geweßen seye.
+                           <br>„der Traum: mag wohl als Gedicht Eines der Schönsten seyn.
+                           <br>das Sitten Gemäld, welches sich aus diesen Liedern abstrahiren
+                           <br>läßt, ist nicht ruhmvoll für jene Zeiten, aber übereinstimmend
+                           <br>mit der Geschichte. Sinnlicher Genuß, eine Art sicisbeage wo
+                           <br>jeder Ritter eine Geliebte, jede Frau ihre Intrike haben
+                           <br>wollte, druk der Geistlichkeit und deß Adels auf die niederern
+                           <br>Klaßen, die im Verhältniß stehende grösere Rohheit dieser.
+                           <br>Mangel an Kentniß deß feinern körperlichen und deß geistigen
+                           <br>Genußes. Jagen, Fischen, Eßen und Weiber machten das Glück
+                           <br>jener Menschen aus. der Dichter von - Frauenliebe. macht eine
+                           <br>sehr schöne Ausnahme, auch der von „Selbstrache,“ und „die Gesellschaf=
+                           <br>schienen über das Zeit - Alter erhaben, zu fühlen wie elend
+                           <br>jene Sitten seyen, so noch mehrere Andere welche das Kloster
+                           <br>Leben züchtigen.
+                           <br>die Religiosität bestand in eiteln Formen, und Furcht,
+                           <br>das Bedürfniß sich zu veredeln, die Liebe welche Christus lehrte,
+                           <br>waren unbekandt. die Geistlichen waren sehr unsittlich,
+                           <br>benuzten ihre Kentniße der Bibel, den Einfluß der Religion,
+                           <br>ihre sinnlichen Gelüste zu befriedigen. Einer der strengsten
+                           <br>Moralisten Ihrer Lieder möchte wohl der Dichter seyn, welcher
+                           <br>die Lieder „Was Greiß seye,“ Kloster Sitten,“ Von der Selbst-Rache,“
+                           <br>Ob Wahrheit schädlich seye.“ Vom Lügen und Verraten“ „Von
+                           <br>Zorn und Krieg.“ „Von Ehestand und Klosterleben,“ die alte
+                           <br>und die neue Welt,“ der Feind seiner selbst.“ der Weg zum
+                           <br>Himmel.“ Von den Freystätten.“ das schlimme Zusehen.“ Von
+                           <br>der Reue.“ Von Gottes Güte u: Gerechtigkeit.“ Von den
+                           <br>falschen Rühmern.“ immer endet alßo sprach der Tichtner;
+                           <br>Politische Ansichten waren noch Keine da, sondern noch
+                           <br>bestand jenes Gefühl der Selbstsucht (:möchte ich eher als der
+                           <br>Freyheit sagen:) daß Jeder wollte als Eigenthümer von -
+                           <br>Boden und Leuten, damit handeln ohne irgend einer -
+                           <br>Einschränkung von Oben oder von Unten sich zu unterwerfen,
+                           <br>und über so viele herrschen als möglich.
+                           <br>Anmuthig sind viele dieser Lieder durch ihre Einfachheit,
+                           <br>durch den ungeschminkten Ausdruk deß Herzens.
+                           <br>Sehr veredelt ist dann die alte Sprache in Jhrer anmuthigen
+                           <br>Vorrede, die ein redender Beweis ist, wie kräftig und einfach
+                           <br>die hochteutsche Sprache wäre, wenn sie durch die neueren -
+                           <br>Kentniße vermehrt, übergegangen wäre in die Schriften
+                           <br>neurer Zeit.
+                           <br>die angeführten Lieder stehen
+                           <br>sämtlich
+                           <br>1) im Liedersaal, Bd I.</p>
+                        
+                        <p>
+                           <br>Ramswag,
+                           <br>Über die von Ramswag, von Singenberg, von Emps, von Sax, von Altstetten,
+                           <br>von Landegge, von Klingen und von Montfort, werde ich nach und nach Ihnen
+                           <br>noch manche Notiz mittheilen können, aber da alle meine Notizen noch
+                           <br>ungeordnet sind, so würden sie am reichlichsten ausfallen, wenn sie einmahl
+                           <br>zum ordnen geeignet sind, da aber indessen ich sterben könte, so will ich
+                           <br>lieber Ihnen nach und nach mittheilen, was mir vorkömt, die Gefahr –
+                           <br>laufende Wiederholungen zu machen.
+                           <br>In der Handschrift die im Archiv von Appenzell ligt, und von den –
+                           <br>Sachen Feldkirchs spricht, werden die zweÿ von Embs welche 1405 an
+                           <br>der Schlacht am Stoß umkamen, Goswein und Wilhelm genant.
+                           <br>Ferner meldet sie, daß 1195 Kaÿser Heinrich VI etliche Edellente von –
+                           <br>Neapel, und deß Königs Conrads jungen Sohn, dem Er die Augen –
+                           <br>ausstechen laßen, in Embs sein Lebenlang gefangen gelaßen.
+                           <br>Die von Embs seÿen durch Kaÿser Ferdinand I und Pabst Pio IV in
+                           <br>den Grafen-Stand erhoben worden. Wolff Dietrich von Embs
+                           <br>Vogt zu Bludenz und Sonnenberg, hatte sich vermählt mit Clara
+                           <br>Medici der Schwester deß Pabsts Pio IV vermählt, und nach Leu
+                           <br>(: der diesen Art: aus Petr: Suav: &amp; Pallav: histor: concil: Trid: Imhof
+                           <br>Notit. Proc. Imp. Lib: VII. cap. 6 zog.) einen Sohn – Wolfgang Dietrich
+                           <br>gezeuget, welcher d: 18 Augst 1533 gebohren wurde, Kriegs-dienste
+                           <br>nahm, sich mit einer Genueserin vermählte, mit ihr einen Sohn
+                           <br>Robert zeugte (: von welchem der in Rom lebende Stamm herrühret)
+                           <br>Als in Rom beÿ einem Fall ihm der Degen zerbrach, sahe Wolfgang
+                           <br>Dietrich es als einen göttlichen Wink an, den geistlichen Stand
+                           <br>zu ergreifen, erhielt dann von seinem Oheim dem Pabst bald
+                           <br>das Bistum Cassano, 1561 den Cardinals Hut und in dem gleichen
+                           <br>Jahr anstatt obigem Bistums, das von Constanz, welches Er 1589
+                           <br>resignirte; er war auch Groß Poenitentiario, Erz-Priester der Kirchen St:
+                           <br>Johann in Lateran, Nuntius an den Kaÿser und Legat beÿm Trientiner
+                           <br>Concilium
+                           <br>Nach dem älteren Wolf Dietrich, war sein Sohn Marquard Sittich Vogt
+                           <br>zu Bludenz, und Märk Sittich ist in der Schlacht von Pavia umgekomen.
+                           <br>Graf Heinrich, Bruder deß Cardinals, war Vogt zu Feldkirch.
+                           <br>Anno 1372. beÿ der den 4. Aprill zu Alt Heim beÿ Ulm vorgefallenen Schlacht
+                           <br>waren auch Appenzeller, aber es ist ungewiß ob sie dabeÿ als Söldner der
+                           <br>Statt St: Gallen, oder als freÿwillige Krieger dabeÿ waren; eben so
+                           <br>ungewiß ob dieses Einfluß darauf gehabt habe, daß die Ländchen
+                           <br>Appenzell, Huntwÿl, Urnäschen, Geiß und Tüffen am Samstag vor
+                           <br>St: Michels tag 1377. beÿtretten konten mit Bewilligung deß Abts Georg
+                           <br>dem Bund, welchen die Stätte Ulm, Costentz, Rotwÿl, Wil, Rütlingen,
+                           <br>Uberlingen, Memmingen, Biberach, Ravenspurg, Lindau, St: Gallen, –
+                           <br>Kaufbeuren, Leutkirch, Wangen und Ißni mit einander in dem gleichen
+                           <br>Isni</p>
+                        
+                        <p>
+                           <br>Jahr geschloßen hatten. Es ist auffallend daß dieser Bund außschließlich
+                           <br>nur diese 4. kleine Landschaften, sonst einzig Stätte zu Bunds-
+                           <br>Genoßen aufnahmen, und läßt sich vermuthen, daß etwas -
+                           <br>Besonderes ihn dazu müße bewogen haben. Wäre dieser Grund
+                           <br>in den Protokollen von Ulm, oder in dem Briefwechsel zwischen Ulm
+                           <br>und Statt St Gallen in den Jahren 1372 bis 1377 aufzufinden, so -
+                           <br>wäre es für mich wichtig, und würden Sie mir dadurch eine sehr
+                           <br>große Gefälligkeit erweisen.
+                           <br>Bis zu der Zeit wo Sie mir die Ehre Ihres Besuches gönnen
+                           <br>wollen, werden Sie von Herrn Waizenegg Aufschluß erhalten,
+                           <br>über das räthselhafte Lied, welches Sie die Güte hatten
+                           <br>mir mitzutheilen, und dann will ich mit vielem Vergnügen
+                           <br>vernehmen, worinn das Resultat bestehe, wozu ich beygetragen
+                           <br>habe was ich wuste, ohne einen Werth darauf zu setzen.
+                           <br>Genehmigen Ew: Hochwolgeboren daß ich mich -
+                           <br>ehrfurchtsvoll zeichne
+                           <br>Euer Hochwolgeboren!
+                           <br>Trogen d: 4. Aprill
+                           <br>1820
+                           <br>ergebensten Diener
+                           <br>Joh: Casp. Zellweger</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p><span class="text-muted fst-italic">[Seite 1 wurde von der Texterkennung nicht erfasst und fehlt]</span></p>
+                        
+                        <p>
+                           in welchen Gegenden die allgemeine Sitte der Teutschen 7. Zeugen
+                           haben zu müßen, auch in unserer Umgegend herrschend geweßen seye.
+                           „der Traum: mag wohl als Gedicht Eines der Schönsten seyn.
+                           das Sitten Gemäld, welches sich aus diesen Liedern abstrahiren
+                           läßt, ist nicht ruhmvoll für jene Zeiten, aber übereinstimmend
+                           mit der Geschichte. Sinnlicher Genuß, eine Art sicisbeage wo
+                           jeder Ritter eine Geliebte, jede Frau ihre Intrike haben
+                           wollte, druk der Geistlichkeit und deß Adels auf die niederern
+                           Klaßen, die im Verhältniß stehende grösere Rohheit dieser.
+                           Mangel an Kentniß deß feinern körperlichen und deß geistigen
+                           Genußes. Jagen, Fischen, Eßen und Weiber machten das Glück
+                           jener Menschen aus. der Dichter von - Frauenliebe. macht eine
+                           sehr schöne Ausnahme, auch der von „Selbstrache,“ und „die Gesellschaf=
+                           schienen über das Zeit - Alter erhaben, zu fühlen wie elend
+                           jene Sitten seyen, so noch mehrere Andere welche das Kloster
+                           Leben züchtigen.
+                           die Religiosität bestand in eiteln Formen, und Furcht,
+                           das Bedürfniß sich zu veredeln, die Liebe welche Christus lehrte,
+                           waren unbekandt. die Geistlichen waren sehr unsittlich,
+                           benuzten ihre Kentniße der Bibel, den Einfluß der Religion,
+                           ihre sinnlichen Gelüste zu befriedigen. Einer der strengsten
+                           Moralisten Ihrer Lieder möchte wohl der Dichter seyn, welcher
+                           die Lieder „Was Greiß seye,“ Kloster Sitten,“ Von der Selbst-Rache,“
+                           Ob Wahrheit schädlich seye.“ Vom Lügen und Verraten“ „Von
+                           Zorn und Krieg.“ „Von Ehestand und Klosterleben,“ die alte
+                           und die neue Welt,“ der Feind seiner selbst.“ der Weg zum
+                           Himmel.“ Von den Freystätten.“ das schlimme Zusehen.“ Von
+                           der Reue.“ Von Gottes Güte u: Gerechtigkeit.“ Von den
+                           falschen Rühmern.“ immer endet alßo sprach der Tichtner;
+                           Politische Ansichten waren noch Keine da, sondern noch
+                           bestand jenes Gefühl der Selbstsucht (:möchte ich eher als der
+                           Freyheit sagen:) daß Jeder wollte als Eigenthümer von -
+                           Boden und Leuten, damit handeln ohne irgend einer -
+                           Einschränkung von Oben oder von Unten sich zu unterwerfen,
+                           und über so viele herrschen als möglich.
+                           Anmuthig sind viele dieser Lieder durch ihre Einfachheit,
+                           durch den ungeschminkten Ausdruk deß Herzens.
+                           Sehr veredelt ist dann die alte Sprache in Jhrer anmuthigen
+                           Vorrede, die ein redender Beweis ist, wie kräftig und einfach
+                           die hochteutsche Sprache wäre, wenn sie durch die neueren -
+                           Kentniße vermehrt, übergegangen wäre in die Schriften
+                           neurer Zeit.
+                           die angeführten Lieder stehen
+                           sämtlich
+                           1) im Liedersaal, Bd I.</p>
+                        
+                        <p>
+                           Ramswag,
+                           Über die von Ramswag, von Singenberg, von Emps, von Sax, von Altstetten,
+                           von Landegge, von Klingen und von Montfort, werde ich nach und nach Ihnen
+                           noch manche Notiz mittheilen können, aber da alle meine Notizen noch
+                           ungeordnet sind, so würden sie am reichlichsten ausfallen, wenn sie einmahl
+                           zum ordnen geeignet sind, da aber indessen ich sterben könte, so will ich
+                           lieber Ihnen nach und nach mittheilen, was mir vorkömt, die Gefahr –
+                           laufende Wiederholungen zu machen.
+                           In der Handschrift die im Archiv von Appenzell ligt, und von den –
+                           Sachen Feldkirchs spricht, werden die zweÿ von Embs welche 1405 an
+                           der Schlacht am Stoß umkamen, Goswein und Wilhelm genant.
+                           Ferner meldet sie, daß 1195 Kaÿser Heinrich VI etliche Edellente von –
+                           Neapel, und deß Königs Conrads jungen Sohn, dem Er die Augen –
+                           ausstechen laßen, in Embs sein Lebenlang gefangen gelaßen.
+                           Die von Embs seÿen durch Kaÿser Ferdinand I und Pabst Pio IV in
+                           den Grafen-Stand erhoben worden. Wolff Dietrich von Embs
+                           Vogt zu Bludenz und Sonnenberg, hatte sich vermählt mit Clara
+                           Medici der Schwester deß Pabsts Pio IV vermählt, und nach Leu
+                           (: der diesen Art: aus Petr: Suav: &amp; Pallav: histor: concil: Trid: Imhof
+                           Notit. Proc. Imp. Lib: VII. cap. 6 zog.) einen Sohn – Wolfgang Dietrich
+                           gezeuget, welcher d: 18 Augst 1533 gebohren wurde, Kriegs-dienste
+                           nahm, sich mit einer Genueserin vermählte, mit ihr einen Sohn
+                           Robert zeugte (: von welchem der in Rom lebende Stamm herrühret)
+                           Als in Rom beÿ einem Fall ihm der Degen zerbrach, sahe Wolfgang
+                           Dietrich es als einen göttlichen Wink an, den geistlichen Stand
+                           zu ergreifen, erhielt dann von seinem Oheim dem Pabst bald
+                           das Bistum Cassano, 1561 den Cardinals Hut und in dem gleichen
+                           Jahr anstatt obigem Bistums, das von Constanz, welches Er 1589
+                           resignirte; er war auch Groß Poenitentiario, Erz-Priester der Kirchen St:
+                           Johann in Lateran, Nuntius an den Kaÿser und Legat beÿm Trientiner
+                           Concilium
+                           Nach dem älteren Wolf Dietrich, war sein Sohn Marquard Sittich Vogt
+                           zu Bludenz, und Märk Sittich ist in der Schlacht von Pavia umgekomen.
+                           Graf Heinrich, Bruder deß Cardinals, war Vogt zu Feldkirch.
+                           Anno 1372. beÿ der den 4. Aprill zu Alt Heim beÿ Ulm vorgefallenen Schlacht
+                           waren auch Appenzeller, aber es ist ungewiß ob sie dabeÿ als Söldner der
+                           Statt St: Gallen, oder als freÿwillige Krieger dabeÿ waren; eben so
+                           ungewiß ob dieses Einfluß darauf gehabt habe, daß die Ländchen
+                           Appenzell, Huntwÿl, Urnäschen, Geiß und Tüffen am Samstag vor
+                           St: Michels tag 1377. beÿtretten konten mit Bewilligung deß Abts Georg
+                           dem Bund, welchen die Stätte Ulm, Costentz, Rotwÿl, Wil, Rütlingen,
+                           Uberlingen, Memmingen, Biberach, Ravenspurg, Lindau, St: Gallen, –
+                           Kaufbeuren, Leutkirch, Wangen und Ißni mit einander in dem gleichen
+                           Isni</p>
+                        
+                        <p>
+                           Jahr geschloßen hatten. Es ist auffallend daß dieser Bund außschließlich
+                           nur diese 4. kleine Landschaften, sonst einzig Stätte zu Bunds-
+                           Genoßen aufnahmen, und läßt sich vermuthen, daß etwas -
+                           Besonderes ihn dazu müße bewogen haben. Wäre dieser Grund
+                           in den Protokollen von Ulm, oder in dem Briefwechsel zwischen Ulm
+                           und Statt St Gallen in den Jahren 1372 bis 1377 aufzufinden, so -
+                           wäre es für mich wichtig, und würden Sie mir dadurch eine sehr
+                           große Gefälligkeit erweisen.
+                           Bis zu der Zeit wo Sie mir die Ehre Ihres Besuches gönnen
+                           wollen, werden Sie von Herrn Waizenegg Aufschluß erhalten,
+                           über das räthselhafte Lied, welches Sie die Güte hatten
+                           mir mitzutheilen, und dann will ich mit vielem Vergnügen
+                           vernehmen, worinn das Resultat bestehe, wozu ich beygetragen
+                           habe was ich wuste, ohne einen Werth darauf zu setzen.
+                           Genehmigen Ew: Hochwolgeboren daß ich mich -
+                           ehrfurchtsvoll zeichne
+                           Euer Hochwolgeboren!
+                           Trogen d: 4. Aprill
+                           1820
+                           ergebensten Diener
+                           Joh: Casp. Zellweger</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

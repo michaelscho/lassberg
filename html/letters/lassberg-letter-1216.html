@@ -1,0 +1,262 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Rudolf Wyss an Joseph von Laßberg (25.01.1828).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.7</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2201</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Bern, d 25t Jenner 1828.
+                           <br>Von Zeit zu Zeit irgend einer Mel-
+                           <br>dung v Er Hochwohlgebohren gewärtig, ver-
+                           <br>schob ich immer die Zusendung, welche nun
+                           <br>endl. hier erfolgt, den Rest der schwei-
+                           <br>zerisch Alterthümer u. 1 Heft Geschichts-
+                           <br>forscher enthaltend.
+                           <br>Sehr würde mich's freuen, wenn Hoch-
+                           <br>dieselben gütigst den Empfang anzeigen,
+                           <br>u. bey diesem Anlasse mir ein Wort mit-
+                           <br>theilen würden über Dero Liedersaal, dessen
+                           <br>Vollendung Hr v Arnim u. ich so oft be-
+                           <br>sprechen u. wünschen, als wir uns sehen.
+                           <br>Auch die Alprosen wünschte ich wieder
+                           <br>mit einem ähnlichen litterarisch Beytrage</p>
+                        
+                        <p>
+                           <br>schmücken zu können, wie die alte herrliche
+                           <br>Glasmalerey ihn seiner Zeit beleuchtet hat.
+                           <br>Den 3t Bd. v. Anshelm werdn Sie hoffentl.
+                           <br>im Anfang d. verfloß. Jahres erhaltn haben.
+                           <br>Der 4te ist im Drucke, u. wird nicht ver-
+                           <br>fehlen sich in einig Monaten auch bey Hoch-
+                           <br>denselbn einzustelln.
+                           <br>Ich denke nun an die Werke Niklaus
+                           <br>Manuels – aus unsrer ReformationsZeit.
+                           <br>Er hatte poetisches Talent, schrieb aber rasch
+                           <br>u. derb, mithin ungeleckt. – Solltn Sie
+                           <br>etwas v. diesem Manne vorräthig haben? –
+                           <br>od. etwas Anonymes aus jener Zeit, das
+                           <br>am Ende von ihm herrührn könte? Er
+                           <br>war auch Maler, wie Sie wohl aus seinem
+                           <br>Todtentantze wißn werdn, den ich in lithogra-
+                           <br>phirtn Umrißn erscheinn ließ.
+                           <br>Hℓ. v. Arnim befindet sich wohl – u. seufzt
+                           <br>so sehr nach Briefn v. Ew. Hochwohlgebohrn, als
+                           <br>ein tüchtiges Ritterhertz nur seufzn kann.
+                           <br>Noch befindet sich Frau v. A. am Rheine, u.
+                           <br>Eheman sowohl als Vater empfindn die Ein-
+                           <br>samkeit schwer.
+                           <br>Beyliegende kleine Rechnung wird hoffentl.
+                           <br>v. Hochdenselbn richtig erfundn werdn. Sie
+                           <br>gehörte natürl. zu dieser Lieferung.
+                           <br>Mit inniger Hochachtung
+                           <br>Dero ergebenster Diener
+                           <br>JRWyß, Profn</p>
+                        
+                        <p>
+                           <br>NS. In der Eile ds Einpackens - da ich
+                           <br>gestern an Ew Hochwohlgeb. 1e Lieferung d.
+                           <br>schweiz. Alterthümer u. 1 Heft Geschichtforscher
+                           <br>versandte, vergriff ich die Blätter, u. werde
+                           <br>Ihnen 2 Rechnungen - ohne Brief gesandt haben.
+                           <br>Hier also - Hochwohlgeb. Herr! - folgt der Brief
+                           <br>nach. Die eine erste Rechnung, umständli-
+                           <br>cher, hat nichts zu sagen. Es war eine Liefe-
+                           <br>rung Alterthümer mehr darin, als existirt,
+                           <br>durch Unachtsamkt eingeschlichen, u. die Schluß-
+                           <br>summe war als nicht übereinstimmend mit mei-
+                           <br>nen Noten angemerkt. Es zeigte sich, daß
+                           <br>ich einmal die 5 spätern Hefte Geschichtforscher
+                           <br>zu 5 - anstatt zu 6 fr. angeschlagen hatte, da das
+                           <br>Heft 12 bz. kostet. - So hab' ich tausendfältig
+                           <br>um Entschuldigung zu bitten, hoffe aber, dieser
+                           <br>Brief komme dem Pakete noch zuvor. JRW.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Bern, d 25t Jenner 1828.
+                           Von Zeit zu Zeit irgend einer Mel-
+                           dung v Er Hochwohlgebohren gewärtig, ver-
+                           schob ich immer die Zusendung, welche nun
+                           endl. hier erfolgt, den Rest der schwei-
+                           zerisch Alterthümer u. 1 Heft Geschichts-
+                           forscher enthaltend.
+                           Sehr würde mich's freuen, wenn Hoch-
+                           dieselben gütigst den Empfang anzeigen,
+                           u. bey diesem Anlasse mir ein Wort mit-
+                           theilen würden über Dero Liedersaal, dessen
+                           Vollendung Hr v Arnim u. ich so oft be-
+                           sprechen u. wünschen, als wir uns sehen.
+                           Auch die Alprosen wünschte ich wieder
+                           mit einem ähnlichen litterarisch Beytrage</p>
+                        
+                        <p>
+                           schmücken zu können, wie die alte herrliche
+                           Glasmalerey ihn seiner Zeit beleuchtet hat.
+                           Den 3t Bd. v. Anshelm werdn Sie hoffentl.
+                           im Anfang d. verfloß. Jahres erhaltn haben.
+                           Der 4te ist im Drucke, u. wird nicht ver-
+                           fehlen sich in einig Monaten auch bey Hoch-
+                           denselbn einzustelln.
+                           Ich denke nun an die Werke Niklaus
+                           Manuels – aus unsrer ReformationsZeit.
+                           Er hatte poetisches Talent, schrieb aber rasch
+                           u. derb, mithin ungeleckt. – Solltn Sie
+                           etwas v. diesem Manne vorräthig haben? –
+                           od. etwas Anonymes aus jener Zeit, das
+                           am Ende von ihm herrührn könte? Er
+                           war auch Maler, wie Sie wohl aus seinem
+                           Todtentantze wißn werdn, den ich in lithogra-
+                           phirtn Umrißn erscheinn ließ.
+                           Hℓ. v. Arnim befindet sich wohl – u. seufzt
+                           so sehr nach Briefn v. Ew. Hochwohlgebohrn, als
+                           ein tüchtiges Ritterhertz nur seufzn kann.
+                           Noch befindet sich Frau v. A. am Rheine, u.
+                           Eheman sowohl als Vater empfindn die Ein-
+                           samkeit schwer.
+                           Beyliegende kleine Rechnung wird hoffentl.
+                           v. Hochdenselbn richtig erfundn werdn. Sie
+                           gehörte natürl. zu dieser Lieferung.
+                           Mit inniger Hochachtung
+                           Dero ergebenster Diener
+                           JRWyß, Profn</p>
+                        
+                        <p>
+                           NS. In der Eile ds Einpackens - da ich
+                           gestern an Ew Hochwohlgeb. 1e Lieferung d.
+                           schweiz. Alterthümer u. 1 Heft Geschichtforscher
+                           versandte, vergriff ich die Blätter, u. werde
+                           Ihnen 2 Rechnungen - ohne Brief gesandt haben.
+                           Hier also - Hochwohlgeb. Herr! - folgt der Brief
+                           nach. Die eine erste Rechnung, umständli-
+                           cher, hat nichts zu sagen. Es war eine Liefe-
+                           rung Alterthümer mehr darin, als existirt,
+                           durch Unachtsamkt eingeschlichen, u. die Schluß-
+                           summe war als nicht übereinstimmend mit mei-
+                           nen Noten angemerkt. Es zeigte sich, daß
+                           ich einmal die 5 spätern Hefte Geschichtforscher
+                           zu 5 - anstatt zu 6 fr. angeschlagen hatte, da das
+                           Heft 12 bz. kostet. - So hab' ich tausendfältig
+                           um Entschuldigung zu bitten, hoffe aber, dieser
+                           Brief komme dem Pakete noch zuvor. JRW.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

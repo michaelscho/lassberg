@@ -1,0 +1,327 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (26.03.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>29/85</p>
+                        <p><strong>Registernummer (Harris): </strong>59</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0102">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0102</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>85.
+                           <br>D. 26 Maerz 1806.
+                           <br>Deine lieben Zeilen vom 17 &amp; 18 dieses sind mit einer
+                           <br>Heftigkeit des Ausdrukes geschrieben, welche mich für
+                           <br>meine Mathilde! zittern macht; muß durch Sie nicht
+                           <br>dein zartes Nervensÿstem gewaltsam erschüttert, deine
+                           <br>noch immer wankende Gesundheit heimlich untergraben
+                           <br>werden? – zwar:
+                           <br>„jedes Mädchen sehnt sich so zu lieben,
+                           <br>„jeder Jüngling so geliebt zu sein!“
+                           <br>sagt Göthe, aber süsse Freundin meiner Seele! lasse erst
+                           <br>die volle Kraft deiner Gesundheit zurükkehren, eh du
+                           <br>deiner Seele erlaubest, sich zwanglos auf den Flügeln
+                           <br>der Phantasie in die Regionen himmlischer
+                           <br>Genüsse
+                           <br>auf zu schwingen. Du selbst gestehest ja,
+                           <br>das dein ganzes Wesen von der Übermacht deiner
+                           <br>Empfindungen entkräftet ist. Solche Gefühle,
+                           <br>seien sie auch noch so süß, sind Gift, für reiz=
+                           <br>bare Nerven, ihre plözlichen Wirkungen sind
+                           <br>süße: aber die entfernten, die sich früh oder
+                           <br>späth nur zu gewaltsam aeussern, sind oft
+                           <br>schreklich und unheilbar. Um deines, und um
+                           <br>meines, andasselbe unzertrennlich geketteten, Lebens</p>
+                        
+                        <p>
+                           <br>willen, möchte ich dir Holde! das engl: Sprüchwort
+                           <br>zurufen: Love me little and love me long! ----
+                           <br>Was habe ich da hingeschrieben! wie konnte ich es
+                           <br>wagen dem Strome, dessen tausend Quellen aus den
+                           <br>Bergen des ewigen Organismus unversiegbar zusammen=
+                           <br>fliessen, dem unaufhaltbaren zuzurufen: Steh und
+                           <br>brause nicht, das was uns so unwiederstehlich,
+                           <br>mit Riesenkraft ergreifft, mit Göttermacht hin=
+                           <br>reißt in den Strom des ewigen Lebens, des ein=
+                           <br>zigen werthvollen Daseins, dem nie ein Sterblicher
+                           <br>wiederstund, nie einer wiederstehn wird, den ewigen,
+                           <br>heiligen, allumfassenden Weltgeist, der in der Riesen=
+                           <br>Tanne des Urgebirgs, wie in dem, unbewaffneten Augen
+                           <br>unsichtbaren, winzigsten Insekte, gleich laut,
+                           <br>gleich deutlich zu uns spricht, den wollte ich
+                           <br>wagen zu meistern, in dir meistern Mathilde!
+                           <br>die das süße, kräftige, sanfte Ideal von Schillers
+                           <br>Thekla, im reinsten und vollesten Maße verwirklicht.
+                           <br>Verzeih mir diesen Frevel, heilige Natur! nur die
+                           <br>Stärke meiner Liebe, ließ mich at den Wunsch</p>
+                        
+                        <p>
+                           <br>thun: weniger geliebt zu sein und länger dich zu be=
+                           <br>sizen, und da ich in dem Augenblike des Durchlesens
+                           <br>deines Briefes für uns unangenehme Nachrichten er=
+                           <br>hielt, machte mich die Heftigkeit deiner Ausdrüke,
+                           <br>bei alle der Wonne die meine Adern im Lesen durch=
+                           <br>strömte, besorgt über die Art wie ich dir sie mit=
+                           <br>theilen solle.
+                           <br>Es ist beinahe nicht zu zweifeln, daß der Ldgr: koemmt; die
+                           <br>Rükkehr des E. wird den Zeitpunkt bestimmen, und
+                           <br>man glaubt, er werde noch im nächsten Monate v. Wien
+                           <br>abreisen. Sein Auffenthalt soll diesmal von längerer
+                           <br>Dauer sein als voriges Jar; eine Bereisung der innländ=
+                           <br>schen Forsten soll diesmal in seinem Plane liegen: da
+                           <br>ich nun ihn dahin werde begleiten müssen, und unsre
+                           <br>Forste sehr weit aus einander zerstreut sind; so kann diese
+                           <br>Reise von langer Dauer sein, und die günstige BadeZeit
+                           <br>für dich Beste! darüber verstreichen; auch darfst du bei
+                           <br>dem Auffenthalte in Baden, das nur 16–18 Stunden von
+                           <br>hier entlegen ist, so wol v. Seite der F. L. als vom Ldgr. und den
+                           <br>seinigen, auf einen oder mehrere Besuche zählen.
+                           <br>Ich habe über deine Reise, unaufhörlich nachgelesen und
+                           <br>gedacht und dabei die Herstellung deiner Gesundheit, mit
+                           <br>Rükblik auf deine Constitution nicht aus dem Auge</p>
+                        
+                        <p>
+                           <br>gelassen, und das Resultat davon ist; daß Pisa,
+                           <br>oder Montpelier die einzigen Orte sein möchten, wo du
+                           <br>deine Gesundheit dauerhaft wiederherstellen kannst. Nur
+                           <br>der südliche Himmel Galliens; oder Italiens
+                           <br>milderes Clima vermögen deine beklemmte Brust zu neuem
+                           <br>Leben zu öffnen, die Produkte einer reichern Erde, das Ver-
+                           <br>dauungs Geschäffte zu erleichtern, und mit neuen, verdünnerten
+                           <br>Nahrungs Säften, erneuerte Lebenskraft in deinen ge-
+                           <br>schwächten Körper zubringen. Das eine Reise in so ferne
+                           <br>Gegenden, grosen Aufwand erfordern, und nur ein Aufent-
+                           <br>halt von längerer Dauer, unsern Erwartungen entsprechen
+                           <br>kann, brauche ich wol kaum zu erinnern.
+                           <br>Deine Reise nach Pisa müßte durch Tyrol, Mailand,
+                           <br>und Florentz; jene nach Montpelier durch Schwaben und
+                           <br>Schweitz über Lyon gehen. O, nur einen Monat mit
+                           <br>Mathilden in diesen glüklichen Gefilden gewandelt, und
+                           <br>mit freuden würde ich dann die Reise nach den unter-
+                           <br>irrdischen Flüssen antreten, über welche noch kein
+                           <br>Kahn zurükgekehrt ist. Das Vaterland Heloisens und
+                           <br>Abailards, und Petrarkas Wohnung an der Quelle von
+                           <br>Vauclüse, die Überreste der Römer Größse zu Nismes, das
+                           <br>alles würden wir sehen, und Einmalleben, O Mathilde!
+                           <br>nur einmal leben, und hundert mal hernach sterben,
+                           <br>schmerzt nicht! —</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           85.
+                           D. 26 Maerz 1806.
+                           Deine lieben Zeilen vom 17 &amp; 18 dieses sind mit einer
+                           Heftigkeit des Ausdrukes geschrieben, welche mich für
+                           meine Mathilde! zittern macht; muß durch Sie nicht
+                           dein zartes Nervensÿstem gewaltsam erschüttert, deine
+                           noch immer wankende Gesundheit heimlich untergraben
+                           werden? – zwar:
+                           „jedes Mädchen sehnt sich so zu lieben,
+                           „jeder Jüngling so geliebt zu sein!“
+                           sagt Göthe, aber süsse Freundin meiner Seele! lasse erst
+                           die volle Kraft deiner Gesundheit zurükkehren, eh du
+                           deiner Seele erlaubest, sich zwanglos auf den Flügeln
+                           der Phantasie in die Regionen himmlischer
+                           Genüsse
+                           auf zu schwingen. Du selbst gestehest ja,
+                           das dein ganzes Wesen von der Übermacht deiner
+                           Empfindungen entkräftet ist. Solche Gefühle,
+                           seien sie auch noch so süß, sind Gift, für reiz=
+                           bare Nerven, ihre plözlichen Wirkungen sind
+                           süße: aber die entfernten, die sich früh oder
+                           späth nur zu gewaltsam aeussern, sind oft
+                           schreklich und unheilbar. Um deines, und um
+                           meines, andasselbe unzertrennlich geketteten, Lebens</p>
+                        
+                        <p>
+                           willen, möchte ich dir Holde! das engl: Sprüchwort
+                           zurufen: Love me little and love me long! ----
+                           Was habe ich da hingeschrieben! wie konnte ich es
+                           wagen dem Strome, dessen tausend Quellen aus den
+                           Bergen des ewigen Organismus unversiegbar zusammen=
+                           fliessen, dem unaufhaltbaren zuzurufen: Steh und
+                           brause nicht, das was uns so unwiederstehlich,
+                           mit Riesenkraft ergreifft, mit Göttermacht hin=
+                           reißt in den Strom des ewigen Lebens, des ein=
+                           zigen werthvollen Daseins, dem nie ein Sterblicher
+                           wiederstund, nie einer wiederstehn wird, den ewigen,
+                           heiligen, allumfassenden Weltgeist, der in der Riesen=
+                           Tanne des Urgebirgs, wie in dem, unbewaffneten Augen
+                           unsichtbaren, winzigsten Insekte, gleich laut,
+                           gleich deutlich zu uns spricht, den wollte ich
+                           wagen zu meistern, in dir meistern Mathilde!
+                           die das süße, kräftige, sanfte Ideal von Schillers
+                           Thekla, im reinsten und vollesten Maße verwirklicht.
+                           Verzeih mir diesen Frevel, heilige Natur! nur die
+                           Stärke meiner Liebe, ließ mich at den Wunsch</p>
+                        
+                        <p>
+                           thun: weniger geliebt zu sein und länger dich zu be=
+                           sizen, und da ich in dem Augenblike des Durchlesens
+                           deines Briefes für uns unangenehme Nachrichten er=
+                           hielt, machte mich die Heftigkeit deiner Ausdrüke,
+                           bei alle der Wonne die meine Adern im Lesen durch=
+                           strömte, besorgt über die Art wie ich dir sie mit=
+                           theilen solle.
+                           Es ist beinahe nicht zu zweifeln, daß der Ldgr: koemmt; die
+                           Rükkehr des E. wird den Zeitpunkt bestimmen, und
+                           man glaubt, er werde noch im nächsten Monate v. Wien
+                           abreisen. Sein Auffenthalt soll diesmal von längerer
+                           Dauer sein als voriges Jar; eine Bereisung der innländ=
+                           schen Forsten soll diesmal in seinem Plane liegen: da
+                           ich nun ihn dahin werde begleiten müssen, und unsre
+                           Forste sehr weit aus einander zerstreut sind; so kann diese
+                           Reise von langer Dauer sein, und die günstige BadeZeit
+                           für dich Beste! darüber verstreichen; auch darfst du bei
+                           dem Auffenthalte in Baden, das nur 16–18 Stunden von
+                           hier entlegen ist, so wol v. Seite der F. L. als vom Ldgr. und den
+                           seinigen, auf einen oder mehrere Besuche zählen.
+                           Ich habe über deine Reise, unaufhörlich nachgelesen und
+                           gedacht und dabei die Herstellung deiner Gesundheit, mit
+                           Rükblik auf deine Constitution nicht aus dem Auge</p>
+                        
+                        <p>
+                           gelassen, und das Resultat davon ist; daß Pisa,
+                           oder Montpelier die einzigen Orte sein möchten, wo du
+                           deine Gesundheit dauerhaft wiederherstellen kannst. Nur
+                           der südliche Himmel Galliens; oder Italiens
+                           milderes Clima vermögen deine beklemmte Brust zu neuem
+                           Leben zu öffnen, die Produkte einer reichern Erde, das Ver-
+                           dauungs Geschäffte zu erleichtern, und mit neuen, verdünnerten
+                           Nahrungs Säften, erneuerte Lebenskraft in deinen ge-
+                           schwächten Körper zubringen. Das eine Reise in so ferne
+                           Gegenden, grosen Aufwand erfordern, und nur ein Aufent-
+                           halt von längerer Dauer, unsern Erwartungen entsprechen
+                           kann, brauche ich wol kaum zu erinnern.
+                           Deine Reise nach Pisa müßte durch Tyrol, Mailand,
+                           und Florentz; jene nach Montpelier durch Schwaben und
+                           Schweitz über Lyon gehen. O, nur einen Monat mit
+                           Mathilden in diesen glüklichen Gefilden gewandelt, und
+                           mit freuden würde ich dann die Reise nach den unter-
+                           irrdischen Flüssen antreten, über welche noch kein
+                           Kahn zurükgekehrt ist. Das Vaterland Heloisens und
+                           Abailards, und Petrarkas Wohnung an der Quelle von
+                           Vauclüse, die Überreste der Römer Größse zu Nismes, das
+                           alles würden wir sehen, und Einmalleben, O Mathilde!
+                           nur einmal leben, und hundert mal hernach sterben,
+                           schmerzt nicht! —</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

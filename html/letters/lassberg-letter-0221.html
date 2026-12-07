@@ -1,0 +1,377 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (23.06.1811).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>146</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0221">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0221</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Durchlauchtigste Fürstin!
+                           <br>gnädigste Fürstin und Frau, Frau!
+                           <br>Seine Durchlaucht mein gnädigster Fürst und Herr, sind diesen Morgen um 2 Uhr
+                           <br>in der großherzogl.: Residenz angekommen. Beim Tore wurde uns gesagt daß
+                           <br>bei dem H. OberRath Reutlinger /: dem ersten und reichsten Juden in Carlsruhe :/
+                           <br>für Seine Durchlaucht Quartier gemacht seie: da ich es nicht für anständig hielte,
+                           <br>daß mein Fürst, sich auf Kosten des Großherzogs frei in einem andern Hause als in
+                           dem
+                           <br>Seinigen freihalten laße; so fuhren wir in den nächsten Gasthof und von da in noch
+                           3 -</p>
+                        
+                        <p>
+                           <br>oder 4 andere, bis wir endlich Morgens um halb 4 im Zähringer Hof unterkamen.
+                           <br>Um Euer Durchlaucht nicht mit unnöthigem Detail zu ermüden begnüge ich mich
+                           <br>zusagen, daß der biedere Oberst Kämmerer Fhr v. Geusau alles was er konnte getan hat,
+                           <br>um das Hiersein meines Durchlauchtigst gnädigsten Herren angenehmer zu machen als
+                           es
+                           <br>schon der Natur der Sache nach sein muß. So haben z. B. des Grosherzogs Königl Hoheit
+                           <br>den Fürsten in Rücksicht der Trauer dahin zu disponiren gewußt, daß Er in seiner badisch</p>
+                        
+                        <p>
+                           <br>Uniform erscheinen konnte: da aber die Trauer Kleidung diesen Morgen fertig wurde;
+                           so
+                           <br>glaubte ich, es würde der bekannten Ergebenheit des Fürstl. Hauses gegen den durchlauchtigsten
+                           <br>Souverain beser entsprechen, wenn mein gdster Herr von dieser Erlaubniß keinen Gebrauch
+                           <br>machte. Ich glaubte auch rüksichtlich ds meinem gdsten Fürsten und Herren gebührenden
+                           <br>Ranges zuerst sondiren und dann die nötige Bemerkung vorausschiken zu müssen,
+                           <br>daß man vonseiteds Fürstl. Hauses hofe, es werde dem Fürsten sein hergebrachter Rang</p>
+                        
+                        <p>
+                           <br>gegen die übrigen Standesherren nichts entzogen werde, und zwar umso weniger als er
+                           <br>auf ausdrükliches Verlangen ds Souvrains hier nicht als minoren erscheine: dagegen
+                           <br>muste ich vernehmen, daß ds Fürsten v. Leiningen Durchlcht aus der Ursache einen den
+                           ersten
+                           <br>Rang verlangen werde; weil sein höchstseliger Hr: Vater mit ds Verstorbenen Großherzogs
+                           <br>Königl: Hoheit Geschwister Kind gewesen seie: ich entgegnete darauf, daß wenn aus
+                           einer
+                           <br>Alliance von weiblicher Seite, eine Verwandschaft abgeleitet werden wolle, nicht nur
+                           mein</p>
+                        
+                        <p>
+                           <br>gnädigster Herr; sondern sein ganzes Fürstl. Hauß mit dem großherzoglichen in einer
+                           sehr directen
+                           <br>Verwandschaft stehe, indem beide Häuser von zwo Schwestern, den Töchtern Bertholds
+                           ds 5ten
+                           <br>und lezten Herzoges von Zähringen, abstammen. Ich stekte die Sache vorzüglich hinter
+                           <br>den Oberst Kämmerer und auf dessen Vortrag antworteten ds Großherzogs königl
+                           <br>Hoheit sogleich, daß dem Fürsten v. Fürstenberg als ersten Standesherren ds Großherzogthum
+                           <br>überall der erste Rang vor den übrigen gebühre. Da wir vorgestern keine Kleider hatten
+                           :so
+                           <br>giengen wir auch zu niemanden, gestern auf Mittag wurde aber die Trauer Cour</p>
+                        
+                        <p>
+                           <br>bei dem öfentlich exponirten Leichnam ds Höchstseeligen angesagt; wobei dan meinem
+                           <br>gnädigsten Fürsten und Herren nicht nur bedienung und Equipage von Hofe für
+                           <br>jezt und die ganze Zeit seiner Anwesenheit zugeschikt; sondern sowol bei dem
+                           <br>Zuge in den Trauer Saal, als bei der Praesentation vor dem Catafalk immer
+                           <br>zuerst gerufen und bei Seinem Hinweggehn von dem Oberst Kämmerer und Ober-
+                           <br>marschall bis an den Wagen begleitet wurde. Nach der Cour sagte mir
+                           <br>der Oberst Kämmerer, es seie eine Tafel für die Fürsten bereitet, und der H. Fürst
+                           v.</p>
+                        
+                        <p>
+                           <br>Leiningen habe zugesichert dabei zu erscheinen; ich hielt also dafür, daß, um nicht
+                           sonderbar
+                           <br>zu scheinen mein gdgster Herr wol auch kommen dürfte: allein, nach dem der H. Fürst
+                           v.
+                           <br>Leiningen über eine Stund hatte auf sich warten laßen, gab er H v. Montpernis in einem
+                           <br>Billet Nachricht, daß er im Aussteigen aus dem Wagen sein einziges ParHosen zerrißen
+                           <br>habe und nicht kommen könne. M. Eschenberg und ich wurden von den Kammerherrn einzig
+                           <br>zur Fürsten Tafel eingeladen. Ich muß noch nachtragen, daß bis nach der Beisezung
+                           <br>der Fürst seinen Ehrerlaßne Cavalier v. Freiberg nicht zu Hofe bringen kann; weil
+                           kein</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>Fremder empfangen wird. Bei des H Markgrafen Friederich und Seiner Durchl
+                           <br>Gemalin Durchlaucht Hoheit, wurden wir äusserst freundlich und gnädig empfang
+                           <br>und bei der Frau Markgräfin Mutter Hoheit sehr gnädig und höflich, dort wurde auch
+                           <br>der Hr Durchl Fürst und ich der Königin v Schweden presentirt. Visiten haben wir
+                           <br>auch schon bei den Ministers und HofChargen, meist im Wagen, bei H v. Geusau,
+                           <br>Hoevelt, Adelsheim, und dem Franzs: Gesandten de Monttier /: der den Fürsten
+                           <br>mit seiner Visite praevenirt hatte:/ waren wir zu Fuße und wurden angenommen,</p>
+                        
+                        <p>
+                           <br>lezterer war ausgezeichnet höflich, erkundigte sich nach der Dauer seines Aufenthalts
+                           <br>und bat sich die Erlaubniß aus den Fürsten noch mals besuchen zu dürfen.
+                           <br>Heute Nacht um 10 Uhr sezt sich der Trauerzug, wobei mein gdgter Herr das leid
+                           <br>Namens des Markgrafen Friederichs, ältesten Sohn des Verstorbenen, führen wird,
+                           <br>zu Fuß in Bewegung, in GottsAu ¼ Stunde von hier steigt man in de die Wagen,
+                           <br>so dann gehts im Schritt bis Pforzheim, wo der Zug Morgens um 6–7 Uhr ankommen
+                           <br>wird. Nach der beisezung ist Dejeuner, dann fährt man etwas schneller nach Hause.
+                           <br>Der durchl Fürst wird, einen Maitre, Kammerherrn und Assistenten bekommen, deren</p>
+                        
+                        <p>
+                           <br>Namen ich noch nicht kenne. Aufenberg und ich sollen auch Etwas bei dem Conduit zu
+                           tragen be-
+                           <br>kommen, wißen aber nicht was, denn ds Programm kömmt erst disen Abend um 8 Uhr
+                           <br>aus der drukerei, sonst hätte ich Euer Durchlaucht eines beigeschloßen.
+                           <br>Hr. Städel der Agent der H: Fürsten und Grafen v Loewenstein hat dem Fürsten gestern
+                           <br>Abend aufgewartet, und ich habe auf Morgen einen Zusammentritt mit ihme verabredet
+                           <br>bei dem ich nur bedauren muß dß H Praesident v. Kleiser nicht zu gegen ist.
+                           <br>Da ich die Augenblike zum Schreiben nur erhaschen muß, und bereits seit Vorgestern
+                           <br>an disem untertänigsten Bericht schreibe, auch die Post im Begriffe ist abzugehn;
+                           <br>so muß ich für heute schliessen und mich begnügen Euer Durchlaucht, nebst</p>
+                        
+                        <p>
+                           <br>meiner untertänigsten Respekts Bezeugung, zu versicheren daß Seine Durchlaucht
+                           <br>mein gdgster Fürst sich in erwünschtem Wolsein befinden und durch Ihr bescheidnes
+                           <br>und verständiges Betragen bei der gestrigen Cour den Beifall aller Welt
+                           <br>erworben haben. Sie schreiben ebenfalls an Euer Durchlaucht; ich weis aber
+                           <br>nicht ob Sie vor abgang der Post den Brief werden beendigen können.
+                           <br>Freiberg, Aufenberg und Abbé Sollet empfehlen sich mit mir Euer Durchlaucht
+                           <br>zu höchsten gnaden, so wie auch der Prinzessin Leopoldine Durchlaucht; ich aber</p>
+                        
+                        <p>
+                           <br>die Ehre in tiefster Ehrfurcht zu ersterben
+                           <br>Euer hochfürstlichen Durchlaucht!
+                           <br>meiner gnädigsten Fürstin und Frau Frau!
+                           <br>Carlsruhe im Gasthofe zum Zähringer Hofe am 23 Juny 1811.
+                           <br>untertänigster getreuester
+                           <br>Diener von Lasberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Durchlauchtigste Fürstin!
+                           gnädigste Fürstin und Frau, Frau!
+                           Seine Durchlaucht mein gnädigster Fürst und Herr, sind diesen Morgen um 2 Uhr
+                           in der großherzogl.: Residenz angekommen. Beim Tore wurde uns gesagt daß
+                           bei dem H. OberRath Reutlinger /: dem ersten und reichsten Juden in Carlsruhe :/
+                           für Seine Durchlaucht Quartier gemacht seie: da ich es nicht für anständig hielte,
+                           daß mein Fürst, sich auf Kosten des Großherzogs frei in einem andern Hause als in
+                           dem
+                           Seinigen freihalten laße; so fuhren wir in den nächsten Gasthof und von da in noch
+                           3 -</p>
+                        
+                        <p>
+                           oder 4 andere, bis wir endlich Morgens um halb 4 im Zähringer Hof unterkamen.
+                           Um Euer Durchlaucht nicht mit unnöthigem Detail zu ermüden begnüge ich mich
+                           zusagen, daß der biedere Oberst Kämmerer Fhr v. Geusau alles was er konnte getan hat,
+                           um das Hiersein meines Durchlauchtigst gnädigsten Herren angenehmer zu machen als
+                           es
+                           schon der Natur der Sache nach sein muß. So haben z. B. des Grosherzogs Königl Hoheit
+                           den Fürsten in Rücksicht der Trauer dahin zu disponiren gewußt, daß Er in seiner badisch</p>
+                        
+                        <p>
+                           Uniform erscheinen konnte: da aber die Trauer Kleidung diesen Morgen fertig wurde;
+                           so
+                           glaubte ich, es würde der bekannten Ergebenheit des Fürstl. Hauses gegen den durchlauchtigsten
+                           Souverain beser entsprechen, wenn mein gdster Herr von dieser Erlaubniß keinen Gebrauch
+                           machte. Ich glaubte auch rüksichtlich ds meinem gdsten Fürsten und Herren gebührenden
+                           Ranges zuerst sondiren und dann die nötige Bemerkung vorausschiken zu müssen,
+                           daß man vonseiteds Fürstl. Hauses hofe, es werde dem Fürsten sein hergebrachter Rang</p>
+                        
+                        <p>
+                           gegen die übrigen Standesherren nichts entzogen werde, und zwar umso weniger als er
+                           auf ausdrükliches Verlangen ds Souvrains hier nicht als minoren erscheine: dagegen
+                           muste ich vernehmen, daß ds Fürsten v. Leiningen Durchlcht aus der Ursache einen den
+                           ersten
+                           Rang verlangen werde; weil sein höchstseliger Hr: Vater mit ds Verstorbenen Großherzogs
+                           Königl: Hoheit Geschwister Kind gewesen seie: ich entgegnete darauf, daß wenn aus
+                           einer
+                           Alliance von weiblicher Seite, eine Verwandschaft abgeleitet werden wolle, nicht nur
+                           mein</p>
+                        
+                        <p>
+                           gnädigster Herr; sondern sein ganzes Fürstl. Hauß mit dem großherzoglichen in einer
+                           sehr directen
+                           Verwandschaft stehe, indem beide Häuser von zwo Schwestern, den Töchtern Bertholds
+                           ds 5ten
+                           und lezten Herzoges von Zähringen, abstammen. Ich stekte die Sache vorzüglich hinter
+                           den Oberst Kämmerer und auf dessen Vortrag antworteten ds Großherzogs königl
+                           Hoheit sogleich, daß dem Fürsten v. Fürstenberg als ersten Standesherren ds Großherzogthum
+                           überall der erste Rang vor den übrigen gebühre. Da wir vorgestern keine Kleider hatten
+                           :so
+                           giengen wir auch zu niemanden, gestern auf Mittag wurde aber die Trauer Cour</p>
+                        
+                        <p>
+                           bei dem öfentlich exponirten Leichnam ds Höchstseeligen angesagt; wobei dan meinem
+                           gnädigsten Fürsten und Herren nicht nur bedienung und Equipage von Hofe für
+                           jezt und die ganze Zeit seiner Anwesenheit zugeschikt; sondern sowol bei dem
+                           Zuge in den Trauer Saal, als bei der Praesentation vor dem Catafalk immer
+                           zuerst gerufen und bei Seinem Hinweggehn von dem Oberst Kämmerer und Ober-
+                           marschall bis an den Wagen begleitet wurde. Nach der Cour sagte mir
+                           der Oberst Kämmerer, es seie eine Tafel für die Fürsten bereitet, und der H. Fürst
+                           v.</p>
+                        
+                        <p>
+                           Leiningen habe zugesichert dabei zu erscheinen; ich hielt also dafür, daß, um nicht
+                           sonderbar
+                           zu scheinen mein gdgster Herr wol auch kommen dürfte: allein, nach dem der H. Fürst
+                           v.
+                           Leiningen über eine Stund hatte auf sich warten laßen, gab er H v. Montpernis in einem
+                           Billet Nachricht, daß er im Aussteigen aus dem Wagen sein einziges ParHosen zerrißen
+                           habe und nicht kommen könne. M. Eschenberg und ich wurden von den Kammerherrn einzig
+                           zur Fürsten Tafel eingeladen. Ich muß noch nachtragen, daß bis nach der Beisezung
+                           der Fürst seinen Ehrerlaßne Cavalier v. Freiberg nicht zu Hofe bringen kann; weil
+                           kein</p>
+                        
+                        <p>
+                           8.
+                           Fremder empfangen wird. Bei des H Markgrafen Friederich und Seiner Durchl
+                           Gemalin Durchlaucht Hoheit, wurden wir äusserst freundlich und gnädig empfang
+                           und bei der Frau Markgräfin Mutter Hoheit sehr gnädig und höflich, dort wurde auch
+                           der Hr Durchl Fürst und ich der Königin v Schweden presentirt. Visiten haben wir
+                           auch schon bei den Ministers und HofChargen, meist im Wagen, bei H v. Geusau,
+                           Hoevelt, Adelsheim, und dem Franzs: Gesandten de Monttier /: der den Fürsten
+                           mit seiner Visite praevenirt hatte:/ waren wir zu Fuße und wurden angenommen,</p>
+                        
+                        <p>
+                           lezterer war ausgezeichnet höflich, erkundigte sich nach der Dauer seines Aufenthalts
+                           und bat sich die Erlaubniß aus den Fürsten noch mals besuchen zu dürfen.
+                           Heute Nacht um 10 Uhr sezt sich der Trauerzug, wobei mein gdgter Herr das leid
+                           Namens des Markgrafen Friederichs, ältesten Sohn des Verstorbenen, führen wird,
+                           zu Fuß in Bewegung, in GottsAu ¼ Stunde von hier steigt man in de die Wagen,
+                           so dann gehts im Schritt bis Pforzheim, wo der Zug Morgens um 6–7 Uhr ankommen
+                           wird. Nach der beisezung ist Dejeuner, dann fährt man etwas schneller nach Hause.
+                           Der durchl Fürst wird, einen Maitre, Kammerherrn und Assistenten bekommen, deren</p>
+                        
+                        <p>
+                           Namen ich noch nicht kenne. Aufenberg und ich sollen auch Etwas bei dem Conduit zu
+                           tragen be-
+                           kommen, wißen aber nicht was, denn ds Programm kömmt erst disen Abend um 8 Uhr
+                           aus der drukerei, sonst hätte ich Euer Durchlaucht eines beigeschloßen.
+                           Hr. Städel der Agent der H: Fürsten und Grafen v Loewenstein hat dem Fürsten gestern
+                           Abend aufgewartet, und ich habe auf Morgen einen Zusammentritt mit ihme verabredet
+                           bei dem ich nur bedauren muß dß H Praesident v. Kleiser nicht zu gegen ist.
+                           Da ich die Augenblike zum Schreiben nur erhaschen muß, und bereits seit Vorgestern
+                           an disem untertänigsten Bericht schreibe, auch die Post im Begriffe ist abzugehn;
+                           so muß ich für heute schliessen und mich begnügen Euer Durchlaucht, nebst</p>
+                        
+                        <p>
+                           meiner untertänigsten Respekts Bezeugung, zu versicheren daß Seine Durchlaucht
+                           mein gdgster Fürst sich in erwünschtem Wolsein befinden und durch Ihr bescheidnes
+                           und verständiges Betragen bei der gestrigen Cour den Beifall aller Welt
+                           erworben haben. Sie schreiben ebenfalls an Euer Durchlaucht; ich weis aber
+                           nicht ob Sie vor abgang der Post den Brief werden beendigen können.
+                           Freiberg, Aufenberg und Abbé Sollet empfehlen sich mit mir Euer Durchlaucht
+                           zu höchsten gnaden, so wie auch der Prinzessin Leopoldine Durchlaucht; ich aber</p>
+                        
+                        <p>
+                           die Ehre in tiefster Ehrfurcht zu ersterben
+                           Euer hochfürstlichen Durchlaucht!
+                           meiner gnädigsten Fürstin und Frau Frau!
+                           Carlsruhe im Gasthofe zum Zähringer Hofe am 23 Juny 1811.
+                           untertänigster getreuester
+                           Diener von Lasberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.0092097,8.4039514], label: "Karlsruhe", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

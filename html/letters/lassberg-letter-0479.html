@@ -1,0 +1,359 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Aloys Hirt an Joseph von Laßberg (12.05.1818).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1622</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1777</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.baarverein.de/jahrgang-1960-band-25/">Alfred Hall, Hirt und Laßberg. In: Schriften des Vereins für Geschichte und Naturgeschichte
+                              der Baar und der angrenzenden Landesteile in Donaueschingen 25 (1960), S. 39-59, S.
+                              52-55</a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1622/">https://dl.ub.uni-freiburg.de/diglit/autogr1622/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Berlin d 12ten May 1818.
+                           <br>Hochwohlgeborner Herr Baron!
+                           <br>Ich size so tief in Ihrer Schuld, daß, wenn ich nicht auf
+                           <br>ein Übermaaß freundschaftlicher Nachsicht rechnete, ich nicht
+                           <br>ohne Erröthen vor Ihnen erscheinen dürfte. Wie es zugieng,
+                           <br>daß Sie iezt erst auf mehrere Ihrer Briefe, worin sich die
+                           <br>Gesinnungen des freundschaftlichsten Wohlwollens so
+                           <br>rein aussprechen, die Antwort empfangen, würde
+                           <br>schwer seyn, Ihnen zu sagen. allerdings war der Andrang
+                           <br>der Beschäftigungen seit meiner Rückkunft stark; aber
+                           <br>wer möchte sich hiedurch gegen seine Freunde entschuldigen?
+                           <br>Anfänglich sollten Sie die Antwort nebst einigen meiner
+                           <br>litterarischen Arbeiten durch Herrn Kreuzer erhalten.
+                           <br>Da er mir aber bey seiner Abreise sagte, daß er noch
+                           <br>beträchtliche Umwege zu machen gedenke; so entschloß ich
+                           <br>mich, Ihnen meine Zusendungen direkte zukommen zu
+                           <br>laßen. Indeßen traf auch Ihr neuester Brief ein,
+                           <br>und dieser ward ein neuer Grund des Zögerns. Doch
+                           <br>ich komme zur Antwort.
+                           <br>In Rücksicht des Gemäldes in Zürch, wovon Sie mir die
+                           <br>Nachricht geben, war hier nichts zu machen. Man will nur
+                           <br>lang anerkannte, oder hier zur Schau gestellte Kunst-
+                           <br>werke ankaufen; und forthin ist ein solcher Andrang
+                           <br>von Anerbietungen dieser Art von nahen und ent-
+                           <br>fernten Gegenden, daß man Mühe hat, irgend sich
+                           <br>zu etwas zu entschließen, und so manche wichtige
+                           <br>Unterhandlungen stocken. Selbst über die Samlung
+                           <br>der Boiserée in Heidelberg ist es noch nicht zum Zuschlag
+                           <br>gekommen.
+                           <br>Unser Landsmann, Herr Kreuzer, hat sich hier dem
+                           <br>Hofe sowohl, als dem Publikum durch seine</p>
+                        
+                        <p>
+                           <br>Persönlichkeit und sein Spiel sehr empfohlen; und obwohl
+                           <br>er des abgebrannten Theaters wegen in einer ungünstigen
+                           <br>Zeit hier auftrat, so schien er doch mit seinem hiesigen
+                           <br>Aufenthalt sehr zufrieden. Wahrscheinlich haben Sie ihn seitdem
+                           <br>schon selbst gesehen; denn er wollte von Donaueschingen
+                           <br>noch den Heiligenberg besuchen.
+                           <br>Die Probe zu Ihrer Ausgabe hat hier den Kennern unserer
+                           <br>ältern Litteratur sehr gefallen, und alle kommen in dem
+                           <br>Wunsche überein, daß der Codex auf solche Weise erscheinen
+                           <br>möchte. Ich habe die Specimina an die Profeßoren Wilken,
+                           <br>Rühs u. Zeune gegeben. Sie werden sich dadurch ein
+                           <br>bleibendes Denkmal sezen. Mit Herrn Gubiz bin ich
+                           <br>nach langen u. vielfältigen Unterhandlungen endlich
+                           <br>soweit, Ihnen berichten zu können, daß er sich auf
+                           <br>die ihm angetragene Arbeit nicht einlaßen will. Anfäng-
+                           <br>lich schien er sehr bereit, die Sache zu unternehmen, nur
+                           <br>verlangte er Aufschub, um sich über den Preis und die
+                           <br>Zeit der Ablieferung zu bestimmen. Endlich da ich immer
+                           <br>mehr in ihn drang, sich zu bestimmen; so giebt er mir
+                           <br>iezt die Antwort: daß der vielen übernommenen
+                           <br>Aufträge wegen es ihm unmöglich sey, sich der
+                           <br>Arbeit zu unterziehen. – Wäre Ihnen nicht zu rathen, daß
+                           <br>Sie auch den Steindruck für die Zeichnungen wählten, etwa
+                           <br>bey Senefelder in München? –
+                           <br>Hiemit übersende ich Ihnen das 2te Heft des Bilderbuches,
+                           <br>und einiges andre von theils eben erschienenen Arbeiten.
+                           <br>Sie werden daraus mein litterarisches Treiben ersehen,
+                           <br>und mit der Nachsicht eines Freundes darüber urtheilen.
+                           <br>Noch habe ich seit meiner Rükkunft wenig Ernsthaftes</p>
+                        
+                        <p>
+                           <br>unternehmen können. Nebenarbeiten haben mir den
+                           <br>grösten Theil der Zeit geraubt. Ich hoffe in der Folge dieses
+                           <br>Som̅er mehr Muße zu gewinnen, um an eine größere
+                           <br>Arbeit, die mich seit vielen Jahren beschäftigt, die lezte Hand
+                           <br>zu legen.
+                           <br>Wie oft, mein lieber Baron, denke ich Ihrer, und wie sehr
+                           <br>wünsche ich mir, und meinen Studien die Zurückgezogenheit,
+                           <br>in der Sie auf Ihrem schön gelegenen Eppishausen leben.
+                           <br>Aber ich bin schon zum großen geräuschvollen, und
+                           <br>zeitraubenden Stadtleben geban̅t, und hier heißt es -
+                           <br>ausharren. An Freunden und Wohlwollenden fehlt es
+                           <br>nicht; aber man müßte sich vervielfachen können, um
+                           <br>dem anfordernden Umgange zu genügen, und doch in dem
+                           <br>Mancherley von Arbeiten nicht zurückzubleiben. Auf eine
+                           <br>Reise vor der Hand darf ich nicht denken, so sehr ich auch
+                           <br>wünsche, noch vor der großen Reise – wovon Niemand zu-
+                           <br>rückkom̅t – noch London u. Paris zu sehen, und bey
+                           <br>der Rückkehr noch einmal den Blick auf jene Gegenden
+                           <br>zu werfen, die Sie bewohnen, und wo die Träume
+                           <br>meiner Jugend hingehören.
+                           <br>Das Gemälde von Hans Baldung, das ich Ihrer Gefällig-
+                           <br>keit verdanke, ist in meinem Zim̅er gebührend in goldenen
+                           <br>Rahmen aufgestellt, und machet mir täglich Vergnügen.
+                           <br>Daneben hängt der Thurm von Freyburg, ein liebes
+                           <br>Andenken von dem treflichen Hug. Ein anderes
+                           <br>Andenken wandert täglich mit mir, Ihr Stock – den Sie
+                           <br>mir beym Abschiede noch aus dem Wagen reichten.
+                           <br>Es sind Momente im Leben, deren man sich gerne erinnert,
+                           <br>und dazu gehören die Tage der kleinen Reise, die Sie mir
+                           <br>schenkten. Wirklich ist der Mensch selten so glücklich, eine
+                           <br>so überaus intereßante und instructive Reise zu machen,
+                           <br>als mir zu thun im vorigen Jahre vergönnt war. Ich bin
+                           <br>mit schönen Erinnerungen aller Art überfüllt. Dazu</p>
+                        
+                        <p>
+                           <br>zähle ich aber hauptsächlich die Momente, die ich in Ihrer
+                           <br>und Hug's Gesellschaft zubrachte. Ihr Bild ist im innersten
+                           <br>lararium meiner Lieben aufgestellt.
+                           <br>Leben Sie wohl! – und sehen Sie die liebenswürdige
+                           <br>Fürstin, so gedenken Sie meiner, und theilen Ihr auch
+                           <br>einiges aus meinen Schriften mit. Ein Colorirtes Kupfer
+                           <br>vom Heiligenberg hängt in den Zimmern unseres Kron-
+                           <br>prinzen, und ich komme nie zu ihm, ohne davor zu ver-
+                           <br>weilen, und zu bedauern, versäumt zu haben, die Lage in
+                           <br>natura zu sehen.
+                           <br>Es umarmet Sie herzlich
+                           <br>Ihr treu ergebner
+                           <br>Freund A. Hirt.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Berlin d 12ten May 1818.
+                           Hochwohlgeborner Herr Baron!
+                           Ich size so tief in Ihrer Schuld, daß, wenn ich nicht auf
+                           ein Übermaaß freundschaftlicher Nachsicht rechnete, ich nicht
+                           ohne Erröthen vor Ihnen erscheinen dürfte. Wie es zugieng,
+                           daß Sie iezt erst auf mehrere Ihrer Briefe, worin sich die
+                           Gesinnungen des freundschaftlichsten Wohlwollens so
+                           rein aussprechen, die Antwort empfangen, würde
+                           schwer seyn, Ihnen zu sagen. allerdings war der Andrang
+                           der Beschäftigungen seit meiner Rückkunft stark; aber
+                           wer möchte sich hiedurch gegen seine Freunde entschuldigen?
+                           Anfänglich sollten Sie die Antwort nebst einigen meiner
+                           litterarischen Arbeiten durch Herrn Kreuzer erhalten.
+                           Da er mir aber bey seiner Abreise sagte, daß er noch
+                           beträchtliche Umwege zu machen gedenke; so entschloß ich
+                           mich, Ihnen meine Zusendungen direkte zukommen zu
+                           laßen. Indeßen traf auch Ihr neuester Brief ein,
+                           und dieser ward ein neuer Grund des Zögerns. Doch
+                           ich komme zur Antwort.
+                           In Rücksicht des Gemäldes in Zürch, wovon Sie mir die
+                           Nachricht geben, war hier nichts zu machen. Man will nur
+                           lang anerkannte, oder hier zur Schau gestellte Kunst-
+                           werke ankaufen; und forthin ist ein solcher Andrang
+                           von Anerbietungen dieser Art von nahen und ent-
+                           fernten Gegenden, daß man Mühe hat, irgend sich
+                           zu etwas zu entschließen, und so manche wichtige
+                           Unterhandlungen stocken. Selbst über die Samlung
+                           der Boiserée in Heidelberg ist es noch nicht zum Zuschlag
+                           gekommen.
+                           Unser Landsmann, Herr Kreuzer, hat sich hier dem
+                           Hofe sowohl, als dem Publikum durch seine</p>
+                        
+                        <p>
+                           Persönlichkeit und sein Spiel sehr empfohlen; und obwohl
+                           er des abgebrannten Theaters wegen in einer ungünstigen
+                           Zeit hier auftrat, so schien er doch mit seinem hiesigen
+                           Aufenthalt sehr zufrieden. Wahrscheinlich haben Sie ihn seitdem
+                           schon selbst gesehen; denn er wollte von Donaueschingen
+                           noch den Heiligenberg besuchen.
+                           Die Probe zu Ihrer Ausgabe hat hier den Kennern unserer
+                           ältern Litteratur sehr gefallen, und alle kommen in dem
+                           Wunsche überein, daß der Codex auf solche Weise erscheinen
+                           möchte. Ich habe die Specimina an die Profeßoren Wilken,
+                           Rühs u. Zeune gegeben. Sie werden sich dadurch ein
+                           bleibendes Denkmal sezen. Mit Herrn Gubiz bin ich
+                           nach langen u. vielfältigen Unterhandlungen endlich
+                           soweit, Ihnen berichten zu können, daß er sich auf
+                           die ihm angetragene Arbeit nicht einlaßen will. Anfäng-
+                           lich schien er sehr bereit, die Sache zu unternehmen, nur
+                           verlangte er Aufschub, um sich über den Preis und die
+                           Zeit der Ablieferung zu bestimmen. Endlich da ich immer
+                           mehr in ihn drang, sich zu bestimmen; so giebt er mir
+                           iezt die Antwort: daß der vielen übernommenen
+                           Aufträge wegen es ihm unmöglich sey, sich der
+                           Arbeit zu unterziehen. – Wäre Ihnen nicht zu rathen, daß
+                           Sie auch den Steindruck für die Zeichnungen wählten, etwa
+                           bey Senefelder in München? –
+                           Hiemit übersende ich Ihnen das 2te Heft des Bilderbuches,
+                           und einiges andre von theils eben erschienenen Arbeiten.
+                           Sie werden daraus mein litterarisches Treiben ersehen,
+                           und mit der Nachsicht eines Freundes darüber urtheilen.
+                           Noch habe ich seit meiner Rükkunft wenig Ernsthaftes</p>
+                        
+                        <p>
+                           unternehmen können. Nebenarbeiten haben mir den
+                           grösten Theil der Zeit geraubt. Ich hoffe in der Folge dieses
+                           Som̅er mehr Muße zu gewinnen, um an eine größere
+                           Arbeit, die mich seit vielen Jahren beschäftigt, die lezte Hand
+                           zu legen.
+                           Wie oft, mein lieber Baron, denke ich Ihrer, und wie sehr
+                           wünsche ich mir, und meinen Studien die Zurückgezogenheit,
+                           in der Sie auf Ihrem schön gelegenen Eppishausen leben.
+                           Aber ich bin schon zum großen geräuschvollen, und
+                           zeitraubenden Stadtleben geban̅t, und hier heißt es -
+                           ausharren. An Freunden und Wohlwollenden fehlt es
+                           nicht; aber man müßte sich vervielfachen können, um
+                           dem anfordernden Umgange zu genügen, und doch in dem
+                           Mancherley von Arbeiten nicht zurückzubleiben. Auf eine
+                           Reise vor der Hand darf ich nicht denken, so sehr ich auch
+                           wünsche, noch vor der großen Reise – wovon Niemand zu-
+                           rückkom̅t – noch London u. Paris zu sehen, und bey
+                           der Rückkehr noch einmal den Blick auf jene Gegenden
+                           zu werfen, die Sie bewohnen, und wo die Träume
+                           meiner Jugend hingehören.
+                           Das Gemälde von Hans Baldung, das ich Ihrer Gefällig-
+                           keit verdanke, ist in meinem Zim̅er gebührend in goldenen
+                           Rahmen aufgestellt, und machet mir täglich Vergnügen.
+                           Daneben hängt der Thurm von Freyburg, ein liebes
+                           Andenken von dem treflichen Hug. Ein anderes
+                           Andenken wandert täglich mit mir, Ihr Stock – den Sie
+                           mir beym Abschiede noch aus dem Wagen reichten.
+                           Es sind Momente im Leben, deren man sich gerne erinnert,
+                           und dazu gehören die Tage der kleinen Reise, die Sie mir
+                           schenkten. Wirklich ist der Mensch selten so glücklich, eine
+                           so überaus intereßante und instructive Reise zu machen,
+                           als mir zu thun im vorigen Jahre vergönnt war. Ich bin
+                           mit schönen Erinnerungen aller Art überfüllt. Dazu</p>
+                        
+                        <p>
+                           zähle ich aber hauptsächlich die Momente, die ich in Ihrer
+                           und Hug's Gesellschaft zubrachte. Ihr Bild ist im innersten
+                           lararium meiner Lieben aufgestellt.
+                           Leben Sie wohl! – und sehen Sie die liebenswürdige
+                           Fürstin, so gedenken Sie meiner, und theilen Ihr auch
+                           einiges aus meinen Schriften mit. Ein Colorirtes Kupfer
+                           vom Heiligenberg hängt in den Zimmern unseres Kron-
+                           prinzen, und ich komme nie zu ihm, ohne davor zu ver-
+                           weilen, und zu bedauern, versäumt zu haben, die Lage in
+                           natura zu sehen.
+                           Es umarmet Sie herzlich
+                           Ihr treu ergebner
+                           Freund A. Hirt.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [52.52,13.405], label: "Berlin", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

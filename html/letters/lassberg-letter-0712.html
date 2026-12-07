@@ -1,0 +1,271 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Jakob Horner (16.03.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong>133</p>
+                        <p><strong>Registernummer (Harris): </strong>383</p>
+                        <p><strong>Gedruck in: </strong><a href="-">H. Blümmer, Aus Briefen an J.J. Horner (1773-1831). In: Zürcher Taschenbuch NP 14
+                              (1891), S. 1-26, S. 20/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>133.
+                           <br>Euer Wolgeboren!
+                           <br>10
+                           <br>zeige ich hiemit den Rükempfang ds May'schen Homers an;
+                           <br>es freut mich recht sehr, daß dies Buch Ihnen u. einigen andern würdigen Männern Ihrer
+                           Vaterstadt
+                           <br>Vergnügen gemacht hat. Ihre Bemerkung über die Stellung der Trojaner u. Griechen zur
+                           <br>Rechten u. Linken, ist so gegründet u. die Sache daneben so auffallend, daß ihr Entgehen
+                           bei den
+                           <br>bisherigen Rezensionen ds Werks nicht wol zu begreiffen ist. Auch ich hätte eine Frage
+                           zu tun:
+                           <br>Was bedeuten die kleinen vierekigten Flekchen auf den Kleidern der Krieger? Ist es
+                           Purpur
+                           <br>zur Zierde aufgenähet? Eitel in ihrem Anzuge sind die Soldaten, u. wer sich nicht
+                           einen
+                           <br>um den ganzen Saum ds Gewandes herumlaufenden Purpurstreifen kauffen kan, der schmükt
+                           <br>sich wenigstens gerne mit einem kleinen Fleke!
+                           <br>Für die nähere Auskunft über die dreiekigte Kirche zu Greiffensee, danke ich Ihnen
+                           <br>auf ds verbindlichste. In der durch Ihre freundschaftl. Güte erhaltenen Handschrift
+                           vom Schach=
+                           <br>zabel spiel, finde ich von der Hand Gerold Edlibachs Nachfolgendes verzeichnet:
+                           <br>"vff den achzächenden tag meyen anno domini 1506 jar ward der erst stain zu
+                           <br>"griffense vff der matten an die kapel geleit vnnd darnach als man zalt 1507
+                           <br>"jar vff sannt Cunratz tag gewicht beschach alles vnder vogt gerolden
+                           <br>"Edlibach alsz er vogt ze griffense waß vnd gefalt kilchwiche vff den
+                           <br>"Suntag letarj zuo mitten vasten." "Von griffense vsz dem husz vntz
+                           <br>"vff die matten vnder den forschopff an der kapellen i C XXX [unlesbar]
+                           <br>"[unlesbar] vnd iij. [unlesbar]"</p>
+                        
+                        <p>
+                           <br>Daß vor der Belagerung der Burg Griffensee /: 1444 :/ schon eine Kapelle da war, er=
+                           <br>scheint daraus, dß die Belagerten den Altarstein auf das Sturmdach der belagernden
+                           <br>Eidgenoßen herabwarfen; ob nun die Kapelle bei diesem Anlaße gänzlich zerstört
+                           <br>worden; oder wenigstens das Inwendige derselben stehn geblieben, muß sich aus dem
+                           <br>Baustyle der Ornamente an den Säulen u. Pfeiler Knäuffen zeigen. Daß man
+                           <br>62 Jare hingehen ließ, ehe man den Manen meines Vetters Wildhans v. Landenberg
+                           <br>u. seiner tapfern Gesellen, die für Zürichs Sache bluteten, den Sühnaltar aufrichtete,
+                           <br>ist im Geiste u. in den Ereignißen der nachfolgenden Zeit zu suchen.
+                           <br>Auf alle Fälle ist mir die Sache äusserst interessant, u. Euer Wolgeboren! würden
+                           <br>mich zum Höchsten verbinden, wenn Sie durch freundschaftliche Vermittelung mir ge=
+                           <br>treue Abschriften von den Zeichnungen ds H. Baumeisters Stadler, gegen von
+                           <br>ihm selbst zu bestimmende Gebür verschaffen wollten; sollte aber Hr. Stadler An=
+                           <br>stand nehmen seine Zeichnungen mitzuteilen; so würde sich in Zürich wol ein
+                           <br>geschickter Zeichner finden, welcher gegen Belonung, an Ort u. Stelle, einen
+                           <br>Grundriß, einen Aufriß von der interessantesten Seite, u. Zeichnungen von
+                           <br>dem inneren Detail, nach einem Maßstabe aufnehmen u. in der Art der
+                           <br>gewönlichen Bau Riße au lavis abzeichnen würde. Obige chirographl. Nachricht ds
+                           <br>Beamten, unter welchem der lezte Bau gefürt worden, gäbe dann die Erklärung
+                           <br>zu den Baurißen, u. der abweichenden inneren u. äußeren Form der Kirche.</p>
+                        
+                        <p>
+                           <br>Könnte es Ihnen vergnügen machen, die wahre Ausgabe des Eusebios /: nicht die ver=
+                           <br>unglükte des Angelo May :/ opera J. B. Aucher Ancyrani Monachi armeni. Venetiis,
+                           <br>Typis Coenobii armenorum in Insula Sti Lazari. 1818. Tomus II. in 4to. in armenisch:
+                           <br>lateinisch. u. griechisch: Texte, zu sehen u. zu durchlesen; so werde ich Ihnen
+                           <br>solchen mit vergnügen übermachen. Sie werden finden, daß diese arbeit sich
+                           <br>von der A. May'schen Manier vorteilhaft unterscheidet. Lezterer hat bei
+                           <br>seiner Abreise nach Rom, die Herausgabe der Ulfila'schen Palimpseste dem
+                           <br>Grafen Castiglione überlaßen, u. dieser giebt kein Lebenszeichen von sich.!!!
+                           <br>Meine literarisch: Arbeiten sind während der Krankheit der vortreflichen
+                           <br>Fürstin Elisabeth v. Fürstenberg, welche nun schon in die 10te Woche dauert, gänzlich
+                           <br>ligen geblieben; ich denke aber nun wider bei ihrer almählig Genesung, zu
+                           <br>denselben zurükzukehren. Vom 2ten Teile d. Lieder sales sind kaum erst 10 bogen
+                           <br>gedrukt, u. meine Meinung war den 2n u. 3tn im Laufe dieses Jares zu
+                           <br>vollenden. Unsere Frankfurter historisch: Gesellschaft, zieht wirklich mit dem
+                           <br>bettelsak an den Höfen der Souvraine herum, wo ihr Nervenübel eben
+                           <br>nicht sehr bemitleidet zu werden scheint. Vale!
+                           <br>Ex Villa Epponis XVI Martii. MDcccxxj.
+                           <br>Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           133.
+                           Euer Wolgeboren!
+                           10
+                           zeige ich hiemit den Rükempfang ds May'schen Homers an;
+                           es freut mich recht sehr, daß dies Buch Ihnen u. einigen andern würdigen Männern Ihrer
+                           Vaterstadt
+                           Vergnügen gemacht hat. Ihre Bemerkung über die Stellung der Trojaner u. Griechen zur
+                           Rechten u. Linken, ist so gegründet u. die Sache daneben so auffallend, daß ihr Entgehen
+                           bei den
+                           bisherigen Rezensionen ds Werks nicht wol zu begreiffen ist. Auch ich hätte eine Frage
+                           zu tun:
+                           Was bedeuten die kleinen vierekigten Flekchen auf den Kleidern der Krieger? Ist es
+                           Purpur
+                           zur Zierde aufgenähet? Eitel in ihrem Anzuge sind die Soldaten, u. wer sich nicht
+                           einen
+                           um den ganzen Saum ds Gewandes herumlaufenden Purpurstreifen kauffen kan, der schmükt
+                           sich wenigstens gerne mit einem kleinen Fleke!
+                           Für die nähere Auskunft über die dreiekigte Kirche zu Greiffensee, danke ich Ihnen
+                           auf ds verbindlichste. In der durch Ihre freundschaftl. Güte erhaltenen Handschrift
+                           vom Schach=
+                           zabel spiel, finde ich von der Hand Gerold Edlibachs Nachfolgendes verzeichnet:
+                           "vff den achzächenden tag meyen anno domini 1506 jar ward der erst stain zu
+                           "griffense vff der matten an die kapel geleit vnnd darnach als man zalt 1507
+                           "jar vff sannt Cunratz tag gewicht beschach alles vnder vogt gerolden
+                           "Edlibach alsz er vogt ze griffense waß vnd gefalt kilchwiche vff den
+                           "Suntag letarj zuo mitten vasten." "Von griffense vsz dem husz vntz
+                           "vff die matten vnder den forschopff an der kapellen i C XXX [unlesbar]
+                           "[unlesbar] vnd iij. [unlesbar]"</p>
+                        
+                        <p>
+                           Daß vor der Belagerung der Burg Griffensee /: 1444 :/ schon eine Kapelle da war, er=
+                           scheint daraus, dß die Belagerten den Altarstein auf das Sturmdach der belagernden
+                           Eidgenoßen herabwarfen; ob nun die Kapelle bei diesem Anlaße gänzlich zerstört
+                           worden; oder wenigstens das Inwendige derselben stehn geblieben, muß sich aus dem
+                           Baustyle der Ornamente an den Säulen u. Pfeiler Knäuffen zeigen. Daß man
+                           62 Jare hingehen ließ, ehe man den Manen meines Vetters Wildhans v. Landenberg
+                           u. seiner tapfern Gesellen, die für Zürichs Sache bluteten, den Sühnaltar aufrichtete,
+                           ist im Geiste u. in den Ereignißen der nachfolgenden Zeit zu suchen.
+                           Auf alle Fälle ist mir die Sache äusserst interessant, u. Euer Wolgeboren! würden
+                           mich zum Höchsten verbinden, wenn Sie durch freundschaftliche Vermittelung mir ge=
+                           treue Abschriften von den Zeichnungen ds H. Baumeisters Stadler, gegen von
+                           ihm selbst zu bestimmende Gebür verschaffen wollten; sollte aber Hr. Stadler An=
+                           stand nehmen seine Zeichnungen mitzuteilen; so würde sich in Zürich wol ein
+                           geschickter Zeichner finden, welcher gegen Belonung, an Ort u. Stelle, einen
+                           Grundriß, einen Aufriß von der interessantesten Seite, u. Zeichnungen von
+                           dem inneren Detail, nach einem Maßstabe aufnehmen u. in der Art der
+                           gewönlichen Bau Riße au lavis abzeichnen würde. Obige chirographl. Nachricht ds
+                           Beamten, unter welchem der lezte Bau gefürt worden, gäbe dann die Erklärung
+                           zu den Baurißen, u. der abweichenden inneren u. äußeren Form der Kirche.</p>
+                        
+                        <p>
+                           Könnte es Ihnen vergnügen machen, die wahre Ausgabe des Eusebios /: nicht die ver=
+                           unglükte des Angelo May :/ opera J. B. Aucher Ancyrani Monachi armeni. Venetiis,
+                           Typis Coenobii armenorum in Insula Sti Lazari. 1818. Tomus II. in 4to. in armenisch:
+                           lateinisch. u. griechisch: Texte, zu sehen u. zu durchlesen; so werde ich Ihnen
+                           solchen mit vergnügen übermachen. Sie werden finden, daß diese arbeit sich
+                           von der A. May'schen Manier vorteilhaft unterscheidet. Lezterer hat bei
+                           seiner Abreise nach Rom, die Herausgabe der Ulfila'schen Palimpseste dem
+                           Grafen Castiglione überlaßen, u. dieser giebt kein Lebenszeichen von sich.!!!
+                           Meine literarisch: Arbeiten sind während der Krankheit der vortreflichen
+                           Fürstin Elisabeth v. Fürstenberg, welche nun schon in die 10te Woche dauert, gänzlich
+                           ligen geblieben; ich denke aber nun wider bei ihrer almählig Genesung, zu
+                           denselben zurükzukehren. Vom 2ten Teile d. Lieder sales sind kaum erst 10 bogen
+                           gedrukt, u. meine Meinung war den 2n u. 3tn im Laufe dieses Jares zu
+                           vollenden. Unsere Frankfurter historisch: Gesellschaft, zieht wirklich mit dem
+                           bettelsak an den Höfen der Souvraine herum, wo ihr Nervenübel eben
+                           nicht sehr bemitleidet zu werden scheint. Vale!
+                           Ex Villa Epponis XVI Martii. MDcccxxj.
+                           Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

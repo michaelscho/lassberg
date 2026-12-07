@@ -1,0 +1,282 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Franz Viktor Pfeiffer an Joseph von Laßberg (19.04.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11509 (HS00848999)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2795</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stuttgart am 19. april 1843.
+                           <br>Hochwolgeborner herr baron,
+                           <br>verehrtester herr und freund!
+                           <br>Obwol ich eigentlich post festum komme, so hoffe ich doch, Sie werden
+                           <br>meine wenn auch etwas verspæteten, darum aber nicht weniger herzlichen
+                           <br>glückwünsche zu Ihrem vier und siebzigsten geburtstage freundlich an-
+                           <br>und aufnehmen. Möge Ihnen der herr noch recht viele frohe und heitere
+                           <br>tage schenken und Sie den lieben Ihrigen und Ihren zahlreichen treuen
+                           <br>freunden noch lange erhalten!
+                           <br>Ihr brief vom 19. hornung hat mir große freude gemacht: die gesunde fro-
+                           <br>he laune und der heitre zufriedene sinn, der aus jeder zeile spricht und mich
+                           <br>in jedem Ihrer briefe erfreut und erquickt, ist ein beredter zeuge Ihres schœnen
+                           <br>und seltenen greisenalters, Ihrer ungeschwächten geisteskraft. So oft ich einen brief
+                           <br>von Ihnen lese, erwacht jedesmal neu die sehnsucht in mir nach der gastli-
+                           <br>chen burg am Bodensee und deren freundlichen bewohnern, unter denen ich
+                           <br>so schœne, mir unvergeßliche tage verlebt habe. Inzwischen muß ich mit dem
+                           <br>schreiben trœsten und glücklicher weise sind Ihre briefe der art, daß sie für
+                           <br>nicht erreichbares hinlänglich entschädigen.</p>
+                        
+                        <p>
+                           <br>In bezug auf Ihr schreiben vom 19. hornung erlauben Sie mir einige weitere
+                           <br>erörterungen wegen des habsburgischen urbarbuches. Die winke, die Sie mir
+                           <br>betreffs einer herausgabe desselben mitzutheilen die güte hatten, sind sehr
+                           <br>schätzbar bar, und sollen, wenn diese würklich zu stande kömmt, genau
+                           <br>beachtet werden, ja es ist schon ein schritt dafür geschehen. Archivar Kopp
+                           <br>in Luzern hat sich nämlich erboten, die in der Schweiz befindlichen bruch-
+                           <br>stücke, rodeln u. s. w. herbeizuschaffen. Derselbe, so wie auch prof. Stælin sind
+                           <br>aber der ansicht, daß Ihre hs., als die beste, vollständigste, nothwendig die grund-
+                           <br>lage bilden müßte, der dann die ergänzenden bruchstücke beigefügt würden.
+                           <br>Es ensteht aber nun die entscheidende frage, ob Sie, verehrtester herr baron,
+                           <br>wol die güte hätten, Ihre hs. behufs einer abschrift auf kurze zeit hierher
+                           <br>zu schicken. In Ihrem letzten haben Sie sich darüber nicht ausgesprochen und
+                           <br>ich ersuche Sie daher, mir gefälligst darauf eine antwort zukom̄en zu laßen.
+                           <br>Noch muß ich mit einer zweiten frage und bitte Ihre geduld in anspruch
+                           <br>nehmen. Ich bereite nämlich nebst andern mystikern des 14. jahrhunderts
+                           <br>eine ausgabe von Niklaus von Straßburg predigten vor; von einer
+                           <br>Heidelberger- und Stuttgarter hs. besitze ich bereits abschriften. Von diesen
+                           <br>predigten nun besitzt herr Jodocus Stülz in St. Florian, wenn ich nicht
+                           <br>irre ein freund von Ihnen, eine gute alte handschrift. Da ich bei mei-
+                           <br>nen ausgaben gerne alles material möglichst beisam̄en zu haben bestrebt bin,</p>
+                        
+                        <p>
+                           <br>so wære mir daher die einsicht dieser hs. sehr erwünscht und ich erlaube mir
+                           <br>die ergebenste anfrage, ob Sie, verehrtester herr baron, mir dieselbe auf kur-
+                           <br>ze zeit zu vergleichung herbeizuschaffen vermöchten. Ich weiß wol daß
+                           <br>es ein keckes ansinnen ist, mit dem ich Sie da anzugehen wage. Ich
+                           <br>weiß mir aber nicht anders zu helfen, und nur die mir und andern schon
+                           <br>so oft bewiesene bereitwilligkeit, wo es die förderung der wissenschaft gilt,
+                           <br>Ihre helfende hand zu reichen, gibt mir dazu muth und zuversicht.
+                           <br>Eben deshalb hoffe ich auch, Sie werden mir wegen meiner zumuthungen
+                           <br>nicht zürnen.
+                           <br>Mein mit schmerzen gebornes kindlein (Barlaam) wird in 2-4 wochen be-
+                           <br>stimmt aus der taufe gehoben werden, und ich dann nicht sæumen, es Ihnen,
+                           <br>seinem verehrten pathen, sofort zu übersenden.
+                           <br>Herr oberst v. Hövel, prof. Schott und Stælin grüßen schœnstens,
+                           <br>vor allen aber grüßt Sie und die lieben Ihrigen aufs herzlichste
+                           <br>Euer hochwolgeboren
+                           <br>verehrungsvollst ergebener
+                           <br>Franz Pfeiffer.
+                           <br>verte!</p>
+                        
+                        <p>
+                           <br>NS. Erlauben Sie, daß ich mich nachträglich von einer beschuldigung zu
+                           <br>reinigen suche, die Sie mir in Ihrem letzten machen. Sie sagen nämlich,
+                           <br>ich hætte Ihnen über Ihr büchlein vom Fritz v. Zolve kein wort gesagt, eine
+                           <br>nachlæßigkeit, die ich mir selbst nicht verzeihen würde, hætte ich mir sie
+                           <br>wirklich zu schulden kommen laßen. Dem ist aber nicht so: vielmehr habe
+                           <br>ich Ihnen sogleich nach dem empfang desselben (8. august 1842.) dafür meinen
+                           <br>herzlichsten dank und meine freude über das schoene geschenk ausgesprochen.
+                           <br>Entweder haben Sie meinen brief nicht erhalten, oder deßen, da es freilich
+                           <br>lange her ist, vergeßen. Ich bin aber sehr begierig zu erfahren, welches
+                           <br>von beiden der fall ist, um so mehr da mir diese sache keineswegs gleich-
+                           <br>giltig ist und ich in diesem punkte mich immer bestrebe zu thun, was
+                           <br>recht u. pflicht ist.
+                           <br>11509</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stuttgart am 19. april 1843.
+                           Hochwolgeborner herr baron,
+                           verehrtester herr und freund!
+                           Obwol ich eigentlich post festum komme, so hoffe ich doch, Sie werden
+                           meine wenn auch etwas verspæteten, darum aber nicht weniger herzlichen
+                           glückwünsche zu Ihrem vier und siebzigsten geburtstage freundlich an-
+                           und aufnehmen. Möge Ihnen der herr noch recht viele frohe und heitere
+                           tage schenken und Sie den lieben Ihrigen und Ihren zahlreichen treuen
+                           freunden noch lange erhalten!
+                           Ihr brief vom 19. hornung hat mir große freude gemacht: die gesunde fro-
+                           he laune und der heitre zufriedene sinn, der aus jeder zeile spricht und mich
+                           in jedem Ihrer briefe erfreut und erquickt, ist ein beredter zeuge Ihres schœnen
+                           und seltenen greisenalters, Ihrer ungeschwächten geisteskraft. So oft ich einen brief
+                           von Ihnen lese, erwacht jedesmal neu die sehnsucht in mir nach der gastli-
+                           chen burg am Bodensee und deren freundlichen bewohnern, unter denen ich
+                           so schœne, mir unvergeßliche tage verlebt habe. Inzwischen muß ich mit dem
+                           schreiben trœsten und glücklicher weise sind Ihre briefe der art, daß sie für
+                           nicht erreichbares hinlänglich entschädigen.</p>
+                        
+                        <p>
+                           In bezug auf Ihr schreiben vom 19. hornung erlauben Sie mir einige weitere
+                           erörterungen wegen des habsburgischen urbarbuches. Die winke, die Sie mir
+                           betreffs einer herausgabe desselben mitzutheilen die güte hatten, sind sehr
+                           schätzbar bar, und sollen, wenn diese würklich zu stande kömmt, genau
+                           beachtet werden, ja es ist schon ein schritt dafür geschehen. Archivar Kopp
+                           in Luzern hat sich nämlich erboten, die in der Schweiz befindlichen bruch-
+                           stücke, rodeln u. s. w. herbeizuschaffen. Derselbe, so wie auch prof. Stælin sind
+                           aber der ansicht, daß Ihre hs., als die beste, vollständigste, nothwendig die grund-
+                           lage bilden müßte, der dann die ergänzenden bruchstücke beigefügt würden.
+                           Es ensteht aber nun die entscheidende frage, ob Sie, verehrtester herr baron,
+                           wol die güte hätten, Ihre hs. behufs einer abschrift auf kurze zeit hierher
+                           zu schicken. In Ihrem letzten haben Sie sich darüber nicht ausgesprochen und
+                           ich ersuche Sie daher, mir gefälligst darauf eine antwort zukom̄en zu laßen.
+                           Noch muß ich mit einer zweiten frage und bitte Ihre geduld in anspruch
+                           nehmen. Ich bereite nämlich nebst andern mystikern des 14. jahrhunderts
+                           eine ausgabe von Niklaus von Straßburg predigten vor; von einer
+                           Heidelberger- und Stuttgarter hs. besitze ich bereits abschriften. Von diesen
+                           predigten nun besitzt herr Jodocus Stülz in St. Florian, wenn ich nicht
+                           irre ein freund von Ihnen, eine gute alte handschrift. Da ich bei mei-
+                           nen ausgaben gerne alles material möglichst beisam̄en zu haben bestrebt bin,</p>
+                        
+                        <p>
+                           so wære mir daher die einsicht dieser hs. sehr erwünscht und ich erlaube mir
+                           die ergebenste anfrage, ob Sie, verehrtester herr baron, mir dieselbe auf kur-
+                           ze zeit zu vergleichung herbeizuschaffen vermöchten. Ich weiß wol daß
+                           es ein keckes ansinnen ist, mit dem ich Sie da anzugehen wage. Ich
+                           weiß mir aber nicht anders zu helfen, und nur die mir und andern schon
+                           so oft bewiesene bereitwilligkeit, wo es die förderung der wissenschaft gilt,
+                           Ihre helfende hand zu reichen, gibt mir dazu muth und zuversicht.
+                           Eben deshalb hoffe ich auch, Sie werden mir wegen meiner zumuthungen
+                           nicht zürnen.
+                           Mein mit schmerzen gebornes kindlein (Barlaam) wird in 2-4 wochen be-
+                           stimmt aus der taufe gehoben werden, und ich dann nicht sæumen, es Ihnen,
+                           seinem verehrten pathen, sofort zu übersenden.
+                           Herr oberst v. Hövel, prof. Schott und Stælin grüßen schœnstens,
+                           vor allen aber grüßt Sie und die lieben Ihrigen aufs herzlichste
+                           Euer hochwolgeboren
+                           verehrungsvollst ergebener
+                           Franz Pfeiffer.
+                           verte!</p>
+                        
+                        <p>
+                           NS. Erlauben Sie, daß ich mich nachträglich von einer beschuldigung zu
+                           reinigen suche, die Sie mir in Ihrem letzten machen. Sie sagen nämlich,
+                           ich hætte Ihnen über Ihr büchlein vom Fritz v. Zolve kein wort gesagt, eine
+                           nachlæßigkeit, die ich mir selbst nicht verzeihen würde, hætte ich mir sie
+                           wirklich zu schulden kommen laßen. Dem ist aber nicht so: vielmehr habe
+                           ich Ihnen sogleich nach dem empfang desselben (8. august 1842.) dafür meinen
+                           herzlichsten dank und meine freude über das schoene geschenk ausgesprochen.
+                           Entweder haben Sie meinen brief nicht erhalten, oder deßen, da es freilich
+                           lange her ist, vergeßen. Ich bin aber sehr begierig zu erfahren, welches
+                           von beiden der fall ist, um so mehr da mir diese sache keineswegs gleich-
+                           giltig ist und ich in diesem punkte mich immer bestrebe zu thun, was
+                           recht u. pflicht ist.
+                           11509</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

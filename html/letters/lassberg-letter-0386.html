@@ -1,0 +1,531 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (08.12.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>256</p>
+                        <p><strong>Gedruck in: </strong><a href="-">Karl Siegfried Bader, Abentheuerlicher Bericht über eine Schweizerreise im Dezember
+                              1817. In: Heimat-Klänge. Kulturelle Beilage zu den Zuger Nachrichten Nr. 12 und 13
+                              vom 7./12.9.1956, S. 7.9.1956</a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0386">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0386</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Egery am See von Morgarten d. 8. Christmonds.
+                           <br>1817.
+                           <br>Zweites Abentheuer!
+                           <br>Hat meine Reise mit fehlgeschlagenen Hofnungen ange-
+                           <br>fangen; so scheint Madame Fortuna mich zu einem form-
+                           <br>lichen Malencontreux bestimt zu haben, durch die
+                           <br>Hartnäkigkeit mit welcher sie sich allen meinen Unter-
+                           <br>nehmungen entgegenstellt! Wer hätte an Sankt
+                           <br>Oth mars abend 1315, als Leopold der Sohn Kaiser
+                           <br>Albrechts ds I. am Morgartner See von den Schweizern
+                           <br>geschlagen wurde, daran gedacht, dß ein halb Jar=
+                           <br>tausend Später ein Nachkome jenes Hanns v. halberg,
+                           <br>der seinem Enkel Rudolph ds Tyrol erwerben half,
+                           <br>über ds berühmte Schlachtfeld laufen würde, um in den
+                           <br>benachbarten Bauren Höfen Kühe zu kaufen?! –
+                           <br>So geschehen die erstaunlichsten Dinge in der Welt!
+                           <br>Man höre: Gestern Nachmittag um halb 3 Uhr,</p>
+                        
+                        <p>
+                           <br>ergrif ich in Zürich meinen Wanderstab, und befal dem
+                           <br>Kutscher einzuspannen und mir zu folgen: allein,
+                           <br>vom Schiksale einmal bestimmt in allem schlechtbedient
+                           <br>zu werden, erreichte ich Wollishofen, ohne von meinem Wag
+                           <br>eingeholt zu werden /: Nim die Karten der Schweiz von
+                           <br>Keller zur Hand, welche du vom Eingang in d. Bibliothäke rechts
+                           <br>an gerechnet in dem dritten Bücherschranke in einem
+                           <br>Futteral finden wirst :/ Die schöne Außicht auf die jen-
+                           <br>seitigen Ufer ds Zürichsee's beim heitersten Wetter,
+                           <br>machten mich auf dieses Ausbleiben vergessen, u. ich sezte
+                           <br>wolgemutet meine Wanderung bis an die Sihlbrüke
+                           <br>bei Adlischwil fort, als noch immer kein Wagen kam!
+                           <br>Stillstehn u. Warten waren mir von jeher unausstehliche
+                           <br>Dinge; ich fieng also mutig an den Albis zu besteigen,
+                           <br>von Zeit zu Zeit zurüksehend, ob mein Wagen nicht
+                           <br>nachkomme: der kam nun nicht: aber in der Richtung
+                           <br>nach Eppishs zu ging mir der schöne Abendstern im</p>
+                        
+                        <p>
+                           <br>vollen Glanze seines Lichtes erſchien. Ich ſang: die Sonne ſinkt,
+                           <br>u. Du biſt mir nah! u. ſtieg, auf Gott vertrauend, daß er Dich
+                           <br>geſund erhalten werde, immer luſtig weiter. In der Winter-
+                           <br>Region ds Berges geſellten ſich 2 Zimmerleute v. Knonau zu mir,
+                           <br>die mich verſicherten; daß man ſeit vielen Jahren um dieſe
+                           <br>Zeit mit Kutſchen nicht habe über den Albis fahren koennen!
+                           <br>Auf dem Gipfel ds Berges ſah ich endlich meinen Wagen
+                           <br>kommen, u. rief ihm zu dß ich am jenſeitig Fuße auf ihn
+                           <br>warten wolle, hatte ich im Spazierſchritte 3 Stunden v. Zürich
+                           <br>bis auf den Gipfel ds Berges gebraucht; ſo gieng es nun un-
+                           <br>geachtet der eingebrochenen Nacht, hinab deſto raſcher.
+                           <br>Immer hoffte ich dß der Wagen mich einholen werde, u. als ich
+                           <br>mich am Fuße ds Berges an der Stelle befand, wo der Weg
+                           <br>ſich nach Zug u. Knonau ſcheidet, war ich gezwungen ſtille zu
+                           <br>ſtehen; weil ich ſicher wußte dß der ds Landes völlig unkundige
+                           <br>Fuhrmann, den leztern wählen u. weit irrefahren würde.</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>Ich wartete also – aus der Westlichen gegend strich ein kalter
+                           <br>Nachtwind über ds Gebirge her u. ich hatte mich wirklich in
+                           <br>Schweiß gegangen; ohne Mantel fieng die Sache mir an lästig
+                           <br>zu werden. Ich mochte etwa eine Viertelstunde gewartet haben
+                           <br>als ich mit der Peitsche knallen u. einen Wagen heran kommen
+                           <br>hörte. Nun war alles gut, das Fuhrwerk näherte sich u. siehe da,
+                           <br>es war ein Weinwagen! ich war nicht durstig u. lieber wäre mir
+                           <br>ein Wagen voll Pelze gewesen. Eine halbe Stunde hatte ich, nicht
+                           <br>wie Herakles, am Scheide wege gestanden, als ich mich entschloß
+                           <br>kurzweg wieder links um zu machen u. den berg zurükhinauf,
+                           <br>dem Wagen dem etwas begegnet sein mußte, entgegen zu
+                           <br>gehen. Ich traf ihn auch wirklich ungefähr an der hälfte des
+                           <br>berges an: mein fürsichtiger Wagen lenker hatte im Wirts-
+                           <br>hause auf dem Albis gefüttert: nichts desto weniger hatten
+                           <br>seine 2 Katzen kaum Kraft den leichtesten aller Wägen,
+                           <br>im Schritte mit sich zu schleppen. Um dich geliebte Basenin,</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>nicht mit dem langweiligsten Detail z. ermüden, sage ich
+                           <br>nur noch, daß meine Geduld auf eine der Härtesten Proben
+                           <br>gesezt wurde; denn wir verirrten uns 3 mal u. fuhren ds
+                           <br>lezte mal nur Anderthalb Stunden um, wobei ich meistens dn
+                           <br>Weg zufuß machte. Eine halbe Viertelstunde von der Sihlbrüke
+                           <br>wohin wir uns verirrten, brach endlich die vordere Achse am
+                           <br>Wagen u. alles weiterfaren war durchaus unmöglich. Da
+                           <br>stund nun ich armer Odysseus mit meinen beidn blöd-
+                           <br>sinnigen gefärten Nachts um halb Neun Uhr, nach dem ich durch
+                           <br>6 Stundn hatte meine eben nicht sehr dehnbare geduld,
+                           <br>auf die peinlichste Folter spannen laßen, in kalter
+                           <br>dunkler Nacht, auf ofner Straße, vergebens Venus, Syrius,
+                           <br>Orion, die Pleyaden u. alle Himmels lichter samt den 9
+                           <br>Musen anrufend, u. fühlte im Innern den Grimm
+                           <br>ds Achilleus: allein vergebens bestürmte ich die Unsterblichn
+                           <br>mit meinen klagen, u. wo Land zu finden wäre, zeigte kein</p>
+                        
+                        <p>
+                           <br>Magert mir an! Voila le cas, durfte ich da dire: s' ist zum Ver=
+                           <br>zweifeln: aber in meinem Innern rief eine Stimme:
+                           <br>Handeln macht den Mann! also umgekehrt, nach der Sihlbrüke
+                           <br>gelaufen eine Laterne u. Leute geholt u. nun angefangen,
+                           <br>den Wagen in die Höhe z. bringen: allein, an weiterfahren
+                           <br>war nimmermehr zu denken. Ich befal nun den Wagen, was
+                           <br>er sich auch dagegen speren möchte, nach der Sihlbrüke zu schlepp
+                           <br>u. dort ihn so gut es angehen wollte auf einer Schleife zu be=
+                           <br>vestigen: ich aber nahm meine Schriftentasche unter den Arm
+                           <br>u. wanderte mit einem boten frisch nach Zug zu. Es war halb 11
+                           <br>Uhr als wir am verschloßnen Tore ankamen, u. ich hatte netto 8.
+                           <br>Stunden mit promeniren zugebracht, als ich wider ganz wolge-
+                           <br>mutet vor dem bekannten Gasthof zum Hirschen stand.
+                           <br>Hier glaubte ich nun, werde ds feindselige Geschik seine Tüke
+                           <br>endlich erschöft haben, mit welchen es mich bisher aufs
+                           <br>bitterste verfolgte: allein, weit gefehlt! Morpheus, der
+                           <br>unüberwindliche, deßen Kraft ich selbst schon so oft erprobt hatte,</p>
+                        
+                        <p>
+                           <br>war mit der feindseligen Norne in einen Bund getreten, u. hatte
+                           <br>den H. Hirschenwirt Suter u. seine ganze Familie, so vest in
+                           <br>seine Arme geschloßen, daß kein Schall der so oft u. mächtig
+                           <br>erschütterten Hausgloke, u. kein Schlag meines Stokes an
+                           <br>die vesteste aller Haustüren, bis zu ihren Ohren dringen
+                           <br>konnte. Eine Viertelstunde hatte ich mit meinem aliirten
+                           <br>dem Bauren v. Sihlbruk, die sturmveste Burg zum
+                           <br>goldenen Hirschen belagert; als mir endlich einfiel dß im
+                           <br>Ochsen auch gut Quartir zu finden seie! Sogleich ward der
+                           <br>Marsch al bove indorato angetreten, u. auch da die Klingel
+                           <br>in Bewegung gesezt: aber, um es kurz zu sagen, mit
+                           <br>gleich unglüklichem Erfolge. Es tat hier not mir ds Horazische:
+                           <br>Rebus in adversis, animosus atque fortis appare! mehr als
+                           <br>einmal zuzurufen; dann Müdigkeit, Hunger u. Schlaf-
+                           <br>lust hatten mich schon so in Beschlag genommen, dß ich mich nach
+                           <br>irgend einer steinernen Bank umsah, auf der ich den Morgen</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>in meinen Mantel gehüllt, erwarten wollte; denn auf die Ankunft
+                           <br>meines Wagens war vor dem folgenden Tag nicht zu zählen.
+                           <br>Nein sagte ich, ich will mich durchaus nicht ergeben, ich will noch einmal
+                           <br>zu dem bezauberten Hirsch zurükkehren u. solange lärmen,
+                           <br>biß die Leute wach werden; zugleich fiel mir ein dß die Hirsche
+                           <br>samt und sonders unter der keuschen Diana stehen, u. dß
+                           <br>ich als ihr alter Priester zunächst Anspruch auf ihre Unter-
+                           <br>stüzung habe; ich richtete also ein kurzes aber flehent-
+                           <br>liches Stoßgebettlein an Ihro Gottheit u. trat noch einmal
+                           <br>vor das fatale Hauß als eben der Sänger der Nacht in die
+                           <br>Straße trat und uns die 11.te Stunde verkündigte. Nach
+                           <br>langem, aber sehr langem Läuten, Klopfen u. Rufen kam
+                           <br>endlich der rigth honourable Mr. Suter herab gewatschelt u.
+                           <br>ich wiß nicht, ob ich bei Eröffnung des Himmels dereinst viel-
+                           <br>mehr Vergnügen empfinden werde, als beim Aufgehen
+                           <br>dieser eichenen Pforte. Eine warme Stube, ein Glaß Wein,
+                           <br>ein Stük Käse u. brot, brachten mich bald wieder in ein ordent-
+                           <br>liches Gleichgewicht, u. da sich auch noch ein geheiztes Zimmer</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>u. ein gewärmtes bette dazu geholfen; so lag ich um Mitternacht
+                           <br>schon wieder wolgetröstet, in den armen des Gottes, deßen tyranens
+                           <br>Herrschaft über die Wirtsleute ich noch vor einer Stunde
+                           <br>auf ds kräftigste verflucht hatte. Es war Morgens um 8 Uhr
+                           <br>heute als H. Blatmann mit einem großen Oelgemälde an der
+                           <br>Hand in meine Stube trat, um 9 Uhr brachten Sie auch meinen
+                           <br>Wagen hergeschleppt – damit bekam ich kleider, zog mich an,
+                           <br>bezalte den Kutscher, schikte ihn zu allen Teufeln. Pardonnez
+                           <br>moi cette Expression en faveur de ce que ce drole m'a fait souffrir.
+                           <br>Nach einer kurzen Conferenz wurde beschloßen fürs Erste hieher zu
+                           <br>gehen, die Gemälde auf Holz u. Glaß zu besehen, wie nicht
+                           <br>weniger die Kühe in den benachbarten Bauernhöfen.
+                           <br>Das ist nun geschehen, die Gemälde sind nicht besonders – Die
+                           <br>Kühe sind so so – 14–17 Louisd'ors ds Stük: aber in Ein-
+                           <br>siedeln 3 Stunden von hier, sollen viel größere und
+                           <br>schönere sein – da wollen wir nun morgen mit dem frühesten</p>
+                        
+                        <p>
+                           <br>hinziehen, über ds Schlachtfeld von Morgarten u. über dn
+                           <br>Sattel von dem man den hiesigen u. den See von
+                           <br>Lowerz sehen kann. Es liegt ein klein wenig Schnee auf
+                           <br>dem Land, der Boden ist aber hart gefroren u. folglich
+                           <br>gut zu marschiren. Ich habe gute Schuhe, aber weder
+                           <br>eine Tabaks Pfeife, noch ein Buch zu Lesen bei mir;
+                           <br>denn ich wollte mich so leicht als möglich machen.
+                           <br>Übrigens befinde ich mich gesund und woll gemuthet,
+                           <br>übermorgen abends will ich wieder in Zug sein,
+                           <br>wo ich meinen Wagen hergestellt zu finden
+                           <br>hoffe, am Mittwoch hoffe ich nach Lenzburg zu
+                           <br>kommen, den Donnerstag dort u. in Schinznach
+                           <br>zu bleiben, Freitag nach Zürich zurük u.
+                           <br>dann nach Hause. Mais Dieu dispose et le
+                           <br>Diable, comme Vous avez vu y fait aussi quelque chose.</p>
+                        
+                        <p>
+                           <br>Es ist Zeit ins Bette zu gehen, welches hier in einer
+                           <br>kalten Kammer eben nicht sehr angenehm sein
+                           <br>wird. Je nun! à la geurre comme a la geurre!
+                           <br>Wenn die Kühe nur schon beisammen u. auf dem
+                           <br>Wege nach Eppishsn wären! Wie ich höre; so
+                           <br>wird mein Brief von gestern aus Zurich nicht
+                           <br>viel früher als dieser zu seiner Behörde gelang.
+                           <br>Von Zug aus werde ich Dir weitern Bericht über meine
+                           <br>Exploits in Einsiedeln abstatten.
+                           <br>Adieu Theuerste! wärst Du auch noch so ferne!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Egery am See von Morgarten d. 8. Christmonds.
+                           1817.
+                           Zweites Abentheuer!
+                           Hat meine Reise mit fehlgeschlagenen Hofnungen ange-
+                           fangen; so scheint Madame Fortuna mich zu einem form-
+                           lichen Malencontreux bestimt zu haben, durch die
+                           Hartnäkigkeit mit welcher sie sich allen meinen Unter-
+                           nehmungen entgegenstellt! Wer hätte an Sankt
+                           Oth mars abend 1315, als Leopold der Sohn Kaiser
+                           Albrechts ds I. am Morgartner See von den Schweizern
+                           geschlagen wurde, daran gedacht, dß ein halb Jar=
+                           tausend Später ein Nachkome jenes Hanns v. halberg,
+                           der seinem Enkel Rudolph ds Tyrol erwerben half,
+                           über ds berühmte Schlachtfeld laufen würde, um in den
+                           benachbarten Bauren Höfen Kühe zu kaufen?! –
+                           So geschehen die erstaunlichsten Dinge in der Welt!
+                           Man höre: Gestern Nachmittag um halb 3 Uhr,</p>
+                        
+                        <p>
+                           ergrif ich in Zürich meinen Wanderstab, und befal dem
+                           Kutscher einzuspannen und mir zu folgen: allein,
+                           vom Schiksale einmal bestimmt in allem schlechtbedient
+                           zu werden, erreichte ich Wollishofen, ohne von meinem Wag
+                           eingeholt zu werden /: Nim die Karten der Schweiz von
+                           Keller zur Hand, welche du vom Eingang in d. Bibliothäke rechts
+                           an gerechnet in dem dritten Bücherschranke in einem
+                           Futteral finden wirst :/ Die schöne Außicht auf die jen-
+                           seitigen Ufer ds Zürichsee's beim heitersten Wetter,
+                           machten mich auf dieses Ausbleiben vergessen, u. ich sezte
+                           wolgemutet meine Wanderung bis an die Sihlbrüke
+                           bei Adlischwil fort, als noch immer kein Wagen kam!
+                           Stillstehn u. Warten waren mir von jeher unausstehliche
+                           Dinge; ich fieng also mutig an den Albis zu besteigen,
+                           von Zeit zu Zeit zurüksehend, ob mein Wagen nicht
+                           nachkomme: der kam nun nicht: aber in der Richtung
+                           nach Eppishs zu ging mir der schöne Abendstern im</p>
+                        
+                        <p>
+                           vollen Glanze seines Lichtes erſchien. Ich ſang: die Sonne ſinkt,
+                           u. Du biſt mir nah! u. ſtieg, auf Gott vertrauend, daß er Dich
+                           geſund erhalten werde, immer luſtig weiter. In der Winter-
+                           Region ds Berges geſellten ſich 2 Zimmerleute v. Knonau zu mir,
+                           die mich verſicherten; daß man ſeit vielen Jahren um dieſe
+                           Zeit mit Kutſchen nicht habe über den Albis fahren koennen!
+                           Auf dem Gipfel ds Berges ſah ich endlich meinen Wagen
+                           kommen, u. rief ihm zu dß ich am jenſeitig Fuße auf ihn
+                           warten wolle, hatte ich im Spazierſchritte 3 Stunden v. Zürich
+                           bis auf den Gipfel ds Berges gebraucht; ſo gieng es nun un-
+                           geachtet der eingebrochenen Nacht, hinab deſto raſcher.
+                           Immer hoffte ich dß der Wagen mich einholen werde, u. als ich
+                           mich am Fuße ds Berges an der Stelle befand, wo der Weg
+                           ſich nach Zug u. Knonau ſcheidet, war ich gezwungen ſtille zu
+                           ſtehen; weil ich ſicher wußte dß der ds Landes völlig unkundige
+                           Fuhrmann, den leztern wählen u. weit irrefahren würde.</p>
+                        
+                        <p>
+                           4.
+                           Ich wartete also – aus der Westlichen gegend strich ein kalter
+                           Nachtwind über ds Gebirge her u. ich hatte mich wirklich in
+                           Schweiß gegangen; ohne Mantel fieng die Sache mir an lästig
+                           zu werden. Ich mochte etwa eine Viertelstunde gewartet haben
+                           als ich mit der Peitsche knallen u. einen Wagen heran kommen
+                           hörte. Nun war alles gut, das Fuhrwerk näherte sich u. siehe da,
+                           es war ein Weinwagen! ich war nicht durstig u. lieber wäre mir
+                           ein Wagen voll Pelze gewesen. Eine halbe Stunde hatte ich, nicht
+                           wie Herakles, am Scheide wege gestanden, als ich mich entschloß
+                           kurzweg wieder links um zu machen u. den berg zurükhinauf,
+                           dem Wagen dem etwas begegnet sein mußte, entgegen zu
+                           gehen. Ich traf ihn auch wirklich ungefähr an der hälfte des
+                           berges an: mein fürsichtiger Wagen lenker hatte im Wirts-
+                           hause auf dem Albis gefüttert: nichts desto weniger hatten
+                           seine 2 Katzen kaum Kraft den leichtesten aller Wägen,
+                           im Schritte mit sich zu schleppen. Um dich geliebte Basenin,</p>
+                        
+                        <p>
+                           5.
+                           nicht mit dem langweiligsten Detail z. ermüden, sage ich
+                           nur noch, daß meine Geduld auf eine der Härtesten Proben
+                           gesezt wurde; denn wir verirrten uns 3 mal u. fuhren ds
+                           lezte mal nur Anderthalb Stunden um, wobei ich meistens dn
+                           Weg zufuß machte. Eine halbe Viertelstunde von der Sihlbrüke
+                           wohin wir uns verirrten, brach endlich die vordere Achse am
+                           Wagen u. alles weiterfaren war durchaus unmöglich. Da
+                           stund nun ich armer Odysseus mit meinen beidn blöd-
+                           sinnigen gefärten Nachts um halb Neun Uhr, nach dem ich durch
+                           6 Stundn hatte meine eben nicht sehr dehnbare geduld,
+                           auf die peinlichste Folter spannen laßen, in kalter
+                           dunkler Nacht, auf ofner Straße, vergebens Venus, Syrius,
+                           Orion, die Pleyaden u. alle Himmels lichter samt den 9
+                           Musen anrufend, u. fühlte im Innern den Grimm
+                           ds Achilleus: allein vergebens bestürmte ich die Unsterblichn
+                           mit meinen klagen, u. wo Land zu finden wäre, zeigte kein</p>
+                        
+                        <p>
+                           Magert mir an! Voila le cas, durfte ich da dire: s' ist zum Ver=
+                           zweifeln: aber in meinem Innern rief eine Stimme:
+                           Handeln macht den Mann! also umgekehrt, nach der Sihlbrüke
+                           gelaufen eine Laterne u. Leute geholt u. nun angefangen,
+                           den Wagen in die Höhe z. bringen: allein, an weiterfahren
+                           war nimmermehr zu denken. Ich befal nun den Wagen, was
+                           er sich auch dagegen speren möchte, nach der Sihlbrüke zu schlepp
+                           u. dort ihn so gut es angehen wollte auf einer Schleife zu be=
+                           vestigen: ich aber nahm meine Schriftentasche unter den Arm
+                           u. wanderte mit einem boten frisch nach Zug zu. Es war halb 11
+                           Uhr als wir am verschloßnen Tore ankamen, u. ich hatte netto 8.
+                           Stunden mit promeniren zugebracht, als ich wider ganz wolge-
+                           mutet vor dem bekannten Gasthof zum Hirschen stand.
+                           Hier glaubte ich nun, werde ds feindselige Geschik seine Tüke
+                           endlich erschöft haben, mit welchen es mich bisher aufs
+                           bitterste verfolgte: allein, weit gefehlt! Morpheus, der
+                           unüberwindliche, deßen Kraft ich selbst schon so oft erprobt hatte,</p>
+                        
+                        <p>
+                           war mit der feindseligen Norne in einen Bund getreten, u. hatte
+                           den H. Hirschenwirt Suter u. seine ganze Familie, so vest in
+                           seine Arme geschloßen, daß kein Schall der so oft u. mächtig
+                           erschütterten Hausgloke, u. kein Schlag meines Stokes an
+                           die vesteste aller Haustüren, bis zu ihren Ohren dringen
+                           konnte. Eine Viertelstunde hatte ich mit meinem aliirten
+                           dem Bauren v. Sihlbruk, die sturmveste Burg zum
+                           goldenen Hirschen belagert; als mir endlich einfiel dß im
+                           Ochsen auch gut Quartir zu finden seie! Sogleich ward der
+                           Marsch al bove indorato angetreten, u. auch da die Klingel
+                           in Bewegung gesezt: aber, um es kurz zu sagen, mit
+                           gleich unglüklichem Erfolge. Es tat hier not mir ds Horazische:
+                           Rebus in adversis, animosus atque fortis appare! mehr als
+                           einmal zuzurufen; dann Müdigkeit, Hunger u. Schlaf-
+                           lust hatten mich schon so in Beschlag genommen, dß ich mich nach
+                           irgend einer steinernen Bank umsah, auf der ich den Morgen</p>
+                        
+                        <p>
+                           5.
+                           in meinen Mantel gehüllt, erwarten wollte; denn auf die Ankunft
+                           meines Wagens war vor dem folgenden Tag nicht zu zählen.
+                           Nein sagte ich, ich will mich durchaus nicht ergeben, ich will noch einmal
+                           zu dem bezauberten Hirsch zurükkehren u. solange lärmen,
+                           biß die Leute wach werden; zugleich fiel mir ein dß die Hirsche
+                           samt und sonders unter der keuschen Diana stehen, u. dß
+                           ich als ihr alter Priester zunächst Anspruch auf ihre Unter-
+                           stüzung habe; ich richtete also ein kurzes aber flehent-
+                           liches Stoßgebettlein an Ihro Gottheit u. trat noch einmal
+                           vor das fatale Hauß als eben der Sänger der Nacht in die
+                           Straße trat und uns die 11.te Stunde verkündigte. Nach
+                           langem, aber sehr langem Läuten, Klopfen u. Rufen kam
+                           endlich der rigth honourable Mr. Suter herab gewatschelt u.
+                           ich wiß nicht, ob ich bei Eröffnung des Himmels dereinst viel-
+                           mehr Vergnügen empfinden werde, als beim Aufgehen
+                           dieser eichenen Pforte. Eine warme Stube, ein Glaß Wein,
+                           ein Stük Käse u. brot, brachten mich bald wieder in ein ordent-
+                           liches Gleichgewicht, u. da sich auch noch ein geheiztes Zimmer</p>
+                        
+                        <p>
+                           9.
+                           u. ein gewärmtes bette dazu geholfen; so lag ich um Mitternacht
+                           schon wieder wolgetröstet, in den armen des Gottes, deßen tyranens
+                           Herrschaft über die Wirtsleute ich noch vor einer Stunde
+                           auf ds kräftigste verflucht hatte. Es war Morgens um 8 Uhr
+                           heute als H. Blatmann mit einem großen Oelgemälde an der
+                           Hand in meine Stube trat, um 9 Uhr brachten Sie auch meinen
+                           Wagen hergeschleppt – damit bekam ich kleider, zog mich an,
+                           bezalte den Kutscher, schikte ihn zu allen Teufeln. Pardonnez
+                           moi cette Expression en faveur de ce que ce drole m'a fait souffrir.
+                           Nach einer kurzen Conferenz wurde beschloßen fürs Erste hieher zu
+                           gehen, die Gemälde auf Holz u. Glaß zu besehen, wie nicht
+                           weniger die Kühe in den benachbarten Bauernhöfen.
+                           Das ist nun geschehen, die Gemälde sind nicht besonders – Die
+                           Kühe sind so so – 14–17 Louisd'ors ds Stük: aber in Ein-
+                           siedeln 3 Stunden von hier, sollen viel größere und
+                           schönere sein – da wollen wir nun morgen mit dem frühesten</p>
+                        
+                        <p>
+                           hinziehen, über ds Schlachtfeld von Morgarten u. über dn
+                           Sattel von dem man den hiesigen u. den See von
+                           Lowerz sehen kann. Es liegt ein klein wenig Schnee auf
+                           dem Land, der Boden ist aber hart gefroren u. folglich
+                           gut zu marschiren. Ich habe gute Schuhe, aber weder
+                           eine Tabaks Pfeife, noch ein Buch zu Lesen bei mir;
+                           denn ich wollte mich so leicht als möglich machen.
+                           Übrigens befinde ich mich gesund und woll gemuthet,
+                           übermorgen abends will ich wieder in Zug sein,
+                           wo ich meinen Wagen hergestellt zu finden
+                           hoffe, am Mittwoch hoffe ich nach Lenzburg zu
+                           kommen, den Donnerstag dort u. in Schinznach
+                           zu bleiben, Freitag nach Zürich zurük u.
+                           dann nach Hause. Mais Dieu dispose et le
+                           Diable, comme Vous avez vu y fait aussi quelque chose.</p>
+                        
+                        <p>
+                           Es ist Zeit ins Bette zu gehen, welches hier in einer
+                           kalten Kammer eben nicht sehr angenehm sein
+                           wird. Je nun! à la geurre comme a la geurre!
+                           Wenn die Kühe nur schon beisammen u. auf dem
+                           Wege nach Eppishsn wären! Wie ich höre; so
+                           wird mein Brief von gestern aus Zurich nicht
+                           viel früher als dieser zu seiner Behörde gelang.
+                           Von Zug aus werde ich Dir weitern Bericht über meine
+                           Exploits in Einsiedeln abstatten.
+                           Adieu Theuerste! wärst Du auch noch so ferne!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.136104,8.613887], label: "Ägeri (Zug)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,552 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (16.03.1826).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11464 u. 11459 (HS00900319)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2117</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Geschichtliche Erinnerungen.
+                           <br>I. Erste Nachrichten vom Bodensee und der Gegend.
+                           <br>Die Römer am See. (58 vor Chr. - 268 n. Chr.)
+                           <br>Von den Tigurinern; Gaunodurum. - Rhätier, von Munatius Plancus besiegt. Über
+                           <br>ihren Ursprung. Rhätier und Vindelicier von den Neronen besiegt, Erste Nachricht bei
+                           <br>dieser Gelegenheit vom Bodensee bei Strabo. - Weitre Erwähnung desselben bei Pom-
+                           <br>ponius Mela, Plinius, Ptolemäus, Solinus, in der Tabula Peutinger. der Notit. Imp.
+                           <br>und dem Itinerar. Antonin. Resultat aus diesen Angaben über den See und seine
+                           <br>Ufer. Brigantia. Arbor felix.
+                           <br>II Die Aleman̄en am See. (268 - 500 n. Chr.)
+                           <br>Name der Aleman̄en (Zeugniß des Asinius Quadratus); ihre Einwandrung in unsre
+                           <br>Gegenden. Constantius Chlorus gegen sie: Constanz am See. - Linzer Aleman̄en, von
+                           den
+                           <br>Römern bekriegt; Schlacht am Bodensee. Am̄ians Nachricht vom See. Cäsar Julian,
+                           <br>K. Valentinian im Rheinthal; Castelle dort. - Die Aleman̄en werden herrschend. Schilderung
+                           <br>derselben von Zeitgenossen. - Durchzug Attila's und seiner Hun̄en; Zerstörung der
+                           <br>röm. rhätischen und vindelicischen Niederlassungen unsrer Gegend. Sueven und
+                           <br>Aleman̄en in Attila's Gefolge. Die Aleman̄en bevölkern Constantia, Arbor felix,
+                           <br>Brigantia, gründen Bodungo (Bodman ??) und Tugium.
+                           <br>III Die Franken. Das Christenthum. (500 - 800 . n. Chr.)
+                           <br>Sieg der Franken über die Aleman̄en. Verhältnisse der unterworfenen Aleman̄en
+                           <br>am See. Ihre Religion. Schilderung derselben durch den Byzantiner Agathias. -
+                           <br>Das Christenthum am See. Bisthum von Vindonissa nach Constanz verlegt. - Ankunft
+                           <br>des h. Columbans und Gallo's am See, in Arbon. Ihre Niederlassung in Bregenz. Sieg
+                           <br>über die Götzen. St. Gall in Iburingen. Gründung St. Gallens. Anbau der Gegend.
+                           <br>Die Reichenau und St. Pirminius. - Bodama. - Polit. Eintheilung und Verfassung
+                           <br>der Gegend. Neue Ansiedlungen. Lindau.
+                           <br>IV Der Bodensee unter den Carolingern (800 - 900 n. Chr.)
+                           <br>Carl der Große zu Constanz. Begünstigt St. Gallen und die Reichenau. - Ludwig
+                           <br>der From̄e zu Bodman. bedenkt Reichenau. - Carl der Dicke am See; seine Herrlich-
+                           <br>keit in Aleman̄ien; sein Sturz; sein Grab auf der Reichenau. - St. Gallen und die
+                           <br>Wissenschaften. Grimald, Hartmot, Jso, Notker Balbus, Ratbert, Tutilo, Hartman̄, Waltram̄,
+                           <br>Sintram. - Die Reichenau u. Walafrid Strabo. - Langsame Fortschritte der phys.
+                           <br>Cultur.</p>
+                        
+                        <p>
+                           <br>V. der Bodensee unter dem sächsischen und
+                           <br>fränkischen Hause. (900 — 1150.)
+                           <br>1. Ludwig das Kind. – Abt=bischof Salomo III. die Ungarn. Ulrich von Bregenz und
+                           <br>Wendilgard. die Kam̄erboten, ihr Aufstand und Ende. Cultur und Sitten.
+                           <br>2. Herzog Burkhard v. Aleman̄ien und seine Nachfolger. K. Heinrich I., die Ungarn
+                           <br>am See und in St. Gallen. Herzog Herman̄ I und die Grafen von Bregenz.
+                           <br>Burkhard II. – Entstehung ummauerter Städte gegen die Ungarn.
+                           <br>3. die Herzogin Hadwig auf Twiel. Ekehard. der Abt Ruodman̄ auf Reichenau.
+                           <br>4. die Hermän̄er und Ernst von Schwaben. Mangold v. Vöhringen. Graf Huro
+                           <br>von Montfort. Von diesem Geschlechte.
+                           <br>5. Kaiser Heinrich III schließt Reichsfrieden in Constanz.
+                           <br>6. Rudolph Herzog von Schwaben und Gegenkönig: seine Anhänger am See. Hein-
+                           <br>richs Anhänger am See, bes. Abt Ulrich III; dessen Feldzug. Reichenau und St.
+                           <br>Gallen im Kampf. Händel um den Bischofsstuhl zu Constanz. Gebhard Bisch. v.
+                           <br>Constanz stiftet Frieden.
+                           <br>7. Cultur in den Klöstern.
+                           <br>8. Welfen= und Gibellinen=Fehde am See. Herzog Heinrich der Stolze und Friedrich
+                           <br>von Staufen.
+                           <br>VI. der Bodensee unter den Hohenstaufen (1150 — 1267.)
+                           <br>1. Barbarossa am See, zu Constanz. Schutzflehende aus Lodi. Zweiter Reichstag
+                           <br>zu Costanz. – der junge Welf nach der Schlacht bei Tübingen auf Ravens-
+                           <br>burg. – Friedr. I. zum drittenmal in Constanz; Abgesandte der welschen
+                           <br>Städte. Constanz der Mittelpunkt zwischen Italien u. Deutschland. Herrlich-
+                           <br>keit der Staufen. Herzogthum Schwaben.
+                           <br>2. der Adel am See und im Rheinthal. Erbgrafen an der Stelle der
+                           <br>Gaugrafen. Nellenburg. Heiligenberg. Montfort. die v. Sax. – Warten-
+                           <br>see. Rorschach. Altenburg. Falkenstein. Steinach. Werdenberg. Bernang.
+                           <br>Klöster. Städte: Constanz und Überlingen blühen.
+                           <br>3. Heinrich VI. der geblendete Tancred auf Hohenembs. Reichsverwirrung.
+                           <br>Steigen einzelner Fa-
+                           <br>4. die Freiherren von Sax im Rheinthal.
+                           <br>milien.
+                           <br>5. Otto IV und Friedrich II. vor Constanz. das Schicksal der Welt am See ent-
+                           <br>schieden.
+                           <br>6. Händel am Bodensee unter Conrads Reichsverwesung. die Kl. St. Gallen
+                           <br>u. Constanz fallen von Staufen ab.
+                           <br>7. Conradin am See.</p>
+                        
+                        <p>
+                           <br>1) Im Rheinthal, links d. i. In Rehte
+                           <br>8. Burgen und Sänger am See im 13ten Jhdt. Montfort. Werdenberg und
+                           <br>seine Zweige. (Heinrich v. Feldkirch. Später Hug v. Montfort, Sänger). Die
+                           <br>Freiherrn von Sax, Mosax u. Hohensax. (Sänger: Heinrich v. Sax. Bruder
+                           <br>Eberhard v. Sax.) - Blatten. - Altstädten. (Conr. v. A. Sänger.) -
+                           <br>(der Hardegger?), Wichenstein. Rebstein. Balgach. Grünenstein Bernang.
+                           <br>Buchenstein. Zwingenstein. Grimenstein. Husen. der Sänger Friedrich von
+                           <br>Husen. - Rheinegg. Thaler. 2) Im Rheinthal rechts: Hohenembs. Sänger
+                           <br>Rudolph v. Ems. Seine Schilderung des Bodensees. 3) Am Bodensee: Wartensee.
+                           <br>Rorschach. Sulzberg. Martinstobel. Falkenstein. Steinach. Ramswag. (Singen-
+                           <br>berg s u. Abt Berthold v. Falkenstein). Conrad v. Landegg. Jakob v. Warte.
+                           <br>Walther v. Klingen. Dietmar v. Ast im Rindal. Heinr. v. Rugge auf Tannegg.
+                           <br>der v. Stamheim. Hohenklingen, Klingenberg u. Altenklingen. Walther v.
+                           <br>Klingen. Heinr. v. Klingenberg. - Conr. v. Ammenhausen bei Stein. 4) Am
+                           <br>Bodensee auf deutschem Ufer: Bodman. - Twiel (Tivelo bei Neugart Cod. D.)
+                           <br>- der v. Beringen?. der v. Thetingen. Hohenhöwen. - Hohenstoffeln. Conr. v. St.
+                           <br>Conr. v. Helmsdorf. - Arnold v. Langenstein auf Mainau. Hermann d. Lahme
+                           <br>auf Reichenau.
+                           <br>VII. Das Seegebiet unter Rudolph v. Habsburg und seinem Sohn. (1268-1300).
+                           <br>1. Rudolph als Graf. Seine Aussöhnung mit Abt. Berchtold. Fehde gegen Montfort, gegen
+                           <br>Basel. - Krieg über der Abtwahl in St. Gallen.
+                           <br>2. Kaiser Rudolph. Die Schwabengrafen gegen ihn.
+                           <br>3. Graf Wilhelm v. Montfort Abt zu St. Gallen, Kämpfer gegen Habsburg, erst
+                           <br>gegen Rudolph dann gegen Albrecht und Werdenberg s e Anhänger. Krieg am See.
+                           <br>4. Albrecht Rudolphs Sohn, am See. Abt Wilhelm auf Adolphs Seite. Versöhnung mit Albr.
+                           <br>Wilhelm stirbt.
+                           <br>VIII. Kampf und Sieg des Bürgerthums am See. (1300-1414).
+                           <br>1. Die Fehde um das Reich. Ludwig der Baier am See.
+                           <br>2. Die Bischofsfehde von Constanz. Mörsburg von Graf Rud. v. Hohenberg belagert,
+                           <br>3. Die Städte. Der Bürgerstand zu Costanz u. Lindau siegt über die Geschlechter.
+                           <br>Verwilderung. Der Adel fällt von Ludwig ab. Dieser stirbt.
+                           <br>4. Kaiser Carl IV. Städtebund huldigt ihm. Pest. Judenverfolgung. Carl IV am See,
+                           <br>zu Constanz. - Conr. v. Homburg ermordet den Bisch. Joh v. Constanz. H. v. Montfort
+                           <br>u. die Seestädte gegen Würtemberg. Wenzel.
+                           <br>5. Zerfall der Häuser Montfort und Werdenberg.
+                           <br>6. Freiheitsregungen in der Stadt St. Gallen.
+                           <br>7. Der Appenzeller Krieg und Sieg. 1405.
+                           <br>IX. Das Conzil zu Constanz. (1414-1417)
+                           <br>1. Pabst Johan XXIII. u. Friedr. v. Östreich. Veranlassung des Conzils. - Johans
+                           <br>Ankunft, Abdankung, Verbindung mit Friedrich, Flucht.</p>
+                        
+                        <p>
+                           <br>Seegemälde
+                           <br>2. Johann Huß. Sein Proceß. Des Kaisers Niederträchtigkeit. Sein Flammentod.
+                           <br>3. Hieronymus v. Prag.
+                           <br>4. Die Pabstwahl. Schluß des Conzils.
+                           <br>X. Schweitzer- und Schwaben-Kriege (1414-1499).
+                           <br>1. Der Schweitzerkrieg. Gr. Friedr. VII. v. Toggenb. im Rheinthal gegen die Appenzeller.
+                           <br>Kaiser Friedrich III am See. - Die Eydgenoßen siegen im Rheinthal, der Pfalz-
+                           <br>graf am Rhein stiftet Frieden. 1450. - Stift u. St. Gallen wird eydsgenößisch.
+                           <br>2. Die alten Geschlechter. Die Montfort. Abblühen der Werdenberger. Blüthe der
+                           <br>Sax. Ulrich v. Hohensax. - Auf dem deutschen Seeufer erblühen die Truch-
+                           <br>seß v. Waldburg.
+                           <br>3. Der Abt Gott-Uli und das neue Kloster Rorschach.
+                           <br>4. Der Schwabenkrieg. Kaiser Maximilian I. zu Lindau und zu Constanz. Reichs-
+                           <br>krieg gegen die Schweitzer durch den schwäb. Bund geführt. Schlachten bei Hardt,
+                           <br>am Schwaderloch, bei Frastenz. Basler Friede.
+                           <br>XI. Das Reformations jahrhundert am See und im Rheinthal. (1500-1600)
+                           <br>1. Der Bauernkrieg. Gleichzeitige Regungen in St. Gallen. Vadian. Die schwäb. Bauern
+                           <br>an der Schweitzergränze. Das Bauerngewitter am Schweitzerufer gedämpft
+                           <br>wächst in Oberschwaben, organisirt sich (Allgäu, Bodensee, Baldingen?) Sie
+                           <br>verlangen Aufhebung der Todfälle, der Leibeigenschaft u. freien Zug. Wein-
+                           <br>garten u. Jörg Truchseß vertragen sich mit ihren Bauern. Die Hegauer verharren im
+                           <br>Aufstand. Zu Tettnang ist Graf Hugo v. Montfort nicht sicher. Endl. bezwingt sie
+                           <br>der schwäb. Bundeshptmann Marx Sittich v. Embs bei Hüfingen. 1527 ist der Auf-
+                           <br>stand zu Ende.
+                           <br>2. Die Reformation in St. Gallen, Lindau u. Constanz. Johann Hügli zu Mörs-
+                           <br>burg verbrannt. - Bildersturm in St. Gallen. Große Umwälzung in Constanz.
+                           <br>Die Blaurer. - Katholische Tage zu Überlingen. Grf Montfort Thätigkeit. Reform. in
+                           <br>Ravensburg.
+                           <br>3. Constanz verliert seine Reichsfreiheit. Span. Belagerung.
+                           <br>4. Blick auf Sitten und Cultur am See in den lezten Jahrhunderten.
+                           <br>5. Das Rheinthal. Die Familien Hohenems u. Hohensax.
+                           <br>XII. Das 17te Jahrh. Der 30 jährige Krieg und seine Folgen am See. (1600-1700)
+                           <br>1. Vorspiele. Die 1sten 10 J. sind friedlich. Blüthe des Leinwandhandels in St. Gallen.
+                           <br>Gründung desselben in Rorschach. - Der Bodensee von der Union bedroht.
+                           <br>Tage zu Waldsee u. Überlingen.
+                           <br>2. Anfang des Kriegs. Durchmärsche. Besatzungen. Wallenstein ruinirt Schwaben. Wird
+                           <br>vergeblich erwartet.
+                           <br>3. Erster Besuch der Schweden am See. Horn belagert Constanz u. Überlingen
+                           <br>4. Hohentwiel, Wiederhold und Überlingen.
+                           <br>5. Zweiter Besuch der Schweden am See. Erobrung v. Bregenz, Belagrung von Lindau
+                           <br>drch Wrangel. - Seekrieg. - Friede.
+                           <br>11464</p>
+                        
+                        <p>
+                           <br>XIII. Rückblick auf die Burgen und Geschlechter am Bodensee und im Rheinthal
+                           <br>1400 - 1700.
+                           <br>XIV. das Rhein und Seeufer im XVIIIten Jahrhundert, die franz. Revolution;
+                           <br>ihr Krieg und ihre Folgen am See.
+                           <br>1. Lage vor der Revolution.
+                           <br>2. die Revolution am Schweitzerufer.
+                           <br>3. der Revolutionskrieg am See im J. 1799
+                           <br>4. derselbe im J. 1800.
+                           <br>(das allzuspezielle verweise ich in den topographischen Theil.)
+                           <br>St. den 16 Merz Abends
+                           <br>1/2 7 Uhr.
+                           <br>Hochwohlgeborner Herr Baron!
+                           <br>Innigst verehrter Gönner!
+                           <br>Im Vertrauen auf Hochdero nachsichtige Güte habe ich die obige flüchtige
+                           <br>Inhaltsanzeige aus meinem histor. Aufsatz herausnotirt, die freilich sehr bunt
+                           <br>und unzusammenhängend aus sieht; doch macht es sich in der Ausführung etwas
+                           <br>conciner. Ich habe absichtlich nur Datum an Datum gestellt, damit es mehr in die
+                           <br>Augen falle wenn ich etwas Bedeutendes ausgelassen. Leider ist meine Gesundheit
+                           <br>nicht so, daß ich in dieser frühen Jahres zeit es wagen dürfte eine weitere Reise
+                           zu un-
+                           <br>ternehmen und so muß ich auf das Glück verzichten, aus Ihrem Munde Belehrung
+                           <br>zu empfangen und nocheinmal das wichtigste mit Ihren Augen sehen zu dürfen.
+                           <br>Wenn es aber nicht unverschämt ist, so wage ich es, um Hochdero gewogenen Bei-
+                           <br>stand zu bitten, wo ich einen Fehler gemacht, wo ich einen Anstand habe, mir aus
+                           <br>dem Schatze Ihrer Geschichts= und Local=kentniße zu hülfe kommen zu wollen.
+                           <br>Ich will jetzt mein Manuscript aufs Land nehmen, und ein paar Stunden von
+                           <br>hier das Landschaftliche ausarbeiten; ich hoffe beim Anblick meiner lieben Schwäb.
+                           <br>Alb soll meine Phantasie wieder erwachen, hinüber fliegen und mich an den
+                           <br>herrlichen See tragen, wo mir vorigen Herbst so köstliche Tage geworden sind. In
+                           <br>Stuttgart und noch ermüdet von den Geschichtlichen Studien wäre ich es nicht im
+                           <br>Stand.
+                           <br>Sulpiz Boiserée hat mir die Verfertigung der Beschreibung des Weig. Cod.
+                           <br>nicht gegönt; als ich ihn vor etwa 3 Wochen hohlen wollte, hatte er sie schon angefangen
+                           <br>und wird sie Ihnen ohnezweifel schon zugesandt haben. Meinen letzten Brief
+                           <br>werden Sie, hochzuverehrender Herr Baron, erhalten haben. Er war noch in
+                           <br>halber Krankheit geschrieben. Gottlob, daß ich mich wieder ganz wohl fühle.
+                           <br>Ich eile die Poststunde noch zu benutzen, empfehle mich Ihrer gnädigen
+                           <br>Gewogenheit und verharre voll Ehrerbietung und inniger Dankbarkeit
+                           <br>Euer Hochwohlgeboren
+                           <br>unterthäniger Diener
+                           <br>G. Schwab.</p>
+                        
+                        <p>
+                           <br>Seiner Hochwohlgeboren
+                           <br>Herrn Baron J. v. Laßberg
+                           <br>auf Eppishausen
+                           <br>in
+                           <br>frey.
+                           <br>Constanz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Geschichtliche Erinnerungen.
+                           I. Erste Nachrichten vom Bodensee und der Gegend.
+                           Die Römer am See. (58 vor Chr. - 268 n. Chr.)
+                           Von den Tigurinern; Gaunodurum. - Rhätier, von Munatius Plancus besiegt. Über
+                           ihren Ursprung. Rhätier und Vindelicier von den Neronen besiegt, Erste Nachricht bei
+                           dieser Gelegenheit vom Bodensee bei Strabo. - Weitre Erwähnung desselben bei Pom-
+                           ponius Mela, Plinius, Ptolemäus, Solinus, in der Tabula Peutinger. der Notit. Imp.
+                           und dem Itinerar. Antonin. Resultat aus diesen Angaben über den See und seine
+                           Ufer. Brigantia. Arbor felix.
+                           II Die Aleman̄en am See. (268 - 500 n. Chr.)
+                           Name der Aleman̄en (Zeugniß des Asinius Quadratus); ihre Einwandrung in unsre
+                           Gegenden. Constantius Chlorus gegen sie: Constanz am See. - Linzer Aleman̄en, von
+                           den
+                           Römern bekriegt; Schlacht am Bodensee. Am̄ians Nachricht vom See. Cäsar Julian,
+                           K. Valentinian im Rheinthal; Castelle dort. - Die Aleman̄en werden herrschend. Schilderung
+                           derselben von Zeitgenossen. - Durchzug Attila's und seiner Hun̄en; Zerstörung der
+                           röm. rhätischen und vindelicischen Niederlassungen unsrer Gegend. Sueven und
+                           Aleman̄en in Attila's Gefolge. Die Aleman̄en bevölkern Constantia, Arbor felix,
+                           Brigantia, gründen Bodungo (Bodman ??) und Tugium.
+                           III Die Franken. Das Christenthum. (500 - 800 . n. Chr.)
+                           Sieg der Franken über die Aleman̄en. Verhältnisse der unterworfenen Aleman̄en
+                           am See. Ihre Religion. Schilderung derselben durch den Byzantiner Agathias. -
+                           Das Christenthum am See. Bisthum von Vindonissa nach Constanz verlegt. - Ankunft
+                           des h. Columbans und Gallo's am See, in Arbon. Ihre Niederlassung in Bregenz. Sieg
+                           über die Götzen. St. Gall in Iburingen. Gründung St. Gallens. Anbau der Gegend.
+                           Die Reichenau und St. Pirminius. - Bodama. - Polit. Eintheilung und Verfassung
+                           der Gegend. Neue Ansiedlungen. Lindau.
+                           IV Der Bodensee unter den Carolingern (800 - 900 n. Chr.)
+                           Carl der Große zu Constanz. Begünstigt St. Gallen und die Reichenau. - Ludwig
+                           der From̄e zu Bodman. bedenkt Reichenau. - Carl der Dicke am See; seine Herrlich-
+                           keit in Aleman̄ien; sein Sturz; sein Grab auf der Reichenau. - St. Gallen und die
+                           Wissenschaften. Grimald, Hartmot, Jso, Notker Balbus, Ratbert, Tutilo, Hartman̄, Waltram̄,
+                           Sintram. - Die Reichenau u. Walafrid Strabo. - Langsame Fortschritte der phys.
+                           Cultur.</p>
+                        
+                        <p>
+                           V. der Bodensee unter dem sächsischen und
+                           fränkischen Hause. (900 — 1150.)
+                           1. Ludwig das Kind. – Abt=bischof Salomo III. die Ungarn. Ulrich von Bregenz und
+                           Wendilgard. die Kam̄erboten, ihr Aufstand und Ende. Cultur und Sitten.
+                           2. Herzog Burkhard v. Aleman̄ien und seine Nachfolger. K. Heinrich I., die Ungarn
+                           am See und in St. Gallen. Herzog Herman̄ I und die Grafen von Bregenz.
+                           Burkhard II. – Entstehung ummauerter Städte gegen die Ungarn.
+                           3. die Herzogin Hadwig auf Twiel. Ekehard. der Abt Ruodman̄ auf Reichenau.
+                           4. die Hermän̄er und Ernst von Schwaben. Mangold v. Vöhringen. Graf Huro
+                           von Montfort. Von diesem Geschlechte.
+                           5. Kaiser Heinrich III schließt Reichsfrieden in Constanz.
+                           6. Rudolph Herzog von Schwaben und Gegenkönig: seine Anhänger am See. Hein-
+                           richs Anhänger am See, bes. Abt Ulrich III; dessen Feldzug. Reichenau und St.
+                           Gallen im Kampf. Händel um den Bischofsstuhl zu Constanz. Gebhard Bisch. v.
+                           Constanz stiftet Frieden.
+                           7. Cultur in den Klöstern.
+                           8. Welfen= und Gibellinen=Fehde am See. Herzog Heinrich der Stolze und Friedrich
+                           von Staufen.
+                           VI. der Bodensee unter den Hohenstaufen (1150 — 1267.)
+                           1. Barbarossa am See, zu Constanz. Schutzflehende aus Lodi. Zweiter Reichstag
+                           zu Costanz. – der junge Welf nach der Schlacht bei Tübingen auf Ravens-
+                           burg. – Friedr. I. zum drittenmal in Constanz; Abgesandte der welschen
+                           Städte. Constanz der Mittelpunkt zwischen Italien u. Deutschland. Herrlich-
+                           keit der Staufen. Herzogthum Schwaben.
+                           2. der Adel am See und im Rheinthal. Erbgrafen an der Stelle der
+                           Gaugrafen. Nellenburg. Heiligenberg. Montfort. die v. Sax. – Warten-
+                           see. Rorschach. Altenburg. Falkenstein. Steinach. Werdenberg. Bernang.
+                           Klöster. Städte: Constanz und Überlingen blühen.
+                           3. Heinrich VI. der geblendete Tancred auf Hohenembs. Reichsverwirrung.
+                           Steigen einzelner Fa-
+                           4. die Freiherren von Sax im Rheinthal.
+                           milien.
+                           5. Otto IV und Friedrich II. vor Constanz. das Schicksal der Welt am See ent-
+                           schieden.
+                           6. Händel am Bodensee unter Conrads Reichsverwesung. die Kl. St. Gallen
+                           u. Constanz fallen von Staufen ab.
+                           7. Conradin am See.</p>
+                        
+                        <p>
+                           1) Im Rheinthal, links d. i. In Rehte
+                           8. Burgen und Sänger am See im 13ten Jhdt. Montfort. Werdenberg und
+                           seine Zweige. (Heinrich v. Feldkirch. Später Hug v. Montfort, Sänger). Die
+                           Freiherrn von Sax, Mosax u. Hohensax. (Sänger: Heinrich v. Sax. Bruder
+                           Eberhard v. Sax.) - Blatten. - Altstädten. (Conr. v. A. Sänger.) -
+                           (der Hardegger?), Wichenstein. Rebstein. Balgach. Grünenstein Bernang.
+                           Buchenstein. Zwingenstein. Grimenstein. Husen. der Sänger Friedrich von
+                           Husen. - Rheinegg. Thaler. 2) Im Rheinthal rechts: Hohenembs. Sänger
+                           Rudolph v. Ems. Seine Schilderung des Bodensees. 3) Am Bodensee: Wartensee.
+                           Rorschach. Sulzberg. Martinstobel. Falkenstein. Steinach. Ramswag. (Singen-
+                           berg s u. Abt Berthold v. Falkenstein). Conrad v. Landegg. Jakob v. Warte.
+                           Walther v. Klingen. Dietmar v. Ast im Rindal. Heinr. v. Rugge auf Tannegg.
+                           der v. Stamheim. Hohenklingen, Klingenberg u. Altenklingen. Walther v.
+                           Klingen. Heinr. v. Klingenberg. - Conr. v. Ammenhausen bei Stein. 4) Am
+                           Bodensee auf deutschem Ufer: Bodman. - Twiel (Tivelo bei Neugart Cod. D.)
+                           - der v. Beringen?. der v. Thetingen. Hohenhöwen. - Hohenstoffeln. Conr. v. St.
+                           Conr. v. Helmsdorf. - Arnold v. Langenstein auf Mainau. Hermann d. Lahme
+                           auf Reichenau.
+                           VII. Das Seegebiet unter Rudolph v. Habsburg und seinem Sohn. (1268-1300).
+                           1. Rudolph als Graf. Seine Aussöhnung mit Abt. Berchtold. Fehde gegen Montfort, gegen
+                           Basel. - Krieg über der Abtwahl in St. Gallen.
+                           2. Kaiser Rudolph. Die Schwabengrafen gegen ihn.
+                           3. Graf Wilhelm v. Montfort Abt zu St. Gallen, Kämpfer gegen Habsburg, erst
+                           gegen Rudolph dann gegen Albrecht und Werdenberg s e Anhänger. Krieg am See.
+                           4. Albrecht Rudolphs Sohn, am See. Abt Wilhelm auf Adolphs Seite. Versöhnung mit Albr.
+                           Wilhelm stirbt.
+                           VIII. Kampf und Sieg des Bürgerthums am See. (1300-1414).
+                           1. Die Fehde um das Reich. Ludwig der Baier am See.
+                           2. Die Bischofsfehde von Constanz. Mörsburg von Graf Rud. v. Hohenberg belagert,
+                           3. Die Städte. Der Bürgerstand zu Costanz u. Lindau siegt über die Geschlechter.
+                           Verwilderung. Der Adel fällt von Ludwig ab. Dieser stirbt.
+                           4. Kaiser Carl IV. Städtebund huldigt ihm. Pest. Judenverfolgung. Carl IV am See,
+                           zu Constanz. - Conr. v. Homburg ermordet den Bisch. Joh v. Constanz. H. v. Montfort
+                           u. die Seestädte gegen Würtemberg. Wenzel.
+                           5. Zerfall der Häuser Montfort und Werdenberg.
+                           6. Freiheitsregungen in der Stadt St. Gallen.
+                           7. Der Appenzeller Krieg und Sieg. 1405.
+                           IX. Das Conzil zu Constanz. (1414-1417)
+                           1. Pabst Johan XXIII. u. Friedr. v. Östreich. Veranlassung des Conzils. - Johans
+                           Ankunft, Abdankung, Verbindung mit Friedrich, Flucht.</p>
+                        
+                        <p>
+                           Seegemälde
+                           2. Johann Huß. Sein Proceß. Des Kaisers Niederträchtigkeit. Sein Flammentod.
+                           3. Hieronymus v. Prag.
+                           4. Die Pabstwahl. Schluß des Conzils.
+                           X. Schweitzer- und Schwaben-Kriege (1414-1499).
+                           1. Der Schweitzerkrieg. Gr. Friedr. VII. v. Toggenb. im Rheinthal gegen die Appenzeller.
+                           Kaiser Friedrich III am See. - Die Eydgenoßen siegen im Rheinthal, der Pfalz-
+                           graf am Rhein stiftet Frieden. 1450. - Stift u. St. Gallen wird eydsgenößisch.
+                           2. Die alten Geschlechter. Die Montfort. Abblühen der Werdenberger. Blüthe der
+                           Sax. Ulrich v. Hohensax. - Auf dem deutschen Seeufer erblühen die Truch-
+                           seß v. Waldburg.
+                           3. Der Abt Gott-Uli und das neue Kloster Rorschach.
+                           4. Der Schwabenkrieg. Kaiser Maximilian I. zu Lindau und zu Constanz. Reichs-
+                           krieg gegen die Schweitzer durch den schwäb. Bund geführt. Schlachten bei Hardt,
+                           am Schwaderloch, bei Frastenz. Basler Friede.
+                           XI. Das Reformations jahrhundert am See und im Rheinthal. (1500-1600)
+                           1. Der Bauernkrieg. Gleichzeitige Regungen in St. Gallen. Vadian. Die schwäb. Bauern
+                           an der Schweitzergränze. Das Bauerngewitter am Schweitzerufer gedämpft
+                           wächst in Oberschwaben, organisirt sich (Allgäu, Bodensee, Baldingen?) Sie
+                           verlangen Aufhebung der Todfälle, der Leibeigenschaft u. freien Zug. Wein-
+                           garten u. Jörg Truchseß vertragen sich mit ihren Bauern. Die Hegauer verharren im
+                           Aufstand. Zu Tettnang ist Graf Hugo v. Montfort nicht sicher. Endl. bezwingt sie
+                           der schwäb. Bundeshptmann Marx Sittich v. Embs bei Hüfingen. 1527 ist der Auf-
+                           stand zu Ende.
+                           2. Die Reformation in St. Gallen, Lindau u. Constanz. Johann Hügli zu Mörs-
+                           burg verbrannt. - Bildersturm in St. Gallen. Große Umwälzung in Constanz.
+                           Die Blaurer. - Katholische Tage zu Überlingen. Grf Montfort Thätigkeit. Reform. in
+                           Ravensburg.
+                           3. Constanz verliert seine Reichsfreiheit. Span. Belagerung.
+                           4. Blick auf Sitten und Cultur am See in den lezten Jahrhunderten.
+                           5. Das Rheinthal. Die Familien Hohenems u. Hohensax.
+                           XII. Das 17te Jahrh. Der 30 jährige Krieg und seine Folgen am See. (1600-1700)
+                           1. Vorspiele. Die 1sten 10 J. sind friedlich. Blüthe des Leinwandhandels in St. Gallen.
+                           Gründung desselben in Rorschach. - Der Bodensee von der Union bedroht.
+                           Tage zu Waldsee u. Überlingen.
+                           2. Anfang des Kriegs. Durchmärsche. Besatzungen. Wallenstein ruinirt Schwaben. Wird
+                           vergeblich erwartet.
+                           3. Erster Besuch der Schweden am See. Horn belagert Constanz u. Überlingen
+                           4. Hohentwiel, Wiederhold und Überlingen.
+                           5. Zweiter Besuch der Schweden am See. Erobrung v. Bregenz, Belagrung von Lindau
+                           drch Wrangel. - Seekrieg. - Friede.
+                           11464</p>
+                        
+                        <p>
+                           XIII. Rückblick auf die Burgen und Geschlechter am Bodensee und im Rheinthal
+                           1400 - 1700.
+                           XIV. das Rhein und Seeufer im XVIIIten Jahrhundert, die franz. Revolution;
+                           ihr Krieg und ihre Folgen am See.
+                           1. Lage vor der Revolution.
+                           2. die Revolution am Schweitzerufer.
+                           3. der Revolutionskrieg am See im J. 1799
+                           4. derselbe im J. 1800.
+                           (das allzuspezielle verweise ich in den topographischen Theil.)
+                           St. den 16 Merz Abends
+                           1/2 7 Uhr.
+                           Hochwohlgeborner Herr Baron!
+                           Innigst verehrter Gönner!
+                           Im Vertrauen auf Hochdero nachsichtige Güte habe ich die obige flüchtige
+                           Inhaltsanzeige aus meinem histor. Aufsatz herausnotirt, die freilich sehr bunt
+                           und unzusammenhängend aus sieht; doch macht es sich in der Ausführung etwas
+                           conciner. Ich habe absichtlich nur Datum an Datum gestellt, damit es mehr in die
+                           Augen falle wenn ich etwas Bedeutendes ausgelassen. Leider ist meine Gesundheit
+                           nicht so, daß ich in dieser frühen Jahres zeit es wagen dürfte eine weitere Reise
+                           zu un-
+                           ternehmen und so muß ich auf das Glück verzichten, aus Ihrem Munde Belehrung
+                           zu empfangen und nocheinmal das wichtigste mit Ihren Augen sehen zu dürfen.
+                           Wenn es aber nicht unverschämt ist, so wage ich es, um Hochdero gewogenen Bei-
+                           stand zu bitten, wo ich einen Fehler gemacht, wo ich einen Anstand habe, mir aus
+                           dem Schatze Ihrer Geschichts= und Local=kentniße zu hülfe kommen zu wollen.
+                           Ich will jetzt mein Manuscript aufs Land nehmen, und ein paar Stunden von
+                           hier das Landschaftliche ausarbeiten; ich hoffe beim Anblick meiner lieben Schwäb.
+                           Alb soll meine Phantasie wieder erwachen, hinüber fliegen und mich an den
+                           herrlichen See tragen, wo mir vorigen Herbst so köstliche Tage geworden sind. In
+                           Stuttgart und noch ermüdet von den Geschichtlichen Studien wäre ich es nicht im
+                           Stand.
+                           Sulpiz Boiserée hat mir die Verfertigung der Beschreibung des Weig. Cod.
+                           nicht gegönt; als ich ihn vor etwa 3 Wochen hohlen wollte, hatte er sie schon angefangen
+                           und wird sie Ihnen ohnezweifel schon zugesandt haben. Meinen letzten Brief
+                           werden Sie, hochzuverehrender Herr Baron, erhalten haben. Er war noch in
+                           halber Krankheit geschrieben. Gottlob, daß ich mich wieder ganz wohl fühle.
+                           Ich eile die Poststunde noch zu benutzen, empfehle mich Ihrer gnädigen
+                           Gewogenheit und verharre voll Ehrerbietung und inniger Dankbarkeit
+                           Euer Hochwohlgeboren
+                           unterthäniger Diener
+                           G. Schwab.</p>
+                        
+                        <p>
+                           Seiner Hochwohlgeboren
+                           Herrn Baron J. v. Laßberg
+                           auf Eppishausen
+                           in
+                           frey.
+                           Constanz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

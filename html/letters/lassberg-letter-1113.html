@@ -1,0 +1,314 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (22.09.1826).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11430 (HS00900328)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2134</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>haldenhof, bei alt hohenvels, ist warscheinlch. aus: Haidenhof entstanden, das volk
+                           sprach noch im XVI J:H.: Hâdenhof
+                           <br>für Haiden = oder Heidenhof: ein Heidenhofen ligt in der Bertholdes = Baara bei Donauëschingen.
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Ihre zwei gütigen und reichen Sendungen habe ich nacheinander
+                           <br>erhalten und sehe mit Beschämung die große Nachlese, die nöthig
+                           <br>war, und mit dem innigsten Danke die unermüdliche Sorg-
+                           <br>falt, welche Sie einer Arbeit widmen, die derselben so wenig
+                           <br>würdig ist. Ich werde nun das Nöthigste ins Erratenverzeich-
+                           <br>niß eintragen, das Ausführlichere aber einer zweiten
+                           <br>Auflage vorbehalten, wen̅ das Buch so glücklich seyn sollte, eine
+                           <br>solche zu erleben. Der Druck geht nicht so rasch vorwärts, als
+                           <br>ich, nachdem die Sache einmal so weit gediehen, gewünscht hätte.
+                           <br>Heute korrigirte ich den 25sten Bogen, aber erst bis zum 21 inklus.
+                           <br>habe ich die Aushängebogen, die ich hier der Überlinger
+                           <br>Chronik beilege die ich zerstreuter Weise vergessen, Ihnen
+                           <br>mit meinem herzlichsten Danke vor Ihrer Abreise zurück-
+                           <br>zu geben. Auch die Broschüre über die Glasmalerey
+                           <br>folgt, und was mich am meisten freut, ein Paar
+                           <br>Notizen über das Geschlecht Bi̅cwenburg, Früchte meiner
+                           <br>Expedition zu Pfister nach Untertürkheim. In dessen
+                           <br>Collectaneen fand sich folgendes aus Oswald Gabel-
+                           <br>kofers (des Ältern) Sam̅elbuch (im Stuttgarter Archiv):</p>
+                        
+                        <p>
+                           <br>Buwenburg:
+                           <br>1356. Sind unter Graf Eberhards von Landaw
+                           <br>Dienstleuten.
+                           <br>1336. Haben etliche Güter zu Lilberg.
+                           <br>1400. Hans von Buwenburg hat Haus und Güter
+                           <br>zu Hundersingen.
+                           <br>1526. Hamrot [sic] v. B. im Gefolge des
+                           <br>Pfalzgrafen Ludwig auf dem Reichstage
+                           <br>zu Speyer.
+                           <br>Wo das Lilberg zu suchen (bei Tübingen ist ein Dorf
+                           <br>Kilberg) und welches von beiden Hundersingen
+                           <br>(das im Lauterthal oder das an der Donau) gemeint sey,
+                           <br>werden Sie beßer muthmaßen können, als ich.
+                           <br>Noch habe ich einen gewißen Herrn Oberrevisor
+                           <br>Andler dahier, der sich viel mit den alten Geschlechtern
+                           <br>beschäftigt, und Sam̄lungen zu dem Ende angelegt
+                           <br>hat, aufgesucht und gebeten, wen̄ er etwas von
+                           <br>Buwenburg wüßte, mir Nachricht zu geben, wozu er
+                           <br>sich sehr bereitwillig gezeigt hat. Es ist aber
+                           <br>noch nichts von ihm erfolgt. Erfahre ich etwas weiteres,
+                           <br>so eile ich Ihnen Nachricht zu geben. —
+                           <br>Da es jezt mit dem Bodensee schon langsamer
+                           <br>geht, so werde ich wohl noch Zeit haben, nach Ihrem Rathe</p>
+                        
+                        <p>
+                           <br>auch eine Reihe von Reisetouren im Anhange zu geben.
+                           <br>Was rathet mir der unermüdliche Beförderer meines
+                           <br>Wegweisers? Ich werde wohl Routen von allen See=
+                           <br>städten aus dan auch von Heiligenberg und der Wald=
+                           <br>burg aus geben müssen, und vom Rheinthal aus ein
+                           <br>paar besondere. Ach, ich bin auch hier Ihrer Unterstützung
+                           <br>gar sehr bedürftig und weiß, daß Sie mir sie nicht
+                           <br>versagen werden. Cotta läßt jezt doch eine neue
+                           <br>Charte machen, und ich wage es Ihnen dereinst einen
+                           <br>Probedruck zur Ansicht zu schicken, weil ich dem Geographen
+                           <br>von manchen Orten und Burg ställen gar nicht die
+                           <br>bestimte Stelle angeben kan.
+                           <br>Nun sollte ich Ihnen theurer, hochverehrter Herr
+                           <br>Baron, noch mit Worten sagen, wie glücklich mich Ihr
+                           <br>Besuch in unserem Stuttgart, die herrlichen Stunden, die ich
+                           <br>Ihrem Umgang, Ihrer Belehrung verdankte, wie stolz mich
+                           <br>der Name macht, mit welchem mich Ihre Briefe beehren:
+                           <br>aber es geht das nicht mit der Feder; es sieht gleich
+                           <br>kalt und erkünstelt aus, wen das Gefühl noch so warm
+                           <br>im Herzen lebt. Ich sage also nur, daß ich wie Uhlands
+                           <br>wie meine liebe Sophie, welche drey Ihre Grüße
+                           <br>aufs herzlichste erwiedern, noch eine rechte Sehnsucht,
+                           <br>ein Heimweh nach jenen schnellverflossenen Stunden
+                           <br>haben; und daß ich es nie vergessen, nie ohne
+                           <br>rührungsvollen Dank daran denken kan, wie Sie
+                           <br>nach durcharbeitetem Tage mir und meinem</p>
+                        
+                        <p>
+                           <br>widerwärtigen Manuskript noch den dämmernden
+                           <br>Abend fast jedes Tages opferten.
+                           <br>Mit diesen Empfindungen der innigen Liebe
+                           <br>und Verehrung bin ich, theurer hochverehrter Herr
+                           <br>Baron, ewig
+                           <br>Ihr
+                           <br>Stuttgart den
+                           <br>22 Sept. 1826.
+                           <br>dankbarer Verehrer
+                           <br>G. Schwab.
+                           <br>PS. Befehlen Sie doch ja über mich, was ich weiter für
+                           <br>das edle schwäb. Sängergeschlecht Buwenburg
+                           <br>thun soll?</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           haldenhof, bei alt hohenvels, ist warscheinlch. aus: Haidenhof entstanden, das volk
+                           sprach noch im XVI J:H.: Hâdenhof
+                           für Haiden = oder Heidenhof: ein Heidenhofen ligt in der Bertholdes = Baara bei Donauëschingen.
+                           Innigst verehrter Herr Baron!
+                           Ihre zwei gütigen und reichen Sendungen habe ich nacheinander
+                           erhalten und sehe mit Beschämung die große Nachlese, die nöthig
+                           war, und mit dem innigsten Danke die unermüdliche Sorg-
+                           falt, welche Sie einer Arbeit widmen, die derselben so wenig
+                           würdig ist. Ich werde nun das Nöthigste ins Erratenverzeich-
+                           niß eintragen, das Ausführlichere aber einer zweiten
+                           Auflage vorbehalten, wen̅ das Buch so glücklich seyn sollte, eine
+                           solche zu erleben. Der Druck geht nicht so rasch vorwärts, als
+                           ich, nachdem die Sache einmal so weit gediehen, gewünscht hätte.
+                           Heute korrigirte ich den 25sten Bogen, aber erst bis zum 21 inklus.
+                           habe ich die Aushängebogen, die ich hier der Überlinger
+                           Chronik beilege die ich zerstreuter Weise vergessen, Ihnen
+                           mit meinem herzlichsten Danke vor Ihrer Abreise zurück-
+                           zu geben. Auch die Broschüre über die Glasmalerey
+                           folgt, und was mich am meisten freut, ein Paar
+                           Notizen über das Geschlecht Bi̅cwenburg, Früchte meiner
+                           Expedition zu Pfister nach Untertürkheim. In dessen
+                           Collectaneen fand sich folgendes aus Oswald Gabel-
+                           kofers (des Ältern) Sam̅elbuch (im Stuttgarter Archiv):</p>
+                        
+                        <p>
+                           Buwenburg:
+                           1356. Sind unter Graf Eberhards von Landaw
+                           Dienstleuten.
+                           1336. Haben etliche Güter zu Lilberg.
+                           1400. Hans von Buwenburg hat Haus und Güter
+                           zu Hundersingen.
+                           1526. Hamrot [sic] v. B. im Gefolge des
+                           Pfalzgrafen Ludwig auf dem Reichstage
+                           zu Speyer.
+                           Wo das Lilberg zu suchen (bei Tübingen ist ein Dorf
+                           Kilberg) und welches von beiden Hundersingen
+                           (das im Lauterthal oder das an der Donau) gemeint sey,
+                           werden Sie beßer muthmaßen können, als ich.
+                           Noch habe ich einen gewißen Herrn Oberrevisor
+                           Andler dahier, der sich viel mit den alten Geschlechtern
+                           beschäftigt, und Sam̄lungen zu dem Ende angelegt
+                           hat, aufgesucht und gebeten, wen̄ er etwas von
+                           Buwenburg wüßte, mir Nachricht zu geben, wozu er
+                           sich sehr bereitwillig gezeigt hat. Es ist aber
+                           noch nichts von ihm erfolgt. Erfahre ich etwas weiteres,
+                           so eile ich Ihnen Nachricht zu geben. —
+                           Da es jezt mit dem Bodensee schon langsamer
+                           geht, so werde ich wohl noch Zeit haben, nach Ihrem Rathe</p>
+                        
+                        <p>
+                           auch eine Reihe von Reisetouren im Anhange zu geben.
+                           Was rathet mir der unermüdliche Beförderer meines
+                           Wegweisers? Ich werde wohl Routen von allen See=
+                           städten aus dan auch von Heiligenberg und der Wald=
+                           burg aus geben müssen, und vom Rheinthal aus ein
+                           paar besondere. Ach, ich bin auch hier Ihrer Unterstützung
+                           gar sehr bedürftig und weiß, daß Sie mir sie nicht
+                           versagen werden. Cotta läßt jezt doch eine neue
+                           Charte machen, und ich wage es Ihnen dereinst einen
+                           Probedruck zur Ansicht zu schicken, weil ich dem Geographen
+                           von manchen Orten und Burg ställen gar nicht die
+                           bestimte Stelle angeben kan.
+                           Nun sollte ich Ihnen theurer, hochverehrter Herr
+                           Baron, noch mit Worten sagen, wie glücklich mich Ihr
+                           Besuch in unserem Stuttgart, die herrlichen Stunden, die ich
+                           Ihrem Umgang, Ihrer Belehrung verdankte, wie stolz mich
+                           der Name macht, mit welchem mich Ihre Briefe beehren:
+                           aber es geht das nicht mit der Feder; es sieht gleich
+                           kalt und erkünstelt aus, wen das Gefühl noch so warm
+                           im Herzen lebt. Ich sage also nur, daß ich wie Uhlands
+                           wie meine liebe Sophie, welche drey Ihre Grüße
+                           aufs herzlichste erwiedern, noch eine rechte Sehnsucht,
+                           ein Heimweh nach jenen schnellverflossenen Stunden
+                           haben; und daß ich es nie vergessen, nie ohne
+                           rührungsvollen Dank daran denken kan, wie Sie
+                           nach durcharbeitetem Tage mir und meinem</p>
+                        
+                        <p>
+                           widerwärtigen Manuskript noch den dämmernden
+                           Abend fast jedes Tages opferten.
+                           Mit diesen Empfindungen der innigen Liebe
+                           und Verehrung bin ich, theurer hochverehrter Herr
+                           Baron, ewig
+                           Ihr
+                           Stuttgart den
+                           22 Sept. 1826.
+                           dankbarer Verehrer
+                           G. Schwab.
+                           PS. Befehlen Sie doch ja über mich, was ich weiter für
+                           das edle schwäb. Sängergeschlecht Buwenburg
+                           thun soll?</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

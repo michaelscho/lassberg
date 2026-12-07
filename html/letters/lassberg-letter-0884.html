@@ -1,0 +1,311 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Heinrich Tanner an Joseph von Laßberg (20.12.1823).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0004, Band 5, 1</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1992</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 104-07/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Erhalten d. 30 Xbrs 1823. beantwortet eodem. N.o 291.
+                           <br>Vortrefflicher u. ehrwürdiger Herr!
+                           <br>Verzeihen Sie, daß ich die Titel des Standes nicht so recht
+                           <br>kenne, und daher blosse Ausdrücke der Ueberzeugung
+                           <br>und tiefer Hochachtung wähle. Ihr Bild ist mir immer
+                           <br>gegenwärtig, und würde mir unvergeßlich seyn,
+                           <br>wenn Sie auch meiner nicht gedächten. Da nun
+                           <br>aber die Erinnerung meiner sogar in Ihrem Schmerze
+                           <br>nicht untergegangen ist, so freue ich mich doppelt, und
+                           <br>würde es für ein Glück meines Lebens halten,
+                           <br>Sie wenigstens noch einmal zu sehn. Ja, Verehr-
+                           <br>tester, kommen Sie zu uns, und theilen Sie als
+                           <br>Xenius eine bescheidne Häuslichkeit, vor
+                           <br>der Sie freylich nicht erschrecken dürften. Ich habe
+                           <br>gewählt, wie einer zu wählen pflegt, der keine
+                           <br>Ansprüche ans Leben macht, in manchen Bezie-
+                           <br>hungen fatalist ist, und der Loterie eben
+                           <br>so viel als der Einsicht zutraut. Resultat ist:
+                           <br>Geld und Geldes werth wenig; Häuslichkeit, Reinlichkeit,
+                           <br>Gutmüthigkeit viel. In wie weit eines das andre
+                           <br>ersetze, ist mir unbewußt. Gut ist, daß der Wirkungs-
+                           <br>kreis des Berufes sich ausdehnt, und sich ein Capital
+                           <br>im öffentlichen Credite findet. Natürlich ist so
+                           <br>was schwankend.</p>
+                        
+                        <p>
+                           <br>2</p>
+                        
+                        <p>
+                           <br>Ich selbst gebehrde mich in meiner Lage als ein
+                           <br>solcher, der seine Männlichkeit behauptet, den
+                           <br>Pantoffel verschmäht, ohne jedoch Tyrann zu werden.
+                           <br>Mehrere wackere Freunde lieben mich, und sogar
+                           <br>ist mein Haus ein kleiner Versammlungsort derselben.
+                           <br>Also geht mein geistiges Streben nicht unter, und
+                           <br>manche Schlacke läutert sich. Im übrigen lebe
+                           <br>ich von der Welt abgeschieden, und fühle mich glücklich,
+                           <br>von Ihren Neuigkeiten nichts zu wißen.
+                           <br>Was Sie von Amsler wünschen, will ich unge-
+                           <br>säumt ins Werk setzen. Schade, daß Ihr Brief zu
+                           <br>spät kam; gestern schrieb ich ihm. Sein jüngstes
+                           <br>Werk ist das Bildniß Thorwaldsons, überaus
+                           <br>schön gerathen.
+                           <br>Ich bin so frey, Ihnen einige Münzen beyzu-
+                           <br>legen, über deren Nahmen und Natur ich
+                           <br>Sie frage.
+                           <br>Meine Sammlung vermehrte sich durch
+                           <br>a,) 2. Hans Asper.
+                           <br>b.) 1 Glasscheibe von Stimmer.
+                           <br>c.) 1. Einen Tannerwappen, groß in Glas.
+                           <br>d.) Versprochen hat mir ein Freundespaar ein Hochzeitge-
+                           <br>schenk: Mein und meiner Hausfrau Wappen;
+                           <br>neue Mahlerey von obiger Größe.
+                           <br>Angebogen folgt Knittel. Es freut mich außerordentlich,
+                           <br>Ihnen auch nur etwas thun zu können. Daher verzeihen
+                           <br>Sie, wenn ich mich über Ihr Anerbieten, gerade weil es
+                           <br>so gewaltig, nicht ausspreche, und mich in jeder Beziehung</p>
+                        
+                        <p>
+                           <br>mit dem Gefühl Ihrer Freude begnüge.
+                           <br>Von Steingaß weiß ich nur, daß ihn jüngst die
+                           <br>Stadt (ich glaube) Boppart zum Lehrer wählen
+                           <br>wollte, und darüber mit der Regierung in Streit
+                           <br>gerieth. Hier wohnt jetzt Troxler nach seinem
+                           <br>Siege mit der Hierarchie in Luzern. Ich hörte
+                           <br>mit meinen Freunden seine Vertheidigung dort
+                           <br>vor dem Appellationsgerichte. Es war der schönste
+                           <br>Tag meines Lebens; sein Muth, seine Beredsamkeit
+                           <br>beyspiellos. Möge er mehr von ruhigen als un-
+                           <br>ruhigen Freunden umgeben seyn, damit nicht
+                           <br>die edle Lebhaftigkeit seines Geistes mißbraucht
+                           <br>und mißkannt werde. Hier hat sich auch der Deputirte
+                           <br>List niedergelassen, ein praktisch kluger und
+                           <br>ich glaube guter Mann; aber seine Art paßt nicht
+                           <br>ins Land; er zäumt, wie viele seiner Landsleute,
+                           <br>das Roß hinten. Herr Doct. Feer, der Fürsprech,
+                           <br>ist in den großen Rath gekommen; er hat bereits
+                           <br>Beredsamkeit in einer guten Sache entwickelt.
+                           <br>Jetzt leben Sie herzlich wohl, freuen Sie sich des
+                           <br>kommenden Frühlings und seiner Erinnerungen an
+                           <br>ehmals. Gibt es Gelegenheit Ihren Herrn Sohn
+                           <br>und die Jungfrau Nichte zu grüßen, so lassen Sie mein
+                           <br>Andenken auch dort nicht untergehn. Ich verharre
+                           <br>mit wahrer Hochachtung als
+                           <br>Ihr
+                           <br>Arau d 20st December
+                           <br>1823.
+                           <br>ergebenster Diener
+                           <br>Tanner.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Erhalten d. 30 Xbrs 1823. beantwortet eodem. N.o 291.
+                           Vortrefflicher u. ehrwürdiger Herr!
+                           Verzeihen Sie, daß ich die Titel des Standes nicht so recht
+                           kenne, und daher blosse Ausdrücke der Ueberzeugung
+                           und tiefer Hochachtung wähle. Ihr Bild ist mir immer
+                           gegenwärtig, und würde mir unvergeßlich seyn,
+                           wenn Sie auch meiner nicht gedächten. Da nun
+                           aber die Erinnerung meiner sogar in Ihrem Schmerze
+                           nicht untergegangen ist, so freue ich mich doppelt, und
+                           würde es für ein Glück meines Lebens halten,
+                           Sie wenigstens noch einmal zu sehn. Ja, Verehr-
+                           tester, kommen Sie zu uns, und theilen Sie als
+                           Xenius eine bescheidne Häuslichkeit, vor
+                           der Sie freylich nicht erschrecken dürften. Ich habe
+                           gewählt, wie einer zu wählen pflegt, der keine
+                           Ansprüche ans Leben macht, in manchen Bezie-
+                           hungen fatalist ist, und der Loterie eben
+                           so viel als der Einsicht zutraut. Resultat ist:
+                           Geld und Geldes werth wenig; Häuslichkeit, Reinlichkeit,
+                           Gutmüthigkeit viel. In wie weit eines das andre
+                           ersetze, ist mir unbewußt. Gut ist, daß der Wirkungs-
+                           kreis des Berufes sich ausdehnt, und sich ein Capital
+                           im öffentlichen Credite findet. Natürlich ist so
+                           was schwankend.</p>
+                        
+                        <p>
+                           2</p>
+                        
+                        <p>
+                           Ich selbst gebehrde mich in meiner Lage als ein
+                           solcher, der seine Männlichkeit behauptet, den
+                           Pantoffel verschmäht, ohne jedoch Tyrann zu werden.
+                           Mehrere wackere Freunde lieben mich, und sogar
+                           ist mein Haus ein kleiner Versammlungsort derselben.
+                           Also geht mein geistiges Streben nicht unter, und
+                           manche Schlacke läutert sich. Im übrigen lebe
+                           ich von der Welt abgeschieden, und fühle mich glücklich,
+                           von Ihren Neuigkeiten nichts zu wißen.
+                           Was Sie von Amsler wünschen, will ich unge-
+                           säumt ins Werk setzen. Schade, daß Ihr Brief zu
+                           spät kam; gestern schrieb ich ihm. Sein jüngstes
+                           Werk ist das Bildniß Thorwaldsons, überaus
+                           schön gerathen.
+                           Ich bin so frey, Ihnen einige Münzen beyzu-
+                           legen, über deren Nahmen und Natur ich
+                           Sie frage.
+                           Meine Sammlung vermehrte sich durch
+                           a,) 2. Hans Asper.
+                           b.) 1 Glasscheibe von Stimmer.
+                           c.) 1. Einen Tannerwappen, groß in Glas.
+                           d.) Versprochen hat mir ein Freundespaar ein Hochzeitge-
+                           schenk: Mein und meiner Hausfrau Wappen;
+                           neue Mahlerey von obiger Größe.
+                           Angebogen folgt Knittel. Es freut mich außerordentlich,
+                           Ihnen auch nur etwas thun zu können. Daher verzeihen
+                           Sie, wenn ich mich über Ihr Anerbieten, gerade weil es
+                           so gewaltig, nicht ausspreche, und mich in jeder Beziehung</p>
+                        
+                        <p>
+                           mit dem Gefühl Ihrer Freude begnüge.
+                           Von Steingaß weiß ich nur, daß ihn jüngst die
+                           Stadt (ich glaube) Boppart zum Lehrer wählen
+                           wollte, und darüber mit der Regierung in Streit
+                           gerieth. Hier wohnt jetzt Troxler nach seinem
+                           Siege mit der Hierarchie in Luzern. Ich hörte
+                           mit meinen Freunden seine Vertheidigung dort
+                           vor dem Appellationsgerichte. Es war der schönste
+                           Tag meines Lebens; sein Muth, seine Beredsamkeit
+                           beyspiellos. Möge er mehr von ruhigen als un-
+                           ruhigen Freunden umgeben seyn, damit nicht
+                           die edle Lebhaftigkeit seines Geistes mißbraucht
+                           und mißkannt werde. Hier hat sich auch der Deputirte
+                           List niedergelassen, ein praktisch kluger und
+                           ich glaube guter Mann; aber seine Art paßt nicht
+                           ins Land; er zäumt, wie viele seiner Landsleute,
+                           das Roß hinten. Herr Doct. Feer, der Fürsprech,
+                           ist in den großen Rath gekommen; er hat bereits
+                           Beredsamkeit in einer guten Sache entwickelt.
+                           Jetzt leben Sie herzlich wohl, freuen Sie sich des
+                           kommenden Frühlings und seiner Erinnerungen an
+                           ehmals. Gibt es Gelegenheit Ihren Herrn Sohn
+                           und die Jungfrau Nichte zu grüßen, so lassen Sie mein
+                           Andenken auch dort nicht untergehn. Ich verharre
+                           mit wahrer Hochachtung als
+                           Ihr
+                           Arau d 20st December
+                           1823.
+                           ergebenster Diener
+                           Tanner.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4,8.05], label: "Aarau", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

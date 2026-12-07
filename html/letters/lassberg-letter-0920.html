@@ -1,0 +1,291 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (26.06.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2016</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 48</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Trogen d: 24. Mai 1824
+                           <br>Hochverehrter Freund!
+                           <br>Es erregt immer in mir ein sanft wehmüthiges angenehmes Gefühl,
+                           <br>wenn Freunde die Empfindungen ihrer Trauer mir mittheilen.
+                           <br>Es ist so süß in den zarten Erinnerungen anderer an ihre Lieben
+                           <br>die eignen Empfindungen zu finden, und das Mitgefühl, das in
+                           <br>mir so rege ist, erwekt vielleicht meine Freunde desto mehr, mir
+                           <br>das Vergnügen zu gönnen, ihre sanfte Trauer in mein Herz
+                           <br>auszugießen. So wie Sie es thaten, so schüttet eben ein schätzbarer
+                           <br>Freund in Bern, der seine einzige Tochter verlor, seinen Schmerz
+                           <br>auch in mein Herz aus, und ich weiß ihn nicht beßer zu trösten,
+                           <br>als daß er, der Besorger der Waisen u: Stifter der Schullehrer
+                           <br>Caßa, nun alle armen Kinder als die Seinige betrachte, und durch
+                           <br>sein kräftiges Einwirken auf die Verbeßerung der Schulen
+                           <br>Nahrung suche für sein wohlwollendes, liebevolles Herz und
+                           <br>dann Gott preise daß sein Kind glüklich seÿ und sein Tod
+                           <br>zu seiner größern Vervollkomnung und zum Nuzen künftiger
+                           <br>Geschlechter gewürkt habe.
+                           <br>Wir machen die erfreuliche Erfahrung mein hochgeschäztester
+                           <br>Freund, daß nicht nur die Bösen zusamen halten; auch die guten
+                           <br>Menschen finden und helfen und unterstüzen sich.
+                           <br>Schade daß Sie nicht Zeit haben, den Druk des Episcopatus
+                           <br>Constantiensis zu besorgen! Ich hätte es gar so gerne unserem
+                           <br>würdigen Freund 1) mitgetheilt, denn er kann nicht Zeit dazu finden.
+                           <br>Er ist zu seiner schwächlichen Gesundheit, die, nach seinen neuesten
+                           <br>Berichten, sich gleich bleibt, zu sehr beschäftiget um ein ähnliches Geschäft
+                           <br>selbst zu besorgen, und seine Schüzlinge in Bern sind nicht thätig
+                           <br>genug um es für ihn zu besorgen. Meine Chronologie der Äbbte
+                           <br>ist ein lebendiger Zeuge, mit welcher Leichtigkeit die Herren die
+                           <br>Correctur besorgen, und doch sind es gute, warme Freunde von mir.
+                           <br>Jene Männer sind in ihren eignen Angelegenheiten träge, daher die
+                           <br>Oberflächlichkeit des Textes der schw. Alterthümer, das langsame
+                           <br>Vorrüken des Anshelms und des Registers über Müllers Schweizer
+                           <br>Geschichte. Die Züricher sind denn fleißigere Arbeiter und
+                           <br>laßen sich weniger von Zerstreuungen aller Art hinreißen.
+                           <br>Ein wakerer Freund von mir ist kürzlich in der Blüthe seiner Jahren
+                           <br>1) Mülinen in Bern.</p>
+                        
+                        <p>
+                           <br>in die Ewigkeit gegangen, und was mir sehr wehe thut, sein Hinscheid verursacht
+                           <br>in dem Herzen meines lieben, gebeugten Kaspars eine Trauer und
+                           <br>eine Leere, die mich innigst schmerzt, da dieser Freund mehr Gefühl
+                           <br>als Kraft besitzend, sich gerne durch Wiederwärtigkeiten drücken
+                           <br>läßt.
+                           <br>Herr Rosenlächer schrieb mir um 2. Bände der Schultheißischen
+                           <br>Chronik, die der Magistrat bedürfe wegen einem Marchenstreit.
+                           <br>Ich schike ihm nun Heute alle 8. Bände und bitte ihn Ihnen Ihren
+                           <br>Empfangschein wieder zu Handen zu stellen, Ihnen aber danke
+                           <br>ich recht sehr dafür, daß Sie mir solche verschaft haben, da mein
+                           <br>Freund Hanhart und ich manches darin fanden das uns intereßirte
+                           <br>Dieser Freund hat die beste Hoffnung, daß die Engländer
+                           <br>welche großes Intereße an Conrad Geßner nehmen, ihn unterstützen
+                           <br>und es möglich machen werden, daß er seinen Briefwechsel werde
+                           <br>durch den Druk bekannt machen können. Ich bedaure, daß Sie
+                           <br>diesen Mann nicht persöhnlich konnten kennen lernen, wegen
+                           <br>seinem humanen und edlen Herzen. Sein Umgang, hätte er
+                           <br>auch nur eine Stunde gedauert, hätte eine wohlthätige, angenehme
+                           <br>Erinnerung in Ihrem Herzen zurük gelaßen.
+                           <br>Gottfrieds von Straßburg sein Tristan und Isolt scheint mir
+                           <br>eines der alten Gedichte, wo am meisten Einbildungskraft und
+                           <br>poetischer Schwung zu finden ist. Dieses Gedicht steht allerdings
+                           <br>hinter dem Nibelungen - Lied; es hat nicht den hohen Schwung
+                           <br>dieses Gedichts, aber viel liebliche Schilderungen, wohlaber
+                           <br>eine zu große Anhäufung von aventüren, und zu viel abentheurliches.
+                           <br>Ich lese es aber gerne.
+                           <br>Haben Sie auf einem Spaziergang in Ihrem Park, auf einem
+                           <br>jener Sizen, deren Anblik Ihr Herz stets bewegt, einmal Lust, sich
+                           <br>mit den Bewohnern der Bergen zu beschäftigen, die einen Theil
+                           <br>der Reizen Ihres Schloßes ausmachen, so werfen Sie einen Blik
+                           <br>in beiliegende Produkte des Geistes Ihrer Verehrer, und finden
+                           <br>Sie darin eine Uebereinstimmung mit Ihrem edeln Herzen, so wiedmen
+                           <br>sie dann ihnen ein freundschaftliches Andenken!
+                           <br>Wann einmahl die Wärme kömmt, so bedrohe ich Sie
+                           <br>eines Samstags Sie zu überfallen, und dann müßen Sie mich bis
+                           <br>Sonntags Nachmittags auf dem Halse haben. Ich sehne mich
+                           <br>gar zu sehr darnach Ihnen wieder einmahl mündlich sagen zu können
+                           <br>wie hoch Sie schätzt und liebet
+                           <br>Ihr ganz ergebener Freund
+                           <br>Joh: Casp: Zellweger</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Trogen d: 24. Mai 1824
+                           Hochverehrter Freund!
+                           Es erregt immer in mir ein sanft wehmüthiges angenehmes Gefühl,
+                           wenn Freunde die Empfindungen ihrer Trauer mir mittheilen.
+                           Es ist so süß in den zarten Erinnerungen anderer an ihre Lieben
+                           die eignen Empfindungen zu finden, und das Mitgefühl, das in
+                           mir so rege ist, erwekt vielleicht meine Freunde desto mehr, mir
+                           das Vergnügen zu gönnen, ihre sanfte Trauer in mein Herz
+                           auszugießen. So wie Sie es thaten, so schüttet eben ein schätzbarer
+                           Freund in Bern, der seine einzige Tochter verlor, seinen Schmerz
+                           auch in mein Herz aus, und ich weiß ihn nicht beßer zu trösten,
+                           als daß er, der Besorger der Waisen u: Stifter der Schullehrer
+                           Caßa, nun alle armen Kinder als die Seinige betrachte, und durch
+                           sein kräftiges Einwirken auf die Verbeßerung der Schulen
+                           Nahrung suche für sein wohlwollendes, liebevolles Herz und
+                           dann Gott preise daß sein Kind glüklich seÿ und sein Tod
+                           zu seiner größern Vervollkomnung und zum Nuzen künftiger
+                           Geschlechter gewürkt habe.
+                           Wir machen die erfreuliche Erfahrung mein hochgeschäztester
+                           Freund, daß nicht nur die Bösen zusamen halten; auch die guten
+                           Menschen finden und helfen und unterstüzen sich.
+                           Schade daß Sie nicht Zeit haben, den Druk des Episcopatus
+                           Constantiensis zu besorgen! Ich hätte es gar so gerne unserem
+                           würdigen Freund 1) mitgetheilt, denn er kann nicht Zeit dazu finden.
+                           Er ist zu seiner schwächlichen Gesundheit, die, nach seinen neuesten
+                           Berichten, sich gleich bleibt, zu sehr beschäftiget um ein ähnliches Geschäft
+                           selbst zu besorgen, und seine Schüzlinge in Bern sind nicht thätig
+                           genug um es für ihn zu besorgen. Meine Chronologie der Äbbte
+                           ist ein lebendiger Zeuge, mit welcher Leichtigkeit die Herren die
+                           Correctur besorgen, und doch sind es gute, warme Freunde von mir.
+                           Jene Männer sind in ihren eignen Angelegenheiten träge, daher die
+                           Oberflächlichkeit des Textes der schw. Alterthümer, das langsame
+                           Vorrüken des Anshelms und des Registers über Müllers Schweizer
+                           Geschichte. Die Züricher sind denn fleißigere Arbeiter und
+                           laßen sich weniger von Zerstreuungen aller Art hinreißen.
+                           Ein wakerer Freund von mir ist kürzlich in der Blüthe seiner Jahren
+                           1) Mülinen in Bern.</p>
+                        
+                        <p>
+                           in die Ewigkeit gegangen, und was mir sehr wehe thut, sein Hinscheid verursacht
+                           in dem Herzen meines lieben, gebeugten Kaspars eine Trauer und
+                           eine Leere, die mich innigst schmerzt, da dieser Freund mehr Gefühl
+                           als Kraft besitzend, sich gerne durch Wiederwärtigkeiten drücken
+                           läßt.
+                           Herr Rosenlächer schrieb mir um 2. Bände der Schultheißischen
+                           Chronik, die der Magistrat bedürfe wegen einem Marchenstreit.
+                           Ich schike ihm nun Heute alle 8. Bände und bitte ihn Ihnen Ihren
+                           Empfangschein wieder zu Handen zu stellen, Ihnen aber danke
+                           ich recht sehr dafür, daß Sie mir solche verschaft haben, da mein
+                           Freund Hanhart und ich manches darin fanden das uns intereßirte
+                           Dieser Freund hat die beste Hoffnung, daß die Engländer
+                           welche großes Intereße an Conrad Geßner nehmen, ihn unterstützen
+                           und es möglich machen werden, daß er seinen Briefwechsel werde
+                           durch den Druk bekannt machen können. Ich bedaure, daß Sie
+                           diesen Mann nicht persöhnlich konnten kennen lernen, wegen
+                           seinem humanen und edlen Herzen. Sein Umgang, hätte er
+                           auch nur eine Stunde gedauert, hätte eine wohlthätige, angenehme
+                           Erinnerung in Ihrem Herzen zurük gelaßen.
+                           Gottfrieds von Straßburg sein Tristan und Isolt scheint mir
+                           eines der alten Gedichte, wo am meisten Einbildungskraft und
+                           poetischer Schwung zu finden ist. Dieses Gedicht steht allerdings
+                           hinter dem Nibelungen - Lied; es hat nicht den hohen Schwung
+                           dieses Gedichts, aber viel liebliche Schilderungen, wohlaber
+                           eine zu große Anhäufung von aventüren, und zu viel abentheurliches.
+                           Ich lese es aber gerne.
+                           Haben Sie auf einem Spaziergang in Ihrem Park, auf einem
+                           jener Sizen, deren Anblik Ihr Herz stets bewegt, einmal Lust, sich
+                           mit den Bewohnern der Bergen zu beschäftigen, die einen Theil
+                           der Reizen Ihres Schloßes ausmachen, so werfen Sie einen Blik
+                           in beiliegende Produkte des Geistes Ihrer Verehrer, und finden
+                           Sie darin eine Uebereinstimmung mit Ihrem edeln Herzen, so wiedmen
+                           sie dann ihnen ein freundschaftliches Andenken!
+                           Wann einmahl die Wärme kömmt, so bedrohe ich Sie
+                           eines Samstags Sie zu überfallen, und dann müßen Sie mich bis
+                           Sonntags Nachmittags auf dem Halse haben. Ich sehne mich
+                           gar zu sehr darnach Ihnen wieder einmahl mündlich sagen zu können
+                           wie hoch Sie schätzt und liebet
+                           Ihr ganz ergebener Freund
+                           Joh: Casp: Zellweger</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

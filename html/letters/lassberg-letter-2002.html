@@ -1,0 +1,243 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Lachmann an Joseph von Laßberg (04.04.1838).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1571</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2611</p>
+                        <p><strong>Gedruck in: </strong><a href="https://upload.wikimedia.org/wikipedia/commons/a/a8/Germania_13_1868.pdf">Franz Pfeiffer, Zur Geschichte der deutschen Philologie. Briefe an Joseph Freiherrn
+                              von Laßberg. Postum hg. von Joseph Maria Wagner. In: Germania 13 (1868), S. 118-27,
+                              244-49, 365-84 und 487-508, S. 495</a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1571/">https://dl.ub.uni-freiburg.de/diglit/autogr1571/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten durch Wackernagel am 30. April.
+                           <br>Berlin d. 4. Aprill 1838
+                           <br>Mein hochverehrter Gönner,
+                           <br>Es hülfe wohl zu nichts, wenn ich lange versäum-
+                           <br>ten brieflichen Verkehr noch mit allen möglichen
+                           <br>Störungen und Beschäftigungen entschuldigen wollte. Ge-
+                           <br>hört hab ich indeß von Ihnen doch mancherlei und mich
+                           <br>namentlich über den neu angefangenen Kinderreigen
+                           <br>herzlich gefreut.
+                           <br>Die Anmerkungen zu den Nibel. erfolgen hiebei und bitten
+                           <br>um günstige Aufnahme, wie spät sie auch kommen.
+                           <br>Ich hatte immer gehofft Wackernagel sollte erst die
+                           <br>schlimmen Anmerkungen auf dem Titel wegschaffen, damit
+                           <br>Sie ein hübsches reines Exemplar erhielten: aber
+                           <br>er zaudert ja noch immer, und so müßen Sie denn
+                           <br>so vorlieb nehmen.
+                           <br>Den Gregorius hätte ich wohl mehr zu bevorworten:
+                           <br>(in einer gedruckten Vorrede hab ich es nicht gewollt)
+                           <br>wegen Ihres Schützlings Greith. Im Juli 1836 ward
+                           <br>von Rom eine Notiz für die Staatszeitung geschickt,
+                           <br>mit dem Zusatz, Hr Greith wisse nicht wie das Gedicht
+                           <br>heiße und ob es bekannt sei; daß ich dem Redactor
+                           <br>das Nöthigste angeben mußte, damit die Notiz nur</p>
+                        
+                        <p>
+                           <br>anständig erscheinen konnte, 19. August 1836. Die Arbeit ist
+                           <br>aber doch noch schlechter geworden als danach zu erwarten
+                           <br>war, und Sie müßen es mir verzeihen daß ich im Grimme
+                           <br>dieses zierlichste aller Gedichte des 12/13 Jh. möglichst herzu-
+                           <br>stellen versucht habe. Ich begreife J. Grimms große Dankbarkeit
+                           <br>nicht (ich erfuhr sie erst als ich schon 5 Bogen hatte drucken laßen),
+                           <br>und finde an dem ganzen Buche nichts gut als den Abschnitt
+                           <br>den er Ihnen verdankt. Zwar muß ich gestehn, so scharf-
+                           <br>sinnig und hübsch Ihre Vermutung ist, sie überzeugt mich nicht.
+                           <br>Hartmann nennt sich im Gregor von Ouwe, einen Ouwäre
+                           <br>im Erec und im Iwein : dienstman ze Ouwe nur im
+                           <br>armen Heinrich, doch wohl nur weil dieser selbst ein Herr
+                           <br>von Aue war, und zwar von Aue geboren. Wenn Hart-
+                           <br>mann Dienstmann der Abtei Aue und nicht der Herren von
+                           <br>Aue gewesen wäre, sollte er das nicht gesagt haben? Aber
+                           <br>dies alles salvo meliori.
+                           <br>Zur Empfehlung der drei Fragmente kann ich gar nichts
+                           <br>sagen, sondern nur wünschen daß Sie sie mit altge-
+                           <br>wohnter Freundschaft aufnehmen und freundlich ge-
+                           <br>wogen bleiben mögen
+                           <br>Ihrem
+                           <br>ergebensten Diener
+                           <br>Lachmann.</p>
+                        
+                        <p>
+                           <br>Sr Hochwohlgeboren
+                           <br>dem Freiherrn Joseph von Laßberg
+                           <br>zu
+                           <br>Eppishausen</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten durch Wackernagel am 30. April.
+                           Berlin d. 4. Aprill 1838
+                           Mein hochverehrter Gönner,
+                           Es hülfe wohl zu nichts, wenn ich lange versäum-
+                           ten brieflichen Verkehr noch mit allen möglichen
+                           Störungen und Beschäftigungen entschuldigen wollte. Ge-
+                           hört hab ich indeß von Ihnen doch mancherlei und mich
+                           namentlich über den neu angefangenen Kinderreigen
+                           herzlich gefreut.
+                           Die Anmerkungen zu den Nibel. erfolgen hiebei und bitten
+                           um günstige Aufnahme, wie spät sie auch kommen.
+                           Ich hatte immer gehofft Wackernagel sollte erst die
+                           schlimmen Anmerkungen auf dem Titel wegschaffen, damit
+                           Sie ein hübsches reines Exemplar erhielten: aber
+                           er zaudert ja noch immer, und so müßen Sie denn
+                           so vorlieb nehmen.
+                           Den Gregorius hätte ich wohl mehr zu bevorworten:
+                           (in einer gedruckten Vorrede hab ich es nicht gewollt)
+                           wegen Ihres Schützlings Greith. Im Juli 1836 ward
+                           von Rom eine Notiz für die Staatszeitung geschickt,
+                           mit dem Zusatz, Hr Greith wisse nicht wie das Gedicht
+                           heiße und ob es bekannt sei; daß ich dem Redactor
+                           das Nöthigste angeben mußte, damit die Notiz nur</p>
+                        
+                        <p>
+                           anständig erscheinen konnte, 19. August 1836. Die Arbeit ist
+                           aber doch noch schlechter geworden als danach zu erwarten
+                           war, und Sie müßen es mir verzeihen daß ich im Grimme
+                           dieses zierlichste aller Gedichte des 12/13 Jh. möglichst herzu-
+                           stellen versucht habe. Ich begreife J. Grimms große Dankbarkeit
+                           nicht (ich erfuhr sie erst als ich schon 5 Bogen hatte drucken laßen),
+                           und finde an dem ganzen Buche nichts gut als den Abschnitt
+                           den er Ihnen verdankt. Zwar muß ich gestehn, so scharf-
+                           sinnig und hübsch Ihre Vermutung ist, sie überzeugt mich nicht.
+                           Hartmann nennt sich im Gregor von Ouwe, einen Ouwäre
+                           im Erec und im Iwein : dienstman ze Ouwe nur im
+                           armen Heinrich, doch wohl nur weil dieser selbst ein Herr
+                           von Aue war, und zwar von Aue geboren. Wenn Hart-
+                           mann Dienstmann der Abtei Aue und nicht der Herren von
+                           Aue gewesen wäre, sollte er das nicht gesagt haben? Aber
+                           dies alles salvo meliori.
+                           Zur Empfehlung der drei Fragmente kann ich gar nichts
+                           sagen, sondern nur wünschen daß Sie sie mit altge-
+                           wohnter Freundschaft aufnehmen und freundlich ge-
+                           wogen bleiben mögen
+                           Ihrem
+                           ergebensten Diener
+                           Lachmann.</p>
+                        
+                        <p>
+                           Sr Hochwohlgeboren
+                           dem Freiherrn Joseph von Laßberg
+                           zu
+                           Eppishausen</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [52.52,13.405], label: "Berlin", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

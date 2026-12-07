@@ -1,0 +1,353 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (16.07.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>105</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0169">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0169</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>I.
+                           <br>D. 16 July 1808.
+                           <br>Rehmanns Ankunft einige Stunden Später, als dein Brief abging,
+                           <br>wird dir erklärt haben, warum du Theuerste! mit lezter Post keinen
+                           <br>Brief erhieltest, ich muß nur noch die Bemerkung hinzu=
+                           <br>sezen, daß die Brief Post, die Schale nicht würde angenommen
+                           <br>und ich den Brief nicht v. derselben getrennt haben: da
+                           <br>übrigens Rehmann mich versicherte: er werde morgens um
+                           <br>3 Uhr abgehn; so konnte ich ihn wol früher, als die Post,
+                           <br>in Heiligenberg vermuten. Muß man sich denn
+                           <br>immer gleich grämen, wenn unsre Wünsche nicht auf
+                           <br>den berechneten Augenblik in Erfüllung gehen. –?– ich
+                           <br>freue mich, bei dem Empfang der Schale nicht zugegen
+                           <br>gewesen zu sein, nicht gesehn zu haben, wie du mir in
+                           <br>deinem Herzen das Unrecht abgebethen daß du mir an=
+                           <br>thatst. Und nun genug für heute und immer
+                           <br>über diesen Gegenstand.!</p>
+                        
+                        <p>
+                           <br>Ich werde diesmal weniger geplakt und gequaelt als sonst,
+                           <br>man last mich mehr in Ruhe, und ich gebe weniger
+                           <br>nach; weil ich glaübe endlich einmal genug getan zu
+                           <br>haben. Tacitus, im 24 Capitel de Moribus Germanorum,
+                           <br>nach dem er v. der Liebe der Teutschen zur Freiheit gesprochen, geht
+                           <br>auf ihre Spielsucht über. „ Aleam /: quod mirere :/ sobrii inter
+                           <br>„ feria exercent, tanta lucrandi, perdendive Temeritate, ut cum ommnia
+                           <br>„ defecerunt, extremo ac novissimo Jactu de Libertate et de Corpore
+                           <br>„ contendant. Victus voluntariam Servitutem adit, quamvis junior,
+                           <br>„ quamvis robustior, alligari se ac venire patitur. Ea est in Re prava
+                           <br>„ pervicacia: ipsi fidem vocant. &amp;c. &amp;c. „
+                           <br>Ich komme mir wie ein solcher alter Teutscher vor, der seine
+                           <br>Freiheit, seine Person, seinen Willen gefangen, und
+                           <br>sich zum Knechte hin gab – weil er seine Spiel Schuld nicht</p>
+                        
+                        <p>
+                           <br>II.
+                           <br>Wo, wie, wann das möglich sein wird – das weiß Gott – ich
+                           <br>kann mich nun einmal des Gefüls der Dienstbarkeit gegen
+                           <br>diese Menschen nicht erwehren, und jede Misshandlung kömmt
+                           <br>mir als eine verdiente Strafe meiner Unbesonnenheit vor.
+                           <br>Ich eile, ich kann dir noch mehr hierüber schreiben;
+                           <br>allein, in diesem Augenblike färt Major Schneider
+                           <br>mit seiner Frau bei mir an, mir ist also der heutige
+                           <br>Tag verloren. Lebe wol Theure Einzige! lebe wohl!
+                           <br>unaussprechlich Geliebte! und halte mich ja nicht
+                           <br>für unglüklich; denn alle Leiden des Menschlichen
+                           <br>Lebens, die doch noch nicht auf mir lasten, sind
+                           <br>nichts gegen das Bewustsein v. Dir, der Unaus=</p>
+                        
+                        <p>
+                           <br>II
+                           <br>Sprichliche geliebt zu seyn! –
+                           <br>Mit meinem Bruder nach Heiligenberg zu
+                           <br>kommen, da ich kaum 14 Tage weg bin, wäre
+                           <br>in einem Augenblike, wo Geschäfte mancher Art
+                           <br>auf mich warten zu auffallend, um nicht, als Diener
+                           <br>des Fürsten, den gerechtesten und bittersten Tadel
+                           <br>zu verdienen. Aus der Beilage, die ich sogleich
+                           <br>zu vernichten bitte, siehst du das man in K.
+                           <br>Alles wiß, was man in Klsruhe so künstlich zu
+                           <br>verbergen wähnt, siehst du, daß man dich für
+                           <br>die Entremetteuse in dieser Sache hält; denn das
+                           <br>Schloss mit der schönen Aussicht ist kein anderes</p>
+                        
+                        <p>
+                           <br>als das was du jezo bewonst. Ich halte die Briefe
+                           <br>v. Eisching für nichts als Verstellung, und ich bin
+                           <br>beinahe gewiß daß man nur die Catastrophe abwarten
+                           <br>will, um gegen Ch. zu caballiren. Wie gerne will
+                           <br>ich mich geirrt haben, wie gerne will ich mir von
+                           <br>dir sagen lassen, daß ich zu schwarz gesehen habe,
+                           <br>Lebe wol mein einziges Leben! mein Trost,
+                           <br>meine Hofnung meine Seeligkeit! tausend treue,
+                           <br>heisse Küsse der Liebe begleiten diesen Brief.
+                           <br>Ilg.</p>
+                        
+                        <p>
+                           <br>[unlesbar]</p>
+                        
+                        <p>
+                           <br>bezalen konnte, und was der Römer Pervicatia, Starrsinn
+                           <br>nannte, nenne auch ich mit meinen Landsleuten vor 2000
+                           <br>Jaren, servare fidem, Wort halten. Noch lieber möchte
+                           <br>ich es Religion nennen; denn daß ist nach meinem Sinne
+                           <br>die reine Religion, daß was gesprochen werde, gehalten werde.
+                           <br>Ich muß näher kommen, sonst erkennt meine Colma
+                           <br>noch nicht, wo ich hinaus will.
+                           <br>Ich habe in d. 13 Jaren, daß ich geheuratet bin, zwar
+                           <br>mit dem Wissen und genehmigung meiner Frau, von ihrem
+                           <br>Vermögen 4000 f gebraucht, eben so viel bin ich meiner
+                           <br>Schwiger mutter schuldig geworden; weil es unmöglich war
+                           <br>mit meiner Besoldung zu leben, wie es noch der fall bei
+                           <br>mir ist. So lange ich diesen weibern ihre Schuld nicht heim
+                           <br>zalen kann, betrachte ich mich – kann ich mich nicht be=</p>
+                        
+                        <p>
+                           <br>trachten, als einen freien Mann – und so wie es den Römern
+                           <br>erlaubt war einen Schuldner anzufassen, zu geisslen, selbst
+                           <br>zu verkaufen, so kommt es mir immer vor, daß ich nicht
+                           <br>mehr als der Knecht /: Servus :/ dieser Menschen seie, die
+                           <br>mir die Schuld täglich in Worten, Gebärden und Bliken
+                           <br>vorwerfen. Hier meine Colma! hast du nun den Schlüssel
+                           <br>zu meinem Betragen, das du bisher als Feigheit auslegtest.
+                           <br>Es ist das Resultat eines Gefüls das mir angeboren; oder
+                           <br>besser zu sagen eingeboren ist – ich fühle mich und
+                           <br>werde mich nie frei fühlen, eh ich diese Menschen
+                           <br>nicht befriediget habe. Ein Gläubiger ist mir heilig - unbe-
+                           <br>sonnen bin ich ein Schuldner geworden: aber nicht absicht-
+                           <br>lich, und ruhig, frei und mutvoll werde ich nie sein
+                           <br>eh ich meine Schulden nicht abgezalt habe.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           I.
+                           D. 16 July 1808.
+                           Rehmanns Ankunft einige Stunden Später, als dein Brief abging,
+                           wird dir erklärt haben, warum du Theuerste! mit lezter Post keinen
+                           Brief erhieltest, ich muß nur noch die Bemerkung hinzu=
+                           sezen, daß die Brief Post, die Schale nicht würde angenommen
+                           und ich den Brief nicht v. derselben getrennt haben: da
+                           übrigens Rehmann mich versicherte: er werde morgens um
+                           3 Uhr abgehn; so konnte ich ihn wol früher, als die Post,
+                           in Heiligenberg vermuten. Muß man sich denn
+                           immer gleich grämen, wenn unsre Wünsche nicht auf
+                           den berechneten Augenblik in Erfüllung gehen. –?– ich
+                           freue mich, bei dem Empfang der Schale nicht zugegen
+                           gewesen zu sein, nicht gesehn zu haben, wie du mir in
+                           deinem Herzen das Unrecht abgebethen daß du mir an=
+                           thatst. Und nun genug für heute und immer
+                           über diesen Gegenstand.!</p>
+                        
+                        <p>
+                           Ich werde diesmal weniger geplakt und gequaelt als sonst,
+                           man last mich mehr in Ruhe, und ich gebe weniger
+                           nach; weil ich glaübe endlich einmal genug getan zu
+                           haben. Tacitus, im 24 Capitel de Moribus Germanorum,
+                           nach dem er v. der Liebe der Teutschen zur Freiheit gesprochen, geht
+                           auf ihre Spielsucht über. „ Aleam /: quod mirere :/ sobrii inter
+                           „ feria exercent, tanta lucrandi, perdendive Temeritate, ut cum ommnia
+                           „ defecerunt, extremo ac novissimo Jactu de Libertate et de Corpore
+                           „ contendant. Victus voluntariam Servitutem adit, quamvis junior,
+                           „ quamvis robustior, alligari se ac venire patitur. Ea est in Re prava
+                           „ pervicacia: ipsi fidem vocant. &amp;c. &amp;c. „
+                           Ich komme mir wie ein solcher alter Teutscher vor, der seine
+                           Freiheit, seine Person, seinen Willen gefangen, und
+                           sich zum Knechte hin gab – weil er seine Spiel Schuld nicht</p>
+                        
+                        <p>
+                           II.
+                           Wo, wie, wann das möglich sein wird – das weiß Gott – ich
+                           kann mich nun einmal des Gefüls der Dienstbarkeit gegen
+                           diese Menschen nicht erwehren, und jede Misshandlung kömmt
+                           mir als eine verdiente Strafe meiner Unbesonnenheit vor.
+                           Ich eile, ich kann dir noch mehr hierüber schreiben;
+                           allein, in diesem Augenblike färt Major Schneider
+                           mit seiner Frau bei mir an, mir ist also der heutige
+                           Tag verloren. Lebe wol Theure Einzige! lebe wohl!
+                           unaussprechlich Geliebte! und halte mich ja nicht
+                           für unglüklich; denn alle Leiden des Menschlichen
+                           Lebens, die doch noch nicht auf mir lasten, sind
+                           nichts gegen das Bewustsein v. Dir, der Unaus=</p>
+                        
+                        <p>
+                           II
+                           Sprichliche geliebt zu seyn! –
+                           Mit meinem Bruder nach Heiligenberg zu
+                           kommen, da ich kaum 14 Tage weg bin, wäre
+                           in einem Augenblike, wo Geschäfte mancher Art
+                           auf mich warten zu auffallend, um nicht, als Diener
+                           des Fürsten, den gerechtesten und bittersten Tadel
+                           zu verdienen. Aus der Beilage, die ich sogleich
+                           zu vernichten bitte, siehst du das man in K.
+                           Alles wiß, was man in Klsruhe so künstlich zu
+                           verbergen wähnt, siehst du, daß man dich für
+                           die Entremetteuse in dieser Sache hält; denn das
+                           Schloss mit der schönen Aussicht ist kein anderes</p>
+                        
+                        <p>
+                           als das was du jezo bewonst. Ich halte die Briefe
+                           v. Eisching für nichts als Verstellung, und ich bin
+                           beinahe gewiß daß man nur die Catastrophe abwarten
+                           will, um gegen Ch. zu caballiren. Wie gerne will
+                           ich mich geirrt haben, wie gerne will ich mir von
+                           dir sagen lassen, daß ich zu schwarz gesehen habe,
+                           Lebe wol mein einziges Leben! mein Trost,
+                           meine Hofnung meine Seeligkeit! tausend treue,
+                           heisse Küsse der Liebe begleiten diesen Brief.
+                           Ilg.</p>
+                        
+                        <p>
+                           [unlesbar]</p>
+                        
+                        <p>
+                           bezalen konnte, und was der Römer Pervicatia, Starrsinn
+                           nannte, nenne auch ich mit meinen Landsleuten vor 2000
+                           Jaren, servare fidem, Wort halten. Noch lieber möchte
+                           ich es Religion nennen; denn daß ist nach meinem Sinne
+                           die reine Religion, daß was gesprochen werde, gehalten werde.
+                           Ich muß näher kommen, sonst erkennt meine Colma
+                           noch nicht, wo ich hinaus will.
+                           Ich habe in d. 13 Jaren, daß ich geheuratet bin, zwar
+                           mit dem Wissen und genehmigung meiner Frau, von ihrem
+                           Vermögen 4000 f gebraucht, eben so viel bin ich meiner
+                           Schwiger mutter schuldig geworden; weil es unmöglich war
+                           mit meiner Besoldung zu leben, wie es noch der fall bei
+                           mir ist. So lange ich diesen weibern ihre Schuld nicht heim
+                           zalen kann, betrachte ich mich – kann ich mich nicht be=</p>
+                        
+                        <p>
+                           trachten, als einen freien Mann – und so wie es den Römern
+                           erlaubt war einen Schuldner anzufassen, zu geisslen, selbst
+                           zu verkaufen, so kommt es mir immer vor, daß ich nicht
+                           mehr als der Knecht /: Servus :/ dieser Menschen seie, die
+                           mir die Schuld täglich in Worten, Gebärden und Bliken
+                           vorwerfen. Hier meine Colma! hast du nun den Schlüssel
+                           zu meinem Betragen, das du bisher als Feigheit auslegtest.
+                           Es ist das Resultat eines Gefüls das mir angeboren; oder
+                           besser zu sagen eingeboren ist – ich fühle mich und
+                           werde mich nie frei fühlen, eh ich diese Menschen
+                           nicht befriediget habe. Ein Gläubiger ist mir heilig - unbe-
+                           sonnen bin ich ein Schuldner geworden: aber nicht absicht-
+                           lich, und ruhig, frei und mutvoll werde ich nie sein
+                           eh ich meine Schulden nicht abgezalt habe.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

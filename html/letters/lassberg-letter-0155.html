@@ -1,0 +1,331 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (08.06.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>93</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0155">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0155</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Schur den 8 Juny. 1808 Morgens 7 Uhr.
+                           <br>Der Himmel mag wissen wo es felt, das du mein gestern Schon um 7 Uhr an
+                           <br>dich geschriebenen Brief noch nicht hast, theure Einzige! Die Aichnersche
+                           <br>Diensfertigkeit scheint sich zu vermindern, wenn man aus ihren Augen ist;
+                           <br>ich sende dir daher diesen Brief nicht mehr durch Sie, sondern v. Mengen aus pr
+                           <br>Estafette. Also morgen Liebe! gehet ihr hinab an den See, dort kömt Er und
+                           <br>füret euch hinüber; geht es hinauf nach Graubündten; oder hinein gerade ins Appenzell,
+                           <br>oder hinab an den Zürichsee, oder wol gar ins Schöne Berner Land? du weißt also nicht
+                           wo
+                           <br>du dich v. Ihr trennen kannst, oder musst, um das theure Thal zu gewinnen – du musst
+                           <br>meine Ewig geliebte! nicht vergessen daß du nur ein einzelnes, hilfloses Weib, dich
+                           auf der
+                           <br>nicht kleinen Reise bis in die Nähe Riedens, Gefaren und Mishandlungen aussezest;
+                           <br>daß eine einzeln reisende Frau eine Sonderbare Meinung, Neugierde, ja Verdacht erregt,
+                           <br>daß es nur v. einem unverschämten Zöllner oder Gastwirte abhängt, dich aufzuhalten
+                           <br>und deinen waren Namen anzugeben – Wenn du v. Friedrichstal aus wieder nach
+                           <br>Hlbrg zurükkehrest; so läßt sich die Sache so einrichten, daß Rosine dir auf
+                           <br>eine Tagreise nahe kömmt, wenn Theresens Rükkehr dir einmal bekannt ist, so
+                           <br>kannst du ja einen Tag für dich gewinnen und Sie in die Gegend bestellen, wo du
+                           <br>Th. antreffen sollst. Wenn das Schiksal gnädig gegen uns ist, so muß man es nicht
+                           <br>versuchen – ist aber das was ich sagte nicht der Fall, willst du nicht nach
+                           <br>Hlbrg zurükkehren, kömmt Th. nicht über den See zurük, und fürchtest du
+                           <br>keine Gelegenheit zu haben später in die Schweiz zu gehen; so gehe in Gottes-
+                           <br>namen, unter Gottes heiligstem Segen, mit mut und standhaftigkeit bewaffnet
+                           <br>und komme wol und bald wieder; ja wenn du dich ihr anvertrauen könntest,
+                           <br>dann gieng alles leichter – kann das aber nicht Sein, o so warte, Sicherheit ist</p>
+                        
+                        <p>
+                           <br>ist doch das erste Bedingniss bei der Sache. Ich sage dir dabei nichts v. den
+                           <br>Empfindungen meines eignen Herzens, dies mus schweigen, wenn die
+                           <br>Rede davon ist, dir eine Freude zu machen; aber ich kann dir nicht verhelen,
+                           <br>das ich in immerwährenden Ängsten bin, bis ich weiss: ob du an den Fus des
+                           <br>Wikons gereiset bist, oder nicht? im leztern falle, würde ich Samstag abends
+                           <br>nach H. kommen und am Montag frühe wieder hieher zurük keren.
+                           <br>2.) Über die Idéen Ahlefelds und des Ldgrvn habe ich warlich lachen müssen,
+                           <br>und du hast gut geantwortet: allein, ich hätte ihm auch gesagt das all
+                           <br>das keine andre Tendenz hat als um die übergabe neuerdings zu verzögern,
+                           <br>denn ich bin vollkommen überzeugt, das A. nie schliessen und übergeben
+                           <br>wird wenn mann ihn nicht dazu zwingt, es wäre wirklich gut wenn der
+                           <br>Ldgrv. selbst hinginge. Aber was du ihm von dem abgebrochenen holzhandel
+                           <br>sagst, kann ich nicht verstehen, ich glaubte v. dir gehört z. haben, das
+                           <br>das handelshaus Popper sich erklärt habe, alle dem H. v. Wimmer ge-
+                           <br>Bedingungen
+                           <br>machte Verbindungen zu erfüllen, warum betreibt man dies nicht?
+                           <br>3.) Der Brief des Praesid Westerholt, ist aufs gelindeste gesagt ohne Sinn, um
+                           <br>nicht zu sagen unsinnig; er spricht v. nichts als Recht und Gerechtigkeit und
+                           <br>verurteilt doch H. v. Aichner schon vorläufig, ohne ein aktenstük gesehen zu
+                           <br>haben, das seine Schuld erwiese, sagt: qu'il serait dangereux de le vouloir sauver.
+                           <br>Compromittirt den armen h. kayser auf die haesslichste weise bei seiner Fürstin, v
+                           <br>Und solche menschen sind nun am Taxischen hofe allmächtig!!!
+                           <br>Was wir gestern früh v. Regensburg erhielten, sende ich der Fürstin in Copia,
+                           <br>es scheint, obschon vom 3' dieses, noch nicht das Resultat jener Deliberation</p>
+                        
+                        <p>
+                           <br>zu sein, welcher die Vorschläge der Fürsten unterworfen wurden; wir bekom̅en
+                           <br>also übermorgen vielleicht wieder eine neue Resolution, welche um beliebter Consequenz
+                           <br>willen der vorhergehenden gerade zu wiedersprechen wird. Ein Glük wenn h. v.
+                           <br>Imhof nicht nach Regensburg kömmt: allein, ein grosses unglük für Aichner
+                           <br>und die ganze nachbarschaft, wenn er als dirigirender Cameral Beamter in Beuren
+                           <br>oder überhaupt in der obern Herrschaft bleiben sollte!
+                           <br>4) Die Cartabianca fand ich wol in deinem Briefe, aber Lascence Schreiben
+                           <br>keine Spur, solang ich dies nicht habe kann ich hier das Geld nicht heben.
+                           <br>5.) Tausend Dank für das niedliche kleine Liedchen, da ich aber noch alle
+                           <br>abend ein wenig fieber habe, so habe ich Chanter, rire et boire aus meiner
+                           <br>Tages Ordnung verban̅t; mit dem aimer aber bleibt es beim alten und wenn
+                           <br>ich in diesem augenblike neben jemand gewissen sässe; so würde ich hinzu
+                           <br>sezen: en comencant par la voisine!
+                           <br>6.) Mit der eisernen Türe ist wol geschehen, und ich bin froh dass mann nun nicht
+                           <br>mer die Revue der hlgberger Neugierigen passiren muss, um frische Luft zu schöpfen.
+                           <br>Noch ist das Wetter trübe und stürmisch und scheint noch einige Tage so bleiben
+                           <br>zu wollen, also
+                           <br>7.) wird unser heiliger Bamm so bald keinen grünen kranz bekommen, doch hofe
+                           <br>ich dass du Th. nicht wirst abreisen lassen, one ihr zuvor die Höle gezeigt zu
+                           <br>haben, du sagst mir auch nicht ein Wörtchen, wie die Andern den hlgnberg,
+                           <br>seine umgebungen und seine aussichten gefunden haben! und doch ligt mir
+                           <br>auch das an. Wenn du aus deinem Cabinetchen etwas niedliches machen
+                           <br>willst; so must du durchaus den hässlichen alten ofen darinn abbrechen</p>
+                        
+                        <p>
+                           <br>lassen, dann gewünnest d. viel Raum, so viel um ein niedliches kleines Ruhe=
+                           <br>bettchen darinn aufzuschlagen, um darauf nach d. Baden sich zu erholen.
+                           <br>8.) Meine Akazien möchte ich wol blühen sehen, noch lieber aber die Küsse
+                           <br>auf deinen Süssen lippen! von dir hängt es ab, ob ich Samstags kommen
+                           <br>darf? auf diesen fall bitte ich dich, um ein kleines Kämmerchen, wo Mad:
+                           <br>Zepf wonte, und um ein par Buchstaben, die mir dein Zuhausesein versichern.
+                           <br>Daß du gestern 5 Uhr abends meinen Brief den ich an Aichners sandte noch
+                           <br>nicht hattest, ist mir ein Beweis der Gleichgiltigkeit mit welcher diese die Sache
+                           <br>besorgten; ich sende dir daher d. Gegenwärtigen per Estafette.
+                           <br>Deinen Brief an d. Landgraven kann ich erst morgen besorgen; ich erhielt
+                           <br>einen v. ihm vom 25 May über DonauEschingen, worinn er zwar meine hieherReise
+                           <br>billigt, mich aber schon wieder in Donaueschingen vermutet.
+                           <br>Und nun lebe wol, Einzige, unausprechliche! füret dich dein Stern in die
+                           <br>Nähe unserer lieben Talbewoner; so küsse tausend Segen auf das Antliz unsers
+                           <br>kleinen Engels, mein Geist, meine Wünsche, meine Küsse begleiten dich dahin;
+                           <br>willst du aber diese heilige Wallfart auf eine bequemere und mehr sichere
+                           <br>Zeit aufsparen; so füret mein Stern mich Samstags gewiss in deine Arme,
+                           <br>in den himmel, dessen Seligkeit nur ich ganz empfinden ganz geniessen kann!
+                           <br>Süsses, holdes, einziges Leben! du mein alles und ewig mein einziges alles!
+                           <br>empfange den heiligen, heissen kuss unaussprechlicher Liebe!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Schur den 8 Juny. 1808 Morgens 7 Uhr.
+                           Der Himmel mag wissen wo es felt, das du mein gestern Schon um 7 Uhr an
+                           dich geschriebenen Brief noch nicht hast, theure Einzige! Die Aichnersche
+                           Diensfertigkeit scheint sich zu vermindern, wenn man aus ihren Augen ist;
+                           ich sende dir daher diesen Brief nicht mehr durch Sie, sondern v. Mengen aus pr
+                           Estafette. Also morgen Liebe! gehet ihr hinab an den See, dort kömt Er und
+                           füret euch hinüber; geht es hinauf nach Graubündten; oder hinein gerade ins Appenzell,
+                           oder hinab an den Zürichsee, oder wol gar ins Schöne Berner Land? du weißt also nicht
+                           wo
+                           du dich v. Ihr trennen kannst, oder musst, um das theure Thal zu gewinnen – du musst
+                           meine Ewig geliebte! nicht vergessen daß du nur ein einzelnes, hilfloses Weib, dich
+                           auf der
+                           nicht kleinen Reise bis in die Nähe Riedens, Gefaren und Mishandlungen aussezest;
+                           daß eine einzeln reisende Frau eine Sonderbare Meinung, Neugierde, ja Verdacht erregt,
+                           daß es nur v. einem unverschämten Zöllner oder Gastwirte abhängt, dich aufzuhalten
+                           und deinen waren Namen anzugeben – Wenn du v. Friedrichstal aus wieder nach
+                           Hlbrg zurükkehrest; so läßt sich die Sache so einrichten, daß Rosine dir auf
+                           eine Tagreise nahe kömmt, wenn Theresens Rükkehr dir einmal bekannt ist, so
+                           kannst du ja einen Tag für dich gewinnen und Sie in die Gegend bestellen, wo du
+                           Th. antreffen sollst. Wenn das Schiksal gnädig gegen uns ist, so muß man es nicht
+                           versuchen – ist aber das was ich sagte nicht der Fall, willst du nicht nach
+                           Hlbrg zurükkehren, kömmt Th. nicht über den See zurük, und fürchtest du
+                           keine Gelegenheit zu haben später in die Schweiz zu gehen; so gehe in Gottes-
+                           namen, unter Gottes heiligstem Segen, mit mut und standhaftigkeit bewaffnet
+                           und komme wol und bald wieder; ja wenn du dich ihr anvertrauen könntest,
+                           dann gieng alles leichter – kann das aber nicht Sein, o so warte, Sicherheit ist</p>
+                        
+                        <p>
+                           ist doch das erste Bedingniss bei der Sache. Ich sage dir dabei nichts v. den
+                           Empfindungen meines eignen Herzens, dies mus schweigen, wenn die
+                           Rede davon ist, dir eine Freude zu machen; aber ich kann dir nicht verhelen,
+                           das ich in immerwährenden Ängsten bin, bis ich weiss: ob du an den Fus des
+                           Wikons gereiset bist, oder nicht? im leztern falle, würde ich Samstag abends
+                           nach H. kommen und am Montag frühe wieder hieher zurük keren.
+                           2.) Über die Idéen Ahlefelds und des Ldgrvn habe ich warlich lachen müssen,
+                           und du hast gut geantwortet: allein, ich hätte ihm auch gesagt das all
+                           das keine andre Tendenz hat als um die übergabe neuerdings zu verzögern,
+                           denn ich bin vollkommen überzeugt, das A. nie schliessen und übergeben
+                           wird wenn mann ihn nicht dazu zwingt, es wäre wirklich gut wenn der
+                           Ldgrv. selbst hinginge. Aber was du ihm von dem abgebrochenen holzhandel
+                           sagst, kann ich nicht verstehen, ich glaubte v. dir gehört z. haben, das
+                           das handelshaus Popper sich erklärt habe, alle dem H. v. Wimmer ge-
+                           Bedingungen
+                           machte Verbindungen zu erfüllen, warum betreibt man dies nicht?
+                           3.) Der Brief des Praesid Westerholt, ist aufs gelindeste gesagt ohne Sinn, um
+                           nicht zu sagen unsinnig; er spricht v. nichts als Recht und Gerechtigkeit und
+                           verurteilt doch H. v. Aichner schon vorläufig, ohne ein aktenstük gesehen zu
+                           haben, das seine Schuld erwiese, sagt: qu'il serait dangereux de le vouloir sauver.
+                           Compromittirt den armen h. kayser auf die haesslichste weise bei seiner Fürstin, v
+                           Und solche menschen sind nun am Taxischen hofe allmächtig!!!
+                           Was wir gestern früh v. Regensburg erhielten, sende ich der Fürstin in Copia,
+                           es scheint, obschon vom 3' dieses, noch nicht das Resultat jener Deliberation</p>
+                        
+                        <p>
+                           zu sein, welcher die Vorschläge der Fürsten unterworfen wurden; wir bekom̅en
+                           also übermorgen vielleicht wieder eine neue Resolution, welche um beliebter Consequenz
+                           willen der vorhergehenden gerade zu wiedersprechen wird. Ein Glük wenn h. v.
+                           Imhof nicht nach Regensburg kömmt: allein, ein grosses unglük für Aichner
+                           und die ganze nachbarschaft, wenn er als dirigirender Cameral Beamter in Beuren
+                           oder überhaupt in der obern Herrschaft bleiben sollte!
+                           4) Die Cartabianca fand ich wol in deinem Briefe, aber Lascence Schreiben
+                           keine Spur, solang ich dies nicht habe kann ich hier das Geld nicht heben.
+                           5.) Tausend Dank für das niedliche kleine Liedchen, da ich aber noch alle
+                           abend ein wenig fieber habe, so habe ich Chanter, rire et boire aus meiner
+                           Tages Ordnung verban̅t; mit dem aimer aber bleibt es beim alten und wenn
+                           ich in diesem augenblike neben jemand gewissen sässe; so würde ich hinzu
+                           sezen: en comencant par la voisine!
+                           6.) Mit der eisernen Türe ist wol geschehen, und ich bin froh dass mann nun nicht
+                           mer die Revue der hlgberger Neugierigen passiren muss, um frische Luft zu schöpfen.
+                           Noch ist das Wetter trübe und stürmisch und scheint noch einige Tage so bleiben
+                           zu wollen, also
+                           7.) wird unser heiliger Bamm so bald keinen grünen kranz bekommen, doch hofe
+                           ich dass du Th. nicht wirst abreisen lassen, one ihr zuvor die Höle gezeigt zu
+                           haben, du sagst mir auch nicht ein Wörtchen, wie die Andern den hlgnberg,
+                           seine umgebungen und seine aussichten gefunden haben! und doch ligt mir
+                           auch das an. Wenn du aus deinem Cabinetchen etwas niedliches machen
+                           willst; so must du durchaus den hässlichen alten ofen darinn abbrechen</p>
+                        
+                        <p>
+                           lassen, dann gewünnest d. viel Raum, so viel um ein niedliches kleines Ruhe=
+                           bettchen darinn aufzuschlagen, um darauf nach d. Baden sich zu erholen.
+                           8.) Meine Akazien möchte ich wol blühen sehen, noch lieber aber die Küsse
+                           auf deinen Süssen lippen! von dir hängt es ab, ob ich Samstags kommen
+                           darf? auf diesen fall bitte ich dich, um ein kleines Kämmerchen, wo Mad:
+                           Zepf wonte, und um ein par Buchstaben, die mir dein Zuhausesein versichern.
+                           Daß du gestern 5 Uhr abends meinen Brief den ich an Aichners sandte noch
+                           nicht hattest, ist mir ein Beweis der Gleichgiltigkeit mit welcher diese die Sache
+                           besorgten; ich sende dir daher d. Gegenwärtigen per Estafette.
+                           Deinen Brief an d. Landgraven kann ich erst morgen besorgen; ich erhielt
+                           einen v. ihm vom 25 May über DonauEschingen, worinn er zwar meine hieherReise
+                           billigt, mich aber schon wieder in Donaueschingen vermutet.
+                           Und nun lebe wol, Einzige, unausprechliche! füret dich dein Stern in die
+                           Nähe unserer lieben Talbewoner; so küsse tausend Segen auf das Antliz unsers
+                           kleinen Engels, mein Geist, meine Wünsche, meine Küsse begleiten dich dahin;
+                           willst du aber diese heilige Wallfart auf eine bequemere und mehr sichere
+                           Zeit aufsparen; so füret mein Stern mich Samstags gewiss in deine Arme,
+                           in den himmel, dessen Seligkeit nur ich ganz empfinden ganz geniessen kann!
+                           Süsses, holdes, einziges Leben! du mein alles und ewig mein einziges alles!
+                           empfange den heiligen, heissen kuss unaussprechlicher Liebe!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.073611, 9.293333], label: "Scheer", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

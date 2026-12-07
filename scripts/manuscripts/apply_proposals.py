@@ -86,12 +86,12 @@ def apply_letter(prop: dict, entries: dict, dry: bool) -> tuple[list, list]:
         if target is not None:
             t = toks[target["start_tok"]]
             cur = target["attrs"]
-            if cur.get("type") == "witness" and cur.get("key") == key and cur.get("resp"):
+            if cur.get("type") in ("witness", "manuscript") and cur.get("key") == key and cur.get("resp"):
                 skipped.append({**rec, "why": "already applied"})
                 if wid:
                     mention_targets.setdefault(wid, res)  # still ensure the note entry
                 continue
-            new_raw = set_attrs(t.raw, {"type": "witness", "key": key, "resp": RESP})
+            new_raw = set_attrs(t.raw, {"type": "manuscript", "key": key, "resp": RESP})
             edits.append((t.pos, t.pos + len(t.raw), new_raw))
             rec["mode"] = "retype"
         else:
@@ -120,7 +120,7 @@ def apply_letter(prop: dict, entries: dict, dry: bool) -> tuple[list, list]:
                 skipped.append({**rec, "why": "overlaps another edit"})
                 continue
             used_spans.append((abs_s, abs_e))
-            open_tag = f'<rs type="witness" key="{escape(key)}" resp="{RESP}">'
+            open_tag = f'<rs type="manuscript" key="{escape(key)}" resp="{RESP}">'
             edits.append((abs_s, abs_s, open_tag))
             edits.append((abs_e, abs_e, "</rs>"))
             rec["mode"] = "wrap"

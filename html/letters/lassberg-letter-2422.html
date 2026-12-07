@@ -1,0 +1,268 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Franz Viktor Pfeiffer an Joseph von Laßberg (03.05.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11510 (HS00848999)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2799</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stuttgart am 3. mai 1843.
+                           <br>Hochwolgeborner herr baron,
+                           <br>verehrtester herr und freund!
+                           <br>Ein heftiger grippanfall, der mich einige zeit an zimmer u. bett
+                           <br>fesselte und der noch nicht völlig gehoben ist, hinderte mich, Ihren
+                           <br>freundlichen brief vom 22. april, wie ich gewünscht hätte, sogleich
+                           <br>zu beantworten. Indem ich es jetzt thue, wollen Sie die kürze
+                           <br>dieser zeilen gefälligst entschuldigen.
+                           <br>Die das habsburgische urbar betreffende stelle Ihres briefes habe
+                           <br>ich dem ausschuße des liter. vereins sogleich mitgetheilt und von dem-
+                           <br>selben den auftrag erhalten, Ihnen für Ihre bereitwillige güte vor-
+                           <br>läufig den herzlichsten dank auszusprechen, zugleich mit der ver-
+                           <br>sicherung, daß Ihre an die mittheilung Ihrer hs. geknüpften
+                           <br>bedingungen: also „vollständiges topographisches register und geo-
+                           <br>graphische noten über die ietzigen politischen und statistischen
+                           <br>verhältniße der im urbar angeführten orte“, bei der heraus-
+                           <br>gabe genau erfüllt werden sollen. Prof. Stælin hat sich erbo-
+                           <br>ten, diesen theil der arbeit zu übernehmen, und es laßt sich
+                           <br>erwarten, daß dieser treffliche gelehrte denselben aufs gründlichste
+                           <br>behandeln werde. – Wenn Sie die hs. hieher schicken, so haben</p>
+                        
+                        <p>
+                           <br>Sie wol die güte die frist, die Sie uns zur abschrift gönnen, selbst zu
+                           <br>bestim̃en, und ich hoffe sie unter allen umständen aufs pünkt-
+                           <br>lichste einhalten zu können. Daß Sie für die hs. selbst nichts zu
+                           <br>befürchten haben dürfen, glaube ich Sie nicht erst versichern zu
+                           <br>müßen: fremdes eigenthum halte ich im̃er wie ein heiligthum, und
+                           <br>bewache es eben so sorgfältig u. ängstlich wie ein solches.
+                           <br>Für die bereitwillige gewährung meiner zweiten bitte in be-
+                           <br>treff der predigten des Niklaus v. Straßburg danke ich Ihnen,
+                           <br>verehrtester herr baron, aufs herzlichste. Die hs. ist, wie ich
+                           <br>bestim̃t weiß, eigenthum des hochwürdigen herren J. Stülz,
+                           <br>und ich darf somit von Ihrer gütigen verwendung das beste
+                           <br>hoffen. Die hs. kann entweder unter meiner addreße, oder
+                           <br>wenn es sicherer scheint, unter folgender an mich geschickt
+                           <br>werden: „An die J. G. Cotta'sche Verlagshandlung in Stuttgart,
+                           <br>zu handen des Fr. Pfeiffer (Sophienstraße 10/3)". Auf diese
+                           <br>weise erhielt ich auch von prof. Grieshaber die Barlaamhs.,
+                           <br>und gelangt alles sicher in meine hände.
+                           <br>Ihre bemerkung hinsichtlich des „Fritz v. Zolre" finde ich
+                           <br>ganz richtig und kann zu meiner entschuldigung nur anführen,
+                           <br>daß ich mich lange mit dem gedanken trug, das schoene büchlein
+                           <br>in irgend einer gelehrten zeitung zu besprechen, und darin mei-
+                           <br>ne gemachten merke niederzulegen. Nur meine mühsamen, mañig-</p>
+                        
+                        <p>
+                           <br>faltigen arbeiten haben mich bisdahin an der ausführung dieser
+                           <br>meiner absicht verhindert. aufgeschoben bleibt aber darum nicht
+                           <br>aufgehoben! und gut ding braucht zeit. übrigens herrscht bei den
+                           <br>kritischen journalen, mit denen ich bis dahin in verbindung stehe,
+                           <br>der neuen jenaischen L. Z. und den Münchener gelehrten anzei-
+                           <br>gen, die löbliche (?) sitte, die recensionen jahrelang liegen zu-
+                           <br>laßen, und immer erst das alte vorwegzunehmen. Ich habe hierin
+                           <br>schon ärgerliche erfahrungen gemacht, und gerade an den beiden
+                           <br>genanten orten anzeigen liegen, die schon über ein jahr auf erle-
+                           <br>digung harren. Eben fällt mir ein, daß von Ihrem Fritz v. Zolre
+                           <br>auch in den Brockhausischen „blättern für lit. unterhaltung“
+                           <br>vor einiger zeit eine anzeige stund; im falle Ihnen diese
+                           <br>blätter nicht zugänglich sind, mache ich mir ein vergnügen
+                           <br>daraus, Ihnen eine abschrift davon zu zuschicken.
+                           <br>Entschuldigen Sie meine schlechte schrift durch mein noch
+                           <br>nicht gehobenes unwolsein: das nächstemal hoff' ich es
+                           <br>beßer machen zu können.
+                           <br>Mit herzlichen grüßen an Sie, verehrtester herr baron,
+                           <br>und die lieben Ihrigen
+                           <br>Euer hochwolgeboren
+                           <br>verehrungsvollst ergebener
+                           <br>Franz Pfeiffer.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stuttgart am 3. mai 1843.
+                           Hochwolgeborner herr baron,
+                           verehrtester herr und freund!
+                           Ein heftiger grippanfall, der mich einige zeit an zimmer u. bett
+                           fesselte und der noch nicht völlig gehoben ist, hinderte mich, Ihren
+                           freundlichen brief vom 22. april, wie ich gewünscht hätte, sogleich
+                           zu beantworten. Indem ich es jetzt thue, wollen Sie die kürze
+                           dieser zeilen gefälligst entschuldigen.
+                           Die das habsburgische urbar betreffende stelle Ihres briefes habe
+                           ich dem ausschuße des liter. vereins sogleich mitgetheilt und von dem-
+                           selben den auftrag erhalten, Ihnen für Ihre bereitwillige güte vor-
+                           läufig den herzlichsten dank auszusprechen, zugleich mit der ver-
+                           sicherung, daß Ihre an die mittheilung Ihrer hs. geknüpften
+                           bedingungen: also „vollständiges topographisches register und geo-
+                           graphische noten über die ietzigen politischen und statistischen
+                           verhältniße der im urbar angeführten orte“, bei der heraus-
+                           gabe genau erfüllt werden sollen. Prof. Stælin hat sich erbo-
+                           ten, diesen theil der arbeit zu übernehmen, und es laßt sich
+                           erwarten, daß dieser treffliche gelehrte denselben aufs gründlichste
+                           behandeln werde. – Wenn Sie die hs. hieher schicken, so haben</p>
+                        
+                        <p>
+                           Sie wol die güte die frist, die Sie uns zur abschrift gönnen, selbst zu
+                           bestim̃en, und ich hoffe sie unter allen umständen aufs pünkt-
+                           lichste einhalten zu können. Daß Sie für die hs. selbst nichts zu
+                           befürchten haben dürfen, glaube ich Sie nicht erst versichern zu
+                           müßen: fremdes eigenthum halte ich im̃er wie ein heiligthum, und
+                           bewache es eben so sorgfältig u. ängstlich wie ein solches.
+                           Für die bereitwillige gewährung meiner zweiten bitte in be-
+                           treff der predigten des Niklaus v. Straßburg danke ich Ihnen,
+                           verehrtester herr baron, aufs herzlichste. Die hs. ist, wie ich
+                           bestim̃t weiß, eigenthum des hochwürdigen herren J. Stülz,
+                           und ich darf somit von Ihrer gütigen verwendung das beste
+                           hoffen. Die hs. kann entweder unter meiner addreße, oder
+                           wenn es sicherer scheint, unter folgender an mich geschickt
+                           werden: „An die J. G. Cotta'sche Verlagshandlung in Stuttgart,
+                           zu handen des Fr. Pfeiffer (Sophienstraße 10/3)". Auf diese
+                           weise erhielt ich auch von prof. Grieshaber die Barlaamhs.,
+                           und gelangt alles sicher in meine hände.
+                           Ihre bemerkung hinsichtlich des „Fritz v. Zolre" finde ich
+                           ganz richtig und kann zu meiner entschuldigung nur anführen,
+                           daß ich mich lange mit dem gedanken trug, das schoene büchlein
+                           in irgend einer gelehrten zeitung zu besprechen, und darin mei-
+                           ne gemachten merke niederzulegen. Nur meine mühsamen, mañig-</p>
+                        
+                        <p>
+                           faltigen arbeiten haben mich bisdahin an der ausführung dieser
+                           meiner absicht verhindert. aufgeschoben bleibt aber darum nicht
+                           aufgehoben! und gut ding braucht zeit. übrigens herrscht bei den
+                           kritischen journalen, mit denen ich bis dahin in verbindung stehe,
+                           der neuen jenaischen L. Z. und den Münchener gelehrten anzei-
+                           gen, die löbliche (?) sitte, die recensionen jahrelang liegen zu-
+                           laßen, und immer erst das alte vorwegzunehmen. Ich habe hierin
+                           schon ärgerliche erfahrungen gemacht, und gerade an den beiden
+                           genanten orten anzeigen liegen, die schon über ein jahr auf erle-
+                           digung harren. Eben fällt mir ein, daß von Ihrem Fritz v. Zolre
+                           auch in den Brockhausischen „blättern für lit. unterhaltung“
+                           vor einiger zeit eine anzeige stund; im falle Ihnen diese
+                           blätter nicht zugänglich sind, mache ich mir ein vergnügen
+                           daraus, Ihnen eine abschrift davon zu zuschicken.
+                           Entschuldigen Sie meine schlechte schrift durch mein noch
+                           nicht gehobenes unwolsein: das nächstemal hoff' ich es
+                           beßer machen zu können.
+                           Mit herzlichen grüßen an Sie, verehrtester herr baron,
+                           und die lieben Ihrigen
+                           Euer hochwolgeboren
+                           verehrungsvollst ergebener
+                           Franz Pfeiffer.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

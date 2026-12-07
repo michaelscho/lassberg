@@ -1,0 +1,471 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (11.03.1813).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>254</p>
+                        <p><strong>Registernummer (Harris): </strong>170</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0253">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0253</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>254.
+                           <br>Donauoeschingen d. 11. Maerz 1813.
+                           <br>Durchlauchtigste!
+                           <br>gnaedigste Fürstin!
+                           <br>Daß ich nicht früher als heute die Feder ergreiffe an Euere Durchlaucht
+                           <br>zu schreiben, ist keine andere Ursache, als weil die in unserer Wonung
+                           <br>gehaltene Versteigerung, der ich vom Morgen bis Nachts beiwonen muste, und
+                           <br>die damit, und mit der Erbs Verhandelung überhaupt verbundenen mancherlei
+                           <br>Geschäfte, mir die Zeit und die gehörige Stimmung raubten, in der ich
+                           <br>im Stande gewesen wäre an Euere Durchlaucht zu schreiben.
+                           <br>Zu erst genehmigen Sie, gnädigste Frau! meinen innigst gefühlten untertänigsten
+                           <br>Dank für die gütige Teilname an meinem unersezlichen Verlurst. Mehr
+                           <br>brauche ich hierüber nicht zu sagen, da meine Fürstin mein Herz beßer kennt,
+                           <br>als irgend jemand. Auch dafür dankt E. D: mein Herz ebenso
+                           <br>innig, daß Sie, so sehnlichst wünschten, mein Schiksal in einer</p>
+                        
+                        <p>
+                           <br>art z. verbeßern, die mich wenigstens für die Zukunft außer aller Nahrungssorg
+                           <br>sezen würde: allein, erlauben E. D. noch einmal und zwar in aller Ihnen
+                           <br>schuldigen Verehrung, eine untertänigste Vorstellung z. wagen:
+                           <br>Sie haben bisher den allgemein bezeugten Ruhm für sich, keine Gelegen-
+                           <br>heit, keinen Anlas versäumt z. haben, wo sie nicht ganz oder doch
+                           <br>zum teil reducible Besoldungen, dem pupillarschen Schuldentilgungsfond
+                           <br>zugewendet haben. Sie haben dies in Gemäßheit der v. Ihnen genehmigt
+                           <br>Administrations Grundsäze, u. in Gemäßheit jener directiven Ansichten
+                           <br>getan, welche Ihnen die Obervormundschaft hierüber eröffnet hat. So ist
+                           <br>d. allgemeine Stimme! ich, der ds Glük hat E. D. näher z. kennen, darf
+                           <br>sagen: Sie haben es in Gemäßheit jener Ihnen eigenen intuitiven Erkent-
+                           <br>niße getan, welche Ihnen die Hebung ds pupillar: FinanzEtats zur heilig
+                           <br>Pflicht machten. Warum wollen Sie gnädigste Frau jezt mehr thun als
+                           <br>notwendig ist? Die Zulage von f 400 für meinen Bruder ist wahrlich durch
+                           <br>nichts z. motiviren, u. er war unter allen hier wohnenden Menschen gewis der-</p>
+                        
+                        <p>
+                           <br>jenige der sich am lezten derselben versah. von meinen Schwestern sage ich nichts,
+                           <br>die ihnen zugedachte Gnade, muß in den Schranken ds billigen und Mäßigen
+                           <br>sein, da selbst die Collegien nichts dagegen z. erinnern fanden: aber die Be-
+                           <br>soldung d. E. D. mir zugedacht haben, drükt mich schwer auf der Seele, wenn Sie
+                           <br>gdgste Frau! darauf bestehen sollten. Wären d. Finanz umstände ds Fürsten v. der art,
+                           <br>dß er solche Besoldungen geben könnte; so würde ich mich keinen Augenblik bedenk
+                           <br>sie anzunehmen u. zwar mit dem innigsten Danke; denn ich glaube im Stande
+                           <br>zu sein, eine solche Besoldung ab durch meinen Eifer, durch meine Treue, durch
+                           <br>meinen Fleiß abverdienen z. können: allein, geruhen Sie gnädigste Fürstin,
+                           <br>einen Blik auf ds schöne Werk, dß Sie unter so vielen W Wiedersprüchen, mit
+                           <br>männlichem Geiste, begonnen u. zum Teile schon ausgeführt haben, z.
+                           <br>werfen! Warum jezt die Harmonie eines so rühmlich Unternehmens</p>
+                        
+                        <p>
+                           <br>durch eine Inconsequenz stören? Glauben Sie mir gndgste Frau! Die Manen
+                           <br>meines Verklärten Vaters, würden nicht weniger getröstet auf seine
+                           <br>Kinder herab sehen, wenn E. D. den Pfad den sie sich im Administrations-
+                           <br>fache selbst vorgezeichnet haben, unverrükt fortwandelten, als wenn
+                           <br>Sie z. gunsten eines seiner Nachgelaßenen, eine Abweichung machten.
+                           <br>Der Zustand seines rükgelaßenen Vermögens, beweißt unwiedersprechlich,
+                           <br>daß ihm während 62 Dienstjaren der Nuze seines Fürsten näher anlag als sein
+                           <br>eigener. Ich habe mich schon schriftlich darüber erklärt, ich habe es gewagt E. D.
+                           <br>bei meiner lezten Anwesenheit in Hlgnberg es mündlich zu äußern, ich
+                           <br>wiederhole es hier abermals, eine Zulage von 4 - 500 f ist alles was ich in
+                           <br>diesem Augenblike z. Sicherung meiner häußlich Bedürfniße bedarf, u.
+                           <br>mehr als ich brauche habe ich mir nie gewünschten. Wie unaussprechlich -
+                           <br>A.</p>
+                        
+                        <p>
+                           <br>schmeichelhaft u. tröstend müßte es für mich sein, wenn E. D. dazu Gelegenheit übrig
+                           <br>ließen, daß unser junger gdgster Fürst bei seinem Rggsantritte, durch meine
+                           <br>geleistete Dienste sich bewogen fände, zu denen bereits v. E. D. empfangenen
+                           <br>Gnaden noch etwas aus dem seinigen beizufügen? – Wie kann aber dies sein,
+                           <br>wen d. druchl Vormünderin schon über einmal thut, was der successive Lohn
+                           <br>guter u. vieljäriger Dienste sein sollte? – ich muß es, so unangenehm es
+                           <br>immer E. D. zu hören sein mag, ich muß es wiederholen: in jedermanns
+                           <br>Augen müßte ich als ein mit Gnaden überhäufter Günstling erscheinen, u. wie
+                           <br>muß ich mir selbst vorkommen! jeder Anlas, wo v. E. D. eine unverdiente begünstigung
+                           <br>gegen ds System u. den Nuzen ds Fürsten verlangt würde, müßte mich sprachlos
+                           <br>machen, u. der Mund der bisher so frei u. laut für Recht u. Warheit
+                           <br>sprach, müßte verstummen; weil sein inneres bewustsein ihn lähmen würde.</p>
+                        
+                        <p>
+                           <br>den 13 Maerz 1813.
+                           <br>So eben erhalte ich Eurer Durchlaucht gnädigstes Schreiben vom 11.t
+                           <br>dieses und ds eingeschloßene Protocoll. – Was kann ich nun
+                           <br>mehr sagen, da die Sache geschehen ist, da sie nicht nur ohne mein
+                           <br>Zuthun; sondern so gar gegen alle meine Vorstellungen gescheh ist!
+                           <br>Ich sehe nun wol ein dß E: D: zuviel avancirt hatten, um wieder
+                           <br>zurük zugehen: aber warum muste auch so viel avancirt werden?
+                           <br>Ich überlege nun nur noch ob ich es annehmen; oder auf eine
+                           <br>dankbare aber bescheidene Weise auf ds jenige antragen soll,
+                           <br>was ich für billig hielte u. mir selbst gewünschen hatte? –
+                           <br>Ohne Zweifel würde ich v. allen sogenannten gescheidten Leuten als
+                           <br>ein braver Thor darüber ausgelacht werden: aber ds würde mich auch
+                           <br>nicht einen Augenblik abhalten, wenn mir nicht eine Befürchtniß</p>
+                        
+                        <p>
+                           <br>v. ganz anderer Art sich in den Weg stellte! Müste mein Benehmen,
+                           <br>obschon mir Pflicht u. Ehrgefühl es vorschrieben, einen Schatten auf die Hand-
+                           <br>lungsweise der besten Fürstin werfen, müste es nicht ihr in der öffentlichen
+                           <br>Meinung Schaden thun – ? So siege denn ds was in der Natur allem
+                           <br>andern vorgieng! ich unterwerfe mich und schweige; denn selbst meinen
+                           <br>Dank: so innig ich ihn fühle, vermag ich in diesem Augenblike nicht aus-
+                           <br>zusprechen. Sie gnädigste Fürstin! zweifeln, ich weises, darum keinen
+                           <br>Augenblik, dß er eben so lebhaft als unvergänglich ist. Ich küße
+                           <br>leider nur im Geiste, die theuren Hände, die so woltätig sind, und
+                           <br>hoffe bald sie an ds Herz drüken z. dürfen, ds nie aufhören wird
+                           <br>für die beste aller Fürstinnen z. schlagen.</p>
+                        
+                        <p>
+                           <br>d. 14 Maerz 1813.
+                           <br>Daß Euer Durchlaucht mir heute einen Boten schiken würde, hatte ich
+                           <br>halb u. halb erwartet; denn Ihre überschwengliche Gnade für
+                           <br>mich, berechtiget mich z. den kühnsten Hofnungen. Möchte ich nur
+                           <br>auch derselben so würdig sein, als ich es sein müßte, um dieselbe zu
+                           <br>rechtfertigen! – Lezten Donnerstag mit dem Tage wurde unser
+                           <br>Versteigerungs Geschäft beschloßen, vorgestern, gestern u. heute sind
+                           <br>wir mit abrechnungen beschäftiget, gestern Vormittag mußte ich un-
+                           <br>verschieblicher Geschäfte halber in den neuen Tiergarten, für
+                           <br>deßen inern Einrichtung zur Zeit noch soviel wie nichts gescheh ist.
+                           <br>Ich kam erst Nachmittags nach Hause. Die Kälte so empfindlich sie dem
+                           <br>mich begleitenden H v Koller war, kam meinem sich nach bewegung</p>
+                        
+                        <p>
+                           <br>sehnenden Körper sehr zu statten und ich befinde mich dem Leibe nach sehr
+                           <br>wol. Morgen sollte zwar ds Teilungs Geschäfte seinen Anfang nehmen:
+                           <br>ich werde aber dselbe aufhalten, um die mir von Euer Durchlaucht
+                           <br>aufgetragene Geschäfte zu schlichten, ich werde auch nicht davon ablaßen
+                           <br>bis ich Sie im Reinen habe, und E: D: sogleich einen Expreßen damit
+                           <br>senden. Heute bin ich schon mit so vielen verehrlichen Besuchen beehrt
+                           <br>worden, die alle um ihrer eigenen werthesten Person willen zu mir
+                           <br>kamen, daß ich meine Geduld in beide Hände nehmen
+                           <br>mußte, um sie nicht fallen z. laßen. Ich wollte herzlich gerne
+                           <br>mit all den lieben Leuten sprechen wenn sie nur nicht so ungeheuer</p>
+                        
+                        <p>
+                           <br>viel Zeit dazu brauchten: allein, es ist kein Auskommens.
+                           <br>Gestern soll die Resolution Serenissimae in Pleno verlesen worden
+                           <br>sein, mir ist noch nichts Officielles zugekommen. Man seie nun
+                           <br>allgemein vergnügt, höre ich, dß Serenissima den H:H: allsamt so
+                           <br>viel Schmeichelhaftes gesagt habe, u: man seie nun ganz beruhigit,
+                           <br>da die Meinung Serenissimi Pupilli hierüber selbst bekannt sei.
+                           <br>H Contratutor soll sich auch geäußert haben, er finde nun keinen
+                           <br>Anlas mehr sich an das Ministerium zu wenden. Er habe auch in seinem
+                           <br>Votum niemanden genannt, in dem man ihn sonst der Persönlich-
+                           <br>keit beschuldigen konnte. p p p Man sehe!!! —</p>
+                        
+                        <p>
+                           <br>Über den H. v Camerer bin ich mit mir nicht wenig uneins,
+                           <br>da ich nicht begreifen kann, warum er E. D. nicht auf der
+                           <br>Stelle den Empfang u. die Aussichten ihrer Sollicitation meldete.
+                           <br>So viel scheint. mir indessen klar, dß wenn keine Hofnung z.
+                           <br>Gewährung ds Gesuchs Vorhanden gewesen wäre, er auf der
+                           <br>Stelle würde geantwortet haben. Sein Stillschweigen ist
+                           <br>nach meiner Ansicht also immer Vortheilhaft auszulegen, denn
+                           <br>H v Camerer ist ein Jurist, und es ist eine alte Rechts Regel:
+                           <br>qui tacet Consentire videtur. Wenn E. D. also noch nicht plötzlich
+                           <br>eine Resolution bekommen; so denken sie nur dß sie nicht auf d.
+                           <br>Termin gedrängt werden.</p>
+                        
+                        <p>
+                           <br>Wegen den Geldern für die Prinzeßin Leopoldine seien E. D. unbesorgt,
+                           <br>sie werden hier zu haben sein. Vor Allem müßen aber die gehörigen
+                           <br>Formalitaeten beobachtet werden, welche die Famillenpakte und die
+                           <br>Geseze vorschreiben, und worüber ich E. D. das weitere unterthänigst
+                           <br>berichten werde. Für heute muß ich schlißen. Wir haben hier wieder
+                           <br>vollkommenen Winter, es friert den ganzen Tag nicht auf und der kalte Ost-
+                           <br>wind weht beständig. Ich küße tausend mal die Hände meiner
+                           <br>besten gnädigsten Fürstin, ich empfehle mich den durchl. Brautleuten zu
+                           <br>Hulden u. Gnaden, und grüße alle übrige, ich bin gesund und ewig
+                           <br>Euer Durchlaucht
+                           <br>dankbarster, treuester
+                           <br>Diener Landesoberforstmeister
+                           <br>v Dalberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           254.
+                           Donauoeschingen d. 11. Maerz 1813.
+                           Durchlauchtigste!
+                           gnaedigste Fürstin!
+                           Daß ich nicht früher als heute die Feder ergreiffe an Euere Durchlaucht
+                           zu schreiben, ist keine andere Ursache, als weil die in unserer Wonung
+                           gehaltene Versteigerung, der ich vom Morgen bis Nachts beiwonen muste, und
+                           die damit, und mit der Erbs Verhandelung überhaupt verbundenen mancherlei
+                           Geschäfte, mir die Zeit und die gehörige Stimmung raubten, in der ich
+                           im Stande gewesen wäre an Euere Durchlaucht zu schreiben.
+                           Zu erst genehmigen Sie, gnädigste Frau! meinen innigst gefühlten untertänigsten
+                           Dank für die gütige Teilname an meinem unersezlichen Verlurst. Mehr
+                           brauche ich hierüber nicht zu sagen, da meine Fürstin mein Herz beßer kennt,
+                           als irgend jemand. Auch dafür dankt E. D: mein Herz ebenso
+                           innig, daß Sie, so sehnlichst wünschten, mein Schiksal in einer</p>
+                        
+                        <p>
+                           art z. verbeßern, die mich wenigstens für die Zukunft außer aller Nahrungssorg
+                           sezen würde: allein, erlauben E. D. noch einmal und zwar in aller Ihnen
+                           schuldigen Verehrung, eine untertänigste Vorstellung z. wagen:
+                           Sie haben bisher den allgemein bezeugten Ruhm für sich, keine Gelegen-
+                           heit, keinen Anlas versäumt z. haben, wo sie nicht ganz oder doch
+                           zum teil reducible Besoldungen, dem pupillarschen Schuldentilgungsfond
+                           zugewendet haben. Sie haben dies in Gemäßheit der v. Ihnen genehmigt
+                           Administrations Grundsäze, u. in Gemäßheit jener directiven Ansichten
+                           getan, welche Ihnen die Obervormundschaft hierüber eröffnet hat. So ist
+                           d. allgemeine Stimme! ich, der ds Glük hat E. D. näher z. kennen, darf
+                           sagen: Sie haben es in Gemäßheit jener Ihnen eigenen intuitiven Erkent-
+                           niße getan, welche Ihnen die Hebung ds pupillar: FinanzEtats zur heilig
+                           Pflicht machten. Warum wollen Sie gnädigste Frau jezt mehr thun als
+                           notwendig ist? Die Zulage von f 400 für meinen Bruder ist wahrlich durch
+                           nichts z. motiviren, u. er war unter allen hier wohnenden Menschen gewis der-</p>
+                        
+                        <p>
+                           jenige der sich am lezten derselben versah. von meinen Schwestern sage ich nichts,
+                           die ihnen zugedachte Gnade, muß in den Schranken ds billigen und Mäßigen
+                           sein, da selbst die Collegien nichts dagegen z. erinnern fanden: aber die Be-
+                           soldung d. E. D. mir zugedacht haben, drükt mich schwer auf der Seele, wenn Sie
+                           gdgste Frau! darauf bestehen sollten. Wären d. Finanz umstände ds Fürsten v. der art,
+                           dß er solche Besoldungen geben könnte; so würde ich mich keinen Augenblik bedenk
+                           sie anzunehmen u. zwar mit dem innigsten Danke; denn ich glaube im Stande
+                           zu sein, eine solche Besoldung ab durch meinen Eifer, durch meine Treue, durch
+                           meinen Fleiß abverdienen z. können: allein, geruhen Sie gnädigste Fürstin,
+                           einen Blik auf ds schöne Werk, dß Sie unter so vielen W Wiedersprüchen, mit
+                           männlichem Geiste, begonnen u. zum Teile schon ausgeführt haben, z.
+                           werfen! Warum jezt die Harmonie eines so rühmlich Unternehmens</p>
+                        
+                        <p>
+                           durch eine Inconsequenz stören? Glauben Sie mir gndgste Frau! Die Manen
+                           meines Verklärten Vaters, würden nicht weniger getröstet auf seine
+                           Kinder herab sehen, wenn E. D. den Pfad den sie sich im Administrations-
+                           fache selbst vorgezeichnet haben, unverrükt fortwandelten, als wenn
+                           Sie z. gunsten eines seiner Nachgelaßenen, eine Abweichung machten.
+                           Der Zustand seines rükgelaßenen Vermögens, beweißt unwiedersprechlich,
+                           daß ihm während 62 Dienstjaren der Nuze seines Fürsten näher anlag als sein
+                           eigener. Ich habe mich schon schriftlich darüber erklärt, ich habe es gewagt E. D.
+                           bei meiner lezten Anwesenheit in Hlgnberg es mündlich zu äußern, ich
+                           wiederhole es hier abermals, eine Zulage von 4 - 500 f ist alles was ich in
+                           diesem Augenblike z. Sicherung meiner häußlich Bedürfniße bedarf, u.
+                           mehr als ich brauche habe ich mir nie gewünschten. Wie unaussprechlich -
+                           A.</p>
+                        
+                        <p>
+                           schmeichelhaft u. tröstend müßte es für mich sein, wenn E. D. dazu Gelegenheit übrig
+                           ließen, daß unser junger gdgster Fürst bei seinem Rggsantritte, durch meine
+                           geleistete Dienste sich bewogen fände, zu denen bereits v. E. D. empfangenen
+                           Gnaden noch etwas aus dem seinigen beizufügen? – Wie kann aber dies sein,
+                           wen d. druchl Vormünderin schon über einmal thut, was der successive Lohn
+                           guter u. vieljäriger Dienste sein sollte? – ich muß es, so unangenehm es
+                           immer E. D. zu hören sein mag, ich muß es wiederholen: in jedermanns
+                           Augen müßte ich als ein mit Gnaden überhäufter Günstling erscheinen, u. wie
+                           muß ich mir selbst vorkommen! jeder Anlas, wo v. E. D. eine unverdiente begünstigung
+                           gegen ds System u. den Nuzen ds Fürsten verlangt würde, müßte mich sprachlos
+                           machen, u. der Mund der bisher so frei u. laut für Recht u. Warheit
+                           sprach, müßte verstummen; weil sein inneres bewustsein ihn lähmen würde.</p>
+                        
+                        <p>
+                           den 13 Maerz 1813.
+                           So eben erhalte ich Eurer Durchlaucht gnädigstes Schreiben vom 11.t
+                           dieses und ds eingeschloßene Protocoll. – Was kann ich nun
+                           mehr sagen, da die Sache geschehen ist, da sie nicht nur ohne mein
+                           Zuthun; sondern so gar gegen alle meine Vorstellungen gescheh ist!
+                           Ich sehe nun wol ein dß E: D: zuviel avancirt hatten, um wieder
+                           zurük zugehen: aber warum muste auch so viel avancirt werden?
+                           Ich überlege nun nur noch ob ich es annehmen; oder auf eine
+                           dankbare aber bescheidene Weise auf ds jenige antragen soll,
+                           was ich für billig hielte u. mir selbst gewünschen hatte? –
+                           Ohne Zweifel würde ich v. allen sogenannten gescheidten Leuten als
+                           ein braver Thor darüber ausgelacht werden: aber ds würde mich auch
+                           nicht einen Augenblik abhalten, wenn mir nicht eine Befürchtniß</p>
+                        
+                        <p>
+                           v. ganz anderer Art sich in den Weg stellte! Müste mein Benehmen,
+                           obschon mir Pflicht u. Ehrgefühl es vorschrieben, einen Schatten auf die Hand-
+                           lungsweise der besten Fürstin werfen, müste es nicht ihr in der öffentlichen
+                           Meinung Schaden thun – ? So siege denn ds was in der Natur allem
+                           andern vorgieng! ich unterwerfe mich und schweige; denn selbst meinen
+                           Dank: so innig ich ihn fühle, vermag ich in diesem Augenblike nicht aus-
+                           zusprechen. Sie gnädigste Fürstin! zweifeln, ich weises, darum keinen
+                           Augenblik, dß er eben so lebhaft als unvergänglich ist. Ich küße
+                           leider nur im Geiste, die theuren Hände, die so woltätig sind, und
+                           hoffe bald sie an ds Herz drüken z. dürfen, ds nie aufhören wird
+                           für die beste aller Fürstinnen z. schlagen.</p>
+                        
+                        <p>
+                           d. 14 Maerz 1813.
+                           Daß Euer Durchlaucht mir heute einen Boten schiken würde, hatte ich
+                           halb u. halb erwartet; denn Ihre überschwengliche Gnade für
+                           mich, berechtiget mich z. den kühnsten Hofnungen. Möchte ich nur
+                           auch derselben so würdig sein, als ich es sein müßte, um dieselbe zu
+                           rechtfertigen! – Lezten Donnerstag mit dem Tage wurde unser
+                           Versteigerungs Geschäft beschloßen, vorgestern, gestern u. heute sind
+                           wir mit abrechnungen beschäftiget, gestern Vormittag mußte ich un-
+                           verschieblicher Geschäfte halber in den neuen Tiergarten, für
+                           deßen inern Einrichtung zur Zeit noch soviel wie nichts gescheh ist.
+                           Ich kam erst Nachmittags nach Hause. Die Kälte so empfindlich sie dem
+                           mich begleitenden H v Koller war, kam meinem sich nach bewegung</p>
+                        
+                        <p>
+                           sehnenden Körper sehr zu statten und ich befinde mich dem Leibe nach sehr
+                           wol. Morgen sollte zwar ds Teilungs Geschäfte seinen Anfang nehmen:
+                           ich werde aber dselbe aufhalten, um die mir von Euer Durchlaucht
+                           aufgetragene Geschäfte zu schlichten, ich werde auch nicht davon ablaßen
+                           bis ich Sie im Reinen habe, und E: D: sogleich einen Expreßen damit
+                           senden. Heute bin ich schon mit so vielen verehrlichen Besuchen beehrt
+                           worden, die alle um ihrer eigenen werthesten Person willen zu mir
+                           kamen, daß ich meine Geduld in beide Hände nehmen
+                           mußte, um sie nicht fallen z. laßen. Ich wollte herzlich gerne
+                           mit all den lieben Leuten sprechen wenn sie nur nicht so ungeheuer</p>
+                        
+                        <p>
+                           viel Zeit dazu brauchten: allein, es ist kein Auskommens.
+                           Gestern soll die Resolution Serenissimae in Pleno verlesen worden
+                           sein, mir ist noch nichts Officielles zugekommen. Man seie nun
+                           allgemein vergnügt, höre ich, dß Serenissima den H:H: allsamt so
+                           viel Schmeichelhaftes gesagt habe, u: man seie nun ganz beruhigit,
+                           da die Meinung Serenissimi Pupilli hierüber selbst bekannt sei.
+                           H Contratutor soll sich auch geäußert haben, er finde nun keinen
+                           Anlas mehr sich an das Ministerium zu wenden. Er habe auch in seinem
+                           Votum niemanden genannt, in dem man ihn sonst der Persönlich-
+                           keit beschuldigen konnte. p p p Man sehe!!! —</p>
+                        
+                        <p>
+                           Über den H. v Camerer bin ich mit mir nicht wenig uneins,
+                           da ich nicht begreifen kann, warum er E. D. nicht auf der
+                           Stelle den Empfang u. die Aussichten ihrer Sollicitation meldete.
+                           So viel scheint. mir indessen klar, dß wenn keine Hofnung z.
+                           Gewährung ds Gesuchs Vorhanden gewesen wäre, er auf der
+                           Stelle würde geantwortet haben. Sein Stillschweigen ist
+                           nach meiner Ansicht also immer Vortheilhaft auszulegen, denn
+                           H v Camerer ist ein Jurist, und es ist eine alte Rechts Regel:
+                           qui tacet Consentire videtur. Wenn E. D. also noch nicht plötzlich
+                           eine Resolution bekommen; so denken sie nur dß sie nicht auf d.
+                           Termin gedrängt werden.</p>
+                        
+                        <p>
+                           Wegen den Geldern für die Prinzeßin Leopoldine seien E. D. unbesorgt,
+                           sie werden hier zu haben sein. Vor Allem müßen aber die gehörigen
+                           Formalitaeten beobachtet werden, welche die Famillenpakte und die
+                           Geseze vorschreiben, und worüber ich E. D. das weitere unterthänigst
+                           berichten werde. Für heute muß ich schlißen. Wir haben hier wieder
+                           vollkommenen Winter, es friert den ganzen Tag nicht auf und der kalte Ost-
+                           wind weht beständig. Ich küße tausend mal die Hände meiner
+                           besten gnädigsten Fürstin, ich empfehle mich den durchl. Brautleuten zu
+                           Hulden u. Gnaden, und grüße alle übrige, ich bin gesund und ewig
+                           Euer Durchlaucht
+                           dankbarster, treuester
+                           Diener Landesoberforstmeister
+                           v Dalberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

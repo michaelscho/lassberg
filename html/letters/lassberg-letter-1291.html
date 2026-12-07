@@ -1,0 +1,409 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Heinrich Tanner (25.03.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0002, Band 1, 15a</p>
+                        <p><strong>Registernummer (Laßberg): </strong>55</p>
+                        <p><strong>Registernummer (Harris): </strong>633</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 144/R</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>15.
+                           <br>Eppishausen am 25 März 1829.
+                           <br>15.,
+                           <br>Sie wissen es doch mein bester Tannerus! daß das: digito
+                           <br>monstrari &amp; dicier, heic est, niemals meine sache war und
+                           <br>daß ich überhaupt liebe so wenig als möglich ins
+                           <br>publicum zu gehen; oblitus eorum, obliviscendus &amp;
+                           <br>illis! warum wollen Sie denn meinen namen Irem
+                           <br>buche vorsezen? man kennt es ja schon aus der
+                           <br>ersten ausgabe &amp; bono vino non opus est hedera!
+                           <br>Sie sehen, ich bin heute voller sprüchwörter und
+                           <br>sentenzen wie Sancho Pansa; je nun! ich bin eben
+                           <br>heute in der laune dazu aufgestanden. Glauben
+                           <br>Sie mir, mir ist es genug, daß ich Ire wolwollende
+                           <br>gesinnungen für mich kenne; ob andre auch darum
+                           <br>wissen ist mir völlig einerlej u. überlej.
+                           <br>Es hat mich doch recht gefreut, daß Sie auch wieder
+                           <br>einmal an mich geschrieben haben, und mich sogar
+                           <br>einladen Sie in Irem eigenen hauswesen zu be-
+                           <br>suchen: aber wie soll ich nach Arau kommen,
+                           <br>von mir im verzeichniße gezeigten
+                           <br>habe, gehört denn auch zu den dingen, über welche ich mich
+                           <br>trösten muß; doch gestehe ich daß ich mich nicht so leicht
+                           <br>über den verlust dessen tröste, was ich meinen freunden zu-
+                           <br>gedacht habe, als über das was mich persönlich betrift. Sie
+                           <br>wissen näml. dß diese weistümer dem Jac. Grimm bestimmt waren,
+                           <br>Baden. 10 Wint. 1830
+                           <br>17.,
+                           <br>leute eine Versammlung in Birmenstorf
+                           <br>auf den Wahlen zu bringen. Das Volk ist
+                           <br>es zum wählen zu bringen. für mich wun
+                           <br>bey der Reform zu haben, daß das Vertrauen
+                           <br>formirten Theilen zu Stand kommen kön
+                           <br>Sen. in etwas zu weichen, vor allem
+                           <br>immer Liberalen wählen könne, womit
+                           <br>gereizt, und glaubt, wegen des Vorschlags
+                           <br>der Stadtbürger vom Lande. Hündlen
+                           <br>t. – Ich vernehm vom Disputiren der u
+                           <br>Regierung noch nichts, es handelt sich
+                           <br>das Volk zu beruhigen; Sie hätte
+                           <br>Einfluß auf den durch die neue
+                           <br>bestehenden meineidigen kan das Volk
+                           <br>ihn wieder auf den Thron setzen ka Se
+                           <br>s die gemeinsten Soldleute würden
+                           <br>gwerstands Verfassung und Regierung ist –
+                           <br>st wahrlich etwas zu viel!
+                           <br>Freund Eduard Dorer.</p>
+                        
+                        <p>
+                           <br>one – infandum renovare dolorem? Ich füle es zu tief
+                           <br>daß diese wunde nie zuheilen wird und ich sie vollends
+                           <br>bis zu meinem lebensende mit mir herumtragen muß, wie
+                           <br>der alte gute corporal Trim seinen schuss im beine.
+                           <br>Vielleicht komme ich diesen Sommer noch einmal in die
+                           <br>liebliche Karthause am Thuner See; ich hätte auch
+                           <br>große lust die burgen am Jura zu besuchen; dann
+                           <br>wollen wir einander irgendwo treffen und mit liebe und
+                           <br>wehemut uns der vergangenen zeit erinnern.
+                           <br>was Sie mir über d. rechts altertümer meines lieben gevatters
+                           <br>Jacob Grimm schreiben, freuet mich um so mer, als Ire meinung
+                           <br>darüber auch die allgemeine ist. Allerdings ist es ein ser
+                           <br>tüchtiges werk; aber noch lange nicht vollständig. Das
+                           <br>muß alles auf urkunden beruhen, und den apparat dazu
+                           <br>zusamen zu bringen, ist: multorum camelorum onus. Daher
+                           <br>ist jede urkunde die das volkstümliche leben und streben dar-
+                           <br>stellet oder wenigstens beleuchtet, höchst willkommen und es ist
+                           <br>hier, wie heut zu tage in so manchen dingen, wieder der fall,
+                           <br>daß der gelerte aus der empirie, seine theorie construiren muss.</p>
+                        
+                        <p>
+                           <br>Ich bin hir wider mit Grimm ganz einerlei meinung, daß in den
+                           <br>teutschen rechtsaltertümern, das Baurenwesen, dem Städtewesen
+                           <br>vorgehen muß, insoweit es aus allgemeinen gesezen; oder aus
+                           <br>diplomen herausgestellt werden kann.
+                           <br>Was mich betrift, so genisse ich gegenwärtig einer erträglichen
+                           <br>gesundheit, one welche im menschlichen leben überhaupt nichts
+                           <br>anzufangen ist. wirklich beschäftiget mich der Episcopatus
+                           <br>Constantiensis /: partis I. tomus II. :/ eine handschrift die schon
+                           <br>seit 1816 zum druke bestimmt, aber nicht genug vorbe=
+                           <br>reitet war. Durch mancherlej schiksale kam sie endlich
+                           <br>im vorigen monate an mich, und ich soll nun hebammen=
+                           <br>dienste an ir verrichten. Diesen habe ich mich nun auch
+                           <br>mit liebe und treue unterzogen. Sie kennen d. verfasser
+                           <br>Trutpert Neugart, einen St. Blasianer mönch, aus dem ge=
+                           <br>drukten ersten bande dieses werkes, und aus seinem reichen
+                           <br>codex diplomaticus Alemanniae, den kein geschichtsfreund
+                           <br>unseres landes missen kann. Nun dieser II teil seiner geschichte
+                           <br>des Bisstums Constanz begreift den interessanten zeitraum von
+                           <br>1101 bis 1308. die hohenstaufische epoche und also auch die
+                           <br>von den mir im verzeichnisse gezeigten [unlesbar]
+                           <br>habe, gehört denn auch zu den dingen, über welche ich mich
+                           <br>trösten muss; doch gestehe ich daß ich mich nicht so leicht
+                           <br>über den verlust dessen tröste, was ich meinen freunden zu=
+                           <br>gedacht habe, als über das was mich persönlich betrift. Sie
+                           <br>wissen näml. dß diese weistümer dem Jac. Grimm bestimmt waren.
+                           <br>Baden. 12 Winter. 1830
+                           <br>17.,
+                           <br>leute eine Versammlung in Birmensdorf
+                           <br>den Wahlen zu bringen. Das Volk ist
+                           <br>zum wühlen zu bringen. Für mich wäre
+                           <br>bäj der Reform zu haben, bis das Vertraun
+                           <br>formirten Theilen zu Stand kommen kan
+                           <br>den, in etwas zu weichen, vor allem
+                           <br>einen liberalen wählen können, womit
+                           <br>gereizt, und glaubt, wegen des Vorschlags
+                           <br>der Stadtbürger vom Lande. Händel
+                           <br>lt. – Ich erwarhte vom disputiren darmit
+                           <br>Regierung noch nicht, es handelt sich
+                           <br>das Volk zu beruhigen; sie hätte
+                           <br>Einfluß auch den durch die neue
+                           <br>Beistehender meineidigen kan das Volk
+                           <br>Ihn wieder auf den Thron setzen ln kan?
+                           <br>die gemeinsten Soldleute würden
+                           <br>gewesenes Verfaßung und Regierung ist –
+                           <br>ist wahrlich etwas zu viel!
+                           <br>Freund Eduard Dorer.</p>
+                        
+                        <p>
+                           <br>blütezeit Alemanniens und, man darf es wol sagen, Teutschlands.
+                           <br>Dieses opus nun will ich zu tage fördern, und einen codex diplo-
+                           <br>maticus, teils aus des verfassers teils aus eigenem vorrate beifügen
+                           <br>Sie haben mir einmal in Arau, merere abschriften v. urkunden,
+                           <br>wie ich glaube, aus dem städtischen archive, zur einsicht mitgeteil-
+                           <br>welche ich damal, aus leicht begreifflichen ursachen, nicht benuzen
+                           <br>konnte; jezt wären Sie mir ser willkommen, wen̄ Sie mir diesell-
+                           <br>zusenden wollten. besonders interessirt mich die bruderschaft de
+                           <br>heil: Sebastian, welche einen eigenen altar, anniversarium un
+                           <br>iaresfest hatte, und von den sogenannten Narren gestiftet w-
+                           <br>wenn ich mich recht erinnere; so kömpt in einem pergament
+                           <br>anniversarien buch mereres darüber vor; könnte man dieses n-
+                           <br>zum abschreiben bekommen? Sie würden mich dadurch höch-
+                           <br>verbinden. Das Erbstatut der gravschaft Lenzburg wäre n
+                           <br>auch eine erwünschte urkunde, wen̄ Sie mir diesselbe mitteilen
+                           <br>wollten. Und nun leben Sie wol und grüssen Sie v
+                           <br>mir unbekannter weise Ire eheliche wirtinne und ein an-
+                           <br>mal schreiben Sie mir auch, ob Sie kinder haben, un-
+                           <br>was diese machen. Ir ergebenster
+                           <br>JLaßb-</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           15.
+                           Eppishausen am 25 März 1829.
+                           15.,
+                           Sie wissen es doch mein bester Tannerus! daß das: digito
+                           monstrari &amp; dicier, heic est, niemals meine sache war und
+                           daß ich überhaupt liebe so wenig als möglich ins
+                           publicum zu gehen; oblitus eorum, obliviscendus &amp;
+                           illis! warum wollen Sie denn meinen namen Irem
+                           buche vorsezen? man kennt es ja schon aus der
+                           ersten ausgabe &amp; bono vino non opus est hedera!
+                           Sie sehen, ich bin heute voller sprüchwörter und
+                           sentenzen wie Sancho Pansa; je nun! ich bin eben
+                           heute in der laune dazu aufgestanden. Glauben
+                           Sie mir, mir ist es genug, daß ich Ire wolwollende
+                           gesinnungen für mich kenne; ob andre auch darum
+                           wissen ist mir völlig einerlej u. überlej.
+                           Es hat mich doch recht gefreut, daß Sie auch wieder
+                           einmal an mich geschrieben haben, und mich sogar
+                           einladen Sie in Irem eigenen hauswesen zu be-
+                           suchen: aber wie soll ich nach Arau kommen,
+                           von mir im verzeichniße gezeigten
+                           habe, gehört denn auch zu den dingen, über welche ich mich
+                           trösten muß; doch gestehe ich daß ich mich nicht so leicht
+                           über den verlust dessen tröste, was ich meinen freunden zu-
+                           gedacht habe, als über das was mich persönlich betrift. Sie
+                           wissen näml. dß diese weistümer dem Jac. Grimm bestimmt waren,
+                           Baden. 10 Wint. 1830
+                           17.,
+                           leute eine Versammlung in Birmenstorf
+                           auf den Wahlen zu bringen. Das Volk ist
+                           es zum wählen zu bringen. für mich wun
+                           bey der Reform zu haben, daß das Vertrauen
+                           formirten Theilen zu Stand kommen kön
+                           Sen. in etwas zu weichen, vor allem
+                           immer Liberalen wählen könne, womit
+                           gereizt, und glaubt, wegen des Vorschlags
+                           der Stadtbürger vom Lande. Hündlen
+                           t. – Ich vernehm vom Disputiren der u
+                           Regierung noch nichts, es handelt sich
+                           das Volk zu beruhigen; Sie hätte
+                           Einfluß auf den durch die neue
+                           bestehenden meineidigen kan das Volk
+                           ihn wieder auf den Thron setzen ka Se
+                           s die gemeinsten Soldleute würden
+                           gwerstands Verfassung und Regierung ist –
+                           st wahrlich etwas zu viel!
+                           Freund Eduard Dorer.</p>
+                        
+                        <p>
+                           one – infandum renovare dolorem? Ich füle es zu tief
+                           daß diese wunde nie zuheilen wird und ich sie vollends
+                           bis zu meinem lebensende mit mir herumtragen muß, wie
+                           der alte gute corporal Trim seinen schuss im beine.
+                           Vielleicht komme ich diesen Sommer noch einmal in die
+                           liebliche Karthause am Thuner See; ich hätte auch
+                           große lust die burgen am Jura zu besuchen; dann
+                           wollen wir einander irgendwo treffen und mit liebe und
+                           wehemut uns der vergangenen zeit erinnern.
+                           was Sie mir über d. rechts altertümer meines lieben gevatters
+                           Jacob Grimm schreiben, freuet mich um so mer, als Ire meinung
+                           darüber auch die allgemeine ist. Allerdings ist es ein ser
+                           tüchtiges werk; aber noch lange nicht vollständig. Das
+                           muß alles auf urkunden beruhen, und den apparat dazu
+                           zusamen zu bringen, ist: multorum camelorum onus. Daher
+                           ist jede urkunde die das volkstümliche leben und streben dar-
+                           stellet oder wenigstens beleuchtet, höchst willkommen und es ist
+                           hier, wie heut zu tage in so manchen dingen, wieder der fall,
+                           daß der gelerte aus der empirie, seine theorie construiren muss.</p>
+                        
+                        <p>
+                           Ich bin hir wider mit Grimm ganz einerlei meinung, daß in den
+                           teutschen rechtsaltertümern, das Baurenwesen, dem Städtewesen
+                           vorgehen muß, insoweit es aus allgemeinen gesezen; oder aus
+                           diplomen herausgestellt werden kann.
+                           Was mich betrift, so genisse ich gegenwärtig einer erträglichen
+                           gesundheit, one welche im menschlichen leben überhaupt nichts
+                           anzufangen ist. wirklich beschäftiget mich der Episcopatus
+                           Constantiensis /: partis I. tomus II. :/ eine handschrift die schon
+                           seit 1816 zum druke bestimmt, aber nicht genug vorbe=
+                           reitet war. Durch mancherlej schiksale kam sie endlich
+                           im vorigen monate an mich, und ich soll nun hebammen=
+                           dienste an ir verrichten. Diesen habe ich mich nun auch
+                           mit liebe und treue unterzogen. Sie kennen d. verfasser
+                           Trutpert Neugart, einen St. Blasianer mönch, aus dem ge=
+                           drukten ersten bande dieses werkes, und aus seinem reichen
+                           codex diplomaticus Alemanniae, den kein geschichtsfreund
+                           unseres landes missen kann. Nun dieser II teil seiner geschichte
+                           des Bisstums Constanz begreift den interessanten zeitraum von
+                           1101 bis 1308. die hohenstaufische epoche und also auch die
+                           von den mir im verzeichnisse gezeigten [unlesbar]
+                           habe, gehört denn auch zu den dingen, über welche ich mich
+                           trösten muss; doch gestehe ich daß ich mich nicht so leicht
+                           über den verlust dessen tröste, was ich meinen freunden zu=
+                           gedacht habe, als über das was mich persönlich betrift. Sie
+                           wissen näml. dß diese weistümer dem Jac. Grimm bestimmt waren.
+                           Baden. 12 Winter. 1830
+                           17.,
+                           leute eine Versammlung in Birmensdorf
+                           den Wahlen zu bringen. Das Volk ist
+                           zum wühlen zu bringen. Für mich wäre
+                           bäj der Reform zu haben, bis das Vertraun
+                           formirten Theilen zu Stand kommen kan
+                           den, in etwas zu weichen, vor allem
+                           einen liberalen wählen können, womit
+                           gereizt, und glaubt, wegen des Vorschlags
+                           der Stadtbürger vom Lande. Händel
+                           lt. – Ich erwarhte vom disputiren darmit
+                           Regierung noch nicht, es handelt sich
+                           das Volk zu beruhigen; sie hätte
+                           Einfluß auch den durch die neue
+                           Beistehender meineidigen kan das Volk
+                           Ihn wieder auf den Thron setzen ln kan?
+                           die gemeinsten Soldleute würden
+                           gewesenes Verfaßung und Regierung ist –
+                           ist wahrlich etwas zu viel!
+                           Freund Eduard Dorer.</p>
+                        
+                        <p>
+                           blütezeit Alemanniens und, man darf es wol sagen, Teutschlands.
+                           Dieses opus nun will ich zu tage fördern, und einen codex diplo-
+                           maticus, teils aus des verfassers teils aus eigenem vorrate beifügen
+                           Sie haben mir einmal in Arau, merere abschriften v. urkunden,
+                           wie ich glaube, aus dem städtischen archive, zur einsicht mitgeteil-
+                           welche ich damal, aus leicht begreifflichen ursachen, nicht benuzen
+                           konnte; jezt wären Sie mir ser willkommen, wen̄ Sie mir diesell-
+                           zusenden wollten. besonders interessirt mich die bruderschaft de
+                           heil: Sebastian, welche einen eigenen altar, anniversarium un
+                           iaresfest hatte, und von den sogenannten Narren gestiftet w-
+                           wenn ich mich recht erinnere; so kömpt in einem pergament
+                           anniversarien buch mereres darüber vor; könnte man dieses n-
+                           zum abschreiben bekommen? Sie würden mich dadurch höch-
+                           verbinden. Das Erbstatut der gravschaft Lenzburg wäre n
+                           auch eine erwünschte urkunde, wen̄ Sie mir diesselbe mitteilen
+                           wollten. Und nun leben Sie wol und grüssen Sie v
+                           mir unbekannter weise Ire eheliche wirtinne und ein an-
+                           mal schreiben Sie mir auch, ob Sie kinder haben, un-
+                           was diese machen. Ir ergebenster
+                           JLaßb-</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

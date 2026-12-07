@@ -1,0 +1,298 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Christoph Friedrich von Stälin an Joseph von Laßberg (12.07.1842).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11545 (HS00911714)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2759</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>praesett. 18 July 1842.
+                           <br>Stuttgart den 12 Jul. 1842.
+                           <br>Euer Hochwohlgeboren
+                           <br>Verehrlichstes vom 1 Brachmonat hat mir eine unbeschreibliche Freude gemacht;
+                           <br>ich kann Euhw. hiefür u. für die gütigst geliehenen ausbeutereichen Werke
+                           <br>1) Cod. Tradit. Sangall. 2) Habsburg. Urbar von 1303, welche anliegend zurückfolgen,
+                           <br>nicht genug danken. Die Freundlichkeit, mit welcher Sie mich auf Ihr
+                           <br>zauberisches Schloß einladen, hätte mich bewogen, sogleich zu Ihnen zu eilen, wenn
+                           <br>nicht die Sorge um meine kranke Mutter dazwischen getreten wäre.
+                           <br>Ihre gütigen Bemerkungen zu meiner Wirt. Gesch. habe ich dankgerührt
+                           <br>in mein Verzeichniß der addenda et emendanda eingetragen. Sie erweisen mir
+                           <br>stets die größte Ehre, wenn Sie mich auf anzubringende Verbesserungen aufmerksam
+                           <br>machen; ich werde solche im Anhange künftiger Bände getreulich aufführen. Bei
+                           <br>Curtes Pirninga et Erichinga in pagis turgouue et nagaltgouue (Dümge
+                           <br>Reg. Bad. S. 70) ist mir nur das nicht klar, was ich mit dem Nagold gau
+                           <br>anfangen soll; ich dachte die Worte seien (da über Erichinga kein
+                           <br>Zweifel obwaltet), die Worte seien verstellt statt: curtes Pirninga
+                           <br>et Erichinga in pagis nagaltgouue et turgouue, u. suchte daher im Nagoldgau
+                           <br>einen, dem Namen Pirninga so gut wie möglich entsprechenden Ort zu finden.
+                           <br>Auf nächstes Frühjahr hoffe ich meinen 2ten Bd., Hohenstaufenzeit, druck=
+                           <br>fertig machen zu können; wenn ich nur da meine Reinschrift vor Abgabe in
+                           <br>den Druck Ihnen zur Ansicht übersenden dürfte! Mit wie viel mehr
+                           <br>Ruhe würde ich arbeiten, wenn ich diese Aussicht hätte.</p>
+                        
+                        <p>
+                           <br>Bei der Geschlechtergeschichte kom̄e ich auf gar viele Anstände, wegen der
+                           <br>Gleichheit der Namen, wo soll ich die in Hohenstaufischen Urk. häufig
+                           <br>als Zeugen vorkom̄enden Hornberg, Winneden, hinthun? erstere in
+                           <br>die Burg am Neckar, auf den Schwarzwald oder im Wirt. Oa. Gerabron̄,
+                           <br>letztre nach Winnenden (Oa. Waiblingen) oder Oberwinden (Oa. Gerabron̄)
+                           <br>oder Michelwinnenden (Oa. Waldsee). Arnoldus de Hornberc erscheint
+                           <br>in kaiserl. Urk. zwischen Gotfried von Winnden u. Burkhard von Groningen
+                           <br>(Markgröningen?), auch neben Durnen, Butingen Wertheim Kalendin, Dacberc,
+                           <br>Berge. Godefridus de Wineden kom̄t vor zwischen Helfenstein u.
+                           <br>Justingen, oder Hohenburg u. Kalendin oder Stolberg u. Weickersheim Frankenstein
+                           <br>u. Zim̄ern, neben Durnen Tanne Winden, bei Gottfried
+                           <br>von Neuffen (Hagen M. S. S. 54) ist dis Winnenden (Oa. Waiblingen) wegen
+                           <br>der Nähe von Neuffen?
+                           <br>Conrad von Lützelinhard, welchen nach Chron. Ursperg. die Italiäner Mücken
+                           <br>im Hirn nan̄ten, bei Boehmer frankf. Urkbuch 1, 19 Conradus de Lutzelinhart
+                           <br>neben Godefridus de Eppenstein vorkom̄end, ist dis Lützelhardt bei
+                           <br>Calw, oder Lützelhorn (OA. Horb) oder Lützelhard (Schloß bei Seelbach in der
+                           <br>Grafschaft Geroldseck)?
+                           <br>dergleichen Anstände habe ich in Menge; am Ende weis ich keinen
+                           <br>Rath als Vieles ganz unentschieden hinzustellen u. nur die Möchlichkeiten
+                           <br>aufzuzählen</p>
+                        
+                        <p>
+                           <br>Auch in der Heraldik ist vieles zu untersuchen.
+                           <br>Hagen zu den M. S. 4, 173 hält 3 Staufen (Kelche) für das hohenstaufische Wappen allein
+                           <br>dies ist das Wappen der Breisgauischen Staufen. Was ist aber das hohenstaufi-
+                           <br>sche Wappen? „Drei leopardirte schwarze Löwen im goldenen Felde“, nach
+                           <br>der frühern allgemeinen Meinung (s. z. B. auch auf einem Siegel Herzog Philips
+                           <br>v. 1197
+                           <br>auf dem K. Staatsarchiv). Aber auf dem Reitersiegel Hz. Friedrichs V bei Obrecht
+                           <br>v. 1181
+                           <br>Prodr. rer. Als. S. 229. u. der Steingadner Urk. Friedrichs bei Mon. Boic. T. 6 (big.
+                           <br>v. 1189
+                           <br>Tabulas) ist ein einfacher Löwe! Nach dem Wälschen Gast (die Stelle hat
+                           <br>Lachman zu Walther S. 135) läßt sich Otto IV bei s. Königskrönung einen halben
+                           <br>Adler u. 3 Löwen vortragen. Sonst aber haben die Welfen einen
+                           <br>einfachen Löwen. Wie stim̅t das alles zusam̅en?
+                           <br>Für die Abkunft der Hohenstaufen ist der Anfang der Christman̅schen
+                           <br>Ausgabe der vita Friderici wichtig, allein ich weiß nicht, ob dieser Theil, welchen
+                           <br>die vita Friderici im s. g. Chronic. Urspergense nicht hat, von Burkhard selbst
+                           <br>herrührt, oder ob er nicht wie mir scheint erst in sehr später Zeit vorn angeflickt
+                           ist.
+                           <br>Doch ich will Euer pp nicht mit meinen Scrupeln länger langweilen.
+                           <br>Möchte ich Ihnen in irgend einer Sache doch einmal dienen kön̅en!
+                           <br>Nach Ihrem Chartularium, welches Euer pp mir auf eine so ehrende
+                           <br>Weise anbieten, bin ich freilich äußerst lüstern, u. bitte gehorsamst
+                           <br>es mir auf kurze Zeit gefälligst zuzusenden. Es thut mir sehr leid,
+                           <br>daß mein Wissenstrieb Sie noch einmal behelligt.</p>
+                        
+                        <p>
+                           <br>Ihre Grüße an Herrn Dr. Pfeiffer habe ich bestellt; er ist mir
+                           <br>ein sehr lieber, kenntnißreicher Mann.
+                           <br>Indem ich den Ausdruck meines unbegränzten Dankes wiederhole,
+                           <br>verbleibe ich
+                           <br>Verehrungsvollst
+                           <br>Euer Hochwohlgeboren
+                           <br>gehorsamster
+                           <br>Staelin Prof. Bibliothecar.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           praesett. 18 July 1842.
+                           Stuttgart den 12 Jul. 1842.
+                           Euer Hochwohlgeboren
+                           Verehrlichstes vom 1 Brachmonat hat mir eine unbeschreibliche Freude gemacht;
+                           ich kann Euhw. hiefür u. für die gütigst geliehenen ausbeutereichen Werke
+                           1) Cod. Tradit. Sangall. 2) Habsburg. Urbar von 1303, welche anliegend zurückfolgen,
+                           nicht genug danken. Die Freundlichkeit, mit welcher Sie mich auf Ihr
+                           zauberisches Schloß einladen, hätte mich bewogen, sogleich zu Ihnen zu eilen, wenn
+                           nicht die Sorge um meine kranke Mutter dazwischen getreten wäre.
+                           Ihre gütigen Bemerkungen zu meiner Wirt. Gesch. habe ich dankgerührt
+                           in mein Verzeichniß der addenda et emendanda eingetragen. Sie erweisen mir
+                           stets die größte Ehre, wenn Sie mich auf anzubringende Verbesserungen aufmerksam
+                           machen; ich werde solche im Anhange künftiger Bände getreulich aufführen. Bei
+                           Curtes Pirninga et Erichinga in pagis turgouue et nagaltgouue (Dümge
+                           Reg. Bad. S. 70) ist mir nur das nicht klar, was ich mit dem Nagold gau
+                           anfangen soll; ich dachte die Worte seien (da über Erichinga kein
+                           Zweifel obwaltet), die Worte seien verstellt statt: curtes Pirninga
+                           et Erichinga in pagis nagaltgouue et turgouue, u. suchte daher im Nagoldgau
+                           einen, dem Namen Pirninga so gut wie möglich entsprechenden Ort zu finden.
+                           Auf nächstes Frühjahr hoffe ich meinen 2ten Bd., Hohenstaufenzeit, druck=
+                           fertig machen zu können; wenn ich nur da meine Reinschrift vor Abgabe in
+                           den Druck Ihnen zur Ansicht übersenden dürfte! Mit wie viel mehr
+                           Ruhe würde ich arbeiten, wenn ich diese Aussicht hätte.</p>
+                        
+                        <p>
+                           Bei der Geschlechtergeschichte kom̄e ich auf gar viele Anstände, wegen der
+                           Gleichheit der Namen, wo soll ich die in Hohenstaufischen Urk. häufig
+                           als Zeugen vorkom̄enden Hornberg, Winneden, hinthun? erstere in
+                           die Burg am Neckar, auf den Schwarzwald oder im Wirt. Oa. Gerabron̄,
+                           letztre nach Winnenden (Oa. Waiblingen) oder Oberwinden (Oa. Gerabron̄)
+                           oder Michelwinnenden (Oa. Waldsee). Arnoldus de Hornberc erscheint
+                           in kaiserl. Urk. zwischen Gotfried von Winnden u. Burkhard von Groningen
+                           (Markgröningen?), auch neben Durnen, Butingen Wertheim Kalendin, Dacberc,
+                           Berge. Godefridus de Wineden kom̄t vor zwischen Helfenstein u.
+                           Justingen, oder Hohenburg u. Kalendin oder Stolberg u. Weickersheim Frankenstein
+                           u. Zim̄ern, neben Durnen Tanne Winden, bei Gottfried
+                           von Neuffen (Hagen M. S. S. 54) ist dis Winnenden (Oa. Waiblingen) wegen
+                           der Nähe von Neuffen?
+                           Conrad von Lützelinhard, welchen nach Chron. Ursperg. die Italiäner Mücken
+                           im Hirn nan̄ten, bei Boehmer frankf. Urkbuch 1, 19 Conradus de Lutzelinhart
+                           neben Godefridus de Eppenstein vorkom̄end, ist dis Lützelhardt bei
+                           Calw, oder Lützelhorn (OA. Horb) oder Lützelhard (Schloß bei Seelbach in der
+                           Grafschaft Geroldseck)?
+                           dergleichen Anstände habe ich in Menge; am Ende weis ich keinen
+                           Rath als Vieles ganz unentschieden hinzustellen u. nur die Möchlichkeiten
+                           aufzuzählen</p>
+                        
+                        <p>
+                           Auch in der Heraldik ist vieles zu untersuchen.
+                           Hagen zu den M. S. 4, 173 hält 3 Staufen (Kelche) für das hohenstaufische Wappen allein
+                           dies ist das Wappen der Breisgauischen Staufen. Was ist aber das hohenstaufi-
+                           sche Wappen? „Drei leopardirte schwarze Löwen im goldenen Felde“, nach
+                           der frühern allgemeinen Meinung (s. z. B. auch auf einem Siegel Herzog Philips
+                           v. 1197
+                           auf dem K. Staatsarchiv). Aber auf dem Reitersiegel Hz. Friedrichs V bei Obrecht
+                           v. 1181
+                           Prodr. rer. Als. S. 229. u. der Steingadner Urk. Friedrichs bei Mon. Boic. T. 6 (big.
+                           v. 1189
+                           Tabulas) ist ein einfacher Löwe! Nach dem Wälschen Gast (die Stelle hat
+                           Lachman zu Walther S. 135) läßt sich Otto IV bei s. Königskrönung einen halben
+                           Adler u. 3 Löwen vortragen. Sonst aber haben die Welfen einen
+                           einfachen Löwen. Wie stim̅t das alles zusam̅en?
+                           Für die Abkunft der Hohenstaufen ist der Anfang der Christman̅schen
+                           Ausgabe der vita Friderici wichtig, allein ich weiß nicht, ob dieser Theil, welchen
+                           die vita Friderici im s. g. Chronic. Urspergense nicht hat, von Burkhard selbst
+                           herrührt, oder ob er nicht wie mir scheint erst in sehr später Zeit vorn angeflickt
+                           ist.
+                           Doch ich will Euer pp nicht mit meinen Scrupeln länger langweilen.
+                           Möchte ich Ihnen in irgend einer Sache doch einmal dienen kön̅en!
+                           Nach Ihrem Chartularium, welches Euer pp mir auf eine so ehrende
+                           Weise anbieten, bin ich freilich äußerst lüstern, u. bitte gehorsamst
+                           es mir auf kurze Zeit gefälligst zuzusenden. Es thut mir sehr leid,
+                           daß mein Wissenstrieb Sie noch einmal behelligt.</p>
+                        
+                        <p>
+                           Ihre Grüße an Herrn Dr. Pfeiffer habe ich bestellt; er ist mir
+                           ein sehr lieber, kenntnißreicher Mann.
+                           Indem ich den Ausdruck meines unbegränzten Dankes wiederhole,
+                           verbleibe ich
+                           Verehrungsvollst
+                           Euer Hochwohlgeboren
+                           gehorsamster
+                           Staelin Prof. Bibliothecar.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

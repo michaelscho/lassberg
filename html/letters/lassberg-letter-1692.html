@@ -1,0 +1,337 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (06.10.1832).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2442</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 144</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Trogen den 6. 8br 1832
+                           <br>Hochverehrtester Herr Freund!
+                           <br>Nun bin ich wieder in meine Familie zurük gekehrt und beeile
+                           <br>mich es Ihnen anzuzeigen, damit Sie recht bald Ihr Versprechen
+                           <br>halten können, noch ehe Boreas sich schneidend und Schneebringend
+                           <br>bei uns ankündiget. Dem H: Pfarrer Frei habe ich es schon
+                           <br>angesagt, daß Sie ihn in Ihre Waldclauße mitführen
+                           <br>wollen und er freut sich darauf, also lade ich Sie doppelt
+                           <br>ein, dieses Vorhaben bald in Erfüllung zu bringen.
+                           <br>Ich soll Ihnen recht viel Liebes von H: v. Schwab und
+                           <br>Memminger sagen und Ihnen anzeigen daß das Vergnügen
+                           <br>des Letztern über Ihre Zusendung des Codex Trad. Weiss=
+                           <br>augiensis ihm um so viel größer Vergnügen machte, als
+                           <br>er eben mit der Beschreibung des Ober-Amts
+                           <br>Ravensburg beschäftiget ist. Beide Herren waren
+                           <br>außerordentlich freundschaftlich und artig gegen mich;
+                           <br>Beide erwiesen mir alle möglichen Gefälligkeiten, was
+                           <br>ich Alles Ihnen zu verdanken habe und wofür ich Ihnen
+                           <br>auch meinen herzlichsten Dank zolle.
+                           <br>Die ganze Reise gewährte mir den grösten Genuß,
+                           <br>da ich viele vortreffliche Menschen kennen lernte und in
+                           <br>Schul und Armenwesen sehr Vieles sah, was meinem
+                           <br>Herzen und meinem Verstand Genuß und Belehrung
+                           <br>verschaffte.
+                           <br>In der Nähe von Rothmünster, folglich auch von
+                           <br>Rothweil, bei Villingen, hat man eine Alemannische
+                           <br>Begräbnißstätte aufgefunden, wo viele hundert
+                           <br>Männer, Frauen und Kinder begraben sind, alle mit
+                           <br>dem Kopf auf der Westseite ihr Gesicht gegen Osten
+                           <br>wendend, ohne Särge noch gemauerten Gräbern.
+                           <br>Man fand an und bei ihnen vielerlei Zierraten, Schnüre mit Corallen
+                           <br>von gebrannter Erde verschiedener Farbe, an deren Ende
+                           <br>Bernstein, selbst an einem ein Amethist angehängt war,
+                           <br>Halsbänder von geschliffenen Zähnen; Ohrenbehänge von
+                           <br>Metall, auch bloß an denen römische Münzen hiengen.
+                           <br>Vielerlei Verzierungen der Schwerter und Aggraffen, selbst
+                           <br>zwei goldene, auf deren einten ein Creutz das Ganze in
+                           <br>vier Felder theilt, die mit Steinen ausgefüllt sind.
+                           <br>Auf der entgegengesetzten Seite der Salinen hat
+                           <br>man kürtzlich die Ausgrabung eines römischen Gebäudes
+                           <br>begonnen, das ein Tempel und zwar des Äsculaps zu
+                           <br>Aesculap</p>
+                        
+                        <p>
+                           <br>sein scheint, da man auf einem cirkelförmigen Gemäuer
+                           <br>dem Eingang gegenüber viele Asche und Hahnen sporen fand.
+                           <br>Herr Salinen Inspekter Alberti besorgt die
+                           <br>Ausgrabungen und bestitzt die aufgefundenen
+                           <br>Alterthümer. Die Mauern dieses Tempels waren
+                           <br>inwendig mit Ziegeln bedekt, welche auf der Mauer
+                           <br>angenagelt und mit zwei Zoll dikem Mörtel bedekt
+                           <br>sind, der aber wieder mit einem dünnen eine halbe Linie
+                           <br>diken glatten Stoff überzogen ist, auf welchem Farben
+                           <br>von der grösten Lebhaftigkeit aufgetragen sind.
+                           <br>Auch sahe ich noch die vielleicht 600 Jahre alten Eichen
+                           <br>an der Reichsstraße, unter deren Schatten der Hofrichter
+                           <br>sein Gericht hielt und oft die Appenzeller in die
+                           <br>Acht that. (?)
+                           <br>Im Archiv zu Rothweil, das nach Stuttgart transportirt
+                           <br>wurde, fand ich noch in den so genannten Armbruster
+                           <br>Bücher noch einige geschichtliche Notizen, mehrere aber fand
+                           <br>ich in Stuttgart selbst, wo der Herr Minister der auswärtigen
+                           <br>Angelegenheiten, mir den liberalesten Zutritt zu dem Archiv
+                           <br>gewährte und wo ich bestens durch die Hh: Lotter und
+                           <br>Kußler unterstüzt ward. Ich durchgieng dort auch das
+                           <br>Tettnanger Register, fand aber im Selbigem nichts das
+                           <br>meine Geschichte beträfe und wenig Altes; ich glaube nichts
+                           <br>das über das 15te Jahrhundert hinausreichte. Das Register
+                           <br>spricht von 2 oder 3. Notizen über den Ursprung und die Folge
+                           <br>der Montfortischen Familie da ich aber diese Geschichte
+                           <br>nicht bearbeite, so sahe ich die Sachen selbst nicht und kann
+                           <br>also von ihrem Werth nichts sagen.
+                           <br>Ich hoffe bald Sie umarmen und Ihnen mündlich
+                           <br>meinen Dank erneuern zu können, indeßen bleibe ich
+                           <br>mit Freundschaft und Hochachtung
+                           <br>Ihr Ergebener
+                           <br>Joh: Casp: Zellweger</p>
+                        
+                        <p>
+                           <br>Sr Hochwolgeboren
+                           <br>Dem Herren Baron Joseph von Laßberg
+                           <br>k. k. Kammerherr und Malteser Ritter
+                           <br>in Eppishausen Cant: Thurgau
+                           <br>ob in St. Gallen eine handschrift
+                           <br>von Gallus Oehems Chronik seie?
+                           <br>quaeritur bei Hr Greith.
+                           <br>allgemeine hallische Lit-
+                           <br>teraturzeitung 8bris 1831
+                           <br>No 193 pag 257 etc.
+                           <br>wird allegiert aus Hikes
+                           <br>parte prima ein fragmen-
+                           <br>tum poeticum singulare
+                           <br>folium, in codice manuscripto
+                           <br>homiliarum semi-
+                           <br>saxonicarum, qui extat
+                           <br>in bibliotheca lambe-
+                           <br>thana. Das Blutgast-
+                           <br>mahl wo auf Hengstes
+                           <br>anstiftung über 300
+                           <br>edle Briten durch
+                           <br>die Saxen im Jahr 472
+                           <br>erschlagen wurden.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Trogen den 6. 8br 1832
+                           Hochverehrtester Herr Freund!
+                           Nun bin ich wieder in meine Familie zurük gekehrt und beeile
+                           mich es Ihnen anzuzeigen, damit Sie recht bald Ihr Versprechen
+                           halten können, noch ehe Boreas sich schneidend und Schneebringend
+                           bei uns ankündiget. Dem H: Pfarrer Frei habe ich es schon
+                           angesagt, daß Sie ihn in Ihre Waldclauße mitführen
+                           wollen und er freut sich darauf, also lade ich Sie doppelt
+                           ein, dieses Vorhaben bald in Erfüllung zu bringen.
+                           Ich soll Ihnen recht viel Liebes von H: v. Schwab und
+                           Memminger sagen und Ihnen anzeigen daß das Vergnügen
+                           des Letztern über Ihre Zusendung des Codex Trad. Weiss=
+                           augiensis ihm um so viel größer Vergnügen machte, als
+                           er eben mit der Beschreibung des Ober-Amts
+                           Ravensburg beschäftiget ist. Beide Herren waren
+                           außerordentlich freundschaftlich und artig gegen mich;
+                           Beide erwiesen mir alle möglichen Gefälligkeiten, was
+                           ich Alles Ihnen zu verdanken habe und wofür ich Ihnen
+                           auch meinen herzlichsten Dank zolle.
+                           Die ganze Reise gewährte mir den grösten Genuß,
+                           da ich viele vortreffliche Menschen kennen lernte und in
+                           Schul und Armenwesen sehr Vieles sah, was meinem
+                           Herzen und meinem Verstand Genuß und Belehrung
+                           verschaffte.
+                           In der Nähe von Rothmünster, folglich auch von
+                           Rothweil, bei Villingen, hat man eine Alemannische
+                           Begräbnißstätte aufgefunden, wo viele hundert
+                           Männer, Frauen und Kinder begraben sind, alle mit
+                           dem Kopf auf der Westseite ihr Gesicht gegen Osten
+                           wendend, ohne Särge noch gemauerten Gräbern.
+                           Man fand an und bei ihnen vielerlei Zierraten, Schnüre mit Corallen
+                           von gebrannter Erde verschiedener Farbe, an deren Ende
+                           Bernstein, selbst an einem ein Amethist angehängt war,
+                           Halsbänder von geschliffenen Zähnen; Ohrenbehänge von
+                           Metall, auch bloß an denen römische Münzen hiengen.
+                           Vielerlei Verzierungen der Schwerter und Aggraffen, selbst
+                           zwei goldene, auf deren einten ein Creutz das Ganze in
+                           vier Felder theilt, die mit Steinen ausgefüllt sind.
+                           Auf der entgegengesetzten Seite der Salinen hat
+                           man kürtzlich die Ausgrabung eines römischen Gebäudes
+                           begonnen, das ein Tempel und zwar des Äsculaps zu
+                           Aesculap</p>
+                        
+                        <p>
+                           sein scheint, da man auf einem cirkelförmigen Gemäuer
+                           dem Eingang gegenüber viele Asche und Hahnen sporen fand.
+                           Herr Salinen Inspekter Alberti besorgt die
+                           Ausgrabungen und bestitzt die aufgefundenen
+                           Alterthümer. Die Mauern dieses Tempels waren
+                           inwendig mit Ziegeln bedekt, welche auf der Mauer
+                           angenagelt und mit zwei Zoll dikem Mörtel bedekt
+                           sind, der aber wieder mit einem dünnen eine halbe Linie
+                           diken glatten Stoff überzogen ist, auf welchem Farben
+                           von der grösten Lebhaftigkeit aufgetragen sind.
+                           Auch sahe ich noch die vielleicht 600 Jahre alten Eichen
+                           an der Reichsstraße, unter deren Schatten der Hofrichter
+                           sein Gericht hielt und oft die Appenzeller in die
+                           Acht that. (?)
+                           Im Archiv zu Rothweil, das nach Stuttgart transportirt
+                           wurde, fand ich noch in den so genannten Armbruster
+                           Bücher noch einige geschichtliche Notizen, mehrere aber fand
+                           ich in Stuttgart selbst, wo der Herr Minister der auswärtigen
+                           Angelegenheiten, mir den liberalesten Zutritt zu dem Archiv
+                           gewährte und wo ich bestens durch die Hh: Lotter und
+                           Kußler unterstüzt ward. Ich durchgieng dort auch das
+                           Tettnanger Register, fand aber im Selbigem nichts das
+                           meine Geschichte beträfe und wenig Altes; ich glaube nichts
+                           das über das 15te Jahrhundert hinausreichte. Das Register
+                           spricht von 2 oder 3. Notizen über den Ursprung und die Folge
+                           der Montfortischen Familie da ich aber diese Geschichte
+                           nicht bearbeite, so sahe ich die Sachen selbst nicht und kann
+                           also von ihrem Werth nichts sagen.
+                           Ich hoffe bald Sie umarmen und Ihnen mündlich
+                           meinen Dank erneuern zu können, indeßen bleibe ich
+                           mit Freundschaft und Hochachtung
+                           Ihr Ergebener
+                           Joh: Casp: Zellweger</p>
+                        
+                        <p>
+                           Sr Hochwolgeboren
+                           Dem Herren Baron Joseph von Laßberg
+                           k. k. Kammerherr und Malteser Ritter
+                           in Eppishausen Cant: Thurgau
+                           ob in St. Gallen eine handschrift
+                           von Gallus Oehems Chronik seie?
+                           quaeritur bei Hr Greith.
+                           allgemeine hallische Lit-
+                           teraturzeitung 8bris 1831
+                           No 193 pag 257 etc.
+                           wird allegiert aus Hikes
+                           parte prima ein fragmen-
+                           tum poeticum singulare
+                           folium, in codice manuscripto
+                           homiliarum semi-
+                           saxonicarum, qui extat
+                           in bibliotheca lambe-
+                           thana. Das Blutgast-
+                           mahl wo auf Hengstes
+                           anstiftung über 300
+                           edle Briten durch
+                           die Saxen im Jahr 472
+                           erschlagen wurden.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

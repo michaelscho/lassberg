@@ -1,0 +1,385 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (20.09.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>17/</p>
+                        <p><strong>Registernummer (Harris): </strong>129</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0193">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0193</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>N:o 17.
+                           <br>d. 20 Septber. 1808.
+                           <br>Wir wurden Vorgestern Abnds nicht angenommen; sondern
+                           <br>auf gestern früh um 9 Uhr bestellt. Freiberg gieng nach
+                           <br>Heiligenberg – Auffenberg bekam einen hässlichen Rheumatism
+                           <br>und Friz Neuenstein hatte keine Kleider, unsre Visite de
+                           <br>Corps fiel also sehr mager aus. Man praesentirte uns
+                           <br>einen nach dem andern, sie Sprach beinach nur mit
+                           <br>dem Präsidenten, der sich des Wortes, bemächtiget hatte,
+                           <br>ich zog mich in den Hintergrund und sah dem Spiele
+                           <br>zu; denn, was war es im Grunde anders. Sie gefiel
+                           <br>mir recht sehr; denn, ohne schön zu sein hat sie
+                           <br>etwas sehr sanftes, gutmütiges in ihren Gesichts=
+                           <br>zügen und ein Par Augen, die zum Herzen
+                           <br>gehen. Ein Zug um ihren Mund und etwas
+                           <br>in ihren Augen, sagte mir daß sie manchmal</p>
+                        
+                        <p>
+                           <br>weinen muss – ich glaube daß man ihr in die Länge /:
+                           <br>wie man hier landes Kurz und gut sagt :/ recht gut
+                           <br>werden kann. Ihre Umgebung gefiel mir weniger!
+                           <br>den 21t Nachmittags.
+                           <br>Victoria! Alles ist in Ordnung, Montage den 26t reise ich
+                           <br>und komme denselbigen Tag bis Riedlingen, wo man
+                           <br>meine Frau v. Veltheim aus abholt, da werde ich
+                           <br>einen Brief v. Aichner finden, der mir sagt ob der
+                           <br>Fürst schon in Sigmaringendorff zurük ist? wenn nicht, so
+                           <br>gehe ich gerade nach dem heiligen Berge, sonst
+                           <br>aber hoffe ich in 2 Tagen spätestens mit dem Fürsten
+                           <br>fertig zu werden; also spätestens den 29t wäre ich
+                           <br>bei Dir du Einzige –. Diesen Morgen um halb
+                           <br>acht Uhr lies mich der Prsdt holen, und las mir</p>
+                        
+                        <p>
+                           <br>deinen Brief vor –, was ist denn das,“ sagte Er – „ich weiß
+                           <br>„nicht was da zu thun ist – ich habe der Fürstin mit
+                           <br>„2 Worten geschrieben, daß ich die Sache Ihnen ganz
+                           <br>„anheim stelle, daß ich Ihr aber gestehen müßte, das
+                           <br>„der Herr Landgrav es gar nicht gerne gesehen, daß Sie
+                           <br>„das Leztemal so lange ausgeblieben sind. Ich bitte
+                           <br>„Sie also, machen Sie daß Sie bald wieder kommen,
+                           <br>„damit ich keine Verantwortung davon habe.“
+                           <br>Ich weiß was der Dienst mit sich bringt, mein Herr S:!
+                           <br>erwiederte ich, und nehme keine Verantwortlichkeit
+                           <br>über mich, Sie müßen wißen wie Ihre Ordres
+                           <br>in Bezug auf mich lauten. Ich war nemlich schon
+                           <br>besonnen, hätte Er mir die Reise nach Ohlendorff abge=
+                           <br>schlagen; so würde ich auf der Stelle einen Urlaub</p>
+                        
+                        <p>
+                           <br>nach Heiligenberg verlangt haben, den Er mir nicht
+                           <br>abschlagen konnte. " Ja, fieng er wieder an, die
+                           <br>" Fürstin schreibt mir auf eine Art die mich ahnden
+                           <br>" läßt als vermute Sie, Sie würden v. Nendorf nach
+                           <br>" Heiligenberg kommen und dort so lange bleiben,
+                           <br>" als Sie sich selbst noch aufhält, und das kann
+                           <br>" einmal nicht seyn. " Allerdings, fiel ich ein, würde
+                           <br>ich es für Pflicht halten, v. Nendorf aus auf meinem
+                           <br>Rükwege Sr. Durchlaucht der Fürstin aufzuwarten.
+                           <br>" Nun, das koennen Sie ja tun, " war die Conclusion "
+                           <br>" aber halten Sie sich nur nicht zu lange auf, damit
+                           <br>" ich nicht mit dem Celsissimus Tutor, in Verdrüß=
+                           <br>" lichkeiten gerate. " Ich that nicht als wenn ich nur
+                           <br>entfernt merkte, was er mir eigentlich sehr deutlich</p>
+                        
+                        <p>
+                           <br>zu verstehen gab, sondern sagte blos: ich weiß was
+                           <br>ich der Fürstin, dem H. Landgraven und Ihnen
+                           <br>schuldig bin, und damit empfohl ich mich.
+                           <br>Du siehst also, daß meine Vermutung nicht ohne Grund
+                           <br>waren, und daß der H. P. sich vis a vis v. uns nicht
+                           <br>wenig in der Klemme befindet, worüber ich ihn gar
+                           <br>nicht bedaure, wenn ich an die Conferenzen denke,
+                           <br>welche voriges Jar um diese Zeit im Thiergarten
+                           <br>sind gehalten worden. Wie die Sache zu
+                           <br>nehmen und was für Masregeln zu ergreiffen sind,
+                           <br>laß uns in einer mündlichen Unterredung betrachten.
+                           <br>Jezt kann und mag ich keinen andern Gedanken
+                           <br>haben, als den Dich bald an mein Herz zu</p>
+                        
+                        <p>
+                           <br>drüken, und deswegen kann ich dir auch auf deinen
+                           <br>lezten Brief nicht antworten. Aber eines
+                           <br>fällt mir auch mitten im Jubel meines herzens
+                           <br>noch ein. Ein alter Freund v. mir (: Bon v. Schellenberg)
+                           <br>der sich durch blossen Leichtsinn, nach und nach um
+                           <br>sein ganzes Vermögen gebracht hat, lebt seit dem
+                           <br>Monate Merz in hifingen, in den kümmerlichsten
+                           <br>Umständen; ich würde ihm, wenn ich nicht beinahe
+                           <br>eben so arm wäre als Er, gewiß Gutes tun; denn
+                           <br>der Winter ist nicht mehr fern, und der arme Schelm
+                           <br>hat keine Kleider; ich habe ihm geschrieben und gebeten
+                           <br>an meinem Tische vorlieb zu nehmen sooft ihm der
+                           <br>Weg v. hifingen hieher nicht zu unbequem ist; ich</p>
+                        
+                        <p>
+                           <br>schliesse dir hier seine Antwort bei aus der du den
+                           <br>guten Menschen ganz kennen lernst. Ein par
+                           <br>stäbe Tuch zu einem Überroke, ein duzend Ellen
+                           <br>Leinwand zu ein Par hemden, und ein par Louisd'ors
+                           <br>thäte ihm, und dem ders geben kann, sehr wol.
+                           <br>Du könntest dies alles heimlich in ein Päkchen
+                           <br>durch den v. Constanz nach Freiburg farenden Boten
+                           <br>an ihn addressiren lassen, und weder Er noch
+                           <br>sonst jemand erführe den Geber. Liebe Colma! ich
+                           <br>glaube dieser Anschlag ist ganz nach deinem herzen
+                           <br>denn er ist nach dem Meinigen.
+                           <br>Und nun will ich nichts mehr thun als mich auf den
+                           <br>Montag freuen – und auf das was nach dem
+                           <br>Montag folget. Deine Böhmische Collatschen,</p>
+                        
+                        <p>
+                           <br>bleiben heute abermals liegen, aber ich kann dir nicht
+                           <br>helfen, ich hatte ein Geschäfte mit H. v. Seizburg
+                           <br>das mir den ganzen Vormittag wegnahm, aber
+                           <br>Samstags hofe ich dir Alles zu senden.
+                           <br>Es freut mich daß du mit der Arbeit v. Marchtal
+                           <br>zufrieden bist. Die Historie v. dem Chrisopras,
+                           <br>ist ganz und einzig in deiner Manier – wenn er
+                           <br>nicht kostbar ist; so will ich ihn tragen; denn ich
+                           <br>kann sagen der F. v. Taxis habe mir ihn geschenkt,
+                           <br>aber es ist abermals gegen unsre Abrede, und wir
+                           <br>geraten nach und nach beide in Schulden, du gegen
+                           <br>dein Wort und ich gegen dich; doch, wem möchte
+                           <br>lieber schuldig sein, als Dir, der ich mein Leben und den
+                           <br>süssesten Himmel verdanke! – Lebe wol,
+                           <br>mit dem heiligen Kusse tausend mal geküsset.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           N:o 17.
+                           d. 20 Septber. 1808.
+                           Wir wurden Vorgestern Abnds nicht angenommen; sondern
+                           auf gestern früh um 9 Uhr bestellt. Freiberg gieng nach
+                           Heiligenberg – Auffenberg bekam einen hässlichen Rheumatism
+                           und Friz Neuenstein hatte keine Kleider, unsre Visite de
+                           Corps fiel also sehr mager aus. Man praesentirte uns
+                           einen nach dem andern, sie Sprach beinach nur mit
+                           dem Präsidenten, der sich des Wortes, bemächtiget hatte,
+                           ich zog mich in den Hintergrund und sah dem Spiele
+                           zu; denn, was war es im Grunde anders. Sie gefiel
+                           mir recht sehr; denn, ohne schön zu sein hat sie
+                           etwas sehr sanftes, gutmütiges in ihren Gesichts=
+                           zügen und ein Par Augen, die zum Herzen
+                           gehen. Ein Zug um ihren Mund und etwas
+                           in ihren Augen, sagte mir daß sie manchmal</p>
+                        
+                        <p>
+                           weinen muss – ich glaube daß man ihr in die Länge /:
+                           wie man hier landes Kurz und gut sagt :/ recht gut
+                           werden kann. Ihre Umgebung gefiel mir weniger!
+                           den 21t Nachmittags.
+                           Victoria! Alles ist in Ordnung, Montage den 26t reise ich
+                           und komme denselbigen Tag bis Riedlingen, wo man
+                           meine Frau v. Veltheim aus abholt, da werde ich
+                           einen Brief v. Aichner finden, der mir sagt ob der
+                           Fürst schon in Sigmaringendorff zurük ist? wenn nicht, so
+                           gehe ich gerade nach dem heiligen Berge, sonst
+                           aber hoffe ich in 2 Tagen spätestens mit dem Fürsten
+                           fertig zu werden; also spätestens den 29t wäre ich
+                           bei Dir du Einzige –. Diesen Morgen um halb
+                           acht Uhr lies mich der Prsdt holen, und las mir</p>
+                        
+                        <p>
+                           deinen Brief vor –, was ist denn das,“ sagte Er – „ich weiß
+                           „nicht was da zu thun ist – ich habe der Fürstin mit
+                           „2 Worten geschrieben, daß ich die Sache Ihnen ganz
+                           „anheim stelle, daß ich Ihr aber gestehen müßte, das
+                           „der Herr Landgrav es gar nicht gerne gesehen, daß Sie
+                           „das Leztemal so lange ausgeblieben sind. Ich bitte
+                           „Sie also, machen Sie daß Sie bald wieder kommen,
+                           „damit ich keine Verantwortung davon habe.“
+                           Ich weiß was der Dienst mit sich bringt, mein Herr S:!
+                           erwiederte ich, und nehme keine Verantwortlichkeit
+                           über mich, Sie müßen wißen wie Ihre Ordres
+                           in Bezug auf mich lauten. Ich war nemlich schon
+                           besonnen, hätte Er mir die Reise nach Ohlendorff abge=
+                           schlagen; so würde ich auf der Stelle einen Urlaub</p>
+                        
+                        <p>
+                           nach Heiligenberg verlangt haben, den Er mir nicht
+                           abschlagen konnte. " Ja, fieng er wieder an, die
+                           " Fürstin schreibt mir auf eine Art die mich ahnden
+                           " läßt als vermute Sie, Sie würden v. Nendorf nach
+                           " Heiligenberg kommen und dort so lange bleiben,
+                           " als Sie sich selbst noch aufhält, und das kann
+                           " einmal nicht seyn. " Allerdings, fiel ich ein, würde
+                           ich es für Pflicht halten, v. Nendorf aus auf meinem
+                           Rükwege Sr. Durchlaucht der Fürstin aufzuwarten.
+                           " Nun, das koennen Sie ja tun, " war die Conclusion "
+                           " aber halten Sie sich nur nicht zu lange auf, damit
+                           " ich nicht mit dem Celsissimus Tutor, in Verdrüß=
+                           " lichkeiten gerate. " Ich that nicht als wenn ich nur
+                           entfernt merkte, was er mir eigentlich sehr deutlich</p>
+                        
+                        <p>
+                           zu verstehen gab, sondern sagte blos: ich weiß was
+                           ich der Fürstin, dem H. Landgraven und Ihnen
+                           schuldig bin, und damit empfohl ich mich.
+                           Du siehst also, daß meine Vermutung nicht ohne Grund
+                           waren, und daß der H. P. sich vis a vis v. uns nicht
+                           wenig in der Klemme befindet, worüber ich ihn gar
+                           nicht bedaure, wenn ich an die Conferenzen denke,
+                           welche voriges Jar um diese Zeit im Thiergarten
+                           sind gehalten worden. Wie die Sache zu
+                           nehmen und was für Masregeln zu ergreiffen sind,
+                           laß uns in einer mündlichen Unterredung betrachten.
+                           Jezt kann und mag ich keinen andern Gedanken
+                           haben, als den Dich bald an mein Herz zu</p>
+                        
+                        <p>
+                           drüken, und deswegen kann ich dir auch auf deinen
+                           lezten Brief nicht antworten. Aber eines
+                           fällt mir auch mitten im Jubel meines herzens
+                           noch ein. Ein alter Freund v. mir (: Bon v. Schellenberg)
+                           der sich durch blossen Leichtsinn, nach und nach um
+                           sein ganzes Vermögen gebracht hat, lebt seit dem
+                           Monate Merz in hifingen, in den kümmerlichsten
+                           Umständen; ich würde ihm, wenn ich nicht beinahe
+                           eben so arm wäre als Er, gewiß Gutes tun; denn
+                           der Winter ist nicht mehr fern, und der arme Schelm
+                           hat keine Kleider; ich habe ihm geschrieben und gebeten
+                           an meinem Tische vorlieb zu nehmen sooft ihm der
+                           Weg v. hifingen hieher nicht zu unbequem ist; ich</p>
+                        
+                        <p>
+                           schliesse dir hier seine Antwort bei aus der du den
+                           guten Menschen ganz kennen lernst. Ein par
+                           stäbe Tuch zu einem Überroke, ein duzend Ellen
+                           Leinwand zu ein Par hemden, und ein par Louisd'ors
+                           thäte ihm, und dem ders geben kann, sehr wol.
+                           Du könntest dies alles heimlich in ein Päkchen
+                           durch den v. Constanz nach Freiburg farenden Boten
+                           an ihn addressiren lassen, und weder Er noch
+                           sonst jemand erführe den Geber. Liebe Colma! ich
+                           glaube dieser Anschlag ist ganz nach deinem herzen
+                           denn er ist nach dem Meinigen.
+                           Und nun will ich nichts mehr thun als mich auf den
+                           Montag freuen – und auf das was nach dem
+                           Montag folget. Deine Böhmische Collatschen,</p>
+                        
+                        <p>
+                           bleiben heute abermals liegen, aber ich kann dir nicht
+                           helfen, ich hatte ein Geschäfte mit H. v. Seizburg
+                           das mir den ganzen Vormittag wegnahm, aber
+                           Samstags hofe ich dir Alles zu senden.
+                           Es freut mich daß du mit der Arbeit v. Marchtal
+                           zufrieden bist. Die Historie v. dem Chrisopras,
+                           ist ganz und einzig in deiner Manier – wenn er
+                           nicht kostbar ist; so will ich ihn tragen; denn ich
+                           kann sagen der F. v. Taxis habe mir ihn geschenkt,
+                           aber es ist abermals gegen unsre Abrede, und wir
+                           geraten nach und nach beide in Schulden, du gegen
+                           dein Wort und ich gegen dich; doch, wem möchte
+                           lieber schuldig sein, als Dir, der ich mein Leben und den
+                           süssesten Himmel verdanke! – Lebe wol,
+                           mit dem heiligen Kusse tausend mal geküsset.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,452 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Friedrich von Cotta (22.12.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, COTTA:Verträge (HS01293034)</p>
+                        <p><strong>Registernummer (Laßberg): </strong>274</p>
+                        <p><strong>Registernummer (Harris): </strong>688</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>274.
+                           <br>179
+                           <br>Euer Hochwolgeboren!
+                           <br>Haben mir einen schweren stein vom herzen genommen, da Sie sich gegen meinen freund,
+                           H.
+                           <br>Prof. Schwab so geneigt erklärten, die herausgabe des II. teils von Trutpert Neugarts
+                           Episcopatus
+                           <br>Constantiensis zu befördern, und in meine deshalb gemachte vorschläge einzugehen.
+                           <br>Schon unterm 26 Junius 1816 hatte Neugart von dem K. K. Ö. Central Censur amte in
+                           Wien, für
+                           <br>sein werk das Imprimatur erhalten; allein vergebens bewarb er sich um einen verleger.
+                           Unter seinen
+                           <br>freunden schien im der grav friederich v. Mülinen, Landamann der Schweiz und wiederholt,
+                           Schultheiß
+                           <br>seiner vaterstadt Bern, derjenige zu sein, der am ersten im stande sein würde, diese
+                           lezte seiner literarischen
+                           <br>arbeiten zu tage zu fördern; er schenkte im also dieselbe und gr. v. Mülinen machte
+                           merere versuche,
+                           <br>für die herausgabe dieses frommen vermächtnisses; welche aber alle leider keinen,
+                           seinen und den wün-
+                           <br>schen aller freunde vaterländscher geschichte entsprechenden erfolg hatten.
+                           <br>Seit mereren iaren in freundschaftlichem verhältniß mit dem gr: v: Mülinen, machte
+                           er auch mir seine
+                           <br>absicht und verlangen in beziehung auf den literar: nachlaß seines verstorbenen freundes
+                           Neugart bekannt.
+                           <br>Nachdem ich mich von der wichtigkeit dieses, nicht nur Schwabens; sondern auch der
+                           algemeinen geschichte
+                           <br>Teutschlands angehörigen werkes überzeugt hatte, unterzog ich mich der herausgabe
+                           der handschrift, welche
+                           <br>Gr. v. Mülinen mir hiezu gänzlich und völlig überließ.</p>
+                        
+                        <p>
+                           <br>Was ein unberufener trompeter hierüber im Schwäb. Merkur ausposaunte, ist nichts als
+                           ein gewönl. trompeter-
+                           <br>stükchen, voll von falschheit und unwarheit. Ich sahe wol ein, dß ein solches werk
+                           einen verleger haben
+                           <br>müsse und bewarb mich auch alsbald um einen solchen. H. Löflund hatte halb u. halb
+                           schon zugesagt, als er
+                           <br>vor einer ausgabe von 100 bogen und einer auflage von 1.000 exemplaren auf einmal
+                           erschrak und wieder zurük-
+                           <br>gieng. H. Prof. Schwab besuchte mich im lezten spätherbste, und da kamen wir denn
+                           unter anderem auf dies,
+                           <br>seit so vielen iaren, von allen freunden vaterländscher geschichte, so senlich erwartete
+                           werk zu sprechen.
+                           <br>Ich äusserte damal d. hofnung, daß vielleicht Euer Hochwolgeboren, bei einer richtigen
+                           und waren darstellung der
+                           <br>sache, sich entschliessen dürften, die herausgabe, durch übername des verlags zu befördern.
+                           H. Prof. Schwab
+                           <br>gieng sogleich in diese ansicht ein, und wir beschlossen die sache näher zu überlegen.
+                           Unterm 29 Nov. schrieb
+                           <br>ich an H. P. Schwab und bat in, unter auseinandersezung aller verhältnisse, mit Euer
+                           Hochwolgebon wegen
+                           <br>übername des verlages zu sprechen. Seine antwort vom 11 dieses, hat nun in dieser
+                           mir so ser am herzen
+                           <br>gelegenen sache, alle meine wünsche, und zwar über meine erwartung, erfüllt, und ich
+                           beeile mich Eurer
+                           <br>Hochwolgeboren anmit meinen eben so herzlichen als vollen dank abzustatten, daß Sie,
+                           in ächt vater-
+                           <br>ländischem sinne mit mir die sorge teilen wollen, uns ein so wichtiges geschichtswerk,
+                           das die blütezeit
+                           <br>Schwabens, von 1103 bis 1308 umfasst, gemeinnüzig zu machen. In allem übrigen beziehe
+                           ich
+                           <br>mich gänzlich auf mein schreiben vom 27 Nov. l. J. und habe nur noch nachfolgendes
+                           zu bemerken.
+                           <br>In der antwort des H. Prof. Schwab ist ein gegenstand, dessen erfüllung mir ausser
+                           meinem
+                           <br>vermögen zu liegen scheint: "Nur bittet er Sie, sich zu versichern, daß der drukherr
+                           nicht mer
+                           <br>"exemplare drukt." die weise, wie ich mich dessen versichern könnte, ist mir nicht
+                           denkbar, da
+                           <br>ich drei stunden v. dem drukorte entfernt wone. alles was ich hierin tun kann, ist
+                           Euer Hochwolgebn
+                           <br>zu ersuchen, mir den vertrag mit dem buchdruker J. M. Bannhard zu Constanz, zu seiner
+                           unterfertigung</p>
+                        
+                        <p>
+                           <br>zuzusenden, um dem selben auch gerichtliche kraft geben zu lassen. Ein anderer gegenstand
+                           in H. Prof.
+                           <br>Schwabs briefe, ist die frage: ob es nicht geratener wäre, die auflage, statt zu 1000.
+                           nur zu 750 exemplaren
+                           <br>zu machen? – Diese sache muß ich ganz dem ermessen Euer Hochwolgeboren anheim stellen:
+                           wenn ein mal
+                           <br>ein par hundert exemplare in die welt ausgeflogen sind; so kann das werk nicht mer
+                           zu grunde gehen, und
+                           <br>dann sind meine wünsche schon erfüllt. Halten Euer Hochwolgeboren für nötig oder nüzlich,
+                           daß auch
+                           <br>zwischen uns beiden ein schriftlicher vertrag aufgesezt werde? so stelle ich Inen
+                           frei mir einen solchen zur
+                           <br>unterschrift zuzusenden: was mich betrift; so vertraue ich auf eines schwäbischen
+                           mannes wie Euer
+                           <br>Hochwolgeboren wort, auch one ein gerichtliches instrument. Noch muss ich bemerken,
+                           daß, da die
+                           <br>Noten Neugartsche handschrift, alle noten in den text aufgenommen hat, kein buchdruker
+                           solche gebrauchen
+                           <br>könnte; dieselbe muss also vollständig /: 624 gedrängt geschriebene folio seiten:/
+                           von mir umgeschrieben
+                           <br>werden, was den gang des drukes zwar nicht aufhalten soll, aber begreifflicher massen
+                           etwas langsam
+                           <br>machen muss. Ich werde es am antreiben nicht felen lassen, daß noch diesen winter
+                           hindurch, wo ich am
+                           <br>besten beweilt bin, so rasch als möglich gearbeitet werde. aus der anlage werden Euer
+                           Hochwolgeborn
+                           <br>ersehen unter welchen bedingungen die Universität Freiburg auf ir vermeintliches verlagsrecht
+                           verzichten
+                           <br>will. Wollen Sie die abfassung der noch übrigen 24 exemplare des ersten teiles selbst
+                           besorgen lassen; so
+                           <br>sende ich Inen das Original; sonst könnte ich es vielleicht durch meinen freund den
+                           Prof. u. Domcapittular
+                           <br>Hug daselbst besorgen lassen.
+                           <br>Ob Sie es für rätlich halten von dem I. teile des Episcopatus Constant: dessen verlagsrecht
+                           nunmero
+                           <br>an Sie übergehet, jezt schon, da die erste auflage beinahe vergriffen ist, jezt schon
+                           eine zweite ausgabe
+                           <br>zu veranstalten? muß ich ganz Irem urteile überlassen zu entscheiden; auf die zal
+                           der vom II. teile abzu=
+                           <br>ziehenden exemplare der möchte dies etwa einigen einfluss haben.</p>
+                        
+                        <p>
+                           <br>v. Lassberg 22 Decbr
+                           <br>1829
+                           <br>Vertrag überden IIten Thl
+                           <br>von Neugart Episcopatus
+                           <br>Neugart hat zum II. teile des episcop. constant. einen anhang von 50 noch unedirten
+                           urkunden gemacht;
+                           <br>welchen ich wol noch mit eben so viel weitern vermeren könnte. Nun befinden sich in
+                           dem archive zu
+                           <br>Karlsruhe merere hundert, für d. teutsche geschichte wichtige und zum druk fertig
+                           abgeschriebene Ur-
+                           <br>kunden; das Stuttgarter archiv muss disen auch eine große anzal besizen. Wäre es nicht
+                           geraten,
+                           <br>diese urkunden zusamen, als einen III band des codex diplomaticus alemanniae, welcher
+                           mit dem
+                           <br>episcopat. constant. ein ganzes ausmachet, druken zu lassen?. Vor erst hangt die sache
+                           von Euer
+                           <br>Hochwolgeboren eigener ansicht ab; dann erst müsste man darauf denken, wie man d.
+                           urkunden erhalten
+                           <br>könnte? Die bewerbung in Karlsruhe würde ich selbst versuchen. Ich bitte diese anfrage
+                           nicht als ein
+                           <br>hors d'oeuvre anzusehen; denn im falle man dieses unternemen wollte, müssten die genannten
+                           50 urkund
+                           <br>aus dem II. teile des episcop. constant. wegbleiben.
+                           <br>Noch hat H. Prof. Schwab mir geschrieben, wie Euer Hochwolgeboren durchaus verlangen,
+                           daß mein name
+                           <br>auf dem titelblatte stehen soll. Die warheit zugestehen frage ich eben nicht viel
+                           nach solchen dingen; es
+                           <br>wird dem buche wol keinen nuzen bringen: wenn Sie es aber doch einmal haben wollen;
+                           so denke ich,
+                           <br>könnte es schiklicher und warhafter weise nicht wol anderst stehen, als: Cura et sumptibus;
+                           <br>oder: Curis et sumptibus J. de Lassberg et J. F. de Cotta. ist es Inen so recht; so
+                           bin ich es
+                           <br>auch zufrieden. Und nun nur noch meine entschuldigung, daß ich Inen einen so langen
+                           brief
+                           <br>geschrieben; ich glaubte vollständig und deutlich sein zu müssen.
+                           <br>Genemigen Sie die vollkommenste hochachtung, mit welcher ich die ere habe zu verharren
+                           <br>Euer Hochwolgeboren!
+                           <br>Eppishausen bei Constanz im Thurgau, am 22 Christmonats. 1829.
+                           <br>28
+                           <br>19 Jan. 30
+                           <br>gehorsamer diener
+                           <br>JosvLaßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           274.
+                           179
+                           Euer Hochwolgeboren!
+                           Haben mir einen schweren stein vom herzen genommen, da Sie sich gegen meinen freund,
+                           H.
+                           Prof. Schwab so geneigt erklärten, die herausgabe des II. teils von Trutpert Neugarts
+                           Episcopatus
+                           Constantiensis zu befördern, und in meine deshalb gemachte vorschläge einzugehen.
+                           Schon unterm 26 Junius 1816 hatte Neugart von dem K. K. Ö. Central Censur amte in
+                           Wien, für
+                           sein werk das Imprimatur erhalten; allein vergebens bewarb er sich um einen verleger.
+                           Unter seinen
+                           freunden schien im der grav friederich v. Mülinen, Landamann der Schweiz und wiederholt,
+                           Schultheiß
+                           seiner vaterstadt Bern, derjenige zu sein, der am ersten im stande sein würde, diese
+                           lezte seiner literarischen
+                           arbeiten zu tage zu fördern; er schenkte im also dieselbe und gr. v. Mülinen machte
+                           merere versuche,
+                           für die herausgabe dieses frommen vermächtnisses; welche aber alle leider keinen,
+                           seinen und den wün-
+                           schen aller freunde vaterländscher geschichte entsprechenden erfolg hatten.
+                           Seit mereren iaren in freundschaftlichem verhältniß mit dem gr: v: Mülinen, machte
+                           er auch mir seine
+                           absicht und verlangen in beziehung auf den literar: nachlaß seines verstorbenen freundes
+                           Neugart bekannt.
+                           Nachdem ich mich von der wichtigkeit dieses, nicht nur Schwabens; sondern auch der
+                           algemeinen geschichte
+                           Teutschlands angehörigen werkes überzeugt hatte, unterzog ich mich der herausgabe
+                           der handschrift, welche
+                           Gr. v. Mülinen mir hiezu gänzlich und völlig überließ.</p>
+                        
+                        <p>
+                           Was ein unberufener trompeter hierüber im Schwäb. Merkur ausposaunte, ist nichts als
+                           ein gewönl. trompeter-
+                           stükchen, voll von falschheit und unwarheit. Ich sahe wol ein, dß ein solches werk
+                           einen verleger haben
+                           müsse und bewarb mich auch alsbald um einen solchen. H. Löflund hatte halb u. halb
+                           schon zugesagt, als er
+                           vor einer ausgabe von 100 bogen und einer auflage von 1.000 exemplaren auf einmal
+                           erschrak und wieder zurük-
+                           gieng. H. Prof. Schwab besuchte mich im lezten spätherbste, und da kamen wir denn
+                           unter anderem auf dies,
+                           seit so vielen iaren, von allen freunden vaterländscher geschichte, so senlich erwartete
+                           werk zu sprechen.
+                           Ich äusserte damal d. hofnung, daß vielleicht Euer Hochwolgeboren, bei einer richtigen
+                           und waren darstellung der
+                           sache, sich entschliessen dürften, die herausgabe, durch übername des verlags zu befördern.
+                           H. Prof. Schwab
+                           gieng sogleich in diese ansicht ein, und wir beschlossen die sache näher zu überlegen.
+                           Unterm 29 Nov. schrieb
+                           ich an H. P. Schwab und bat in, unter auseinandersezung aller verhältnisse, mit Euer
+                           Hochwolgebon wegen
+                           übername des verlages zu sprechen. Seine antwort vom 11 dieses, hat nun in dieser
+                           mir so ser am herzen
+                           gelegenen sache, alle meine wünsche, und zwar über meine erwartung, erfüllt, und ich
+                           beeile mich Eurer
+                           Hochwolgeboren anmit meinen eben so herzlichen als vollen dank abzustatten, daß Sie,
+                           in ächt vater-
+                           ländischem sinne mit mir die sorge teilen wollen, uns ein so wichtiges geschichtswerk,
+                           das die blütezeit
+                           Schwabens, von 1103 bis 1308 umfasst, gemeinnüzig zu machen. In allem übrigen beziehe
+                           ich
+                           mich gänzlich auf mein schreiben vom 27 Nov. l. J. und habe nur noch nachfolgendes
+                           zu bemerken.
+                           In der antwort des H. Prof. Schwab ist ein gegenstand, dessen erfüllung mir ausser
+                           meinem
+                           vermögen zu liegen scheint: "Nur bittet er Sie, sich zu versichern, daß der drukherr
+                           nicht mer
+                           "exemplare drukt." die weise, wie ich mich dessen versichern könnte, ist mir nicht
+                           denkbar, da
+                           ich drei stunden v. dem drukorte entfernt wone. alles was ich hierin tun kann, ist
+                           Euer Hochwolgebn
+                           zu ersuchen, mir den vertrag mit dem buchdruker J. M. Bannhard zu Constanz, zu seiner
+                           unterfertigung</p>
+                        
+                        <p>
+                           zuzusenden, um dem selben auch gerichtliche kraft geben zu lassen. Ein anderer gegenstand
+                           in H. Prof.
+                           Schwabs briefe, ist die frage: ob es nicht geratener wäre, die auflage, statt zu 1000.
+                           nur zu 750 exemplaren
+                           zu machen? – Diese sache muß ich ganz dem ermessen Euer Hochwolgeboren anheim stellen:
+                           wenn ein mal
+                           ein par hundert exemplare in die welt ausgeflogen sind; so kann das werk nicht mer
+                           zu grunde gehen, und
+                           dann sind meine wünsche schon erfüllt. Halten Euer Hochwolgeboren für nötig oder nüzlich,
+                           daß auch
+                           zwischen uns beiden ein schriftlicher vertrag aufgesezt werde? so stelle ich Inen
+                           frei mir einen solchen zur
+                           unterschrift zuzusenden: was mich betrift; so vertraue ich auf eines schwäbischen
+                           mannes wie Euer
+                           Hochwolgeboren wort, auch one ein gerichtliches instrument. Noch muss ich bemerken,
+                           daß, da die
+                           Noten Neugartsche handschrift, alle noten in den text aufgenommen hat, kein buchdruker
+                           solche gebrauchen
+                           könnte; dieselbe muss also vollständig /: 624 gedrängt geschriebene folio seiten:/
+                           von mir umgeschrieben
+                           werden, was den gang des drukes zwar nicht aufhalten soll, aber begreifflicher massen
+                           etwas langsam
+                           machen muss. Ich werde es am antreiben nicht felen lassen, daß noch diesen winter
+                           hindurch, wo ich am
+                           besten beweilt bin, so rasch als möglich gearbeitet werde. aus der anlage werden Euer
+                           Hochwolgeborn
+                           ersehen unter welchen bedingungen die Universität Freiburg auf ir vermeintliches verlagsrecht
+                           verzichten
+                           will. Wollen Sie die abfassung der noch übrigen 24 exemplare des ersten teiles selbst
+                           besorgen lassen; so
+                           sende ich Inen das Original; sonst könnte ich es vielleicht durch meinen freund den
+                           Prof. u. Domcapittular
+                           Hug daselbst besorgen lassen.
+                           Ob Sie es für rätlich halten von dem I. teile des Episcopatus Constant: dessen verlagsrecht
+                           nunmero
+                           an Sie übergehet, jezt schon, da die erste auflage beinahe vergriffen ist, jezt schon
+                           eine zweite ausgabe
+                           zu veranstalten? muß ich ganz Irem urteile überlassen zu entscheiden; auf die zal
+                           der vom II. teile abzu=
+                           ziehenden exemplare der möchte dies etwa einigen einfluss haben.</p>
+                        
+                        <p>
+                           v. Lassberg 22 Decbr
+                           1829
+                           Vertrag überden IIten Thl
+                           von Neugart Episcopatus
+                           Neugart hat zum II. teile des episcop. constant. einen anhang von 50 noch unedirten
+                           urkunden gemacht;
+                           welchen ich wol noch mit eben so viel weitern vermeren könnte. Nun befinden sich in
+                           dem archive zu
+                           Karlsruhe merere hundert, für d. teutsche geschichte wichtige und zum druk fertig
+                           abgeschriebene Ur-
+                           kunden; das Stuttgarter archiv muss disen auch eine große anzal besizen. Wäre es nicht
+                           geraten,
+                           diese urkunden zusamen, als einen III band des codex diplomaticus alemanniae, welcher
+                           mit dem
+                           episcopat. constant. ein ganzes ausmachet, druken zu lassen?. Vor erst hangt die sache
+                           von Euer
+                           Hochwolgeboren eigener ansicht ab; dann erst müsste man darauf denken, wie man d.
+                           urkunden erhalten
+                           könnte? Die bewerbung in Karlsruhe würde ich selbst versuchen. Ich bitte diese anfrage
+                           nicht als ein
+                           hors d'oeuvre anzusehen; denn im falle man dieses unternemen wollte, müssten die genannten
+                           50 urkund
+                           aus dem II. teile des episcop. constant. wegbleiben.
+                           Noch hat H. Prof. Schwab mir geschrieben, wie Euer Hochwolgeboren durchaus verlangen,
+                           daß mein name
+                           auf dem titelblatte stehen soll. Die warheit zugestehen frage ich eben nicht viel
+                           nach solchen dingen; es
+                           wird dem buche wol keinen nuzen bringen: wenn Sie es aber doch einmal haben wollen;
+                           so denke ich,
+                           könnte es schiklicher und warhafter weise nicht wol anderst stehen, als: Cura et sumptibus;
+                           oder: Curis et sumptibus J. de Lassberg et J. F. de Cotta. ist es Inen so recht; so
+                           bin ich es
+                           auch zufrieden. Und nun nur noch meine entschuldigung, daß ich Inen einen so langen
+                           brief
+                           geschrieben; ich glaubte vollständig und deutlich sein zu müssen.
+                           Genemigen Sie die vollkommenste hochachtung, mit welcher ich die ere habe zu verharren
+                           Euer Hochwolgeboren!
+                           Eppishausen bei Constanz im Thurgau, am 22 Christmonats. 1829.
+                           28
+                           19 Jan. 30
+                           gehorsamer diener
+                           JosvLaßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

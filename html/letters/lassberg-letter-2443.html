@@ -1,0 +1,264 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Heinrich Maurer an Joseph von Laßberg (14.09.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.5</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2812</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten am 23 Septbrs 843.
+                           <br>Augsburg den 14 Herbstmonds 1843.
+                           <br>Hochwohlgeborner Herr Freiherr!
+                           <br>Besonders hochgeachteter Herr und Gönner!
+                           <br>Schon längst würde ich Ewer Hochwohlgeboren
+                           <br>gerne wieder einmal geschrieben haben; allein ohne eine etwelche äussere Veranlassung
+                           <br>wagte ich's nicht, Sie zu belästigen; jetzt aber, da diese sich zeigt, freue ich mich,
+                           <br>schriftlich, wie ich's so oft im Geiste war, Ihnen näher zu kom̄en. Der Winter, der
+                           <br>Frühling und, bald! der Som̄er gingen schnell, wen̄ gleich nicht so thätig, wie ihre
+                           <br>ältern Brüder, vorüber. Das Ausziehen (weil das Landhaus, das wir bewohnten,
+                           <br>verkauft wurde), das Orientiren, das Ungewohnte u. Neue, kurz! Alles was
+                           <br>eine solche Verpflanzung nach sich zieht, brachte eine gewiße Unsicherheit, ein
+                           <br>Schwanken in mein ganzes Treiben, das mich oft mißmuthig machte – doch wahrlich
+                           <br>nur oberflächlich; ich konnte doch singen:
+                           <br>Doch blieb's in meinem Innern im̄er helle,
+                           <br>Da flackert ein Lämpchen an heiliger Stelle,
+                           <br>Das weder Schmerz noch Sturm anficht;
+                           <br>Im ärgsten Geschaukel erlischt es nicht!
+                           <br>Wahrlich! es ist eine schöne Gabe,
+                           <br>Eine Perle, fürwahr! eine theure Habe:
+                           <br>Ein froh Gemüth, ein heitrer Sin̄,
+                           <br>Sie sind der beste Lebensgewin̄!
+                           <br>Dies ist eine Stelle aus einem scherzhaft satyrischen Gedichte, in welchem
+                           <br>ich diesen Som̄er, unter dem Titel Horror Vacui, meine Fahrt nach
+                           <br>dem</p>
+                        
+                        <p>
+                           <br>dem Göttinger Jubiläum im J. 1837, besungen habe. Wenn ich wieder das
+                           <br>innige Vergnügen habe, Ew. Hochwohlg. persönlich zu sehn, bin ich so
+                           <br>frei, Ihnen dies Ganze mitzutheilen.
+                           <br>Nächsten October ziehe ich nach München. Hier fand ich zu wenig
+                           <br>für Wissenschaft u. Kunst. Meine Brust ist durch die feuchtere Luft gestärket,
+                           <br>und ich hoffe das Clima Münchens ertragen zu können. Vielleicht giebt es hier
+                           <br>verborgene Schätze u. verborgene Literatoren? Aber ein Fremder, zumal
+                           <br>wenn er, wie ich, sich nicht aufdrängen mag, kann sie nicht finden! Uebrigens
+                           <br>bin ich doch gerne hier gewesen; aus der engen Atmosphäre Schaffhausens war
+                           <br>mir die größere hier – wie Manches Kleine sie auch hat – doch behaglich. Nach
+                           <br>meinem Landsize – dem lieben Frohberg (Montjoie!) fühlte u. fühl'
+                           <br>ich freilich oft ein bitteres Heimweh, u. ich hoffe einst dort zu ruhen,
+                           <br>wenn mir je Ruhe vergönnt ist! Jetzt will u. muß ich für die Meinen
+                           <br>sorgen; Amaliens schönes Kunsttalent kann sich nur in München recht
+                           <br>entwickeln; u. mein kleiner Adolph (von bald 9 Jahren) u. meine
+                           <br>Bertha (von bald 10 Jahren) wollen auch die Welt u. das Wissen;
+                           <br>also geh' ich getrost hin, u. hoffe auf Gott u. meine Treue!
+                           <br>Wenn Ihnen dies Büchlein nicht ganz unwerth scheint,
+                           <br>so freut's mich. Darf ich hoffen, daß Sie mir für München einige
+                           <br>Empfehlungen geben werden? Herrn Prof. von Bernhards Haus
+                           <br>in der Maximiliansstraße hier wird recht stattlich!
+                           <br>Empfehlen Sie mich u. meine l. Frau und
+                           <br>Amalien Ihrer hochverehrten Frau Gemahlin; Bertha grüßt herzlich
+                           <br>die
+                           <br>lieben Fräulein Hildegard u. Hildegund.
+                           <br>Genehmigen Sie den Ausdruck aufrichtiger Hochachtung,
+                           <br>womit ich zu seyn die Ehre habe,
+                           <br>Hochwohlgeborner Herr!
+                           <br>N. S.
+                           <br>Vom October an
+                           <br>Otto=Straße No 12/1
+                           <br>München
+                           <br>Ihr ergebenster
+                           <br>Maurer=v. Constant
+                           <br>im Hôtel Lutz
+                           <br>Augsburg</p>
+                        
+                        <p>
+                           <br>[unlesbar]</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten am 23 Septbrs 843.
+                           Augsburg den 14 Herbstmonds 1843.
+                           Hochwohlgeborner Herr Freiherr!
+                           Besonders hochgeachteter Herr und Gönner!
+                           Schon längst würde ich Ewer Hochwohlgeboren
+                           gerne wieder einmal geschrieben haben; allein ohne eine etwelche äussere Veranlassung
+                           wagte ich's nicht, Sie zu belästigen; jetzt aber, da diese sich zeigt, freue ich mich,
+                           schriftlich, wie ich's so oft im Geiste war, Ihnen näher zu kom̄en. Der Winter, der
+                           Frühling und, bald! der Som̄er gingen schnell, wen̄ gleich nicht so thätig, wie ihre
+                           ältern Brüder, vorüber. Das Ausziehen (weil das Landhaus, das wir bewohnten,
+                           verkauft wurde), das Orientiren, das Ungewohnte u. Neue, kurz! Alles was
+                           eine solche Verpflanzung nach sich zieht, brachte eine gewiße Unsicherheit, ein
+                           Schwanken in mein ganzes Treiben, das mich oft mißmuthig machte – doch wahrlich
+                           nur oberflächlich; ich konnte doch singen:
+                           Doch blieb's in meinem Innern im̄er helle,
+                           Da flackert ein Lämpchen an heiliger Stelle,
+                           Das weder Schmerz noch Sturm anficht;
+                           Im ärgsten Geschaukel erlischt es nicht!
+                           Wahrlich! es ist eine schöne Gabe,
+                           Eine Perle, fürwahr! eine theure Habe:
+                           Ein froh Gemüth, ein heitrer Sin̄,
+                           Sie sind der beste Lebensgewin̄!
+                           Dies ist eine Stelle aus einem scherzhaft satyrischen Gedichte, in welchem
+                           ich diesen Som̄er, unter dem Titel Horror Vacui, meine Fahrt nach
+                           dem</p>
+                        
+                        <p>
+                           dem Göttinger Jubiläum im J. 1837, besungen habe. Wenn ich wieder das
+                           innige Vergnügen habe, Ew. Hochwohlg. persönlich zu sehn, bin ich so
+                           frei, Ihnen dies Ganze mitzutheilen.
+                           Nächsten October ziehe ich nach München. Hier fand ich zu wenig
+                           für Wissenschaft u. Kunst. Meine Brust ist durch die feuchtere Luft gestärket,
+                           und ich hoffe das Clima Münchens ertragen zu können. Vielleicht giebt es hier
+                           verborgene Schätze u. verborgene Literatoren? Aber ein Fremder, zumal
+                           wenn er, wie ich, sich nicht aufdrängen mag, kann sie nicht finden! Uebrigens
+                           bin ich doch gerne hier gewesen; aus der engen Atmosphäre Schaffhausens war
+                           mir die größere hier – wie Manches Kleine sie auch hat – doch behaglich. Nach
+                           meinem Landsize – dem lieben Frohberg (Montjoie!) fühlte u. fühl'
+                           ich freilich oft ein bitteres Heimweh, u. ich hoffe einst dort zu ruhen,
+                           wenn mir je Ruhe vergönnt ist! Jetzt will u. muß ich für die Meinen
+                           sorgen; Amaliens schönes Kunsttalent kann sich nur in München recht
+                           entwickeln; u. mein kleiner Adolph (von bald 9 Jahren) u. meine
+                           Bertha (von bald 10 Jahren) wollen auch die Welt u. das Wissen;
+                           also geh' ich getrost hin, u. hoffe auf Gott u. meine Treue!
+                           Wenn Ihnen dies Büchlein nicht ganz unwerth scheint,
+                           so freut's mich. Darf ich hoffen, daß Sie mir für München einige
+                           Empfehlungen geben werden? Herrn Prof. von Bernhards Haus
+                           in der Maximiliansstraße hier wird recht stattlich!
+                           Empfehlen Sie mich u. meine l. Frau und
+                           Amalien Ihrer hochverehrten Frau Gemahlin; Bertha grüßt herzlich
+                           die
+                           lieben Fräulein Hildegard u. Hildegund.
+                           Genehmigen Sie den Ausdruck aufrichtiger Hochachtung,
+                           womit ich zu seyn die Ehre habe,
+                           Hochwohlgeborner Herr!
+                           N. S.
+                           Vom October an
+                           Otto=Straße No 12/1
+                           München
+                           Ihr ergebenster
+                           Maurer=v. Constant
+                           im Hôtel Lutz
+                           Augsburg</p>
+                        
+                        <p>
+                           [unlesbar]</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.36888889,10.89777778], label: "Augsburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

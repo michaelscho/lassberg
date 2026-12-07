@@ -1,0 +1,318 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (15.09.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>516</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>1825, 15t Sept.
+                           <br>Freiherr von Laßberg.
+                           <br>Hochgeborner Grav!
+                           <br>vereretester Herr und Freund!
+                           <br>Ich habe die Handschrift des II. Teiles vom Episcopatus Constantiensis des Trutpert
+                           Neugart, zusamt
+                           <br>Irem lieben teuren Briefe erhalten, mein hochverereter Freund! und kaum 50 Seiten
+                           darin gelesen,
+                           <br>als ich recht herzlich zu bedauren anfieng, daß ich nicht schon früher bei Inen um
+                           Überlassung
+                           <br>dieser Handschrift zur Herausgabe geworben. Vieles darin ist zu verbessern, und noch
+                           mer, besonders
+                           <br>in geographischer Hinsicht, zu berichtigen; denn der gute Mönch, der in seinem ganzen
+                           Habitus
+                           <br>etwas von Sterne's Pater Lorenzo hatte, lies sich gar oft von Assonanzen und gleichlautenden
+                           Ortsnamen
+                           <br>zum Irrtume verleiten. Rürend war mir die kurze Vorrede, die naive Entschuldigung,
+                           daß er
+                           <br>sich so viel mit den Adelsgeschlechteren abgegeben, der mutige Ausspruch: daß sie
+                           die Zierde
+                           <br>jener Zeit und der Stolz jres Landes gewesen seien; am rürendsten aber am Schlusse,
+                           die Hin=
+                           <br>weisung auf Alter, Kränklichkeit und das nahe Grab. Unendlich schmerzen würde es mich,
+                           <br>wenn diese so schäzbare, für Allemannien so äusserst wichtige Schrift, durch einen
+                           leichtsinnigen
+                           <br>Editor um die Ere und den Rum käme, auf welche sie so gerechte Ansprüche zu machen
+                           hat, und
+                           <br>ich darf glauben, daß alle waren Freunde der Vaterländl: Geschichte es mit mir beklagen
+                           würden.
+                           <br>Wie ser wäre zu wünschen gewesen, daß Sie Hochgeborner Grav! dieses Officium hätten
+                           auf
+                           <br>sich nemen können! Sie, der den Grifel der Geschichte so kraftvoll und mit jener frommen
+                           <br>Treue und Einfalt zu füren verstehet, welche wir an unsern guten lieben Alten so herzlich
+                           <br>bewundern: allein, die Gründe welche Sie dagegen anfüren sind von solcher Art, daß
+                           auch
+                           <br>die teilnemendste Freundschaft sich denselben unterwerfen muss. Wenn unser vielschreibender</p>
+                        
+                        <p>
+                           <br>und schnell lesender Olamtmann Walchner, dem frommen Mönche Trutpert auch sein Recht
+                           <br>antut, wie sichs gebürt; so fürchte ich doch, daß er zu dem Werke keinen Verleger
+                           finde.
+                           <br>Ich werde im, wenn Euer Hochgeboren! hierüber Ire An- und Ab-sichten nicht
+                           <br>ändern, die Handschrift, wenn ich sie gelesen, übermachen, kann aber dabei den Wunsch
+                           <br>nicht unterdrüken, daß Sie eher die Herausgabe seiner Geschichte von Radolfszelle
+                           <br>abwarten möchten, um aus diesem Specimen zu sehen, was er in der histor: Kritik
+                           <br>zu leisten im Stande ist.
+                           <br>Ich habe Inen, mein hochvererter Freund! einen ser freundlichen
+                           <br>Gruß auszurichten, von einer ser schönen und ser liebenswürdigen Dame, der Frau
+                           <br>Großherzogin von Baden, der ich vor wenig Tagen in Arenaberg bei Konstanz die
+                           <br>Ere hatte aufzuwarten. Sie war in Eppishausen gewesen und ich unglüklicher
+                           <br>weise zugleicher Zeit, auf dem alten Castrum Bodmann; es war also Pflicht ir
+                           <br>persönlich für die mir zugedachte Ere zu danken. Man sprach viel von den alten
+                           <br>Zeiten, Minnegesang und Rittertum, und die Rede kam bald auf den allgemein ver-
+                           <br>ereten Graven von Mülinen. Ich sahe es ir wol an, daß die edle Frau sich glüklich
+                           <br>fülte irem Enthusiasmus für den biderben Mann, vollen Lauf geben zu können.
+                           <br>Sie erzälte mir die sonderbare Art, wie sie Ire Bekanntschaft gemacht und
+                           <br>mer als einmal rief sie aus: „il est trop aimable!“ und: „il est le modèle d’un
+                           <br>gentilhomme du bon vieux tems!“ Dies und noch mer werde ich Inen mündlich
+                           <br>wiederholen und mich nicht weniger darüber freuen als Sie selbst.
+                           <br>Mein Dichter Hug von Langenstein ist gefunden; er war noch 1319
+                           <br>Komthur auf der Insel Maynaw, welche sein Vater Arnold von Langenstein,
+                           <br>aus dem Höwgau 1282 dem teutschen Orden vergabte. Die Bestätigung
+                           <br>fand ich in Irer Handschrift des T. Neugart. Das Wappen ist dasselbe welches
+                           <br>Sie die Güte hatten Irem Briefe, als einem schweizerischen Zweige dieses Ge-
+                           <br>schlechtes angehörend, beizufügen.
+                           <br>Vor ein Par Wochen war der König von Wirtemberg hier: ich hatte in kurz
+                           <br>zuvor, um die Verabfolglassung der Weingartner Handschrift der Minnesänger
+                           <br>gebeten und er hatte es mir abgeschlagen; dies sezte mich bei Tische, da er be-
+                           <br>ständig die Rede an mich richtete in einige Verlegenheit: aber er hat es
+                           <br>durch die verbindlichste Freundlichkeit wieder eben gemacht und erlaubt,
+                           <br>daß ich den Codex in Stuttgart abschreibe oder abschreiben lasse.
+                           <br>Sie sehen mein hochvereretester Freund! daß ich seit einiger Zeit, one
+                           <br>mein Verschulden, viel mit den Göttern dieser Erde verkert habe: ich
+                           <br>könnte eben nicht sagen, daß ich hiedurch Lust bekommen hätte, wieder
+                           <br>in die große Welt zu treten; mir gefällt es besser: „cum Veterum Libris,
+                           <br>„ducere sollicitae jucunda oblivia Vitae.“ ich freue mich mer auf die
+                           <br>reizende kleine Karthause am Thuner See und den freundlichen Hand-</p>
+                        
+                        <p>
+                           <br>schlag des biderbsten unter den Eydgenossen. Mein Plan zur Versammelung der
+                           <br>gemeinnüzigen Gesellschaft nach Luzern zu kommen und von dort durch Unterwalden
+                           <br>über den Brünig und Brienz an den Thuner See zu gehen, ist an unerwarteten
+                           <br>Aufträgen gescheitert, denen ich mich nicht entziehen konnte; aber künftigen
+                           <br>Monat, sobald meine Weinlese beendiget ist, soll mich nichts mer abhalten meine
+                           <br>Wanderung zu Inen anzutreten, indessen leben Sie, vererungswürdiger Herr
+                           <br>und Freund! recht vergnügt und gesund im Kreise der Irigen, denen ich
+                           <br>mich auf das angelegenste zu empfelen bitte, aufrichtig geliebt und ver=
+                           <br>eret von
+                           <br>Irem
+                           <br>gehorsamen Diener und Freunde
+                           <br>JvLaßberg
+                           <br>Auf der alten Burg zu Heiligenberg
+                           <br>am 15.tn Septbrs 1825.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           1825, 15t Sept.
+                           Freiherr von Laßberg.
+                           Hochgeborner Grav!
+                           vereretester Herr und Freund!
+                           Ich habe die Handschrift des II. Teiles vom Episcopatus Constantiensis des Trutpert
+                           Neugart, zusamt
+                           Irem lieben teuren Briefe erhalten, mein hochverereter Freund! und kaum 50 Seiten
+                           darin gelesen,
+                           als ich recht herzlich zu bedauren anfieng, daß ich nicht schon früher bei Inen um
+                           Überlassung
+                           dieser Handschrift zur Herausgabe geworben. Vieles darin ist zu verbessern, und noch
+                           mer, besonders
+                           in geographischer Hinsicht, zu berichtigen; denn der gute Mönch, der in seinem ganzen
+                           Habitus
+                           etwas von Sterne's Pater Lorenzo hatte, lies sich gar oft von Assonanzen und gleichlautenden
+                           Ortsnamen
+                           zum Irrtume verleiten. Rürend war mir die kurze Vorrede, die naive Entschuldigung,
+                           daß er
+                           sich so viel mit den Adelsgeschlechteren abgegeben, der mutige Ausspruch: daß sie
+                           die Zierde
+                           jener Zeit und der Stolz jres Landes gewesen seien; am rürendsten aber am Schlusse,
+                           die Hin=
+                           weisung auf Alter, Kränklichkeit und das nahe Grab. Unendlich schmerzen würde es mich,
+                           wenn diese so schäzbare, für Allemannien so äusserst wichtige Schrift, durch einen
+                           leichtsinnigen
+                           Editor um die Ere und den Rum käme, auf welche sie so gerechte Ansprüche zu machen
+                           hat, und
+                           ich darf glauben, daß alle waren Freunde der Vaterländl: Geschichte es mit mir beklagen
+                           würden.
+                           Wie ser wäre zu wünschen gewesen, daß Sie Hochgeborner Grav! dieses Officium hätten
+                           auf
+                           sich nemen können! Sie, der den Grifel der Geschichte so kraftvoll und mit jener frommen
+                           Treue und Einfalt zu füren verstehet, welche wir an unsern guten lieben Alten so herzlich
+                           bewundern: allein, die Gründe welche Sie dagegen anfüren sind von solcher Art, daß
+                           auch
+                           die teilnemendste Freundschaft sich denselben unterwerfen muss. Wenn unser vielschreibender</p>
+                        
+                        <p>
+                           und schnell lesender Olamtmann Walchner, dem frommen Mönche Trutpert auch sein Recht
+                           antut, wie sichs gebürt; so fürchte ich doch, daß er zu dem Werke keinen Verleger
+                           finde.
+                           Ich werde im, wenn Euer Hochgeboren! hierüber Ire An- und Ab-sichten nicht
+                           ändern, die Handschrift, wenn ich sie gelesen, übermachen, kann aber dabei den Wunsch
+                           nicht unterdrüken, daß Sie eher die Herausgabe seiner Geschichte von Radolfszelle
+                           abwarten möchten, um aus diesem Specimen zu sehen, was er in der histor: Kritik
+                           zu leisten im Stande ist.
+                           Ich habe Inen, mein hochvererter Freund! einen ser freundlichen
+                           Gruß auszurichten, von einer ser schönen und ser liebenswürdigen Dame, der Frau
+                           Großherzogin von Baden, der ich vor wenig Tagen in Arenaberg bei Konstanz die
+                           Ere hatte aufzuwarten. Sie war in Eppishausen gewesen und ich unglüklicher
+                           weise zugleicher Zeit, auf dem alten Castrum Bodmann; es war also Pflicht ir
+                           persönlich für die mir zugedachte Ere zu danken. Man sprach viel von den alten
+                           Zeiten, Minnegesang und Rittertum, und die Rede kam bald auf den allgemein ver-
+                           ereten Graven von Mülinen. Ich sahe es ir wol an, daß die edle Frau sich glüklich
+                           fülte irem Enthusiasmus für den biderben Mann, vollen Lauf geben zu können.
+                           Sie erzälte mir die sonderbare Art, wie sie Ire Bekanntschaft gemacht und
+                           mer als einmal rief sie aus: „il est trop aimable!“ und: „il est le modèle d’un
+                           gentilhomme du bon vieux tems!“ Dies und noch mer werde ich Inen mündlich
+                           wiederholen und mich nicht weniger darüber freuen als Sie selbst.
+                           Mein Dichter Hug von Langenstein ist gefunden; er war noch 1319
+                           Komthur auf der Insel Maynaw, welche sein Vater Arnold von Langenstein,
+                           aus dem Höwgau 1282 dem teutschen Orden vergabte. Die Bestätigung
+                           fand ich in Irer Handschrift des T. Neugart. Das Wappen ist dasselbe welches
+                           Sie die Güte hatten Irem Briefe, als einem schweizerischen Zweige dieses Ge-
+                           schlechtes angehörend, beizufügen.
+                           Vor ein Par Wochen war der König von Wirtemberg hier: ich hatte in kurz
+                           zuvor, um die Verabfolglassung der Weingartner Handschrift der Minnesänger
+                           gebeten und er hatte es mir abgeschlagen; dies sezte mich bei Tische, da er be-
+                           ständig die Rede an mich richtete in einige Verlegenheit: aber er hat es
+                           durch die verbindlichste Freundlichkeit wieder eben gemacht und erlaubt,
+                           daß ich den Codex in Stuttgart abschreibe oder abschreiben lasse.
+                           Sie sehen mein hochvereretester Freund! daß ich seit einiger Zeit, one
+                           mein Verschulden, viel mit den Göttern dieser Erde verkert habe: ich
+                           könnte eben nicht sagen, daß ich hiedurch Lust bekommen hätte, wieder
+                           in die große Welt zu treten; mir gefällt es besser: „cum Veterum Libris,
+                           „ducere sollicitae jucunda oblivia Vitae.“ ich freue mich mer auf die
+                           reizende kleine Karthause am Thuner See und den freundlichen Hand-</p>
+                        
+                        <p>
+                           schlag des biderbsten unter den Eydgenossen. Mein Plan zur Versammelung der
+                           gemeinnüzigen Gesellschaft nach Luzern zu kommen und von dort durch Unterwalden
+                           über den Brünig und Brienz an den Thuner See zu gehen, ist an unerwarteten
+                           Aufträgen gescheitert, denen ich mich nicht entziehen konnte; aber künftigen
+                           Monat, sobald meine Weinlese beendiget ist, soll mich nichts mer abhalten meine
+                           Wanderung zu Inen anzutreten, indessen leben Sie, vererungswürdiger Herr
+                           und Freund! recht vergnügt und gesund im Kreise der Irigen, denen ich
+                           mich auf das angelegenste zu empfelen bitte, aufrichtig geliebt und ver=
+                           eret von
+                           Irem
+                           gehorsamen Diener und Freunde
+                           JvLaßberg
+                           Auf der alten Burg zu Heiligenberg
+                           am 15.tn Septbrs 1825.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

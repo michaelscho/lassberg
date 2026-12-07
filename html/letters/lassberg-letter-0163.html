@@ -1,0 +1,585 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (26.06.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>100</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0163">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0163</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Sonntags den 26 Junius 1808. Mittags
+                           <br>Gestern nach Tische kam der Dominus Aicher und nach dem
+                           <br>er mich den ganzen Nachmittag am Arbeiten verhindert
+                           <br>hatte, sagte er mir daß er /: weil er stündlich H.rn v. Lützow
+                           <br>erwarte:/ abendes wieder nach hause müsse; meine rechnung
+                           <br>also: Dir, Theuerste! gestern Abends z. schreiben u. dir heute
+                           <br>früh durch ihn d. Brief z. senden, fiel in die Brüche, und
+                           <br>ich mußte den Abend anwenden, einen Teil des jenigen einzu=
+                           <br>bringen, was er mich versäummen gemacht hatte; wofür er
+                           <br>denn auch hofentlich 24 Stunden länger im Fegfeuer brennen
+                           <br>wird. Mein alter Don Lambinos ist diesen morgen nach
+                           <br>seinem geliebten Regensburg unter Segel gegangen, und da
+                           <br>der Wind heute den ganzen Tag v. Westen bläst; so könnte
+                           <br>er in einer Montgolfiere bald dort sein: allein er ist
+                           <br>zu Wagen und, stellt alle abend um 8 Uhr ein.</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>Ungeachtet seiner Langsamkeit und einer Menge ekelhafter
+                           <br>Gewonheiten, habe ich diesen Menschen doch recht lieb ge=
+                           <br>wonnen. Der Grund ist vortreflich an ihm, er ist durchaus
+                           <br>wahr und gefülvoll, und ein Mann v. Wort. Das sind doch
+                           <br>Raritäten in unserm Zeitalter, und dann, hat er mir
+                           <br>außerordentlich viel Vertrauen bewiesen, das ich ihm war=
+                           <br>lich nicht abgelokt habe. Du kannst dir also vorstellen,
+                           <br>Beste! nach dem wir in Grundsäzen so ziemlich überein=
+                           <br>stimmten, daß es mir doch ein Bisschen ahnd nach ihm
+                           <br>tut. Ich möchte wirklich, ungeachtet durch seine abreise
+                           <br>der Raum grösser geworden ist, mit Ritter Karl von
+                           <br>Eichenhorst ausrufen: es wird mir hier z. eng im
+                           <br>Schloss. Oh! ich kenne ein anderes Schloss, wo es mir
+                           <br>nicht z. eng sein würde. Es ist nun aber ein mal mein</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>vester Entschluss, meine Arbeit hier in so weit z. enden, daß
+                           <br>mein alter College in R. darüber referiren kann, dann
+                           <br>habe ich noch einen Tag in d. ostrachischen Forsten z. tun,
+                           <br>und v. dort aus liebes, liebliches, englisches, himmlisches,
+                           <br>göttliches Wesen! mußt du mich auf einige Stunden,
+                           <br>Trost, Kraft und Mut, zu meiner heimreise aus deinen
+                           <br>holden Augen saugen lassen. Dann geschehe was
+                           <br>das unerbittliche Schiksal will!
+                           <br>Ich komme mir jezt vor wie ein Staatsgefangener,
+                           <br>dem doch die Correspondenz mit d. seinigen nicht ver-
+                           <br>sagt ist, und ich begreife, was mir vor 20 jaren
+                           <br>unglaublich geschienen häte, daß man auch in
+                           <br>einem solchen Zustande leben kann, one höchst</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>unglüklich z. sein. Erinnerst du dich der Nouvellen
+                           <br>v. Mirabeau, und darinn der Geschichte v. der eisernen
+                           <br>Maske? — Oh, unter ähnlicher Bedingniss, liesse
+                           <br>ich mir dieses Schloss auf Lebens zeit zum Gefäng=
+                           <br>nisse anweisen! — Was machest denn du süsse Colma,
+                           <br>bei diesem abscheulichen Wetter? — gewiss schreibst du
+                           <br>an deinen Salgar — doch, nein, es ist 2 Uhr -
+                           <br>jezt bist du bei Tische; der Himmel gebe daß keine
+                           <br>Krebse kommen! Wir hatten hier nur 2 mal
+                           <br>Krebse; allein, wenn ich mich nicht geschämt hätte;
+                           <br>so hätte ich sie dir, geschält, vom Tische weg ge=
+                           <br>schikt; ich aß auch keine, weil ich ohne dich
+                           <br>nichts geniessen kann, was ich weiß daß du es
+                           <br>gerne hast. Nach Tische also eilest du in dein</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>einsames Kloset, um an deinen treuen Ritter z. schreiben,
+                           <br>und da stehe ich unsichtbar hinter dir, und sehe über deine
+                           <br>Schulter in deinen Brief, ich schiebe dir unvermerkt
+                           <br>die Haare alle ins Gesicht, damit du sie zurük=
+                           <br>streichend, unwillkürlich dich umkeren und mir
+                           <br>einen Blik in deine himmlischen Augen gewären
+                           <br>mußt. Ich habe sie gesehen, diese Beherrscherinnen
+                           <br>der Herzen, ich habe meine Seele ganz in dieses
+                           <br>Meer himmlischer Wonne getaucht, ich fühle an
+                           <br>dem lauten Klopfen meines Herzens, daß ich dir
+                           <br>nahe, ganz nahe bin – ich spüre das Wehen
+                           <br>deines Athems, der Druk deiner Hand begegnet
+                           <br>dem meinigen, mein Mund öfnet sich unwill=
+                           <br>kürlich dem berauschenden begegnen deiner Lippen,
+                           <br>adieu Welt – adieu – nur hier ist Himmel!</p>
+                        
+                        <p>
+                           <br>6.
+                           <br>Abends 7 Uhr.
+                           <br>Ich habe meine Schachgesellschaft heute nicht angetrof
+                           <br>und kehre an d. Schreibtisch zurük, aber warlich nicht, um
+                           <br>Protocolle z. dictiren; du sizest jezt, nach d. Thee, in deinem
+                           <br>weiblichen Zirkel und da wird vorgelesen; wenn ich nur
+                           <br>wüste was, so würden meine Gedanken die Empfindungen be=
+                           <br>gleiten, die die heutige Lectüre in deinem Herzen erregt.
+                           <br>Hat Al. dir den Sattel noch nicht gesendet? mir sagte er,
+                           <br>daß er 5 Louisd'ors koste; ich bitte dich also dieses geld seiner
+                           <br>Frau mitzugeben, auch hat er mir gesagt: es heisse, Hr. v.
+                           <br>Imhof sei nicht, wie er vorgab nach Baden in dr Schweiz;
+                           <br>sondern auf d. Fusse der Fürstin Taxis nachgereiset. Imhof
+                           <br>steht gut m. Westerholt, dieser ahndet vielleicht d. Nähe seines Falles
+                           <br>und will ihn, indem er sich Meister vom geheimsten Geheimnisse
+                           <br>dr. Frstin macht, vielleicht abwenden; oder aufhalten. –––
+                           <br>Ich habe unwillkürlich v. meinem abgereisten Collegen,</p>
+                        
+                        <p>
+                           <br>erfaren, das M. Man sehr schlechte Leute in seinem dienste hat,
+                           <br>die in d Wirtshäusern z. K. öffentlich, was sie wissen und was
+                           <br>sie nicht wissen, ausplaudern. Wenn Th. diesmal sich glük=
+                           <br>lich aus der Patsche zieht und ihren Einfluss nicht verliert; so
+                           <br>mag Sie sichs nur z. Geseze machen, alle diese Echapaden für
+                           <br>d. Zukunft gänzlich z. vermeiden! Auch sagte mir Kayser,
+                           <br>das dein Neveu in dr vesten Meinung stehe, du wissest um alle die
+                           <br>verhältnisse Th–ns und Moe und thuest ihr in allem Vorschub:
+                           <br>ich kann dir nicht sagen Geliebte! wie mich dieser ausdruk er=
+                           <br>schüttert hat; in dem Momente da er es sagte hätte ich den Alten
+                           <br>K: zerreisen mögen: aber ich habe ihn darüber gewaschen:
+                           <br>allein, die heurige Geschichte, wird nicht dazu beitragen, dir
+                           <br>deinen Neveu zu deinem Plane geneigt z. machen. Wenn du
+                           <br>dich dessen erinnert hättest, was ich dir in Mengen sagte; so
+                           <br>hättest du diesmal wenigstens den Besuch abgelehnt,</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>und 10 mal natürlicher wäre es gewesen, wenn Sie oder zu ihrer
+                           <br>Schwester gegangen wäre: aber meine liebe, gute Colma! ist immer
+                           <br>das Opfer ihres Herzens, ohne auf d. Rat ihrer Freunde z. achten –.
+                           <br>Man weiss in R. die Geschichte vom vorigen Jare so bestimmt, so
+                           <br>bis ins kleinste Detail, daß es gar nicht warscheinlich ist, die heurige
+                           <br>werde verschwiegen bleiben. Wann wirst du einmal, theures Leben!
+                           <br>in solchen wichtigen Fällen, meinen Worten unbedingten Glauben bei=
+                           <br>messen? ich meine, du seist noch bei keinem Rate übel gefaren, den
+                           <br>Ich dir gab! – den 27. Morgens 10 Uhr.
+                           <br>Erst jezt meine Einzige! schikt man mir v. Süssen deinen
+                           <br>holden Brief v. Samstag – aber ich kann dir nicht
+                           <br>danken, daß du dir die Hälfte einer ganzen Nachtruhe ent=
+                           <br>zogest, um mir eine Freude z. machen, die den Schmerz
+                           <br>der Besorgnisse um deine theure Gesundheit nicht aufwiegen
+                           <br>kann; böses Weib, geliebtes! wie konntest dich in die</p>
+                        
+                        <p>
+                           <br>Gefar sezen, dich in der feuchten Nachtluft zu erkälten
+                           <br>und mir krank z. werden! nein meine Colina! um disen
+                           <br>Preis, ist mir der süsseste deiner Briefe zu teuer erkauft.
+                           <br>Dafür erhaltest du nun mit der morgigen Post auch
+                           <br>nichts; sondern disen dahin bestimmten Brief, gleich
+                           <br>morgen frühe. Bist du mit diser Strafe zufriden,
+                           <br>holdes Leben! und wird morgen abends der alte Grenadir
+                           <br>mir eine ähnliche Busse mitbringen? –
+                           <br>Ich bin disen morgen mit dem beschwerlichsten
+                           <br>und weitläufigsten Teile meines Geschäftes fertig
+                           <br>geworden, und brauche nun doch keine Akten
+                           <br>mehr z. lesen, so bald ich aus meinem Kopfe allein
+                           <br>arbeiten kann; so geht es rasch und ich hofe bis
+                           <br>übermorgen abends so fertig z. werden daß ich nach</p>
+                        
+                        <p>
+                           <br>10.
+                           <br>Süssen und v. da Donnerstags nach H. gehen kann: da
+                           <br>aber meine hofnungen so selten erfüllt werden; so könnte
+                           <br>auch wol Freitag daraus werden. Es ist mir schmerz=
+                           <br>lich, dir nichts bestimmtes hierüber sagen zu können,
+                           <br>Weib meines herzens! aber die Natur meines Geschäftes
+                           <br>bringt das mit sich. Du kannst also morgen oder
+                           <br>über morgen, selbst donnerstags zur Princessin Friederich
+                           <br>gehen; denn im glüklichsten Falle, komme ich erst
+                           <br>Donnerstag Abends. Ich möchte dir gerne v. meinen
+                           <br>Empfindungen, v. meinen Gedanken, bei der aussicht
+                           <br>dich, du Einzige! wiederzusehen, etwas sagen: allein,
+                           <br>sie sind unaussprechlich, und der Gott des Stillschwei=
+                           <br>gens legt mir den Finger auf den Mund, über das was
+                           <br>ich bei dem Gedanken an Donnerstag Nacht, empfinde.
+                           <br>Könntes du jezt das ungeduldige Pochen meiner Brust so</p>
+                        
+                        <p>
+                           <br>11.
+                           <br>vernehmlich wie ich, hören, du würdest es wissen, ohne eine
+                           <br>Silbe vernommen z. haben. O glüklicher Tag, o selige
+                           <br>Nacht, erscheint, eh Sehnsucht und Liebe mir d. Busen
+                           <br>sprengen! — O du, mein Einziges und Alles! wann
+                           <br>werde ich dich, und mit dir meinen Himmel, wieder in mei=
+                           <br>nen Armen halten! – Es ist vielleicht nicht gut, daß ich
+                           <br>mir die Trennung noch einmal erschwere: allein – es ist
+                           <br>„eine innre Macht, ihr widerstehen kann ich nicht, sie
+                           <br>„reißt mich allgewaltig zu dir hin.“ Wenn uns der
+                           <br>Himmel nur schön Wetter schenkt, daß ich einen seligen
+                           <br>Morgen an deiner Seite wandeln kann in der Schatten=
+                           <br>nacht unseres Waldes und unter das grüne Dach unserer
+                           <br>heiligen Buche. Nichts mehr davon, es sezt alle
+                           <br>meine Nerven zu sehr in Bewegung. Ich komme und
+                           <br>beredter als meine Feder, werden meine Augen dir sagen</p>
+                        
+                        <p>
+                           <br>12
+                           <br>wie selig dein Salgar ist. Noch habe ich keinen Jasmin
+                           <br>Strauch aufgetrieben, in Mengen ist keiner, in Sieg=
+                           <br>maringen auch nicht; ich sende dir einen v. der Donau=
+                           <br>quelle. Bestelmeier aus Nürnberg, schreibt mir daß
+                           <br>die portative Küche an dich, poste restante Möskirch,
+                           <br>abgegangen seie. V. dem Schreiner v. Marchthal habe
+                           <br>ich noch keine Antwort ob er d. Bettstadt z. machen
+                           <br>übernehmen will? Aichner wird mit mir kommen,
+                           <br>und damit er nicht bei mir logiren will, werde ich seiner
+                           <br>Frau proponiren mit zu gehen. Verwarest du auch alle
+                           <br>meine Briefe so gleich und an einem sichern Orte?
+                           <br>Es wäre entsezlich, wenn du dies vernachlässigtest.
+                           <br>Daß noch keine Briefe v. den Brüdern des Tales ange=
+                           <br>kommen sind, ist die Ursache, weil sie in Don. liegen
+                           <br>werden, wohin ich sie zu senden aufträge gab.
+                           <br>Mich sehnt sehr zu vernehmen, wie die erste Zahn=</p>
+                        
+                        <p>
+                           <br>13.
+                           <br>arbeit v. Statten gegangen, und ob sich dabei d hässliche Gichter
+                           <br>eingestellt haben? – Du sagst mir nichts Theuerste! von
+                           <br>deiner Gesundheit, und ob alles in guter Ordnung ist? –
+                           <br>du solltest mich hierüber nie in ängstlichem Zweifel lassen.
+                           <br>Auch sagst d. mir nicht, ob und was für Nachrichten von
+                           <br>Th. da sind, ob sie der erwünschten Entwikelung ihres
+                           <br>Processes bald und unter günstigen Auspicien entgegensieht.
+                           <br>Nach dem ich meinen Brief wiedergelesen habe, kömmt er
+                           <br>mir vor wie eine Zeitung, nach der Hauptsache (: Dir :)
+                           <br>kommen die vermischten Nachrichten; und ich hätte
+                           <br>doch noch so viel Drang und Stof v. der Hauptsache
+                           <br>und mit der Hauptsache z. Sprechen. Nun muss ich
+                           <br>aber warlich schliessen und noch ein par Worte an Aich=
+                           <br>ners schreiben. Lebe wol Süsseste, geliebteste, ange=
+                           <br>bethetste unter den Töchtern Theuts! lebe wol, dein
+                           <br>Salgar umarmt dich mit dem heiligen Kusse.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Sonntags den 26 Junius 1808. Mittags
+                           Gestern nach Tische kam der Dominus Aicher und nach dem
+                           er mich den ganzen Nachmittag am Arbeiten verhindert
+                           hatte, sagte er mir daß er /: weil er stündlich H.rn v. Lützow
+                           erwarte:/ abendes wieder nach hause müsse; meine rechnung
+                           also: Dir, Theuerste! gestern Abends z. schreiben u. dir heute
+                           früh durch ihn d. Brief z. senden, fiel in die Brüche, und
+                           ich mußte den Abend anwenden, einen Teil des jenigen einzu=
+                           bringen, was er mich versäummen gemacht hatte; wofür er
+                           denn auch hofentlich 24 Stunden länger im Fegfeuer brennen
+                           wird. Mein alter Don Lambinos ist diesen morgen nach
+                           seinem geliebten Regensburg unter Segel gegangen, und da
+                           der Wind heute den ganzen Tag v. Westen bläst; so könnte
+                           er in einer Montgolfiere bald dort sein: allein er ist
+                           zu Wagen und, stellt alle abend um 8 Uhr ein.</p>
+                        
+                        <p>
+                           2.
+                           Ungeachtet seiner Langsamkeit und einer Menge ekelhafter
+                           Gewonheiten, habe ich diesen Menschen doch recht lieb ge=
+                           wonnen. Der Grund ist vortreflich an ihm, er ist durchaus
+                           wahr und gefülvoll, und ein Mann v. Wort. Das sind doch
+                           Raritäten in unserm Zeitalter, und dann, hat er mir
+                           außerordentlich viel Vertrauen bewiesen, das ich ihm war=
+                           lich nicht abgelokt habe. Du kannst dir also vorstellen,
+                           Beste! nach dem wir in Grundsäzen so ziemlich überein=
+                           stimmten, daß es mir doch ein Bisschen ahnd nach ihm
+                           tut. Ich möchte wirklich, ungeachtet durch seine abreise
+                           der Raum grösser geworden ist, mit Ritter Karl von
+                           Eichenhorst ausrufen: es wird mir hier z. eng im
+                           Schloss. Oh! ich kenne ein anderes Schloss, wo es mir
+                           nicht z. eng sein würde. Es ist nun aber ein mal mein</p>
+                        
+                        <p>
+                           3.
+                           vester Entschluss, meine Arbeit hier in so weit z. enden, daß
+                           mein alter College in R. darüber referiren kann, dann
+                           habe ich noch einen Tag in d. ostrachischen Forsten z. tun,
+                           und v. dort aus liebes, liebliches, englisches, himmlisches,
+                           göttliches Wesen! mußt du mich auf einige Stunden,
+                           Trost, Kraft und Mut, zu meiner heimreise aus deinen
+                           holden Augen saugen lassen. Dann geschehe was
+                           das unerbittliche Schiksal will!
+                           Ich komme mir jezt vor wie ein Staatsgefangener,
+                           dem doch die Correspondenz mit d. seinigen nicht ver-
+                           sagt ist, und ich begreife, was mir vor 20 jaren
+                           unglaublich geschienen häte, daß man auch in
+                           einem solchen Zustande leben kann, one höchst</p>
+                        
+                        <p>
+                           4.
+                           unglüklich z. sein. Erinnerst du dich der Nouvellen
+                           v. Mirabeau, und darinn der Geschichte v. der eisernen
+                           Maske? — Oh, unter ähnlicher Bedingniss, liesse
+                           ich mir dieses Schloss auf Lebens zeit zum Gefäng=
+                           nisse anweisen! — Was machest denn du süsse Colma,
+                           bei diesem abscheulichen Wetter? — gewiss schreibst du
+                           an deinen Salgar — doch, nein, es ist 2 Uhr -
+                           jezt bist du bei Tische; der Himmel gebe daß keine
+                           Krebse kommen! Wir hatten hier nur 2 mal
+                           Krebse; allein, wenn ich mich nicht geschämt hätte;
+                           so hätte ich sie dir, geschält, vom Tische weg ge=
+                           schikt; ich aß auch keine, weil ich ohne dich
+                           nichts geniessen kann, was ich weiß daß du es
+                           gerne hast. Nach Tische also eilest du in dein</p>
+                        
+                        <p>
+                           5.
+                           einsames Kloset, um an deinen treuen Ritter z. schreiben,
+                           und da stehe ich unsichtbar hinter dir, und sehe über deine
+                           Schulter in deinen Brief, ich schiebe dir unvermerkt
+                           die Haare alle ins Gesicht, damit du sie zurük=
+                           streichend, unwillkürlich dich umkeren und mir
+                           einen Blik in deine himmlischen Augen gewären
+                           mußt. Ich habe sie gesehen, diese Beherrscherinnen
+                           der Herzen, ich habe meine Seele ganz in dieses
+                           Meer himmlischer Wonne getaucht, ich fühle an
+                           dem lauten Klopfen meines Herzens, daß ich dir
+                           nahe, ganz nahe bin – ich spüre das Wehen
+                           deines Athems, der Druk deiner Hand begegnet
+                           dem meinigen, mein Mund öfnet sich unwill=
+                           kürlich dem berauschenden begegnen deiner Lippen,
+                           adieu Welt – adieu – nur hier ist Himmel!</p>
+                        
+                        <p>
+                           6.
+                           Abends 7 Uhr.
+                           Ich habe meine Schachgesellschaft heute nicht angetrof
+                           und kehre an d. Schreibtisch zurük, aber warlich nicht, um
+                           Protocolle z. dictiren; du sizest jezt, nach d. Thee, in deinem
+                           weiblichen Zirkel und da wird vorgelesen; wenn ich nur
+                           wüste was, so würden meine Gedanken die Empfindungen be=
+                           gleiten, die die heutige Lectüre in deinem Herzen erregt.
+                           Hat Al. dir den Sattel noch nicht gesendet? mir sagte er,
+                           daß er 5 Louisd'ors koste; ich bitte dich also dieses geld seiner
+                           Frau mitzugeben, auch hat er mir gesagt: es heisse, Hr. v.
+                           Imhof sei nicht, wie er vorgab nach Baden in dr Schweiz;
+                           sondern auf d. Fusse der Fürstin Taxis nachgereiset. Imhof
+                           steht gut m. Westerholt, dieser ahndet vielleicht d. Nähe seines Falles
+                           und will ihn, indem er sich Meister vom geheimsten Geheimnisse
+                           dr. Frstin macht, vielleicht abwenden; oder aufhalten. –––
+                           Ich habe unwillkürlich v. meinem abgereisten Collegen,</p>
+                        
+                        <p>
+                           erfaren, das M. Man sehr schlechte Leute in seinem dienste hat,
+                           die in d Wirtshäusern z. K. öffentlich, was sie wissen und was
+                           sie nicht wissen, ausplaudern. Wenn Th. diesmal sich glük=
+                           lich aus der Patsche zieht und ihren Einfluss nicht verliert; so
+                           mag Sie sichs nur z. Geseze machen, alle diese Echapaden für
+                           d. Zukunft gänzlich z. vermeiden! Auch sagte mir Kayser,
+                           das dein Neveu in dr vesten Meinung stehe, du wissest um alle die
+                           verhältnisse Th–ns und Moe und thuest ihr in allem Vorschub:
+                           ich kann dir nicht sagen Geliebte! wie mich dieser ausdruk er=
+                           schüttert hat; in dem Momente da er es sagte hätte ich den Alten
+                           K: zerreisen mögen: aber ich habe ihn darüber gewaschen:
+                           allein, die heurige Geschichte, wird nicht dazu beitragen, dir
+                           deinen Neveu zu deinem Plane geneigt z. machen. Wenn du
+                           dich dessen erinnert hättest, was ich dir in Mengen sagte; so
+                           hättest du diesmal wenigstens den Besuch abgelehnt,</p>
+                        
+                        <p>
+                           8.
+                           und 10 mal natürlicher wäre es gewesen, wenn Sie oder zu ihrer
+                           Schwester gegangen wäre: aber meine liebe, gute Colma! ist immer
+                           das Opfer ihres Herzens, ohne auf d. Rat ihrer Freunde z. achten –.
+                           Man weiss in R. die Geschichte vom vorigen Jare so bestimmt, so
+                           bis ins kleinste Detail, daß es gar nicht warscheinlich ist, die heurige
+                           werde verschwiegen bleiben. Wann wirst du einmal, theures Leben!
+                           in solchen wichtigen Fällen, meinen Worten unbedingten Glauben bei=
+                           messen? ich meine, du seist noch bei keinem Rate übel gefaren, den
+                           Ich dir gab! – den 27. Morgens 10 Uhr.
+                           Erst jezt meine Einzige! schikt man mir v. Süssen deinen
+                           holden Brief v. Samstag – aber ich kann dir nicht
+                           danken, daß du dir die Hälfte einer ganzen Nachtruhe ent=
+                           zogest, um mir eine Freude z. machen, die den Schmerz
+                           der Besorgnisse um deine theure Gesundheit nicht aufwiegen
+                           kann; böses Weib, geliebtes! wie konntest dich in die</p>
+                        
+                        <p>
+                           Gefar sezen, dich in der feuchten Nachtluft zu erkälten
+                           und mir krank z. werden! nein meine Colina! um disen
+                           Preis, ist mir der süsseste deiner Briefe zu teuer erkauft.
+                           Dafür erhaltest du nun mit der morgigen Post auch
+                           nichts; sondern disen dahin bestimmten Brief, gleich
+                           morgen frühe. Bist du mit diser Strafe zufriden,
+                           holdes Leben! und wird morgen abends der alte Grenadir
+                           mir eine ähnliche Busse mitbringen? –
+                           Ich bin disen morgen mit dem beschwerlichsten
+                           und weitläufigsten Teile meines Geschäftes fertig
+                           geworden, und brauche nun doch keine Akten
+                           mehr z. lesen, so bald ich aus meinem Kopfe allein
+                           arbeiten kann; so geht es rasch und ich hofe bis
+                           übermorgen abends so fertig z. werden daß ich nach</p>
+                        
+                        <p>
+                           10.
+                           Süssen und v. da Donnerstags nach H. gehen kann: da
+                           aber meine hofnungen so selten erfüllt werden; so könnte
+                           auch wol Freitag daraus werden. Es ist mir schmerz=
+                           lich, dir nichts bestimmtes hierüber sagen zu können,
+                           Weib meines herzens! aber die Natur meines Geschäftes
+                           bringt das mit sich. Du kannst also morgen oder
+                           über morgen, selbst donnerstags zur Princessin Friederich
+                           gehen; denn im glüklichsten Falle, komme ich erst
+                           Donnerstag Abends. Ich möchte dir gerne v. meinen
+                           Empfindungen, v. meinen Gedanken, bei der aussicht
+                           dich, du Einzige! wiederzusehen, etwas sagen: allein,
+                           sie sind unaussprechlich, und der Gott des Stillschwei=
+                           gens legt mir den Finger auf den Mund, über das was
+                           ich bei dem Gedanken an Donnerstag Nacht, empfinde.
+                           Könntes du jezt das ungeduldige Pochen meiner Brust so</p>
+                        
+                        <p>
+                           11.
+                           vernehmlich wie ich, hören, du würdest es wissen, ohne eine
+                           Silbe vernommen z. haben. O glüklicher Tag, o selige
+                           Nacht, erscheint, eh Sehnsucht und Liebe mir d. Busen
+                           sprengen! — O du, mein Einziges und Alles! wann
+                           werde ich dich, und mit dir meinen Himmel, wieder in mei=
+                           nen Armen halten! – Es ist vielleicht nicht gut, daß ich
+                           mir die Trennung noch einmal erschwere: allein – es ist
+                           „eine innre Macht, ihr widerstehen kann ich nicht, sie
+                           „reißt mich allgewaltig zu dir hin.“ Wenn uns der
+                           Himmel nur schön Wetter schenkt, daß ich einen seligen
+                           Morgen an deiner Seite wandeln kann in der Schatten=
+                           nacht unseres Waldes und unter das grüne Dach unserer
+                           heiligen Buche. Nichts mehr davon, es sezt alle
+                           meine Nerven zu sehr in Bewegung. Ich komme und
+                           beredter als meine Feder, werden meine Augen dir sagen</p>
+                        
+                        <p>
+                           12
+                           wie selig dein Salgar ist. Noch habe ich keinen Jasmin
+                           Strauch aufgetrieben, in Mengen ist keiner, in Sieg=
+                           maringen auch nicht; ich sende dir einen v. der Donau=
+                           quelle. Bestelmeier aus Nürnberg, schreibt mir daß
+                           die portative Küche an dich, poste restante Möskirch,
+                           abgegangen seie. V. dem Schreiner v. Marchthal habe
+                           ich noch keine Antwort ob er d. Bettstadt z. machen
+                           übernehmen will? Aichner wird mit mir kommen,
+                           und damit er nicht bei mir logiren will, werde ich seiner
+                           Frau proponiren mit zu gehen. Verwarest du auch alle
+                           meine Briefe so gleich und an einem sichern Orte?
+                           Es wäre entsezlich, wenn du dies vernachlässigtest.
+                           Daß noch keine Briefe v. den Brüdern des Tales ange=
+                           kommen sind, ist die Ursache, weil sie in Don. liegen
+                           werden, wohin ich sie zu senden aufträge gab.
+                           Mich sehnt sehr zu vernehmen, wie die erste Zahn=</p>
+                        
+                        <p>
+                           13.
+                           arbeit v. Statten gegangen, und ob sich dabei d hässliche Gichter
+                           eingestellt haben? – Du sagst mir nichts Theuerste! von
+                           deiner Gesundheit, und ob alles in guter Ordnung ist? –
+                           du solltest mich hierüber nie in ängstlichem Zweifel lassen.
+                           Auch sagst d. mir nicht, ob und was für Nachrichten von
+                           Th. da sind, ob sie der erwünschten Entwikelung ihres
+                           Processes bald und unter günstigen Auspicien entgegensieht.
+                           Nach dem ich meinen Brief wiedergelesen habe, kömmt er
+                           mir vor wie eine Zeitung, nach der Hauptsache (: Dir :)
+                           kommen die vermischten Nachrichten; und ich hätte
+                           doch noch so viel Drang und Stof v. der Hauptsache
+                           und mit der Hauptsache z. Sprechen. Nun muss ich
+                           aber warlich schliessen und noch ein par Worte an Aich=
+                           ners schreiben. Lebe wol Süsseste, geliebteste, ange=
+                           bethetste unter den Töchtern Theuts! lebe wol, dein
+                           Salgar umarmt dich mit dem heiligen Kusse.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,344 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Gustav Schwab (23.02.1839).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Schwab, Zug.-Nr. 83.1131 (HS00787948)</p>
+                        <p><strong>Registernummer (Laßberg): </strong>52</p>
+                        <p><strong>Registernummer (Harris): </strong>1043</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>602
+                           <br>A: Schwab
+                           <br>Laßberg, Joseph Freiherr von
+                           <br>an Gustav Schwab
+                           <br>23.2.1839
+                           <br>Meersburg
+                           <br>2 Tgl.
+                           <br>83.1137</p>
+                        
+                        <p>
+                           <br>52. Auf der alten Meersburg am 23 Hornungs 1839.
+                           <br>Mein vererter lieber Freund!
+                           <br>Ir schreiben, sine die &amp; consule, habe ich gestern mit dem poststempel: Constanz:
+                           20 Februar. erhalten. wie ser wünschte ich
+                           <br>heute schon allen Iren anfragen und wünschen entsprechen zu können! allein, ad
+                           <br>1. das verzeichniß meiner handschriften betreffend, welche schon über anderthalb hundert
+                           angewachsen sind; so kann solches nur,
+                           <br>neben andern unerlässlichen beschäftigungen, in mereren wochen angefärtiget werden.
+                           <br>2. über die Überlinger Bibliotheke, kann ich Inen vorläufig nur so viel berichten,
+                           daß der gegenwärtige stadtpfarrer,
+                           <br>Decan Wocheler der stifter derselben ist, daß er der stadt nicht blos seine eigene
+                           nahe an 2000 bände betragende bücher-
+                           <br>sammelung geschenkt; sondern auch dieselbe durch merere später gemachte beträchtliche
+                           ankäufe, ansenlich vermeret hat.
+                           <br>ich werde aber an den amanuensis des stifters Herrn Kaplan Heyd nach Überlingen schreiben,
+                           damit er Inen
+                           <br>das historische dieser stiftung, so wie auch den bericht über die bestandteile derselben
+                           ausfürlich mitteile.
+                           <br>3. wie der zustand der Dampfschiffart auf dem Bodensee im laufe des Sommers 1839.
+                           sein wird? kann ich
+                           <br>unmöglich wissen; ich schreibe aber an die dampfschiffarts verwaltung des bodensees
+                           nach Constanz, welche Inen
+                           <br>entweder unmittelbar; oder durch mich hierüber bericht erstatten wird.
+                           <br>Mein mit papier durchschossenes und mit manchen anmerkungen beschwertes exemplar des
+                           Bodensee's wollte ich Inen lieber freund!
+                           <br>recht gerne schiken; allein, wo soll ich solches, aus den 62 kisten, welche meine
+                           bücher enthalten, und noch unausgepakt
+                           <br>dastehen, herausfinden? –
+                           <br>Über das schloss Meersburg werde ich Inen alsbald eine historische notiz zusenden,
+                           die ich nur abzuschreiben brauche.
+                           <br>So viel nun quoad literaria, über den Bodensee und Meersburg und seine handschriften
+                           und bücher; aber nun
+                           <br>über uns bewoner der alten Dagoberts burg, die nachricht, daß Jenny und ich erst am
+                           lezten diensttag wieder hieher ge-
+                           <br>kommen sind, die wir seit dem 12 Januar in der Villa Epponis verweilt haben, um auch
+                           die lezten unserer habseligkeiten
+                           <br>von da nach dem schwäbischen ufer des bodensees zu bringen. Wenn wir für die übersandte
+                           neue ausgabe Irer gedichte
+                           <br>noch nicht gedankt haben; so geschahe unterblieb es blos; weil ich hier durch besuche
+                           von verwandten, die sich bis in den
+                           <br>winter-monat verlängerten, täglich und stündlich in anspruch genommen war und gar
+                           nicht an den schreibtisch
+                           <br>kommen konnte. Am 7 Septbr kamen wir mit sak und pak per dampfboot hier an; schon
+                           am ufer
+                           <br>strekte uns eine trauergestalt, die witwe meines sones Friz die arme entgegen; den
+                           folgenden abend kam von Donau-
+                           <br>83.1131</p>
+                        
+                        <p>
+                           <br>öschingen meine noch einzige schwester Waldburg, die ich seit mereren iaren nicht
+                           gesehen hatte, bei uns an: meine nichte
+                           <br>Therese v. Naisdorff traf am folgenden Sonntag ein, und mein einziger noch übriger
+                           son, von vieren die mir der himmel
+                           <br>geschenkt hat, Karl, k. k. Oe. hauptmann und damals Komandant des forts Kastel bei
+                           Mainz, tra besuchte uns
+                           <br>einige tage später; diese gesellschaft, mit meiner schwiegermutter Droste aus Westphalen,
+                           machte unsern tisch voll und
+                           <br>schuf die versammelung zu einem waren familien congresse. Unter freud und leid verlebten
+                           wir in stillen frieden
+                           <br>und ungestörter liebe zwei monate; als der winter die ankömmlinge wieder iedes in
+                           sein nest trieb. es waren mir
+                           <br>köstliche tage, wenn sie gleich manch mal durch tränen unterbrochen wurden, denen
+                           geweihet die zu frühe aus
+                           <br>unserm kreise geschieden waren. Solche rein dem herzen gelebte tage, werden mir wol
+                           nicht wieder kommen!
+                           <br>Der winter gieng uns one alle krankheits anfälle, ia sogar one unpässlichkeiten vorüber:
+                           nicht einmal die
+                           <br>sonst alle iare recurrirenden husten befielen den alten vater, dem es iezt um so schwerer
+                           fällt fällt, von Inen lieber
+                           <br>freund! zu vernemen, daß die boesen Masern, wenn nicht in Irer familie, doch in Irer
+                           pfarrgemeinde
+                           <br>so mörderische verheerungen angerichtet haben; was müssen Sie wärend der krankheit
+                           Irer kinder gelitten haben! und
+                           <br>wie ängstlich hat wol das herz der lieben Sophie gebebt, bis alle gefar vorüber war!
+                           unsere zwei Hilden hatten, als sie zwei
+                           <br>iare alt waren, auch die masern, aber so gut artig, daß sie nur wenige tage das bette
+                           hüten durften. Nun gottlob! daß es
+                           <br>bei Inen wie bei uns vorüber ist! wir sehen nun mit sensucht dem früelinge entgegen:
+                           wir haben schöne Orangenbäume
+                           <br>gekauft, Jenny hat den ganzen schloßbühel bepflanzt und ich erwarte nur mildere luft,
+                           um in meinen Inen nun auch
+                           <br>bekannten schönen büchersaale mit den bücher kisten meinen einzug zu halten; dann
+                           will ich auch wieder arbeiten; denn
+                           <br>diesen winter konnte ich blos lesen, aber nicht schreiben. Der fünfte band des liedersaales
+                           enthaltend den Weingartner codex
+                           <br>mit 25 bildern, ist in arbeit und soll bis zur herbstmesse fertig werden. Indessen
+                           freue ich mich auf den Sommer,
+                           <br>der den alten leuten so wol tut und inen manchmal einen lieben besuch zufüret; daß
+                           der Irige und frau
+                           <br>Sophiens darunter sein wird, glauben wir ganz vest: wir sind uns iezt um so viel näher
+                           und wenn man
+                           <br>nur will; so ist es bald getan. Ich werde alle augenblike gestört, die kinder spielen
+                           in meiner stube und bringen mir
+                           <br>alle minuten ire bilderbücher und fragen: wie heißt das? und was ist das? gott lob!
+                           sie sind gesund, frölich und
+                           <br>gut mütig, und haben einander so lieb, und uns auch, wie wir es nur wünschen können.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           602
+                           A: Schwab
+                           Laßberg, Joseph Freiherr von
+                           an Gustav Schwab
+                           23.2.1839
+                           Meersburg
+                           2 Tgl.
+                           83.1137</p>
+                        
+                        <p>
+                           52. Auf der alten Meersburg am 23 Hornungs 1839.
+                           Mein vererter lieber Freund!
+                           Ir schreiben, sine die &amp; consule, habe ich gestern mit dem poststempel: Constanz:
+                           20 Februar. erhalten. wie ser wünschte ich
+                           heute schon allen Iren anfragen und wünschen entsprechen zu können! allein, ad
+                           1. das verzeichniß meiner handschriften betreffend, welche schon über anderthalb hundert
+                           angewachsen sind; so kann solches nur,
+                           neben andern unerlässlichen beschäftigungen, in mereren wochen angefärtiget werden.
+                           2. über die Überlinger Bibliotheke, kann ich Inen vorläufig nur so viel berichten,
+                           daß der gegenwärtige stadtpfarrer,
+                           Decan Wocheler der stifter derselben ist, daß er der stadt nicht blos seine eigene
+                           nahe an 2000 bände betragende bücher-
+                           sammelung geschenkt; sondern auch dieselbe durch merere später gemachte beträchtliche
+                           ankäufe, ansenlich vermeret hat.
+                           ich werde aber an den amanuensis des stifters Herrn Kaplan Heyd nach Überlingen schreiben,
+                           damit er Inen
+                           das historische dieser stiftung, so wie auch den bericht über die bestandteile derselben
+                           ausfürlich mitteile.
+                           3. wie der zustand der Dampfschiffart auf dem Bodensee im laufe des Sommers 1839.
+                           sein wird? kann ich
+                           unmöglich wissen; ich schreibe aber an die dampfschiffarts verwaltung des bodensees
+                           nach Constanz, welche Inen
+                           entweder unmittelbar; oder durch mich hierüber bericht erstatten wird.
+                           Mein mit papier durchschossenes und mit manchen anmerkungen beschwertes exemplar des
+                           Bodensee's wollte ich Inen lieber freund!
+                           recht gerne schiken; allein, wo soll ich solches, aus den 62 kisten, welche meine
+                           bücher enthalten, und noch unausgepakt
+                           dastehen, herausfinden? –
+                           Über das schloss Meersburg werde ich Inen alsbald eine historische notiz zusenden,
+                           die ich nur abzuschreiben brauche.
+                           So viel nun quoad literaria, über den Bodensee und Meersburg und seine handschriften
+                           und bücher; aber nun
+                           über uns bewoner der alten Dagoberts burg, die nachricht, daß Jenny und ich erst am
+                           lezten diensttag wieder hieher ge-
+                           kommen sind, die wir seit dem 12 Januar in der Villa Epponis verweilt haben, um auch
+                           die lezten unserer habseligkeiten
+                           von da nach dem schwäbischen ufer des bodensees zu bringen. Wenn wir für die übersandte
+                           neue ausgabe Irer gedichte
+                           noch nicht gedankt haben; so geschahe unterblieb es blos; weil ich hier durch besuche
+                           von verwandten, die sich bis in den
+                           winter-monat verlängerten, täglich und stündlich in anspruch genommen war und gar
+                           nicht an den schreibtisch
+                           kommen konnte. Am 7 Septbr kamen wir mit sak und pak per dampfboot hier an; schon
+                           am ufer
+                           strekte uns eine trauergestalt, die witwe meines sones Friz die arme entgegen; den
+                           folgenden abend kam von Donau-
+                           83.1131</p>
+                        
+                        <p>
+                           öschingen meine noch einzige schwester Waldburg, die ich seit mereren iaren nicht
+                           gesehen hatte, bei uns an: meine nichte
+                           Therese v. Naisdorff traf am folgenden Sonntag ein, und mein einziger noch übriger
+                           son, von vieren die mir der himmel
+                           geschenkt hat, Karl, k. k. Oe. hauptmann und damals Komandant des forts Kastel bei
+                           Mainz, tra besuchte uns
+                           einige tage später; diese gesellschaft, mit meiner schwiegermutter Droste aus Westphalen,
+                           machte unsern tisch voll und
+                           schuf die versammelung zu einem waren familien congresse. Unter freud und leid verlebten
+                           wir in stillen frieden
+                           und ungestörter liebe zwei monate; als der winter die ankömmlinge wieder iedes in
+                           sein nest trieb. es waren mir
+                           köstliche tage, wenn sie gleich manch mal durch tränen unterbrochen wurden, denen
+                           geweihet die zu frühe aus
+                           unserm kreise geschieden waren. Solche rein dem herzen gelebte tage, werden mir wol
+                           nicht wieder kommen!
+                           Der winter gieng uns one alle krankheits anfälle, ia sogar one unpässlichkeiten vorüber:
+                           nicht einmal die
+                           sonst alle iare recurrirenden husten befielen den alten vater, dem es iezt um so schwerer
+                           fällt fällt, von Inen lieber
+                           freund! zu vernemen, daß die boesen Masern, wenn nicht in Irer familie, doch in Irer
+                           pfarrgemeinde
+                           so mörderische verheerungen angerichtet haben; was müssen Sie wärend der krankheit
+                           Irer kinder gelitten haben! und
+                           wie ängstlich hat wol das herz der lieben Sophie gebebt, bis alle gefar vorüber war!
+                           unsere zwei Hilden hatten, als sie zwei
+                           iare alt waren, auch die masern, aber so gut artig, daß sie nur wenige tage das bette
+                           hüten durften. Nun gottlob! daß es
+                           bei Inen wie bei uns vorüber ist! wir sehen nun mit sensucht dem früelinge entgegen:
+                           wir haben schöne Orangenbäume
+                           gekauft, Jenny hat den ganzen schloßbühel bepflanzt und ich erwarte nur mildere luft,
+                           um in meinen Inen nun auch
+                           bekannten schönen büchersaale mit den bücher kisten meinen einzug zu halten; dann
+                           will ich auch wieder arbeiten; denn
+                           diesen winter konnte ich blos lesen, aber nicht schreiben. Der fünfte band des liedersaales
+                           enthaltend den Weingartner codex
+                           mit 25 bildern, ist in arbeit und soll bis zur herbstmesse fertig werden. Indessen
+                           freue ich mich auf den Sommer,
+                           der den alten leuten so wol tut und inen manchmal einen lieben besuch zufüret; daß
+                           der Irige und frau
+                           Sophiens darunter sein wird, glauben wir ganz vest: wir sind uns iezt um so viel näher
+                           und wenn man
+                           nur will; so ist es bald getan. Ich werde alle augenblike gestört, die kinder spielen
+                           in meiner stube und bringen mir
+                           alle minuten ire bilderbücher und fragen: wie heißt das? und was ist das? gott lob!
+                           sie sind gesund, frölich und
+                           gut mütig, und haben einander so lieb, und uns auch, wie wir es nur wünschen können.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

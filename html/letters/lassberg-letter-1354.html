@@ -1,0 +1,332 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (11.09.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11445 (HS00900341)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2264</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Innigst verehrter Herr Baron!
+                           <br>Wie komt es doch, daß ich auf Ihren liebevollen zweiten Brief Ihnen
+                           <br>solange nicht geantwortet habe? Eigentlich weiß ich keinen recht
+                           <br>zureichenden Grund, und mein Herz trieb mich im̃er dazu; nur
+                           <br>dunkel dachte ich mir, daß Sie von Ihrer schönen Schweizerreise
+                           <br>(die recht glücklich und genußvoll von Statten gegangen seyn
+                           <br>möge!) doch noch nicht zurückgekehrt seyn würden und also mein
+                           <br>Brief müssig und unerbrochen in villa Epporis liegen
+                           <br>werde; zweitens wollte ich Ihnen auf Ihre Anfrage, Herrn
+                           <br>Stadtgerichtsactuar Abel und seine Bilder betreffend
+                           <br>antworten; diesen aber, dem unterdessen der greise
+                           <br>Prälat v. Abel, sein Vater (Schillers Lehrer an der hohen
+                           <br>Carlsschule), gestorben war und der mit Reisen zu
+                           <br>Verwandten, Erbschaftssachen etc. beschäftigt war, suchte
+                           <br>ich 4mal vergebens auf.
+                           <br>Endlich schrieb ich ihm und erhielt die beifol-
+                           <br>gende Antwort, die ich Ihnen nun sogleich zusende. Er
+                           <br>hat mich auch 4mal vergebens besuchen wollen. Noch
+                           <br>gestern kam er und traf meine Frau. Er hat die
+                           <br>Bilder einem Freund in Sachsen zur Mittheilung
+                           <br>versprochen; Sie sollen nun wählen, ob Sie sie
+                           <br>die im Billet angegebene Zeit noch behalten oder
+                           <br>lieber erst später nocheinmal bekomen wollen.</p>
+                        
+                        <p>
+                           <br>Herrn Abels Adresse ist: "An Herrn Stadtgerichtsactuar
+                           <br>Gust. Abel bei Frau Prälatin von Abel in Stuttgart."
+                           <br>So viel von dieser Angelegenheit; jezt zu meiner
+                           <br>eigenen, zu unserem Besuche bei dem gütigen Gönner
+                           <br>und Freund. Ich will Ihnen gerade zu unsre Reise-
+                           <br>route hersezen.
+                           <br>Montag den 28sten Sept. reisen wir zu Wagen
+                           <br>ab und komen am andern Morgen nach Ulm; am
+                           <br>30sten fahren wir bis Ravensburg, am 31sten über
+                           <br>die Waldburg nach Lindau; am 1sten Oct. steige ich
+                           <br>ein wenig mit Sophie im Bregenzerwald herum den
+                           <br>mir der freundliche Custos der Ambrasersamlung
+                           <br>in Wien, Bergmann, der, von meinem Bodensee an-
+                           <br>geregt, an mich geschrieben, empfiehlt; und kome am 4ten
+                           <br>Oct. bei Bregenz heraus; steige dann ins Appenzell
+                           <br>und über St. Gallen eile ich unter Ihr liebes Dach, wo
+                           <br>wir am 6ten oder 7ten Oct. eintreffen und einige köstliche
+                           <br>Tage mit Ihnen, innig verehrter Gönner, verleben wollen.
+                           <br>Ich will alles übrige aufs Mündliche versparen
+                           <br>und bitte Sie nur noch dem vortrefflichen
+                           <br>J. C. Orelli mit meinem wärmsten Gruße zu sagen daß
+                           <br>er, was Ciceronem betrifft, über mich disponiren möge.
+                           <br>Von Hoffmann Händeln in München weiß
+                           <br>ich nichts; in keinem Falle sind sie durch meinen</p>
+                        
+                        <p>
+                           <br>Bodensee veranlaßt.
+                           <br>Als Fortsetzung dieses Briefes erlaube ich mir den
+                           <br>eben erst erschienenen Band meiner Gedichtsammlung
+                           <br>zu gütigem und nachsichtigem Andenken beizulegen,
+                           <br>und bin unter den herzlichsten Empfehlungen meiner
+                           <br>Ehefrau und in der frohen Hoffnung Sie bald von
+                           <br>Angesicht zu Angesicht sehen zu dürfen, theuerster
+                           <br>Herr Baron, mit der verehrungsvollsten Liebe
+                           <br>Ihr
+                           <br>Stuttgart den 11ten Sept. 1829.
+                           <br>unterthäniger, innig
+                           <br>ergebener
+                           <br>G. Schwab.</p>
+                        
+                        <p>
+                           <br>Euer Wohlgeboren
+                           <br>habe ich recht sehr um Nachsicht zu bitten, daß ich für Ihre
+                           <br>gütigen mehrmaligen Anfragen bey mir immer noch nicht
+                           <br>persönlich mich bedankt habe; allein die Theilungs Geschäfte
+                           <br>nehmen meine Zeit, die ich nicht auf dem Stadtgericht zu-
+                           <br>zubringen habe, fast ganz weg. Ich hoffe daher auf Ihre
+                           <br>gütige Nachsicht.
+                           <br>Herrn von Laßberg diene ich gerne mit meinen Handzeich-
+                           <br>nungen, wenn er sie abzeichnen laßen will. Da ich aber
+                           <br>von anderer Seite gedrängt werde, und sie auf einige Zeit
+                           <br>dorthinzusenden versprochen habe, so bin ich in einer miß-
+                           <br>lichen Lage. Ich denke der beste Mittelweg wird seyn, wenn</p>
+                        
+                        <p>
+                           <br>Herr von Laßberg sie noch behält, auf den Fall, daß er
+                           <br>versichert seyn kan̄, daß er sie mir bin̄en 6–8. Wochen
+                           <br>gewiß zurüksenden kan̄. Sollte dieß aber nicht möglich seyn
+                           <br>so bitte ich ihn, die Bilder mir lieber jezt zu senden, um
+                           <br>sie dan̄ in einiger Zeit für ihn wieder übergeben zu kön̄en.
+                           <br>Darf ich bitten, Herrn von Laßberg unter meinen besten
+                           <br>Empfehlungen diese meine Ansicht mitzutheilen, so werden
+                           <br>Euer Wohlgeboren mich sehr verbinden.
+                           <br>Meine Bitte um gütige Nachsicht wiederholend ergreife
+                           <br>ich diese Gelegenheit, meine ausgezeichnete Hochachtung aus
+                           <br>zudrüken mit der ich mich empfehle
+                           <br>Euer Wohlgeboren
+                           <br>Stuttgt. 9. Sept. 1829. gehorstr Hc. Abel.</p>
+                        
+                        <p>
+                           <br>Seiner Wohlgebornen
+                           <br>Herrn Professor Schwab
+                           <br>in
+                           <br>Stuttgardt.
+                           <br>frei.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Innigst verehrter Herr Baron!
+                           Wie komt es doch, daß ich auf Ihren liebevollen zweiten Brief Ihnen
+                           solange nicht geantwortet habe? Eigentlich weiß ich keinen recht
+                           zureichenden Grund, und mein Herz trieb mich im̃er dazu; nur
+                           dunkel dachte ich mir, daß Sie von Ihrer schönen Schweizerreise
+                           (die recht glücklich und genußvoll von Statten gegangen seyn
+                           möge!) doch noch nicht zurückgekehrt seyn würden und also mein
+                           Brief müssig und unerbrochen in villa Epporis liegen
+                           werde; zweitens wollte ich Ihnen auf Ihre Anfrage, Herrn
+                           Stadtgerichtsactuar Abel und seine Bilder betreffend
+                           antworten; diesen aber, dem unterdessen der greise
+                           Prälat v. Abel, sein Vater (Schillers Lehrer an der hohen
+                           Carlsschule), gestorben war und der mit Reisen zu
+                           Verwandten, Erbschaftssachen etc. beschäftigt war, suchte
+                           ich 4mal vergebens auf.
+                           Endlich schrieb ich ihm und erhielt die beifol-
+                           gende Antwort, die ich Ihnen nun sogleich zusende. Er
+                           hat mich auch 4mal vergebens besuchen wollen. Noch
+                           gestern kam er und traf meine Frau. Er hat die
+                           Bilder einem Freund in Sachsen zur Mittheilung
+                           versprochen; Sie sollen nun wählen, ob Sie sie
+                           die im Billet angegebene Zeit noch behalten oder
+                           lieber erst später nocheinmal bekomen wollen.</p>
+                        
+                        <p>
+                           Herrn Abels Adresse ist: "An Herrn Stadtgerichtsactuar
+                           Gust. Abel bei Frau Prälatin von Abel in Stuttgart."
+                           So viel von dieser Angelegenheit; jezt zu meiner
+                           eigenen, zu unserem Besuche bei dem gütigen Gönner
+                           und Freund. Ich will Ihnen gerade zu unsre Reise-
+                           route hersezen.
+                           Montag den 28sten Sept. reisen wir zu Wagen
+                           ab und komen am andern Morgen nach Ulm; am
+                           30sten fahren wir bis Ravensburg, am 31sten über
+                           die Waldburg nach Lindau; am 1sten Oct. steige ich
+                           ein wenig mit Sophie im Bregenzerwald herum den
+                           mir der freundliche Custos der Ambrasersamlung
+                           in Wien, Bergmann, der, von meinem Bodensee an-
+                           geregt, an mich geschrieben, empfiehlt; und kome am 4ten
+                           Oct. bei Bregenz heraus; steige dann ins Appenzell
+                           und über St. Gallen eile ich unter Ihr liebes Dach, wo
+                           wir am 6ten oder 7ten Oct. eintreffen und einige köstliche
+                           Tage mit Ihnen, innig verehrter Gönner, verleben wollen.
+                           Ich will alles übrige aufs Mündliche versparen
+                           und bitte Sie nur noch dem vortrefflichen
+                           J. C. Orelli mit meinem wärmsten Gruße zu sagen daß
+                           er, was Ciceronem betrifft, über mich disponiren möge.
+                           Von Hoffmann Händeln in München weiß
+                           ich nichts; in keinem Falle sind sie durch meinen</p>
+                        
+                        <p>
+                           Bodensee veranlaßt.
+                           Als Fortsetzung dieses Briefes erlaube ich mir den
+                           eben erst erschienenen Band meiner Gedichtsammlung
+                           zu gütigem und nachsichtigem Andenken beizulegen,
+                           und bin unter den herzlichsten Empfehlungen meiner
+                           Ehefrau und in der frohen Hoffnung Sie bald von
+                           Angesicht zu Angesicht sehen zu dürfen, theuerster
+                           Herr Baron, mit der verehrungsvollsten Liebe
+                           Ihr
+                           Stuttgart den 11ten Sept. 1829.
+                           unterthäniger, innig
+                           ergebener
+                           G. Schwab.</p>
+                        
+                        <p>
+                           Euer Wohlgeboren
+                           habe ich recht sehr um Nachsicht zu bitten, daß ich für Ihre
+                           gütigen mehrmaligen Anfragen bey mir immer noch nicht
+                           persönlich mich bedankt habe; allein die Theilungs Geschäfte
+                           nehmen meine Zeit, die ich nicht auf dem Stadtgericht zu-
+                           zubringen habe, fast ganz weg. Ich hoffe daher auf Ihre
+                           gütige Nachsicht.
+                           Herrn von Laßberg diene ich gerne mit meinen Handzeich-
+                           nungen, wenn er sie abzeichnen laßen will. Da ich aber
+                           von anderer Seite gedrängt werde, und sie auf einige Zeit
+                           dorthinzusenden versprochen habe, so bin ich in einer miß-
+                           lichen Lage. Ich denke der beste Mittelweg wird seyn, wenn</p>
+                        
+                        <p>
+                           Herr von Laßberg sie noch behält, auf den Fall, daß er
+                           versichert seyn kan̄, daß er sie mir bin̄en 6–8. Wochen
+                           gewiß zurüksenden kan̄. Sollte dieß aber nicht möglich seyn
+                           so bitte ich ihn, die Bilder mir lieber jezt zu senden, um
+                           sie dan̄ in einiger Zeit für ihn wieder übergeben zu kön̄en.
+                           Darf ich bitten, Herrn von Laßberg unter meinen besten
+                           Empfehlungen diese meine Ansicht mitzutheilen, so werden
+                           Euer Wohlgeboren mich sehr verbinden.
+                           Meine Bitte um gütige Nachsicht wiederholend ergreife
+                           ich diese Gelegenheit, meine ausgezeichnete Hochachtung aus
+                           zudrüken mit der ich mich empfehle
+                           Euer Wohlgeboren
+                           Stuttgt. 9. Sept. 1829. gehorstr Hc. Abel.</p>
+                        
+                        <p>
+                           Seiner Wohlgebornen
+                           Herrn Professor Schwab
+                           in
+                           Stuttgardt.
+                           frei.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

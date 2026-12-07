@@ -1,0 +1,334 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Albert Lucian Constans Schott an Joseph von Laßberg (05.06.1841).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11469 (HS00894013)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2710</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stuttgart, 5 Juni 1841.
+                           <br>Hochwolgeborner Herr Baron,
+                           <br>Hochgeachteter Herr!
+                           <br>Es giebt Dinge die sich nicht entschuldigen laß-
+                           <br>en, weil sie eben nicht hätten geschehen sollen. Zu erklären wüßte ichs freilich
+                           <br>wol wie ich dazu gekom̃en bin auf Ihr Schreiben vom 12 Mai, das mich in jeder
+                           <br>Hinsicht dazu hätte auffordern sollen, so lange nicht zu antworten, z. B. eine bö-
+                           <br>se Grippe die mich ungefähr seit jener Zeit in den Klauen hält und mir für
+                           <br>Berufs= u. andre Geschäfte jeden Muth nim̃t, ferner der Plan den ich hatte mei-
+                           <br>nen Freund Reuchlin, der lebhaft Ihre Bekantschaft wünscht u. nun in Friedrichs-
+                           <br>hafen sein muß, mit der Antwort Ihnen zuzuschicken u. dgl. mehr, aber ich ver-
+                           <br>schmähe das und suche mir durch eine schnelle Buße, durch eine unverweilte
+                           <br>Antwort, Ihre Verzeihung zu sichern, die ich schon auf Ihrem gütigen Mund er-
+                           <br>scheinen sehe.
+                           <br>Ihr freigebiger Beitrag für unser Schiff ist richtig eingetroffen u. so schnell,
+                           <br>wie wir nur irgend unsrem neuen glückhaften Schiff die Fahrt wünschen köñen;
+                           <br>was noch mehr ist: mit ihm schien die Glückssoñe aufzugehen, deñ die Beiträge
+                           <br>die lang gezögert hatten, strömen seither und weñ auch selten in dem Umfang
+                           <br>wie der Ihrige, so zeugen sie doch von der Menge theilnehmender Herzen u. die
+                           <br>zahlreichen Tropfen bilden schon einen hübschen Bach. Auch in andrer Hinsicht
+                           <br>ist er von Bedeutung für die Sache geworden: ich hatte durch mein Schreiben
+                           <br>an Ew. Hochwolgeboren gewissermaaßen meine Vollmacht übertreten, die
+                           <br>nur für Wirtenberg lautete – aber das Ding hatte so für mich keinen rech-
+                           <br>ten Klang – nun ohne mein Zuthun beschloß der Verein auf dieser Bahn
+                           <br>fortzufahren und ist bereits ein schwäbischer. Ihre Worte, die ich in der lez-
+                           <br>ten Sizung vorlas, waren Öl ins Feuer.
+                           <br>Der treffliche Gedanke den Sie weiter auszusprechen, betreffend die Ver-</p>
+                        
+                        <p>
+                           <br>wendung unsrer Steine zu einem Werk das nach Jahrhunderten noch
+                           <br>in die Augen falle und was damit zusammenhängt, die Fortsezung der
+                           <br>Beiträge in einem erklecklichen Maaßstab, wollte bei dem bis jezt noch
+                           <br>bescheidnen Anfang der Sache weniger Anklang finden, ich gebe jedoch
+                           <br>die Hoffnung noch keineswegs auf und werde, wenn es sich um die
+                           <br>Maaßregeln bei der Versendung handelt, einen neuen Anlauf neh=
+                           <br>men. Was Ew. Hochwolgeboren außerdem noch ausgesprochen haben,
+                           <br>die Hoffnung daß auch andre deutsche Völkerstäm̃e dem schwäbischen
+                           <br>Beispiel folgend mit Beiträgen erscheinen werden, ist von Anfang
+                           <br>meine Erwartung gewesen; so wie von uns etwas geschehen ist, soll die
+                           <br>Sache durch die Zeitungen laufen, ich denke sie wird dañ nicht allein
+                           <br>auswärts sondern auch von dort auf uns zurük wirken, was nicht
+                           <br>schaden kañ. Ein guter Saamen, einmal aufgegangen, breitet sich leicht=
+                           <br>er aus, als daß er wieder stirbt u. ein guter Saamen ist wol der der
+                           <br>Eintracht zwischen Katholiken u. Protestanten, da vom Saamen ihrer
+                           <br>Zwietracht alles Unkraut aufgeschoßen ist, das seit Jahrhunderten den
+                           <br>schönen Garten Deutschland überwuchert.
+                           <br>Den Titel den Sie, von einem mir unbekañten Zeitungsschreiber irre geleitet
+                           <br>mir beilegen, kañ ich leider nicht anerkeñen, indem ich mich bis jezt noch
+                           <br>ohne Amt befinde. Die Professur der deutschen Sprache u. Literatur am hie=
+                           <br>sigen Gymnasium ist allerdings Ursache daß ich mich bisher noch nicht um
+                           <br>ein andres Unterkom̃en bemüht habe; ich darf wol auch hoffen sie zu er=
+                           <br>halten, aber sie ist noch unerledigt, weil der bisherige Inhaber, Hofrath
+                           <br>Reinbeck nicht ohne seinen ganzen Gehalt abtreten und die Regierung
+                           <br>ihm darin nicht willfahren will. Weñ der Professorstitel, den man mir
+                           <br>vornemlich zur bequemen Unterscheidung von andern Schotten in der Re=
+                           <br>gel beilegt ein gutes Vorzeichen sein soll, so will ich mir ihn gefallen
+                           <br>laßen.
+                           <br>Beschämt kom̃ ich auf ein Buch, das ich durch Follen schon vor mehr
+                           <br>als 2 Jahren bekam u. das ich seinem rechtmäßigen Inhaber längst hätte
+                           <br>zustellen sollen Grim̃. Schon vorigen Som̃er hoffte ich an den Bodensee
+                           <br>zu kom̃en u. es selbst zu bringen; dißmal hoff ichs wieder, noch mit viel</p>
+                        
+                        <p>
+                           <br>mehr Bestim̄theit: wen̄ Ew. Hochwolgeboren wie ich nach Ihren Worten
+                           <br>schließen zu dürfen glaube, es nicht im Augenblick brauchen, so warte
+                           <br>ich lieber eine sichre Gelegenheit ab, die sich in diesen reiselustigen
+                           <br>Tagen so leicht ergeben kan̄.
+                           <br>Wie ich oben erwähnte, sollte Gegenwärtiges durch Dr. Reuchlin zu
+                           <br>Ihnen gelangen; gestatten Sie mir und ihm daß er nun ohne einen Brief
+                           <br>von mir sich Ihnen vorstelle. Er soll, hoff’ ich, nicht der schlechteste Schwabe
+                           <br>sein, den Sie in Ihrem Leben ken̄en gelernt haben; er hat wenigstens
+                           <br>in der Welt sein Gemüt nicht eingebüßt u. neben dem Gemüte hat
+                           <br>ein lebhafter Geist Wurzel treiben kön̄en.
+                           <br>Gestern bin ich auch durch ein Brieflein vom biedern Gamper er=
+                           <br>freut worden, der seit Kurzem beglückter Bräutigam ist u. seine Julie,
+                           <br>eine Winterthurerin, demnächst heimzuführen gedenkt. In Allem was
+                           <br>er thut, im̄er der gleiche, ruhige, beson̄ene, zuverläßige.
+                           <br>Lebhafte Freude hat mir die Schilderung Ihrer beiden Hilden erregt;
+                           <br>was giebts Fröhlicheres als liebe Kinder in gegenseitiger Liebe heran=
+                           <br>wachsen zu sehen! Ich labe mich in meinen 4 Wänden auch täglich an
+                           <br>diesem Anblick u. rühme mich darin reicher als manchen, der Stunden
+                           <br>lang Thaler zählen kan̄. Wie gerne möcht’ ich Ihre verwandelte Meers=
+                           <br>burg, die waltende Hausfrau drin u. den ewig jungen Vater wieder be=
+                           <br>grüßen. Möglich daß mich die Schriftstellernoth zwingt meine Reise an
+                           <br>den See vorerst aufzuschieben und mir dan̄ jenen Wunsch wider Willen u.
+                           <br>bisherige Abrede erfüllt.
+                           <br>Einstweilen wünsch’ ich Ihnen und den lieben Ihrigen freundliche
+                           <br>Tage auf der Reise u. in der neuen oder alten westfälischen Heimat.
+                           <br>Meine Frau, obwol unbekan̄t, schließt sich dem an und muß für die Ein=
+                           <br>ladung auf die Meersburg leider für dißmal danken, da die freie Zeit
+                           <br>dieses Som̄ers zum Besuch bei den zerstreuten Schwestern bestim̄t ist.
+                           <br>Behalten Sie über den weiten Raum u. die Tage der Tren̄ung weg
+                           <br>doch in so gutem Andenken als ers eben verdient
+                           <br>Ihren ganz ergebenen
+                           <br>Albert Schott</p>
+                        
+                        <p>
+                           <br>Seiner Hochwohlgeboren
+                           <br>Freiherrn von Laßberg
+                           <br>auf der alten Meersburg
+                           <br>am Bodensee</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stuttgart, 5 Juni 1841.
+                           Hochwolgeborner Herr Baron,
+                           Hochgeachteter Herr!
+                           Es giebt Dinge die sich nicht entschuldigen laß-
+                           en, weil sie eben nicht hätten geschehen sollen. Zu erklären wüßte ichs freilich
+                           wol wie ich dazu gekom̃en bin auf Ihr Schreiben vom 12 Mai, das mich in jeder
+                           Hinsicht dazu hätte auffordern sollen, so lange nicht zu antworten, z. B. eine bö-
+                           se Grippe die mich ungefähr seit jener Zeit in den Klauen hält und mir für
+                           Berufs= u. andre Geschäfte jeden Muth nim̃t, ferner der Plan den ich hatte mei-
+                           nen Freund Reuchlin, der lebhaft Ihre Bekantschaft wünscht u. nun in Friedrichs-
+                           hafen sein muß, mit der Antwort Ihnen zuzuschicken u. dgl. mehr, aber ich ver-
+                           schmähe das und suche mir durch eine schnelle Buße, durch eine unverweilte
+                           Antwort, Ihre Verzeihung zu sichern, die ich schon auf Ihrem gütigen Mund er-
+                           scheinen sehe.
+                           Ihr freigebiger Beitrag für unser Schiff ist richtig eingetroffen u. so schnell,
+                           wie wir nur irgend unsrem neuen glückhaften Schiff die Fahrt wünschen köñen;
+                           was noch mehr ist: mit ihm schien die Glückssoñe aufzugehen, deñ die Beiträge
+                           die lang gezögert hatten, strömen seither und weñ auch selten in dem Umfang
+                           wie der Ihrige, so zeugen sie doch von der Menge theilnehmender Herzen u. die
+                           zahlreichen Tropfen bilden schon einen hübschen Bach. Auch in andrer Hinsicht
+                           ist er von Bedeutung für die Sache geworden: ich hatte durch mein Schreiben
+                           an Ew. Hochwolgeboren gewissermaaßen meine Vollmacht übertreten, die
+                           nur für Wirtenberg lautete – aber das Ding hatte so für mich keinen rech-
+                           ten Klang – nun ohne mein Zuthun beschloß der Verein auf dieser Bahn
+                           fortzufahren und ist bereits ein schwäbischer. Ihre Worte, die ich in der lez-
+                           ten Sizung vorlas, waren Öl ins Feuer.
+                           Der treffliche Gedanke den Sie weiter auszusprechen, betreffend die Ver-</p>
+                        
+                        <p>
+                           wendung unsrer Steine zu einem Werk das nach Jahrhunderten noch
+                           in die Augen falle und was damit zusammenhängt, die Fortsezung der
+                           Beiträge in einem erklecklichen Maaßstab, wollte bei dem bis jezt noch
+                           bescheidnen Anfang der Sache weniger Anklang finden, ich gebe jedoch
+                           die Hoffnung noch keineswegs auf und werde, wenn es sich um die
+                           Maaßregeln bei der Versendung handelt, einen neuen Anlauf neh=
+                           men. Was Ew. Hochwolgeboren außerdem noch ausgesprochen haben,
+                           die Hoffnung daß auch andre deutsche Völkerstäm̃e dem schwäbischen
+                           Beispiel folgend mit Beiträgen erscheinen werden, ist von Anfang
+                           meine Erwartung gewesen; so wie von uns etwas geschehen ist, soll die
+                           Sache durch die Zeitungen laufen, ich denke sie wird dañ nicht allein
+                           auswärts sondern auch von dort auf uns zurük wirken, was nicht
+                           schaden kañ. Ein guter Saamen, einmal aufgegangen, breitet sich leicht=
+                           er aus, als daß er wieder stirbt u. ein guter Saamen ist wol der der
+                           Eintracht zwischen Katholiken u. Protestanten, da vom Saamen ihrer
+                           Zwietracht alles Unkraut aufgeschoßen ist, das seit Jahrhunderten den
+                           schönen Garten Deutschland überwuchert.
+                           Den Titel den Sie, von einem mir unbekañten Zeitungsschreiber irre geleitet
+                           mir beilegen, kañ ich leider nicht anerkeñen, indem ich mich bis jezt noch
+                           ohne Amt befinde. Die Professur der deutschen Sprache u. Literatur am hie=
+                           sigen Gymnasium ist allerdings Ursache daß ich mich bisher noch nicht um
+                           ein andres Unterkom̃en bemüht habe; ich darf wol auch hoffen sie zu er=
+                           halten, aber sie ist noch unerledigt, weil der bisherige Inhaber, Hofrath
+                           Reinbeck nicht ohne seinen ganzen Gehalt abtreten und die Regierung
+                           ihm darin nicht willfahren will. Weñ der Professorstitel, den man mir
+                           vornemlich zur bequemen Unterscheidung von andern Schotten in der Re=
+                           gel beilegt ein gutes Vorzeichen sein soll, so will ich mir ihn gefallen
+                           laßen.
+                           Beschämt kom̃ ich auf ein Buch, das ich durch Follen schon vor mehr
+                           als 2 Jahren bekam u. das ich seinem rechtmäßigen Inhaber längst hätte
+                           zustellen sollen Grim̃. Schon vorigen Som̃er hoffte ich an den Bodensee
+                           zu kom̃en u. es selbst zu bringen; dißmal hoff ichs wieder, noch mit viel</p>
+                        
+                        <p>
+                           mehr Bestim̄theit: wen̄ Ew. Hochwolgeboren wie ich nach Ihren Worten
+                           schließen zu dürfen glaube, es nicht im Augenblick brauchen, so warte
+                           ich lieber eine sichre Gelegenheit ab, die sich in diesen reiselustigen
+                           Tagen so leicht ergeben kan̄.
+                           Wie ich oben erwähnte, sollte Gegenwärtiges durch Dr. Reuchlin zu
+                           Ihnen gelangen; gestatten Sie mir und ihm daß er nun ohne einen Brief
+                           von mir sich Ihnen vorstelle. Er soll, hoff’ ich, nicht der schlechteste Schwabe
+                           sein, den Sie in Ihrem Leben ken̄en gelernt haben; er hat wenigstens
+                           in der Welt sein Gemüt nicht eingebüßt u. neben dem Gemüte hat
+                           ein lebhafter Geist Wurzel treiben kön̄en.
+                           Gestern bin ich auch durch ein Brieflein vom biedern Gamper er=
+                           freut worden, der seit Kurzem beglückter Bräutigam ist u. seine Julie,
+                           eine Winterthurerin, demnächst heimzuführen gedenkt. In Allem was
+                           er thut, im̄er der gleiche, ruhige, beson̄ene, zuverläßige.
+                           Lebhafte Freude hat mir die Schilderung Ihrer beiden Hilden erregt;
+                           was giebts Fröhlicheres als liebe Kinder in gegenseitiger Liebe heran=
+                           wachsen zu sehen! Ich labe mich in meinen 4 Wänden auch täglich an
+                           diesem Anblick u. rühme mich darin reicher als manchen, der Stunden
+                           lang Thaler zählen kan̄. Wie gerne möcht’ ich Ihre verwandelte Meers=
+                           burg, die waltende Hausfrau drin u. den ewig jungen Vater wieder be=
+                           grüßen. Möglich daß mich die Schriftstellernoth zwingt meine Reise an
+                           den See vorerst aufzuschieben und mir dan̄ jenen Wunsch wider Willen u.
+                           bisherige Abrede erfüllt.
+                           Einstweilen wünsch’ ich Ihnen und den lieben Ihrigen freundliche
+                           Tage auf der Reise u. in der neuen oder alten westfälischen Heimat.
+                           Meine Frau, obwol unbekan̄t, schließt sich dem an und muß für die Ein=
+                           ladung auf die Meersburg leider für dißmal danken, da die freie Zeit
+                           dieses Som̄ers zum Besuch bei den zerstreuten Schwestern bestim̄t ist.
+                           Behalten Sie über den weiten Raum u. die Tage der Tren̄ung weg
+                           doch in so gutem Andenken als ers eben verdient
+                           Ihren ganz ergebenen
+                           Albert Schott</p>
+                        
+                        <p>
+                           Seiner Hochwohlgeboren
+                           Freiherrn von Laßberg
+                           auf der alten Meersburg
+                           am Bodensee</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

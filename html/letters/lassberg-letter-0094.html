@@ -1,0 +1,721 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (10.02.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>!22/73</p>
+                        <p><strong>Registernummer (Harris): </strong>52</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0094">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0094</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>73.
+                           <br>D. 10 Februar 1806.
+                           <br>22
+                           <br>Du fragtest mich einst: ob die F. Karoline, nie in Rüksicht
+                           <br>unseres Verhältnisses gegen mich angespielt habe?
+                           <br>Zwei einzige male sah ich sie seit unserer Trennung, und
+                           <br>beide male benahm sie sich sehr kalt und zurükziehend
+                           <br>gegen mich: aber an jenem Morgen, an dem wir gemein¬
+                           <br>schaftlich den Berg bei Engen bestiegen, und du Theure!
+                           <br>zu unbesorgt, den ersten Kuss heiliger Liebe auf meine
+                           <br>Lippen drüktest, da hatte sie uns zugesehen, und
+                           <br>das, was sie dir in der folge über die Stimmung deines
+                           <br>Herzens schrieb, war ein aus dieser Entdekung gezogen¬
+                           <br>er Schluss. Mündlich über diesen Gegenstand ein
+                           <br>Mehreres, was dir auch in Bezug auf deinen kleinen C.
+                           <br>interessant sein dürfte, und dem Papier nicht vertraut
+                           <br>werden kann.
+                           <br>Auch über den Malteser Ring muss ich Etwas sagen. Du kanst
+                           <br>wenn du wieder hieher kommen sollst ihn nicht tragen;</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>er ist zu oft an meiner Hand gesehen worden, auch wenn
+                           <br>jemand von hier zu dir kommen sollte, musst du ihn
+                           <br>verbergen; solche Kleinigkeiten haben oft grosse Folgen.
+                           <br>Schwerlich wird ein Künstler deines Landes im Stande sein
+                           <br>einen ganz ähnlichen zu verfertigen; man kann sie
+                           <br>aber in Triest und Venedig haben, und der Stein ist
+                           <br>unter der Benennung: Ochi di Gattj, in ganz Italien
+                           <br>bekannt.
+                           <br>Du glaubtest Edelste deines Geschlechtes! in meinen
+                           <br>Zeilen Spuren von Gram zu entdeken, du ladest mich
+                           <br>ein Alles, auch das Geringfügige in dein liebendes
+                           <br>Herz niederzulegen. Holde Freundin meiner Seele! es koemmt
+                           <br>mich hart an Klagen niederzuschreiben, Klagen über die
+                           <br>Menschen, die ich beim Eintritte in die Gesellschaft
+                           <br>mit so inniger, hingebender Liebe umfasste, denen
+                           <br>ich immer mit dem herzlichsten, unverstelltesten</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>Wolwollen entgegen gieng, und doch, wen Einer ein Recht
+                           <br>hat über diese Menschen zu klagen; so bin ichs.! Es ist
+                           <br>kein Wahn, keine Geburt meiner Eitelkeit, wenn ich
+                           <br>behaupte, daß von Allen die ich in diesem Lande kenne,
+                           <br>keiner sein Vaterland, seinen angebornen Fürsten,
+                           <br>rein, ohne alle Neben Absichten liebt, als ich; dies
+                           <br>Gefühl ist so lebendig so unauslöschlich in meiner
+                           <br>Seele, daß ich selbst Matthilden, sie mit der mein
+                           <br>Wesen nur Eines ausmacht minder lieben müsste;
+                           <br>wäre es möglich, daß Sie sich gegen diese zwei je
+                           <br>Etwas zu Schulden kommen ließe. Ich habe dieser
+                           <br>Empfindung Opfer gebracht, die ich nur der Seele
+                           <br>meiner Seele! die mich allein kennt, allein ver=
+                           <br>steht, nennen darf. Mit einer Besoldung die in
+                           <br>einem andern Dienste ein Subaltern verschmähen
+                           <br>würde, diene ich seit Sechzehn Jaren, den größern</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>Teil von dem Eingebrachten meiner Frau /: das einzige
+                           <br>Erbteil meiner Kinder :/ habe ich in diesem Dienste
+                           <br>zugesezt. Verschiedene male, und noch neuerlich,
+                           <br>hätte ich auswertige Dienste haben koennen die mit
+                           <br>vorteilhaftern Bedingnissen verbunden waren; denn
+                           <br>ohne Stolz darf ich es gestehen, ich bin Fremden
+                           <br>mehrbekannt als meinen Landsleuten: allein, und
+                           <br>ich mache mir kein Verdienst daraus, der Gedanke:
+                           <br>mein Vaterland und meinen Fürsten zuverlassen, hatte immer
+                           <br>Etwas hartes, grausames für mich, nur in dem aeusser-
+                           <br>sten Notfalle hielt und halte ich ihn für erlaubt; es
+                           <br>kam mir vor, als würde ich eine gute Sache verlassen,
+                           <br>verraten und einer schlimmen dafür mich verpflichten;
+                           <br>du musst warten, flüsterte mir immer Etwas zu, das
+                           <br>Haus, das seit Joseph Willhelm nicht einen Regenten
+                           <br>von Kopf und Herz hervorgebracht hat, wird einmal</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>doch wieder einen Mann aufzuweisen haben, du musst aus-
+                           <br>harren, bis Alles, auch die lezte Hofnung verloren ist, du
+                           <br>darfst die Zal der redlichen Maenner, die ohnehin so klein
+                           <br>ist, durch deinen Austritt nicht verringern, es wird
+                           <br>eine Zeit kommen, wo man deiner bedarf. Da fielen
+                           <br>mir immer die Worte Gözens v. Berlichingen ein: „es
+                           <br>„werden Zeiten kommen, wo Fürsten mit Gold den
+                           <br>„Mann aufwiegen würden, der ihnen Wahrheit spräche,
+                           <br>„und sie werden ihn nicht finden &amp;c. &amp;c.“ und mein
+                           <br>stolzes Bewustsein rief mir immer zu: Du bist
+                           <br>es der Warheit zu sprechen wagt, wo die Zunge des
+                           <br>verkauften Höflings, und des selbstsüchtigen Mi-
+                           <br>nisters verstummen. Warheit ist die einzige Gott-
+                           <br>heit der ich geopfert habe, um der Warheit willen</p>
+                        
+                        <p>
+                           <br>6.
+                           <br>habe ich Alles geduldet, was ein Mann dulden kann, sie
+                           <br>allein war das vorlaeufige Bedingniß aller meiner
+                           <br>Handlungen. Es war ein Augenblik, wo die Verwirk=
+                           <br>lichung dieses Hoffens auf der Wagschale lag, und ein
+                           <br>Moment von Selbstständigkeit, von Seite dessen der
+                           <br>das Erbe deines Sohnes verwaltet, würde auf immer
+                           <br>für die Sache der Warheit entschieden haben: allein
+                           <br>das Vertrauen auf die Güte meiner Sache, hieß mich
+                           <br>alle die krummen Wege und kleinlichten Mittel ver=
+                           <br>achten, welche die lichtscheuen Feinde der Warheit
+                           <br>benuzten, um den guten Mann zubetaeuben, der
+                           <br>sich, ehe ers wahrnahm, in einen Wirbel von
+                           <br>Geschäften verwikelt fand, in dem ihm jeder
+                           <br>willkommen sein mußte, der ihm zuerst den</p>
+                        
+                        <p>
+                           <br>7.
+                           <br>Faden der Ariadne reichte und die Last der Verant
+                           <br>wortlichkeit mit ihm teilen wollte. Die erste und
+                           <br>notwendigste Folge dieser Operazion war, ihm Misstrauen
+                           <br>gegen den Mann beizubringen der allein Mut hatte ihm
+                           <br>die Augen zu öfnen. Ich erfuhr bald die Wirkung
+                           <br>dieser Machinazionen: allein, ich verzagte nicht;
+                           <br>wenn du es nur dahin bringst gehört zu werden,
+                           <br>dachte ich, so muß die Warheit doch siegen, und du kanst
+                           <br>dann doch in deinem Geschäftskreise Gutes wirken,
+                           <br>das Übrige mögen Die verantworten denen die Gewalt
+                           <br>gegeben ist; aber man hatte auch in diesem Falle
+                           <br>vorgebaut, da man nicht mehr hindern konnte, daß
+                           <br>ich herkam, so musste man wenigstens bewirken,
+                           <br>daß ich keine Kraft bekam Etwas Gutes zuthun,
+                           <br>um hintenach sagen zu koennen: wir haben es ja</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>voraus gesagt, daß dieser Mensch hier nichts nuzen kann!
+                           <br>Vergebens bemühte ich die Aufmerksamkeit jenes Mannes
+                           <br>auf die Wichtigkeit meines Departements zu ziehen;
+                           <br>vergebens belegte ich meinen Vortrag mit den unwieder=
+                           <br>sprechlichsten Aktenstüken. Man wiedersprach
+                           <br>meinen Angaben auf eine Art, deren Unverschämt=
+                           <br>heit, mich sowol von der Entschlossenheit meiner
+                           <br>Gegner, als von der Schwäche des Jenigen über=
+                           <br>zeugte, der in der Sache entscheiden konnte; sogar
+                           <br>das jenige, was man mir gewissermassen schuldig
+                           <br>war, und um was ich gebeten hatte, wurde mir
+                           <br>teils, ohne Anführung eines Grundes abgeschlagen,
+                           <br>teils auf eine solche Art gewährt, daß für
+                           <br>mich hieraus offenbarer und beträchtlicher Ver=
+                           <br>lust entstand. Inder folge lieferte ich den</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>Pendant zu der Fabel vom sterbenden Loewen! so
+                           <br>wie jene, die meine Stimme einst gefürchtet
+                           <br>hatten ihres Sieges gewiß waren, fiengen auch
+                           <br>die Kleinern an sich an mir zu reiben, und
+                           <br>mehr als ein Esel gieng seitdeme an mir vorbei,
+                           <br>der zum Triumphe seiner Heroen einen Lorber-
+                           <br>hinzuzufügen glaubte indem er mir mit seinem
+                           <br>Hufe einen Schlag versezte; kurz, Tristram schandy
+                           <br>Prophetie: "Wenn es einmal beschlossen ist, daß
+                           <br>„ein unschuldiges Thier geopfert werden solle; so
+                           <br>"findet sich im nächsten Gebüsche genug dürres
+                           <br>„Reisig, um es darauf zu verbrennen!“ gieng
+                           <br>an mir in die volleste Erfüllung. Man sorgte da-
+                           <br>für, jeden Erlaß an mich mit Bitterkeiten zu würz-</p>
+                        
+                        <p>
+                           <br>10.
+                           <br>die mich beleren sollten, daß selbst das Beste des Staates
+                           <br>nur von solchen Männern gewirkt werden dörfe, die
+                           <br>sich dem jenigen angenehm zu machen wissen,
+                           <br>in dessen Hände die Gewalt gelegt wurde.
+                           <br>Ich schäme mich für die Menschheit, mehr über
+                           <br>diesen Gegenstand ins Detail zu gehen, es hätte
+                           <br>weniger als des bereits angefürten bedurft, um hundert
+                           <br>andere aus ihrem Vaterlande zu vertreiben; ich bin
+                           <br>kein Held und fern sei es von mir falschen Ruhmes
+                           <br>mich anzumassen, ich weiß nicht, was ich getan haben
+                           <br>würde, wenn in jener Epoche mir nicht in deiner
+                           <br>Gestalt Mathieu! der Schuzgeist meines verwaisten
+                           <br>Vaterlandes erschienen wäre, wenn du nicht auf
+                           <br>deinen Armen den holden Knaben uns gezeigt</p>
+                        
+                        <p>
+                           <br>11.
+                           <br>hättest, von dem ich uns eine helle, eine fröhliche
+                           <br>Zukunft weißsagen darf. Noch diesen Winter öffnete
+                           <br>man mir unangefragt in einem benachbarten
+                           <br>Staate
+                           <br>die Aussicht auf eine Anstellung, die mir wenigstens
+                           <br>den doppelten Ertrag meiner gegenwärtigen ge-
+                           <br>währen und eine nähere Versorgung meiner Kinder
+                           <br>versprechen würde als ich hier hoffen darf, wo
+                           <br>es bereits ein Verbrechen ist zur unglüklichen
+                           <br>Kaste der Adelichen zu gehören: noch diesen
+                           <br>Winter werde ich mit dem bittersten Hasse in allen
+                           <br>meinen Dienst verrichtungen gehemmt, wieder-
+                           <br>sprochen und gegen alle Gerechtsame und Pflichten
+                           <br>hintangesezt: aber mein heiliger Anker, auf
+                           <br>dich und deinen K. gestüzt haelt noch vest,</p>
+                        
+                        <p>
+                           <br>12.
+                           <br>und solang der nicht reisst, mögen die Wogen noch
+                           <br>so grimmig an meinen Nachen anschlagen, ich
+                           <br>verlasse die See nicht. Niemand solle mich miß-
+                           <br>verstehen; denn nichts, wenigstens nichts für
+                           <br>mich hofe ich durch dich zu erlangen, nichts
+                           <br>theure Mathilde! als das Wol meines Vaterlandes
+                           <br>und die Ehre deines Hauses, das ist für
+                           <br>mich Alles. Feierlich lege ich hiemit in deine
+                           <br>Hände, das heilige Versprechen nieder: wenn je
+                           <br>mein Wunsch, zur Bildung deines Sohnes mitzu-
+                           <br>wirken, und ihn als Mann auf den Thron seiner
+                           <br>Väter zu führen, gewährt werden sollte, nie an
+                           <br>den Regierungs Geschäften den entferntesten
+                           <br>Antheil zu suchen.</p>
+                        
+                        <p>
+                           <br>13.
+                           <br>Hier hast du nun Geliebte! ein Geständniss, das ohne
+                           <br>deine Aufforderung, für immer in meiner Seele ver=
+                           <br>schlossen geblieben wäre! bin ich hiedurch in deinen
+                           <br>Augen ein kleinerer; sobin ich doch gewiss kein
+                           <br>schlechterer Menschgeworden; ungeschmükt, so
+                           <br>wie ich aus der Hand der grossen Mutter kam
+                           <br>bin ich stets geblieben, und so wollte ich vor dir
+                           <br>erscheinen. Ich überlasse nun Dir zu ermessen,
+                           <br>ob mit diesem Gefühle, das Schiksal meines
+                           <br>Vaterlandes, an das mein Herz so vest gekettet
+                           <br>ist, deinem Freunde nicht manche trübe
+                           <br>Stunde machen muss? mir, unter dessen
+                           <br>Augen täglich, durch Ergreiffung verkehrter
+                           <br>Masregeln, am Verderben desselben gearbeitet
+                           <br>wird.</p>
+                        
+                        <p>
+                           <br>14.
+                           <br>Den 11n. Februar.
+                           <br>Du hast Geist und Liebe meine Mathilde! Geist genug,
+                           <br>um an ernsthaften Dingen Gefallen zu finden,
+                           <br>und einen Reichthum an Liebe, um ganze Nazionen
+                           <br>damit zu beglüken; es mag dir also nicht unan-
+                           <br>genehm sein, dich heute von einem Gegenstande
+                           <br>unterhalten zu lassen, der dich und deinen kleinen
+                           <br>Engel zunächst angehet. Ich meine die Ursachen,
+                           <br>aus welchen wir in die gegenwärtige Lage ge-
+                           <br>kommen sind.
+                           <br>Wenn ich die Reihe der F. v. F. durchgehe; so finde
+                           <br>ich daß sie mit JosephWillhelm /: + 1762 :/ aufgehört
+                           <br>haben Männer zu sein. Unter ihm blühte noch
+                           <br>das Hauß, der Name war geehrt, das Land ruhig
+                           <br>und wolhabend und die RegierungsVerwaltung in</p>
+                        
+                        <p>
+                           <br>15.
+                           <br>Ordnung und bei den Nachbarn geachtet. Damal
+                           <br>waren mit Einschluss meines Grosvaters nur vier
+                           <br>Räthe, zwei Secretaires und 4 Schreiber; aber
+                           <br>es wurde gearbeitet; iezt sind nur hier in D. über
+                           <br>60 Individuen angestellt, es ist nicht um einen
+                           <br>Fusbreit Land acquirirt worden, alles schreit
+                           <br>über Drang von Geschäften, überal klagt man
+                           <br>entgegen daß nichts ausgemacht wird, alle Geschäfte
+                           <br>sind in der häßlichsten Verwirrung, keiner ist in seinem
+                           <br>Fache gehörig instruirt, und wenn in einer
+                           <br>Sache Auskunft gegeben werden soll; so ist solche
+                           <br>nirgends zu finden. Glaube nicht daß ich über-
+                           <br>treibe, ich bin alle Stunde im Stande zehn Be-
+                           <br>weise statt einem hiefür anzuführen.</p>
+                        
+                        <p>
+                           <br>16.
+                           <br>Der älteste Sohn dieses Fürsten, genoß eine Erziehung,
+                           <br>in die sich unwissende Pfaffen und verdorbene
+                           <br>Bedienten theilten. Er hatte das weiche, sanfte
+                           <br>Herz seiner Mutter geerbt und war also bei etwas
+                           <br>eingeschränkten Geistesgaben der Verführung
+                           <br>listiger Schmeichler offen. Von der Natur in Rük-
+                           <br>sicht auf seinen Körper vernachläßiget, hieng
+                           <br>ihm immer eine gewiße Schüchternheit an, die
+                           <br>in dem Bewustsein seiner Unvollkommenheiten
+                           <br>lag und ihn stets der Überraschung anmaßender
+                           <br>Menschen aussezte. In seinem 20 Jare gab man
+                           <br>ihm eine Frau, die wol seinen heftigen Geschlechts-
+                           <br>trieb reizen, aber weder seinen Geist, noch sein
+                           <br>Herz ausfüllen konnte; denn sie war von dieser</p>
+                        
+                        <p>
+                           <br>17.
+                           <br>Seite vollkommen vernachläßiget. Bei dieser Lage
+                           <br>war intriguanten Menschen ein weites Feld geöffnet
+                           <br>auf dem sie ungescheut ihr Spiel treiben konnten.
+                           <br>Die hinterlassenen Räte seines Vaters waren alt, und
+                           <br>mein Grosvater, dessen rauhe Tugend allein noch
+                           <br>gefürchtet wurde, starb bald darnach.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           73.
+                           D. 10 Februar 1806.
+                           22
+                           Du fragtest mich einst: ob die F. Karoline, nie in Rüksicht
+                           unseres Verhältnisses gegen mich angespielt habe?
+                           Zwei einzige male sah ich sie seit unserer Trennung, und
+                           beide male benahm sie sich sehr kalt und zurükziehend
+                           gegen mich: aber an jenem Morgen, an dem wir gemein¬
+                           schaftlich den Berg bei Engen bestiegen, und du Theure!
+                           zu unbesorgt, den ersten Kuss heiliger Liebe auf meine
+                           Lippen drüktest, da hatte sie uns zugesehen, und
+                           das, was sie dir in der folge über die Stimmung deines
+                           Herzens schrieb, war ein aus dieser Entdekung gezogen¬
+                           er Schluss. Mündlich über diesen Gegenstand ein
+                           Mehreres, was dir auch in Bezug auf deinen kleinen C.
+                           interessant sein dürfte, und dem Papier nicht vertraut
+                           werden kann.
+                           Auch über den Malteser Ring muss ich Etwas sagen. Du kanst
+                           wenn du wieder hieher kommen sollst ihn nicht tragen;</p>
+                        
+                        <p>
+                           2.
+                           er ist zu oft an meiner Hand gesehen worden, auch wenn
+                           jemand von hier zu dir kommen sollte, musst du ihn
+                           verbergen; solche Kleinigkeiten haben oft grosse Folgen.
+                           Schwerlich wird ein Künstler deines Landes im Stande sein
+                           einen ganz ähnlichen zu verfertigen; man kann sie
+                           aber in Triest und Venedig haben, und der Stein ist
+                           unter der Benennung: Ochi di Gattj, in ganz Italien
+                           bekannt.
+                           Du glaubtest Edelste deines Geschlechtes! in meinen
+                           Zeilen Spuren von Gram zu entdeken, du ladest mich
+                           ein Alles, auch das Geringfügige in dein liebendes
+                           Herz niederzulegen. Holde Freundin meiner Seele! es koemmt
+                           mich hart an Klagen niederzuschreiben, Klagen über die
+                           Menschen, die ich beim Eintritte in die Gesellschaft
+                           mit so inniger, hingebender Liebe umfasste, denen
+                           ich immer mit dem herzlichsten, unverstelltesten</p>
+                        
+                        <p>
+                           3.
+                           Wolwollen entgegen gieng, und doch, wen Einer ein Recht
+                           hat über diese Menschen zu klagen; so bin ichs.! Es ist
+                           kein Wahn, keine Geburt meiner Eitelkeit, wenn ich
+                           behaupte, daß von Allen die ich in diesem Lande kenne,
+                           keiner sein Vaterland, seinen angebornen Fürsten,
+                           rein, ohne alle Neben Absichten liebt, als ich; dies
+                           Gefühl ist so lebendig so unauslöschlich in meiner
+                           Seele, daß ich selbst Matthilden, sie mit der mein
+                           Wesen nur Eines ausmacht minder lieben müsste;
+                           wäre es möglich, daß Sie sich gegen diese zwei je
+                           Etwas zu Schulden kommen ließe. Ich habe dieser
+                           Empfindung Opfer gebracht, die ich nur der Seele
+                           meiner Seele! die mich allein kennt, allein ver=
+                           steht, nennen darf. Mit einer Besoldung die in
+                           einem andern Dienste ein Subaltern verschmähen
+                           würde, diene ich seit Sechzehn Jaren, den größern</p>
+                        
+                        <p>
+                           4.
+                           Teil von dem Eingebrachten meiner Frau /: das einzige
+                           Erbteil meiner Kinder :/ habe ich in diesem Dienste
+                           zugesezt. Verschiedene male, und noch neuerlich,
+                           hätte ich auswertige Dienste haben koennen die mit
+                           vorteilhaftern Bedingnissen verbunden waren; denn
+                           ohne Stolz darf ich es gestehen, ich bin Fremden
+                           mehrbekannt als meinen Landsleuten: allein, und
+                           ich mache mir kein Verdienst daraus, der Gedanke:
+                           mein Vaterland und meinen Fürsten zuverlassen, hatte immer
+                           Etwas hartes, grausames für mich, nur in dem aeusser-
+                           sten Notfalle hielt und halte ich ihn für erlaubt; es
+                           kam mir vor, als würde ich eine gute Sache verlassen,
+                           verraten und einer schlimmen dafür mich verpflichten;
+                           du musst warten, flüsterte mir immer Etwas zu, das
+                           Haus, das seit Joseph Willhelm nicht einen Regenten
+                           von Kopf und Herz hervorgebracht hat, wird einmal</p>
+                        
+                        <p>
+                           5.
+                           doch wieder einen Mann aufzuweisen haben, du musst aus-
+                           harren, bis Alles, auch die lezte Hofnung verloren ist, du
+                           darfst die Zal der redlichen Maenner, die ohnehin so klein
+                           ist, durch deinen Austritt nicht verringern, es wird
+                           eine Zeit kommen, wo man deiner bedarf. Da fielen
+                           mir immer die Worte Gözens v. Berlichingen ein: „es
+                           „werden Zeiten kommen, wo Fürsten mit Gold den
+                           „Mann aufwiegen würden, der ihnen Wahrheit spräche,
+                           „und sie werden ihn nicht finden &amp;c. &amp;c.“ und mein
+                           stolzes Bewustsein rief mir immer zu: Du bist
+                           es der Warheit zu sprechen wagt, wo die Zunge des
+                           verkauften Höflings, und des selbstsüchtigen Mi-
+                           nisters verstummen. Warheit ist die einzige Gott-
+                           heit der ich geopfert habe, um der Warheit willen</p>
+                        
+                        <p>
+                           6.
+                           habe ich Alles geduldet, was ein Mann dulden kann, sie
+                           allein war das vorlaeufige Bedingniß aller meiner
+                           Handlungen. Es war ein Augenblik, wo die Verwirk=
+                           lichung dieses Hoffens auf der Wagschale lag, und ein
+                           Moment von Selbstständigkeit, von Seite dessen der
+                           das Erbe deines Sohnes verwaltet, würde auf immer
+                           für die Sache der Warheit entschieden haben: allein
+                           das Vertrauen auf die Güte meiner Sache, hieß mich
+                           alle die krummen Wege und kleinlichten Mittel ver=
+                           achten, welche die lichtscheuen Feinde der Warheit
+                           benuzten, um den guten Mann zubetaeuben, der
+                           sich, ehe ers wahrnahm, in einen Wirbel von
+                           Geschäften verwikelt fand, in dem ihm jeder
+                           willkommen sein mußte, der ihm zuerst den</p>
+                        
+                        <p>
+                           7.
+                           Faden der Ariadne reichte und die Last der Verant
+                           wortlichkeit mit ihm teilen wollte. Die erste und
+                           notwendigste Folge dieser Operazion war, ihm Misstrauen
+                           gegen den Mann beizubringen der allein Mut hatte ihm
+                           die Augen zu öfnen. Ich erfuhr bald die Wirkung
+                           dieser Machinazionen: allein, ich verzagte nicht;
+                           wenn du es nur dahin bringst gehört zu werden,
+                           dachte ich, so muß die Warheit doch siegen, und du kanst
+                           dann doch in deinem Geschäftskreise Gutes wirken,
+                           das Übrige mögen Die verantworten denen die Gewalt
+                           gegeben ist; aber man hatte auch in diesem Falle
+                           vorgebaut, da man nicht mehr hindern konnte, daß
+                           ich herkam, so musste man wenigstens bewirken,
+                           daß ich keine Kraft bekam Etwas Gutes zuthun,
+                           um hintenach sagen zu koennen: wir haben es ja</p>
+                        
+                        <p>
+                           8.
+                           voraus gesagt, daß dieser Mensch hier nichts nuzen kann!
+                           Vergebens bemühte ich die Aufmerksamkeit jenes Mannes
+                           auf die Wichtigkeit meines Departements zu ziehen;
+                           vergebens belegte ich meinen Vortrag mit den unwieder=
+                           sprechlichsten Aktenstüken. Man wiedersprach
+                           meinen Angaben auf eine Art, deren Unverschämt=
+                           heit, mich sowol von der Entschlossenheit meiner
+                           Gegner, als von der Schwäche des Jenigen über=
+                           zeugte, der in der Sache entscheiden konnte; sogar
+                           das jenige, was man mir gewissermassen schuldig
+                           war, und um was ich gebeten hatte, wurde mir
+                           teils, ohne Anführung eines Grundes abgeschlagen,
+                           teils auf eine solche Art gewährt, daß für
+                           mich hieraus offenbarer und beträchtlicher Ver=
+                           lust entstand. Inder folge lieferte ich den</p>
+                        
+                        <p>
+                           9.
+                           Pendant zu der Fabel vom sterbenden Loewen! so
+                           wie jene, die meine Stimme einst gefürchtet
+                           hatten ihres Sieges gewiß waren, fiengen auch
+                           die Kleinern an sich an mir zu reiben, und
+                           mehr als ein Esel gieng seitdeme an mir vorbei,
+                           der zum Triumphe seiner Heroen einen Lorber-
+                           hinzuzufügen glaubte indem er mir mit seinem
+                           Hufe einen Schlag versezte; kurz, Tristram schandy
+                           Prophetie: "Wenn es einmal beschlossen ist, daß
+                           „ein unschuldiges Thier geopfert werden solle; so
+                           "findet sich im nächsten Gebüsche genug dürres
+                           „Reisig, um es darauf zu verbrennen!“ gieng
+                           an mir in die volleste Erfüllung. Man sorgte da-
+                           für, jeden Erlaß an mich mit Bitterkeiten zu würz-</p>
+                        
+                        <p>
+                           10.
+                           die mich beleren sollten, daß selbst das Beste des Staates
+                           nur von solchen Männern gewirkt werden dörfe, die
+                           sich dem jenigen angenehm zu machen wissen,
+                           in dessen Hände die Gewalt gelegt wurde.
+                           Ich schäme mich für die Menschheit, mehr über
+                           diesen Gegenstand ins Detail zu gehen, es hätte
+                           weniger als des bereits angefürten bedurft, um hundert
+                           andere aus ihrem Vaterlande zu vertreiben; ich bin
+                           kein Held und fern sei es von mir falschen Ruhmes
+                           mich anzumassen, ich weiß nicht, was ich getan haben
+                           würde, wenn in jener Epoche mir nicht in deiner
+                           Gestalt Mathieu! der Schuzgeist meines verwaisten
+                           Vaterlandes erschienen wäre, wenn du nicht auf
+                           deinen Armen den holden Knaben uns gezeigt</p>
+                        
+                        <p>
+                           11.
+                           hättest, von dem ich uns eine helle, eine fröhliche
+                           Zukunft weißsagen darf. Noch diesen Winter öffnete
+                           man mir unangefragt in einem benachbarten
+                           Staate
+                           die Aussicht auf eine Anstellung, die mir wenigstens
+                           den doppelten Ertrag meiner gegenwärtigen ge-
+                           währen und eine nähere Versorgung meiner Kinder
+                           versprechen würde als ich hier hoffen darf, wo
+                           es bereits ein Verbrechen ist zur unglüklichen
+                           Kaste der Adelichen zu gehören: noch diesen
+                           Winter werde ich mit dem bittersten Hasse in allen
+                           meinen Dienst verrichtungen gehemmt, wieder-
+                           sprochen und gegen alle Gerechtsame und Pflichten
+                           hintangesezt: aber mein heiliger Anker, auf
+                           dich und deinen K. gestüzt haelt noch vest,</p>
+                        
+                        <p>
+                           12.
+                           und solang der nicht reisst, mögen die Wogen noch
+                           so grimmig an meinen Nachen anschlagen, ich
+                           verlasse die See nicht. Niemand solle mich miß-
+                           verstehen; denn nichts, wenigstens nichts für
+                           mich hofe ich durch dich zu erlangen, nichts
+                           theure Mathilde! als das Wol meines Vaterlandes
+                           und die Ehre deines Hauses, das ist für
+                           mich Alles. Feierlich lege ich hiemit in deine
+                           Hände, das heilige Versprechen nieder: wenn je
+                           mein Wunsch, zur Bildung deines Sohnes mitzu-
+                           wirken, und ihn als Mann auf den Thron seiner
+                           Väter zu führen, gewährt werden sollte, nie an
+                           den Regierungs Geschäften den entferntesten
+                           Antheil zu suchen.</p>
+                        
+                        <p>
+                           13.
+                           Hier hast du nun Geliebte! ein Geständniss, das ohne
+                           deine Aufforderung, für immer in meiner Seele ver=
+                           schlossen geblieben wäre! bin ich hiedurch in deinen
+                           Augen ein kleinerer; sobin ich doch gewiss kein
+                           schlechterer Menschgeworden; ungeschmükt, so
+                           wie ich aus der Hand der grossen Mutter kam
+                           bin ich stets geblieben, und so wollte ich vor dir
+                           erscheinen. Ich überlasse nun Dir zu ermessen,
+                           ob mit diesem Gefühle, das Schiksal meines
+                           Vaterlandes, an das mein Herz so vest gekettet
+                           ist, deinem Freunde nicht manche trübe
+                           Stunde machen muss? mir, unter dessen
+                           Augen täglich, durch Ergreiffung verkehrter
+                           Masregeln, am Verderben desselben gearbeitet
+                           wird.</p>
+                        
+                        <p>
+                           14.
+                           Den 11n. Februar.
+                           Du hast Geist und Liebe meine Mathilde! Geist genug,
+                           um an ernsthaften Dingen Gefallen zu finden,
+                           und einen Reichthum an Liebe, um ganze Nazionen
+                           damit zu beglüken; es mag dir also nicht unan-
+                           genehm sein, dich heute von einem Gegenstande
+                           unterhalten zu lassen, der dich und deinen kleinen
+                           Engel zunächst angehet. Ich meine die Ursachen,
+                           aus welchen wir in die gegenwärtige Lage ge-
+                           kommen sind.
+                           Wenn ich die Reihe der F. v. F. durchgehe; so finde
+                           ich daß sie mit JosephWillhelm /: + 1762 :/ aufgehört
+                           haben Männer zu sein. Unter ihm blühte noch
+                           das Hauß, der Name war geehrt, das Land ruhig
+                           und wolhabend und die RegierungsVerwaltung in</p>
+                        
+                        <p>
+                           15.
+                           Ordnung und bei den Nachbarn geachtet. Damal
+                           waren mit Einschluss meines Grosvaters nur vier
+                           Räthe, zwei Secretaires und 4 Schreiber; aber
+                           es wurde gearbeitet; iezt sind nur hier in D. über
+                           60 Individuen angestellt, es ist nicht um einen
+                           Fusbreit Land acquirirt worden, alles schreit
+                           über Drang von Geschäften, überal klagt man
+                           entgegen daß nichts ausgemacht wird, alle Geschäfte
+                           sind in der häßlichsten Verwirrung, keiner ist in seinem
+                           Fache gehörig instruirt, und wenn in einer
+                           Sache Auskunft gegeben werden soll; so ist solche
+                           nirgends zu finden. Glaube nicht daß ich über-
+                           treibe, ich bin alle Stunde im Stande zehn Be-
+                           weise statt einem hiefür anzuführen.</p>
+                        
+                        <p>
+                           16.
+                           Der älteste Sohn dieses Fürsten, genoß eine Erziehung,
+                           in die sich unwissende Pfaffen und verdorbene
+                           Bedienten theilten. Er hatte das weiche, sanfte
+                           Herz seiner Mutter geerbt und war also bei etwas
+                           eingeschränkten Geistesgaben der Verführung
+                           listiger Schmeichler offen. Von der Natur in Rük-
+                           sicht auf seinen Körper vernachläßiget, hieng
+                           ihm immer eine gewiße Schüchternheit an, die
+                           in dem Bewustsein seiner Unvollkommenheiten
+                           lag und ihn stets der Überraschung anmaßender
+                           Menschen aussezte. In seinem 20 Jare gab man
+                           ihm eine Frau, die wol seinen heftigen Geschlechts-
+                           trieb reizen, aber weder seinen Geist, noch sein
+                           Herz ausfüllen konnte; denn sie war von dieser</p>
+                        
+                        <p>
+                           17.
+                           Seite vollkommen vernachläßiget. Bei dieser Lage
+                           war intriguanten Menschen ein weites Feld geöffnet
+                           auf dem sie ungescheut ihr Spiel treiben konnten.
+                           Die hinterlassenen Räte seines Vaters waren alt, und
+                           mein Grosvater, dessen rauhe Tugend allein noch
+                           gefürchtet wurde, starb bald darnach.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

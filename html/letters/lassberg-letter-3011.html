@@ -1,0 +1,349 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Alois Fickler an Joseph von Laßberg (26.12.1852).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1605</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>3139</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1605/">https://dl.ub.uni-freiburg.de/diglit/autogr1605/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Manheim 26 December
+                           <br>1852.
+                           <br>Hochverehrtester, Gnädiger Herr!
+                           <br>Ich statte Ihnen noch vor dem Jahreswechsel, zu welchem
+                           <br>ich meine besten Wünsche mit denen Ihrer zahlreichen Verehrer
+                           <br>vereinige, meinen Dank für die Auskunft ab, welche Sie
+                           <br>mir zu ertheilen so gütig waren, so wie für die Zeilen,
+                           <br>mit denen Sie so treffend den gesegneten Abend Ihres
+                           <br>Wirkens bezeichnen. Möge der liebe Gott noch recht lange
+                           <br>Ihnen den frohen Anblick dessen gönen, was Thatkraft
+                           <br>und Charakterstärke Sie, den Nestor vaterländischer Kunde,
+                           <br>schaffen und wirken ließ. Das ist ja der rührendste Anblick
+                           <br>der Alpenwelt, die vor Ihrem Size ausgebreitet ist, daß
+                           <br>ihre schneebedekten Häupter der schönste rosige Schimer von
+                           <br>Gottes lieber Sone dan umstrahlt, wen der Tag zum Abende
+                           <br>sich neiget!
+                           <br>Herr Major Zeerleder behauptet noch steif und fest, daß</p>
+                        
+                        <p>
+                           <br>er die fragliche Heiligenberger Urkunde Ihnen übergeben habe.
+                           <br>Ich denke wen̄ es je eine war, so ist es eine Werdenbergische,
+                           <br>ū was Sie hierüber besizen, haben Sie durch Vanotti
+                           <br>schon der Benüzung übergeben. Ohnedies klingt mir der
+                           <br>von ihm angeführte Ausdruk de Sacro Monte, statt Sancto
+                           <br>etwas verdächtig, er wäre wenigstens hapaxlegomenon.
+                           <br>So werde ich den̄ darauf verzichten und mich mit den
+                           <br>gesam̄elten 140 Regesta der alten Heiligenberger begnügen,
+                           <br>die ich meist aus dem Salemer Archiv entnehmen kon̄te.
+                           <br>Jedoch schon bevor ich Ihnen das Werklein zu überreichen
+                           <br>die Ehre haben werde, was in etwa 8 Wochen geschehen
+                           <br>wird, bin ich so frei, Ihnen über die lezten Generationen
+                           <br>des Geschlechtes einige Stellen anzuführen.
+                           <br>1. Der lezte Graf v. Heiligenberg, Berhtold, starb 1298 als
+                           <br>Bischof von Chur. Necrolog. Curiense. 1298. 17 Januar. obiit
+                           <br>venerabilis pater Berchtoldus de Sancto Monte, confirmatus in
+                           <br>Episcopum Curiensem. Er war früher daselbst Domherr
+                           <br>Urk. des Sal. Archivs. 1281 27 Juli „Präsente Domino Berchtoldo de
+                           <br>sancto Monte Curiensis ecclesie Canonico„ in der Urkunde
+                           <br>Ulrichs v. Bodman̄ zu Gunsten des Klosters St. Peter an der Rhein-
+                           <br>brügge in Constanz. – Zugleich Chorherr von St. Johan̄ in
+                           <br>Constanz: Urk. v. 1288 im Salem. Archiv. „Sigillis Dn̄i Berchtoldi
+                           <br>comitis s. montis, Canonici ecclesie S. Johan̄is in Constantia
+                           <br>et nostris (der ausstellenden Herrn v. Ramsberg) munitam„.</p>
+                        
+                        <p>
+                           <br>Er hatte zu Brüdern Graf Conrad v. Heiligenberg (bis 1276) und
+                           <br>Heinrich, welcher Johanniter wurde. Urk. v. 1270 9 Mai Salem:
+                           <br>B. et C. fratres comites S. Montis verkaufen das Vogtrecht
+                           <br>eines Gutes in Tifingen an Salem: teste Heinrico fratre
+                           <br>nostro de Hospitali.
+                           <br>Ihre Mutter hieß Hedwig u war Schwester des Bischofs von
+                           <br>Chur Heinrich v. Montfort. Urk. 1275. Salem. Conradus Com. S.
+                           <br>Montis consentiente fratre Berhtoldo vertauscht ein Almosen,
+                           <br>Hedwig
+                           <br>welches ihre Mutter in obitu suo an Salem vermacht
+                           <br>hatte mit Gütern in Weildorf. Und 1264 27 December Chur accedente
+                           <br>consensu avunculi nostri Heinrici episcopi curiensis vergaben
+                           <br>Conrad Berhtold u Heinrich v. Heiligenberg das Eigenthumsrecht eines
+                           <br>von Ritter Werner Finck verkauften Gutes an Salem.
+                           <br>Ihr Vater war Graf Berhtold, ihre Schwester Adelheid:
+                           <br>1257 31 Mai. Ramsberg „Nobilis vir Berhtoldus comes S. Montis cum
+                           <br>filiis Berchtoldo et Conrado et Heinrico et filia Adelhaide quia
+                           <br>tunc temporis plures liberos non habuit, renunciante nobili domina
+                           <br>Hadewige per nobilem virum Algotum militem, dictum Sunnenkalb –
+                           <br>Urk. des Salem. Archivs. Berchtolds gleichnamiger Vater hatte
+                           <br>Adelheid v. Helfenstein zur Gemahlin 1220 Bertold. com. s. montis cum conjuge mea
+                           Adelhaide et filii mei und 1215
+                           <br>„cui querimoniae comes B. de S. Monte postmodum in sepultura uxoris mee de Helfinstein
+                           .. resignavit.
+                           <br>ter Ehe
+                           <br>Die Mutter dieses Berhtolds war Adelheid, in 2
+                           <br>mit Graf Gotfried von Sigmaringen vermählt:
+                           <br>Urk. v. 1220 in castro de sancto monte Adelhaida comitissa de
+                           <br>Sigemaringen per manum mariti mei Gotefredi de S.
+                           <br>per manum quoque filii mei Bertoldi comitis de S.
+                           <br>Monte, qui prediorum meorum futurus est heres.
+                           <br>Sal. Archiv.
+                           <br>Der Vater zweifelsohne jener Conrad v. Heiligenberg, der
+                           <br>v. 1183-1208 urkundlich vorkommt.</p>
+                        
+                        <p>
+                           <br>Er ist Graf u Schirmvogt in Constanz ud Petershausen ud
+                           <br>da diese Ämter schon erblich waren, fast gewiß der Sohn
+                           <br>des gleichnamigen Schirmvogts Conrad, der mit seinem Bruder,
+                           <br>dem Grafen Heinrich vom Linzgau v. 1135 – 1177 vorkom̄t.
+                           <br>Diese müßen auf den Schirmvogt Heinrich v. Heiligenberg
+                           <br>zurükgeführt werden, den Bruder des Gegenbischofs Arnold
+                           <br>v. Constanz 1105 so ist man im 11 Jahrhundert mit jenem
+                           <br>Conrad v. H. angekom̄en, der mit seinen Söhnen der
+                           <br>Stiftung von St. Georgen anwohnt. Dan̄ ist vorher noch
+                           <br>1051-1070 ein Schirmvogt Heinrich
+                           <br>v. Petershausen wahrscheinlich Conrads
+                           <br>Vater ud der Schirmvogt Ebbo v. Heiligenberg wahrschein-
+                           <br>lich Conrads Großvater um 995. Dieser ist aber der
+                           <br>erste Namen des Geschlechts.
+                           <br>Neuheiligenberg wurde noch unter diesem Geschlechte
+                           <br>bewohnt:
+                           <br>1276 5 Nov. in novo castro Sancti Montis
+                           <br>Urkunde Graf Berhtolds für Salem Güter in
+                           <br>Riggertsweiler betreffend.
+                           <br>Nehmen Sie einsweilen, Hochverehrtester, gnädiger Herr
+                           <br>diese Andeutungen als Beweise, daß ich mich
+                           <br>bemüht habe, in dieses Dunkel einiges
+                           <br>Licht zu bringen ud genehmigen Sie den
+                           <br>Ausdruck der in̄igsten Verehrung, womit ich
+                           <br>verbleibe
+                           <br>Ihr ergebenster
+                           <br>Fickler Prof.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Manheim 26 December
+                           1852.
+                           Hochverehrtester, Gnädiger Herr!
+                           Ich statte Ihnen noch vor dem Jahreswechsel, zu welchem
+                           ich meine besten Wünsche mit denen Ihrer zahlreichen Verehrer
+                           vereinige, meinen Dank für die Auskunft ab, welche Sie
+                           mir zu ertheilen so gütig waren, so wie für die Zeilen,
+                           mit denen Sie so treffend den gesegneten Abend Ihres
+                           Wirkens bezeichnen. Möge der liebe Gott noch recht lange
+                           Ihnen den frohen Anblick dessen gönen, was Thatkraft
+                           und Charakterstärke Sie, den Nestor vaterländischer Kunde,
+                           schaffen und wirken ließ. Das ist ja der rührendste Anblick
+                           der Alpenwelt, die vor Ihrem Size ausgebreitet ist, daß
+                           ihre schneebedekten Häupter der schönste rosige Schimer von
+                           Gottes lieber Sone dan umstrahlt, wen der Tag zum Abende
+                           sich neiget!
+                           Herr Major Zeerleder behauptet noch steif und fest, daß</p>
+                        
+                        <p>
+                           er die fragliche Heiligenberger Urkunde Ihnen übergeben habe.
+                           Ich denke wen̄ es je eine war, so ist es eine Werdenbergische,
+                           ū was Sie hierüber besizen, haben Sie durch Vanotti
+                           schon der Benüzung übergeben. Ohnedies klingt mir der
+                           von ihm angeführte Ausdruk de Sacro Monte, statt Sancto
+                           etwas verdächtig, er wäre wenigstens hapaxlegomenon.
+                           So werde ich den̄ darauf verzichten und mich mit den
+                           gesam̄elten 140 Regesta der alten Heiligenberger begnügen,
+                           die ich meist aus dem Salemer Archiv entnehmen kon̄te.
+                           Jedoch schon bevor ich Ihnen das Werklein zu überreichen
+                           die Ehre haben werde, was in etwa 8 Wochen geschehen
+                           wird, bin ich so frei, Ihnen über die lezten Generationen
+                           des Geschlechtes einige Stellen anzuführen.
+                           1. Der lezte Graf v. Heiligenberg, Berhtold, starb 1298 als
+                           Bischof von Chur. Necrolog. Curiense. 1298. 17 Januar. obiit
+                           venerabilis pater Berchtoldus de Sancto Monte, confirmatus in
+                           Episcopum Curiensem. Er war früher daselbst Domherr
+                           Urk. des Sal. Archivs. 1281 27 Juli „Präsente Domino Berchtoldo de
+                           sancto Monte Curiensis ecclesie Canonico„ in der Urkunde
+                           Ulrichs v. Bodman̄ zu Gunsten des Klosters St. Peter an der Rhein-
+                           brügge in Constanz. – Zugleich Chorherr von St. Johan̄ in
+                           Constanz: Urk. v. 1288 im Salem. Archiv. „Sigillis Dn̄i Berchtoldi
+                           comitis s. montis, Canonici ecclesie S. Johan̄is in Constantia
+                           et nostris (der ausstellenden Herrn v. Ramsberg) munitam„.</p>
+                        
+                        <p>
+                           Er hatte zu Brüdern Graf Conrad v. Heiligenberg (bis 1276) und
+                           Heinrich, welcher Johanniter wurde. Urk. v. 1270 9 Mai Salem:
+                           B. et C. fratres comites S. Montis verkaufen das Vogtrecht
+                           eines Gutes in Tifingen an Salem: teste Heinrico fratre
+                           nostro de Hospitali.
+                           Ihre Mutter hieß Hedwig u war Schwester des Bischofs von
+                           Chur Heinrich v. Montfort. Urk. 1275. Salem. Conradus Com. S.
+                           Montis consentiente fratre Berhtoldo vertauscht ein Almosen,
+                           Hedwig
+                           welches ihre Mutter in obitu suo an Salem vermacht
+                           hatte mit Gütern in Weildorf. Und 1264 27 December Chur accedente
+                           consensu avunculi nostri Heinrici episcopi curiensis vergaben
+                           Conrad Berhtold u Heinrich v. Heiligenberg das Eigenthumsrecht eines
+                           von Ritter Werner Finck verkauften Gutes an Salem.
+                           Ihr Vater war Graf Berhtold, ihre Schwester Adelheid:
+                           1257 31 Mai. Ramsberg „Nobilis vir Berhtoldus comes S. Montis cum
+                           filiis Berchtoldo et Conrado et Heinrico et filia Adelhaide quia
+                           tunc temporis plures liberos non habuit, renunciante nobili domina
+                           Hadewige per nobilem virum Algotum militem, dictum Sunnenkalb –
+                           Urk. des Salem. Archivs. Berchtolds gleichnamiger Vater hatte
+                           Adelheid v. Helfenstein zur Gemahlin 1220 Bertold. com. s. montis cum conjuge mea
+                           Adelhaide et filii mei und 1215
+                           „cui querimoniae comes B. de S. Monte postmodum in sepultura uxoris mee de Helfinstein
+                           .. resignavit.
+                           ter Ehe
+                           Die Mutter dieses Berhtolds war Adelheid, in 2
+                           mit Graf Gotfried von Sigmaringen vermählt:
+                           Urk. v. 1220 in castro de sancto monte Adelhaida comitissa de
+                           Sigemaringen per manum mariti mei Gotefredi de S.
+                           per manum quoque filii mei Bertoldi comitis de S.
+                           Monte, qui prediorum meorum futurus est heres.
+                           Sal. Archiv.
+                           Der Vater zweifelsohne jener Conrad v. Heiligenberg, der
+                           v. 1183-1208 urkundlich vorkommt.</p>
+                        
+                        <p>
+                           Er ist Graf u Schirmvogt in Constanz ud Petershausen ud
+                           da diese Ämter schon erblich waren, fast gewiß der Sohn
+                           des gleichnamigen Schirmvogts Conrad, der mit seinem Bruder,
+                           dem Grafen Heinrich vom Linzgau v. 1135 – 1177 vorkom̄t.
+                           Diese müßen auf den Schirmvogt Heinrich v. Heiligenberg
+                           zurükgeführt werden, den Bruder des Gegenbischofs Arnold
+                           v. Constanz 1105 so ist man im 11 Jahrhundert mit jenem
+                           Conrad v. H. angekom̄en, der mit seinen Söhnen der
+                           Stiftung von St. Georgen anwohnt. Dan̄ ist vorher noch
+                           1051-1070 ein Schirmvogt Heinrich
+                           v. Petershausen wahrscheinlich Conrads
+                           Vater ud der Schirmvogt Ebbo v. Heiligenberg wahrschein-
+                           lich Conrads Großvater um 995. Dieser ist aber der
+                           erste Namen des Geschlechts.
+                           Neuheiligenberg wurde noch unter diesem Geschlechte
+                           bewohnt:
+                           1276 5 Nov. in novo castro Sancti Montis
+                           Urkunde Graf Berhtolds für Salem Güter in
+                           Riggertsweiler betreffend.
+                           Nehmen Sie einsweilen, Hochverehrtester, gnädiger Herr
+                           diese Andeutungen als Beweise, daß ich mich
+                           bemüht habe, in dieses Dunkel einiges
+                           Licht zu bringen ud genehmigen Sie den
+                           Ausdruck der in̄igsten Verehrung, womit ich
+                           verbleibe
+                           Ihr ergebenster
+                           Fickler Prof.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.48777778,8.46611111], label: "Mannheim", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

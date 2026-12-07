@@ -1,0 +1,255 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (05.02.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>106</p>
+                        <p><strong>Registernummer (Harris): </strong>215</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0322">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0322</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>106.
+                           <br>H. am 5 1817.
+                           <br>2.
+                           <br>Die Herzogin v. St. Leu hat von dem H. v. Streng Arenaberg
+                           <br>2 Stunden v. Constanz, für 30/m fl gekauft, so schreibt Freund Majer.
+                           <br>Morgen sind es 14 Tage dß du deine Burg verlaßen
+                           <br>hast – so habe ich mir heute schon 10 mal zugerufen u. immer hin-
+                           <br>zu gesezt: in 10 Tagen längstens muß Sie wieder kommen.
+                           <br>ds tröstet, ds erhält mich! denn übrigens lebe ich hier wie ein wahrer
+                           <br>Einsiedler u. komme manchmal in mehren Tagen nicht aus dem Hause.
+                           <br>Was ich v. Leonhard befürchtete, habe ich gefunden – er hat gar nichts
+                           <br>gelernt – nicht einmal ein Buch hat er mitgebracht. Notwendig
+                           <br>wäre es ihn noch ein Jar in eine Lehranstalt z. thun; allein, dann
+                           <br>verliert er wieder ein Jar im avancement im Militaire dienste.
+                           <br>Schwere Alternative! vom Forstwesen ist gar keine Rede;
+                           <br>wer in 17 Jaren nicht einmal den Trieb in sich gefühlt hat etwas
+                           <br>zu seinem Fortkommen zu lernen, holt nichts mehr ein.
+                           <br>Ich bin, die Warheit z. gestehn noch sehr unschlüßig über ihn, u. will
+                           <br>noch einige Tage hingehn laßen. Wenn ds Wetter es erlaubt; so
+                           <br>gehe ich dise Woche noch auf 3 Tage nach Eppishsen. werde aber die
+                           <br>bestellung machen, dß mir deine briefe dahin gebracht werden.</p>
+                        
+                        <p>
+                           <br>Nun bitte ich dich Lieber! recht sehr mir auf meine Anfrage über
+                           <br>meine einzureichende Dimissions Suplique eine Antwort
+                           <br>zu geben. Je mehr ich die Sache überlege, je mehr scheint
+                           <br>mir dß es besser wäre, wenn der F. schon v. der Sache prevenirt
+                           <br>ist, eh er hieher zurük kommt, es ist dann die Ideé nicht mehr
+                           <br>so neu, u. die Hummor die etwa aufsteigen möchte schon
+                           <br>wieder zum Teil niedergeschlagen. Ich koennte dir die Eingabe
+                           <br>nach Stuttgart schiken u. du fändest sie bei deiner Zurük-
+                           <br>kunft v. Carlsruhe daselbst, koenntest gleich mit dem
+                           <br>F. davon sprechen u. zum Gutachten nach Don: absenden.
+                           <br>Ich kann nicht dafür, aber ich habe keine Ruhe bis dise Angelegenheit
+                           <br>in Ordnung gebracht ist; dann erst dann mein Theurster Elise! bin
+                           <br>ich ganz dein. Auch wird es nötig sein der Dom: Kanzlei gleich
+                           <br>nach deiner Zurükkunft v. Carlsruhe die Anfertigung der Vor-
+                           <br>mundschaftlich Rechnungs ablage aufzutragen, damit zu Ende des
+                           <br>Rechnungs Jares an Georgi nächsthin alles kan übergeben
+                           <br>werden. Möchte der Augenblik doch ja noch näher sein: allein
+                           <br>ich sehe nicht ein, wie es früher geschehen kann.</p>
+                        
+                        <p>
+                           <br>Eine neue Welt mein geliebtes, mein ewig angebetetes Weib! wird
+                           <br>uns dann erstehen, eine solche welche die Menschen dem Schöpfer
+                           <br>nicht verhunzen konnten, rein, kraftvoll u. freudig wie sie
+                           <br>aus den Händen ds guten Vaters aller Wesen hervorgegangn ist.
+                           <br>Die schönne Welt die aus bergen u. Tälern, aus Flüßen u. Seen,
+                           <br>aus Wäldern u. Feldern, aus grünen Matten u. aus lachendn
+                           <br>Rebhügeln besteht – die Welt ohne Menschen, die soll unser
+                           <br>Welt sein u. bleiben bis zum lezten Athemzuge u. wir wolln
+                           <br>uns drinn genug sein mit unserer nie alterndn Liebe.
+                           <br>Mögen dan die Menschen unser vergesen, wen nur wir uns
+                           <br>bleiben. – – – – – Die Liebe ist
+                           <br>Das einzige auf diesem Rund der Erde,
+                           <br>Was keinen Käufer leidet als sich selbst.
+                           <br>Die Liebe ist der Liebe Preis, sie ist
+                           <br>Der unschäzbare Diamant, den man
+                           <br>Verschenken; oder ewig ungenoßen,
+                           <br>Verscharren muß. – – – – – – – –
+                           <br>Ich umarme dich mit dem heiligen Kuße . H.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           106.
+                           H. am 5 1817.
+                           2.
+                           Die Herzogin v. St. Leu hat von dem H. v. Streng Arenaberg
+                           2 Stunden v. Constanz, für 30/m fl gekauft, so schreibt Freund Majer.
+                           Morgen sind es 14 Tage dß du deine Burg verlaßen
+                           hast – so habe ich mir heute schon 10 mal zugerufen u. immer hin-
+                           zu gesezt: in 10 Tagen längstens muß Sie wieder kommen.
+                           ds tröstet, ds erhält mich! denn übrigens lebe ich hier wie ein wahrer
+                           Einsiedler u. komme manchmal in mehren Tagen nicht aus dem Hause.
+                           Was ich v. Leonhard befürchtete, habe ich gefunden – er hat gar nichts
+                           gelernt – nicht einmal ein Buch hat er mitgebracht. Notwendig
+                           wäre es ihn noch ein Jar in eine Lehranstalt z. thun; allein, dann
+                           verliert er wieder ein Jar im avancement im Militaire dienste.
+                           Schwere Alternative! vom Forstwesen ist gar keine Rede;
+                           wer in 17 Jaren nicht einmal den Trieb in sich gefühlt hat etwas
+                           zu seinem Fortkommen zu lernen, holt nichts mehr ein.
+                           Ich bin, die Warheit z. gestehn noch sehr unschlüßig über ihn, u. will
+                           noch einige Tage hingehn laßen. Wenn ds Wetter es erlaubt; so
+                           gehe ich dise Woche noch auf 3 Tage nach Eppishsen. werde aber die
+                           bestellung machen, dß mir deine briefe dahin gebracht werden.</p>
+                        
+                        <p>
+                           Nun bitte ich dich Lieber! recht sehr mir auf meine Anfrage über
+                           meine einzureichende Dimissions Suplique eine Antwort
+                           zu geben. Je mehr ich die Sache überlege, je mehr scheint
+                           mir dß es besser wäre, wenn der F. schon v. der Sache prevenirt
+                           ist, eh er hieher zurük kommt, es ist dann die Ideé nicht mehr
+                           so neu, u. die Hummor die etwa aufsteigen möchte schon
+                           wieder zum Teil niedergeschlagen. Ich koennte dir die Eingabe
+                           nach Stuttgart schiken u. du fändest sie bei deiner Zurük-
+                           kunft v. Carlsruhe daselbst, koenntest gleich mit dem
+                           F. davon sprechen u. zum Gutachten nach Don: absenden.
+                           Ich kann nicht dafür, aber ich habe keine Ruhe bis dise Angelegenheit
+                           in Ordnung gebracht ist; dann erst dann mein Theurster Elise! bin
+                           ich ganz dein. Auch wird es nötig sein der Dom: Kanzlei gleich
+                           nach deiner Zurükkunft v. Carlsruhe die Anfertigung der Vor-
+                           mundschaftlich Rechnungs ablage aufzutragen, damit zu Ende des
+                           Rechnungs Jares an Georgi nächsthin alles kan übergeben
+                           werden. Möchte der Augenblik doch ja noch näher sein: allein
+                           ich sehe nicht ein, wie es früher geschehen kann.</p>
+                        
+                        <p>
+                           Eine neue Welt mein geliebtes, mein ewig angebetetes Weib! wird
+                           uns dann erstehen, eine solche welche die Menschen dem Schöpfer
+                           nicht verhunzen konnten, rein, kraftvoll u. freudig wie sie
+                           aus den Händen ds guten Vaters aller Wesen hervorgegangn ist.
+                           Die schönne Welt die aus bergen u. Tälern, aus Flüßen u. Seen,
+                           aus Wäldern u. Feldern, aus grünen Matten u. aus lachendn
+                           Rebhügeln besteht – die Welt ohne Menschen, die soll unser
+                           Welt sein u. bleiben bis zum lezten Athemzuge u. wir wolln
+                           uns drinn genug sein mit unserer nie alterndn Liebe.
+                           Mögen dan die Menschen unser vergesen, wen nur wir uns
+                           bleiben. – – – – – Die Liebe ist
+                           Das einzige auf diesem Rund der Erde,
+                           Was keinen Käufer leidet als sich selbst.
+                           Die Liebe ist der Liebe Preis, sie ist
+                           Der unschäzbare Diamant, den man
+                           Verschenken; oder ewig ungenoßen,
+                           Verscharren muß. – – – – – – – –
+                           Ich umarme dich mit dem heiligen Kuße . H.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

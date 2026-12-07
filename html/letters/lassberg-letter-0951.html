@@ -1,0 +1,296 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Rudolf Wyss an Joseph von Laßberg (12.12.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.7</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2033</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Bern d 12tn Debr. 1824.
+                           <br>Hochwohlgebohrner Herr!
+                           <br>Ihre hochzuverdankende Zusendg. von jüngsthin wanderte so-
+                           <br>gleich zum Buchbinder, und nun ist mein 2r Bd. d. Liedersaales
+                           <br>vollständig. Ich las die Vorrede mit lebhafter Theilnahme. So
+                           <br>eingeführt, müssen die altn Sänger ausserordentl. an Theilnahme
+                           <br>gewinen. Mir wenigstens brannte das Herz von wehmüthiger
+                           <br>Lust, die altn ritterlichn Meister so vorüberschreitn zu sehn.
+                           <br>Aber nun Tadel, Zurechtweisungen, Bedenklichkeitn – wo-
+                           <br>her die nehmen? Ich sollte mir die gelehrte Mine geben,
+                           <br>damit aufzutretn; aber, die Wahrheit zu sagn, jene Zeit u.
+                           <br>Gegend sind mir viel zu fremd, als daß ich auch an einer
+                           <br>einzign Stelle nur dn Kopf hätte schütteln könn. Vielmehr
+                           <br>geniesse ich mit recht glaubseliger Kindlichkeit Ihre ge-
+                           <br>samtn Berichte, bin wohlgemuth unt. all diesen Rittern u.
+                           <br>Meistern daheim, freue mich ihrer Freude, und möchte
+                           <br>nur sogleich gen Eppishausen an den altn gewärmtn
+                           <br>Ofn fliegn, wo die alte Burg geschildert ist, möchte dn
+                           <br>von Lasberg weiter hörn, meine Professur daheim am
+                           <br>Nagel hangen lassn, u. rührig von jener sangreichn Zeit
+                           <br>bald singn, bald erzählen in gründlicher Prosa.</p>
+                        
+                        <p>
+                           <br>Sehr neugierig bin ich nun üb d 3tn noch nicht erschienenen Bd.
+                           <br>Ihres Liedersaales. Da hab wir doch ein Reichthum von Erzählgn
+                           <br>Schwänken, Allegorieen, wie man ihn nur irgend in der reichstn
+                           <br>Periode irgend einer Literatur find mag. Ich wünschte nur
+                           <br>die Verfaßer der Stücke wärn bekannter. Laune u. Witz auf
+                           <br>der ein, Gemüthlichkeit u. Rechtlichkeit u. Frömigkt auf der andern
+                           <br>erquicken abwechselnd in fast alln diesn Dichtunge ganz ungemein,
+                           <br>u. schon die Art des Druckes macht mir Vieles verständl., was
+                           <br>ich vormals nie begriffn hätte.
+                           <br>Sie frag gütig nach Anshelm u. d schweiz. Alterthümern. – Von
+                           <br>dem erstern hoffe ich sofort nach d Neujahr Ihn ein Exemplar
+                           <br>send zu könn. Der erste Bd. näml., etwa 28 Bog, soll dem-
+                           <br>nächst fertig werdn. Aber noch wird es dan 3 folgender be-
+                           <br>dürfn, um diese Chronick z. beendig. Dafür ist sie voll Ver-
+                           <br>stand u. pragmatisch Sin, kernhaft in Wort u. Sache, nur
+                           <br>weg vieler Aktenstücke mitunter trockn, u. in der Con-
+                           <br>struction oft dunkel, besond. für denjenig, der nicht an
+                           <br>lateinische Wortstellung gewöhnt ist, als welche dem Vrf. be-
+                           <br>sonders geläufig scheint.
+                           <br>Von d Alterthümern sind di 6 letztn Blätter fertig, u. nur
+                           <br>noch einige Seitn Text lieg mir ob, die ab sogleich nach dem Neu-
+                           <br>jahre gleichfalls ausgegeben werdn. Ich schicke Ihn dan ungesäumt
+                           <br>Ihr Exemplar u. Ihre Rechnung. Höchst dankbar abr bin ich
+                           <br>Ihn für die Zuvorkomenht, mit welcher Sie d. Werk beför-
+                           <br>dern wolln. Sehr gerne werd wir die angebotene Scheibe
+                           <br>benutz, u. dank dafür, bitt abr auch um erläuternd Text,
+                           <br>da mir die Helmbilder ds altn Adels nicht sehr geläufig sind,
+                           <br>zumal nicht in d. östl. Schweiz. Herr Haag, d. Verleger,
+                           <br>obgleich wenig aufgemuntert, will – nach 2 Jahrgäng – mit
+                           <br>einem 3t sein Glück versuch. Leider habe ich sehr beschränkte
+                           <br>Zeit für d Text, u. kan ihn nicht so gründlich bearbeiten, als
+                           <br>nöthig wäre. Die Zeichnung warn auch bisher nicht imer zu
+                           <br>lobn; jetzt hoff wir durch Hrn Hartman, Sohn, aus St. Galln,
+                           <br>einige beßere zu erhaltn. Stoff ist ebn auch nicht überflüßig da,
+                           <br>doch ward uns Mehreres verheißn, u. wen Sie – im Über-
+                           <br>schwang Ihrer Güte – jener Scheibe noch eine od zwey Zeichnun-
+                           <br>gen beyfüg wolln, wir würd es Ihn hoch verdankn. Ein Hft
+                           <br>2d. noch zu liefern wäre mir höchst erwünscht.</p>
+                        
+                        <p>
+                           <br>In diesen Tagen soll ich auch einen kurzen Text zu Niklaus Manuels
+                           <br>Todtentanz verfaßen, den H: Hegi in 24–25 Blättern litho-
+                           <br>graphirt hat. Dieß Werk empfehl' ich Ihnen, u. gern würde ich
+                           <br>Ihnen 1 Exemplar von mir aus senden, wenn der Verleger mir nur
+                           <br>ein paar zur freyen Disposition überlaßen hätte. Da ich indeßen
+                           <br>noch reich bin an Ihrem Gelde, so könte ds. wohl mit den
+                           <br>Alterthümern noch zusamengehen.
+                           <br>Sie sehn, ich mische mich in Vieles. Das spürt man leider
+                           <br>auch meinen Arbeiten an. Die neuen Alprosen sind nun wohl Ihnen zu Ge-
+                           <br>sicht gekomen. Da habe ich üb. Gerenstein eine Sage aus dem
+                           <br>Ärmel geschüttelt; ab. Hegner hat etwas Tüchtiges üb. Holbeins
+                           <br>Todtentanz aus seinem Haupte fliegen laßen. Gern hätte ich
+                           <br>einst etwas Biographisches in dem Büchlein. Wie wäre es, wen
+                           <br>Sie ihm d. Heinrich v. Klingenberg schenkten? Hat man nicht
+                           <br>auch eine Schweitzer-Chronik von ihm? Das wäre dan
+                           <br>sehr herauszuheben.
+                           <br>H. v. Arnim befindet sich wohl; – meine Frau aber ist
+                           <br>krank an heftig rheumatischen Beschwerden, u. ich betäube mich mit
+                           <br>langen Briefen an verehrte Gönner. Dero ergebst:r Wyß prof.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Bern d 12tn Debr. 1824.
+                           Hochwohlgebohrner Herr!
+                           Ihre hochzuverdankende Zusendg. von jüngsthin wanderte so-
+                           gleich zum Buchbinder, und nun ist mein 2r Bd. d. Liedersaales
+                           vollständig. Ich las die Vorrede mit lebhafter Theilnahme. So
+                           eingeführt, müssen die altn Sänger ausserordentl. an Theilnahme
+                           gewinen. Mir wenigstens brannte das Herz von wehmüthiger
+                           Lust, die altn ritterlichn Meister so vorüberschreitn zu sehn.
+                           Aber nun Tadel, Zurechtweisungen, Bedenklichkeitn – wo-
+                           her die nehmen? Ich sollte mir die gelehrte Mine geben,
+                           damit aufzutretn; aber, die Wahrheit zu sagn, jene Zeit u.
+                           Gegend sind mir viel zu fremd, als daß ich auch an einer
+                           einzign Stelle nur dn Kopf hätte schütteln könn. Vielmehr
+                           geniesse ich mit recht glaubseliger Kindlichkeit Ihre ge-
+                           samtn Berichte, bin wohlgemuth unt. all diesen Rittern u.
+                           Meistern daheim, freue mich ihrer Freude, und möchte
+                           nur sogleich gen Eppishausen an den altn gewärmtn
+                           Ofn fliegn, wo die alte Burg geschildert ist, möchte dn
+                           von Lasberg weiter hörn, meine Professur daheim am
+                           Nagel hangen lassn, u. rührig von jener sangreichn Zeit
+                           bald singn, bald erzählen in gründlicher Prosa.</p>
+                        
+                        <p>
+                           Sehr neugierig bin ich nun üb d 3tn noch nicht erschienenen Bd.
+                           Ihres Liedersaales. Da hab wir doch ein Reichthum von Erzählgn
+                           Schwänken, Allegorieen, wie man ihn nur irgend in der reichstn
+                           Periode irgend einer Literatur find mag. Ich wünschte nur
+                           die Verfaßer der Stücke wärn bekannter. Laune u. Witz auf
+                           der ein, Gemüthlichkeit u. Rechtlichkeit u. Frömigkt auf der andern
+                           erquicken abwechselnd in fast alln diesn Dichtunge ganz ungemein,
+                           u. schon die Art des Druckes macht mir Vieles verständl., was
+                           ich vormals nie begriffn hätte.
+                           Sie frag gütig nach Anshelm u. d schweiz. Alterthümern. – Von
+                           dem erstern hoffe ich sofort nach d Neujahr Ihn ein Exemplar
+                           send zu könn. Der erste Bd. näml., etwa 28 Bog, soll dem-
+                           nächst fertig werdn. Aber noch wird es dan 3 folgender be-
+                           dürfn, um diese Chronick z. beendig. Dafür ist sie voll Ver-
+                           stand u. pragmatisch Sin, kernhaft in Wort u. Sache, nur
+                           weg vieler Aktenstücke mitunter trockn, u. in der Con-
+                           struction oft dunkel, besond. für denjenig, der nicht an
+                           lateinische Wortstellung gewöhnt ist, als welche dem Vrf. be-
+                           sonders geläufig scheint.
+                           Von d Alterthümern sind di 6 letztn Blätter fertig, u. nur
+                           noch einige Seitn Text lieg mir ob, die ab sogleich nach dem Neu-
+                           jahre gleichfalls ausgegeben werdn. Ich schicke Ihn dan ungesäumt
+                           Ihr Exemplar u. Ihre Rechnung. Höchst dankbar abr bin ich
+                           Ihn für die Zuvorkomenht, mit welcher Sie d. Werk beför-
+                           dern wolln. Sehr gerne werd wir die angebotene Scheibe
+                           benutz, u. dank dafür, bitt abr auch um erläuternd Text,
+                           da mir die Helmbilder ds altn Adels nicht sehr geläufig sind,
+                           zumal nicht in d. östl. Schweiz. Herr Haag, d. Verleger,
+                           obgleich wenig aufgemuntert, will – nach 2 Jahrgäng – mit
+                           einem 3t sein Glück versuch. Leider habe ich sehr beschränkte
+                           Zeit für d Text, u. kan ihn nicht so gründlich bearbeiten, als
+                           nöthig wäre. Die Zeichnung warn auch bisher nicht imer zu
+                           lobn; jetzt hoff wir durch Hrn Hartman, Sohn, aus St. Galln,
+                           einige beßere zu erhaltn. Stoff ist ebn auch nicht überflüßig da,
+                           doch ward uns Mehreres verheißn, u. wen Sie – im Über-
+                           schwang Ihrer Güte – jener Scheibe noch eine od zwey Zeichnun-
+                           gen beyfüg wolln, wir würd es Ihn hoch verdankn. Ein Hft
+                           2d. noch zu liefern wäre mir höchst erwünscht.</p>
+                        
+                        <p>
+                           In diesen Tagen soll ich auch einen kurzen Text zu Niklaus Manuels
+                           Todtentanz verfaßen, den H: Hegi in 24–25 Blättern litho-
+                           graphirt hat. Dieß Werk empfehl' ich Ihnen, u. gern würde ich
+                           Ihnen 1 Exemplar von mir aus senden, wenn der Verleger mir nur
+                           ein paar zur freyen Disposition überlaßen hätte. Da ich indeßen
+                           noch reich bin an Ihrem Gelde, so könte ds. wohl mit den
+                           Alterthümern noch zusamengehen.
+                           Sie sehn, ich mische mich in Vieles. Das spürt man leider
+                           auch meinen Arbeiten an. Die neuen Alprosen sind nun wohl Ihnen zu Ge-
+                           sicht gekomen. Da habe ich üb. Gerenstein eine Sage aus dem
+                           Ärmel geschüttelt; ab. Hegner hat etwas Tüchtiges üb. Holbeins
+                           Todtentanz aus seinem Haupte fliegen laßen. Gern hätte ich
+                           einst etwas Biographisches in dem Büchlein. Wie wäre es, wen
+                           Sie ihm d. Heinrich v. Klingenberg schenkten? Hat man nicht
+                           auch eine Schweitzer-Chronik von ihm? Das wäre dan
+                           sehr herauszuheben.
+                           H. v. Arnim befindet sich wohl; – meine Frau aber ist
+                           krank an heftig rheumatischen Beschwerden, u. ich betäube mich mit
+                           langen Briefen an verehrte Gönner. Dero ergebst:r Wyß prof.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

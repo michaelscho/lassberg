@@ -1,0 +1,292 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Carl Gustav Abel an Joseph von Laßberg (27.12.1836).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11525 (HS00588147)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2556</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Stuttgart d. 27 Dec. 1836.
+                           <br>Verehrtester Herr Baron!
+                           <br>Alle meine Hoffnungen, Sie in diesem Jahre in Eppishausen zubesuchen waren
+                           <br>vergebens; ich kam weder nach Chur in m. Geschäften, noch nach Trogen, um meine
+                           <br>dort erkauften alten Waffen abzuholen, noch auch nur nach Meersburg zu der Ver-
+                           <br>steigerung der Gemälde u. Alterthümer des Mlons. Sauter. Bald amtliche bald
+                           <br>häusliche Hinderniße ließen mich nicht von Haus weg; doch Gottlob! keine
+                           <br>Krankheiten waren Schuld. Es wäre mir um so lieber gewesen, Sie besuchen
+                           <br>zukönnen, als ich zu m. größten Bedauern hörte, daß Sie durch einen un-
+                           <br>glüklichen Sturz gelitten haben. Ich hoffe, daß Sie nun ganz wiederherge-
+                           <br>stellt seyen u. der frühern Rüstigkeit sich wieder erfreuen dürfen. Auch
+                           <br>Ihre Frau Gemahlin u. die kleinen ZwillingsSchwestern befinden sich hoffentlich
+                           <br>wohl. Es mag sich doch für Sie jezt annehmlicher u. heimlicher
+                           <br>im Schloß zu Eppishausen wohnen laßen, als vorher, wo die Einsamkeit
+                           <br>namentlich Winters doch manchmal zu lange gedauert haben mag.
+                           <br>Wenn nicht Krankheiten die Entfernung von der Stadt fühlbar machen,
+                           <br>so kan̄ ich mir keinen angenehmern Aufenthalt denken, als den
+                           <br>Ihrigen in dem schönen Thurgau, in dem schönen Gebäude, am Wald,</p>
+                        
+                        <p>
+                           <br>mit Wiesen, Reben Gärten u. einer reizenden Aussicht;
+                           <br>u. wenn auch der Winter mit seinem Schnee u. langen Nächten
+                           <br>die Anehmlichkeiten der Natur raubt, so sizt man desto heim-
+                           <br>licher u. vertraulicher zu Haus. —
+                           <br>Ich für meine Person habe zwar über meinen Aufenthalt in Stuttgart
+                           <br>und über mein Loos durchaus nicht zu klagen; aber Eines vermiße
+                           <br>ich hier doch im̃er, die frischere, ländliche Natur; denn weñ gleich die
+                           <br>Gegend von Stuttgart hübsch ist, so ist sie doch nicht frisch, u. weñ ich
+                           <br>so sagen darf nicht natürlich, u. daßelbe reißt im̃er mehr auch
+                           <br>bey den Menschen, besonders beyden s. g. gebildeten Ständen ein, wo die
+                           <br>statt Heiterkeit u. Jovialität im̃er mehr von Anständigkeit und
+                           <br>Convention verdrängt wird. – Die Natur bleibt stets die reichlichste
+                           <br>u. die reinste Quelle der Freude, u. zwar einer Freude, die den Menschen
+                           <br>nicht im Genuße untergehen läßt, sondern ihn vielmehr hebt und
+                           <br>dem Him̃el näher bringt. Glüklich, wer mit offenem Siñ hiefür
+                           <br>sie recht genießen darf!</p>
+                        
+                        <p>
+                           <br>Ihre Bilder sind hoffentlich bald soweit, um zu Ihnen zurükzu-
+                           <br>kehren. Ihrer Weisung gemäs wurden sie zuerst durch den hierin sehr
+                           <br>geschikten Schreiner Widmaier versägt; der h. Wernher für sich eingerahmt u.
+                           <br>parquetirt u. die 3. anderen, die h. Magdalena in der Mitte, zu Einem Ganzen zu-
+                           <br>sam̄engesezt. Es ist ganz nach Wunsch gelungen. Die ganz nach der frühern
+                           <br>Rahme gefertigte neue wird für Ihr Bild angestrichen u. mit vergoldeten
+                           <br>Karniß Stäbchen versehen werden, sobald es vom Maler, Gallerie Inspector
+                           <br>Daur zu Ludwigsburg zurük ist. Dieser hat mir schon mehrere schwierige
+                           <br>Bilder gereinigt u. hergestellt, ich zweifle nicht, daß auch Sie eben so mit seiner
+                           <br>Arbeit zufrieden seyn werden. Er reinigt gut, u. sein Retouchiren besteht nicht im
+                           <br>aus-
+                           <br>Daraufmalen, sondern im Punctiren der bedürftigen Stellen. Sr. Meinung nach
+                           <br>sind die Bilder schon vor langer Zeit mit Oel überzogen worden, daher
+                           <br>seyn
+                           <br>ihre Reinigung schwierig gewesen sey, auch einige Farben (weiß namentlich)
+                           <br>verstikt, ohne daß aber die Bilder dadurch schlecht aussehen. Das z. Theil man-
+                           <br>gelhafte Gold lies ich ihn nicht durch neues ersezen, weil ein ganz neuer GoldGrund
+                           <br>zu neu aussehen würde, u. nur stellenweise Belegung mit neuem Gold durchaus
+                           <br>sichtbar wäre. Ich hoffe in den ersten Wochen des nächsten Jahrs Ihr</p>
+                        
+                        <p>
+                           <br>Bild ganz hergestellt zu bekommen. Das nach Westphalen bestimmte (h. Vere-
+                           <br>her) hat Hr Deurer, in mr Abwesenheit, aus Versehen auch mit sich nach Lud-
+                           <br>wigsburg genommen u. zuerst gereinigt; auf m. nachgesandtes Schreiben aber sonst
+                           <br>Nichts daran gemacht. Ich werde es, sobald ich den Ort sr Bestimmung weiß, dch
+                           <br>Spediteure abgehen laßen; u. das Ihrige, sobald Bild u. Rahmen fertig ist, was
+                           <br>ich aber vorerst Ihnen noch mittheilen werde. —
+                           <br>Von Schwab, Uhland u. m. Bruder kann ich nichts mittheilen, als daß sie alle wohl
+                           <br>sind. Im Politischen ists bey uns ganz still; u. daß im Litterarischen dch
+                           <br>die Maße von Schriftstellern u. Buchhändlern von Stuttgart die
+                           <br>Welt mit ihren auf Brod Erwerb gerichteten Producten immer noch über-
+                           <br>schwemt wird, selten aber was gutes u. Gründliches darunter ist, können
+                           <br>Sie aus der Zeitung entnehmen. — Von der leidigen Cholera sind
+                           <br>wir in Württemberg Gottlob! bis jezt ganz verschont geblieben. Gebe der
+                           <br>Himmel noch ferner seinen Schuz dagegen!
+                           <br>Das Jahr naht seinem Ende. Immer ein ernster Zeit Punct, wo man am meisten
+                           <br>an die Vergangenheit u. an die ungewiße Zukunft denkt. Aber die Vorsehung,
+                           <br>welche bisher über uns gewaltet hat, wird nicht alt. Möge sie Ihnen u. den
+                           <br>Ihrigen auch das neue Jahr zum Segen werden laßen! dieß mein Wunsch fr Sie
+                           <br>u. meine Bitte an Sie, mir Ihr freundliches Wohlwollen auch ferner
+                           <br>zu erhalten. Mit der größten Hochachtung u. Ergebenheit Ihr
+                           <br>C H Abel</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Stuttgart d. 27 Dec. 1836.
+                           Verehrtester Herr Baron!
+                           Alle meine Hoffnungen, Sie in diesem Jahre in Eppishausen zubesuchen waren
+                           vergebens; ich kam weder nach Chur in m. Geschäften, noch nach Trogen, um meine
+                           dort erkauften alten Waffen abzuholen, noch auch nur nach Meersburg zu der Ver-
+                           steigerung der Gemälde u. Alterthümer des Mlons. Sauter. Bald amtliche bald
+                           häusliche Hinderniße ließen mich nicht von Haus weg; doch Gottlob! keine
+                           Krankheiten waren Schuld. Es wäre mir um so lieber gewesen, Sie besuchen
+                           zukönnen, als ich zu m. größten Bedauern hörte, daß Sie durch einen un-
+                           glüklichen Sturz gelitten haben. Ich hoffe, daß Sie nun ganz wiederherge-
+                           stellt seyen u. der frühern Rüstigkeit sich wieder erfreuen dürfen. Auch
+                           Ihre Frau Gemahlin u. die kleinen ZwillingsSchwestern befinden sich hoffentlich
+                           wohl. Es mag sich doch für Sie jezt annehmlicher u. heimlicher
+                           im Schloß zu Eppishausen wohnen laßen, als vorher, wo die Einsamkeit
+                           namentlich Winters doch manchmal zu lange gedauert haben mag.
+                           Wenn nicht Krankheiten die Entfernung von der Stadt fühlbar machen,
+                           so kan̄ ich mir keinen angenehmern Aufenthalt denken, als den
+                           Ihrigen in dem schönen Thurgau, in dem schönen Gebäude, am Wald,</p>
+                        
+                        <p>
+                           mit Wiesen, Reben Gärten u. einer reizenden Aussicht;
+                           u. wenn auch der Winter mit seinem Schnee u. langen Nächten
+                           die Anehmlichkeiten der Natur raubt, so sizt man desto heim-
+                           licher u. vertraulicher zu Haus. —
+                           Ich für meine Person habe zwar über meinen Aufenthalt in Stuttgart
+                           und über mein Loos durchaus nicht zu klagen; aber Eines vermiße
+                           ich hier doch im̃er, die frischere, ländliche Natur; denn weñ gleich die
+                           Gegend von Stuttgart hübsch ist, so ist sie doch nicht frisch, u. weñ ich
+                           so sagen darf nicht natürlich, u. daßelbe reißt im̃er mehr auch
+                           bey den Menschen, besonders beyden s. g. gebildeten Ständen ein, wo die
+                           statt Heiterkeit u. Jovialität im̃er mehr von Anständigkeit und
+                           Convention verdrängt wird. – Die Natur bleibt stets die reichlichste
+                           u. die reinste Quelle der Freude, u. zwar einer Freude, die den Menschen
+                           nicht im Genuße untergehen läßt, sondern ihn vielmehr hebt und
+                           dem Him̃el näher bringt. Glüklich, wer mit offenem Siñ hiefür
+                           sie recht genießen darf!</p>
+                        
+                        <p>
+                           Ihre Bilder sind hoffentlich bald soweit, um zu Ihnen zurükzu-
+                           kehren. Ihrer Weisung gemäs wurden sie zuerst durch den hierin sehr
+                           geschikten Schreiner Widmaier versägt; der h. Wernher für sich eingerahmt u.
+                           parquetirt u. die 3. anderen, die h. Magdalena in der Mitte, zu Einem Ganzen zu-
+                           sam̄engesezt. Es ist ganz nach Wunsch gelungen. Die ganz nach der frühern
+                           Rahme gefertigte neue wird für Ihr Bild angestrichen u. mit vergoldeten
+                           Karniß Stäbchen versehen werden, sobald es vom Maler, Gallerie Inspector
+                           Daur zu Ludwigsburg zurük ist. Dieser hat mir schon mehrere schwierige
+                           Bilder gereinigt u. hergestellt, ich zweifle nicht, daß auch Sie eben so mit seiner
+                           Arbeit zufrieden seyn werden. Er reinigt gut, u. sein Retouchiren besteht nicht im
+                           aus-
+                           Daraufmalen, sondern im Punctiren der bedürftigen Stellen. Sr. Meinung nach
+                           sind die Bilder schon vor langer Zeit mit Oel überzogen worden, daher
+                           seyn
+                           ihre Reinigung schwierig gewesen sey, auch einige Farben (weiß namentlich)
+                           verstikt, ohne daß aber die Bilder dadurch schlecht aussehen. Das z. Theil man-
+                           gelhafte Gold lies ich ihn nicht durch neues ersezen, weil ein ganz neuer GoldGrund
+                           zu neu aussehen würde, u. nur stellenweise Belegung mit neuem Gold durchaus
+                           sichtbar wäre. Ich hoffe in den ersten Wochen des nächsten Jahrs Ihr</p>
+                        
+                        <p>
+                           Bild ganz hergestellt zu bekommen. Das nach Westphalen bestimmte (h. Vere-
+                           her) hat Hr Deurer, in mr Abwesenheit, aus Versehen auch mit sich nach Lud-
+                           wigsburg genommen u. zuerst gereinigt; auf m. nachgesandtes Schreiben aber sonst
+                           Nichts daran gemacht. Ich werde es, sobald ich den Ort sr Bestimmung weiß, dch
+                           Spediteure abgehen laßen; u. das Ihrige, sobald Bild u. Rahmen fertig ist, was
+                           ich aber vorerst Ihnen noch mittheilen werde. —
+                           Von Schwab, Uhland u. m. Bruder kann ich nichts mittheilen, als daß sie alle wohl
+                           sind. Im Politischen ists bey uns ganz still; u. daß im Litterarischen dch
+                           die Maße von Schriftstellern u. Buchhändlern von Stuttgart die
+                           Welt mit ihren auf Brod Erwerb gerichteten Producten immer noch über-
+                           schwemt wird, selten aber was gutes u. Gründliches darunter ist, können
+                           Sie aus der Zeitung entnehmen. — Von der leidigen Cholera sind
+                           wir in Württemberg Gottlob! bis jezt ganz verschont geblieben. Gebe der
+                           Himmel noch ferner seinen Schuz dagegen!
+                           Das Jahr naht seinem Ende. Immer ein ernster Zeit Punct, wo man am meisten
+                           an die Vergangenheit u. an die ungewiße Zukunft denkt. Aber die Vorsehung,
+                           welche bisher über uns gewaltet hat, wird nicht alt. Möge sie Ihnen u. den
+                           Ihrigen auch das neue Jahr zum Segen werden laßen! dieß mein Wunsch fr Sie
+                           u. meine Bitte an Sie, mir Ihr freundliches Wohlwollen auch ferner
+                           zu erhalten. Mit der größten Hochachtung u. Ergebenheit Ihr
+                           C H Abel</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

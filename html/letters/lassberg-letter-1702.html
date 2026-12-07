@@ -1,0 +1,286 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Bernhard Zeerleder an Joseph von Laßberg (27.11.1832).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XLIV.180.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2450</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten am 4. decbrs. 1832
+                           <br>27. 11. 32
+                           <br>12
+                           <br>Le diable fait effectivement beau=
+                           <br>coup trop de choses dans ce moment,
+                           <br>verehrtester Herr! und ungerne höre
+                           <br>ich, daß ein schwerer Katarrh zu diesen
+                           <br>gehört, der Sie hindert, mein Einsiedelthum
+                           <br>zu besuchen. Katarrhe sind eines
+                           <br>unserer republikanisch Schweizerischen
+                           <br>Uebel, gegen das bei zunehmenden Jahren
+                           <br>man sich hüten muß: und kann,
+                           <br>ich werde das nächste Mal, wo ich Sie sehe,
+                           <br>Ihnen erfahrungsmäßigen Unterricht
+                           <br>geben. Schon vorigen Winter litten Sie
+                           <br>daran.
+                           <br>Die Ziegelschrift liegt zu Stein, und
+                           <br>ist zugänglich genug. Die species facti
+                           <br>des Fundes haben Sie ja, in dem gedrukten
+                           <br>zu der Lithographie gehörigen Blatte.
+                           <br>Für den Anzeiger will ich gerne ein
+                           <br>Scherflein bereiten, doch eignen sich die</p>
+                        
+                        <p>
+                           <br>von Ihnen bezeichneten Stoffe nicht dazu, als
+                           <br>mehr dem claßischen, als dem Mittelalter
+                           <br>angehörig. Auch will ich unsern Altmeister
+                           <br>Niklaus Friedrich bewegen, ein mehreres
+                           <br>zu thun. Alles dieses aber, verehrter
+                           <br>Herr, unter der Bedingung, daß auch einige
+                           <br>Wechselthätigkeit von Ihrer Seite statt
+                           <br>finde, und daß Sie z. B. wenigstens den
+                           <br>kleinen Bericht wegen des Tannhäusers
+                           <br>in Entlibuch machen, welchen ich, wenn
+                           <br>Sie nicht für den Geschichtforscher einwilligen,
+                           <br>nothwendig in mein portefeuille legen
+                           <br>möchte. Schiken Sie mir auch gefälligst
+                           <br>das Verzeichniß von Notizen für den An-
+                           <br>zeiger in meinem vorletzten Brief.
+                           <br>Von den „sieben redlichen Bernern"
+                           <br>schreibt man: La procedure contre
+                           <br>les detenus avance lentement, ils
+                           <br>sont tous plus ou moins malades, et
+                           <br>quelques uns pourront se ressentir
+                           <br>de leur detention pour toute leur
+                           <br>vie; les arrestations continuent toujours.
+                           <br>Übrigens verdient von den bisher verhafteten
+                           <br>kaum ein einziger jener ehrenhaften
+                           <br>Bezeichnung, alle andern waren arge Kon-
+                           <br>cessionisten, mitunter sogar Zschokkianer,
+                           <br>und von den strengrechtgläubigen hat
+                           <br>es noch keinen getroffen, als eben den
+                           <br>Sekelr. Jenner. Mich wundert, ob der
+                           <br>Arrest sie gebeßert hat.
+                           <br>Daß ein Zeichen Ihres Andenkens meinen
+                           <br>Bruder freuen wird, weiß ich. Er schreibt
+                           <br>mir, daß er um nichts desto minder mit
+                           <br>gelehrter Arbeit sich beschäftigt.
+                           <br>Haben Sie den Catalog der Usterischen
+                           <br>Bibliothek, so bitte ich ihn mir zu senden.
+                           <br>Leben Sie wohl, verehrter Herr, im buch-
+                           <br>stäblichen Sinn des Wortes. Das Weg-
+                           <br>werfen seiner selbst, nach Art der Egger,
+                           <br>mag angehen in guter Gesellschaft,
+                           <br>hier im Thurgau ist das beste, was wir
+                           <br>thun können, daß wir den Schuften nicht
+                           <br>die Freude unseres Unwohles u. Weh's
+                           <br>gönnen. Sirnach, d. 24. Nov. 1832.</p>
+                        
+                        <p>
+                           <br>So eben erhalte ich die Inlage. Können
+                           <br>Sie vielleicht den Wunsch des Briefstellers
+                           <br>erfüllen, wenn Sie dem Domherrn Grafen
+                           <br>v. Thurn die Sache mittheilen?
+                           <br>Als einem Sachkundigen, überlasse ich Ihnen
+                           <br>mein Siegel zu entziffern, es ist das
+                           <br>meines Großvaters.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten am 4. decbrs. 1832
+                           27. 11. 32
+                           12
+                           Le diable fait effectivement beau=
+                           coup trop de choses dans ce moment,
+                           verehrtester Herr! und ungerne höre
+                           ich, daß ein schwerer Katarrh zu diesen
+                           gehört, der Sie hindert, mein Einsiedelthum
+                           zu besuchen. Katarrhe sind eines
+                           unserer republikanisch Schweizerischen
+                           Uebel, gegen das bei zunehmenden Jahren
+                           man sich hüten muß: und kann,
+                           ich werde das nächste Mal, wo ich Sie sehe,
+                           Ihnen erfahrungsmäßigen Unterricht
+                           geben. Schon vorigen Winter litten Sie
+                           daran.
+                           Die Ziegelschrift liegt zu Stein, und
+                           ist zugänglich genug. Die species facti
+                           des Fundes haben Sie ja, in dem gedrukten
+                           zu der Lithographie gehörigen Blatte.
+                           Für den Anzeiger will ich gerne ein
+                           Scherflein bereiten, doch eignen sich die</p>
+                        
+                        <p>
+                           von Ihnen bezeichneten Stoffe nicht dazu, als
+                           mehr dem claßischen, als dem Mittelalter
+                           angehörig. Auch will ich unsern Altmeister
+                           Niklaus Friedrich bewegen, ein mehreres
+                           zu thun. Alles dieses aber, verehrter
+                           Herr, unter der Bedingung, daß auch einige
+                           Wechselthätigkeit von Ihrer Seite statt
+                           finde, und daß Sie z. B. wenigstens den
+                           kleinen Bericht wegen des Tannhäusers
+                           in Entlibuch machen, welchen ich, wenn
+                           Sie nicht für den Geschichtforscher einwilligen,
+                           nothwendig in mein portefeuille legen
+                           möchte. Schiken Sie mir auch gefälligst
+                           das Verzeichniß von Notizen für den An-
+                           zeiger in meinem vorletzten Brief.
+                           Von den „sieben redlichen Bernern"
+                           schreibt man: La procedure contre
+                           les detenus avance lentement, ils
+                           sont tous plus ou moins malades, et
+                           quelques uns pourront se ressentir
+                           de leur detention pour toute leur
+                           vie; les arrestations continuent toujours.
+                           Übrigens verdient von den bisher verhafteten
+                           kaum ein einziger jener ehrenhaften
+                           Bezeichnung, alle andern waren arge Kon-
+                           cessionisten, mitunter sogar Zschokkianer,
+                           und von den strengrechtgläubigen hat
+                           es noch keinen getroffen, als eben den
+                           Sekelr. Jenner. Mich wundert, ob der
+                           Arrest sie gebeßert hat.
+                           Daß ein Zeichen Ihres Andenkens meinen
+                           Bruder freuen wird, weiß ich. Er schreibt
+                           mir, daß er um nichts desto minder mit
+                           gelehrter Arbeit sich beschäftigt.
+                           Haben Sie den Catalog der Usterischen
+                           Bibliothek, so bitte ich ihn mir zu senden.
+                           Leben Sie wohl, verehrter Herr, im buch-
+                           stäblichen Sinn des Wortes. Das Weg-
+                           werfen seiner selbst, nach Art der Egger,
+                           mag angehen in guter Gesellschaft,
+                           hier im Thurgau ist das beste, was wir
+                           thun können, daß wir den Schuften nicht
+                           die Freude unseres Unwohles u. Weh's
+                           gönnen. Sirnach, d. 24. Nov. 1832.</p>
+                        
+                        <p>
+                           So eben erhalte ich die Inlage. Können
+                           Sie vielleicht den Wunsch des Briefstellers
+                           erfüllen, wenn Sie dem Domherrn Grafen
+                           v. Thurn die Sache mittheilen?
+                           Als einem Sachkundigen, überlasse ich Ihnen
+                           mein Siegel zu entziffern, es ist das
+                           meines Großvaters.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.32195,9.43146], label: "Steinegg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

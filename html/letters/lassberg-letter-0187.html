@@ -1,0 +1,409 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (07.09.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>11/</p>
+                        <p><strong>Registernummer (Harris): </strong>123</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0187">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0187</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>N.° 11.
+                           <br>D. 7 Sept: 1808.
+                           <br>Vorgestern Morgens gieng ich auf die Bitte meines Freundes Freiberg zu
+                           <br>ihm nach Wellendingen, und kam gestern wieder zurük,
+                           <br>ich bestieg gestern Morgens vor Tag mit einem Führer den nah-
+                           <br>gelegenen Hohenberg – wo das Stammhaus der alten Graven
+                           <br>v. Hohenberg in nicht mehr kennbaren Trummeren liegt –
+                           <br>ich war da allein, ich war bey dir du Einzige und ich
+                           <br>fühlte lebhaft die Gegenwart deiner Seele meine Helene!
+                           <br>mir war so wehmütig wol, und doch tat der Zustand meiner
+                           <br>Seele sehr wol! den ganzen Vormittag brachte ich auf diesen
+                           <br>Bergen zu, die Welt lag fern von mir zu meinen Füssen
+                           <br>und ich empfand ein gewisses Behagen die Welt fern
+                           <br>v. mir zu wissen: aber ich musste wieder hinab zu den
+                           <br>Menschen und nun fühl ich es doppelt daß ich wieder
+                           <br>unter und bei ihnen bin. Ich fand zu hause deinen
+                           <br>Brief N.° 11 und nun empfand ich es doppelt und drei=</p>
+                        
+                        <p>
+                           <br>2
+                           <br>fach daß du ohne mich bist – da ich aber nicht weiß
+                           <br>wie viel mir Zeit zum Schreiben bleiben wird, so eile
+                           <br>ich das Dringendste zu beantworten – Koller hat, wie
+                           <br>er mir sagte im Sinne eine Reise um den Boden=
+                           <br>see und im hin = oder Rükwege über Heiligenberge zu
+                           <br>machen: er wird dir also in keinem Falle auf dem Wege
+                           <br>nach Einsiedeln begegnen, auch sehe ich die Verbindlichkeit
+                           <br>auf deiner Seite nicht ein, auf seine Ankunft zu warten.
+                           <br>Trete also mutig und ohne alle weitere Rüksicht deine reise
+                           <br>dahin an, ich glaube das Alles gut gehen wird. Leid tut
+                           <br>es mir daß Peppy Schrekenstein, deren Neugierde und Ge=
+                           <br>schwäzigkeit ich /: zwar nicht in Bezug auf dich :/ wol
+                           <br>aus verschiedenen Proben kenne, mit v. der Parthie sein wird.
+                           <br>Je weniger Menschen, je besser; denn auch die besten sind – Menschen.
+                           <br>Tausendmal habe ich eine Stelle in Rosinens Brief geküsset,</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>aber ich will nicht klagen über das Schiksal, das diesmal den
+                           <br>schönsten Genuß Dir allein bestim̅t hat; meine Colma! kann
+                           <br>ihn doch nicht in ihren vor Freude zitternden Armen halten,
+                           <br>ohne mit inniger Liebe an Solger zu denken. So reise
+                           <br>denn mit Gott, gute Wege und eine freundliche Sonne
+                           <br>mögen dich geleiten, bis dahin wo dir der Engel er=
+                           <br>scheint, der schon unsre Namen kennt. Grüsse mir die
+                           <br>guten Menschen und Sage dem lieben Doktor daß die Dose
+                           <br>wiedergefunden ist und ihm nächstens auf einem sichern
+                           <br>Wege zukom̅en wird –. Fasse Mut theure Colma!
+                           <br>ich kom̅e diesen Monat gewißt zu dir, und glaube ja
+                           <br>nicht das dum̅e Geschwäz der Mädchen, die aus langer
+                           <br>Weile Geschichten erfinden. Ich wäre troz meinen vielen
+                           <br>Geschäfften schon gekommen, aber meine Frau will durch=</p>
+                        
+                        <p>
+                           <br>aus mit, um ihr Wort bei dir zu lösen; weil sie
+                           <br>es dir versprach, und v. dort zu ihrer Schwester nach
+                           <br>Velheimm gehen: allein sie erwartet noch Geld v. da, und
+                           <br>ich habe keines, sonst hätte ich es ihr längst gegeben.
+                           <br>Auch z. Fürsten v. Taxis nach Hendorf könnte ich reisen:
+                           <br>aber dazu müßte ich einen officiellen Anlas haben.
+                           <br>Ich danke dir tausendmal meine geliebt Colma! für die
+                           <br>Mühe welche du dir um meine Kinder geben willst –
+                           <br>Freiberg sagte mir, er wollte wetten wenn ich selbst an
+                           <br>den König schreiben würde, so werde er meinen Sohn
+                           <br>in die Pagerie aufnehmen – das will ich denn thun, da
+                           <br>man mir das Institut v. allen Seiten sehr lobet.
+                           <br>Von Ahnenproben, die man in die Pagerie zu dresden
+                           <br>ablegen müße habe ich nichts gehört; da aber meine Frau</p>
+                        
+                        <p>
+                           <br>5
+                           <br>mit jenem Plane, schon da mein Freund Schrekenstein, mir
+                           <br>dazu rieth, nicht zufrieden war; so mag meine Schwiger-
+                           <br>mutter dies Hinderniß vielleicht erfunden haben.
+                           <br>Man sagt dir ich sehe sehr übel aus, ich weiß es nicht,
+                           <br>aber es kömmt mir nicht so vor – im Grunde sehe ich
+                           <br>nur dann übel aus, wo mir wol ist, daß ist hier nie
+                           <br>der Fall; denn wenn auch Unsre Verhältniße nicht
+                           <br>wären; so sind mir schon die Menschen hier so zu-
+                           <br>wieder, daß ich nie gut aussehen kann –
+                           <br>wenn man dir sagte meine Frau wolle durchaus
+                           <br>nicht nach Heiligenberg, so hat man dich belogen, Sie
+                           <br>ginge morgen = aber mit mir. Ich habe jezt bei-
+                           <br>nahe keinen Gedanken und Wunsch der mir mehr anliegt
+                           <br>als den meine Arbeiten zu endigen, um zu dir gehen zu</p>
+                        
+                        <p>
+                           <br>26
+                           <br>können, aber ich muß oft mit mir selbst ringen, um
+                           <br>nur eine Feder ansezen zu können; denn es ekelt mir
+                           <br>vor allem was die Menschen angeht. Da ich dir sagte:
+                           <br>man weißt hier mehr als du vielleicht ahndest; so war es
+                           <br>in Bezug auf das was F. Caroline, in Wallerstein, über deine
+                           <br>Reise in die Schweiz aussagte, und der dortige Kammer-
+                           <br>aßeßor v. Langen, an seinen Bruder, den Hauptmann
+                           <br>v. Langen hieherschrieb und dieser Koller wieder erzälte.
+                           <br>Dies bestärkte mich in der Idee, daß man dir damals
+                           <br>jemanden nachgeschikt habe, und sich noch um deine
+                           <br>Relationen mit der Schweiz bekümmere. Von der
+                           <br>Nachricht, daß du diesen Winter nicht hieher zurük-
+                           <br>kommen werdest, erfare ich aus deinem Briefe das
+                           <br>Erste – ich glaube, es gehört dies unter die Frau=</p>
+                        
+                        <p>
+                           <br>basen geschichten, deren jeder tag hier neue entstehen
+                           <br>und vergehen sieht, und die bei Klfrs. so gut wie
+                           <br>irgendwo zu Markte gebracht werden.
+                           <br>Man sagt aber neuerdings, die F. Caroline werde
+                           <br>zurükkommen, und ich bin doch begierig wie sie
+                           <br>sich gegen dich benehmen wird?
+                           <br>Du sagst mir nicht ein Wörtchen zum Lobe, du Böse!
+                           <br>daß ich dir einen so langen Brief schrieb – ach meine
+                           <br>Colma! es tut mir so wol, ein freundliches Wort von
+                           <br>dir zu hören! – Daß ich deiner Lina, und dir
+                           <br>mit der Schnalle eine Freude gemacht habe, ist Wonne
+                           <br>für mich armen, der so wenig Freude zu verbreiten im
+                           <br>stande ist – ich danke euch beiden innig für die
+                           <br>gute Aufname meines guten Willens. So etwas
+                           <br>ist für mich, wie dem müden Wanderer, Sonnenblike</p>
+                        
+                        <p>
+                           <br>8
+                           <br>an einem regnerischen Tage!
+                           <br>Guten Abend meine einzig, ewig angebethete Colma!
+                           <br>tausend küsse geleiten dich auf deiner frommen
+                           <br>Reise, tausend grüsse an jene welche du antreffen wirst
+                           <br>laufen dir voraus – und unser holder Engel sende
+                           <br>Mut, Trost und Kraft in deine leidende Seele!
+                           <br>O meine Colma! wie selig wirst du sein – und wie
+                           <br>will ich den Tag feiern, an dem ich dich Dort weiss!
+                           <br>Nun aber nicht mehr gezögert, zusāmen dich genōmen
+                           <br>und muthig den stab vorwärts gesezt – Gott wills haben
+                           <br>riefen die frommen Kreuzfarer – Gott ist mit Dir
+                           <br>und meine besten Wünsche! meide den See und die
+                           <br>Raperswülerbrüke, bleibe auf dem vesten Lande des
+                           <br>rechten Ufers v. Zürich aus. die Schwizer sind schlechte
+                           <br>schifleute – reise glüklich und schreibe mir bald,
+                           <br>daß du Alles wol gefunden. Dein Salgar.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           N.° 11.
+                           D. 7 Sept: 1808.
+                           Vorgestern Morgens gieng ich auf die Bitte meines Freundes Freiberg zu
+                           ihm nach Wellendingen, und kam gestern wieder zurük,
+                           ich bestieg gestern Morgens vor Tag mit einem Führer den nah-
+                           gelegenen Hohenberg – wo das Stammhaus der alten Graven
+                           v. Hohenberg in nicht mehr kennbaren Trummeren liegt –
+                           ich war da allein, ich war bey dir du Einzige und ich
+                           fühlte lebhaft die Gegenwart deiner Seele meine Helene!
+                           mir war so wehmütig wol, und doch tat der Zustand meiner
+                           Seele sehr wol! den ganzen Vormittag brachte ich auf diesen
+                           Bergen zu, die Welt lag fern von mir zu meinen Füssen
+                           und ich empfand ein gewisses Behagen die Welt fern
+                           v. mir zu wissen: aber ich musste wieder hinab zu den
+                           Menschen und nun fühl ich es doppelt daß ich wieder
+                           unter und bei ihnen bin. Ich fand zu hause deinen
+                           Brief N.° 11 und nun empfand ich es doppelt und drei=</p>
+                        
+                        <p>
+                           2
+                           fach daß du ohne mich bist – da ich aber nicht weiß
+                           wie viel mir Zeit zum Schreiben bleiben wird, so eile
+                           ich das Dringendste zu beantworten – Koller hat, wie
+                           er mir sagte im Sinne eine Reise um den Boden=
+                           see und im hin = oder Rükwege über Heiligenberge zu
+                           machen: er wird dir also in keinem Falle auf dem Wege
+                           nach Einsiedeln begegnen, auch sehe ich die Verbindlichkeit
+                           auf deiner Seite nicht ein, auf seine Ankunft zu warten.
+                           Trete also mutig und ohne alle weitere Rüksicht deine reise
+                           dahin an, ich glaube das Alles gut gehen wird. Leid tut
+                           es mir daß Peppy Schrekenstein, deren Neugierde und Ge=
+                           schwäzigkeit ich /: zwar nicht in Bezug auf dich :/ wol
+                           aus verschiedenen Proben kenne, mit v. der Parthie sein wird.
+                           Je weniger Menschen, je besser; denn auch die besten sind – Menschen.
+                           Tausendmal habe ich eine Stelle in Rosinens Brief geküsset,</p>
+                        
+                        <p>
+                           3.
+                           aber ich will nicht klagen über das Schiksal, das diesmal den
+                           schönsten Genuß Dir allein bestim̅t hat; meine Colma! kann
+                           ihn doch nicht in ihren vor Freude zitternden Armen halten,
+                           ohne mit inniger Liebe an Solger zu denken. So reise
+                           denn mit Gott, gute Wege und eine freundliche Sonne
+                           mögen dich geleiten, bis dahin wo dir der Engel er=
+                           scheint, der schon unsre Namen kennt. Grüsse mir die
+                           guten Menschen und Sage dem lieben Doktor daß die Dose
+                           wiedergefunden ist und ihm nächstens auf einem sichern
+                           Wege zukom̅en wird –. Fasse Mut theure Colma!
+                           ich kom̅e diesen Monat gewißt zu dir, und glaube ja
+                           nicht das dum̅e Geschwäz der Mädchen, die aus langer
+                           Weile Geschichten erfinden. Ich wäre troz meinen vielen
+                           Geschäfften schon gekommen, aber meine Frau will durch=</p>
+                        
+                        <p>
+                           aus mit, um ihr Wort bei dir zu lösen; weil sie
+                           es dir versprach, und v. dort zu ihrer Schwester nach
+                           Velheimm gehen: allein sie erwartet noch Geld v. da, und
+                           ich habe keines, sonst hätte ich es ihr längst gegeben.
+                           Auch z. Fürsten v. Taxis nach Hendorf könnte ich reisen:
+                           aber dazu müßte ich einen officiellen Anlas haben.
+                           Ich danke dir tausendmal meine geliebt Colma! für die
+                           Mühe welche du dir um meine Kinder geben willst –
+                           Freiberg sagte mir, er wollte wetten wenn ich selbst an
+                           den König schreiben würde, so werde er meinen Sohn
+                           in die Pagerie aufnehmen – das will ich denn thun, da
+                           man mir das Institut v. allen Seiten sehr lobet.
+                           Von Ahnenproben, die man in die Pagerie zu dresden
+                           ablegen müße habe ich nichts gehört; da aber meine Frau</p>
+                        
+                        <p>
+                           5
+                           mit jenem Plane, schon da mein Freund Schrekenstein, mir
+                           dazu rieth, nicht zufrieden war; so mag meine Schwiger-
+                           mutter dies Hinderniß vielleicht erfunden haben.
+                           Man sagt dir ich sehe sehr übel aus, ich weiß es nicht,
+                           aber es kömmt mir nicht so vor – im Grunde sehe ich
+                           nur dann übel aus, wo mir wol ist, daß ist hier nie
+                           der Fall; denn wenn auch Unsre Verhältniße nicht
+                           wären; so sind mir schon die Menschen hier so zu-
+                           wieder, daß ich nie gut aussehen kann –
+                           wenn man dir sagte meine Frau wolle durchaus
+                           nicht nach Heiligenberg, so hat man dich belogen, Sie
+                           ginge morgen = aber mit mir. Ich habe jezt bei-
+                           nahe keinen Gedanken und Wunsch der mir mehr anliegt
+                           als den meine Arbeiten zu endigen, um zu dir gehen zu</p>
+                        
+                        <p>
+                           26
+                           können, aber ich muß oft mit mir selbst ringen, um
+                           nur eine Feder ansezen zu können; denn es ekelt mir
+                           vor allem was die Menschen angeht. Da ich dir sagte:
+                           man weißt hier mehr als du vielleicht ahndest; so war es
+                           in Bezug auf das was F. Caroline, in Wallerstein, über deine
+                           Reise in die Schweiz aussagte, und der dortige Kammer-
+                           aßeßor v. Langen, an seinen Bruder, den Hauptmann
+                           v. Langen hieherschrieb und dieser Koller wieder erzälte.
+                           Dies bestärkte mich in der Idee, daß man dir damals
+                           jemanden nachgeschikt habe, und sich noch um deine
+                           Relationen mit der Schweiz bekümmere. Von der
+                           Nachricht, daß du diesen Winter nicht hieher zurük-
+                           kommen werdest, erfare ich aus deinem Briefe das
+                           Erste – ich glaube, es gehört dies unter die Frau=</p>
+                        
+                        <p>
+                           basen geschichten, deren jeder tag hier neue entstehen
+                           und vergehen sieht, und die bei Klfrs. so gut wie
+                           irgendwo zu Markte gebracht werden.
+                           Man sagt aber neuerdings, die F. Caroline werde
+                           zurükkommen, und ich bin doch begierig wie sie
+                           sich gegen dich benehmen wird?
+                           Du sagst mir nicht ein Wörtchen zum Lobe, du Böse!
+                           daß ich dir einen so langen Brief schrieb – ach meine
+                           Colma! es tut mir so wol, ein freundliches Wort von
+                           dir zu hören! – Daß ich deiner Lina, und dir
+                           mit der Schnalle eine Freude gemacht habe, ist Wonne
+                           für mich armen, der so wenig Freude zu verbreiten im
+                           stande ist – ich danke euch beiden innig für die
+                           gute Aufname meines guten Willens. So etwas
+                           ist für mich, wie dem müden Wanderer, Sonnenblike</p>
+                        
+                        <p>
+                           8
+                           an einem regnerischen Tage!
+                           Guten Abend meine einzig, ewig angebethete Colma!
+                           tausend küsse geleiten dich auf deiner frommen
+                           Reise, tausend grüsse an jene welche du antreffen wirst
+                           laufen dir voraus – und unser holder Engel sende
+                           Mut, Trost und Kraft in deine leidende Seele!
+                           O meine Colma! wie selig wirst du sein – und wie
+                           will ich den Tag feiern, an dem ich dich Dort weiss!
+                           Nun aber nicht mehr gezögert, zusāmen dich genōmen
+                           und muthig den stab vorwärts gesezt – Gott wills haben
+                           riefen die frommen Kreuzfarer – Gott ist mit Dir
+                           und meine besten Wünsche! meide den See und die
+                           Raperswülerbrüke, bleibe auf dem vesten Lande des
+                           rechten Ufers v. Zürich aus. die Schwizer sind schlechte
+                           schifleute – reise glüklich und schreibe mir bald,
+                           daß du Alles wol gefunden. Dein Salgar.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

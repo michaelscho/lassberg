@@ -1,0 +1,502 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Niklaus Friedrich von Mülinen (02.08.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.Mül.25.3</p>
+                        <p><strong>Registernummer (Laßberg): </strong>253</p>
+                        <p><strong>Registernummer (Harris): </strong>738</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>253. 1830. 2.t August. Eppishausen am 2 August 1830.
+                           <br>Freiherr v. Laßberg.
+                           <br>Vererungswürdiger Freund!
+                           <br>Mein langes stillschweigen hat seinen grund in einer
+                           <br>arbeit, die ich weder ablenen, noch unterbrechen,
+                           <br>noch weniger aber mer beschleunigen konnte, als es der
+                           <br>zustand meiner müden alten augen gestattete.
+                           <br>Ein codex membranaceus, seculi XII et XIII. 450
+                           <br>paginarum, lief mir so zu sagen ins haus.
+                           <br>Ich erkannte in alsbald für eine der schäzbarste̅ und
+                           <br>noch ganz unbekannten quellen für die oberschwäbische
+                           <br>geschichte; aber, man wollte in mir nur auf kurze
+                           <br>zeit überlassen; denn die besizer hatten und haben
+                           <br>noch keine ahndung von seiner wichtigkeit, gehören
+                           <br>aber unter die knochen vergraber, welche sie selbst nicht
+                           <br>abnagen können. Ich fasste mir einen frischen mut,
+                           <br>schrieb alle tage von morgens 5 bis abends 8 und nach
+                           <br>zehen wochen, konnte ich das allen schreibern tröst-
+                           <br>liche explicit unter mein apographum sezen.
+                           <br>Ehe ich Inen aber die beschreibung des treflichen codex mache,
+                           <br>muß ich Inen zum troste Irer Seele sagen, daß der codex
+                           <br>Bernensis No. 113. enthaltend den Parcival, et
+                           <br>alia quam plura &amp; varia, durch den waren-
+                           <br>wagen an den H. Sigmund v. Wagner abgegangen
+                           <br>ist.</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>Es bliebt mir nur noch übrig Inen mein verertester Herr und
+                           <br>freund! meinen besten dank für die ausgezeichnete ge-
+                           <br>fälligkeit, mit welcher Sie mir die benuzung dieser schäz-
+                           <br>baren handschrift zu wege gebracht, nochmals und von
+                           <br>ganzem herzen abzustatten. gebieten Sie hinwieder über Iren
+                           <br>verbundensten diener und freund, in allem was er kann
+                           <br>und vermag. Indessen muß ich Inen sagen, daß diese
+                           <br>handschrift von leuten, denen es, wie vielen unserer zeit,
+                           <br>mer um das anschauen, als um das kennenlernen zu tun ist,
+                           <br>offenbar überschäzt wurde. ich habe weder den text
+                           <br>des Kyot, noch jenen des chretien de trojes in diesem
+                           <br>Parcival gefunden; sondern einen viel späteren eines
+                           <br>gewissen Meneschier; oder Menaschier /: der wol ur-
+                           <br>sprüngl: Manassier hieß:/, welcher eine eigene über-
+                           <br>und umarbeitung mit dem alten guten texte vornam,
+                           <br>warlich, nicht zum frommen desselben. eine teutsche
+                           <br>übersezung dieser recension, befindet sich in einem pergam
+                           <br>codex auf der fürstl: bibliotheke zu Donauöschingen und be-
+                           <br>stätiget mein urteil über den Berner parcifal vollständig.
+                           <br>aber ich muss wieder auf meine eingangs erwänte hand-
+                           <br>schrift zurük kommen. Ein frommer mönch, der praepositus
+                           <br>Hermann zu Weissenau, einem praemonstratenser kloster
+                           <br>bei Ravensburg in Schwaben, hat den größten teil daran
+                           <br>3.
+                           <br>geschrieben, ein großer teil daran aber ist noch aus dem ende
+                           <br>des XII. iarh. das ganze gehet vom iar 1145 bis 1260.
+                           <br>und zerfällt in folgende abteilungen. a. die geschichte
+                           <br>des klosters weissenau. b. ein beträchtlicher cod. traditionū
+                           <br>weissenaugiensium, welcher wenigstens ein duzend noch
+                           <br>ganz unbekannter Hohenstaufischer urkunden enthält; auch
+                           <br>welfische sind darunter. es gehet daraus hervor daß zu Ravens-
+                           <br>burg ein kaiserl: pallast und garten war, von denen keine Spur
+                           <br>mer vorhanden ist, daß die reichskleinodien merere iare hindurch
+                           <br>auf der waldburg aufbewart wurden, wohin die weissenauer 2
+                           <br>mönche abgeben mussten, um bei den heiligtümern zu betten.
+                           <br>c. ein liber anniversariorum, mit angabe, was jeder benefactor
+                           <br>gestiftet hat. d. eine series der 9 ersten vorsteher des klosters
+                           <br>mit Irer geschichte. e. ein rotulus censuum, oder collectations
+                           <br>buch über die einkünfte des klosters, und am schlusse das
+                           <br>testament des graven Hug v. Montfort u Bregenz. Was aber den
+                           <br>codex über alles schäzbar macht sind 18 gleichzeitig gemalte
+                           <br>bilder, welche päbste, kaiser, könige, bischöfe, herzogen,
+                           <br>graven und edle in ganzer gestalt darstellen. darunter Kais:
+                           <br>Friedrich I. mit seinem roten bart. sein Son heinrich VI. dessen
+                           <br>son friederich II. könig Philipp. Konrad IV. heinr. der löwe.
+                           <br>dux welf v. Spolet. grav albert von achalmen /: sic :/
+                           <br>siebenzig iare, nach deme die neuern geschichtschreiber dies
+                           <br>haus schon aussterben lassen. Von den Hohenstaufen haben
+                           <br>wir wol keine älteren bilder, und wenn sie auch für</p>
+                        
+                        <p>
+                           <br>keine eigentliche portraits zu halten sind; so zeigen sie doch die
+                           <br>idée, welche die weissenauer mönche von diesen so oft bei
+                           <br>inen verweilenden herrschern, in irem gemüte davon trugen,
+                           <br>und man ist berechtiget bei inen doch einige änlichkeit zu
+                           <br>vermuten; ich habe daher einen maler /: hartmann :/ von St.
+                           <br>gallen kommen lassen, welcher mir die bilder ser getreu
+                           <br>als facsimile in meine abschrift hinein copirt
+                           <br>hat.
+                           <br>So wol für den treflichen käse von Bellelaÿ, der
+                           <br>manchem gaste bei mir ser wol geschmekt hat, als
+                           <br>für die lezt übersandten urkunden, sage ich Inen,
+                           <br>verertester vielen verbindlichen dank. aus der Bam=
+                           <br>berger charte, über die vergabung der abtei St. Georgen
+                           <br>zu Stein, habe ich nichts neues gelernt; ich hofte immer
+                           <br>etwas über das alte Duellium darinn zu finden; aber
+                           <br>es wurde nichts gereicht; das kloster muß also von
+                           <br>seiner ersten stiftung an, dort nichts besessen haben.
+                           <br>Mein zweiter son Friederich regierungsrat zu Siegmar=
+                           <br>ingen, war drei wochen lang bei mir, und hat
+                           <br>an der handschrift des schwaben spiegels gearbeitet,
+                           <br>deren herausgabe er beabsichtiget. aus Zürich habe
+                           <br>ich einen treflichen auch ser alten codex dieses rechts=
+                           <br>buches zur vergleichung erhalten; aber, ich
+                           <br>wäre ser begierig den in Irem vorlezten briefe
+                           <br>erwänten und im Freiburger staats archive befindlichen
+                           <br>codex zu sehen und hoffe immer, daß Ire freund=
+                           <br>schaftliche gefälligkeit mittel finden dürfte mir den=
+                           <br>selben zugänglich zu machen, wenn ich in nur
+                           <br>auf 8 wochen zur collation bekomen könnte, so wär
+                           <br>ich schon vergnügt. Daß dies rechtsbuch auch ins
+                           <br>französche ist übersezt worden, lerne ich jizt erst
+                           <br>aus dem III bande des Sinnerschen catalogs der
+                           <br>Berner handschriften, wo ein codex desselben aus
+                           <br>dem XIV iarh: liegt. Es ist eine schande für
+                           <br>die Germanisten unserer zeit, daß sie uns noch
+                           <br>immer weder eine vollständige, noch eine critisch
+                           <br>gute ausgabe dieses alten rechtsbuches geliefert
+                           <br>haben; und wenn mein son mit seiner ausgabe
+                           <br>zu stande kömmt, so wird sie nicht zu späte
+                           <br>kommen, in einer zeit, wo man wieder anfängt
+                           <br>die rechts wissenschaft von der seite der geschichte
+                           <br>der diplomatik und geschichte zu behandeln.
+                           <br>Ich freue mich, daß mein junger mann, der seine rechts
+                           <br>studien zu heidelberg, Göttingen und Jena gemacht hat,
+                           <br>am lezten orte wurde er Doctor, diese ban betritt,
+                           <br>ich meine die, ein historischer rechts gelerter zu werden,</p>
+                        
+                        <p>
+                           <br>6.
+                           <br>caeterum puto, ante omnia carthaginem delendam esse,
+                           <br>NB.
+                           <br>das ist, ich möchte Inen auch von dem episcopatus
+                           <br>Constantiensis etwas erfreuliches melden können;
+                           <br>aber helas! wir sind unter die heiden und
+                           <br>publicaner gefallen, nämlich unter die buchdruker,
+                           <br>pessimum inimicorum genus! - nach dem alle
+                           <br>schwierigkeiten überwunden, mit dem buchdruker
+                           <br>Bannhardt zu Constanz schriftlich contrahirt war
+                           <br>und er mir geschrieben hatte, daß nun nichts mer
+                           <br>im wege stehe mit dem druke zu beginnen, fragte
+                           <br>ich denselben, wie viele bogen manuscript ich im
+                           <br>für's erste senden solle? erhielt aber zur antwort:
+                           <br>daß er vor 2 monaten die in Frankfurt bestellten
+                           <br>typen nicht bekommen werde, dies war im may,
+                           <br>nun haben wir august und noch sind keine schriften
+                           <br>da. Ist das nicht um toll zu werden? aber was
+                           <br>will ich machen? - geduld haben! -
+                           <br>in dessen sind wärend dem beständigen aufzögern
+                           <br>so viele urkunden eingelaufen, daß gar nicht mer
+                           <br>daran zu denken ist, sie dem texte des episcopatus
+                           <br>anzuhängen, es muß durch aus ein eigener urkunde-
+                           <br>band gedrukt werden, welcher dann den IIIte
+                           <br>7
+                           <br>Tomus des codex diplomaticus alemanniae ausmachen
+                           <br>würde, und H. v. Cotta zeigt sich auch ganz geneigt
+                           <br>dazu. mein son hat mir einige 20 interessante
+                           <br>urkunden mitgebracht und auf weit merere hof-
+                           <br>nung gemacht, das solothurner wochenblat,
+                           <br>liefert mer als 100. der codex von weissenau
+                           <br>wenigstens auch gegen 100. in St. Gallen hoffe
+                           <br>ich auch so viele zu erhalten, und aus Irer
+                           <br>schazkammer der Karthause fließen mir von
+                           <br>zeit zu zeit noch ergiebige Spenden zu, auch
+                           <br>der cod. trad. S. Gallens: giebt noch reiche aus-
+                           <br>beute. wir werden also reich genug sein einen
+                           <br>tüchtigen Band zu liefern, wenn mir der himmel
+                           <br>meine augen noch einige Iare lassen will.
+                           <br>Über alles dieses und noch so manches andere
+                           <br>hoffe ich bald mündlich mit Inen, mein
+                           <br>vererungswürdiger freund! an den ufern
+                           <br>des Thuner see'es und in der ehemaligen
+                           <br>wonung der Söne des heiligen Bruno zu
+                           <br>sprechen; denn es ist beschlossen, daß ich</p>
+                        
+                        <p>
+                           <br>noch im laufe dieses monates nach Bern komme,
+                           <br>und von dort aus mit Irer gütigen erlaubniß
+                           <br>Sie in der Certosa besuche; möge ich doch
+                           <br>die freude haben Sie recht gesund und munter
+                           <br>anzutreffen: was mich betrift; so füle ich
+                           <br>wol auch das alter, aber mein mut und ange=
+                           <br>borner frohsinn haben mich, gottlob! noch
+                           <br>nicht verlassen, dafür danke ich täglich
+                           <br>dem Himmel, in dessen schuz ich Sie
+                           <br>verertester Herr und freund herzlich empfele.
+                           <br>J v Laszberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           253. 1830. 2.t August. Eppishausen am 2 August 1830.
+                           Freiherr v. Laßberg.
+                           Vererungswürdiger Freund!
+                           Mein langes stillschweigen hat seinen grund in einer
+                           arbeit, die ich weder ablenen, noch unterbrechen,
+                           noch weniger aber mer beschleunigen konnte, als es der
+                           zustand meiner müden alten augen gestattete.
+                           Ein codex membranaceus, seculi XII et XIII. 450
+                           paginarum, lief mir so zu sagen ins haus.
+                           Ich erkannte in alsbald für eine der schäzbarste̅ und
+                           noch ganz unbekannten quellen für die oberschwäbische
+                           geschichte; aber, man wollte in mir nur auf kurze
+                           zeit überlassen; denn die besizer hatten und haben
+                           noch keine ahndung von seiner wichtigkeit, gehören
+                           aber unter die knochen vergraber, welche sie selbst nicht
+                           abnagen können. Ich fasste mir einen frischen mut,
+                           schrieb alle tage von morgens 5 bis abends 8 und nach
+                           zehen wochen, konnte ich das allen schreibern tröst-
+                           liche explicit unter mein apographum sezen.
+                           Ehe ich Inen aber die beschreibung des treflichen codex mache,
+                           muß ich Inen zum troste Irer Seele sagen, daß der codex
+                           Bernensis No. 113. enthaltend den Parcival, et
+                           alia quam plura &amp; varia, durch den waren-
+                           wagen an den H. Sigmund v. Wagner abgegangen
+                           ist.</p>
+                        
+                        <p>
+                           2.
+                           Es bliebt mir nur noch übrig Inen mein verertester Herr und
+                           freund! meinen besten dank für die ausgezeichnete ge-
+                           fälligkeit, mit welcher Sie mir die benuzung dieser schäz-
+                           baren handschrift zu wege gebracht, nochmals und von
+                           ganzem herzen abzustatten. gebieten Sie hinwieder über Iren
+                           verbundensten diener und freund, in allem was er kann
+                           und vermag. Indessen muß ich Inen sagen, daß diese
+                           handschrift von leuten, denen es, wie vielen unserer zeit,
+                           mer um das anschauen, als um das kennenlernen zu tun ist,
+                           offenbar überschäzt wurde. ich habe weder den text
+                           des Kyot, noch jenen des chretien de trojes in diesem
+                           Parcival gefunden; sondern einen viel späteren eines
+                           gewissen Meneschier; oder Menaschier /: der wol ur-
+                           sprüngl: Manassier hieß:/, welcher eine eigene über-
+                           und umarbeitung mit dem alten guten texte vornam,
+                           warlich, nicht zum frommen desselben. eine teutsche
+                           übersezung dieser recension, befindet sich in einem pergam
+                           codex auf der fürstl: bibliotheke zu Donauöschingen und be-
+                           stätiget mein urteil über den Berner parcifal vollständig.
+                           aber ich muss wieder auf meine eingangs erwänte hand-
+                           schrift zurük kommen. Ein frommer mönch, der praepositus
+                           Hermann zu Weissenau, einem praemonstratenser kloster
+                           bei Ravensburg in Schwaben, hat den größten teil daran
+                           3.
+                           geschrieben, ein großer teil daran aber ist noch aus dem ende
+                           des XII. iarh. das ganze gehet vom iar 1145 bis 1260.
+                           und zerfällt in folgende abteilungen. a. die geschichte
+                           des klosters weissenau. b. ein beträchtlicher cod. traditionū
+                           weissenaugiensium, welcher wenigstens ein duzend noch
+                           ganz unbekannter Hohenstaufischer urkunden enthält; auch
+                           welfische sind darunter. es gehet daraus hervor daß zu Ravens-
+                           burg ein kaiserl: pallast und garten war, von denen keine Spur
+                           mer vorhanden ist, daß die reichskleinodien merere iare hindurch
+                           auf der waldburg aufbewart wurden, wohin die weissenauer 2
+                           mönche abgeben mussten, um bei den heiligtümern zu betten.
+                           c. ein liber anniversariorum, mit angabe, was jeder benefactor
+                           gestiftet hat. d. eine series der 9 ersten vorsteher des klosters
+                           mit Irer geschichte. e. ein rotulus censuum, oder collectations
+                           buch über die einkünfte des klosters, und am schlusse das
+                           testament des graven Hug v. Montfort u Bregenz. Was aber den
+                           codex über alles schäzbar macht sind 18 gleichzeitig gemalte
+                           bilder, welche päbste, kaiser, könige, bischöfe, herzogen,
+                           graven und edle in ganzer gestalt darstellen. darunter Kais:
+                           Friedrich I. mit seinem roten bart. sein Son heinrich VI. dessen
+                           son friederich II. könig Philipp. Konrad IV. heinr. der löwe.
+                           dux welf v. Spolet. grav albert von achalmen /: sic :/
+                           siebenzig iare, nach deme die neuern geschichtschreiber dies
+                           haus schon aussterben lassen. Von den Hohenstaufen haben
+                           wir wol keine älteren bilder, und wenn sie auch für</p>
+                        
+                        <p>
+                           keine eigentliche portraits zu halten sind; so zeigen sie doch die
+                           idée, welche die weissenauer mönche von diesen so oft bei
+                           inen verweilenden herrschern, in irem gemüte davon trugen,
+                           und man ist berechtiget bei inen doch einige änlichkeit zu
+                           vermuten; ich habe daher einen maler /: hartmann :/ von St.
+                           gallen kommen lassen, welcher mir die bilder ser getreu
+                           als facsimile in meine abschrift hinein copirt
+                           hat.
+                           So wol für den treflichen käse von Bellelaÿ, der
+                           manchem gaste bei mir ser wol geschmekt hat, als
+                           für die lezt übersandten urkunden, sage ich Inen,
+                           verertester vielen verbindlichen dank. aus der Bam=
+                           berger charte, über die vergabung der abtei St. Georgen
+                           zu Stein, habe ich nichts neues gelernt; ich hofte immer
+                           etwas über das alte Duellium darinn zu finden; aber
+                           es wurde nichts gereicht; das kloster muß also von
+                           seiner ersten stiftung an, dort nichts besessen haben.
+                           Mein zweiter son Friederich regierungsrat zu Siegmar=
+                           ingen, war drei wochen lang bei mir, und hat
+                           an der handschrift des schwaben spiegels gearbeitet,
+                           deren herausgabe er beabsichtiget. aus Zürich habe
+                           ich einen treflichen auch ser alten codex dieses rechts=
+                           buches zur vergleichung erhalten; aber, ich
+                           wäre ser begierig den in Irem vorlezten briefe
+                           erwänten und im Freiburger staats archive befindlichen
+                           codex zu sehen und hoffe immer, daß Ire freund=
+                           schaftliche gefälligkeit mittel finden dürfte mir den=
+                           selben zugänglich zu machen, wenn ich in nur
+                           auf 8 wochen zur collation bekomen könnte, so wär
+                           ich schon vergnügt. Daß dies rechtsbuch auch ins
+                           französche ist übersezt worden, lerne ich jizt erst
+                           aus dem III bande des Sinnerschen catalogs der
+                           Berner handschriften, wo ein codex desselben aus
+                           dem XIV iarh: liegt. Es ist eine schande für
+                           die Germanisten unserer zeit, daß sie uns noch
+                           immer weder eine vollständige, noch eine critisch
+                           gute ausgabe dieses alten rechtsbuches geliefert
+                           haben; und wenn mein son mit seiner ausgabe
+                           zu stande kömmt, so wird sie nicht zu späte
+                           kommen, in einer zeit, wo man wieder anfängt
+                           die rechts wissenschaft von der seite der geschichte
+                           der diplomatik und geschichte zu behandeln.
+                           Ich freue mich, daß mein junger mann, der seine rechts
+                           studien zu heidelberg, Göttingen und Jena gemacht hat,
+                           am lezten orte wurde er Doctor, diese ban betritt,
+                           ich meine die, ein historischer rechts gelerter zu werden,</p>
+                        
+                        <p>
+                           6.
+                           caeterum puto, ante omnia carthaginem delendam esse,
+                           NB.
+                           das ist, ich möchte Inen auch von dem episcopatus
+                           Constantiensis etwas erfreuliches melden können;
+                           aber helas! wir sind unter die heiden und
+                           publicaner gefallen, nämlich unter die buchdruker,
+                           pessimum inimicorum genus! - nach dem alle
+                           schwierigkeiten überwunden, mit dem buchdruker
+                           Bannhardt zu Constanz schriftlich contrahirt war
+                           und er mir geschrieben hatte, daß nun nichts mer
+                           im wege stehe mit dem druke zu beginnen, fragte
+                           ich denselben, wie viele bogen manuscript ich im
+                           für's erste senden solle? erhielt aber zur antwort:
+                           daß er vor 2 monaten die in Frankfurt bestellten
+                           typen nicht bekommen werde, dies war im may,
+                           nun haben wir august und noch sind keine schriften
+                           da. Ist das nicht um toll zu werden? aber was
+                           will ich machen? - geduld haben! -
+                           in dessen sind wärend dem beständigen aufzögern
+                           so viele urkunden eingelaufen, daß gar nicht mer
+                           daran zu denken ist, sie dem texte des episcopatus
+                           anzuhängen, es muß durch aus ein eigener urkunde-
+                           band gedrukt werden, welcher dann den IIIte
+                           7
+                           Tomus des codex diplomaticus alemanniae ausmachen
+                           würde, und H. v. Cotta zeigt sich auch ganz geneigt
+                           dazu. mein son hat mir einige 20 interessante
+                           urkunden mitgebracht und auf weit merere hof-
+                           nung gemacht, das solothurner wochenblat,
+                           liefert mer als 100. der codex von weissenau
+                           wenigstens auch gegen 100. in St. Gallen hoffe
+                           ich auch so viele zu erhalten, und aus Irer
+                           schazkammer der Karthause fließen mir von
+                           zeit zu zeit noch ergiebige Spenden zu, auch
+                           der cod. trad. S. Gallens: giebt noch reiche aus-
+                           beute. wir werden also reich genug sein einen
+                           tüchtigen Band zu liefern, wenn mir der himmel
+                           meine augen noch einige Iare lassen will.
+                           Über alles dieses und noch so manches andere
+                           hoffe ich bald mündlich mit Inen, mein
+                           vererungswürdiger freund! an den ufern
+                           des Thuner see'es und in der ehemaligen
+                           wonung der Söne des heiligen Bruno zu
+                           sprechen; denn es ist beschlossen, daß ich</p>
+                        
+                        <p>
+                           noch im laufe dieses monates nach Bern komme,
+                           und von dort aus mit Irer gütigen erlaubniß
+                           Sie in der Certosa besuche; möge ich doch
+                           die freude haben Sie recht gesund und munter
+                           anzutreffen: was mich betrift; so füle ich
+                           wol auch das alter, aber mein mut und ange=
+                           borner frohsinn haben mich, gottlob! noch
+                           nicht verlassen, dafür danke ich täglich
+                           dem Himmel, in dessen schuz ich Sie
+                           verertester Herr und freund herzlich empfele.
+                           J v Laszberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

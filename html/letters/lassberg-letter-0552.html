@@ -1,0 +1,277 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Martin Usteri (08.03.1819).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Seite 3 wurde von der Texterkennung
+                  nicht erfasst und fehlt. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms V 312.78</p>
+                        <p><strong>Registernummer (Laßberg): </strong>93</p>
+                        <p><strong>Registernummer (Harris): </strong>312</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochvehter Herr vnd Frevnd!
+                           <br>Wann die berner klug sind; so lassen sie sich für ihren ent-
+                           <br>fremdeten Troubadour Codex mit nichts geringerem, als dem Maneßischen abfinden!
+                           <br>hätte ich ds Glük den H. Schultheiß v. Müllinnen persönlich zu kennen, ich würde ihn
+                           per
+                           <br>deos immortales, per superos &amp; acheronta bitten u. beschwören auf diesem u. keinem
+                           anderen
+                           <br>Ersaze zu bestehen. Jezt oder nie ist der Augenblik, daß der Schweiz ihr kostbares
+                           Eigentum,
+                           <br>die Lieder ihrer edelen Söhne, wieder werden können; jezt sollte man mit vereinten
+                           u. mit
+                           <br>den äüssersten Kräften daran sein, diesen Hort wieder zu erlangen u. die Gelegenheit
+                           beim
+                           <br>Schofe ergreifen. Was wollte ein Gedruktes; oder ein Kupferwerk für ein Ersaz sein
+                           für
+                           <br>eine Handschrift, u. noch dazu für eine solche?. Vermutlich ist ds v. Paris aus angetragene
+                           Werk
+                           <br>der Jardin de Malmaison: oder das große Werk über Aegypten – ds ist alles nichts,
+                           ds kann
+                           <br>man kauffen: aber den Maneßsch Codex kann nur Einer haben, u. was sind der Schweiz
+                           <br>die Blumen der Kaiserin v. Frankreich u. die Tempel Africa's, gegen den Gesängen unseres
+                           <br>Blütenalters der teutsch Literatur, u. dann, die Franzosen sizen im Unrechte, sie
+                           sollen zalen!
+                           <br>Sacer esto!
+                           <br>xciij.</p>
+                        
+                        <p>
+                           <br>Sagen Sie dem Hr. Grafen v. Müllienen, ich wolle für ihn eine Pilgerfart, barfuß zu
+                           den
+                           <br>Einsiedelen, machen, wenn er die Maneßl. Sammelung wieder in die Schweiz bringt.
+                           <br>Zürich könnte unmöglich eifersüchtig darüber sein, wenn ihre jüngere Schwester zu
+                           diesem
+                           <br>Kleinod käme u. muß aus allen Kräften dazu helfen: am Ende hätte ich noch einen
+                           <br>Hort, mit welchem man sie trösten könnte! Sollten aber gegen beßeres Hofen,
+                           <br>alle Bewerbungen, um den Maneßl. Codex als Eigentum zu erhalten, fruchtloß sein;
+                           <br>so bitten Sie doch den Hr. G. v. Mülienen, dß man denselben wenigstens auf ein ganzes
+                           <br>Jar herleihet, um die Bilder vollständig kopieren zu können, u. die Correctur bog.
+                           <br>während ds Abdrukes, immer mit der Hds: zuvergleichen. Im allerschlimmsten Falle,
+                           habe
+                           <br>ich mir noch einen Weg ausgedacht, den Codex wenigstens zu leihen z. kriegen. Madame
+                           <br>Degerando, geborne von Rathsamhausen, ist meine nächste Verwandte, unsere Mütter
+                           <br>waren Schwestern; sie ist eine große Freundin der schönen Wissenschaften, durch ihren
+                           Mann
+                           <br>der wieder in Tätigkeit ist, sollte es wol gehen; da ich aber nicht gerne mit den
+                           Gaulois
+                           <br>etwas zu tun habe; so verspare ich dieses auf ds Lezte.
+                           <br>Die beiden Codices palatini, welche Sie sahen sind, jener welcher die ältern Lieder
+                           enthält,
+                           <br>nach Heidelberg zurükgekehrt, u. der mit den Malereien u. Melodien, ist auf 6 Wochen
+                           zu H.
+                           <br>Hofrat u. königl. Bibliothekar Dr. Wilken nach Berlin gereiset. Im Verlaufe dieses
+                           Sommers</p>
+                        
+                        <p><span class="text-muted fst-italic">[Seite 3 wurde von der Texterkennung nicht erfasst und fehlt]</span></p>
+                        
+                        <p>
+                           <br>Zu der Acquisition von H. J. C. v. Orelly, wünsche ich Inen u. Irer vaterstadt glük
+                           und
+                           <br>aber auch mir, da mich seine neue Anstellung ihm nun auch näher gebracht hat, u. hiedurch
+                           <br>der druk meines Nibelung Codex als IV band meiner Sammelung ungemein befördert wird.
+                           <br>Die durchl. Fürstin Elisabeth zu Fürstenberg, trägt mir auf, Inen ihren herzlich Dank
+                           <br>für Ihre Erinnerung auszurichten, so wie die freundlichsten grüße an Sie u. die liebe
+                           <br>Frau Ustery, welches Sie auch von mir zu übernemen die güte haben, wollen.
+                           <br>Wenn Inen die Fasanen geschmekt haben; so hätte ich einmal etwas gemacht, was
+                           <br>gelungen wäre u. mich recht sehr freuen würde: aber ich schwöre Inen beim Fasan!
+                           <br>daß mich nichts mehr freuen könnte, als die ankunft des Manessch. Codex in Zürich!
+                           <br>u. daß ich wie Cato mit seinem: Caeterum puto, ante omnia xx immer wieder auf
+                           <br>die minnelieder zurükkomme. Empfelen Sie mich H. H. v. Escher, Hess, Horner,
+                           <br>Ebel u. erhalten Sie mir immer jene mir so theure freundschaftliche Wolgewogenheit.
+                           <br>Heiligenberg am 8 Maerz 1819.
+                           <br>Dero gehorsamster diener
+                           <br>Joseph von Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochvehter Herr vnd Frevnd!
+                           Wann die berner klug sind; so lassen sie sich für ihren ent-
+                           fremdeten Troubadour Codex mit nichts geringerem, als dem Maneßischen abfinden!
+                           hätte ich ds Glük den H. Schultheiß v. Müllinnen persönlich zu kennen, ich würde ihn
+                           per
+                           deos immortales, per superos &amp; acheronta bitten u. beschwören auf diesem u. keinem
+                           anderen
+                           Ersaze zu bestehen. Jezt oder nie ist der Augenblik, daß der Schweiz ihr kostbares
+                           Eigentum,
+                           die Lieder ihrer edelen Söhne, wieder werden können; jezt sollte man mit vereinten
+                           u. mit
+                           den äüssersten Kräften daran sein, diesen Hort wieder zu erlangen u. die Gelegenheit
+                           beim
+                           Schofe ergreifen. Was wollte ein Gedruktes; oder ein Kupferwerk für ein Ersaz sein
+                           für
+                           eine Handschrift, u. noch dazu für eine solche?. Vermutlich ist ds v. Paris aus angetragene
+                           Werk
+                           der Jardin de Malmaison: oder das große Werk über Aegypten – ds ist alles nichts,
+                           ds kann
+                           man kauffen: aber den Maneßsch Codex kann nur Einer haben, u. was sind der Schweiz
+                           die Blumen der Kaiserin v. Frankreich u. die Tempel Africa's, gegen den Gesängen unseres
+                           Blütenalters der teutsch Literatur, u. dann, die Franzosen sizen im Unrechte, sie
+                           sollen zalen!
+                           Sacer esto!
+                           xciij.</p>
+                        
+                        <p>
+                           Sagen Sie dem Hr. Grafen v. Müllienen, ich wolle für ihn eine Pilgerfart, barfuß zu
+                           den
+                           Einsiedelen, machen, wenn er die Maneßl. Sammelung wieder in die Schweiz bringt.
+                           Zürich könnte unmöglich eifersüchtig darüber sein, wenn ihre jüngere Schwester zu
+                           diesem
+                           Kleinod käme u. muß aus allen Kräften dazu helfen: am Ende hätte ich noch einen
+                           Hort, mit welchem man sie trösten könnte! Sollten aber gegen beßeres Hofen,
+                           alle Bewerbungen, um den Maneßl. Codex als Eigentum zu erhalten, fruchtloß sein;
+                           so bitten Sie doch den Hr. G. v. Mülienen, dß man denselben wenigstens auf ein ganzes
+                           Jar herleihet, um die Bilder vollständig kopieren zu können, u. die Correctur bog.
+                           während ds Abdrukes, immer mit der Hds: zuvergleichen. Im allerschlimmsten Falle,
+                           habe
+                           ich mir noch einen Weg ausgedacht, den Codex wenigstens zu leihen z. kriegen. Madame
+                           Degerando, geborne von Rathsamhausen, ist meine nächste Verwandte, unsere Mütter
+                           waren Schwestern; sie ist eine große Freundin der schönen Wissenschaften, durch ihren
+                           Mann
+                           der wieder in Tätigkeit ist, sollte es wol gehen; da ich aber nicht gerne mit den
+                           Gaulois
+                           etwas zu tun habe; so verspare ich dieses auf ds Lezte.
+                           Die beiden Codices palatini, welche Sie sahen sind, jener welcher die ältern Lieder
+                           enthält,
+                           nach Heidelberg zurükgekehrt, u. der mit den Malereien u. Melodien, ist auf 6 Wochen
+                           zu H.
+                           Hofrat u. königl. Bibliothekar Dr. Wilken nach Berlin gereiset. Im Verlaufe dieses
+                           Sommers</p>
+                        
+                        <p><span class="text-muted fst-italic">[Seite 3 wurde von der Texterkennung nicht erfasst und fehlt]</span></p>
+                        
+                        <p>
+                           Zu der Acquisition von H. J. C. v. Orelly, wünsche ich Inen u. Irer vaterstadt glük
+                           und
+                           aber auch mir, da mich seine neue Anstellung ihm nun auch näher gebracht hat, u. hiedurch
+                           der druk meines Nibelung Codex als IV band meiner Sammelung ungemein befördert wird.
+                           Die durchl. Fürstin Elisabeth zu Fürstenberg, trägt mir auf, Inen ihren herzlich Dank
+                           für Ihre Erinnerung auszurichten, so wie die freundlichsten grüße an Sie u. die liebe
+                           Frau Ustery, welches Sie auch von mir zu übernemen die güte haben, wollen.
+                           Wenn Inen die Fasanen geschmekt haben; so hätte ich einmal etwas gemacht, was
+                           gelungen wäre u. mich recht sehr freuen würde: aber ich schwöre Inen beim Fasan!
+                           daß mich nichts mehr freuen könnte, als die ankunft des Manessch. Codex in Zürich!
+                           u. daß ich wie Cato mit seinem: Caeterum puto, ante omnia xx immer wieder auf
+                           die minnelieder zurükkomme. Empfelen Sie mich H. H. v. Escher, Hess, Horner,
+                           Ebel u. erhalten Sie mir immer jene mir so theure freundschaftliche Wolgewogenheit.
+                           Heiligenberg am 8 Maerz 1819.
+                           Dero gehorsamster diener
+                           Joseph von Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

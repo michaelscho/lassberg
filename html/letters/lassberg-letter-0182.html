@@ -1,0 +1,625 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (25.08.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>7/</p>
+                        <p><strong>Registernummer (Harris): </strong>118</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0182">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0182</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>D. 25 August 1808 Morgens um 6 Uhr.
+                           <br>N. 7.
+                           <br>Ich habe diese Nacht v. Dir und ihm getraumt meine Colma! und
+                           <br>da ist mir ein Gedanke eingefallen, denn ich eile dir zur Prüfung
+                           <br>oder Ausfürung vorzulegen. Es ist gerade jezt die Zurzacher
+                           <br>Messe, wohin viele Leute kommen, einige sich zu amüsiren,
+                           <br>andere einzukaufen. Wie wäre es wenn du diese Messe zum
+                           <br>Vorwand nähmest deinen jungen Leuten eine Freude zu mache
+                           <br>id est, sie auf die Messe zu führen? - es versteht sich daß
+                           <br>man nicht in Zurzach wonen müsste, sondern in Baden
+                           <br>oder Bruk, am liebsten in lezterm Orte; dann müsste
+                           <br>Rosine nach Schinznach beschieden werden. Den Tag
+                           <br>nach eurer Ankunft in Bruk müsstest du deine jungen Leute
+                           <br>mit der Madame nach Zurzach senden, und ihnen erlaube</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>dort zu übernachten, wenn es ihnen gefiele. Denselben
+                           <br>morgen käme Rosine, als eine die nach Zurzach auf die
+                           <br>Messe geht nach Bruk, bliebe denselben Tag dort, und du
+                           <br>begleitetest Sie den andern Tag nach Schinznach und kehrtest
+                           <br>abends zeitlich nach Bruk zurük, um noch vor deiner
+                           <br>Jugend einzutrefen. Nun ist aber die Frage: unter welchem
+                           <br>Vorwand Du deine Leute nach Zurzach schiken und in Bruk
+                           <br>bleiben kannst? — Mich daucht, es giebt nur Einen natür-
+                           <br>lichen: Du hast den Abend zuvor, auf der Reise; oder in
+                           <br>Baden /: man müsste spät in Bruk ankommen :/ dich verkältet,
+                           <br>die Nacht Colik und am Morgen Halsweh bekommen, du
+                           <br>mußst nun Thée trinken, im Bett liegen und schwizen,</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>Du hast keine Schmerzen, du könntest ganz wol die andern nach
+                           <br>Zurzach begleiten: allein du willst diesmal vernünftig sein,
+                           <br>damit du nicht krank wirst und wenn die andern dir bei ihrer
+                           <br>zurükkunft eine angenehme Beschreibung v. der Messe
+                           <br>machen; so willst du Sie dahin den folgenden Tag
+                           <br>begleiten. Du begleitest Sie dann auch dahin, gehst abends
+                           <br>wieder weg: aber ja nicht über Rheinheim, sondern wieder
+                           <br>über Baden. Die Reise müsste so eingerichtet werden:
+                           <br>Den ersten Tag nach mittag nach Constanz, da über Nacht.
+                           <br>d. 2ten Tag mit der Post nach Zürch da über nacht
+                           <br>d. 3t Tag, v. Zürch aus Lehnpferde, mit diesen muss per Tag
+                           <br>accordirt werden, man müsste in Baden z. Mittagessen,
+                           <br>und /: damit man spät nach Bruk kömmt:/ nach Tische
+                           <br>noch einen Spaziergang nach dem benachbarten Kloster
+                           <br>Wettingen machen, wo sehr schöne gemalte fensterscheiben</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>in der Klosterkirche zu sehen sind. Abends nach Bruk, wo man
+                           <br>bei H. Schülply zum roten haus einkehren müsste – den andern
+                           <br>4ten Tag schikt man d. Princesse und Max mit der Madame nach
+                           <br>Zurzach, und eine Stunde später steht man auf und empfangt
+                           <br>Rosinen, die sich unter einem fremden Namen, v. Bern, Genv,
+                           <br>Lausanne kommend, muss melden lassen: Sie hat erfaren
+                           <br>im Wirtshause nämlich das Du da seist und will en passant
+                           <br>deine voriges Jar gemachte Bekanntschaft erneuern. Du
+                           <br>schikest nun, wenn du willst, einen Boten nach Zurzach deinen
+                           <br>Leuten nach: Sie möchten nur übernachten, in dem du
+                           <br>eine alte Bekannte angetrofen habest, die dich engagirte
+                           <br>mit ihr nach Schinznach zu gehen. auf diese Art giengst
+                           <br>du denn abends mit Rosinen nach Schinznach; oder noch
+                           <br>besser /: damit man nichts als Rosinen in Bruk sehe :/ Rosine
+                           <br>kömmt v. Schinznach allein zu dir herüber, holet dich ab und</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>ihr fahret mit einander nach Arau /: wo dich niemand kennet :/
+                           <br>nehmet in Schinz nach /: in dess du im Wag sizen bleibest, damit Hrr.
+                           <br>Rauschenbach dich nicht erkennet :/ die kleine Reise gesellschaft mit
+                           <br>welcher Rosine gekommen ist, mit und steiget zu Arau im
+                           <br>Wilden Mann vor der Stadt, wo man sehr gut ist, ab – den folgden
+                           <br>Tag nach Tische fahrest du mit einer Arauer Kutsche nach Bruk,
+                           <br>damit man aber am fuse des Wikon nichts erfare, muss Rosine
+                           <br>ihren kutscher nur bis Olten nehmen, v. da einen andern bis Arau
+                           <br>und v. da einen andern bis Bruk, wo sie, damit der kutscher
+                           <br>nicht fragen kann im Rössly absteigen müsste, auf die
+                           <br>nämliche Art müsste es Sie es im Rükwege machen.
+                           <br>d. 5e. Tag kämet ihr in Bruk wieder zusamen und du erzälest
+                           <br>ihnen v. der Dame die du nach Schinznach begleitet hast.
+                           <br>d. 6e. Tag bis Winterthur und den 7ten über frauenfeld und
+                           <br>konstanz nach hause; oder v. Baden über schafhausen
+                           <br>Singen et Stokach nach hause.</p>
+                        
+                        <p>
+                           <br>6:
+                           <br>Ich will dir nun sagen Theure! warum ich v. Carl keine Erwähnung
+                           <br>gemacht habe; ich halte den Abbée für eine Creatur der F. Caroline
+                           <br>und der Landgrävl: famille, für einen intriganten, verschmizten
+                           <br>Pfaffen, und weiss, daß er mit Kl: in Correspondenz stehet und
+                           <br>nach Allem forschet, Kömmt dieser mit; so ist Alles verrathen!
+                           <br>Von Bedienten nähme ich blos den Kopp und den Franz mit
+                           <br>die andern sind alle verkauft.
+                           <br>Du must nun wissen, wie viel Zeit ein Brief v. dir braucht bis
+                           <br>er an Rosinen gelangt und die Antwort wieder an dich ge-
+                           <br>kommen ist, nach dieser Kenntniss musst du deine Berechnung
+                           <br>machen /: die Desforges will am 3 Septb hier weg und nur 3 Tage
+                           <br>in heilbrg bleiben:/ also kannst du erst den 5-6 dort weg kommen,
+                           <br>du müsstest also Rosinen den 10-11 zum Rendesvouz bestimmen.
+                           <br>Ich halte für notwendig nichts v. deinem reise projecte in H. zu
+                           <br>sagen bis Du Antwort v. Rosinen hast, damit man es nicht
+                           <br>sogleich hieher schreiben, und etwa in Zurzach nachfrag lassen kann.</p>
+                        
+                        <p>
+                           <br>Ich glaube dir nun Alles sehr deutlich explicirt zu haben, und will es
+                           <br>nur noch kurz wiederholen: Ihr geht nach Bruk, den andern Tag
+                           <br>gehn die jungen Leute auf die Messe, und du nach Arau; den
+                           <br>folgenden Tag kömmst du zurük und ihr kehret nach hause.
+                           <br>Könnte Luthert selbst mit kommen; so müsste Er dich ab=
+                           <br>holen, und Rosine in Arau dich erwarten.
+                           <br>Gefält dir dieser Vorschlag wegen Zurzach - den Doneschingern
+                           <br>die man da antreffen könnte, etc etc nicht; so mache ich dir hier
+                           <br>einen andern: mache du eine Wallfart nach Einsiedeln,
+                           <br>und bescheide Rosinen dahin, in den Gasthof zum Ochsen.
+                           <br>Nichts ist natürlicher und zufälliger, als daß Bekannte auf aus
+                           <br>den entferntesten Gegenden sich auf Wallfarten treffen. Rosine
+                           <br>kömmt um der heiligen Maria für die Erhaltung ihres jüngsten
+                           <br>Kindes zu danken, das lezten Frühling eine todeskrankheit</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>gemacht hat. In diesem Falle kannst du freilich nicht ver=
+                           <br>meiden daß deine Leute Rosinen, und das Mädchen das Sie
+                           <br>vielleicht mitbringt, sehen, auch wird lezteres wol fragen:
+                           <br>wer und woher du bist? So sehr ihrs auch Rosine verbieten
+                           <br>mag. Uberlege dies liebe Theure! und wähle dann.
+                           <br>Den 26" Augst: Morgens 6 Uhr.
+                           <br>Ich danke dir Geliebte! für die Worte die du mir durch den
+                           <br>Boten gesandt hast und ich freue mich daß dein Besuch
+                           <br>ganz so ausgefallen ist wie ich vermutete. Ihr zwei
+                           <br>reine unverdorbene Wesen musstet euch gefallen und
+                           <br>ich bin froh das es so gegangen hat, wer weis wo
+                           <br>deine Gefälligkeit dir Zinse trägt. Der Bote kam
+                           <br>gestern so späte, daß ich die Comission wegen dem
+                           <br>Relief nicht mehr machen konnte, ich habe den faulen</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>Hoffourier auf heute früh um 9 Uhr bestellt, und werde
+                           <br>wenn Alles gefunden und gepakt ist, den Boten sogleich
+                           <br>nach Möskirch absenden; kürzer wäre es gewesen
+                           <br>ihn sogleich von hier nach Maynaw zu schiken.
+                           <br>Charakteristisch war mir der Zug in deiner Erzählung von
+                           <br>dem Schif, das mit 20 Rudern nicht fortzubringen war;
+                           <br>also wird Sie doch gewisser massen als Kind traktirt
+                           <br>und steht unter Vormundsschaft ihrer Umgebungen.
+                           <br>Comme cette Altesse imperiale, a beaucoup plus d'Argent que Vous
+                           <br>je lui aurais abandonné d'acheter un relief pareil a Bern
+                           <br>et de se munir du Manuel du Voyageur par Ebel pour
+                           <br>faire son Voiage avec Agrement.</p>
+                        
+                        <p>
+                           <br>Nachmittags
+                           <br>Endlich hat man das Relief gefunden, nachdem ich hatte durch
+                           <br>den Schloser /: in meiner Gegenwart :/ mehrere Bureaux und Commoden
+                           <br>aufsperren lassen. Ich glaube diesen Anlass benuzen zu dörfen,
+                           <br>um dir theure Colma! einige deiner lieblings Blumen, welche
+                           <br>bald in Blüthe kommen werden /: ich meine von der Polyanthes
+                           <br>tuberosa :/ zu übersenden. Man muss fortfaren, so lange bis
+                           <br>die Blumen sich völlig entwikelt haben, sie alle Tage oder
+                           <br>wenigstens alle 2 Tage zu begiessen und vor Nacht frösten zu
+                           <br>bewaren, auch unter Tags ihnen Sonne zu verschaffen.
+                           <br>Mehr konnte ich den Trägern nicht aufladen; denn sonst
+                           <br>wären sie soviel später bey dir angelangt, dafür habe
+                           <br>ich aber die schönsten Blumen deines Gärtchens beigelegt.</p>
+                        
+                        <p>
+                           <br>19
+                           <br>Ich gehe nun, Schachteln und Leute aufzusuchen damit Alles
+                           <br>morgen früh vor Tage unter Sigel gehen kann.
+                           <br>Abends 5 Uhr
+                           <br>Nun ist Alles in Ordnung und morgen Abends 7 Uhr, hoffe ich,
+                           <br>auch in deinen händen, denn die Leute wollen heute um
+                           <br>Mitternacht aufbrechen. Schade wär es wenn die schöne
+                           <br>Blüthe von Cotyledon orbiculata unterwegs zu grund gienge; denn
+                           <br>die Pflanze ist selten und blüht nicht alle Jare.
+                           <br>Ach Colma! warum bin ich nicht eine dieser Blumen, um an
+                           <br>deinem Busen des beneidenswertesten Loses zu geniessen!
+                           <br>Warum bin ich nicht eine dieser pflanzen, um unter deinen
+                           <br>Augen zu wachsen, zu blühen, und dir einen so süsen
+                           <br>genuss zu gewähren! Warum bin ich nicht wenigstens
+                           <br>einer dieser glüklichen träger, die dein Antliz sehen und</p>
+                        
+                        <p>
+                           <br>12.
+                           <br>vielleicht den Saum den Saum deines Gewandes berürern werden,
+                           <br>Aber ich bin mehr als alldies, ich bin dein, dein einziges,
+                           <br>dein geliebtes Eigenthum, bin ich nicht in Deinen Armen;
+                           <br>so bin ich doch indeinem Herzen, und überall all überal
+                           <br>dein steter und süssester Gedanke – ich bin Dir Alles,
+                           <br>was du mir bist und dies Bewustsein, macht mir jede
+                           <br>Entbehrung erträglich und du holde Hofnung, himmelgesandte
+                           <br>gute Menschen zu laben, du giebst mir Kraft den seligen
+                           <br>Augenblik der Widerumarumarmung entgegen zu harren
+                           <br>Trost und Muth meine Colma! meine vom himmel =
+                           <br>bestimmte Süsse Einzige! Mut und Geduld – sieh wie
+                           <br>schön in unserer Sprache beide geordent sind, der herrische
+                           <br>Muth ist männlichen Geschlächtes und die Geduld die Sanfte,
+                           <br>heißt euch Weibern zu Ehren Sie.</p>
+                        
+                        <p>
+                           <br>13.
+                           <br>Ich wiederhole Dir meine Bitte, um den Catalog aller deiner Pflanzen
+                           <br>in Heiligenberg, ich möchte gerne hier durch Jäkl die
+                           <br>Ettiquetten zu den Töpfen machen lassen. Daß man die
+                           <br>Anemone Silvestris bei Euch nicht gefunden hat, ist nicht
+                           <br>zu verzeihen; denn ich habe Sie dem Prinzen Carl, dem
+                           <br>Hofkaplan und dem H. v. Seethal mehr als 10 mal auf
+                           <br>einer und derselbigen Stelle gezeiget.
+                           <br>Die Innlage, zeiget was der junge Forstmann erwartet – id
+                           <br>est: hundert Gulden –! – ich melde also dem H. oberamt=
+                           <br>mann blos daß ich sein Schreiben an dich gesandt habe.
+                           <br>Richtig ist das du dem jungen Menschen versprochen hast
+                           <br>ihn mit järl: 100 f zu unterstüzen bis er ausgelernt</p>
+                        
+                        <p>
+                           <br>14.
+                           <br>hat – ich möchte nun aber doch an deiner Stelle seine Zeugnisse
+                           <br>durch Sache Verständige Männer einsehen und prüfen
+                           <br>lassen, eh ich den Beutel zöge.
+                           <br>Schreibe mir doch sogleich Süsse! wie die Altesse imperiale
+                           <br>deinen Heiligenberg gefunden hat; ich bin so kindisch mit
+                           <br>diesem Wohnort der Liebe und des Friedens, daß ich möchte daß
+                           <br>die ganze Welt uns darum beneiden sollte.
+                           <br>Man spricht wieder stark v. der Vertauschung des Kinziger=
+                           <br>tales, das Aequivalent soll von Waldshut herauf am Rhein
+                           <br>her bis ans Stühlingische genommen, oder besser zu sagen,
+                           <br>gegeben werden, mir wärs lieber in den Gegenden des
+                           <br>Boden sees; denn wenn, wie es heisset, das Grosherzog=
+                           <br>tum in Praefecturen oder Kreise eingeteilt werden und wie</p>
+                        
+                        <p>
+                           <br>man behauptet, ein solcher Satrape hieher kommen soll;
+                           <br>so sehe ich nicht ein wie der F. v. Fürstenberg ferner ohne
+                           <br>die höchste Unannehmlichkeit hier wohnen kann.
+                           <br>Die Leute die hier Alles wissen, haben den H. v. Sensburg
+                           <br>bereits zu unserm künftigen Praefecten bestimmt,
+                           <br>vielleicht hat der Umstand, daß er seine Tochter zu sich
+                           <br>ins Schloss logirt hat, anlass zu einer Vermutung gegeben.
+                           <br>Soeben bringt mir die Post deinen Brief –
+                           <br>meine Colma! ich kann nicht mehr schreiben, ich
+                           <br>muss nun lesen, und der Bote will expedirt sein;
+                           <br>also gute Nacht ich umarme dich mit dem
+                           <br>heiligen Kusse, und bin ewig Dein
+                           <br>Salgo</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           D. 25 August 1808 Morgens um 6 Uhr.
+                           N. 7.
+                           Ich habe diese Nacht v. Dir und ihm getraumt meine Colma! und
+                           da ist mir ein Gedanke eingefallen, denn ich eile dir zur Prüfung
+                           oder Ausfürung vorzulegen. Es ist gerade jezt die Zurzacher
+                           Messe, wohin viele Leute kommen, einige sich zu amüsiren,
+                           andere einzukaufen. Wie wäre es wenn du diese Messe zum
+                           Vorwand nähmest deinen jungen Leuten eine Freude zu mache
+                           id est, sie auf die Messe zu führen? - es versteht sich daß
+                           man nicht in Zurzach wonen müsste, sondern in Baden
+                           oder Bruk, am liebsten in lezterm Orte; dann müsste
+                           Rosine nach Schinznach beschieden werden. Den Tag
+                           nach eurer Ankunft in Bruk müsstest du deine jungen Leute
+                           mit der Madame nach Zurzach senden, und ihnen erlaube</p>
+                        
+                        <p>
+                           2.
+                           dort zu übernachten, wenn es ihnen gefiele. Denselben
+                           morgen käme Rosine, als eine die nach Zurzach auf die
+                           Messe geht nach Bruk, bliebe denselben Tag dort, und du
+                           begleitetest Sie den andern Tag nach Schinznach und kehrtest
+                           abends zeitlich nach Bruk zurük, um noch vor deiner
+                           Jugend einzutrefen. Nun ist aber die Frage: unter welchem
+                           Vorwand Du deine Leute nach Zurzach schiken und in Bruk
+                           bleiben kannst? — Mich daucht, es giebt nur Einen natür-
+                           lichen: Du hast den Abend zuvor, auf der Reise; oder in
+                           Baden /: man müsste spät in Bruk ankommen :/ dich verkältet,
+                           die Nacht Colik und am Morgen Halsweh bekommen, du
+                           mußst nun Thée trinken, im Bett liegen und schwizen,</p>
+                        
+                        <p>
+                           3.
+                           Du hast keine Schmerzen, du könntest ganz wol die andern nach
+                           Zurzach begleiten: allein du willst diesmal vernünftig sein,
+                           damit du nicht krank wirst und wenn die andern dir bei ihrer
+                           zurükkunft eine angenehme Beschreibung v. der Messe
+                           machen; so willst du Sie dahin den folgenden Tag
+                           begleiten. Du begleitest Sie dann auch dahin, gehst abends
+                           wieder weg: aber ja nicht über Rheinheim, sondern wieder
+                           über Baden. Die Reise müsste so eingerichtet werden:
+                           Den ersten Tag nach mittag nach Constanz, da über Nacht.
+                           d. 2ten Tag mit der Post nach Zürch da über nacht
+                           d. 3t Tag, v. Zürch aus Lehnpferde, mit diesen muss per Tag
+                           accordirt werden, man müsste in Baden z. Mittagessen,
+                           und /: damit man spät nach Bruk kömmt:/ nach Tische
+                           noch einen Spaziergang nach dem benachbarten Kloster
+                           Wettingen machen, wo sehr schöne gemalte fensterscheiben</p>
+                        
+                        <p>
+                           4.
+                           in der Klosterkirche zu sehen sind. Abends nach Bruk, wo man
+                           bei H. Schülply zum roten haus einkehren müsste – den andern
+                           4ten Tag schikt man d. Princesse und Max mit der Madame nach
+                           Zurzach, und eine Stunde später steht man auf und empfangt
+                           Rosinen, die sich unter einem fremden Namen, v. Bern, Genv,
+                           Lausanne kommend, muss melden lassen: Sie hat erfaren
+                           im Wirtshause nämlich das Du da seist und will en passant
+                           deine voriges Jar gemachte Bekanntschaft erneuern. Du
+                           schikest nun, wenn du willst, einen Boten nach Zurzach deinen
+                           Leuten nach: Sie möchten nur übernachten, in dem du
+                           eine alte Bekannte angetrofen habest, die dich engagirte
+                           mit ihr nach Schinznach zu gehen. auf diese Art giengst
+                           du denn abends mit Rosinen nach Schinznach; oder noch
+                           besser /: damit man nichts als Rosinen in Bruk sehe :/ Rosine
+                           kömmt v. Schinznach allein zu dir herüber, holet dich ab und</p>
+                        
+                        <p>
+                           5.
+                           ihr fahret mit einander nach Arau /: wo dich niemand kennet :/
+                           nehmet in Schinz nach /: in dess du im Wag sizen bleibest, damit Hrr.
+                           Rauschenbach dich nicht erkennet :/ die kleine Reise gesellschaft mit
+                           welcher Rosine gekommen ist, mit und steiget zu Arau im
+                           Wilden Mann vor der Stadt, wo man sehr gut ist, ab – den folgden
+                           Tag nach Tische fahrest du mit einer Arauer Kutsche nach Bruk,
+                           damit man aber am fuse des Wikon nichts erfare, muss Rosine
+                           ihren kutscher nur bis Olten nehmen, v. da einen andern bis Arau
+                           und v. da einen andern bis Bruk, wo sie, damit der kutscher
+                           nicht fragen kann im Rössly absteigen müsste, auf die
+                           nämliche Art müsste es Sie es im Rükwege machen.
+                           d. 5e. Tag kämet ihr in Bruk wieder zusamen und du erzälest
+                           ihnen v. der Dame die du nach Schinznach begleitet hast.
+                           d. 6e. Tag bis Winterthur und den 7ten über frauenfeld und
+                           konstanz nach hause; oder v. Baden über schafhausen
+                           Singen et Stokach nach hause.</p>
+                        
+                        <p>
+                           6:
+                           Ich will dir nun sagen Theure! warum ich v. Carl keine Erwähnung
+                           gemacht habe; ich halte den Abbée für eine Creatur der F. Caroline
+                           und der Landgrävl: famille, für einen intriganten, verschmizten
+                           Pfaffen, und weiss, daß er mit Kl: in Correspondenz stehet und
+                           nach Allem forschet, Kömmt dieser mit; so ist Alles verrathen!
+                           Von Bedienten nähme ich blos den Kopp und den Franz mit
+                           die andern sind alle verkauft.
+                           Du must nun wissen, wie viel Zeit ein Brief v. dir braucht bis
+                           er an Rosinen gelangt und die Antwort wieder an dich ge-
+                           kommen ist, nach dieser Kenntniss musst du deine Berechnung
+                           machen /: die Desforges will am 3 Septb hier weg und nur 3 Tage
+                           in heilbrg bleiben:/ also kannst du erst den 5-6 dort weg kommen,
+                           du müsstest also Rosinen den 10-11 zum Rendesvouz bestimmen.
+                           Ich halte für notwendig nichts v. deinem reise projecte in H. zu
+                           sagen bis Du Antwort v. Rosinen hast, damit man es nicht
+                           sogleich hieher schreiben, und etwa in Zurzach nachfrag lassen kann.</p>
+                        
+                        <p>
+                           Ich glaube dir nun Alles sehr deutlich explicirt zu haben, und will es
+                           nur noch kurz wiederholen: Ihr geht nach Bruk, den andern Tag
+                           gehn die jungen Leute auf die Messe, und du nach Arau; den
+                           folgenden Tag kömmst du zurük und ihr kehret nach hause.
+                           Könnte Luthert selbst mit kommen; so müsste Er dich ab=
+                           holen, und Rosine in Arau dich erwarten.
+                           Gefält dir dieser Vorschlag wegen Zurzach - den Doneschingern
+                           die man da antreffen könnte, etc etc nicht; so mache ich dir hier
+                           einen andern: mache du eine Wallfart nach Einsiedeln,
+                           und bescheide Rosinen dahin, in den Gasthof zum Ochsen.
+                           Nichts ist natürlicher und zufälliger, als daß Bekannte auf aus
+                           den entferntesten Gegenden sich auf Wallfarten treffen. Rosine
+                           kömmt um der heiligen Maria für die Erhaltung ihres jüngsten
+                           Kindes zu danken, das lezten Frühling eine todeskrankheit</p>
+                        
+                        <p>
+                           8.
+                           gemacht hat. In diesem Falle kannst du freilich nicht ver=
+                           meiden daß deine Leute Rosinen, und das Mädchen das Sie
+                           vielleicht mitbringt, sehen, auch wird lezteres wol fragen:
+                           wer und woher du bist? So sehr ihrs auch Rosine verbieten
+                           mag. Uberlege dies liebe Theure! und wähle dann.
+                           Den 26" Augst: Morgens 6 Uhr.
+                           Ich danke dir Geliebte! für die Worte die du mir durch den
+                           Boten gesandt hast und ich freue mich daß dein Besuch
+                           ganz so ausgefallen ist wie ich vermutete. Ihr zwei
+                           reine unverdorbene Wesen musstet euch gefallen und
+                           ich bin froh das es so gegangen hat, wer weis wo
+                           deine Gefälligkeit dir Zinse trägt. Der Bote kam
+                           gestern so späte, daß ich die Comission wegen dem
+                           Relief nicht mehr machen konnte, ich habe den faulen</p>
+                        
+                        <p>
+                           9.
+                           Hoffourier auf heute früh um 9 Uhr bestellt, und werde
+                           wenn Alles gefunden und gepakt ist, den Boten sogleich
+                           nach Möskirch absenden; kürzer wäre es gewesen
+                           ihn sogleich von hier nach Maynaw zu schiken.
+                           Charakteristisch war mir der Zug in deiner Erzählung von
+                           dem Schif, das mit 20 Rudern nicht fortzubringen war;
+                           also wird Sie doch gewisser massen als Kind traktirt
+                           und steht unter Vormundsschaft ihrer Umgebungen.
+                           Comme cette Altesse imperiale, a beaucoup plus d'Argent que Vous
+                           je lui aurais abandonné d'acheter un relief pareil a Bern
+                           et de se munir du Manuel du Voyageur par Ebel pour
+                           faire son Voiage avec Agrement.</p>
+                        
+                        <p>
+                           Nachmittags
+                           Endlich hat man das Relief gefunden, nachdem ich hatte durch
+                           den Schloser /: in meiner Gegenwart :/ mehrere Bureaux und Commoden
+                           aufsperren lassen. Ich glaube diesen Anlass benuzen zu dörfen,
+                           um dir theure Colma! einige deiner lieblings Blumen, welche
+                           bald in Blüthe kommen werden /: ich meine von der Polyanthes
+                           tuberosa :/ zu übersenden. Man muss fortfaren, so lange bis
+                           die Blumen sich völlig entwikelt haben, sie alle Tage oder
+                           wenigstens alle 2 Tage zu begiessen und vor Nacht frösten zu
+                           bewaren, auch unter Tags ihnen Sonne zu verschaffen.
+                           Mehr konnte ich den Trägern nicht aufladen; denn sonst
+                           wären sie soviel später bey dir angelangt, dafür habe
+                           ich aber die schönsten Blumen deines Gärtchens beigelegt.</p>
+                        
+                        <p>
+                           19
+                           Ich gehe nun, Schachteln und Leute aufzusuchen damit Alles
+                           morgen früh vor Tage unter Sigel gehen kann.
+                           Abends 5 Uhr
+                           Nun ist Alles in Ordnung und morgen Abends 7 Uhr, hoffe ich,
+                           auch in deinen händen, denn die Leute wollen heute um
+                           Mitternacht aufbrechen. Schade wär es wenn die schöne
+                           Blüthe von Cotyledon orbiculata unterwegs zu grund gienge; denn
+                           die Pflanze ist selten und blüht nicht alle Jare.
+                           Ach Colma! warum bin ich nicht eine dieser Blumen, um an
+                           deinem Busen des beneidenswertesten Loses zu geniessen!
+                           Warum bin ich nicht eine dieser pflanzen, um unter deinen
+                           Augen zu wachsen, zu blühen, und dir einen so süsen
+                           genuss zu gewähren! Warum bin ich nicht wenigstens
+                           einer dieser glüklichen träger, die dein Antliz sehen und</p>
+                        
+                        <p>
+                           12.
+                           vielleicht den Saum den Saum deines Gewandes berürern werden,
+                           Aber ich bin mehr als alldies, ich bin dein, dein einziges,
+                           dein geliebtes Eigenthum, bin ich nicht in Deinen Armen;
+                           so bin ich doch indeinem Herzen, und überall all überal
+                           dein steter und süssester Gedanke – ich bin Dir Alles,
+                           was du mir bist und dies Bewustsein, macht mir jede
+                           Entbehrung erträglich und du holde Hofnung, himmelgesandte
+                           gute Menschen zu laben, du giebst mir Kraft den seligen
+                           Augenblik der Widerumarumarmung entgegen zu harren
+                           Trost und Muth meine Colma! meine vom himmel =
+                           bestimmte Süsse Einzige! Mut und Geduld – sieh wie
+                           schön in unserer Sprache beide geordent sind, der herrische
+                           Muth ist männlichen Geschlächtes und die Geduld die Sanfte,
+                           heißt euch Weibern zu Ehren Sie.</p>
+                        
+                        <p>
+                           13.
+                           Ich wiederhole Dir meine Bitte, um den Catalog aller deiner Pflanzen
+                           in Heiligenberg, ich möchte gerne hier durch Jäkl die
+                           Ettiquetten zu den Töpfen machen lassen. Daß man die
+                           Anemone Silvestris bei Euch nicht gefunden hat, ist nicht
+                           zu verzeihen; denn ich habe Sie dem Prinzen Carl, dem
+                           Hofkaplan und dem H. v. Seethal mehr als 10 mal auf
+                           einer und derselbigen Stelle gezeiget.
+                           Die Innlage, zeiget was der junge Forstmann erwartet – id
+                           est: hundert Gulden –! – ich melde also dem H. oberamt=
+                           mann blos daß ich sein Schreiben an dich gesandt habe.
+                           Richtig ist das du dem jungen Menschen versprochen hast
+                           ihn mit järl: 100 f zu unterstüzen bis er ausgelernt</p>
+                        
+                        <p>
+                           14.
+                           hat – ich möchte nun aber doch an deiner Stelle seine Zeugnisse
+                           durch Sache Verständige Männer einsehen und prüfen
+                           lassen, eh ich den Beutel zöge.
+                           Schreibe mir doch sogleich Süsse! wie die Altesse imperiale
+                           deinen Heiligenberg gefunden hat; ich bin so kindisch mit
+                           diesem Wohnort der Liebe und des Friedens, daß ich möchte daß
+                           die ganze Welt uns darum beneiden sollte.
+                           Man spricht wieder stark v. der Vertauschung des Kinziger=
+                           tales, das Aequivalent soll von Waldshut herauf am Rhein
+                           her bis ans Stühlingische genommen, oder besser zu sagen,
+                           gegeben werden, mir wärs lieber in den Gegenden des
+                           Boden sees; denn wenn, wie es heisset, das Grosherzog=
+                           tum in Praefecturen oder Kreise eingeteilt werden und wie</p>
+                        
+                        <p>
+                           man behauptet, ein solcher Satrape hieher kommen soll;
+                           so sehe ich nicht ein wie der F. v. Fürstenberg ferner ohne
+                           die höchste Unannehmlichkeit hier wohnen kann.
+                           Die Leute die hier Alles wissen, haben den H. v. Sensburg
+                           bereits zu unserm künftigen Praefecten bestimmt,
+                           vielleicht hat der Umstand, daß er seine Tochter zu sich
+                           ins Schloss logirt hat, anlass zu einer Vermutung gegeben.
+                           Soeben bringt mir die Post deinen Brief –
+                           meine Colma! ich kann nicht mehr schreiben, ich
+                           muss nun lesen, und der Bote will expedirt sein;
+                           also gute Nacht ich umarme dich mit dem
+                           heiligen Kusse, und bin ewig Dein
+                           Salgo</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,329 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (12.06.1816).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>207</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0305">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0305</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Durchlauchtigste Fürstin und Vormünderin!
+                           <br>gnaedigste Fürstin und Frau Frau!
+                           <br>OberJägermeister von Laßberg bittet: Womit
+                           <br>ds durchlauchtigste Hauß Fürstenberg gnädigst geruh
+                           <br>möchte, ihme auf den Fall künftigen dienst-
+                           <br>Austrittes, einen Ruhegehalt zuzusicheren, unter-
+                           <br>thänigst, unter Anführung instehender Gründe.
+                           <br>Im lezt verfloßsenen Monate May waren es Sechsund
+                           <br>zwanzig Jare, daß ich mit Bestallung in die Dienste
+                           <br>ds hochfürstlich Fürstenbergischen Haußes eingetreten bin,
+                           <br>ungerechnet eine nicht unbeträchtliche Zeit, da ich ohne
+                           <br>eigentliche Anstellung, Dienste zuleisten die Ehre hatte.
+                           <br>Da ich in dieser langen Reihe von Jaren mehr
+                           <br>nach einem reinen bewußtsein erfüllter Pflicht, als nach
+                           <br>fremdem Beifalle gestrebet; so habe ich keine Belobungs-
+                           <br>dekrete aufzuweisen, und wenn ich welche aufzuweisen
+                           <br>haette, so würde es doch meiner Art zu denken wieder-
+                           <br>streben von denselben jezo Gebrauch zumachen; und
+                           <br>muß es dahero dem Ermessen der jeztlebende hohen
+                           <br>Mitglieder ds durchlauchtigsten Hauses anheimstellen,
+                           <br>wie dieselben meine Dienste anzusehen und zu würdig
+                           <br>geruhen wollen: doch glaube ich mich einigermaßen
+                           <br>mit zuversicht auf ds Zeugniß Euerer Hochfürstlichen
+                           <br>Durchlaucht berufen zu dürfen, welche seit Eilf</p>
+                        
+                        <p>
+                           <br>Jaren die Gnade haben mich mit einem ununter-
+                           <br>brochenen Zutrauen zubeehren.
+                           <br>In den für jeden fühlenden Menschen traurig-
+                           <br>sten Zeiten und unter den jeder Vaterländischen
+                           <br>Empfindung schmerzlichsten Begebenheiten, habe
+                           <br>ich meine Dienst – und die eigentlichen Lebens-
+                           <br>Jare des Menschen zugebracht. Die Erlittenheiten
+                           <br>meiner angebornen Herrschaft, haben doppelt
+                           <br>schwer und lebhaft auf mich gewirkt, und, vereiniget
+                           <br>mit eigenen Leiden, einen Krankheits Stof in meinem
+                           <br>Körper niedergelegt, dessen einstige gänzliche Entwikelung,
+                           <br>mich mit der Zeit eine plözliche DienstUnfähigkeit be-
+                           <br>fürchten läßt.
+                           <br>Dieser Fall; der eben so wol nahe als fern sein
+                           <br>kann /: wenn ich nur an ds traurige Schiksal meiner
+                           <br>seligen Mutter denke :/ würde mich in die schmerzlichste
+                           <br>Lage versezen, da ich ohne Vermögen /: der gröste Teil
+                           <br>des von meiner seligen Frau Eingebrachten, wurde im
+                           <br>Dienste zugesezt :/ nebst der Sorge der Selbsterhaltung,
+                           <br>die Pflicht auf mir habe, für den Unterhalt und ds
+                           <br>Fortkommen dreier erwachsener Söhne zu sorgen.
+                           <br>Diese und die weitere Betrachtung, dß noch fernere
+                           <br>Begebenheiten und Veränderungen sich ereignen
+                           <br>könnten, die es mir wünschenswert, ja zur Pflicht</p>
+                        
+                        <p>
+                           <br>machen müßten, über meine künftige Existenz
+                           <br>nicht in Ungewißheit zu schweben, veranlassen
+                           <br>mich in dem Sieben und Vierzigsten Jare meines
+                           <br>Alters, das Durchlauchtigste Hauß, dem ich weit
+                           <br>über die Hälfte desselben mit aller Treue (: das
+                           <br>darf ich doch wol sagen :) gewiedmet habe, untertänigst
+                           <br>zu bitten, mir auf den Fall, daß ich mit oder gegen
+                           <br>meinen Willen mich in die Lage versezt sehen
+                           <br>sollte, den fürstlichen Dienst verlassen zu müßen,
+                           <br>einen Ruhegehalt gnaedigst zuzusichern, und zwar
+                           <br>einen solchen, welchen Euere Hochfürstliche Durch-
+                           <br>laucht und die übrigen hohen Agnaten des Durchlauch-
+                           <br>-tigsten Fürstenhauses selbst für billig erachten
+                           <br>werden.
+                           <br>Ich weiß, daß der Gegenstand meiner unter-
+                           <br>tänigsten Bitte unter die ausserordentlichen gehört:
+                           <br>allein, den saemmtlichen hohen Mitgliedern des
+                           <br>hochfürstlichen Hauses ist nicht minder bekannt,
+                           <br>daß er in diesem Dienste nicht ohne Beispiele ist und
+                           <br>der mir ebenfalls hinlaenglich bekannten Gesinn-
+                           <br>ungen und Handlungsweise derselben, darf ich
+                           <br>hoffen, dß mir gedachte meine untertänigste Bitte
+                           <br>nicht ungnaedig aufgenommen werden wird, und
+                           <br>die vielen und großen Beweise von Gnaden und
+                           <br>Wolwollen, womit Euere Hochfürstliche</p>
+                        
+                        <p>
+                           <br>Durchlaucht mich zu beglüken geruhet haben,
+                           <br>machen mich so kühn auch um Höchst Ihre viel-
+                           <br>vermögende Intercession bei den höchsten Agnaten
+                           <br>ds hochfürstlichen Haußes untertänigst zu bitten.
+                           <br>Mit den in meiner Famille durch mehr
+                           <br>als eine Generation vererbten Gesinnungen der
+                           <br>unverbrüchlichsten Verehrung, Treue und An-
+                           <br>hänglichkeit an ds durchlauchtigste Fürstenhauß,
+                           <br>mit welchen es mich leichter ankommen würde,
+                           <br>ds Leben, als den Dienst deßelben zu verlaßen,
+                           <br>lege ich nun meine untertänigste Bitte Euerer
+                           <br>Hochfürstlichen Durchlaucht zu Füßen und
+                           <br>verharre in tiefster Ehrfurcht
+                           <br>Durchlauchtigste Fürstin und Vormünderin!
+                           <br>Meiner gnädigsten Fürstin und Frau Frau!
+                           <br>Donaueschingen d 12. Juny 1816.
+                           <br>untertaenigster
+                           <br>Oberjägermeister
+                           <br>FvLaßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Durchlauchtigste Fürstin und Vormünderin!
+                           gnaedigste Fürstin und Frau Frau!
+                           OberJägermeister von Laßberg bittet: Womit
+                           ds durchlauchtigste Hauß Fürstenberg gnädigst geruh
+                           möchte, ihme auf den Fall künftigen dienst-
+                           Austrittes, einen Ruhegehalt zuzusicheren, unter-
+                           thänigst, unter Anführung instehender Gründe.
+                           Im lezt verfloßsenen Monate May waren es Sechsund
+                           zwanzig Jare, daß ich mit Bestallung in die Dienste
+                           ds hochfürstlich Fürstenbergischen Haußes eingetreten bin,
+                           ungerechnet eine nicht unbeträchtliche Zeit, da ich ohne
+                           eigentliche Anstellung, Dienste zuleisten die Ehre hatte.
+                           Da ich in dieser langen Reihe von Jaren mehr
+                           nach einem reinen bewußtsein erfüllter Pflicht, als nach
+                           fremdem Beifalle gestrebet; so habe ich keine Belobungs-
+                           dekrete aufzuweisen, und wenn ich welche aufzuweisen
+                           haette, so würde es doch meiner Art zu denken wieder-
+                           streben von denselben jezo Gebrauch zumachen; und
+                           muß es dahero dem Ermessen der jeztlebende hohen
+                           Mitglieder ds durchlauchtigsten Hauses anheimstellen,
+                           wie dieselben meine Dienste anzusehen und zu würdig
+                           geruhen wollen: doch glaube ich mich einigermaßen
+                           mit zuversicht auf ds Zeugniß Euerer Hochfürstlichen
+                           Durchlaucht berufen zu dürfen, welche seit Eilf</p>
+                        
+                        <p>
+                           Jaren die Gnade haben mich mit einem ununter-
+                           brochenen Zutrauen zubeehren.
+                           In den für jeden fühlenden Menschen traurig-
+                           sten Zeiten und unter den jeder Vaterländischen
+                           Empfindung schmerzlichsten Begebenheiten, habe
+                           ich meine Dienst – und die eigentlichen Lebens-
+                           Jare des Menschen zugebracht. Die Erlittenheiten
+                           meiner angebornen Herrschaft, haben doppelt
+                           schwer und lebhaft auf mich gewirkt, und, vereiniget
+                           mit eigenen Leiden, einen Krankheits Stof in meinem
+                           Körper niedergelegt, dessen einstige gänzliche Entwikelung,
+                           mich mit der Zeit eine plözliche DienstUnfähigkeit be-
+                           fürchten läßt.
+                           Dieser Fall; der eben so wol nahe als fern sein
+                           kann /: wenn ich nur an ds traurige Schiksal meiner
+                           seligen Mutter denke :/ würde mich in die schmerzlichste
+                           Lage versezen, da ich ohne Vermögen /: der gröste Teil
+                           des von meiner seligen Frau Eingebrachten, wurde im
+                           Dienste zugesezt :/ nebst der Sorge der Selbsterhaltung,
+                           die Pflicht auf mir habe, für den Unterhalt und ds
+                           Fortkommen dreier erwachsener Söhne zu sorgen.
+                           Diese und die weitere Betrachtung, dß noch fernere
+                           Begebenheiten und Veränderungen sich ereignen
+                           könnten, die es mir wünschenswert, ja zur Pflicht</p>
+                        
+                        <p>
+                           machen müßten, über meine künftige Existenz
+                           nicht in Ungewißheit zu schweben, veranlassen
+                           mich in dem Sieben und Vierzigsten Jare meines
+                           Alters, das Durchlauchtigste Hauß, dem ich weit
+                           über die Hälfte desselben mit aller Treue (: das
+                           darf ich doch wol sagen :) gewiedmet habe, untertänigst
+                           zu bitten, mir auf den Fall, daß ich mit oder gegen
+                           meinen Willen mich in die Lage versezt sehen
+                           sollte, den fürstlichen Dienst verlassen zu müßen,
+                           einen Ruhegehalt gnaedigst zuzusichern, und zwar
+                           einen solchen, welchen Euere Hochfürstliche Durch-
+                           laucht und die übrigen hohen Agnaten des Durchlauch-
+                           -tigsten Fürstenhauses selbst für billig erachten
+                           werden.
+                           Ich weiß, daß der Gegenstand meiner unter-
+                           tänigsten Bitte unter die ausserordentlichen gehört:
+                           allein, den saemmtlichen hohen Mitgliedern des
+                           hochfürstlichen Hauses ist nicht minder bekannt,
+                           daß er in diesem Dienste nicht ohne Beispiele ist und
+                           der mir ebenfalls hinlaenglich bekannten Gesinn-
+                           ungen und Handlungsweise derselben, darf ich
+                           hoffen, dß mir gedachte meine untertänigste Bitte
+                           nicht ungnaedig aufgenommen werden wird, und
+                           die vielen und großen Beweise von Gnaden und
+                           Wolwollen, womit Euere Hochfürstliche</p>
+                        
+                        <p>
+                           Durchlaucht mich zu beglüken geruhet haben,
+                           machen mich so kühn auch um Höchst Ihre viel-
+                           vermögende Intercession bei den höchsten Agnaten
+                           ds hochfürstlichen Haußes untertänigst zu bitten.
+                           Mit den in meiner Famille durch mehr
+                           als eine Generation vererbten Gesinnungen der
+                           unverbrüchlichsten Verehrung, Treue und An-
+                           hänglichkeit an ds durchlauchtigste Fürstenhauß,
+                           mit welchen es mich leichter ankommen würde,
+                           ds Leben, als den Dienst deßelben zu verlaßen,
+                           lege ich nun meine untertänigste Bitte Euerer
+                           Hochfürstlichen Durchlaucht zu Füßen und
+                           verharre in tiefster Ehrfurcht
+                           Durchlauchtigste Fürstin und Vormünderin!
+                           Meiner gnädigsten Fürstin und Frau Frau!
+                           Donaueschingen d 12. Juny 1816.
+                           untertaenigster
+                           Oberjägermeister
+                           FvLaßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,731 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (04.08.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>1/</p>
+                        <p><strong>Registernummer (Harris): </strong>113</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0177">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0177</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No. 1.
+                           <br>D. 4 August 1808.
+                           <br>Ich habe eine sehr schlechte Nacht gehabt, meine Colma!
+                           <br>und war bei meinem Erwachen in Schweis gebadet.
+                           <br>Die Ursache davon brauche ich dir nicht zu nennen.
+                           <br>ich hatte durch meinen Vater etwas ganz anderes erwartet,
+                           <br>ja, ich hatte mir wi die kleinen Kinder, auf ein kleines
+                           <br>Geschenk, eine Blume, ein kleines Werk deiner Hände, so
+                           <br>Rechnung gemacht, und du sandtest mir nicht einmal
+                           <br>die Bücher, um die ich Dich wiederholt gebeten hatte;
+                           <br>daß gab mir schon einen Vorgeschmack v. deme was
+                           <br>in Deinem Briefe folgen würde. Ich will nur wenig
+                           <br>Worte über diesen Brief sagen; denn die Gemüts=</p>
+                        
+                        <p>
+                           <br>stimmung in die er mich versezt hat, ist so schrek=
+                           <br>lich, daß ich nicht wage alle meine Empfindung
+                           <br>sprechen zu lassen. Heute noch lies ich mir einen
+                           <br>Arm oder ein Bein abnehmen, die hälfte
+                           <br>meines Blutes gäbe ich darum, daß du diesen Brief
+                           <br>nicht geschrieben hättest; denn ich fürchte sein Ein=
+                           <br>druk wird nimmer mehr verlöschen. Ich hielt Dich
+                           <br>gar nicht zugänglich, gar nicht fähig den Eindruk
+                           <br>eines elenden Geschwäzes anzunehmen; es war einer
+                           <br>deiner schönsten Vorzüge in meinen Auge, das
+                           <br>männliche an dir keine Einflüsterungen und Zwischen=</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>Um 11 Uhr Mittags.
+                           <br>Ich habe auf jener Bank gesessen auf der einst harmonische
+                           <br>Töne die Sprache unserer Herzen vertraten, und auf jener auf
+                           <br>welcher meine Gegenwart, in einer bittern Periode deines Lebens,
+                           <br>dir einst Trost gab. Ich weiß nicht was ich gedacht,
+                           <br>was ich geseufzet habe, ich weis noch nicht wie mir
+                           <br>jezt zu Mute ist, nur eine Idée ist mir klar, nur eines
+                           <br>Wortes erinnre ich mich, das ich mir wiederholt zugerufen
+                           <br>habe. „Es ist nicht möglich, es kann nicht sein, daß
+                           <br>„Betty mich verkannt hat!„ und doch, wenn ich deine
+                           <br>2 lezten Briefe lese, wenn ich an jenen Empfang nach mei=
+                           <br>ner Reise mit deinem Sohn, zurükdenke; so muß ich
+                           <br>gestehen, daß in deinem Innern Etwas ist, daß ich nicht
+                           <br>kenne, nicht erklären kann, und das sich mit</p>
+                        
+                        <p>
+                           <br>deiner himmlischen Sanftmut nicht vereinigen läßst.
+                           <br>Lass mich sprechen, vielleicht wird mir
+                           <br>leichter! Die erste schöne Mähre, daß meine Frau
+                           <br>mir den ganzen Tag am Hals hänge, mit Liebkosung
+                           <br>verfolge, ist eine Lüge, die man dir in keiner guten
+                           <br>absicht aufgebunden haben kann. Schon der Empfang
+                           <br>bei meiner Zurükkunft war sehr unfreundlich, und
+                           <br>2 Tage darauf, war sie auf dem Punkte im Hemde
+                           <br>davon zu laufen. Ich erröte, daß ich Dir, solche
+                           <br>Dinge erzälen mußs! allein, es ist nun einmal an-
+                           <br>gefangen, also nur weiter! lezten Freitag, wollte Sie
+                           <br>in ihrer brutalen Wuth zum Praesidenten laufen um
+                           <br>sich über mich zu beklagen, ich verließs Sie damals
+                           <br>mit der Versicherung, daß Sie auf mich gar keine</p>
+                        
+                        <p>
+                           <br>rüksicht z. nehmen brauche, und daß Ihre Drohungen
+                           <br>alle auf mich keinen Eindruk machten. Ihre Mutter
+                           <br>war gegenwärtig, und ich erwartete bei meiner Zurük-
+                           <br>kunft aus dr Session, die Sache in vollem Gang zu
+                           <br>finden: allein, man hatte sich besonnen und bat
+                           <br>mich um Verzeihung. Das was du vermutest,
+                           <br>hatte in diesen 4 Wochen kaum so oft statt als am
+                           <br>einzigen 21. May, und Gott weiß allein, an Wen ich da-
+                           <br>bei dachte.
+                           <br>Die 2te dumme Sage: daß Sie mich gewiß nicht
+                           <br>ohne Sie werde nach H. gehen lassen, ist so abgeschmakt,
+                           <br>daß ich hätte glauben sollen, nur Menschen die mich nicht
+                           <br>kennen, würden ihr Sie warscheinlich finden. Daß
+                           <br>sie es wünschte, daß sie gerne zu ihrer Schwester</p>
+                        
+                        <p>
+                           <br>nach Vellheim gehen möchte, daß Sie das Geld dazu nicht
+                           <br>hat, daß ich es auch nicht habe, das ist warheit;
+                           <br>daß Sie sagte der ganzen Welt würde es auffallen,
+                           <br>wenn jedes v. uns allein hingehen sollte, daß Sie sich
+                           <br>nur einen Tag in H. aufhalten, und dann zu ihrer
+                           <br>Schwester gehen wollte, ist auch wahr; so wie
+                           <br>meine Antwort; daß ich wegen vielen Geschäften den
+                           <br>Zeitpunkt gar nicht bestimmen könne, wann es mir
+                           <br>möglich sein werde nach H. zu gehen.
+                           <br>Ich bin noch mit einem Teile meiner Relation über das
+                           <br>Geschäfte in Scheer im Rükstande, ich habe noch
+                           <br>eine Relation über diejenigen Wälder die im Heiligenberg:
+                           <br>verkauft werden sollen zu machen, es sind zu dem
+                           <br>mir v. H. v. Sensburg aufgetragenen Geschäfte die</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>Materialien v. den Forstämtern nicht eingelaufen,
+                           <br>es steht noch eine an die General Forst Comission nach
+                           <br>Carlsruhe zu erstattende Relation aus: man hat in
+                           <br>meiner abwesenheit Alles liegen laßen, ich fand also
+                           <br>bei meiner Ankunft einen haufen Current geschäfte
+                           <br>an denen ich unablässig arbeite, und mein theurer Hr.
+                           <br>oheim drohet mir neuerdings mit Prozeß, wenn ich
+                           <br>ihm das Erbschafts Geschäfte nicht ins reine bringe.
+                           <br>Alles das zusamen zwang und berechtigte mich wol zu
+                           <br>sagen, daß ich nicht wißen könne, wann ich nach H.
+                           <br>gehe: unmöglich kannst du mein Colmer! wollen,
+                           <br>daß ich Pflicht und Ehre hintanseze und durch
+                           <br>einen jugendstreich mehr in deinen Augen verliere,
+                           <br>als durch deine Gegenwart gewinne. Willst du es</p>
+                        
+                        <p>
+                           <br>aber doch; so gebiete, Dein Salgar ist bereit dir auch
+                           <br>das Lezte aufzuopfern! –
+                           <br>Ich schreibe an einer Geschichte meines Lebens, für
+                           <br>Dich wollte ich sie mit Liebe schreiben, wie konntest
+                           <br>du da vermuten daß sie in wenigen tagen fertig sein
+                           <br>werde, über jene Verhältnisse v. denen ich schon ein=
+                           <br>mal anfieng kann ich dir jezt nichts sagen; daß ich
+                           <br>Dir für deine grosmütige Anerbietungen nicht ge=
+                           <br>dankt habe, daß verstund sich von selbst, du musstest
+                           <br>so handeln; oder sollen wir uns wie gemeine Menschen
+                           <br>benehmen? – Die Vorbereitung zu allem übrigen,
+                           <br>und zudem hauptsächlich, was unser Schiksal für
+                           <br>die Zukunft fixiren kann, ist daß ich suche
+                           <br>meine zwei ältern Söhne in gute Unterrichts häuser</p>
+                        
+                        <p>
+                           <br>zu bringen; denn bei dem Leben das in meinem
+                           <br>hause herrscht, müßen die armen Jungens an Leib
+                           <br>und Seele zugrund gehen; ich bitte dich also meine
+                           <br>Colma! dich durch Frl. v. Lüzow von jenem Insti=
+                           <br>tute, v. welchem dir H. v. Salm gesprochen hat
+                           <br>Erkundigung einziehen zu lassen, und v. den Wegen,
+                           <br>die man einzuschlagen hat um aufgenommen z. werden,
+                           <br>auch wegen des vorgeschriebenen Alters; ich werde
+                           <br>mich zu gleicher Zeit v. einem bei dem Professor
+                           <br>Wekherlin z. Stuttgard bestehenden Institute, bei dem
+                           <br>Praesidenten Frank zu Hechingen, der seine Buben
+                           <br>dort hat, erkundigen.</p>
+                        
+                        <p>
+                           <br>Ich komme nun zu jenem Teile deines Briefes, wo du
+                           <br>mir vorwirfst, 3 Gelegenheiten dir zu Schreiben ver=
+                           <br>nachlässiget zu haben, ohne mich auch nur über eine
+                           <br>zu entschuldigen.
+                           <br>Warum ich dir Mittwochs nicht schriebe,
+                           <br>habe ich dir, damals gesagt; daß du meinen Brief von
+                           <br>Samstag nicht sollst empfangen haben, ist mir unbe=
+                           <br>greiflich, da du doch alle Vorhergehende so richtig erhieltst.
+                           <br>Gott weiß es, daß ich geschrieben habe; die Doktorin kam
+                           <br>Nachts sehr Späth, und ging den andern Tag vor Sonnen=
+                           <br>aufgang weg - sie blieb nur 3 Minuten bei uns - wie
+                           <br>hätte ich also da Schreiben können? - Wegen dem Brief
+                           <br>vom 30 sten, lasse doch in Möskirch nachfragen, er muß
+                           <br>dort liegen.</p>
+                        
+                        <p>
+                           <br>den 5 t Abends.
+                           <br>4.
+                           <br>Du weißt meine Colma! daß ich diesen Morgen Sizung hatte,
+                           <br>darum konnte ich Dir nicht schreiben; die lezte Nacht
+                           <br>war sehr schlecht, denn an meiner Seite wurde be=
+                           <br>ständig geweint und geseufzet, was zu meinem eignen
+                           <br>Zustande noch fehlte, indessen brach das Gewitter erst
+                           <br>diesen Nachmittag nach Tische los, wo die unschuldigste
+                           <br>Kleinigkeit der Anlas z. einer Szene mit meinen
+                           <br>Weibern wurde, wie ich sie schon lange nicht mehr er=
+                           <br>lebt habe, wobei wieder eine Messer Geschichte mit
+                           <br>vorkam, und dann Postpferde bestellt und wieder ab=
+                           <br>bestellt wurden, das ganze Gewitter löste sich gegen Abend
+                           <br>in einen Regen v. Thränen auf, und wir stehen auf dem</p>
+                        
+                        <p>
+                           <br>alten Punkte, nur so viel ist ausgemacht daß Sie nach
+                           <br>Vellheim z. ihrer Schwester reiset, sobald wir Geld haben.
+                           <br>Du magst nun entscheiden meine Colma! welches aus uns
+                           <br>am meisten zu beneiden, oder zu beklagen ist!
+                           <br>Den 6n August.
+                           <br>Gestern Abends noch, meine theure, ewig geliebte Colma!
+                           <br>erhielte ich deine freundlichen Zeilen vom 4n No 1 richtig.
+                           <br>Für Verachtung hieltest du mein eingebildetes Stillschweigen –
+                           <br>nun, dann bist du wirklich mehr zu bedauren, als die
+                           <br>ärmste Bettler auf der Strasse! Salgar – und Verachtung!!!
+                           <br>Verachtung dessen was Er über alles liebt, über Alles anbetet!
+                           <br>O meine Colma! wie wenig kennest du mich, und wirst du
+                           <br>mich wol je kennen lernen!? —————</p>
+                        
+                        <p>
+                           <br>Sieh, diese Scenen wiederholen sich, jede läst etwas
+                           <br>Bitteres zurük, und am Ende keimt der Same des Miss=
+                           <br>trauens mächtig auf in dem oft verwundeten Herzen.
+                           <br>Ich will nicht anders in deinen Augen erscheinen in
+                           <br>deinen Augen, als ich bin, in meinem Herzen ist ein
+                           <br>Plaz, wer mich da verwundet, den muss ich dann fliehen
+                           <br>oder weñ ich kann, hassen, wer mein kindliches,
+                           <br>unumschränktes Vertrauen verkennt, wer misstrauen
+                           <br>in meine Worte sezt, der hat mich von sich gestossen,
+                           <br>der denkt nicht wie ich. Ist mir an Etwas Liebem
+                           <br>eine Handlung zweifelhaft; so frage ich ohne Groll:
+                           <br>aber zu Vorwürfen verstehe ich mich selbst dann nicht,
+                           <br>wenn ich betrogen bin. Ich habe nun einen Brief</p>
+                        
+                        <p>
+                           <br>v. Dir meine Colma! nach dem ich glauben darf daß Du
+                           <br>einsiehst, wie falsch du mich beschuldiget hast: ich
+                           <br>sollte nun die ersten Blätter dieses Briefes zerreissen:
+                           <br>aber ich kann mich nicht dazu entschliessen, Du
+                           <br>sollst sehen was ich in dieser Zeit empfunden habe,
+                           <br>dies sei meine einzige Rache.
+                           <br>Frage mich nicht, wie es um mein Herz stehet -
+                           <br>oder soll ich dir es sagen, Dir der ich nichts verhelen
+                           <br>solle? – Ich fühle eine ungeheure Leere in meinem
+                           <br>Herzen, ich fühle daß es verwundet ist und in diesem
+                           <br>Augenblike nicht lebet: aber ich empfinde noch
+                           <br>immer deine, und einzig deine Gegenwart darinne, und
+                           <br>ich weiß daß diese es wider zum Leben erweken wird.</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>Hier fallen mir die Worte des Evangeliums ein: qui credit
+                           <br>in me non morietur in aeternum! – So will ich
+                           <br>denn an dich, ewig an Dich glauben, du unbegreifliches
+                           <br>Wesen das mir auf der Halbscheide meiner Laufbahn
+                           <br>das erste Leben gab, und auch jenseits das Lämpchen
+                           <br>der Liebe nie erlöschen lassen wird. Die Wiederholung
+                           <br>deines süssesten Geständnisses, lokt mir ein anderes ab,
+                           <br>das ohne deine freiwillige Äusserung, warscheinlich
+                           <br>ewig in meinem Busen geschlafen hätte! Seit dem
+                           <br>Augenblike da mir kein zweifel mehr über das dein =
+                           <br>und mein = Sein blieb, trug ich immer in meinem
+                           <br>herzen, ja manch mal schon auf meinen Lippen,</p>
+                        
+                        <p>
+                           <br>die gefärliche Frage: Wen liebtest du am meisten?
+                           <br>Nur in dem Momente der seligsten Hingebung,
+                           <br>hätte ich Sie wagen dürfen: allein, da hätte ich lieber
+                           <br>sterben als die Erinnerung an einen Andern in deiner
+                           <br>Seele weken, mögen. Noch ein mal theure Colma!
+                           <br>den heissesten Dank für dein Geständniß, es gab mir
+                           <br>himmlisch süsse Empfindungen! und mein Los werde
+                           <br>immer geworfen wie es wolle; so ist der Gedanke: Ich
+                           <br>war Ihr doch das Süsseste, was Ihr je das Leben gab!
+                           <br>allein genug mich über alles Elend zu erheben.
+                           <br>O meine Colma! fühltest du in deinem Busen
+                           <br>Kraft und Mut wie ich, wie glüklich könnten wir sein!</p>
+                        
+                        <p>
+                           <br>Was Du mir v. Lillys Mutter schreibst, daß ist zum
+                           <br>Theil wahr, an Geistes bildung, besonders an Wissen=
+                           <br>schaftlicher, übertrift sie dich, selbst an Klugheit mag
+                           <br>Sie über dir stehen: aber an reinen menschlichem Werte,
+                           <br>o meine Colma! bist du nicht nur über Sie weit sehr weit
+                           <br>erhaben, sondern weit über alle Menschen, die mir auf
+                           <br>meiner Reise durch die Welt bisher aufgestossen sind. –
+                           <br>Diese liebenswürdige Frau v. der du schreibst, hat mir
+                           <br>am Ende gezeigt, daß sie das Schöne und Gute, aber
+                           <br>sich selbst noch mehr liebt. Darüber aber mehr münd=
+                           <br>lich; denn ich kann nun mit Dir davon sprechen,
+                           <br>was ich nicht im Stande gewesen wäre, eh du von
+                           <br>Ihr angefangen hast.</p>
+                        
+                        <p>
+                           <br>Man will hier wissen, daß du nächstens Besuch v. den
+                           <br>französchen Damen aus Gramchenwies bekommen wirst,
+                           <br>und das warscheinlich während der Anwesenheit des
+                           <br>Praesidenten; der bei seiner Ankunft auch von dir
+                           <br>embrassirt worden sein soll. Je nun! –
+                           <br>Ich könnte das freilich nicht – und – lebe wohl
+                           <br>ich fühle daß ich enden muß. Lebe also wohl
+                           <br>meine Colma! und antworte mir nicht auf das
+                           <br>was dir in meinem Briefe wehe tut – denke
+                           <br>ein wenig an meine Lage und verkenne sobald
+                           <br>nicht wieder deinen Salgar. Ich umarme dich
+                           <br>mit dem heiligen Kusse.</p>
+                        
+                        <p>
+                           <br>trägereien anzunehmen: nun kommen, ein dummer,
+                           <br>besoffener Junge, und ein boshaftes, selbstsüchtiges,
+                           <br>verläumderisches Mädchen, hängen dir ein lächerliches
+                           <br>Mährchen an, das du plözlich und unbedingt glaubest,
+                           <br>und alle Bitterkeit, welche diese Elendigkeit in deinem
+                           <br>Herzen erregte, wird über Mich, über deinen Salgar aus=
+                           <br>gegossen. Ich schreibe dir darüber in der Absicht dich zu
+                           <br>beruhigen, du antwortest mir mit einer neuen Geschichte,
+                           <br>die du eben so unbedingt annnimmst und die aus der
+                           <br>näml: reinen Quelle kömmt. Ihr Menschen und
+                           <br>Götter! und jedes Wesen das Sinn und Empfindung</p>
+                        
+                        <p>
+                           <br>hat, sprecht, um Gottes willen! sprecht: ist das
+                           <br>nicht offenbares Misstrauen! Misstrauen in mich!
+                           <br>Betty! in jenem Augenblike, da du im Stande
+                           <br>warst Misstrauen in deinen Salgar zu sezen, in
+                           <br>eben dem Augenblike, hattest du aufgehört mich
+                           <br>zu lieben! Du, deren Liebe über das Grab hinaus
+                           <br>reichen wollte! – ach, es ist zu vil, zu vil
+                           <br>für mein armes schon so lange gemartertes herz! –
+                           <br>ich kann nicht mehr, ich mus hinaus ins Freie –
+                           <br>vielleicht daß mir die Woltat der Thränen wird.
+                           <br>Colma! warum hast du mir das getan! –</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No. 1.
+                           D. 4 August 1808.
+                           Ich habe eine sehr schlechte Nacht gehabt, meine Colma!
+                           und war bei meinem Erwachen in Schweis gebadet.
+                           Die Ursache davon brauche ich dir nicht zu nennen.
+                           ich hatte durch meinen Vater etwas ganz anderes erwartet,
+                           ja, ich hatte mir wi die kleinen Kinder, auf ein kleines
+                           Geschenk, eine Blume, ein kleines Werk deiner Hände, so
+                           Rechnung gemacht, und du sandtest mir nicht einmal
+                           die Bücher, um die ich Dich wiederholt gebeten hatte;
+                           daß gab mir schon einen Vorgeschmack v. deme was
+                           in Deinem Briefe folgen würde. Ich will nur wenig
+                           Worte über diesen Brief sagen; denn die Gemüts=</p>
+                        
+                        <p>
+                           stimmung in die er mich versezt hat, ist so schrek=
+                           lich, daß ich nicht wage alle meine Empfindung
+                           sprechen zu lassen. Heute noch lies ich mir einen
+                           Arm oder ein Bein abnehmen, die hälfte
+                           meines Blutes gäbe ich darum, daß du diesen Brief
+                           nicht geschrieben hättest; denn ich fürchte sein Ein=
+                           druk wird nimmer mehr verlöschen. Ich hielt Dich
+                           gar nicht zugänglich, gar nicht fähig den Eindruk
+                           eines elenden Geschwäzes anzunehmen; es war einer
+                           deiner schönsten Vorzüge in meinen Auge, das
+                           männliche an dir keine Einflüsterungen und Zwischen=</p>
+                        
+                        <p>
+                           2.
+                           Um 11 Uhr Mittags.
+                           Ich habe auf jener Bank gesessen auf der einst harmonische
+                           Töne die Sprache unserer Herzen vertraten, und auf jener auf
+                           welcher meine Gegenwart, in einer bittern Periode deines Lebens,
+                           dir einst Trost gab. Ich weiß nicht was ich gedacht,
+                           was ich geseufzet habe, ich weis noch nicht wie mir
+                           jezt zu Mute ist, nur eine Idée ist mir klar, nur eines
+                           Wortes erinnre ich mich, das ich mir wiederholt zugerufen
+                           habe. „Es ist nicht möglich, es kann nicht sein, daß
+                           „Betty mich verkannt hat!„ und doch, wenn ich deine
+                           2 lezten Briefe lese, wenn ich an jenen Empfang nach mei=
+                           ner Reise mit deinem Sohn, zurükdenke; so muß ich
+                           gestehen, daß in deinem Innern Etwas ist, daß ich nicht
+                           kenne, nicht erklären kann, und das sich mit</p>
+                        
+                        <p>
+                           deiner himmlischen Sanftmut nicht vereinigen läßst.
+                           Lass mich sprechen, vielleicht wird mir
+                           leichter! Die erste schöne Mähre, daß meine Frau
+                           mir den ganzen Tag am Hals hänge, mit Liebkosung
+                           verfolge, ist eine Lüge, die man dir in keiner guten
+                           absicht aufgebunden haben kann. Schon der Empfang
+                           bei meiner Zurükkunft war sehr unfreundlich, und
+                           2 Tage darauf, war sie auf dem Punkte im Hemde
+                           davon zu laufen. Ich erröte, daß ich Dir, solche
+                           Dinge erzälen mußs! allein, es ist nun einmal an-
+                           gefangen, also nur weiter! lezten Freitag, wollte Sie
+                           in ihrer brutalen Wuth zum Praesidenten laufen um
+                           sich über mich zu beklagen, ich verließs Sie damals
+                           mit der Versicherung, daß Sie auf mich gar keine</p>
+                        
+                        <p>
+                           rüksicht z. nehmen brauche, und daß Ihre Drohungen
+                           alle auf mich keinen Eindruk machten. Ihre Mutter
+                           war gegenwärtig, und ich erwartete bei meiner Zurük-
+                           kunft aus dr Session, die Sache in vollem Gang zu
+                           finden: allein, man hatte sich besonnen und bat
+                           mich um Verzeihung. Das was du vermutest,
+                           hatte in diesen 4 Wochen kaum so oft statt als am
+                           einzigen 21. May, und Gott weiß allein, an Wen ich da-
+                           bei dachte.
+                           Die 2te dumme Sage: daß Sie mich gewiß nicht
+                           ohne Sie werde nach H. gehen lassen, ist so abgeschmakt,
+                           daß ich hätte glauben sollen, nur Menschen die mich nicht
+                           kennen, würden ihr Sie warscheinlich finden. Daß
+                           sie es wünschte, daß sie gerne zu ihrer Schwester</p>
+                        
+                        <p>
+                           nach Vellheim gehen möchte, daß Sie das Geld dazu nicht
+                           hat, daß ich es auch nicht habe, das ist warheit;
+                           daß Sie sagte der ganzen Welt würde es auffallen,
+                           wenn jedes v. uns allein hingehen sollte, daß Sie sich
+                           nur einen Tag in H. aufhalten, und dann zu ihrer
+                           Schwester gehen wollte, ist auch wahr; so wie
+                           meine Antwort; daß ich wegen vielen Geschäften den
+                           Zeitpunkt gar nicht bestimmen könne, wann es mir
+                           möglich sein werde nach H. zu gehen.
+                           Ich bin noch mit einem Teile meiner Relation über das
+                           Geschäfte in Scheer im Rükstande, ich habe noch
+                           eine Relation über diejenigen Wälder die im Heiligenberg:
+                           verkauft werden sollen zu machen, es sind zu dem
+                           mir v. H. v. Sensburg aufgetragenen Geschäfte die</p>
+                        
+                        <p>
+                           3.
+                           Materialien v. den Forstämtern nicht eingelaufen,
+                           es steht noch eine an die General Forst Comission nach
+                           Carlsruhe zu erstattende Relation aus: man hat in
+                           meiner abwesenheit Alles liegen laßen, ich fand also
+                           bei meiner Ankunft einen haufen Current geschäfte
+                           an denen ich unablässig arbeite, und mein theurer Hr.
+                           oheim drohet mir neuerdings mit Prozeß, wenn ich
+                           ihm das Erbschafts Geschäfte nicht ins reine bringe.
+                           Alles das zusamen zwang und berechtigte mich wol zu
+                           sagen, daß ich nicht wißen könne, wann ich nach H.
+                           gehe: unmöglich kannst du mein Colmer! wollen,
+                           daß ich Pflicht und Ehre hintanseze und durch
+                           einen jugendstreich mehr in deinen Augen verliere,
+                           als durch deine Gegenwart gewinne. Willst du es</p>
+                        
+                        <p>
+                           aber doch; so gebiete, Dein Salgar ist bereit dir auch
+                           das Lezte aufzuopfern! –
+                           Ich schreibe an einer Geschichte meines Lebens, für
+                           Dich wollte ich sie mit Liebe schreiben, wie konntest
+                           du da vermuten daß sie in wenigen tagen fertig sein
+                           werde, über jene Verhältnisse v. denen ich schon ein=
+                           mal anfieng kann ich dir jezt nichts sagen; daß ich
+                           Dir für deine grosmütige Anerbietungen nicht ge=
+                           dankt habe, daß verstund sich von selbst, du musstest
+                           so handeln; oder sollen wir uns wie gemeine Menschen
+                           benehmen? – Die Vorbereitung zu allem übrigen,
+                           und zudem hauptsächlich, was unser Schiksal für
+                           die Zukunft fixiren kann, ist daß ich suche
+                           meine zwei ältern Söhne in gute Unterrichts häuser</p>
+                        
+                        <p>
+                           zu bringen; denn bei dem Leben das in meinem
+                           hause herrscht, müßen die armen Jungens an Leib
+                           und Seele zugrund gehen; ich bitte dich also meine
+                           Colma! dich durch Frl. v. Lüzow von jenem Insti=
+                           tute, v. welchem dir H. v. Salm gesprochen hat
+                           Erkundigung einziehen zu lassen, und v. den Wegen,
+                           die man einzuschlagen hat um aufgenommen z. werden,
+                           auch wegen des vorgeschriebenen Alters; ich werde
+                           mich zu gleicher Zeit v. einem bei dem Professor
+                           Wekherlin z. Stuttgard bestehenden Institute, bei dem
+                           Praesidenten Frank zu Hechingen, der seine Buben
+                           dort hat, erkundigen.</p>
+                        
+                        <p>
+                           Ich komme nun zu jenem Teile deines Briefes, wo du
+                           mir vorwirfst, 3 Gelegenheiten dir zu Schreiben ver=
+                           nachlässiget zu haben, ohne mich auch nur über eine
+                           zu entschuldigen.
+                           Warum ich dir Mittwochs nicht schriebe,
+                           habe ich dir, damals gesagt; daß du meinen Brief von
+                           Samstag nicht sollst empfangen haben, ist mir unbe=
+                           greiflich, da du doch alle Vorhergehende so richtig erhieltst.
+                           Gott weiß es, daß ich geschrieben habe; die Doktorin kam
+                           Nachts sehr Späth, und ging den andern Tag vor Sonnen=
+                           aufgang weg - sie blieb nur 3 Minuten bei uns - wie
+                           hätte ich also da Schreiben können? - Wegen dem Brief
+                           vom 30 sten, lasse doch in Möskirch nachfragen, er muß
+                           dort liegen.</p>
+                        
+                        <p>
+                           den 5 t Abends.
+                           4.
+                           Du weißt meine Colma! daß ich diesen Morgen Sizung hatte,
+                           darum konnte ich Dir nicht schreiben; die lezte Nacht
+                           war sehr schlecht, denn an meiner Seite wurde be=
+                           ständig geweint und geseufzet, was zu meinem eignen
+                           Zustande noch fehlte, indessen brach das Gewitter erst
+                           diesen Nachmittag nach Tische los, wo die unschuldigste
+                           Kleinigkeit der Anlas z. einer Szene mit meinen
+                           Weibern wurde, wie ich sie schon lange nicht mehr er=
+                           lebt habe, wobei wieder eine Messer Geschichte mit
+                           vorkam, und dann Postpferde bestellt und wieder ab=
+                           bestellt wurden, das ganze Gewitter löste sich gegen Abend
+                           in einen Regen v. Thränen auf, und wir stehen auf dem</p>
+                        
+                        <p>
+                           alten Punkte, nur so viel ist ausgemacht daß Sie nach
+                           Vellheim z. ihrer Schwester reiset, sobald wir Geld haben.
+                           Du magst nun entscheiden meine Colma! welches aus uns
+                           am meisten zu beneiden, oder zu beklagen ist!
+                           Den 6n August.
+                           Gestern Abends noch, meine theure, ewig geliebte Colma!
+                           erhielte ich deine freundlichen Zeilen vom 4n No 1 richtig.
+                           Für Verachtung hieltest du mein eingebildetes Stillschweigen –
+                           nun, dann bist du wirklich mehr zu bedauren, als die
+                           ärmste Bettler auf der Strasse! Salgar – und Verachtung!!!
+                           Verachtung dessen was Er über alles liebt, über Alles anbetet!
+                           O meine Colma! wie wenig kennest du mich, und wirst du
+                           mich wol je kennen lernen!? —————</p>
+                        
+                        <p>
+                           Sieh, diese Scenen wiederholen sich, jede läst etwas
+                           Bitteres zurük, und am Ende keimt der Same des Miss=
+                           trauens mächtig auf in dem oft verwundeten Herzen.
+                           Ich will nicht anders in deinen Augen erscheinen in
+                           deinen Augen, als ich bin, in meinem Herzen ist ein
+                           Plaz, wer mich da verwundet, den muss ich dann fliehen
+                           oder weñ ich kann, hassen, wer mein kindliches,
+                           unumschränktes Vertrauen verkennt, wer misstrauen
+                           in meine Worte sezt, der hat mich von sich gestossen,
+                           der denkt nicht wie ich. Ist mir an Etwas Liebem
+                           eine Handlung zweifelhaft; so frage ich ohne Groll:
+                           aber zu Vorwürfen verstehe ich mich selbst dann nicht,
+                           wenn ich betrogen bin. Ich habe nun einen Brief</p>
+                        
+                        <p>
+                           v. Dir meine Colma! nach dem ich glauben darf daß Du
+                           einsiehst, wie falsch du mich beschuldiget hast: ich
+                           sollte nun die ersten Blätter dieses Briefes zerreissen:
+                           aber ich kann mich nicht dazu entschliessen, Du
+                           sollst sehen was ich in dieser Zeit empfunden habe,
+                           dies sei meine einzige Rache.
+                           Frage mich nicht, wie es um mein Herz stehet -
+                           oder soll ich dir es sagen, Dir der ich nichts verhelen
+                           solle? – Ich fühle eine ungeheure Leere in meinem
+                           Herzen, ich fühle daß es verwundet ist und in diesem
+                           Augenblike nicht lebet: aber ich empfinde noch
+                           immer deine, und einzig deine Gegenwart darinne, und
+                           ich weiß daß diese es wider zum Leben erweken wird.</p>
+                        
+                        <p>
+                           5.
+                           Hier fallen mir die Worte des Evangeliums ein: qui credit
+                           in me non morietur in aeternum! – So will ich
+                           denn an dich, ewig an Dich glauben, du unbegreifliches
+                           Wesen das mir auf der Halbscheide meiner Laufbahn
+                           das erste Leben gab, und auch jenseits das Lämpchen
+                           der Liebe nie erlöschen lassen wird. Die Wiederholung
+                           deines süssesten Geständnisses, lokt mir ein anderes ab,
+                           das ohne deine freiwillige Äusserung, warscheinlich
+                           ewig in meinem Busen geschlafen hätte! Seit dem
+                           Augenblike da mir kein zweifel mehr über das dein =
+                           und mein = Sein blieb, trug ich immer in meinem
+                           herzen, ja manch mal schon auf meinen Lippen,</p>
+                        
+                        <p>
+                           die gefärliche Frage: Wen liebtest du am meisten?
+                           Nur in dem Momente der seligsten Hingebung,
+                           hätte ich Sie wagen dürfen: allein, da hätte ich lieber
+                           sterben als die Erinnerung an einen Andern in deiner
+                           Seele weken, mögen. Noch ein mal theure Colma!
+                           den heissesten Dank für dein Geständniß, es gab mir
+                           himmlisch süsse Empfindungen! und mein Los werde
+                           immer geworfen wie es wolle; so ist der Gedanke: Ich
+                           war Ihr doch das Süsseste, was Ihr je das Leben gab!
+                           allein genug mich über alles Elend zu erheben.
+                           O meine Colma! fühltest du in deinem Busen
+                           Kraft und Mut wie ich, wie glüklich könnten wir sein!</p>
+                        
+                        <p>
+                           Was Du mir v. Lillys Mutter schreibst, daß ist zum
+                           Theil wahr, an Geistes bildung, besonders an Wissen=
+                           schaftlicher, übertrift sie dich, selbst an Klugheit mag
+                           Sie über dir stehen: aber an reinen menschlichem Werte,
+                           o meine Colma! bist du nicht nur über Sie weit sehr weit
+                           erhaben, sondern weit über alle Menschen, die mir auf
+                           meiner Reise durch die Welt bisher aufgestossen sind. –
+                           Diese liebenswürdige Frau v. der du schreibst, hat mir
+                           am Ende gezeigt, daß sie das Schöne und Gute, aber
+                           sich selbst noch mehr liebt. Darüber aber mehr münd=
+                           lich; denn ich kann nun mit Dir davon sprechen,
+                           was ich nicht im Stande gewesen wäre, eh du von
+                           Ihr angefangen hast.</p>
+                        
+                        <p>
+                           Man will hier wissen, daß du nächstens Besuch v. den
+                           französchen Damen aus Gramchenwies bekommen wirst,
+                           und das warscheinlich während der Anwesenheit des
+                           Praesidenten; der bei seiner Ankunft auch von dir
+                           embrassirt worden sein soll. Je nun! –
+                           Ich könnte das freilich nicht – und – lebe wohl
+                           ich fühle daß ich enden muß. Lebe also wohl
+                           meine Colma! und antworte mir nicht auf das
+                           was dir in meinem Briefe wehe tut – denke
+                           ein wenig an meine Lage und verkenne sobald
+                           nicht wieder deinen Salgar. Ich umarme dich
+                           mit dem heiligen Kusse.</p>
+                        
+                        <p>
+                           trägereien anzunehmen: nun kommen, ein dummer,
+                           besoffener Junge, und ein boshaftes, selbstsüchtiges,
+                           verläumderisches Mädchen, hängen dir ein lächerliches
+                           Mährchen an, das du plözlich und unbedingt glaubest,
+                           und alle Bitterkeit, welche diese Elendigkeit in deinem
+                           Herzen erregte, wird über Mich, über deinen Salgar aus=
+                           gegossen. Ich schreibe dir darüber in der Absicht dich zu
+                           beruhigen, du antwortest mir mit einer neuen Geschichte,
+                           die du eben so unbedingt annnimmst und die aus der
+                           näml: reinen Quelle kömmt. Ihr Menschen und
+                           Götter! und jedes Wesen das Sinn und Empfindung</p>
+                        
+                        <p>
+                           hat, sprecht, um Gottes willen! sprecht: ist das
+                           nicht offenbares Misstrauen! Misstrauen in mich!
+                           Betty! in jenem Augenblike, da du im Stande
+                           warst Misstrauen in deinen Salgar zu sezen, in
+                           eben dem Augenblike, hattest du aufgehört mich
+                           zu lieben! Du, deren Liebe über das Grab hinaus
+                           reichen wollte! – ach, es ist zu vil, zu vil
+                           für mein armes schon so lange gemartertes herz! –
+                           ich kann nicht mehr, ich mus hinaus ins Freie –
+                           vielleicht daß mir die Woltat der Thränen wird.
+                           Colma! warum hast du mir das getan! –</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

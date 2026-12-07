@@ -1,0 +1,407 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (25.03.1813).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>296</p>
+                        <p><strong>Registernummer (Harris): </strong>174</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0258">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0258</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>296
+                           <br>Durchlaugtigste
+                           <br>gnädigste Fürstin!
+                           <br>Ich bin doch einsehr glüklicher Mensch, dß ich einmal etwas habe
+                           <br>zu wege bringen können, was Euer Durchlaucht eben so wichtig als
+                           <br>nüzlich und angenehm sein muß! Ich wünsche mir selbst tausend
+                           <br>Glük z. der glüklich Entwikelung der Wirtemberger Angelegenheit.
+                           <br>Nun aber gnädigste Frau! soll dis aber auch sobald ich
+                           <br>nach Heiligenberg komme, meine erste Arbeit sein, und nichts
+                           <br>vermögen mich vor Beendigung von derselben abzuziehen.
+                           <br>Den Josephs Tag habe ich freilich im Walde, aber nicht so alleine
+                           <br>und ungestört zugebracht, als ich es wünschte; denn Mittags speist,
+                           <br>wir en famille im Forsthause. Euer Durchlaucht können nicht
+                           <br>glauben, wie viel noch in diesem Tiergarten zu tun ist.
+                           <br>vor allem müßen 2 neue Torhäuser erbaut, und noch
+                           <br>ein Par Heüschuppen errichtet werden, dann sind noch
+                           <br>vor Eintritt ds Sommers 3 bis 4 Teiche für ds Wild anzu-
+                           <br>legen. Da dise Etablißements für die ganze Dauer ds
+                           <br>Tiergartens bleibend sein sollen; so ist hiebei nichts
+                           <br>zu übereilen, und so wol die Auswal der Pläze hiezu,</p>
+                        
+                        <p>
+                           <br>auch die Form und Art der Anlage, wol zu überlegen.
+                           <br>dann folgt die Ausstekung eines Communikazions-
+                           <br>weges mit der Chaussée, und die Bestimmung und
+                           <br>Ausstekung der Sulzen, Hochstände und Wild- und brunfht
+                           <br>äker, die alle sogleich angelegt werden müßen.
+                           <br>das Abbrechen ds alten zauns um den Bachzimmerer
+                           <br>Tiergarten, und seine Verwendung, und Verwertung,
+                           <br>und eine Menge anderer Details die mir zugefallen
+                           <br>sind, Erfordern mehr Zeit als man wol glauben
+                           <br>möchte. Ich klage nicht darüber und thue es gerne, da es einen
+                           <br>Zwek hat: allein, was mich unendlich aufhält und langweilt,
+                           <br>ist die langwierige schriftliche Communication mit den fürstl
+                           <br>Kollegien, mit den Departements und Subalternen über
+                           <br>alle diese gegenstände.
+                           <br>Mit Vergnügen ersehe ich aus Ew. D. gdg
+                           <br>Schreiben, dß H Merkes sich endlich entschloßen hat, wieder einmal
+                           <br>seine milde Hand auf zuthun. Einige Rimeßen, eh sich ds
+                           <br>Kriegs theater zwischen uns und diese Finanzquelle stellen</p>
+                        
+                        <p>
+                           <br>könnte, dürften nicht überflüßig sein, besonders, wenn, wie E. D. aus
+                           <br>dem Schreiben unsers H. BurgCapellans Kietschi werden erseh
+                           <br>haben, wirklich einige gelegene Grundstüke um Eppishaus
+                           <br>sollten acquirirt werden können.
+                           <br>Meine gnädigste Fürstin, ist wohl sehr gut, auf ds Geld ds
+                           <br>mir v. Regensburg kommen soll, so fleißig bedacht zu sein.
+                           <br>Noch habe ich unter meinen Schriften nicht die Note auffind
+                           <br>können, wo ich die Absendung der Rechnung an d. sel: Hofrath
+                           <br>Kaiser verzeichnet habe. Recht sehr hat mich die Idée E. D.
+                           <br>dies Geld zum Ankauf eines Reitpferdes zu verwend,
+                           <br>gerührt. Meine beste Fürstin! ist immer für Ihren treuen
+                           <br>Diener und sein Wolbefinden besorgt! aber zur Anschaffg
+                           <br>eines Reitpferdes wird dies Geld schwerlich hinreich, meine
+                           <br>Ausgaben belaufen sich, so viel ich mich erinnere aufs
+                           <br>höchste auf ein Par hundert Gulden, und mit einem Pre-
+                           <br>sent in Geld wird man mich hoffentlich verschonen;
+                           <br>auch mächte ich mir ein Gewißen mach eines anzunehn
+                           <br>da meine Arbeit kein Resultat gehabt hat.</p>
+                        
+                        <p>
+                           <br>Ich danke E. D. untertänigst für die gnädige Anweisung des
+                           <br>Besoldungs weines, worüber ich nun dieser tage die Notifi-
+                           <br>zirung v. der Fürstl Domainenkanzlei erwarte. Dann
+                           <br>hat unser Erbschafts Geschäfte ein Ende. Es traf jedem
+                           <br>aus uns 2525 f, da ich aber mit meinen Geschwistern
+                           <br>v. meiner Mutter und meiner Tante her eine Abrech-
+                           <br>nung hatte; so mußte ich ihnen nicht nur mein ganzes
+                           <br>väterliches Erbe hinlaßen, und bekam weniger als
+                           <br>nichts, indem ich ihnen noch über tausend Thaler
+                           <br>schuldig bleibe. So ist es mir mein ganzes Leben hindurch
+                           <br>überall und allezeit ergangen. Pluto wollte nie bei mir
+                           <br>einkehren, und wenn ersich auf einen augenblik sehen
+                           <br>ließ; so war es immer, um schon im nächsten darauf
+                           <br>wieder Abschied zu nehmen. In Gottes Namen!
+                           <br>Mit dem zurükgekommenen und über die Großmuth
+                           <br>E. D. entzükten Schreiner, werde ich wegen den zu bestellend
+                           <br>Meubles sprech und accordiren. Alexander hat sich schon
+                           <br>erklärt seine schönsten Wachholder herzugeben.</p>
+                        
+                        <p>
+                           <br>Auffenberg, ist wie uns heute H. Hofmarschall erzält hat, entzükt
+                           <br>über ds gnädige Handschreiben E: D: allein, auf mir, dem
+                           <br>unschuldigen Werkzeuge, ruhet noch immer seine Ungnade
+                           <br>zentnerschwer. Freiberg war der einzige, der von dem ge-
+                           <br>sammten hiesigen Publikum, sich allein gewürdiget hat,
+                           <br>uns sein Beileid u. Teilname über unsern Verlurst,
+                           <br>persönlich zubezeugen.
+                           <br>Hug schrieb mir einen sehr traurigen Brief, er ist hypo-
+                           <br>chondrischer und menschenfeindlicher als je in seinem Leben,
+                           <br>und sieht alles in der dunkelsten Farbe. Seine neue
+                           <br>bekanntschaft mit Mlle. Sulamith, war mir noch ganz neu
+                           <br>denn seine nächsten Freunde erfaren selten oder nie auf
+                           <br>was für Eyern er brütet.
+                           <br>Schwerlich gnädigste Frau! hätte ich angenehmer überrascht werden
+                           <br>können, als durch ds liebe, liebliche Geschenk geschehen ist, dß
+                           <br>meine beste Fürstin! meinem Namens Feste nachzusenden ge-
+                           <br>ruhet hat. Ein wahres Ojägermeisters Glaß, von vortreflicher
+                           <br>Arbeit. Es hat allgemeinen Beifall gefunden, und ist mir unendlich</p>
+                        
+                        <p>
+                           <br>lieb und Theuer. Meine Augen ruhen mit Wolgefallen darauf
+                           <br>und sein Rand wird nie v. meinen Lippen berührt, ohne der
+                           <br>angebetheten Geberin innigen Dank zuzutrinken.
+                           <br>d. 25.t Abends.
+                           <br>Tausend Dank gnädigste Fürstin! für die theuren Zeilen, die
+                           <br>mir der Bote diesen Mittag brachte als ich bei Tische saß.
+                           <br>Freilich werde ich nun bald kommen und so glüklich sein
+                           <br>mündlich den Versuch zu wagen der edelsten, besten,
+                           <br>liebenswürdigsten aller teutsch. Frauen, meinen innigst
+                           <br>Dank auszudrük. allein noch kann ich den Tag nicht
+                           <br>bestimmen, wenigstens heute nicht. Jezt will ich nur,
+                           <br>um den Boten nicht aufzuhalt, den Vorschlag S.r Durchl.
+                           <br>ds Fürsten v. Hohenlohe, dem ich mich so wie der durchl Braut
+                           <br>zu gnaden empfehle, beantwort. Künftig Montag abends
+                           <br>werd, Koller u. ich den Fürsten in dem Jagdhaus z. Bachzimmern
+                           <br>erwarten u. ds Übrige wird sich dann geben. Wenn er
+                           <br>unterwegs Iffozirch aufgabeln will; so werd die H. H. um so
+                           <br>lustiger zusammen sein. Bei disem Anlaße muß ich mich unter-</p>
+                        
+                        <p>
+                           <br>tänigst anfragen, ob ich in Babzimern d. Fürsten auf Kosten E. D.
+                           <br>z. bewirten, oder es ihm z. überlaßen habe, sich z. beköstigen?
+                           <br>Ich bitte E. D. dem Fürst ein Par Zeilen für mich zu geben, worinn ich
+                           <br>verhaltungs befehle bekomme.
+                           <br>Meine Rührung über den Brief meines
+                           <br>gnädigsten jungen Herren ist zu groß als dß ich im Stande
+                           <br>wäre sie auszudrük. Gott segen, Gott erhalte ihn, und leite
+                           <br>ihn auf seinen Wegen!
+                           <br>Noch ist auf dem Schwarzwalde an keine auer-
+                           <br>hahnen Palz zu denke, man fährt da neuerdings in Schlitt.
+                           <br>Die Befehle E. D. hierüber werd pünktlich vollzogen werd.
+                           <br>Ich empfehle mich unterthänigst zu gnad und verharre
+                           <br>in tiefster Verehrung
+                           <br>Euer Durchlaucht!
+                           <br>dankbarster treuester
+                           <br>Laiberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           296
+                           Durchlaugtigste
+                           gnädigste Fürstin!
+                           Ich bin doch einsehr glüklicher Mensch, dß ich einmal etwas habe
+                           zu wege bringen können, was Euer Durchlaucht eben so wichtig als
+                           nüzlich und angenehm sein muß! Ich wünsche mir selbst tausend
+                           Glük z. der glüklich Entwikelung der Wirtemberger Angelegenheit.
+                           Nun aber gnädigste Frau! soll dis aber auch sobald ich
+                           nach Heiligenberg komme, meine erste Arbeit sein, und nichts
+                           vermögen mich vor Beendigung von derselben abzuziehen.
+                           Den Josephs Tag habe ich freilich im Walde, aber nicht so alleine
+                           und ungestört zugebracht, als ich es wünschte; denn Mittags speist,
+                           wir en famille im Forsthause. Euer Durchlaucht können nicht
+                           glauben, wie viel noch in diesem Tiergarten zu tun ist.
+                           vor allem müßen 2 neue Torhäuser erbaut, und noch
+                           ein Par Heüschuppen errichtet werden, dann sind noch
+                           vor Eintritt ds Sommers 3 bis 4 Teiche für ds Wild anzu-
+                           legen. Da dise Etablißements für die ganze Dauer ds
+                           Tiergartens bleibend sein sollen; so ist hiebei nichts
+                           zu übereilen, und so wol die Auswal der Pläze hiezu,</p>
+                        
+                        <p>
+                           auch die Form und Art der Anlage, wol zu überlegen.
+                           dann folgt die Ausstekung eines Communikazions-
+                           weges mit der Chaussée, und die Bestimmung und
+                           Ausstekung der Sulzen, Hochstände und Wild- und brunfht
+                           äker, die alle sogleich angelegt werden müßen.
+                           das Abbrechen ds alten zauns um den Bachzimmerer
+                           Tiergarten, und seine Verwendung, und Verwertung,
+                           und eine Menge anderer Details die mir zugefallen
+                           sind, Erfordern mehr Zeit als man wol glauben
+                           möchte. Ich klage nicht darüber und thue es gerne, da es einen
+                           Zwek hat: allein, was mich unendlich aufhält und langweilt,
+                           ist die langwierige schriftliche Communication mit den fürstl
+                           Kollegien, mit den Departements und Subalternen über
+                           alle diese gegenstände.
+                           Mit Vergnügen ersehe ich aus Ew. D. gdg
+                           Schreiben, dß H Merkes sich endlich entschloßen hat, wieder einmal
+                           seine milde Hand auf zuthun. Einige Rimeßen, eh sich ds
+                           Kriegs theater zwischen uns und diese Finanzquelle stellen</p>
+                        
+                        <p>
+                           könnte, dürften nicht überflüßig sein, besonders, wenn, wie E. D. aus
+                           dem Schreiben unsers H. BurgCapellans Kietschi werden erseh
+                           haben, wirklich einige gelegene Grundstüke um Eppishaus
+                           sollten acquirirt werden können.
+                           Meine gnädigste Fürstin, ist wohl sehr gut, auf ds Geld ds
+                           mir v. Regensburg kommen soll, so fleißig bedacht zu sein.
+                           Noch habe ich unter meinen Schriften nicht die Note auffind
+                           können, wo ich die Absendung der Rechnung an d. sel: Hofrath
+                           Kaiser verzeichnet habe. Recht sehr hat mich die Idée E. D.
+                           dies Geld zum Ankauf eines Reitpferdes zu verwend,
+                           gerührt. Meine beste Fürstin! ist immer für Ihren treuen
+                           Diener und sein Wolbefinden besorgt! aber zur Anschaffg
+                           eines Reitpferdes wird dies Geld schwerlich hinreich, meine
+                           Ausgaben belaufen sich, so viel ich mich erinnere aufs
+                           höchste auf ein Par hundert Gulden, und mit einem Pre-
+                           sent in Geld wird man mich hoffentlich verschonen;
+                           auch mächte ich mir ein Gewißen mach eines anzunehn
+                           da meine Arbeit kein Resultat gehabt hat.</p>
+                        
+                        <p>
+                           Ich danke E. D. untertänigst für die gnädige Anweisung des
+                           Besoldungs weines, worüber ich nun dieser tage die Notifi-
+                           zirung v. der Fürstl Domainenkanzlei erwarte. Dann
+                           hat unser Erbschafts Geschäfte ein Ende. Es traf jedem
+                           aus uns 2525 f, da ich aber mit meinen Geschwistern
+                           v. meiner Mutter und meiner Tante her eine Abrech-
+                           nung hatte; so mußte ich ihnen nicht nur mein ganzes
+                           väterliches Erbe hinlaßen, und bekam weniger als
+                           nichts, indem ich ihnen noch über tausend Thaler
+                           schuldig bleibe. So ist es mir mein ganzes Leben hindurch
+                           überall und allezeit ergangen. Pluto wollte nie bei mir
+                           einkehren, und wenn ersich auf einen augenblik sehen
+                           ließ; so war es immer, um schon im nächsten darauf
+                           wieder Abschied zu nehmen. In Gottes Namen!
+                           Mit dem zurükgekommenen und über die Großmuth
+                           E. D. entzükten Schreiner, werde ich wegen den zu bestellend
+                           Meubles sprech und accordiren. Alexander hat sich schon
+                           erklärt seine schönsten Wachholder herzugeben.</p>
+                        
+                        <p>
+                           Auffenberg, ist wie uns heute H. Hofmarschall erzält hat, entzükt
+                           über ds gnädige Handschreiben E: D: allein, auf mir, dem
+                           unschuldigen Werkzeuge, ruhet noch immer seine Ungnade
+                           zentnerschwer. Freiberg war der einzige, der von dem ge-
+                           sammten hiesigen Publikum, sich allein gewürdiget hat,
+                           uns sein Beileid u. Teilname über unsern Verlurst,
+                           persönlich zubezeugen.
+                           Hug schrieb mir einen sehr traurigen Brief, er ist hypo-
+                           chondrischer und menschenfeindlicher als je in seinem Leben,
+                           und sieht alles in der dunkelsten Farbe. Seine neue
+                           bekanntschaft mit Mlle. Sulamith, war mir noch ganz neu
+                           denn seine nächsten Freunde erfaren selten oder nie auf
+                           was für Eyern er brütet.
+                           Schwerlich gnädigste Frau! hätte ich angenehmer überrascht werden
+                           können, als durch ds liebe, liebliche Geschenk geschehen ist, dß
+                           meine beste Fürstin! meinem Namens Feste nachzusenden ge-
+                           ruhet hat. Ein wahres Ojägermeisters Glaß, von vortreflicher
+                           Arbeit. Es hat allgemeinen Beifall gefunden, und ist mir unendlich</p>
+                        
+                        <p>
+                           lieb und Theuer. Meine Augen ruhen mit Wolgefallen darauf
+                           und sein Rand wird nie v. meinen Lippen berührt, ohne der
+                           angebetheten Geberin innigen Dank zuzutrinken.
+                           d. 25.t Abends.
+                           Tausend Dank gnädigste Fürstin! für die theuren Zeilen, die
+                           mir der Bote diesen Mittag brachte als ich bei Tische saß.
+                           Freilich werde ich nun bald kommen und so glüklich sein
+                           mündlich den Versuch zu wagen der edelsten, besten,
+                           liebenswürdigsten aller teutsch. Frauen, meinen innigst
+                           Dank auszudrük. allein noch kann ich den Tag nicht
+                           bestimmen, wenigstens heute nicht. Jezt will ich nur,
+                           um den Boten nicht aufzuhalt, den Vorschlag S.r Durchl.
+                           ds Fürsten v. Hohenlohe, dem ich mich so wie der durchl Braut
+                           zu gnaden empfehle, beantwort. Künftig Montag abends
+                           werd, Koller u. ich den Fürsten in dem Jagdhaus z. Bachzimmern
+                           erwarten u. ds Übrige wird sich dann geben. Wenn er
+                           unterwegs Iffozirch aufgabeln will; so werd die H. H. um so
+                           lustiger zusammen sein. Bei disem Anlaße muß ich mich unter-</p>
+                        
+                        <p>
+                           tänigst anfragen, ob ich in Babzimern d. Fürsten auf Kosten E. D.
+                           z. bewirten, oder es ihm z. überlaßen habe, sich z. beköstigen?
+                           Ich bitte E. D. dem Fürst ein Par Zeilen für mich zu geben, worinn ich
+                           verhaltungs befehle bekomme.
+                           Meine Rührung über den Brief meines
+                           gnädigsten jungen Herren ist zu groß als dß ich im Stande
+                           wäre sie auszudrük. Gott segen, Gott erhalte ihn, und leite
+                           ihn auf seinen Wegen!
+                           Noch ist auf dem Schwarzwalde an keine auer-
+                           hahnen Palz zu denke, man fährt da neuerdings in Schlitt.
+                           Die Befehle E. D. hierüber werd pünktlich vollzogen werd.
+                           Ich empfehle mich unterthänigst zu gnad und verharre
+                           in tiefster Verehrung
+                           Euer Durchlaucht!
+                           dankbarster treuester
+                           Laiberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,453 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Adam Pupikofer (29.11.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 46/5</p>
+                        <p><strong>Registernummer (Laßberg): </strong>321</p>
+                        <p><strong>Registernummer (Harris): </strong>751</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=dXkKAAAAIAAJ">Johannes Meyer, Briefwechsel zwischen J. von Laszberg und Johann Adam Pupikofer. In:
+                              Alemannia 15 (1887), S. 231-88, S. 264-67</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>321.
+                           <br>Ex villa Epponis 29 Novbrs 1830.
+                           <br>Clarissime Pupikofere!
+                           <br>Daß ich die epistel ddto. 25 erst heute den 29. per Sulgen
+                           <br>et Erlen erhalten habe, sezet mich mer in verwunderung
+                           <br>als Ire seit mereren wochen unterbliebenen besuche
+                           <br>in der villa Epponis; denn, wenn man selbst unwol ist,
+                           <br>gehet man eben so wenig gerne zu langweiligen kranken, als
+                           <br>zum tanze, und krank war ich nur allzulange an einem ser
+                           <br>heftigen Stekkatharr; so daß ich nur mit anstrengung
+                           <br>sprechen konnte. Vor ein par tagen bekam ich von einem
+                           <br>rauchenden ofen ein DaCapo, heute gehet es aber schon wieder
+                           <br>besser. Indessen muss ich Inen mein verertester! gestehen, daß
+                           <br>ich wärend dieser zeit gerade den selbigen gedanken hatte
+                           <br>wie Sie, nämlich, daß sich zwischen Bischofzelle und Eppis-
+                           <br>hausen eine unüberspringbare kluft geoffnet haben müsse;
+                           <br>weil selbst briefe nicht einmal den weg herüber fanden.
+                           <br>Ich bin nun auch in dem politischen punkte mit Inen ganz
+                           <br>einverstanden, daß bei so gestalteten umständen und</p>
+                        
+                        <p>
+                           <br>umtrieben, ein einsiedler nichts bessers tun kann, als sich zu seinen
+                           <br>büchern zu halten, deren ich seit Irem lezten hiersein, keine
+                           <br>kleine zal verzeret habe, wie ein alter walfisch, dessen schlund
+                           <br>nie voll wird. Ich beklage dieses volk, das sachen zu
+                           <br>erstreben
+                           <br>und auch schon zu haben sich einbildet, von
+                           <br>welchen es offenbar die begriffe nicht einmal besizt.
+                           <br>Die resultate der neuen walen sind sprechende zeugen,
+                           <br>von dem was wir one divinations vermögen, von der
+                           <br>zukunft erwarten sollen. Ich fürchte daß die innere
+                           <br>ruhe unseres beunruhigten kantons auf lange zeit gestört,
+                           <br>sei und noch mer fürchte ich, daß noch ehe man von
+                           <br>selbst zur ruhe gelanget, ein: Quos ego! aus osten uns
+                           <br>einen eisernen frieden anlegen möchte. &amp;c. &amp;c. &amp;c.
+                           <br>Was die alpenrosen anbetrift; so gestehe ich, daß sie meinen
+                           <br>hofnungen durchaus nicht entsprochen haben. das beste
+                           <br>stük darin ist offenbar die Romanze v. den beiden Gemsjägern
+                           <br>welche den beschluß machet. der mir selbst dem namen nach
+                           <br>unbekannte verfasser J. J. Reithard, gehört unstreitig zu
+                           <br>den besten romanzendichtern, die teutschland wirklich hat.</p>
+                        
+                        <p>
+                           <br>von den ieztlebenden Schweizerischen aber, wird Im gewiss keiner
+                           <br>den vortritt streitig machen. Daß die Angela eine umarbeitung
+                           <br>erlitten hat, sagte ich gleich beim ersten vorlesen, meinen
+                           <br>beiden zuhörern und ich glaube daß sie dabei nicht verlor.
+                           <br>Follens Malegys ist gewiss eine wakre arbeit, nur scheint
+                           <br>sie mir für einen almanach, der so wenig auffsäze zält, viel zu
+                           <br>lang. Ist denn keine hofnung mer da, die schon so lange ver=
+                           <br>copien
+                           <br>sprochenen der Klingenschen grabmäler aus Basel zu
+                           <br>erhalten? wenn ich nur wüsste an wen, ausser Hrn. antistes
+                           <br>Hanhart, man sich deshalb wenden könnte? Der geist des
+                           <br>gebirges ist eine nachahmung der schon in einem andern alma=
+                           <br>nache erschienenen, aber mit weit mer zartheit und genie be=
+                           <br>handelten Kristallkönigin. die Badekur zu Schinznach, hat
+                           <br>eben soviel bessere als schlechtere vorgänger. an warhaft lyrischen
+                           <br>gedichten ist ein warer mangel und in den vorhandenen
+                           <br>eine große armut. So ist es mir vorgekommen; aber ich
+                           <br>seze mit frommer resignation, unter diese ansicht, das:
+                           <br>Salvo meliori, das ich einst als geschäfts mann, dem
+                           <br>handwerksgebrauch nach unter meine referate zu sezen
+                           <br>pflegte.</p>
+                        
+                        <p>
+                           <br>die notiz von der ehemaligen nun verschollenen Kreuzlinger
+                           <br>urkunde de 1150. ist wichtig; aber um meine nachfrage in Stutt-
+                           <br>gart etwas umständlich und für den nachforschenden archivar
+                           <br>erleichternd einrichten zu können, müsste ich von dem jenig
+                           <br>aktenstüke, dem Sie solche entnommen haben, eine getreue
+                           <br>Abschrift haben, welches Inen nicht schwer werden sollte
+                           <br>zu bewirken. Die graven friderich, mangold und Rudolf halte
+                           <br>ich für graven von Buchhorn, welche 1150 noch nicht aus-
+                           <br>gstorben waren, und wovon Rudolf zu Pfullendorf sass,
+                           <br>advocatus mrii S.ti galli war und zu ende des jarhunderts
+                           <br>am heil. grabe zu Jerusalem starb – das profess tun in Kreuz-
+                           <br>lingen mag bei jm wol von einer öffentlichen wiedmung
+                           <br>zum heil. grabe zu verstehen sein. Welf hingegen der angebl.
+                           <br>schwager des ältern dieser 3 graven, war nie herzog von
+                           <br>schwaben; sondern zu Spolet.
+                           <br>Empfangen Sie meinen besten dank für die gütige besorgung
+                           <br>der dorfoffnungen, so wie der fischerordnung welche für mich ist,
+                           <br>aber was habe ich für die 11 ½ bogen zu bezalen? das bitte
+                           <br>ich mir bald zu melden, auf daß es nicht vergessen werde.</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>auch für die nachricht aus den Schultheissischen collektaneen
+                           <br>danke ich, als wenn sie mir neu wäre, da Ire freundliche ab=
+                           <br>sicht war mir etwas unbekanntes mitzuteilen: ich habe sie
+                           <br>bereits vor 15 iaren excerpirt; aber auch andere schriftsteller
+                           <br>haben diese notiz. daß die v. Klingenberg noch zu Bischof
+                           <br>Heinrichs zeit bloße edelknechte, die von Kastelen aber schon
+                           <br>freiherren waren, ist wol lippis et tonsoribus notum; aber
+                           <br>es kommen auch edle v. Kastel vor dieser zeit in urkunden
+                           <br>vor, welche dienstleute der bischöfe, auf der burg ob Tägers=
+                           <br>wilen, und zu den freiherren v. Kastelen vielleicht in dem
+                           <br>selben verhältnisse waren, wie die Klingenberge zu denen
+                           <br>Fhrn. v. Klingen.
+                           <br>Schmellerus der liebenswürdigste aller bibliothecare schreibt mir
+                           <br>aus münchen am 18 Novbrs. von einem wappenbuch auf pergament
+                           <br>aus dem ende des XV Jarh. welches Conrad v. Grünenberg ritter
+                           <br>ein Constanzer gemacht haben soll, der unter andern auch 10 wappen
+                           <br>v. Minnesängern anfüret, die er in einem zu seiner zeit 400 jar alten
+                           <br>buch will gefunden haben. darunter sind Gutenburg, Stainach,
+                           <br>ast, Ruche, Kuinzingen, und H. v. Owe. möchte vielleicht
+                           <br>der weingartner codex gemeint sein? der aber so alt nicht ist.</p>
+                        
+                        <p>
+                           <br>Wäre dies so wie ich vermute; so würde das zeugniss des
+                           <br>ritters v Grünenberg, ein interessanter beitrag zur geschichte des
+                           <br>Weingartner codex, den ich noch immer für den vater des soge-
+                           <br>nannten Manessischen halte.
+                           <br>Der kaiser Heinrich VI. sezet mich aufs neue in die Schuld des
+                           <br>guten H. v. Imhof; aber nicht in verlegenheit, wie manch
+                           <br>anderes geschenk tun würde; denn da weiss ich doch eben so
+                           <br>gewiss, daß es vom herzen kömmt, als es auch zum
+                           <br>herzen gehet. dieses bild hat einen anstrich von alter tüm-
+                           <br>lichkeit; aber gewiss irren alle die, welche glauben daß die maler
+                           <br>des XIII u. XIV Jarh. die darstellung des schattens auf iren bildern
+                           <br>gar nicht kannten. Ein mittelding von solchem Sein oder Nicht-
+                           <br>sein, ist der willh. Tell des H. Distelj in den heurig alpenrosen,
+                           <br>aus dem auch der versuchteste kunstfreund nicht wohl wissen wird,
+                           <br>was er machen soll? Meine Madonna ist am wenigsten
+                           <br>verunglükt: und in technischer hinsicht untadelhaft, obschon
+                           <br>die ungeschiklichkeit des kupferdrukers an manchen abdrüken
+                           <br>unverkennbar ist, was aber der geschikten hand des H. Meÿer
+                           <br>nicht zu schulden kömmt: aber, was soll ich von dem ausdruke
+                           <br>sagen? welcher der v. mir gesehenen zeichnung gar nicht entspricht.</p>
+                        
+                        <p>
+                           <br>die ängstlichkeit in der ausfürung auf der Kupferblatte, hat in
+                           <br>dem ausdruke etwas g soll ich sagen gespensterhaftes; oder wenig=
+                           <br>stens geisterhaftes hervorgebracht, was die grazie des bildes
+                           <br>gröstenteils hinweggenonommen hat. Irem urteile über die
+                           <br>M. Usterischen carricaturen, stimme ich unbedingt bei, und
+                           <br>erinnre mich dabei an ein vor 30 jaren gelesenes englisches
+                           <br>gedicht über einen antiquar der an Shakespeares geburtsort im
+                           <br>garten dessen zerbrochenen Pisstopf fand und in als einen
+                           <br>kostbaren schaz in das brittische Museum lieferte.
+                           <br>Das bild den tod einer idealischen person in dr schlacht am Morgarten
+                           <br>erlittenen tod vorstellend, hat merere kunst vorzüge, aber gegen
+                           <br>eine oder a 2 lebende und sterbende, lauter steinerne figuren.
+                           <br>auf diese weise werden die Alpenrosen sich nicht lange erhalten
+                           <br>Man sagt, Sie bewerben sich um eine der offen stehenden
+                           <br>pfarren. So leid es mir tun würde Sie aus meiner nach=
+                           <br>barschaft zu verlieren, so herzlich wünsche ich, daß Sie
+                           <br>an dem neuen wonorte, reichen ersaz für das finden mögn,
+                           <br>was Sie an dem gegenwärtigen zurüklassen.
+                           <br>Leben Sie wol und wenn Sie wollen; so besuchen
+                           <br>Sie bald den hustenden einsiedler in der villa Enjonis
+                           <br>Lassberg</p>
+                        
+                        <p>
+                           <br>Sie werden durch H. Med. Cand. von Liebenau den mir geliehenen
+                           <br>band von Leu's lexicon und ein Paquet v. H. Pfarrer Schön=
+                           <br>hut empfangen haben.
+                           <br>Meine gäste, welche nun bald abreisen wollen,
+                           <br>empfelen sich Inen und den Irigen freundlichst.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           321.
+                           Ex villa Epponis 29 Novbrs 1830.
+                           Clarissime Pupikofere!
+                           Daß ich die epistel ddto. 25 erst heute den 29. per Sulgen
+                           et Erlen erhalten habe, sezet mich mer in verwunderung
+                           als Ire seit mereren wochen unterbliebenen besuche
+                           in der villa Epponis; denn, wenn man selbst unwol ist,
+                           gehet man eben so wenig gerne zu langweiligen kranken, als
+                           zum tanze, und krank war ich nur allzulange an einem ser
+                           heftigen Stekkatharr; so daß ich nur mit anstrengung
+                           sprechen konnte. Vor ein par tagen bekam ich von einem
+                           rauchenden ofen ein DaCapo, heute gehet es aber schon wieder
+                           besser. Indessen muss ich Inen mein verertester! gestehen, daß
+                           ich wärend dieser zeit gerade den selbigen gedanken hatte
+                           wie Sie, nämlich, daß sich zwischen Bischofzelle und Eppis-
+                           hausen eine unüberspringbare kluft geoffnet haben müsse;
+                           weil selbst briefe nicht einmal den weg herüber fanden.
+                           Ich bin nun auch in dem politischen punkte mit Inen ganz
+                           einverstanden, daß bei so gestalteten umständen und</p>
+                        
+                        <p>
+                           umtrieben, ein einsiedler nichts bessers tun kann, als sich zu seinen
+                           büchern zu halten, deren ich seit Irem lezten hiersein, keine
+                           kleine zal verzeret habe, wie ein alter walfisch, dessen schlund
+                           nie voll wird. Ich beklage dieses volk, das sachen zu
+                           erstreben
+                           und auch schon zu haben sich einbildet, von
+                           welchen es offenbar die begriffe nicht einmal besizt.
+                           Die resultate der neuen walen sind sprechende zeugen,
+                           von dem was wir one divinations vermögen, von der
+                           zukunft erwarten sollen. Ich fürchte daß die innere
+                           ruhe unseres beunruhigten kantons auf lange zeit gestört,
+                           sei und noch mer fürchte ich, daß noch ehe man von
+                           selbst zur ruhe gelanget, ein: Quos ego! aus osten uns
+                           einen eisernen frieden anlegen möchte. &amp;c. &amp;c. &amp;c.
+                           Was die alpenrosen anbetrift; so gestehe ich, daß sie meinen
+                           hofnungen durchaus nicht entsprochen haben. das beste
+                           stük darin ist offenbar die Romanze v. den beiden Gemsjägern
+                           welche den beschluß machet. der mir selbst dem namen nach
+                           unbekannte verfasser J. J. Reithard, gehört unstreitig zu
+                           den besten romanzendichtern, die teutschland wirklich hat.</p>
+                        
+                        <p>
+                           von den ieztlebenden Schweizerischen aber, wird Im gewiss keiner
+                           den vortritt streitig machen. Daß die Angela eine umarbeitung
+                           erlitten hat, sagte ich gleich beim ersten vorlesen, meinen
+                           beiden zuhörern und ich glaube daß sie dabei nicht verlor.
+                           Follens Malegys ist gewiss eine wakre arbeit, nur scheint
+                           sie mir für einen almanach, der so wenig auffsäze zält, viel zu
+                           lang. Ist denn keine hofnung mer da, die schon so lange ver=
+                           copien
+                           sprochenen der Klingenschen grabmäler aus Basel zu
+                           erhalten? wenn ich nur wüsste an wen, ausser Hrn. antistes
+                           Hanhart, man sich deshalb wenden könnte? Der geist des
+                           gebirges ist eine nachahmung der schon in einem andern alma=
+                           nache erschienenen, aber mit weit mer zartheit und genie be=
+                           handelten Kristallkönigin. die Badekur zu Schinznach, hat
+                           eben soviel bessere als schlechtere vorgänger. an warhaft lyrischen
+                           gedichten ist ein warer mangel und in den vorhandenen
+                           eine große armut. So ist es mir vorgekommen; aber ich
+                           seze mit frommer resignation, unter diese ansicht, das:
+                           Salvo meliori, das ich einst als geschäfts mann, dem
+                           handwerksgebrauch nach unter meine referate zu sezen
+                           pflegte.</p>
+                        
+                        <p>
+                           die notiz von der ehemaligen nun verschollenen Kreuzlinger
+                           urkunde de 1150. ist wichtig; aber um meine nachfrage in Stutt-
+                           gart etwas umständlich und für den nachforschenden archivar
+                           erleichternd einrichten zu können, müsste ich von dem jenig
+                           aktenstüke, dem Sie solche entnommen haben, eine getreue
+                           Abschrift haben, welches Inen nicht schwer werden sollte
+                           zu bewirken. Die graven friderich, mangold und Rudolf halte
+                           ich für graven von Buchhorn, welche 1150 noch nicht aus-
+                           gstorben waren, und wovon Rudolf zu Pfullendorf sass,
+                           advocatus mrii S.ti galli war und zu ende des jarhunderts
+                           am heil. grabe zu Jerusalem starb – das profess tun in Kreuz-
+                           lingen mag bei jm wol von einer öffentlichen wiedmung
+                           zum heil. grabe zu verstehen sein. Welf hingegen der angebl.
+                           schwager des ältern dieser 3 graven, war nie herzog von
+                           schwaben; sondern zu Spolet.
+                           Empfangen Sie meinen besten dank für die gütige besorgung
+                           der dorfoffnungen, so wie der fischerordnung welche für mich ist,
+                           aber was habe ich für die 11 ½ bogen zu bezalen? das bitte
+                           ich mir bald zu melden, auf daß es nicht vergessen werde.</p>
+                        
+                        <p>
+                           5.
+                           auch für die nachricht aus den Schultheissischen collektaneen
+                           danke ich, als wenn sie mir neu wäre, da Ire freundliche ab=
+                           sicht war mir etwas unbekanntes mitzuteilen: ich habe sie
+                           bereits vor 15 iaren excerpirt; aber auch andere schriftsteller
+                           haben diese notiz. daß die v. Klingenberg noch zu Bischof
+                           Heinrichs zeit bloße edelknechte, die von Kastelen aber schon
+                           freiherren waren, ist wol lippis et tonsoribus notum; aber
+                           es kommen auch edle v. Kastel vor dieser zeit in urkunden
+                           vor, welche dienstleute der bischöfe, auf der burg ob Tägers=
+                           wilen, und zu den freiherren v. Kastelen vielleicht in dem
+                           selben verhältnisse waren, wie die Klingenberge zu denen
+                           Fhrn. v. Klingen.
+                           Schmellerus der liebenswürdigste aller bibliothecare schreibt mir
+                           aus münchen am 18 Novbrs. von einem wappenbuch auf pergament
+                           aus dem ende des XV Jarh. welches Conrad v. Grünenberg ritter
+                           ein Constanzer gemacht haben soll, der unter andern auch 10 wappen
+                           v. Minnesängern anfüret, die er in einem zu seiner zeit 400 jar alten
+                           buch will gefunden haben. darunter sind Gutenburg, Stainach,
+                           ast, Ruche, Kuinzingen, und H. v. Owe. möchte vielleicht
+                           der weingartner codex gemeint sein? der aber so alt nicht ist.</p>
+                        
+                        <p>
+                           Wäre dies so wie ich vermute; so würde das zeugniss des
+                           ritters v Grünenberg, ein interessanter beitrag zur geschichte des
+                           Weingartner codex, den ich noch immer für den vater des soge-
+                           nannten Manessischen halte.
+                           Der kaiser Heinrich VI. sezet mich aufs neue in die Schuld des
+                           guten H. v. Imhof; aber nicht in verlegenheit, wie manch
+                           anderes geschenk tun würde; denn da weiss ich doch eben so
+                           gewiss, daß es vom herzen kömmt, als es auch zum
+                           herzen gehet. dieses bild hat einen anstrich von alter tüm-
+                           lichkeit; aber gewiss irren alle die, welche glauben daß die maler
+                           des XIII u. XIV Jarh. die darstellung des schattens auf iren bildern
+                           gar nicht kannten. Ein mittelding von solchem Sein oder Nicht-
+                           sein, ist der willh. Tell des H. Distelj in den heurig alpenrosen,
+                           aus dem auch der versuchteste kunstfreund nicht wohl wissen wird,
+                           was er machen soll? Meine Madonna ist am wenigsten
+                           verunglükt: und in technischer hinsicht untadelhaft, obschon
+                           die ungeschiklichkeit des kupferdrukers an manchen abdrüken
+                           unverkennbar ist, was aber der geschikten hand des H. Meÿer
+                           nicht zu schulden kömmt: aber, was soll ich von dem ausdruke
+                           sagen? welcher der v. mir gesehenen zeichnung gar nicht entspricht.</p>
+                        
+                        <p>
+                           die ängstlichkeit in der ausfürung auf der Kupferblatte, hat in
+                           dem ausdruke etwas g soll ich sagen gespensterhaftes; oder wenig=
+                           stens geisterhaftes hervorgebracht, was die grazie des bildes
+                           gröstenteils hinweggenonommen hat. Irem urteile über die
+                           M. Usterischen carricaturen, stimme ich unbedingt bei, und
+                           erinnre mich dabei an ein vor 30 jaren gelesenes englisches
+                           gedicht über einen antiquar der an Shakespeares geburtsort im
+                           garten dessen zerbrochenen Pisstopf fand und in als einen
+                           kostbaren schaz in das brittische Museum lieferte.
+                           Das bild den tod einer idealischen person in dr schlacht am Morgarten
+                           erlittenen tod vorstellend, hat merere kunst vorzüge, aber gegen
+                           eine oder a 2 lebende und sterbende, lauter steinerne figuren.
+                           auf diese weise werden die Alpenrosen sich nicht lange erhalten
+                           Man sagt, Sie bewerben sich um eine der offen stehenden
+                           pfarren. So leid es mir tun würde Sie aus meiner nach=
+                           barschaft zu verlieren, so herzlich wünsche ich, daß Sie
+                           an dem neuen wonorte, reichen ersaz für das finden mögn,
+                           was Sie an dem gegenwärtigen zurüklassen.
+                           Leben Sie wol und wenn Sie wollen; so besuchen
+                           Sie bald den hustenden einsiedler in der villa Enjonis
+                           Lassberg</p>
+                        
+                        <p>
+                           Sie werden durch H. Med. Cand. von Liebenau den mir geliehenen
+                           band von Leu's lexicon und ein Paquet v. H. Pfarrer Schön=
+                           hut empfangen haben.
+                           Meine gäste, welche nun bald abreisen wollen,
+                           empfelen sich Inen und den Irigen freundlichst.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

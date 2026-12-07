@@ -1,0 +1,286 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Caspar Zellweger an Joseph von Laßberg (08.12.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Winterthur, Stadtbibliothek, Ms BRH 513/91</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2334</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Trogen d: 8. Xbr 1830
+                           <br>Werthester Freund!
+                           <br>Es freute mich sehr, aus Ihrem Angenehmen vom 22. 9br Ihre
+                           <br>Genesung zu vernehmen, und wünsche recht sehr, daß die
+                           <br>zwar milde aber ungesunde Winter-Witterung und die
+                           <br>Erdbeben und der Kanonen-Donner in den Lüften der von
+                           <br>Basel bis hier den 26. 9br gehört wurde, Ihre Gesundheit
+                           <br>nicht mehr stöhre. Die Meinige ist schwächlich, aber doch
+                           <br>konnte ich bis jetzt alle Tage arbeiten, und arbeite nun
+                           <br>getrost an dem Zweiten Theil meiner Appenzeller Geschichte,
+                           <br>da die ernste Zeit-Geschichte meine politische Arbeiten
+                           <br>ganz unterbricht.
+                           <br>Hier folget noch der letzte Beitrag, den ich für Herren
+                           <br>Krimer liefern kann, und wenn ich dadurch etwas zur
+                           <br>Förderung der Wißenschaft habe beitragen können, so will
+                           <br>ich mich darüber freuen und die Kopiatur auf meine Rechnung
+                           <br>übernehmen
+                           <br>Alle Besuche die Sie machten und empfiengen, müßen Ihren
+                           <br>Geist wieder verjüngt haben, und die Abgeschiedenheit welche
+                           <br>der Winter Ihnen nun wieder auflegt, desto angenehmer
+                           <br>machen, denn der Wechsel im Umgang mit den lebenden
+                           <br>und den todten Freunden, ist was dem Menschen neues und
+                           <br>gediegenes Leben giebt.
+                           <br>Die Welt stürmt um uns her, deßwegen wollen
+                           <br>wir unseren Muth stärken, zu wiederstehen oder zu dulden,
+                           <br>je nachdem es uns trift. Innere Kraft, Freundes Theilnahme
+                           <br>und Gottes Beistand macht alles leicht
+                           <br>Möge das neue Jahr weniger Unglück bringen,
+                           <br>als das Ende prophezeihet; mögen Sie besonders mir Ihre
+                           <br>Freundschaft ferner weihen, und nie an meiner Verehrung
+                           <br>zweifeln
+                           <br>Joh: Casp. Zellweger</p>
+                        
+                        <p>
+                           <br>Hier.
+                           <br>Geisteskräfte beibehalten habe, indeßen scheint doch die Lähmung
+                           <br>der rechten Seite bleibend zu seyn. Ich glaube nicht daß
+                           <br>mit von Mülinen die schweizerische geschichtforschende Gesellschaft
+                           <br>sterben werde, vielmehr vermuthe ich, sie könnte neu belebt
+                           <br>werden, wenn Tillier ihr Präsident würde, und eine neue
+                           <br>belebende Tendenz in die Zeitschrift legte. Die Präsidenten
+                           <br>die altern, machen auch die Gesellschaften altern, es sollte
+                           <br>daher jeder Präsident, sobald er fühlt, daß die Kraft
+                           <br>Andere zu beleben, in ihm erlöscht, sich zurückziehen. Dieses
+                           <br>Gefühl hat mich veranlaßt schon mehrere Präsidentenstellen
+                           <br>nieder zu legen, denn wenn ich auch am Morgen noch Frische
+                           <br>und Leben in mir fühle, so fühle ich Nachmittags ihre
+                           <br>Abnahme und sobald diese Erscheinung eintritt, so muß
+                           <br>man sich auf eine Arbeit verlegen, bei welcher man
+                           <br>die guten Augenblike benuzen kann.
+                           <br>Wichtiger als die Krankheit dieses bereits abgelebten
+                           <br>Freundes, ist die, des noch so ungemein thätigen Usteri
+                           <br>der so wie er zur Bürgermeister=Stelle erhöhet, ins
+                           <br>Bette niedergeworfen wurde, und deßen Genesung
+                           <br>noch unsicher ist. Sein Verstand und seine Gelehrsamkeit
+                           <br>räumt ihm die erste Stelle in der Schweiz ein.
+                           <br>Ich bin froh zu hören, daß nicht nur bei mir allein, der
+                           <br>Druk verspätet wird, bald durch dieses und bald durch
+                           <br>jenes Ereigniß. An der 2ten Abtheilung meiner Urkunden
+                           <br>sind jezt 10. Bögen gedrukt und zwei Sezer allein
+                           <br>damit beschäftiget. So wie diese fertig sind, geht es
+                           <br>mit der Geschichte schnell vorwärts, die auch kann
+                           <br>gedrukt werden, wenn ich abwesend bin, während
+                           <br>ich die Correctur der Urk: selbst besorgen will.
+                           <br>Sie haben vollkommen recht, daß die Umwälzung
+                           <br>alles Bestehenden, niemand schwerer fällt, als dem
+                           <br>der hoffte, kurze Jahre noch in Frieden und Ruhe
+                           <br>durchleben zu können. Niemand mehr als solche,
+                           <br>können sie aber beßer ertragen, da sie wißen für
+                           <br>sie dauern sie nicht mehr lange. Sie zweifeln daß
+                           <br>die jezige Umwälzung gute Folgen haben werde.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwohlgeboren
+                           <br>dem Herrn Baron Joseph von Lasberg
+                           <br>K. K. Kammerer und Maltheser-Ritter
+                           <br>in Eppishausen b. Thurgau</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Trogen d: 8. Xbr 1830
+                           Werthester Freund!
+                           Es freute mich sehr, aus Ihrem Angenehmen vom 22. 9br Ihre
+                           Genesung zu vernehmen, und wünsche recht sehr, daß die
+                           zwar milde aber ungesunde Winter-Witterung und die
+                           Erdbeben und der Kanonen-Donner in den Lüften der von
+                           Basel bis hier den 26. 9br gehört wurde, Ihre Gesundheit
+                           nicht mehr stöhre. Die Meinige ist schwächlich, aber doch
+                           konnte ich bis jetzt alle Tage arbeiten, und arbeite nun
+                           getrost an dem Zweiten Theil meiner Appenzeller Geschichte,
+                           da die ernste Zeit-Geschichte meine politische Arbeiten
+                           ganz unterbricht.
+                           Hier folget noch der letzte Beitrag, den ich für Herren
+                           Krimer liefern kann, und wenn ich dadurch etwas zur
+                           Förderung der Wißenschaft habe beitragen können, so will
+                           ich mich darüber freuen und die Kopiatur auf meine Rechnung
+                           übernehmen
+                           Alle Besuche die Sie machten und empfiengen, müßen Ihren
+                           Geist wieder verjüngt haben, und die Abgeschiedenheit welche
+                           der Winter Ihnen nun wieder auflegt, desto angenehmer
+                           machen, denn der Wechsel im Umgang mit den lebenden
+                           und den todten Freunden, ist was dem Menschen neues und
+                           gediegenes Leben giebt.
+                           Die Welt stürmt um uns her, deßwegen wollen
+                           wir unseren Muth stärken, zu wiederstehen oder zu dulden,
+                           je nachdem es uns trift. Innere Kraft, Freundes Theilnahme
+                           und Gottes Beistand macht alles leicht
+                           Möge das neue Jahr weniger Unglück bringen,
+                           als das Ende prophezeihet; mögen Sie besonders mir Ihre
+                           Freundschaft ferner weihen, und nie an meiner Verehrung
+                           zweifeln
+                           Joh: Casp. Zellweger</p>
+                        
+                        <p>
+                           Hier.
+                           Geisteskräfte beibehalten habe, indeßen scheint doch die Lähmung
+                           der rechten Seite bleibend zu seyn. Ich glaube nicht daß
+                           mit von Mülinen die schweizerische geschichtforschende Gesellschaft
+                           sterben werde, vielmehr vermuthe ich, sie könnte neu belebt
+                           werden, wenn Tillier ihr Präsident würde, und eine neue
+                           belebende Tendenz in die Zeitschrift legte. Die Präsidenten
+                           die altern, machen auch die Gesellschaften altern, es sollte
+                           daher jeder Präsident, sobald er fühlt, daß die Kraft
+                           Andere zu beleben, in ihm erlöscht, sich zurückziehen. Dieses
+                           Gefühl hat mich veranlaßt schon mehrere Präsidentenstellen
+                           nieder zu legen, denn wenn ich auch am Morgen noch Frische
+                           und Leben in mir fühle, so fühle ich Nachmittags ihre
+                           Abnahme und sobald diese Erscheinung eintritt, so muß
+                           man sich auf eine Arbeit verlegen, bei welcher man
+                           die guten Augenblike benuzen kann.
+                           Wichtiger als die Krankheit dieses bereits abgelebten
+                           Freundes, ist die, des noch so ungemein thätigen Usteri
+                           der so wie er zur Bürgermeister=Stelle erhöhet, ins
+                           Bette niedergeworfen wurde, und deßen Genesung
+                           noch unsicher ist. Sein Verstand und seine Gelehrsamkeit
+                           räumt ihm die erste Stelle in der Schweiz ein.
+                           Ich bin froh zu hören, daß nicht nur bei mir allein, der
+                           Druk verspätet wird, bald durch dieses und bald durch
+                           jenes Ereigniß. An der 2ten Abtheilung meiner Urkunden
+                           sind jezt 10. Bögen gedrukt und zwei Sezer allein
+                           damit beschäftiget. So wie diese fertig sind, geht es
+                           mit der Geschichte schnell vorwärts, die auch kann
+                           gedrukt werden, wenn ich abwesend bin, während
+                           ich die Correctur der Urk: selbst besorgen will.
+                           Sie haben vollkommen recht, daß die Umwälzung
+                           alles Bestehenden, niemand schwerer fällt, als dem
+                           der hoffte, kurze Jahre noch in Frieden und Ruhe
+                           durchleben zu können. Niemand mehr als solche,
+                           können sie aber beßer ertragen, da sie wißen für
+                           sie dauern sie nicht mehr lange. Sie zweifeln daß
+                           die jezige Umwälzung gute Folgen haben werde.</p>
+                        
+                        <p>
+                           Sr. Hochwohlgeboren
+                           dem Herrn Baron Joseph von Lasberg
+                           K. K. Kammerer und Maltheser-Ritter
+                           in Eppishausen b. Thurgau</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.4075,9.464722], label: "Trogen (Appenzell Ausserrhoden)", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

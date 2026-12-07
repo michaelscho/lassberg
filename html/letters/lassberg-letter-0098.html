@@ -1,0 +1,273 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (05.03.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>26/65</p>
+                        <p><strong>Registernummer (Harris): </strong>56</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0098">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0098</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>65.
+                           <br>D. 5 Maertz 1806.
+                           <br>Dein Schreiben vom 21 &amp; 22 febr. Theure! giebt mir Trost,
+                           <br>Muth und Hofnung – deine Gesundheit, wie es nicht nur die Worte,
+                           <br>auch der Styl deines Briefes verrathen, bessert sich zusehends
+                           <br>und jezt hast du noch die Freude deinen Bruder und die Seinigen
+                           <br>um dich zu haben und zubehalten. Liebe, gute Mathilde! das wird
+                           <br>dich wieder aufrichten, das wird deinem Herzen und deinem
+                           <br>Leibe wieder neue Kräfte geben! ich weiß es gewiß, nur
+                           <br>Liebe bedarfst du, um gesund zu sein, und die sollte dir,
+                           <br>von deinen sonahen Verwandten im vollen Mase werden.
+                           <br>Glükliche, beneidenswerthe Mathilde! deine Umstände er-
+                           <br>lauben dir denen die Deinem Herzen nahe sind, wohl
+                           <br>zu thun! aber beneide auch mich, seit einigen
+                           <br>Tagen sind meine beede Brüder unter meinem Dache;
+                           <br>der Jüngere ward als Courier an den HofComissaire Stein-
+                           <br>herr nach Güntzburg gesandt, und da dieser ein alter</p>
+                        
+                        <p>
+                           <br>Freund von mir ist; so erlaubte er Ihm auf 8 Tage hieher zu
+                           <br>kommen. Vorgestern wurde diese Freude noch durch die
+                           <br>Ankunft meines aeltesten Freundes Hug /: Professor der
+                           <br>morgenländschen Sprachen zu Freiburg im Breisgau:/ ver-
+                           <br>mehrt – aber – nur dir ewig geliebte Mathilde!
+                           <br>darf ich es sagen, mein jüngster Bruder hat den un-
+                           <br>sinnigen Ton der jungen Wiener Libertins angenommen,
+                           <br>und, und Hug, der Mann auf den mein Herz und
+                           <br>Geist die höchsten Hofnungen gesezt hatte – ist ein
+                           <br>feiner Egoist geworden, dem kein Name und kein Vaterland
+                           <br>mehr heilig sind! O von diesem Schmerzen meine Theure!
+                           <br>kann ich dir kein Bild entwerfen, von dem Schmerzen, den
+                           <br>mein Herz über die Taeuschung empfand, einen
+                           <br>der edelsten Jünglinge meines Vaterlandes, die Blüthe meiner
+                           <br>schönsten Hofnungen, als einen muth- und kraft-losen</p>
+                        
+                        <p>
+                           <br>Menschen, nach einer Trennung von 13 Jaren wider zu
+                           <br>erbliken. Dieser Mann haette bei seinen treflichen Geistes=
+                           <br>gaben Seinem Vaterlande ein zweiter Ulrich von Hutten werden
+                           <br>koennen, und wahrlich, die Zeit ist da, da ein neuer Hutten
+                           <br>uns notwendig wäre. Ich bin betrübt liebe Mathilde!
+                           <br>hierüber, und daß ich in meinem Bruder! nichts als einen
+                           <br>gemeinen Oesterreichischen Kriegsknecht erblike!
+                           <br>Nebst diesem kümmert mich noch eine andre Sache. Meine
+                           <br>Mille hat mir bisher verhelt, daß Sie mit dem jungen Harten=
+                           <br>berg in irgend einer Verbindung steht, mein Bruder Hein=
+                           <br>rich, behauptet durch Zufall die Entdekung gemacht zu
+                           <br>haben, und hat mir sie mitgetheilt. Da ich die Ge=
+                           <br>schichte dieses elenden Menschen ganz genau kenne; so
+                           <br>muß ich alerdings für meine Schwester zittern, deren
+                           <br>Leichtsinn und gutes Herz, sie unfehlbar in die Neze</p>
+                        
+                        <p>
+                           <br>dieses listigen Teufels führen werden. Gegen solche Menschen
+                           <br>helfen Vorstellungen und Warnungen nicht; es gehört mit
+                           <br>unter die Unvollkommenheiten eurer Polizeianstalten, daß
+                           <br>dergleichen Ungeheuer sich noch in der menschlichen Gesell-
+                           <br>schaft darfen bliken lassen: allein was die Gunst der
+                           <br>Großen allein zu verhindern weiß, kann auch die Gunst
+                           <br>der Großen Allein bewirken; ich bitte dich also beste
+                           <br>Mathilde! verliere keinen Augenblik, diesen mit dem
+                           <br>Stempel der Infamie gezeichneten Elenden aus Prag und
+                           <br>aus den dem Andenken Milly's zuverbannen; denn erst
+                           <br>dann und keine Minute früher kann ich ruhig sein.
+                           <br>Ich bin nicht hart, ich kann jeden Fehltritt des
+                           <br>Herzens und jede Verirrung des Geistes entschuldigen;
+                           <br>aber glaube mir, ich kenne diesen Teufel, und ich
+                           <br>zittre nicht umsonst für die Ehre deines Namens
+                           <br>und des meinigen.
+                           <br>Salgar</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           65.
+                           D. 5 Maertz 1806.
+                           Dein Schreiben vom 21 &amp; 22 febr. Theure! giebt mir Trost,
+                           Muth und Hofnung – deine Gesundheit, wie es nicht nur die Worte,
+                           auch der Styl deines Briefes verrathen, bessert sich zusehends
+                           und jezt hast du noch die Freude deinen Bruder und die Seinigen
+                           um dich zu haben und zubehalten. Liebe, gute Mathilde! das wird
+                           dich wieder aufrichten, das wird deinem Herzen und deinem
+                           Leibe wieder neue Kräfte geben! ich weiß es gewiß, nur
+                           Liebe bedarfst du, um gesund zu sein, und die sollte dir,
+                           von deinen sonahen Verwandten im vollen Mase werden.
+                           Glükliche, beneidenswerthe Mathilde! deine Umstände er-
+                           lauben dir denen die Deinem Herzen nahe sind, wohl
+                           zu thun! aber beneide auch mich, seit einigen
+                           Tagen sind meine beede Brüder unter meinem Dache;
+                           der Jüngere ward als Courier an den HofComissaire Stein-
+                           herr nach Güntzburg gesandt, und da dieser ein alter</p>
+                        
+                        <p>
+                           Freund von mir ist; so erlaubte er Ihm auf 8 Tage hieher zu
+                           kommen. Vorgestern wurde diese Freude noch durch die
+                           Ankunft meines aeltesten Freundes Hug /: Professor der
+                           morgenländschen Sprachen zu Freiburg im Breisgau:/ ver-
+                           mehrt – aber – nur dir ewig geliebte Mathilde!
+                           darf ich es sagen, mein jüngster Bruder hat den un-
+                           sinnigen Ton der jungen Wiener Libertins angenommen,
+                           und, und Hug, der Mann auf den mein Herz und
+                           Geist die höchsten Hofnungen gesezt hatte – ist ein
+                           feiner Egoist geworden, dem kein Name und kein Vaterland
+                           mehr heilig sind! O von diesem Schmerzen meine Theure!
+                           kann ich dir kein Bild entwerfen, von dem Schmerzen, den
+                           mein Herz über die Taeuschung empfand, einen
+                           der edelsten Jünglinge meines Vaterlandes, die Blüthe meiner
+                           schönsten Hofnungen, als einen muth- und kraft-losen</p>
+                        
+                        <p>
+                           Menschen, nach einer Trennung von 13 Jaren wider zu
+                           erbliken. Dieser Mann haette bei seinen treflichen Geistes=
+                           gaben Seinem Vaterlande ein zweiter Ulrich von Hutten werden
+                           koennen, und wahrlich, die Zeit ist da, da ein neuer Hutten
+                           uns notwendig wäre. Ich bin betrübt liebe Mathilde!
+                           hierüber, und daß ich in meinem Bruder! nichts als einen
+                           gemeinen Oesterreichischen Kriegsknecht erblike!
+                           Nebst diesem kümmert mich noch eine andre Sache. Meine
+                           Mille hat mir bisher verhelt, daß Sie mit dem jungen Harten=
+                           berg in irgend einer Verbindung steht, mein Bruder Hein=
+                           rich, behauptet durch Zufall die Entdekung gemacht zu
+                           haben, und hat mir sie mitgetheilt. Da ich die Ge=
+                           schichte dieses elenden Menschen ganz genau kenne; so
+                           muß ich alerdings für meine Schwester zittern, deren
+                           Leichtsinn und gutes Herz, sie unfehlbar in die Neze</p>
+                        
+                        <p>
+                           dieses listigen Teufels führen werden. Gegen solche Menschen
+                           helfen Vorstellungen und Warnungen nicht; es gehört mit
+                           unter die Unvollkommenheiten eurer Polizeianstalten, daß
+                           dergleichen Ungeheuer sich noch in der menschlichen Gesell-
+                           schaft darfen bliken lassen: allein was die Gunst der
+                           Großen allein zu verhindern weiß, kann auch die Gunst
+                           der Großen Allein bewirken; ich bitte dich also beste
+                           Mathilde! verliere keinen Augenblik, diesen mit dem
+                           Stempel der Infamie gezeichneten Elenden aus Prag und
+                           aus den dem Andenken Milly's zuverbannen; denn erst
+                           dann und keine Minute früher kann ich ruhig sein.
+                           Ich bin nicht hart, ich kann jeden Fehltritt des
+                           Herzens und jede Verirrung des Geistes entschuldigen;
+                           aber glaube mir, ich kenne diesen Teufel, und ich
+                           zittre nicht umsonst für die Ehre deines Namens
+                           und des meinigen.
+                           Salgar</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,268 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Heinrich Meyer (14.03.1837).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 56.130</p>
+                        <p><strong>Registernummer (Laßberg): </strong>52</p>
+                        <p><strong>Registernummer (Harris): </strong>929</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochzuvererender Herr Doktor!
+                           <br>In erwiederung Ires vererlichen schreibens vom 8.en dieses, welches mir mit heutiger
+                           post zukam; danke
+                           <br>ich zuförderst so wol für dasselbe, als für die schäzbare beilage, mit welcher Sie
+                           mich zu beschenken die
+                           <br>güte hatten. Durch ersteres erfur ich zuerst den schifbruch des guten Quinctilian,
+                           den mir merere meiner
+                           <br>bekannten, als erschienen, angekündiget hatten, und dessen habhaft zu werden, ich
+                           mich wärend
+                           <br>geraumer zeit, durch emsige nachfrage, vergeblich bemühet hatte: ich glaube sogar
+                           in katalogen
+                           <br>sein dasein gedrukt gelesen zu haben. Je nun! nil desperandum! was nicht ist, kann
+                           ia zu
+                           <br>einer günstigeren zeit noch werden!.
+                           <br>Die stiftung eines altertums vereines ist allerdings etwas unerwartetes in Zürich,
+                           wo man seit einigen
+                           <br>iaren nichts als neues will. Indessen, die sache ist verdienstlich, wenn sie durch
+                           besonnene männer
+                           <br>gefürt wird und das vor mir liegende specimen zeiget, daß die leute, welche sich damit
+                           <br>befaßen, verständige männer sind. ich bin ganz Irer meinung, daß das bisher aufgegrabene
+                           <br>den Kelten, als den ersten vermutlichen bewonern des landes angehöret. Der umstand,
+                           das keines der
+                           <br>aufgefundenen tongefässe auf der scheibe gemacht war; hingegen die aus erzt gegossenen
+                           <br>zierden schon einen hohen grad von kunstfertigkeit anzeigen, dünken mich entscheidende
+                           <br>kriterien für diese behauptung. Ich kenne in Schwaben die ergebniße mererer
+                           <br>solcher ausgrabungen, und sie stimmen beinahe durchgehend mit den Irigen überein.</p>
+                        
+                        <p>
+                           <br>Die herausgabe des kreuzganges im großen münster, welche Sie mir ankündigen, hat mich
+                           ser
+                           <br>erfreut; ich hatte solche in den zürcherischen altertümern des H. Pfarrers Voegelin
+                           erwartet, aber mit
+                           <br>bedauren wargenommen, daß gerade das merkwürdigste nicht aufgenommen wurde.
+                           <br>werden Sie es mir es wol verübeln, wenn ich gerade der ersten mitteilung der zürcherischen
+                           gesellschaft
+                           <br>für vaterländische Alterthümer, einen aussteller mache? und zwar eben andem ersten
+                           bilde, welches ich
+                           <br>für einen ganz unnötigen aufwand halte. es soll die gegend darstellen, wo die aufgrabungen
+                           statt fanden -
+                           <br>aber welcher fremde oder einheimische altertumsfreund wird die gegend bloß durch diese
+                           darstellung geleitet,
+                           <br>aufsuchen können? für das geld, was diese platte kostete, hätte man abbildungen von
+                           gegenständen
+                           <br>liefern können, quae ad rem faciunt. noch eine bemerkung kann ich mir nicht versagen:
+                           ich
+                           <br>vermisse bei den abgebildeten altertümern überall den maßstab, was doch für den kritiker
+                           ein
+                           <br>haupt erforderniß ist. Sollte ich im stande sein Irer neugegründeten gesellschaft
+                           <br>welcher ich mich dankbarst zu empfelen bitte, etwas angenemes erweisen zu können,
+                           so
+                           <br>wird mir dies gewiß zu besonderm vergnügen gereichen.
+                           <br>Genemigen Sie die vollkommne hoch achtung, mit welcher ich die ere habe zu
+                           <br>verharren: Dero
+                           <br>Eppishausen am 14 März. 1837.
+                           <br>gehorsamer Diener
+                           <br>JvLaßberg.</p>
+                        
+                        <p>
+                           <br>Ich kann diesen brief nicht abgehen lassen, one Sie vererter Herr! zu bitten, meinen
+                           <br>lieben Aurelius Tigurinus Cicero auf das herzlichste von mir zu grüßen. möge
+                           <br>es im wol gehen und die gründe, welche Cicero trost über den verlust seiner Tullia
+                           <br>gaben, auch ime über änlichen verlust beruhigung gewären! –</p>
+                        
+                        <p>
+                           <br>Seiner Wolgeboren
+                           <br>Dem Herren Dr. H. Meÿer, zu
+                           <br>Zürich.
+                           <br>Frei</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochzuvererender Herr Doktor!
+                           In erwiederung Ires vererlichen schreibens vom 8.en dieses, welches mir mit heutiger
+                           post zukam; danke
+                           ich zuförderst so wol für dasselbe, als für die schäzbare beilage, mit welcher Sie
+                           mich zu beschenken die
+                           güte hatten. Durch ersteres erfur ich zuerst den schifbruch des guten Quinctilian,
+                           den mir merere meiner
+                           bekannten, als erschienen, angekündiget hatten, und dessen habhaft zu werden, ich
+                           mich wärend
+                           geraumer zeit, durch emsige nachfrage, vergeblich bemühet hatte: ich glaube sogar
+                           in katalogen
+                           sein dasein gedrukt gelesen zu haben. Je nun! nil desperandum! was nicht ist, kann
+                           ia zu
+                           einer günstigeren zeit noch werden!.
+                           Die stiftung eines altertums vereines ist allerdings etwas unerwartetes in Zürich,
+                           wo man seit einigen
+                           iaren nichts als neues will. Indessen, die sache ist verdienstlich, wenn sie durch
+                           besonnene männer
+                           gefürt wird und das vor mir liegende specimen zeiget, daß die leute, welche sich damit
+                           befaßen, verständige männer sind. ich bin ganz Irer meinung, daß das bisher aufgegrabene
+                           den Kelten, als den ersten vermutlichen bewonern des landes angehöret. Der umstand,
+                           das keines der
+                           aufgefundenen tongefässe auf der scheibe gemacht war; hingegen die aus erzt gegossenen
+                           zierden schon einen hohen grad von kunstfertigkeit anzeigen, dünken mich entscheidende
+                           kriterien für diese behauptung. Ich kenne in Schwaben die ergebniße mererer
+                           solcher ausgrabungen, und sie stimmen beinahe durchgehend mit den Irigen überein.</p>
+                        
+                        <p>
+                           Die herausgabe des kreuzganges im großen münster, welche Sie mir ankündigen, hat mich
+                           ser
+                           erfreut; ich hatte solche in den zürcherischen altertümern des H. Pfarrers Voegelin
+                           erwartet, aber mit
+                           bedauren wargenommen, daß gerade das merkwürdigste nicht aufgenommen wurde.
+                           werden Sie es mir es wol verübeln, wenn ich gerade der ersten mitteilung der zürcherischen
+                           gesellschaft
+                           für vaterländische Alterthümer, einen aussteller mache? und zwar eben andem ersten
+                           bilde, welches ich
+                           für einen ganz unnötigen aufwand halte. es soll die gegend darstellen, wo die aufgrabungen
+                           statt fanden -
+                           aber welcher fremde oder einheimische altertumsfreund wird die gegend bloß durch diese
+                           darstellung geleitet,
+                           aufsuchen können? für das geld, was diese platte kostete, hätte man abbildungen von
+                           gegenständen
+                           liefern können, quae ad rem faciunt. noch eine bemerkung kann ich mir nicht versagen:
+                           ich
+                           vermisse bei den abgebildeten altertümern überall den maßstab, was doch für den kritiker
+                           ein
+                           haupt erforderniß ist. Sollte ich im stande sein Irer neugegründeten gesellschaft
+                           welcher ich mich dankbarst zu empfelen bitte, etwas angenemes erweisen zu können,
+                           so
+                           wird mir dies gewiß zu besonderm vergnügen gereichen.
+                           Genemigen Sie die vollkommne hoch achtung, mit welcher ich die ere habe zu
+                           verharren: Dero
+                           Eppishausen am 14 März. 1837.
+                           gehorsamer Diener
+                           JvLaßberg.</p>
+                        
+                        <p>
+                           Ich kann diesen brief nicht abgehen lassen, one Sie vererter Herr! zu bitten, meinen
+                           lieben Aurelius Tigurinus Cicero auf das herzlichste von mir zu grüßen. möge
+                           es im wol gehen und die gründe, welche Cicero trost über den verlust seiner Tullia
+                           gaben, auch ime über änlichen verlust beruhigung gewären! –</p>
+                        
+                        <p>
+                           Seiner Wolgeboren
+                           Dem Herren Dr. H. Meÿer, zu
+                           Zürich.
+                           Frei</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

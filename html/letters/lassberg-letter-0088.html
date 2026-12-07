@@ -1,0 +1,539 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (10.01.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>16/9</p>
+                        <p><strong>Registernummer (Harris): </strong>46</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0088">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0088</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>9.
+                           <br>D. 10 Janvier 1806.
+                           <br>Mein Erstaunen glich meinem Dankgefühl für das Vertrauen, das du
+                           <br>Theuerste! in mich seztest, als ich Kpps Depeche gelesen hatte; o
+                           <br>wäre es früher, wäre es in einer wichtigern, oder wenigstens Erfolg-
+                           <br>reichern Angelegenheit gewesen! allein Helvetiens Gewicht liegt
+                           <br>unthätig in der Wagschale des grosen Eroberers, &amp; la Diplomatie des
+                           <br>dixneuf Cantons, est la Risée du Ministère français, sagte mir ein
+                           <br>aufgeklärter Schweizer. Ich vermuthete gleich anfangs, das dir
+                           <br>der Gedanke v. Dalberg zugeflüstert worden sei, und nach deme
+                           <br>was ich in Schafhausen sammelte, habe ich mich wol nicht
+                           <br>betrogen. Dlbrg hat persönlichen Einfluss auf die dortigen Staats-
+                           <br>haeupter. Ofne, gute herzen, warme Theilname, und guten Willen
+                           <br>zu helfen fand ich überal: aber zugleich auch das offne Geständniss,
+                           <br>das man sich von dieser Intercession keinen mächtigen Erfolg ver-
+                           <br>sprechen koenne. Indessen freue ich mich doch, das Elise den
+                           <br>Schweizern auch von dieser Seite bekannt geworden ist. Ist das
+                           <br>die Schrift, ist es die Sprache eines Weibes? hörte ich mehr als ein mal
+                           <br>fragen – ach wie gerne hätte ich hinzugesezt, ja, und des Weibes
+                           <br>meines Herzens! Jeder Mund ertönte von Elisens lob und
+                           <br>ich genoss glükliche Augenblike in dem kleinen Schafhausen.
+                           <br>Das Wetter und meine Krankheit und die Menge Visiten die ich nicht
+                           <br>auslassen durfte, erlaubten mir weder den Rheinfall noch die
+                           <br>schöne Anlage auf dem Berg zu besuchen, als ich aber als</p>
+                        
+                        <p>
+                           <br>an das Thor kam zu dem wir damals heraus gefaren
+                           <br>waren, wirkte die Erinnerung mächtig auf mich; eben
+                           <br>fuhr ein ofener Wagen heraus, ein Frauenzimmer v. edler Schlanker
+                           <br>Gestalt saß darinn. Elise! nur du kannst von meiner
+                           <br>Empfindung urteilen.
+                           <br>Daß hier über die Tendenz v. Kpps Absendung eine menge
+                           <br>Vermuthungen und Gerüchte umliefen, mag er dir selbst erzälen;
+                           <br>aber gestern oder Vorgestern, wurde wirklich das Wahre v. Schaf-
+                           <br>hausen aus hieher geschrieben. Glüklich, wenn unsere Macht-
+                           <br>haber mich nicht steinigen lassen; heute werde ich d. Hrrn Fr:
+                           <br>sehen, je pense qu'il ne me fera pas les Yeux doux. Er hat
+                           <br>Kpp. einen Tag länger aufgehalten, um dir zu schreiben, die
+                           <br>Posten werden an Allem Schuld sein müßen. Indessen hatte
+                           <br>mir doch Krl N. gleich nach seiner Zurükkunft v. München
+                           <br>gesagt: Kl. habe dir durch den Gesandten v. Regensburg Schmiz
+                           <br>schreiben lassen.
+                           <br>So eben erhalte ich das Schreiben des Kantons, welches
+                           <br>zwar vom 6 datirt ist, aber doch wie der beigeschlossene
+                           <br>Brief des Postmstrs Stokar zeigt, erst heute abge-
+                           <br>schikt werden konnte. Der Kanton hatte die Güte mir
+                           <br>eine Abschrift bei schließen zu lassen, aus welcher ich die
+                           <br>Bestätigung alles dessen, was mir mündlich versichert</p>
+                        
+                        <p>
+                           <br>worden war, ersehe; nun ist aber, nach allen Anzeigen das
+                           <br>Erbe unsers lieben kleinen Engels, für diesmal in so weit
+                           <br>gerettet, daß er im Falle einer Mediatisirung das Schiksal
+                           <br>der übrigen Fürsten des Schwäb: Kreises theilen müßte.
+                           <br>Ein anderer Gegenstand, der mit den Wünschen meines
+                           <br>Vaterlandes, auch die sehnsuchtsvollesten meines Herzens
+                           <br>verbindet, beschäftiget mich in diesem Augenblike
+                           <br>ganz. Dies mal wünschen es nicht nur die Unterthanen;
+                           <br>sondern auch mehrere der Rggs Mitglieder, daß Elise ihren
+                           <br>Aufenthalt hier wählen möchte; man glaubt, daß sie hier
+                           <br>wenigstens um 1/3 wolfeiler leben würde als in Prag, und
+                           <br>daß die böhmischen Finanzen bei dieser Veränderung auffallend
+                           <br>gewinnen müßten. Die 2 Puncte, um welche sich die Linien
+                           <br>dieser Wünsche drehen /: Lndgrv &amp; Klfr :/ scheinen zwar in diesem
+                           <br>augenblike noch excentrisch zu sein, doch giebt es sicher Mittel ihre
+                           <br>Standpunkte dahin zuführen, wo alle Stralen des Zirkels
+                           <br>zusamen treffen. Du ewig angebethete! kannst hiezu am
+                           <br>kräftigsten wirken, und dein Geist kann nicht fehlen dir
+                           <br>die richtige Bahn hiezu vorzuzeichnen. Hier in unsern Vater=
+                           <br>ländschen Auen, unter den Segensvollen Wünschen seiner
+                           <br>Getreuen, muß dein Sohn kraftvoller aufwachsen, unter
+                           <br>den Augen seines guten Volkes sich zum hofnungsvollen Manne</p>
+                        
+                        <p>
+                           <br>bilden, und alle Erwartungen rechtfertigen, die seine schöne
+                           <br>Jugend uns schon jezo giebt. Er wird sein Land, den
+                           <br>individuellen Volks karakter seiner verschiedenen Herrschaften,
+                           <br>die NaturProdukte seiner Besizungen, ihre Anwendung, und
+                           <br>die innern Verhältnisse seiner Länder, früh und vollkōmen,
+                           <br>kennen lernen, und einst da anfangen koennen, wozu er
+                           <br>sich als neuangekommener Fremdling, erst durch Jare
+                           <br>lange, oft gefährliche Versuche erst vorbereiten müsste.
+                           <br>Sein Volk würde bei seinem Regierungs antrite, gleich
+                           <br>vertrauensvoll einen Freund, einen Vater umarmen, da
+                           <br>es vor dem unbekannten, in fremden Ländern und Sitten
+                           <br>erzogenen Prinzen, mistrauend zurükbeben würde.
+                           <br>Ich kann ihm, bei den gewaltsamen Erschütterungen
+                           <br>unsers unglüklichen Teutschlandes, keine ruhige Re=
+                           <br>gierung weissagen; denn noch lange, werden gleich
+                           <br>den spätern Eruptionen eines ausgebrannten Vulkans,
+                           <br>auch in unserm Innern teutschland Reactionen
+                           <br>statt haben. Wie wichtig, wie unumgänglich notwendig
+                           <br>ist dann nicht für einen Regenten genaue Kenntniss
+                           <br>eines Landes, seiner innern und aeussern Staats Verhältnisse,
+                           <br>u. jener seiner Nachbaren. Fürstenberg war einst ein ange=
+                           <br>sehenes Haus, und nur die Unfähig keit seiner lezten Re=</p>
+                        
+                        <p>
+                           <br>A
+                           <br>genten, die sich in die Arme nicht viel besserer Maenner
+                           <br>warfen, hat es von der Stufe herab geworfen, von der es
+                           <br>immer höher steigen konnte, wenn ein geist- und muth=
+                           <br>voller Mann die günstigen Zeiten z. benuzen verstanden
+                           <br>haette. Zeit und Umstände erlauben mir in diesem
+                           <br>Augenblike nicht mehr hierüber zu sagen. Den 11.t
+                           <br>Wirklich erhalte ich deinen Brief vom 4 Dec: und das Paquet
+                           <br>N:o 2 vom 12t Oktober, nebst jenem vom d N.o 3 vom 9tn
+                           <br>Decembers. Unausprechlich geliebte Hälfte meiner ewig an
+                           <br>dich geketteten Seele! was hab ich gethan, daß ich dir Nachricht
+                           <br>von einer vorübergehenden Krankheit gab, von der ich mich schon
+                           <br>beinahe wieder vollkommen erholt habe, warum war ich so
+                           <br>unvorsichtig die Leiden deiner himmlischen Seele zu weken, der
+                           <br>Empfindsamkeit ich doch kannte! ich mache mir die strengste
+                           <br>en Vorwürfe hierüber und bitte dich tausendmal um Vergebung.
+                           <br>Beruhige dich bessere Hälfte meines Ich! ich bin nicht mehr
+                           <br>krank und meine Absicht war bei der Mittheilung an Mellg
+                           <br>blos die Kürze meines Briefes zu entschuldigen.
+                           <br>Wahr ist es, daß die offenbare Zurüksezung meiner, unange=
+                           <br>nehm auf mich wirkte; weil ich Kraft in mir fühlte
+                           <br>in diesen gefarvollen Zeiten meinem Vaterlande nüzlich zu sein,
+                           <br>weil ich sah daß beinah überal verkehrte Mittel angewandt
+                           <br>und Inconsequenzen ohne Zal begangen wurden: aber</p>
+                        
+                        <p>
+                           <br>nicht dieß allein war es, was mich erschütterte; die gewaltsame
+                           <br>Zerstörung des teutschen Bundes, der gänzliche Untergang
+                           <br>des teutschen Geistes, der auch nicht mehr in einer lezten
+                           <br>Zukung sichtbar war, der Blutige Riß durch Teutschlands
+                           <br>Konstituzion, dies Elise! war es was mich schmerzlich
+                           <br>ergriff, was meine Seele noch niedergebeugt hält, was meine
+                           <br>Leyer mit Trauerflor umwand und ihre Saiten auf
+                           <br>lange verstummen macht. Meine glühende Liebe für
+                           <br>Fürsten und Vaterland, deren heiliges Feuer ich von meinen
+                           <br>Knaben Jaren an in meinem Busen nährte, ließ mich nie
+                           <br>an die Möglichkeit glauben, daß Teutonia in schmählichen
+                           <br>Fesseln einer fremden Macht schmachten koennte, und
+                           <br>iezt – ach jezt bieten sich meinem Auge nichts, als die
+                           <br>rauchenden Ruinen des herrlichen Baues dar! O, daß
+                           <br>ein Schlund sich öffnete, der ein Opfer zur Rettung
+                           <br>des heiß geliebten Vaterlandes forderte, der Curtius dazu sollte
+                           <br>nicht fehlen.
+                           <br>Verzeih Einzige, die wilden Ergießungen eines hinreißenden
+                           <br>Gefühls; in welchen Schos koennte, dürfte ich es wol niederleg,
+                           <br>als in den der Einzigen, die es mitzufühlen vermag?
+                           <br>noch konnte ich nicht dazu kommen deine beiden Paquets
+                           <br>No. 2 &amp; 3 zulesen. Diesen süßen Genuß gewähren mir nur
+                           <br>die abend-stunden, wenn ich auf meinem einsamen arbeits=
+                           <br>Zimmer, ganz in der himmlischen Erinnerung an dich Holde!</p>
+                        
+                        <p>
+                           <br>und an die süßsesten Momente meines Lebens versunken bin.
+                           <br>Oft wenn die silberne Scheibe des Mondes meinem Fenster gegenüber
+                           <br>steht, gebe ich dem lieben Nachtgefärten tausend Grüßse an
+                           <br>dich mit, und wenn ihn seine Bahn aus meinem Blike ent-
+                           <br>rükt hat; so wähne ich ihn schon in deiner Gegend ange-
+                           <br>kommen, und sehe dich im Geiste dem Freundlichen zu-
+                           <br>niken. Warum hat nur der Geist die Gabe sich über alle
+                           <br>Regionen hinweg, zum geliebten Gegenstande hinzuschwingen,
+                           <br>warum kann nicht wenigstens mein Auge beflügelt durch
+                           <br>das Dunkel der Nacht zu deinem stillen Lager schweben,
+                           <br>um den süssen Lohn deiner reinen Empfindung an der
+                           <br>leisesten Bewegung deiner holden Lippen sehen! –
+                           <br>Doch, er wird einst wiederkehren der unnennbare Augenblik
+                           <br>des Wiedersehens, und der Jubel meiner Seele, alle Leiden
+                           <br>unserer Trennung verwischen. Was wäre meine Liebe
+                           <br>für ein elendes Ding, wenn sie nicht zu dulden und auszu-
+                           <br>dauern vermögte! Nein Elise! muthlos sollst du mich nie
+                           <br>sehen, das Bewustsein, daß ich Dein bin, Dein auf ewig,
+                           <br>erhebt mich über alle Stürme des Schiksals, und giebt mir
+                           <br>Muth deiner werth zu sein.
+                           <br>Unterm 18.t Decembers schloss ich No. 115 &amp; No. 136, an das
+                           <br>Fräulein v. Straußs in Regensburg ein, und berief mich auf
+                           <br>einen Befel v. dir diese Papiere durch sie an dich zu senden.
+                           <br>No. 115 enthielt ein Tagebuch über unsre hiesige Begeben-</p>
+                        
+                        <p>
+                           <br>heiten, das ich anfangs für Melly bestimmt hatte, da ich aber
+                           <br>erfuhr daß man dich v. hieraus ganz ohne Nachrichten
+                           <br>gelassen hatte, an dich schiken zu müßen glaubte; um
+                           <br>Vieles wollte ich nicht, das dieses Stük verloren gegang
+                           <br>wäre; ich bitte also mich jabald über sein Schiksal
+                           <br>aufzuklären.
+                           <br>Abends.
+                           <br>Ich komme aus einem Hause der Trauer und des Jammers,
+                           <br>aus einer stillen Wohnung, in welcher vor wenig Tagen
+                           <br>noch Zufriedenheit und haeuslicher Friede herrschte, iezt
+                           <br>mit Thränen und Gram erfüllt! Ein Schlagfluss hat den
+                           <br>alten Renn getödet, Mutter und Sohn sind unaussprechlich
+                           <br>betrübt. In einem kleinen Haeuschen wohnten die Guten
+                           <br>seit vielen Jaren in stillem, ungestörtem Frieden, mit großer
+                           <br>Arbeit und Fleiß hatte der Vater nach und nach ein wüßtes
+                           <br>Pläzchen unter seinen Fenstern zum Garten umgeschaffen,
+                           <br>Baeume stehen darinn die das Auge des Obstfreundes mit
+                           <br>Entzüken erfüllen, an diese kleine Wohnung, an diese selbst
+                           <br>gepflanzte Schatten ist die Wittwe seit dem Anfange ihres
+                           <br>glüklichen Ehstandes gewöhnt, sie steht in Gefar es zu
+                           <br>verleiren; ein Wort von Elisen anden mildthätigen Land=
+                           <br>graven, würde ihr den Genuss dieser kleinen Wolthat
+                           <br>für die wenigen noch übrigen Tage ihres schwindenden
+                           <br>Lebens erhalten, ich würde Sie zubeleidigen fürchten,
+                           <br>die Edelste ihres Geschlechtes wenn ich um dieses Wort bäthe,
+                           <br>ach ich weiß nach Durchlesung dieser Zeilen ist es schon ge=
+                           <br>srieben. Gottes bester Segen über dich!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           9.
+                           D. 10 Janvier 1806.
+                           Mein Erstaunen glich meinem Dankgefühl für das Vertrauen, das du
+                           Theuerste! in mich seztest, als ich Kpps Depeche gelesen hatte; o
+                           wäre es früher, wäre es in einer wichtigern, oder wenigstens Erfolg-
+                           reichern Angelegenheit gewesen! allein Helvetiens Gewicht liegt
+                           unthätig in der Wagschale des grosen Eroberers, &amp; la Diplomatie des
+                           dixneuf Cantons, est la Risée du Ministère français, sagte mir ein
+                           aufgeklärter Schweizer. Ich vermuthete gleich anfangs, das dir
+                           der Gedanke v. Dalberg zugeflüstert worden sei, und nach deme
+                           was ich in Schafhausen sammelte, habe ich mich wol nicht
+                           betrogen. Dlbrg hat persönlichen Einfluss auf die dortigen Staats-
+                           haeupter. Ofne, gute herzen, warme Theilname, und guten Willen
+                           zu helfen fand ich überal: aber zugleich auch das offne Geständniss,
+                           das man sich von dieser Intercession keinen mächtigen Erfolg ver-
+                           sprechen koenne. Indessen freue ich mich doch, das Elise den
+                           Schweizern auch von dieser Seite bekannt geworden ist. Ist das
+                           die Schrift, ist es die Sprache eines Weibes? hörte ich mehr als ein mal
+                           fragen – ach wie gerne hätte ich hinzugesezt, ja, und des Weibes
+                           meines Herzens! Jeder Mund ertönte von Elisens lob und
+                           ich genoss glükliche Augenblike in dem kleinen Schafhausen.
+                           Das Wetter und meine Krankheit und die Menge Visiten die ich nicht
+                           auslassen durfte, erlaubten mir weder den Rheinfall noch die
+                           schöne Anlage auf dem Berg zu besuchen, als ich aber als</p>
+                        
+                        <p>
+                           an das Thor kam zu dem wir damals heraus gefaren
+                           waren, wirkte die Erinnerung mächtig auf mich; eben
+                           fuhr ein ofener Wagen heraus, ein Frauenzimmer v. edler Schlanker
+                           Gestalt saß darinn. Elise! nur du kannst von meiner
+                           Empfindung urteilen.
+                           Daß hier über die Tendenz v. Kpps Absendung eine menge
+                           Vermuthungen und Gerüchte umliefen, mag er dir selbst erzälen;
+                           aber gestern oder Vorgestern, wurde wirklich das Wahre v. Schaf-
+                           hausen aus hieher geschrieben. Glüklich, wenn unsere Macht-
+                           haber mich nicht steinigen lassen; heute werde ich d. Hrrn Fr:
+                           sehen, je pense qu'il ne me fera pas les Yeux doux. Er hat
+                           Kpp. einen Tag länger aufgehalten, um dir zu schreiben, die
+                           Posten werden an Allem Schuld sein müßen. Indessen hatte
+                           mir doch Krl N. gleich nach seiner Zurükkunft v. München
+                           gesagt: Kl. habe dir durch den Gesandten v. Regensburg Schmiz
+                           schreiben lassen.
+                           So eben erhalte ich das Schreiben des Kantons, welches
+                           zwar vom 6 datirt ist, aber doch wie der beigeschlossene
+                           Brief des Postmstrs Stokar zeigt, erst heute abge-
+                           schikt werden konnte. Der Kanton hatte die Güte mir
+                           eine Abschrift bei schließen zu lassen, aus welcher ich die
+                           Bestätigung alles dessen, was mir mündlich versichert</p>
+                        
+                        <p>
+                           worden war, ersehe; nun ist aber, nach allen Anzeigen das
+                           Erbe unsers lieben kleinen Engels, für diesmal in so weit
+                           gerettet, daß er im Falle einer Mediatisirung das Schiksal
+                           der übrigen Fürsten des Schwäb: Kreises theilen müßte.
+                           Ein anderer Gegenstand, der mit den Wünschen meines
+                           Vaterlandes, auch die sehnsuchtsvollesten meines Herzens
+                           verbindet, beschäftiget mich in diesem Augenblike
+                           ganz. Dies mal wünschen es nicht nur die Unterthanen;
+                           sondern auch mehrere der Rggs Mitglieder, daß Elise ihren
+                           Aufenthalt hier wählen möchte; man glaubt, daß sie hier
+                           wenigstens um 1/3 wolfeiler leben würde als in Prag, und
+                           daß die böhmischen Finanzen bei dieser Veränderung auffallend
+                           gewinnen müßten. Die 2 Puncte, um welche sich die Linien
+                           dieser Wünsche drehen /: Lndgrv &amp; Klfr :/ scheinen zwar in diesem
+                           augenblike noch excentrisch zu sein, doch giebt es sicher Mittel ihre
+                           Standpunkte dahin zuführen, wo alle Stralen des Zirkels
+                           zusamen treffen. Du ewig angebethete! kannst hiezu am
+                           kräftigsten wirken, und dein Geist kann nicht fehlen dir
+                           die richtige Bahn hiezu vorzuzeichnen. Hier in unsern Vater=
+                           ländschen Auen, unter den Segensvollen Wünschen seiner
+                           Getreuen, muß dein Sohn kraftvoller aufwachsen, unter
+                           den Augen seines guten Volkes sich zum hofnungsvollen Manne</p>
+                        
+                        <p>
+                           bilden, und alle Erwartungen rechtfertigen, die seine schöne
+                           Jugend uns schon jezo giebt. Er wird sein Land, den
+                           individuellen Volks karakter seiner verschiedenen Herrschaften,
+                           die NaturProdukte seiner Besizungen, ihre Anwendung, und
+                           die innern Verhältnisse seiner Länder, früh und vollkōmen,
+                           kennen lernen, und einst da anfangen koennen, wozu er
+                           sich als neuangekommener Fremdling, erst durch Jare
+                           lange, oft gefährliche Versuche erst vorbereiten müsste.
+                           Sein Volk würde bei seinem Regierungs antrite, gleich
+                           vertrauensvoll einen Freund, einen Vater umarmen, da
+                           es vor dem unbekannten, in fremden Ländern und Sitten
+                           erzogenen Prinzen, mistrauend zurükbeben würde.
+                           Ich kann ihm, bei den gewaltsamen Erschütterungen
+                           unsers unglüklichen Teutschlandes, keine ruhige Re=
+                           gierung weissagen; denn noch lange, werden gleich
+                           den spätern Eruptionen eines ausgebrannten Vulkans,
+                           auch in unserm Innern teutschland Reactionen
+                           statt haben. Wie wichtig, wie unumgänglich notwendig
+                           ist dann nicht für einen Regenten genaue Kenntniss
+                           eines Landes, seiner innern und aeussern Staats Verhältnisse,
+                           u. jener seiner Nachbaren. Fürstenberg war einst ein ange=
+                           sehenes Haus, und nur die Unfähig keit seiner lezten Re=</p>
+                        
+                        <p>
+                           A
+                           genten, die sich in die Arme nicht viel besserer Maenner
+                           warfen, hat es von der Stufe herab geworfen, von der es
+                           immer höher steigen konnte, wenn ein geist- und muth=
+                           voller Mann die günstigen Zeiten z. benuzen verstanden
+                           haette. Zeit und Umstände erlauben mir in diesem
+                           Augenblike nicht mehr hierüber zu sagen. Den 11.t
+                           Wirklich erhalte ich deinen Brief vom 4 Dec: und das Paquet
+                           N:o 2 vom 12t Oktober, nebst jenem vom d N.o 3 vom 9tn
+                           Decembers. Unausprechlich geliebte Hälfte meiner ewig an
+                           dich geketteten Seele! was hab ich gethan, daß ich dir Nachricht
+                           von einer vorübergehenden Krankheit gab, von der ich mich schon
+                           beinahe wieder vollkommen erholt habe, warum war ich so
+                           unvorsichtig die Leiden deiner himmlischen Seele zu weken, der
+                           Empfindsamkeit ich doch kannte! ich mache mir die strengste
+                           en Vorwürfe hierüber und bitte dich tausendmal um Vergebung.
+                           Beruhige dich bessere Hälfte meines Ich! ich bin nicht mehr
+                           krank und meine Absicht war bei der Mittheilung an Mellg
+                           blos die Kürze meines Briefes zu entschuldigen.
+                           Wahr ist es, daß die offenbare Zurüksezung meiner, unange=
+                           nehm auf mich wirkte; weil ich Kraft in mir fühlte
+                           in diesen gefarvollen Zeiten meinem Vaterlande nüzlich zu sein,
+                           weil ich sah daß beinah überal verkehrte Mittel angewandt
+                           und Inconsequenzen ohne Zal begangen wurden: aber</p>
+                        
+                        <p>
+                           nicht dieß allein war es, was mich erschütterte; die gewaltsame
+                           Zerstörung des teutschen Bundes, der gänzliche Untergang
+                           des teutschen Geistes, der auch nicht mehr in einer lezten
+                           Zukung sichtbar war, der Blutige Riß durch Teutschlands
+                           Konstituzion, dies Elise! war es was mich schmerzlich
+                           ergriff, was meine Seele noch niedergebeugt hält, was meine
+                           Leyer mit Trauerflor umwand und ihre Saiten auf
+                           lange verstummen macht. Meine glühende Liebe für
+                           Fürsten und Vaterland, deren heiliges Feuer ich von meinen
+                           Knaben Jaren an in meinem Busen nährte, ließ mich nie
+                           an die Möglichkeit glauben, daß Teutonia in schmählichen
+                           Fesseln einer fremden Macht schmachten koennte, und
+                           iezt – ach jezt bieten sich meinem Auge nichts, als die
+                           rauchenden Ruinen des herrlichen Baues dar! O, daß
+                           ein Schlund sich öffnete, der ein Opfer zur Rettung
+                           des heiß geliebten Vaterlandes forderte, der Curtius dazu sollte
+                           nicht fehlen.
+                           Verzeih Einzige, die wilden Ergießungen eines hinreißenden
+                           Gefühls; in welchen Schos koennte, dürfte ich es wol niederleg,
+                           als in den der Einzigen, die es mitzufühlen vermag?
+                           noch konnte ich nicht dazu kommen deine beiden Paquets
+                           No. 2 &amp; 3 zulesen. Diesen süßen Genuß gewähren mir nur
+                           die abend-stunden, wenn ich auf meinem einsamen arbeits=
+                           Zimmer, ganz in der himmlischen Erinnerung an dich Holde!</p>
+                        
+                        <p>
+                           und an die süßsesten Momente meines Lebens versunken bin.
+                           Oft wenn die silberne Scheibe des Mondes meinem Fenster gegenüber
+                           steht, gebe ich dem lieben Nachtgefärten tausend Grüßse an
+                           dich mit, und wenn ihn seine Bahn aus meinem Blike ent-
+                           rükt hat; so wähne ich ihn schon in deiner Gegend ange-
+                           kommen, und sehe dich im Geiste dem Freundlichen zu-
+                           niken. Warum hat nur der Geist die Gabe sich über alle
+                           Regionen hinweg, zum geliebten Gegenstande hinzuschwingen,
+                           warum kann nicht wenigstens mein Auge beflügelt durch
+                           das Dunkel der Nacht zu deinem stillen Lager schweben,
+                           um den süssen Lohn deiner reinen Empfindung an der
+                           leisesten Bewegung deiner holden Lippen sehen! –
+                           Doch, er wird einst wiederkehren der unnennbare Augenblik
+                           des Wiedersehens, und der Jubel meiner Seele, alle Leiden
+                           unserer Trennung verwischen. Was wäre meine Liebe
+                           für ein elendes Ding, wenn sie nicht zu dulden und auszu-
+                           dauern vermögte! Nein Elise! muthlos sollst du mich nie
+                           sehen, das Bewustsein, daß ich Dein bin, Dein auf ewig,
+                           erhebt mich über alle Stürme des Schiksals, und giebt mir
+                           Muth deiner werth zu sein.
+                           Unterm 18.t Decembers schloss ich No. 115 &amp; No. 136, an das
+                           Fräulein v. Straußs in Regensburg ein, und berief mich auf
+                           einen Befel v. dir diese Papiere durch sie an dich zu senden.
+                           No. 115 enthielt ein Tagebuch über unsre hiesige Begeben-</p>
+                        
+                        <p>
+                           heiten, das ich anfangs für Melly bestimmt hatte, da ich aber
+                           erfuhr daß man dich v. hieraus ganz ohne Nachrichten
+                           gelassen hatte, an dich schiken zu müßen glaubte; um
+                           Vieles wollte ich nicht, das dieses Stük verloren gegang
+                           wäre; ich bitte also mich jabald über sein Schiksal
+                           aufzuklären.
+                           Abends.
+                           Ich komme aus einem Hause der Trauer und des Jammers,
+                           aus einer stillen Wohnung, in welcher vor wenig Tagen
+                           noch Zufriedenheit und haeuslicher Friede herrschte, iezt
+                           mit Thränen und Gram erfüllt! Ein Schlagfluss hat den
+                           alten Renn getödet, Mutter und Sohn sind unaussprechlich
+                           betrübt. In einem kleinen Haeuschen wohnten die Guten
+                           seit vielen Jaren in stillem, ungestörtem Frieden, mit großer
+                           Arbeit und Fleiß hatte der Vater nach und nach ein wüßtes
+                           Pläzchen unter seinen Fenstern zum Garten umgeschaffen,
+                           Baeume stehen darinn die das Auge des Obstfreundes mit
+                           Entzüken erfüllen, an diese kleine Wohnung, an diese selbst
+                           gepflanzte Schatten ist die Wittwe seit dem Anfange ihres
+                           glüklichen Ehstandes gewöhnt, sie steht in Gefar es zu
+                           verleiren; ein Wort von Elisen anden mildthätigen Land=
+                           graven, würde ihr den Genuss dieser kleinen Wolthat
+                           für die wenigen noch übrigen Tage ihres schwindenden
+                           Lebens erhalten, ich würde Sie zubeleidigen fürchten,
+                           die Edelste ihres Geschlechtes wenn ich um dieses Wort bäthe,
+                           ach ich weiß nach Durchlesung dieser Zeilen ist es schon ge=
+                           srieben. Gottes bester Segen über dich!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,418 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Albert Lucian Constans Schott (06.11.1841).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.qt.462,XXX,8</p>
+                        <p><strong>Registernummer (Laßberg): </strong>281</p>
+                        <p><strong>Registernummer (Harris): </strong>1150</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>281.
+                           <br>Auf der alten Meersburg am 6. Wintermonats. 1841.
+                           <br>Vererter Herr!
+                           <br>Mit warer freude habe ich heute Iren brief vom 31. des vorigen monats erhalten
+                           <br>und gelesen. Die beilagen, von denen ich vermute, daß Sie dieselbe gerne auf-
+                           <br>bewaren werden, sende ich beiliegend zurük.
+                           <br>Die sache ist nun auf eine anstaendige, anspruchlose und erenhafte weise
+                           <br>abgetan; ich freue mich darüber, weil ichs so und nicht anderst gewünschet
+                           <br>habe. Der Stuttgarter verein hat sich also, wie Sie schreiben, faktisch
+                           <br>aufgeloeset; aber der Schwabenverein für den Coelner Dom bau, kann sich
+                           <br>ia, wie Sie auch zu bemerken beliebten, dort oder anderwaerts im lieben
+                           <br>Schwabenlande, wieder bilden. Der gedanke: den steinernen Ramen unseres
+                           <br>Schwabenfensters mit einem schwäbischen Glasgemälde auszufüllen, darf
+                           <br>durchaus nicht aufgegeben werden, und ich meine daß nicht nur, wie es im
+                           <br>Schwäb: Merkur vom 29 Octbrs. Seite 1178. heißet, von einer gemalten Scheibe; sondern
+                           <br>von einem gemalten fenster, die rede sein soll. mag es auch tausend gulden kosten,
+                           <br>wir Schwaben bringen sie auf. Wenn es nun, wie Sie sagen: zeit ist an der
+                           <br>sache zu schüren; worin ich Inen vollkommen recht gebe; so heben Sie
+                           <br>an, und suchen Sie einen neuen verein in Stuttgart zu bilden; denn von
+                           <br>da aus gehet es doch am besten, und wenn es da nicht gehen sollte; so schreiben
+                           <br>Cod. hist. 4° 462, XXX, 8</p>
+                        
+                        <p>
+                           <br>Sie mir; ich will dann mein altes Heerhorn an den mund sezzen und wenn
+                           <br>es auch nicht so weit toent, wie das von Roland bei Ronzeval; so traue
+                           <br>ich mir doch, daß es bei freunden und goennern nicht ungehoert bleiben wird.
+                           <br>Zu Meersburg einen verein zu stiften, wage ich nicht; der name ist heut zu
+                           <br>tage so klein und ungeachtet, daß ich fürchten müßte für einen bürgermeister
+                           <br>von Kraehewinkel, ausgerufen zu werden. aber liegen laßen wollen wir die
+                           <br>Sache auf keinen fall und ich erwarte mit begierde Ire rükaeusserung hierüber.
+                           <br>Daß der baumeister des Domes zu Coeln sich nicht für ermaechtiget haelt, die
+                           <br>bauriße mitzuteilen ehe die Statuten genemiget sind, begreiffe ich; aber den
+                           <br>riß von einem einzelnen fenster!!! das scheint mir die dienstpflicht mit
+                           <br>affectation geübt! doch so weit wird ers doch wol nicht treiben, daß er die
+                           <br>risse von den fenstern nicht einmal sehen läßst; oder gar sich weigert die hoehe
+                           <br>und breite derselben anzugeben. wenn wir nur einmal das leztere wüßten,
+                           <br>dann koennten wir wenigstens eventuel ideen zu dem glaßgemaelde aufzeichnen,
+                           <br>und aproximativ den warscheinlichen kosten berechnen. die breite ent-
+                           <br>scheidet schon ser viel; denn haette oder bekaeme das fenster diese form:
+                           <br>so müßten schon zwei gemaelde darein gemacht werden, womit man zwei
+                           <br>Künstler beschaeftigen koennte, um zeit zur vollendung zu gewinnen.</p>
+                        
+                        <p>
+                           <br>Hier folgt nun auch das titelblat zu meinem Nibelungen Liede:
+                           <br>an den druckfelern und auslassungen des Motto, das ich aus Aeschylos entlente,
+                           <br>bin ich nicht schuld. Zur Literatur der wappenkunde lege ich hier noch
+                           <br>einen Titel bei. Das werk scheint weitlaeufig werden zu wollen, moege es
+                           <br>dann auch gründlich sein.
+                           <br>Seit dem lezten October sind wir nun alle wieder beisamen, und
+                           <br>Gottlob! sind mutter und kinder gesund angekommen, da leztere fünf
+                           <br>wochen zuvor das haus hüten mussten; weil sie den zweiten tag, nach
+                           <br>ankunft bei der großmutter, die poken bekamen; was denn auch
+                           <br>die weitern reiseproiecte zu den übrigen verwandten in Westphalen,
+                           <br>zernichtete. Blaß und mager kamen die guten kinder wieder in
+                           <br>das vaeterliche hauß zurük; dafür aber hatten sie sich ausserordentlich
+                           <br>gestrekt, und nun sind auch die rosen wieder auf iren wangen er=
+                           <br>schienen und die schwaebischen Knoepflen haben auch wieder fleisch
+                           <br>angesezt. Meine frau hat ire iüngere schwester mitgebracht, welche
+                           <br>durch iren schoenen gesang unsere abende erheitert. ein iunger philologe
+                           <br>aus Osnabrük, H. Schüking, ist auch gekommen und wird diesen
+                           <br>2</p>
+                        
+                        <p>
+                           <br>winter an einem kataloge meiner büchersammelung arbeiten. da habe ich
+                           <br>nun auch eine ansprache, und so wird uns wie ich hoffe der winter leicht
+                           <br>vorüber gehen. Herren Pfarrer Reuchlin, habe ich, seit dem ich Inen
+                           <br>seinen ersten kurzen besuch meldete, nicht wieder gesehen; aber ich hoffe
+                           <br>auf den frühling, wenn die verbindung zwischen hier und Friederichshafen
+                           <br>zu wasser wieder vielfaeltiger ist, den wakern mann dann oefter
+                           <br>unter meinem tache zu haben.
+                           <br>Indessen leben Sie mit den Irigen wol, freundlichst
+                           <br>gegrüßt von uns allen, in primis von
+                           <br>Irem
+                           <br>aufrichtig ergebenen
+                           <br>Joseph von Laßberg</p>
+                        
+                        <p>
+                           <br>Mit den nachfolgenden Worten, von geschickter Hand auf in der Schrift
+                           <br>des 13. Jh. auf Pergament geschrieben ist der Lehnstuhl begleitet worden, den
+                           <br>20 Verehrer des Freih. v. Laßberg demselben im zu Ende Merz 1843 überschickt haben.
+                           <br>Wenn ein Mann seinem Volk mit red-
+                           <br>licher Liebe zugethan ist, also daß er die
+                           <br>der Vorzeit,
+                           <br>Thaten und den reinen Gesang versteht,
+                           <br>auch seinen Wandel darnach richtet, so
+                           <br>wird er ein Spiegel für alle, die ihm
+                           <br>auf dem Wege des Lebens begegnen.
+                           <br>Sie nennen dann seinen Namen mit Dank und großer Achtung,
+                           <br>und Liebe, sie freuen sich wenn ihm in
+                           <br>jungen Tagen sein Mühen gesegnet wird,
+                           <br>er
+                           <br>wenn ihm in alten Tagen Frieden und
+                           <br>Nichts anders als recht
+                           <br>Freude hat. Recht (und billich aber ist es,
+                           <br>daß der Mann von dem sie so denken deßen
+                           <br>auch inne werde, und daß er ein Zeichen sehe der Neigung
+                           <br>sehe der Liebe, die viele zu ihm tragen; hegen;
+                           <br>darum haben wir, die hienach benannten,
+                           <br>uns vereinigt, und haben für den ehr-
+                           <br>Jos.
+                           <br>enfesten Freiherrn von Laßberg zu
+                           <br>Meersburg, den Pfleger des Gesangs
+                           <br>und ritterlicher Schwabensitte, einen
+                           <br>Sitz machen heißen, aus dem er durch
+                           <br>die Fenster der alten Dagobertsburg noch
+                           <br>lange Jahre den See und die Lande frohen
+                           <br>lichen Sinns überschauen möge. Treulich
+                           <br>hat er gearbeitet um an diesen Stätten,
+                           <br>wo die Sänger zumeist gewandelt sind,
+                           <br>ihr Andenken wieder ins Leben zu rufen erneuen;
+                           <br>in einem heitern Liedersaal mit tönenden
+                           <br>NB frohlich treulich
+                           <br>Hallen hat er ihnen Herberge bereitet. deßen gedenkend,
+                           <br>Liebe
+                           <br>Den dieser seiner wohlgefallend will
+                           <br>haben die Meister den Sitz mit einem
+                           <br>feinen Spruche geschmückt und mit kunst-
+                           <br>reichem Bildwerk, auf daß alle die jetzt
+                           <br>oder künftig davor stehn, des trostreichen
+                           <br>Gesanges und der alten Mähren unver-
+                           <br>weilt gemahnet werden. Und weil es
+                           <br>Cod. hist. 4° 462, XXX, 9</p>
+                        
+                        <p>
+                           <br>unser Wunsch ist in des Burg-
+                           <br>herrn und der Seinen Gedächtnis imer-
+                           <br>dar zu leben, so haben wir ferner Für-
+                           <br>sorge getroffen daß unsre Wappen
+                           <br>und Zeichen an dem Sitze zu schauen
+                           <br>sein, auch unsre Namen eigenhändig
+                           <br>gesetzt unter diesen Brief, der gegeb-
+                           <br>en ist im Jahr da man zählte nach uns-
+                           <br>ers Herrn Jesu Christi Geburt Achtzehn-
+                           <br>hundert Jahr und im dreiundvierzigsten,
+                           <br>auf den Tag
+                           <br>Marcellins, des heiligen Papstes, den zehnten im Monat
+                           <br>April
+                           <br>Nb. auch hier ein
+                           <br>Aendrungsvorschlag
+                           <br>den ich im Nichtbill-
+                           <br>lichungsfall ohne
+                           <br>Weiteres zu tilgen
+                           <br>bitte.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           281.
+                           Auf der alten Meersburg am 6. Wintermonats. 1841.
+                           Vererter Herr!
+                           Mit warer freude habe ich heute Iren brief vom 31. des vorigen monats erhalten
+                           und gelesen. Die beilagen, von denen ich vermute, daß Sie dieselbe gerne auf-
+                           bewaren werden, sende ich beiliegend zurük.
+                           Die sache ist nun auf eine anstaendige, anspruchlose und erenhafte weise
+                           abgetan; ich freue mich darüber, weil ichs so und nicht anderst gewünschet
+                           habe. Der Stuttgarter verein hat sich also, wie Sie schreiben, faktisch
+                           aufgeloeset; aber der Schwabenverein für den Coelner Dom bau, kann sich
+                           ia, wie Sie auch zu bemerken beliebten, dort oder anderwaerts im lieben
+                           Schwabenlande, wieder bilden. Der gedanke: den steinernen Ramen unseres
+                           Schwabenfensters mit einem schwäbischen Glasgemälde auszufüllen, darf
+                           durchaus nicht aufgegeben werden, und ich meine daß nicht nur, wie es im
+                           Schwäb: Merkur vom 29 Octbrs. Seite 1178. heißet, von einer gemalten Scheibe; sondern
+                           von einem gemalten fenster, die rede sein soll. mag es auch tausend gulden kosten,
+                           wir Schwaben bringen sie auf. Wenn es nun, wie Sie sagen: zeit ist an der
+                           sache zu schüren; worin ich Inen vollkommen recht gebe; so heben Sie
+                           an, und suchen Sie einen neuen verein in Stuttgart zu bilden; denn von
+                           da aus gehet es doch am besten, und wenn es da nicht gehen sollte; so schreiben
+                           Cod. hist. 4° 462, XXX, 8</p>
+                        
+                        <p>
+                           Sie mir; ich will dann mein altes Heerhorn an den mund sezzen und wenn
+                           es auch nicht so weit toent, wie das von Roland bei Ronzeval; so traue
+                           ich mir doch, daß es bei freunden und goennern nicht ungehoert bleiben wird.
+                           Zu Meersburg einen verein zu stiften, wage ich nicht; der name ist heut zu
+                           tage so klein und ungeachtet, daß ich fürchten müßte für einen bürgermeister
+                           von Kraehewinkel, ausgerufen zu werden. aber liegen laßen wollen wir die
+                           Sache auf keinen fall und ich erwarte mit begierde Ire rükaeusserung hierüber.
+                           Daß der baumeister des Domes zu Coeln sich nicht für ermaechtiget haelt, die
+                           bauriße mitzuteilen ehe die Statuten genemiget sind, begreiffe ich; aber den
+                           riß von einem einzelnen fenster!!! das scheint mir die dienstpflicht mit
+                           affectation geübt! doch so weit wird ers doch wol nicht treiben, daß er die
+                           risse von den fenstern nicht einmal sehen läßst; oder gar sich weigert die hoehe
+                           und breite derselben anzugeben. wenn wir nur einmal das leztere wüßten,
+                           dann koennten wir wenigstens eventuel ideen zu dem glaßgemaelde aufzeichnen,
+                           und aproximativ den warscheinlichen kosten berechnen. die breite ent-
+                           scheidet schon ser viel; denn haette oder bekaeme das fenster diese form:
+                           so müßten schon zwei gemaelde darein gemacht werden, womit man zwei
+                           Künstler beschaeftigen koennte, um zeit zur vollendung zu gewinnen.</p>
+                        
+                        <p>
+                           Hier folgt nun auch das titelblat zu meinem Nibelungen Liede:
+                           an den druckfelern und auslassungen des Motto, das ich aus Aeschylos entlente,
+                           bin ich nicht schuld. Zur Literatur der wappenkunde lege ich hier noch
+                           einen Titel bei. Das werk scheint weitlaeufig werden zu wollen, moege es
+                           dann auch gründlich sein.
+                           Seit dem lezten October sind wir nun alle wieder beisamen, und
+                           Gottlob! sind mutter und kinder gesund angekommen, da leztere fünf
+                           wochen zuvor das haus hüten mussten; weil sie den zweiten tag, nach
+                           ankunft bei der großmutter, die poken bekamen; was denn auch
+                           die weitern reiseproiecte zu den übrigen verwandten in Westphalen,
+                           zernichtete. Blaß und mager kamen die guten kinder wieder in
+                           das vaeterliche hauß zurük; dafür aber hatten sie sich ausserordentlich
+                           gestrekt, und nun sind auch die rosen wieder auf iren wangen er=
+                           schienen und die schwaebischen Knoepflen haben auch wieder fleisch
+                           angesezt. Meine frau hat ire iüngere schwester mitgebracht, welche
+                           durch iren schoenen gesang unsere abende erheitert. ein iunger philologe
+                           aus Osnabrük, H. Schüking, ist auch gekommen und wird diesen
+                           2</p>
+                        
+                        <p>
+                           winter an einem kataloge meiner büchersammelung arbeiten. da habe ich
+                           nun auch eine ansprache, und so wird uns wie ich hoffe der winter leicht
+                           vorüber gehen. Herren Pfarrer Reuchlin, habe ich, seit dem ich Inen
+                           seinen ersten kurzen besuch meldete, nicht wieder gesehen; aber ich hoffe
+                           auf den frühling, wenn die verbindung zwischen hier und Friederichshafen
+                           zu wasser wieder vielfaeltiger ist, den wakern mann dann oefter
+                           unter meinem tache zu haben.
+                           Indessen leben Sie mit den Irigen wol, freundlichst
+                           gegrüßt von uns allen, in primis von
+                           Irem
+                           aufrichtig ergebenen
+                           Joseph von Laßberg</p>
+                        
+                        <p>
+                           Mit den nachfolgenden Worten, von geschickter Hand auf in der Schrift
+                           des 13. Jh. auf Pergament geschrieben ist der Lehnstuhl begleitet worden, den
+                           20 Verehrer des Freih. v. Laßberg demselben im zu Ende Merz 1843 überschickt haben.
+                           Wenn ein Mann seinem Volk mit red-
+                           licher Liebe zugethan ist, also daß er die
+                           der Vorzeit,
+                           Thaten und den reinen Gesang versteht,
+                           auch seinen Wandel darnach richtet, so
+                           wird er ein Spiegel für alle, die ihm
+                           auf dem Wege des Lebens begegnen.
+                           Sie nennen dann seinen Namen mit Dank und großer Achtung,
+                           und Liebe, sie freuen sich wenn ihm in
+                           jungen Tagen sein Mühen gesegnet wird,
+                           er
+                           wenn ihm in alten Tagen Frieden und
+                           Nichts anders als recht
+                           Freude hat. Recht (und billich aber ist es,
+                           daß der Mann von dem sie so denken deßen
+                           auch inne werde, und daß er ein Zeichen sehe der Neigung
+                           sehe der Liebe, die viele zu ihm tragen; hegen;
+                           darum haben wir, die hienach benannten,
+                           uns vereinigt, und haben für den ehr-
+                           Jos.
+                           enfesten Freiherrn von Laßberg zu
+                           Meersburg, den Pfleger des Gesangs
+                           und ritterlicher Schwabensitte, einen
+                           Sitz machen heißen, aus dem er durch
+                           die Fenster der alten Dagobertsburg noch
+                           lange Jahre den See und die Lande frohen
+                           lichen Sinns überschauen möge. Treulich
+                           hat er gearbeitet um an diesen Stätten,
+                           wo die Sänger zumeist gewandelt sind,
+                           ihr Andenken wieder ins Leben zu rufen erneuen;
+                           in einem heitern Liedersaal mit tönenden
+                           NB frohlich treulich
+                           Hallen hat er ihnen Herberge bereitet. deßen gedenkend,
+                           Liebe
+                           Den dieser seiner wohlgefallend will
+                           haben die Meister den Sitz mit einem
+                           feinen Spruche geschmückt und mit kunst-
+                           reichem Bildwerk, auf daß alle die jetzt
+                           oder künftig davor stehn, des trostreichen
+                           Gesanges und der alten Mähren unver-
+                           weilt gemahnet werden. Und weil es
+                           Cod. hist. 4° 462, XXX, 9</p>
+                        
+                        <p>
+                           unser Wunsch ist in des Burg-
+                           herrn und der Seinen Gedächtnis imer-
+                           dar zu leben, so haben wir ferner Für-
+                           sorge getroffen daß unsre Wappen
+                           und Zeichen an dem Sitze zu schauen
+                           sein, auch unsre Namen eigenhändig
+                           gesetzt unter diesen Brief, der gegeb-
+                           en ist im Jahr da man zählte nach uns-
+                           ers Herrn Jesu Christi Geburt Achtzehn-
+                           hundert Jahr und im dreiundvierzigsten,
+                           auf den Tag
+                           Marcellins, des heiligen Papstes, den zehnten im Monat
+                           April
+                           Nb. auch hier ein
+                           Aendrungsvorschlag
+                           den ich im Nichtbill-
+                           lichungsfall ohne
+                           Weiteres zu tilgen
+                           bitte.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

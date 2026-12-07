@@ -1,0 +1,437 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (20.08.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>5/</p>
+                        <p><strong>Registernummer (Harris): </strong>116</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0180">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0180</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>N.° 5.
+                           <br>D. 20 August 1808.
+                           <br>Aus B.
+                           <br>Ach, ich habe es dir ja schon so oft gesagt mein Colma!
+                           <br>daß ich ein unangenehmer, rauher, gerader Mensch bin, der
+                           <br>seinen Ideen und Worten kein gefälliges Gewand um zu geben
+                           <br>weiß – und doch willst du daß ich dir alles, und über Alles
+                           <br>das sagen solle, was ich davon halte; und doch habe
+                           <br>ich immer das unglük dein Herz zu verwunden.
+                           <br>Jeder an meiner Stelle würde die Passage deines Briefes: „Er-
+                           <br>„kundige dich, ob Jahle das Zimmermalen versteht, und dann
+                           <br>„will ich ihn hieher bescheiden wenn es mir beliebt!“ so aus-
+                           <br>legen, als wolltest du sagen: Schreibe mir nicht vor was
+                           <br>ich thun soll, ich bin kein Kind und weiß mich allein z. regieren.
+                           <br>Habe ich das getan, wollte ich das thun? – glaube mir mein
+                           <br>über Alles geliebte Colma! jede Bitterkeit v. dir thut mir</p>
+                        
+                        <p>
+                           <br>mehr um der Empfindung willen weh, die Du dabej ge=
+                           <br>habt hast, als um meinet willen! Ihre Tollheit /: denn
+                           <br>kann ich Ihrem Verfaren einen andern Namen geben? :/
+                           <br>hat dich mißmutig gemacht, du bist durch ihre Kälte,
+                           <br>unfreundlichkeit, für alle die Opfer die du ihr gebracht
+                           <br>hast, verwundet und mit Recht; denn du hattest ihre
+                           <br>Verteidigung gegen mich genommen, und es tut weh, sich
+                           <br>so in seinen Erwartung getaeuscht zu sehen: aber erlaube
+                           <br>mir nun auf meine Behauptung zurük zu kommen: Sie
+                           <br>liebt nichts als sich selbst. Der lezte Streich mit der
+                           <br>ungebetenen Begleitung, übertrift alles unsinnige was
+                           <br>sie je unternommen hat und sie wird die folgen ihrer
+                           <br>Unvorsichtigkeit früh genug büssen müßen! Du</p>
+                        
+                        <p>
+                           <br>kannst nichts Besseres thun, als für die Zukunft sich in
+                           <br>ihre Angelegenheiten gar nicht mehr mischen, und Sie
+                           <br>wenigstens in Bezug auf M: L. ihrem Schiksale überlassen –
+                           <br>es ist traurig: aber es ist unumgänglich notwenndig.
+                           <br>Du zweifelst meine Einzige, ob ich den nächsten Monat
+                           <br>kommen werde? – oh zweifle nicht, dein Misstrauen
+                           <br>zerfleischet mein Herz! – ich komme, ich komme ge=
+                           <br>wiß, und wäre es auf den flügeln der Winde so komme
+                           <br>ich. Wenn ich deine Wehmut, das gänzliche Hingeben
+                           <br>dem Schmerze, und einige deiner frühern Briefe,
+                           <br>voll Mut, Vestigkeit und Ergebenheit in unser uner=
+                           <br>bittliches Schiksal, gegen einander halte; so muß ich
+                           <br>oft ausrufen: ist das meine Colma? Sie die betheuerte</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>aus dem reichen Quell der Erinnerung fliesse ihr genug
+                           <br>stärkende Nahrung für die Zukunft. Glaubst du denn
+                           <br>meine Sehnsucht nach dir sei weniger heftig als die
+                           <br>deinige? o Colma! ist ist es möglich, daß du mich zugleich
+                           <br>kennen und verkennen kannst? und ist das Alles ab-
+                           <br>gerechnet meine Lage angenehmer als die deinige?–
+                           <br>Vergiss doch nicht, was dir ja stets einfallen sollte, daß ich
+                           <br>im Dienste bin, und daß man unter diesem Vorwande mich
+                           <br>auf hundertfältige Weise beschäftigen kann – erst gestern
+                           <br>in der Session, hat mir der Praes: wider ein neues Stük
+                           <br>Arbeit aufgeladen, das eben so langweilig als mühsam
+                           <br>ist, einen v. dem Oforster Dilger verpfuschten Wirtschafts-
+                           <br>plan für den ganzen hisigen Oforst v. bei 50,000 Morgen</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>begreifend, soll ich revidiren, und eine ausfürliche Relation
+                           <br>darüber erstatten. Er weiß doch, daß du meine anwesenheit in
+                           <br>H. wünschest und thut was er kann um mich abzu-
+                           <br>halten aber du glaubst an diesen Menschen, und ich
+                           <br>will dir diesen glauben nicht nehmen, möge die Zukunft
+                           <br>die Meinung welche du v. ihm hast, besser rechtfertigen
+                           <br>als die Vergangenheit es getan hat, und meine Worte
+                           <br>nicht das Schiksal jener der unglüklichen Casandra
+                           <br>haben!! Nicht mein Vater hat das Geheim niß wegen
+                           <br>der Linde verraten, er sagte nur: Die F: hat doch
+                           <br>die Linde recht schön herstellen lassen, hierauf fiel
+                           <br>ihm dr Präs: sogleich ins Wort, sagte, er wolle ihn
+                           <br>denunciren, und fieng nun selbst an eine Beschreibung</p>
+                        
+                        <p>
+                           <br>v. dem was Du damit hast vornehmen lassen, zu machen.
+                           <br>Mit alle dem kann ich mir doch noch keine klare
+                           <br>Idée v. dem Ganzen machen!
+                           <br>Was Jäkle anbetrift, meine ich, bedarf es wol
+                           <br>keiner weitern Untersuchung der Frage: ob der, welcher
+                           <br>ein guter Theater Maler ist, im stande seie Zimmer
+                           <br>zu malen – im übrigen dürfte man ihn ja nur
+                           <br>auf einen Tag nach Marchtal schiken, um ihm
+                           <br>Ideen genug auf mehr Zimmer zu geben, als im
+                           <br>Schlosse zu H. sind. A propos v. Marchtal muss
+                           <br>ich dir einen erst gestern erhaltenen Brief beischliessen,
+                           <br>und dich bitten, wirklich auf den selben Rüksicht
+                           <br>nehmen, und den armen Lieutenant Goegel, deinem</p>
+                        
+                        <p>
+                           <br>Neffen in Hendorf recht dringend zu empfehlen,
+                           <br>du darfst dich in Rüksiecht seiner Verdienste kühn auf
+                           <br>das Zeugnis des wakern Hofrat Kaiser berufen.
+                           <br>Dank dir für die Abschriften der deinem Brife beiligendn
+                           <br>Gedichte. Jenes v. Fr. v. Baur, ist ganz sicher an den
+                           <br>Graven Christian v. Benzel gerichtet, den du beim F:
+                           <br>Primas sahest. Du sagst mir nichts v. den Büchern
+                           <br>die ich Dir sandte, ob sie dir gefallen? – Pennants
+                           <br>Reise hat vor 20 jaren eine lebhafte Sehnsucht nach
+                           <br>oßians Vaterlande in mir rege gemacht – oh wären
+                           <br>wir in irgend einem Thale des alten Caledoniens –
+                           <br>am Fusse des Bein-theuntha, was in der Erse-
+                           <br>Sprache ein heiliger Berg heisset. oh Colma!</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>wie gerne würde dein Salgar alle Morgen hinaus=
+                           <br>ziehen auf die grünenden Hügel der Uth, um=
+                           <br>geben von zottigen Doggen, und am Abende die
+                           <br>Beute des Tages in deinen Schoos legen. Ich wollte
+                           <br>ja kein anderes Eigenthum, als Dich, unsern Herr=
+                           <br>mann und meinen Bogen. Wie gerne wollte
+                           <br>ich unser Gewand und unsre Nahrung den flüchtigen
+                           <br>Bewohnern der Haide abgewinnen – und in deinen
+                           <br>Armen süsser träumen, als die Könige auf ihren
+                           <br>Prunkbetten: aber wir sind zum Lieben und Dulden
+                           <br>bestimmt; so lass uns denn lieben und dulden, und
+                           <br>mit Salis singen: „Mutig, auch Leiden sind einst sie vergangen
+                           <br>„Laben die Seele wie Regen die Au –
+                           <br>„Hofnung ist Labsal dem wundesten Herzen
+                           <br>„Duldende stärket, gelasne Geduld!</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>„Wenn euch die Nebel des Trübsins umgrauen,
+                           <br>„Hebt zu den Sternen den sinkenden Mut!
+                           <br>„Heget nur männliches hohes Vertrauen;
+                           <br>„Guten ergeht es am Schlusse doch gut.“
+                           <br>O meine angebetete Colma! es ist so ein süsses, er=
+                           <br>hebendes Gefül, das Vertrauen auf eine bessere
+                           <br>Zukunft – die uns ja manchmal erscheinet,
+                           <br>da wir sie noch entfernt wähnen. Höre unsern
+                           <br>wakern alten Wieland dir zurufen:
+                           <br>„Mir sagts mein Herz, ich glaubs, und fühle was ich glaube
+                           <br>„Die Hand, die uns durch dieses dunkel fürt,
+                           <br>„Läßt uns dem Elend nicht zum Raube.
+                           <br>„Und wenn die Hofnung auch den Ankergrund verliert,
+                           <br>„so lass uns vest an diesem Glauben halten,
+                           <br>„Ein einzger Augenblik, kann alles umgestalten!„</p>
+                        
+                        <p>
+                           <br>o Colma! laß uns vest an diesen Glauben halten,
+                           <br>Ein süsser Augenblik kann alles umgestalten!
+                           <br>Dieses Blatt v. einem Camara strauch, hat nach
+                           <br>tausend Küssen, an dem treuen Herzen deines Salgar
+                           <br>gelegen. Ich umarme dich mit dem heiligen
+                           <br>Kusse</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           N.° 5.
+                           D. 20 August 1808.
+                           Aus B.
+                           Ach, ich habe es dir ja schon so oft gesagt mein Colma!
+                           daß ich ein unangenehmer, rauher, gerader Mensch bin, der
+                           seinen Ideen und Worten kein gefälliges Gewand um zu geben
+                           weiß – und doch willst du daß ich dir alles, und über Alles
+                           das sagen solle, was ich davon halte; und doch habe
+                           ich immer das unglük dein Herz zu verwunden.
+                           Jeder an meiner Stelle würde die Passage deines Briefes: „Er-
+                           „kundige dich, ob Jahle das Zimmermalen versteht, und dann
+                           „will ich ihn hieher bescheiden wenn es mir beliebt!“ so aus-
+                           legen, als wolltest du sagen: Schreibe mir nicht vor was
+                           ich thun soll, ich bin kein Kind und weiß mich allein z. regieren.
+                           Habe ich das getan, wollte ich das thun? – glaube mir mein
+                           über Alles geliebte Colma! jede Bitterkeit v. dir thut mir</p>
+                        
+                        <p>
+                           mehr um der Empfindung willen weh, die Du dabej ge=
+                           habt hast, als um meinet willen! Ihre Tollheit /: denn
+                           kann ich Ihrem Verfaren einen andern Namen geben? :/
+                           hat dich mißmutig gemacht, du bist durch ihre Kälte,
+                           unfreundlichkeit, für alle die Opfer die du ihr gebracht
+                           hast, verwundet und mit Recht; denn du hattest ihre
+                           Verteidigung gegen mich genommen, und es tut weh, sich
+                           so in seinen Erwartung getaeuscht zu sehen: aber erlaube
+                           mir nun auf meine Behauptung zurük zu kommen: Sie
+                           liebt nichts als sich selbst. Der lezte Streich mit der
+                           ungebetenen Begleitung, übertrift alles unsinnige was
+                           sie je unternommen hat und sie wird die folgen ihrer
+                           Unvorsichtigkeit früh genug büssen müßen! Du</p>
+                        
+                        <p>
+                           kannst nichts Besseres thun, als für die Zukunft sich in
+                           ihre Angelegenheiten gar nicht mehr mischen, und Sie
+                           wenigstens in Bezug auf M: L. ihrem Schiksale überlassen –
+                           es ist traurig: aber es ist unumgänglich notwenndig.
+                           Du zweifelst meine Einzige, ob ich den nächsten Monat
+                           kommen werde? – oh zweifle nicht, dein Misstrauen
+                           zerfleischet mein Herz! – ich komme, ich komme ge=
+                           wiß, und wäre es auf den flügeln der Winde so komme
+                           ich. Wenn ich deine Wehmut, das gänzliche Hingeben
+                           dem Schmerze, und einige deiner frühern Briefe,
+                           voll Mut, Vestigkeit und Ergebenheit in unser uner=
+                           bittliches Schiksal, gegen einander halte; so muß ich
+                           oft ausrufen: ist das meine Colma? Sie die betheuerte</p>
+                        
+                        <p>
+                           4.
+                           aus dem reichen Quell der Erinnerung fliesse ihr genug
+                           stärkende Nahrung für die Zukunft. Glaubst du denn
+                           meine Sehnsucht nach dir sei weniger heftig als die
+                           deinige? o Colma! ist ist es möglich, daß du mich zugleich
+                           kennen und verkennen kannst? und ist das Alles ab-
+                           gerechnet meine Lage angenehmer als die deinige?–
+                           Vergiss doch nicht, was dir ja stets einfallen sollte, daß ich
+                           im Dienste bin, und daß man unter diesem Vorwande mich
+                           auf hundertfältige Weise beschäftigen kann – erst gestern
+                           in der Session, hat mir der Praes: wider ein neues Stük
+                           Arbeit aufgeladen, das eben so langweilig als mühsam
+                           ist, einen v. dem Oforster Dilger verpfuschten Wirtschafts-
+                           plan für den ganzen hisigen Oforst v. bei 50,000 Morgen</p>
+                        
+                        <p>
+                           5.
+                           begreifend, soll ich revidiren, und eine ausfürliche Relation
+                           darüber erstatten. Er weiß doch, daß du meine anwesenheit in
+                           H. wünschest und thut was er kann um mich abzu-
+                           halten aber du glaubst an diesen Menschen, und ich
+                           will dir diesen glauben nicht nehmen, möge die Zukunft
+                           die Meinung welche du v. ihm hast, besser rechtfertigen
+                           als die Vergangenheit es getan hat, und meine Worte
+                           nicht das Schiksal jener der unglüklichen Casandra
+                           haben!! Nicht mein Vater hat das Geheim niß wegen
+                           der Linde verraten, er sagte nur: Die F: hat doch
+                           die Linde recht schön herstellen lassen, hierauf fiel
+                           ihm dr Präs: sogleich ins Wort, sagte, er wolle ihn
+                           denunciren, und fieng nun selbst an eine Beschreibung</p>
+                        
+                        <p>
+                           v. dem was Du damit hast vornehmen lassen, zu machen.
+                           Mit alle dem kann ich mir doch noch keine klare
+                           Idée v. dem Ganzen machen!
+                           Was Jäkle anbetrift, meine ich, bedarf es wol
+                           keiner weitern Untersuchung der Frage: ob der, welcher
+                           ein guter Theater Maler ist, im stande seie Zimmer
+                           zu malen – im übrigen dürfte man ihn ja nur
+                           auf einen Tag nach Marchtal schiken, um ihm
+                           Ideen genug auf mehr Zimmer zu geben, als im
+                           Schlosse zu H. sind. A propos v. Marchtal muss
+                           ich dir einen erst gestern erhaltenen Brief beischliessen,
+                           und dich bitten, wirklich auf den selben Rüksicht
+                           nehmen, und den armen Lieutenant Goegel, deinem</p>
+                        
+                        <p>
+                           Neffen in Hendorf recht dringend zu empfehlen,
+                           du darfst dich in Rüksiecht seiner Verdienste kühn auf
+                           das Zeugnis des wakern Hofrat Kaiser berufen.
+                           Dank dir für die Abschriften der deinem Brife beiligendn
+                           Gedichte. Jenes v. Fr. v. Baur, ist ganz sicher an den
+                           Graven Christian v. Benzel gerichtet, den du beim F:
+                           Primas sahest. Du sagst mir nichts v. den Büchern
+                           die ich Dir sandte, ob sie dir gefallen? – Pennants
+                           Reise hat vor 20 jaren eine lebhafte Sehnsucht nach
+                           oßians Vaterlande in mir rege gemacht – oh wären
+                           wir in irgend einem Thale des alten Caledoniens –
+                           am Fusse des Bein-theuntha, was in der Erse-
+                           Sprache ein heiliger Berg heisset. oh Colma!</p>
+                        
+                        <p>
+                           8.
+                           wie gerne würde dein Salgar alle Morgen hinaus=
+                           ziehen auf die grünenden Hügel der Uth, um=
+                           geben von zottigen Doggen, und am Abende die
+                           Beute des Tages in deinen Schoos legen. Ich wollte
+                           ja kein anderes Eigenthum, als Dich, unsern Herr=
+                           mann und meinen Bogen. Wie gerne wollte
+                           ich unser Gewand und unsre Nahrung den flüchtigen
+                           Bewohnern der Haide abgewinnen – und in deinen
+                           Armen süsser träumen, als die Könige auf ihren
+                           Prunkbetten: aber wir sind zum Lieben und Dulden
+                           bestimmt; so lass uns denn lieben und dulden, und
+                           mit Salis singen: „Mutig, auch Leiden sind einst sie vergangen
+                           „Laben die Seele wie Regen die Au –
+                           „Hofnung ist Labsal dem wundesten Herzen
+                           „Duldende stärket, gelasne Geduld!</p>
+                        
+                        <p>
+                           9.
+                           „Wenn euch die Nebel des Trübsins umgrauen,
+                           „Hebt zu den Sternen den sinkenden Mut!
+                           „Heget nur männliches hohes Vertrauen;
+                           „Guten ergeht es am Schlusse doch gut.“
+                           O meine angebetete Colma! es ist so ein süsses, er=
+                           hebendes Gefül, das Vertrauen auf eine bessere
+                           Zukunft – die uns ja manchmal erscheinet,
+                           da wir sie noch entfernt wähnen. Höre unsern
+                           wakern alten Wieland dir zurufen:
+                           „Mir sagts mein Herz, ich glaubs, und fühle was ich glaube
+                           „Die Hand, die uns durch dieses dunkel fürt,
+                           „Läßt uns dem Elend nicht zum Raube.
+                           „Und wenn die Hofnung auch den Ankergrund verliert,
+                           „so lass uns vest an diesem Glauben halten,
+                           „Ein einzger Augenblik, kann alles umgestalten!„</p>
+                        
+                        <p>
+                           o Colma! laß uns vest an diesen Glauben halten,
+                           Ein süsser Augenblik kann alles umgestalten!
+                           Dieses Blatt v. einem Camara strauch, hat nach
+                           tausend Küssen, an dem treuen Herzen deines Salgar
+                           gelegen. Ich umarme dich mit dem heiligen
+                           Kusse</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

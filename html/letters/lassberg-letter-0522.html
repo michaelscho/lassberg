@@ -1,0 +1,274 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Georg Escher vom Berg (19.10.1818).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, FA Escher vL 140.174</p>
+                        <p><strong>Registernummer (Laßberg): </strong>458</p>
+                        <p><strong>Registernummer (Harris): </strong>296</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>458.
+                           <br>19. Oct. 1818.
+                           <br>Hochverehrter Herr und Freund!
+                           <br>Sie laßen meinem Herzen Gerechtigkeit wiederfahren, wenn Sie glauben,
+                           <br>dß meine Abschieds Worte aus der Mitte deßelben gefloßen sind!
+                           <br>Indeßen sind alle unsere Reise Projekte, welche mich wieder in Ihre Nähe und
+                           <br>selbst zu Ihnen bringen sollten, im eigentlichen Sinne zu Waßer geworden;
+                           <br>indem der unermeßliche Regen, welcher bei unserer ankunft in Zürich schon ds
+                           <br>ganze Land überzogen hatte, uns bestimmte unseren Stab wieder nach dem
+                           <br>lieben Schwaben lande zu wenden, wo wir seitdem so viele besuche empfiengen
+                           <br>u. gaben, dß wir bis zur Stunde nicht los kommen konnten: morgen denken wir
+                           <br>endlich uns wieder den Fluthen ds alten Podamus anzuvertrauen, u. abends
+                           <br>in dem schattigen Thurgau zu sein, von wo aus ds Wetter unsere weitern
+                           <br>Schritte bestimmen wird, quo fata sinant!
+                           <br>Die Frau Fürstin v. Fürstenberg
+                           <br>hat mit dankbarem u. herzlichem Vergnügen Ihre und Ihrer liebenswürdigen
+                           <br>Famille freundliche Einladung nach Berg vernommen und wird gewiß mit</p>
+                        
+                        <p>
+                           <br>Freunde kommenden Frühling von derselben Gebrauch machen. Ich freue mich darauf,
+                           <br>da ich überzeugt bin, dß diese bekanntschaft zu beiderseitiger Zufriedenheit ausfallen
+                           <br>wird! Lassen Sie sich, bester Herr von Escher! hiedurch nicht abhalten, dem Ge-
+                           <br>danken: kommendes Jar einen kleinen Ausflug an den Bodensee und
+                           <br>selbst bis in die Klause Ihres Freundes Laßberg zu machen, immer mehr
+                           <br>Bestimmtheit u. Ausbildung zu geben. Innigst würde ich mich des besuchs einer
+                           <br>so liebenswürdigen Familie freuen, u. schnell würde ich unsern guten Ittner,
+                           <br>mit seinen Gefärten Comus u. Jocus herbeiholen, um uns mit seiner
+                           <br>herzlich Fröhlichkeit Gesellschaft zu leisten.
+                           <br>Daß Ihnen die spätern Stüke meiner altteutschen
+                           <br>Sammelung anfangen zu gefallen, ist mir sehr lieb! ich hofe dß Sie in der
+                           <br>Folge immer mehr mit derselben zufrieden sein werden, nur kommet hie u. da
+                           <br>ein Schwank vor, den man den Damen nicht vorlesen darf; unsere guten
+                           <br>Vorältern waren etwas derbe und ihr etwas stärkerer Magen konnte manche
+                           <br>Speise ertragen, welche der heutig romanisirenden schönen Welt Indigestionen
+                           <br>u. Vapeurs verursacht. Die Lafontaine, H u. Frau v. Fouqué und wie die
+                           <br>zartlispelnden mystischen Karikaturmacher der kräftig Vorzeit alle heißen,</p>
+                        
+                        <p>
+                           <br>sind diesen Leuten eben recht, da der Mystizismus so sehr geeignet ist, manche
+                           <br>Geistes blöße u. Armut zuzudeken.
+                           <br>Da Ihr von mir so hochgeschäzter Herr Sohn
+                           <br>schon einmal mein Stellvertreter bei der englischen Nazion sein will; so unterstehe
+                           <br>ich mich hier eine neue Bitte an ihn zu wagen. Es betrift ein Buch, welches
+                           <br>längst vergriffen u. dahero schwer aufzutreiben sein wird: allein, in England, wie
+                           <br>überall, giebt es für solche Sachen einen Preiß, und da ich einem wakern Lands-
+                           <br>mann von Ihnen, H: Graveur Aberlj in Winterthur, welcher ds Buch schon lange
+                           <br>vergebens sucht, eine Freude damit machen möchte; so macht es vielleicht Ihrem
+                           <br>Herren Sohne auch Freude, mir dazu zu verhelfen! Der Titel ds Buches ist
+                           <br>folgender:
+                           <br>Traité de la méthode antique de graver en pierres fines,
+                           <br>comparée avec la methode moderne et expliquée en diverses
+                           <br>planches. Par Laurent Natter. London. 1754. Klein folio.
+                           <br>recht sehr verbunden würde ich ihm sein, wenn er mir drch seine Bekannte in London
+                           <br>vielleicht H: Akermann ds Buch verschaffen könnte. Das Buch ist noch dazu von einem
+                           <br>Landsmanne Natter war ein geborner Biberacher, Wielands Stadt- u. Zeit- Genoße; unter
+                           allen</p>
+                        
+                        <p>
+                           <br>Meistern in der schweren Kunst in Stein zu schneiden, kam er den Alten am nächsten.
+                           <br>Von unsers Ittners Zurükkunft nach Constanz habe ich noch nichts vernommen,
+                           <br>morgen hoffe ich, wenn er angekommen sein sollte, ihn zu sehen.
+                           <br>Von Heidelberg habe ich 2 merkwürdige Handschriften auf Pergament erhalten,
+                           <br>eine beinah um hundert Jare älter als die Manessische, enthält 30 Minnesänger,
+                           <br>unter welchen mancher in der Maneßl: Sammelung fehlt, die andere enthält etwa
+                           <br>40 Gedichte /: zum Teil mit beigesezten Melodien :/ deren Verfaßer Graf Hugo von
+                           <br>Montfort=Bregenz im Jar 1414 auf der Kirchen Versammelung zu Constanz war.
+                           <br>Freuen Sie sich mit mir hierüber! ich grüße Sie und die lieben Ihrigen
+                           <br>herzlich und verbleibe
+                           <br>Heiligenberg d 19. 8br 1818
+                           <br>Ihr
+                           <br>ergebenster Jos: von Laßberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           458.
+                           19. Oct. 1818.
+                           Hochverehrter Herr und Freund!
+                           Sie laßen meinem Herzen Gerechtigkeit wiederfahren, wenn Sie glauben,
+                           dß meine Abschieds Worte aus der Mitte deßelben gefloßen sind!
+                           Indeßen sind alle unsere Reise Projekte, welche mich wieder in Ihre Nähe und
+                           selbst zu Ihnen bringen sollten, im eigentlichen Sinne zu Waßer geworden;
+                           indem der unermeßliche Regen, welcher bei unserer ankunft in Zürich schon ds
+                           ganze Land überzogen hatte, uns bestimmte unseren Stab wieder nach dem
+                           lieben Schwaben lande zu wenden, wo wir seitdem so viele besuche empfiengen
+                           u. gaben, dß wir bis zur Stunde nicht los kommen konnten: morgen denken wir
+                           endlich uns wieder den Fluthen ds alten Podamus anzuvertrauen, u. abends
+                           in dem schattigen Thurgau zu sein, von wo aus ds Wetter unsere weitern
+                           Schritte bestimmen wird, quo fata sinant!
+                           Die Frau Fürstin v. Fürstenberg
+                           hat mit dankbarem u. herzlichem Vergnügen Ihre und Ihrer liebenswürdigen
+                           Famille freundliche Einladung nach Berg vernommen und wird gewiß mit</p>
+                        
+                        <p>
+                           Freunde kommenden Frühling von derselben Gebrauch machen. Ich freue mich darauf,
+                           da ich überzeugt bin, dß diese bekanntschaft zu beiderseitiger Zufriedenheit ausfallen
+                           wird! Lassen Sie sich, bester Herr von Escher! hiedurch nicht abhalten, dem Ge-
+                           danken: kommendes Jar einen kleinen Ausflug an den Bodensee und
+                           selbst bis in die Klause Ihres Freundes Laßberg zu machen, immer mehr
+                           Bestimmtheit u. Ausbildung zu geben. Innigst würde ich mich des besuchs einer
+                           so liebenswürdigen Familie freuen, u. schnell würde ich unsern guten Ittner,
+                           mit seinen Gefärten Comus u. Jocus herbeiholen, um uns mit seiner
+                           herzlich Fröhlichkeit Gesellschaft zu leisten.
+                           Daß Ihnen die spätern Stüke meiner altteutschen
+                           Sammelung anfangen zu gefallen, ist mir sehr lieb! ich hofe dß Sie in der
+                           Folge immer mehr mit derselben zufrieden sein werden, nur kommet hie u. da
+                           ein Schwank vor, den man den Damen nicht vorlesen darf; unsere guten
+                           Vorältern waren etwas derbe und ihr etwas stärkerer Magen konnte manche
+                           Speise ertragen, welche der heutig romanisirenden schönen Welt Indigestionen
+                           u. Vapeurs verursacht. Die Lafontaine, H u. Frau v. Fouqué und wie die
+                           zartlispelnden mystischen Karikaturmacher der kräftig Vorzeit alle heißen,</p>
+                        
+                        <p>
+                           sind diesen Leuten eben recht, da der Mystizismus so sehr geeignet ist, manche
+                           Geistes blöße u. Armut zuzudeken.
+                           Da Ihr von mir so hochgeschäzter Herr Sohn
+                           schon einmal mein Stellvertreter bei der englischen Nazion sein will; so unterstehe
+                           ich mich hier eine neue Bitte an ihn zu wagen. Es betrift ein Buch, welches
+                           längst vergriffen u. dahero schwer aufzutreiben sein wird: allein, in England, wie
+                           überall, giebt es für solche Sachen einen Preiß, und da ich einem wakern Lands-
+                           mann von Ihnen, H: Graveur Aberlj in Winterthur, welcher ds Buch schon lange
+                           vergebens sucht, eine Freude damit machen möchte; so macht es vielleicht Ihrem
+                           Herren Sohne auch Freude, mir dazu zu verhelfen! Der Titel ds Buches ist
+                           folgender:
+                           Traité de la méthode antique de graver en pierres fines,
+                           comparée avec la methode moderne et expliquée en diverses
+                           planches. Par Laurent Natter. London. 1754. Klein folio.
+                           recht sehr verbunden würde ich ihm sein, wenn er mir drch seine Bekannte in London
+                           vielleicht H: Akermann ds Buch verschaffen könnte. Das Buch ist noch dazu von einem
+                           Landsmanne Natter war ein geborner Biberacher, Wielands Stadt- u. Zeit- Genoße; unter
+                           allen</p>
+                        
+                        <p>
+                           Meistern in der schweren Kunst in Stein zu schneiden, kam er den Alten am nächsten.
+                           Von unsers Ittners Zurükkunft nach Constanz habe ich noch nichts vernommen,
+                           morgen hoffe ich, wenn er angekommen sein sollte, ihn zu sehen.
+                           Von Heidelberg habe ich 2 merkwürdige Handschriften auf Pergament erhalten,
+                           eine beinah um hundert Jare älter als die Manessische, enthält 30 Minnesänger,
+                           unter welchen mancher in der Maneßl: Sammelung fehlt, die andere enthält etwa
+                           40 Gedichte /: zum Teil mit beigesezten Melodien :/ deren Verfaßer Graf Hugo von
+                           Montfort=Bregenz im Jar 1414 auf der Kirchen Versammelung zu Constanz war.
+                           Freuen Sie sich mit mir hierüber! ich grüße Sie und die lieben Ihrigen
+                           herzlich und verbleibe
+                           Heiligenberg d 19. 8br 1818
+                           Ihr
+                           ergebenster Jos: von Laßberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,379 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (15.02.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>23/43</p>
+                        <p><strong>Registernummer (Harris): </strong>53</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0095">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0095</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>13.
+                           <br>D. 15 Februar 1807.
+                           <br>Deine beiden Briefe vom 26 Januar und 1. Febr:
+                           <br>meine theure, ewig geliebte Mathilde! fande ich
+                           <br>gestern bei meiner Zurükkunft aus dem
+                           <br>Kinziger Thale, und dieser liebenswürdige Will=
+                           <br>komm war mir einzig Ersaz, für die liebe
+                           <br>Gesellschaft meines Bruders und Freundes,
+                           <br>die ich mit wehmüthiger Empfindung ver=
+                           <br>laßen hatte. Mit Jubel erfuhr meine Seele
+                           <br>daraus den Anfang deiner Genesung: aber
+                           <br>der langsame Gang derselben, erfüllt mein be=
+                           <br>sorgtes Herz noch immer mit einiger Bangig=
+                           <br>keit; möchte doch die JaresZeit jezt schon
+                           <br>meiner Inniggeliebten erlauben, an irgend
+                           <br>einer wolthätigen Quelle neue Kraft und
+                           <br>neues Leben zu schöpfen! Warhaftig,</p>
+                        
+                        <p>
+                           <br>Theure Mathilde! ich werde die Geographie der
+                           <br>Gesundbrunnen studiren müßen, um dir einen
+                           <br>Ort vorzuschlagen, dessen Entlegenheit es
+                           <br>mir nicht unmöglich macht, den Gesund=
+                           <br>heitsGang der holden Kranken persoenlich
+                           <br>zubeobachten; laß mich wißen Geliebte! ob
+                           <br>die Schweiz, dir nicht unangenehm sein würde?
+                           <br>auf deinen grosmüthigen Antrag, antworte ich
+                           <br>nichts, als: dein Wille geschehe! koennte ich
+                           <br>wohl einen andern haben? – aber laße dir
+                           <br>auch, meine Schwesterseele! vor der ich nichts
+                           <br>auch nicht den leisesten Gedanken ver=
+                           <br>hüllen möchte, dir ein Vertrauen machen,
+                           <br>das vielleicht nur ich, und auch nur dir zu
+                           <br>machen im Stande bin. So fein dein</p>
+                        
+                        <p>
+                           <br>zartfühlendes Herz deinen Antrag in den Aus=
+                           <br>hatte
+                           <br>druk: für mich zu sorgen verhüllt war; so
+                           <br>muß ich dir doch sagen, daß bei dem Gedanken,
+                           <br>Geld – anderes als erworbenes Geld, zu empfang,
+                           <br>eine wiederliche Empfindung in mir aufstieg,
+                           <br>und daß der Gedanke: werde ich Ihr dann noch
+                           <br>kühn und frei ins holde Antliz bliken können,
+                           <br>sich unwillkürlich meiner Seele aufdrang.
+                           <br>Gewiß, unaussprechlich Geliebte! wenn dein
+                           <br>Salgar es je vermöchte, irgend éine Handlung
+                           <br>als ein Opfer für dich anzusehen; so würde
+                           <br>es Diese sein! ich sage: Wenn! aber wie
+                           <br>könnte eine Seele, die in so innigem Einklange
+                           <br>mit einer andern schlägt, wie Salgars mit
+                           <br>Mathildens Engelseele, je die Empfindung eines</p>
+                        
+                        <p>
+                           <br>Opfers haben! und also: Dein Wille seie! –
+                           <br>Tausend Gegenstände haben, auf meiner Reise in das
+                           <br>liebliche Kinzigthal, dein holdes Bild mit neuer
+                           <br>Lebhaftigkeit in meine Seele zurükgerufen – wie
+                           <br>wenig hofte mein armes Herz damals, wie wenig
+                           <br>ahndete es noch, von dem süßen Bunde, der es jezt für
+                           <br>hier und jenseits auf ewig mit dem deinigen verband!
+                           <br>Ich betrachtete dich dort wie ein höheres Wesen,
+                           <br>zu dem sich meine niedergeschlagene Seele nie
+                           <br>erheben dürfe, und für welches zu sterben schon
+                           <br>Glük genug wäre; und du Engel der Güte, du
+                           <br>neigtest dein himmlisches Herz zu dem Schüch=
+                           <br>ternen, der schon lange auf jedes Glük des
+                           <br>Lebens Verzicht gethan hatte, mein trüber
+                           <br>Blik erhellte sich in dem milden Schein</p>
+                        
+                        <p>
+                           <br>des deinigen, und Elisium schwam vor meinen
+                           <br>Augen: was für Augenblike folgten auf die elek=
+                           <br>trische Berührung meiner Seele! O meine Ge=
+                           <br>liebte! Augenblike, deren einer hinreichte Jare voll
+                           <br>Gram und Unglük aufzuwiegen. Ich kann es
+                           <br>nie genug wiederholen: in jedem Momente meines
+                           <br>Abschiedes aus dieser jammervollen Menschenge=
+                           <br>sellschaft, er sei nah oder fern, werde ich mit
+                           <br>süßem Bewustsein ausrufen: Ich habe gelebt!
+                           <br>Und sie sollen wiederkommen, diese seligen
+                           <br>Augenblike – Mathilde! die süße Zauberin,
+                           <br>will ihr frohes Erscheinen beflügeln – jauchze
+                           <br>mein Herz, bald wirst du nicht mehr vor</p>
+                        
+                        <p>
+                           <br>Sehnsucht, nur im himmlischen Genusse der reins=
+                           <br>ten Wonne wirst du pochen, und deine ungestüme
+                           <br>Schläge werden an Mathildens Busen wieder=
+                           <br>hallen. Darf ich – Einzige! darf ich dem
+                           <br>mächtigen Zuge meiner aufgeregten Phantasie
+                           <br>folgen, darf in dem schwärmerischen Bilde
+                           <br>dieser Zukunft forttraeumen! –
+                           <br>Ach – ich soll nicht – ich muss fürchten auch
+                           <br>Deine Sehnsucht aufzuregen, deiner gewalt=
+                           <br>samen Empfindung zuviel Narung zu geben,
+                           <br>und deiner Genesung entgegen zu arbeiten! –
+                           <br>O meine – einzig meine und meine einzige
+                           <br>Mathilde! wie liebe ich dich! und wie selig</p>
+                        
+                        <p>
+                           <br>macht mich diese Liebe! – Lebe, genese, stärke dich
+                           <br>holde Freundin meiner Seele! und laß mich dann
+                           <br>in deinen Armen tausendmal hören, daß du so
+                           <br>glüklich in dem Bewustsein unseres Seelenbundes
+                           <br>bist als ich!
+                           <br>Wie gerne möchte ich wie du sagst, die Stimmung,
+                           <br>die dich hieher wünschet, nicht nur erhalten, nein
+                           <br>zur lautesten Acclamazion aufweken: aber sie
+                           <br>ist in diesem augenblike nur noch in den Herzen
+                           <br>guter Herzen; also der ohnmächtigen. Deine
+                           <br>Sendung an mich hat viel Unzufriedenheit
+                           <br>bei gewissen Leuten erregt, wie ich es vorsagte,
+                           <br>und der Gedanke, daß Ich politischen Einfluß</p>
+                        
+                        <p>
+                           <br>suchen; oder erhalten möchte, die Gesinnungen
+                           <br>ganz verändert. Übrigens geht hier alles seinen
+                           <br>alten, trägen Gang, und in dem Man zu Rom be=
+                           <br>rathschlagt, geht Sagunt zu Grund! –
+                           <br>Lebe wohl! ich umarme dich mit dem heiligen
+                           <br>Kusse!
+                           <br>Salgat.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           13.
+                           D. 15 Februar 1807.
+                           Deine beiden Briefe vom 26 Januar und 1. Febr:
+                           meine theure, ewig geliebte Mathilde! fande ich
+                           gestern bei meiner Zurükkunft aus dem
+                           Kinziger Thale, und dieser liebenswürdige Will=
+                           komm war mir einzig Ersaz, für die liebe
+                           Gesellschaft meines Bruders und Freundes,
+                           die ich mit wehmüthiger Empfindung ver=
+                           laßen hatte. Mit Jubel erfuhr meine Seele
+                           daraus den Anfang deiner Genesung: aber
+                           der langsame Gang derselben, erfüllt mein be=
+                           sorgtes Herz noch immer mit einiger Bangig=
+                           keit; möchte doch die JaresZeit jezt schon
+                           meiner Inniggeliebten erlauben, an irgend
+                           einer wolthätigen Quelle neue Kraft und
+                           neues Leben zu schöpfen! Warhaftig,</p>
+                        
+                        <p>
+                           Theure Mathilde! ich werde die Geographie der
+                           Gesundbrunnen studiren müßen, um dir einen
+                           Ort vorzuschlagen, dessen Entlegenheit es
+                           mir nicht unmöglich macht, den Gesund=
+                           heitsGang der holden Kranken persoenlich
+                           zubeobachten; laß mich wißen Geliebte! ob
+                           die Schweiz, dir nicht unangenehm sein würde?
+                           auf deinen grosmüthigen Antrag, antworte ich
+                           nichts, als: dein Wille geschehe! koennte ich
+                           wohl einen andern haben? – aber laße dir
+                           auch, meine Schwesterseele! vor der ich nichts
+                           auch nicht den leisesten Gedanken ver=
+                           hüllen möchte, dir ein Vertrauen machen,
+                           das vielleicht nur ich, und auch nur dir zu
+                           machen im Stande bin. So fein dein</p>
+                        
+                        <p>
+                           zartfühlendes Herz deinen Antrag in den Aus=
+                           hatte
+                           druk: für mich zu sorgen verhüllt war; so
+                           muß ich dir doch sagen, daß bei dem Gedanken,
+                           Geld – anderes als erworbenes Geld, zu empfang,
+                           eine wiederliche Empfindung in mir aufstieg,
+                           und daß der Gedanke: werde ich Ihr dann noch
+                           kühn und frei ins holde Antliz bliken können,
+                           sich unwillkürlich meiner Seele aufdrang.
+                           Gewiß, unaussprechlich Geliebte! wenn dein
+                           Salgar es je vermöchte, irgend éine Handlung
+                           als ein Opfer für dich anzusehen; so würde
+                           es Diese sein! ich sage: Wenn! aber wie
+                           könnte eine Seele, die in so innigem Einklange
+                           mit einer andern schlägt, wie Salgars mit
+                           Mathildens Engelseele, je die Empfindung eines</p>
+                        
+                        <p>
+                           Opfers haben! und also: Dein Wille seie! –
+                           Tausend Gegenstände haben, auf meiner Reise in das
+                           liebliche Kinzigthal, dein holdes Bild mit neuer
+                           Lebhaftigkeit in meine Seele zurükgerufen – wie
+                           wenig hofte mein armes Herz damals, wie wenig
+                           ahndete es noch, von dem süßen Bunde, der es jezt für
+                           hier und jenseits auf ewig mit dem deinigen verband!
+                           Ich betrachtete dich dort wie ein höheres Wesen,
+                           zu dem sich meine niedergeschlagene Seele nie
+                           erheben dürfe, und für welches zu sterben schon
+                           Glük genug wäre; und du Engel der Güte, du
+                           neigtest dein himmlisches Herz zu dem Schüch=
+                           ternen, der schon lange auf jedes Glük des
+                           Lebens Verzicht gethan hatte, mein trüber
+                           Blik erhellte sich in dem milden Schein</p>
+                        
+                        <p>
+                           des deinigen, und Elisium schwam vor meinen
+                           Augen: was für Augenblike folgten auf die elek=
+                           trische Berührung meiner Seele! O meine Ge=
+                           liebte! Augenblike, deren einer hinreichte Jare voll
+                           Gram und Unglük aufzuwiegen. Ich kann es
+                           nie genug wiederholen: in jedem Momente meines
+                           Abschiedes aus dieser jammervollen Menschenge=
+                           sellschaft, er sei nah oder fern, werde ich mit
+                           süßem Bewustsein ausrufen: Ich habe gelebt!
+                           Und sie sollen wiederkommen, diese seligen
+                           Augenblike – Mathilde! die süße Zauberin,
+                           will ihr frohes Erscheinen beflügeln – jauchze
+                           mein Herz, bald wirst du nicht mehr vor</p>
+                        
+                        <p>
+                           Sehnsucht, nur im himmlischen Genusse der reins=
+                           ten Wonne wirst du pochen, und deine ungestüme
+                           Schläge werden an Mathildens Busen wieder=
+                           hallen. Darf ich – Einzige! darf ich dem
+                           mächtigen Zuge meiner aufgeregten Phantasie
+                           folgen, darf in dem schwärmerischen Bilde
+                           dieser Zukunft forttraeumen! –
+                           Ach – ich soll nicht – ich muss fürchten auch
+                           Deine Sehnsucht aufzuregen, deiner gewalt=
+                           samen Empfindung zuviel Narung zu geben,
+                           und deiner Genesung entgegen zu arbeiten! –
+                           O meine – einzig meine und meine einzige
+                           Mathilde! wie liebe ich dich! und wie selig</p>
+                        
+                        <p>
+                           macht mich diese Liebe! – Lebe, genese, stärke dich
+                           holde Freundin meiner Seele! und laß mich dann
+                           in deinen Armen tausendmal hören, daß du so
+                           glüklich in dem Bewustsein unseres Seelenbundes
+                           bist als ich!
+                           Wie gerne möchte ich wie du sagst, die Stimmung,
+                           die dich hieher wünschet, nicht nur erhalten, nein
+                           zur lautesten Acclamazion aufweken: aber sie
+                           ist in diesem augenblike nur noch in den Herzen
+                           guter Herzen; also der ohnmächtigen. Deine
+                           Sendung an mich hat viel Unzufriedenheit
+                           bei gewissen Leuten erregt, wie ich es vorsagte,
+                           und der Gedanke, daß Ich politischen Einfluß</p>
+                        
+                        <p>
+                           suchen; oder erhalten möchte, die Gesinnungen
+                           ganz verändert. Übrigens geht hier alles seinen
+                           alten, trägen Gang, und in dem Man zu Rom be=
+                           rathschlagt, geht Sagunt zu Grund! –
+                           Lebe wohl! ich umarme dich mit dem heiligen
+                           Kusse!
+                           Salgat.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

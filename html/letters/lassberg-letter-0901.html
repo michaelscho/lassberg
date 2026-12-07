@@ -1,0 +1,260 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Rudolf Wyss (26.03.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.106</p>
+                        <p><strong>Registernummer (Laßberg): </strong>84</p>
+                        <p><strong>Registernummer (Harris): </strong>470</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Lxxxiv.
+                           <br>Wolgeborner!
+                           <br>Hochverehrter Herr!
+                           <br>Als ich vorgestern Abends von einer Anfangs
+                           <br>der Woche angetrettenen Fußreise, nach den in dem so genannten Pfaffenwinkel
+                           <br>bei Stein am Rhein, + zurükkam, fand ich Dero werthes Schreiben vom 14t
+                           <br>dieses, u. benuze die mir darin gegebene Erlaubniß, um Ihnen sogleich ein
+                           <br>Exemplar des Ritters v. Stauffenberg zu übermachen. Ich danke Ihnen
+                           <br>auch für d. Nachrichten, welche Sie mir über die Schweizerischen
+                           <br>Altertümer geben wollten, u. ersuche Sie mir durch d. Verleger ein Exemplar
+                           <br>mit guten Abdrüken, umgehend übermachen zu lassen: die Autopsie
+                           <br>wird mich dann beleren: ob u. wie ich im Stande sein werde, Ihnen einige
+                           <br>Beiträge zu diesem Werke zu liefern? wozu ich ganz bereitwillig bin.
+                           <br>Es ist doch sonderbar, daß dies Unternemen bereits seit Jar u. Tage bestehet,
+                           <br>u. noch gar keine Notiz davon hieher in d. östliche Schweiz gelangt ist!
+                           <br>Ich danke Ihnen auch viel mal für ds gütige Anerbieten Tschachtlans, von
+                           <br>dem ich bereits ein Exemplar besize. Auf Anshelms Chronik freue ich mich
+                           <br>recht sehr. In Stein habe ich durch d. Güte des H. Pfarr: Kirchhofer
+                           <br>einige recht merkwürdige Altertümer gesehen; besonders einen Saal
+                           <br>+ gelegenen Burgen</p>
+                        
+                        <p>
+                           <br>in dem ehemaligen Kloster, der sehr interessante Wandgemälde und köstliches
+                           <br>Schnizwerk an der Deke enthält: er wurde MDXV auf Befel des lezten
+                           <br>Abts: David de Winkelshaim, dessen Wappen überal erscheint, gemacht.
+                           <br>Die sonderbaren und sehr kunstreichen unterirdischen Gewölbe in der alten
+                           <br>Burg Liebenfels, oberhalb Eschenz, sind vielleicht die merkwürdigsten in
+                           <br>der Schweiz.
+                           <br>Ich lege Ihnen hier die Zeichnung zu dem Titelkupfer des II Bandes des
+                           <br>Liedersaales bei, damit Sie mit Hrn. Burgdorffer Sone darüber sprechen können.
+                           <br>Es hat gerade die rechte Grösse: allein, der Minnesänger rechts im Vorgrunde
+                           <br>ist ganz verzeichnet u. müßte abgeändert werden; auch ist mir das Wappen
+                           <br>von Helmsdorff /: zwei weisse Einhorn Brüste im roten Felde :/ nicht geschikt
+                           <br>angebracht; ich wollte lieber daß es auf einer art Bildstok etwas höher ange-
+                           <br>bracht wäre, auf dessen Stuffen der Sänger sässe. Dies wird nicht schwer
+                           <br>abzuändern sein. Aber der Preiß à 4–5 Ldrs scheint mir etwas hoch zu
+                           <br>sein: ich habe Hrn. Hegi für das Titelkupfer des ersten Bandes nur 40 Franken
+                           <br>bezalen dürfen; indessen kommt es hier mehr auf gute arbeit an.
+                           <br>Die Unterschrifft: Eppishausen, ist auf der Zeichnung zu groß u. muß
+                           <br>reducirt, auch die Jarzal: 1475, etwas altertümlicher: 1475 gemacht
+                           <br>werden; auch ist der Baumschlag im Vordergrunde gar zu schlecht u. müsste
+                           <br>verbessert werden. Haben Sie die Güte mit H. Burgdorfer sich hierüber
+                           <br>zu verständigen; er wird das schon zu machen wissen, daß man es vor
+                           <br>Meister u. Gesellen darf sehen lassen. Verzeihen Sie daß ich Ihnen mit
+                           <br>dieser Sache beschwerlich falle, und schreiben Sie meine Zudringlichkeit
+                           <br>auf Rechnung Ihrer so grossen freundschaftlichen Gefälligkeit für mich,
+                           <br>die mir den Mut dazu gab.
+                           <br>Ich arbeite wirklich an der Exegesis eines grossen zu Karlsburg in Sieben-
+                           <br>bürgen, entdekten, noch ganz unbekannten altteutschen Gedichtes
+                           <br>über Karl den Grossen u. die Stiftung der Schottenklöster in Teutschland.
+                           <br>Ich bin nicht mer mit deme zufrieden was ich jezt mache: der alte
+                           <br>Mut felt mir und der Engel der mir sonst zur Seite stand;
+                           <br>non sum qualis eram sub bonae regno Cynarae! Leben Sie wol,
+                           <br>aufrichtig verehrt von Ihrem
+                           <br>Ex Villa Epponis xxxi Martii 1824.
+                           <br>Ergebensten Dr.
+                           <br>Joseph v Laßberg</p>
+                        
+                        <p>
+                           <br>v Lasberg
+                           <br>1822. 1826
+                           <br>N. S. Von dem schweizerischen Geschichtsforscher habe ich nur des I.en Bds
+                           <br>1. 2. &amp; 3es Heft und ds IVen Bds 1s Heft.; könnte ich nicht das Felende
+                           <br>mit den Altertümern erhalten?</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Lxxxiv.
+                           Wolgeborner!
+                           Hochverehrter Herr!
+                           Als ich vorgestern Abends von einer Anfangs
+                           der Woche angetrettenen Fußreise, nach den in dem so genannten Pfaffenwinkel
+                           bei Stein am Rhein, + zurükkam, fand ich Dero werthes Schreiben vom 14t
+                           dieses, u. benuze die mir darin gegebene Erlaubniß, um Ihnen sogleich ein
+                           Exemplar des Ritters v. Stauffenberg zu übermachen. Ich danke Ihnen
+                           auch für d. Nachrichten, welche Sie mir über die Schweizerischen
+                           Altertümer geben wollten, u. ersuche Sie mir durch d. Verleger ein Exemplar
+                           mit guten Abdrüken, umgehend übermachen zu lassen: die Autopsie
+                           wird mich dann beleren: ob u. wie ich im Stande sein werde, Ihnen einige
+                           Beiträge zu diesem Werke zu liefern? wozu ich ganz bereitwillig bin.
+                           Es ist doch sonderbar, daß dies Unternemen bereits seit Jar u. Tage bestehet,
+                           u. noch gar keine Notiz davon hieher in d. östliche Schweiz gelangt ist!
+                           Ich danke Ihnen auch viel mal für ds gütige Anerbieten Tschachtlans, von
+                           dem ich bereits ein Exemplar besize. Auf Anshelms Chronik freue ich mich
+                           recht sehr. In Stein habe ich durch d. Güte des H. Pfarr: Kirchhofer
+                           einige recht merkwürdige Altertümer gesehen; besonders einen Saal
+                           + gelegenen Burgen</p>
+                        
+                        <p>
+                           in dem ehemaligen Kloster, der sehr interessante Wandgemälde und köstliches
+                           Schnizwerk an der Deke enthält: er wurde MDXV auf Befel des lezten
+                           Abts: David de Winkelshaim, dessen Wappen überal erscheint, gemacht.
+                           Die sonderbaren und sehr kunstreichen unterirdischen Gewölbe in der alten
+                           Burg Liebenfels, oberhalb Eschenz, sind vielleicht die merkwürdigsten in
+                           der Schweiz.
+                           Ich lege Ihnen hier die Zeichnung zu dem Titelkupfer des II Bandes des
+                           Liedersaales bei, damit Sie mit Hrn. Burgdorffer Sone darüber sprechen können.
+                           Es hat gerade die rechte Grösse: allein, der Minnesänger rechts im Vorgrunde
+                           ist ganz verzeichnet u. müßte abgeändert werden; auch ist mir das Wappen
+                           von Helmsdorff /: zwei weisse Einhorn Brüste im roten Felde :/ nicht geschikt
+                           angebracht; ich wollte lieber daß es auf einer art Bildstok etwas höher ange-
+                           bracht wäre, auf dessen Stuffen der Sänger sässe. Dies wird nicht schwer
+                           abzuändern sein. Aber der Preiß à 4–5 Ldrs scheint mir etwas hoch zu
+                           sein: ich habe Hrn. Hegi für das Titelkupfer des ersten Bandes nur 40 Franken
+                           bezalen dürfen; indessen kommt es hier mehr auf gute arbeit an.
+                           Die Unterschrifft: Eppishausen, ist auf der Zeichnung zu groß u. muß
+                           reducirt, auch die Jarzal: 1475, etwas altertümlicher: 1475 gemacht
+                           werden; auch ist der Baumschlag im Vordergrunde gar zu schlecht u. müsste
+                           verbessert werden. Haben Sie die Güte mit H. Burgdorfer sich hierüber
+                           zu verständigen; er wird das schon zu machen wissen, daß man es vor
+                           Meister u. Gesellen darf sehen lassen. Verzeihen Sie daß ich Ihnen mit
+                           dieser Sache beschwerlich falle, und schreiben Sie meine Zudringlichkeit
+                           auf Rechnung Ihrer so grossen freundschaftlichen Gefälligkeit für mich,
+                           die mir den Mut dazu gab.
+                           Ich arbeite wirklich an der Exegesis eines grossen zu Karlsburg in Sieben-
+                           bürgen, entdekten, noch ganz unbekannten altteutschen Gedichtes
+                           über Karl den Grossen u. die Stiftung der Schottenklöster in Teutschland.
+                           Ich bin nicht mer mit deme zufrieden was ich jezt mache: der alte
+                           Mut felt mir und der Engel der mir sonst zur Seite stand;
+                           non sum qualis eram sub bonae regno Cynarae! Leben Sie wol,
+                           aufrichtig verehrt von Ihrem
+                           Ex Villa Epponis xxxi Martii 1824.
+                           Ergebensten Dr.
+                           Joseph v Laßberg</p>
+                        
+                        <p>
+                           v Lasberg
+                           1822. 1826
+                           N. S. Von dem schweizerischen Geschichtsforscher habe ich nur des I.en Bds
+                           1. 2. &amp; 3es Heft und ds IVen Bds 1s Heft.; könnte ich nicht das Felende
+                           mit den Altertümern erhalten?</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

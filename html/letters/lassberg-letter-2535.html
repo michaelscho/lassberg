@@ -1,0 +1,238 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Georges-Auguste Matile an Joseph von Laßberg (09.05.1845).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.4</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2871</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Monsieur
+                           <br>Lorsque avec votre lettre du IV: id. april, j'ai reçu de Mr Pfeiffer, son livre,
+                           <br>mais par vous et à cause de vous, je me suis rappelé ce que disait
+                           <br>de Louis XIV son poëte Boileau „ Cesse de vaincre ou je ceſse d'écrire.,
+                           <br>moi je pensais„ ceſse de donner ou je cesse d'écrire. quoiqu'il en soit
+                           <br>cette pensée ne peut m'empêcher de vous remercier pour cette
+                           <br>nouvelle marque de votre obligeance. Exprimez également ma juste
+                           <br>part de gratitude à Mr Pfeiffer, auquel j'irai me présenter, Dieu
+                           <br>aidant dans quelques semaines, dans le voyage que je vais faire
+                           <br>dans ma chère Souabe pendant mes vacances. Quelques jours plustard
+                           <br>j'aurai l'honneur d'aller vous offrir mes hommages et apprendre à connaître
+                           <br>vos belles contrées.
+                           <br>J'ai reçu également votre lettre du 6 mai par laquelle vous me
+                           <br>témoignez quelque inquiétude sur le sort de votre envoi du mois paſsé;
+                           <br>qui comme vous venez de le voir m'est arrivé dans le meilleur état;
+                           <br>si je ne vous ai pas répondu plustôt, c'est que j'avais à attendre
+                           <br>une direction de notre bibliothèque relativement au fac-simile des poësies du
+                           <br>comte Rodolphe. Je l'ai provoquée aujourdhui et je vous adreſse
+                           <br>ci-</p>
+                        
+                        <p>
+                           <br>ci-joint le montant du coût en 5 V ce qui fait, si je ne me trompe
+                           <br>11 fl. 40 xr. Accusez-m'en réception s.v.p. pour ma décharge vis à vis de la
+                           <br>bibliothèque de Neuchâtel. Mais à propos de fac-simile il me serait fort
+                           <br>agréable d'avoir encore celui de la Strophe attribuée au même Rodolphe de
+                           <br>Neuchâtel et qui se trouve dans la publication de Mr. Pfeiffer. Du reste si
+                           <br>l'original était à Heidelberg, j'aurai l'occasion d'y faire faire ce travail
+                           <br>par l'un de mes compatriotes qui y est p^r ses études.
+                           <br>J'ai été à Berne passer qq jours p^r y faire un fac-simile de la charte de
+                           <br>1218; ein gelungenes Werk. Je vous enverrai cela vers an dix
+                           <br>un exemplaire de cette bulle d'or de Fréderic II. qui a été imprimée
+                           <br>mais qui ne l'a pas été à ma guise -
+                           <br>Je vous retourne votre dossier de ms. avec mes meilleurs remerciements;
+                           <br>vous pourrez vous assurer que j'en ai eu grand soin; vous y trouverez
+                           <br>le portrait du comte Rodolphe (que j'ai réduit à l'échelle plus petite de
+                           <br>celui de l'édition de Stuttgart), et les armes dont vous m'avez demandé
+                           <br>une clef que probablement je ne vous aurai pas donnée à votre
+                           <br>satisfaction.
+                           <br>Quant à votre Weingartner Lieder Handschrift, Stuttgart 1843.
+                           <br>Je ne puis vous l'envoyer, bien que je n'en aie plus besoin,
+                           <br>à cause de la forme que prend le paquet. J'aime mieux vous
+                           <br>l'adresser un autre fois, ou vous l'apporter moi-même -
+                           <br>Vous
+                           <br>Vous m'obligeriez beaucoup, Monsieur, en m'écrivant un mot de
+                           <br>recu de mon envoi -
+                           <br>Je vous renouvelle, M^r le Baron, avec empressement l'hommage de
+                           <br>ma gratitude et de mon respect.
+                           <br>Neuchatel 9 mai 1845. Matile
+                           <br>L'attmosphère politique est calme en Suisse; on s'apercoit de plus en plus
+                           <br>que l'argent qui a mis en mouvement toutes ces masses, vient de Paris -
+                           <br>Je pense que nous ne sommes pas au bout et l'automne pourrait bien
+                           <br>nous ramener l'orage; en attendant jouissons du bonheur que donne
+                           <br>la paix; c'est toujour autant de gagné -
+                           <br>Les 5. V. sont appliquées au dos intérieur de l'enveloppe extérieure en carton.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Monsieur
+                           Lorsque avec votre lettre du IV: id. april, j'ai reçu de Mr Pfeiffer, son livre,
+                           mais par vous et à cause de vous, je me suis rappelé ce que disait
+                           de Louis XIV son poëte Boileau „ Cesse de vaincre ou je ceſse d'écrire.,
+                           moi je pensais„ ceſse de donner ou je cesse d'écrire. quoiqu'il en soit
+                           cette pensée ne peut m'empêcher de vous remercier pour cette
+                           nouvelle marque de votre obligeance. Exprimez également ma juste
+                           part de gratitude à Mr Pfeiffer, auquel j'irai me présenter, Dieu
+                           aidant dans quelques semaines, dans le voyage que je vais faire
+                           dans ma chère Souabe pendant mes vacances. Quelques jours plustard
+                           j'aurai l'honneur d'aller vous offrir mes hommages et apprendre à connaître
+                           vos belles contrées.
+                           J'ai reçu également votre lettre du 6 mai par laquelle vous me
+                           témoignez quelque inquiétude sur le sort de votre envoi du mois paſsé;
+                           qui comme vous venez de le voir m'est arrivé dans le meilleur état;
+                           si je ne vous ai pas répondu plustôt, c'est que j'avais à attendre
+                           une direction de notre bibliothèque relativement au fac-simile des poësies du
+                           comte Rodolphe. Je l'ai provoquée aujourdhui et je vous adreſse
+                           ci-</p>
+                        
+                        <p>
+                           ci-joint le montant du coût en 5 V ce qui fait, si je ne me trompe
+                           11 fl. 40 xr. Accusez-m'en réception s.v.p. pour ma décharge vis à vis de la
+                           bibliothèque de Neuchâtel. Mais à propos de fac-simile il me serait fort
+                           agréable d'avoir encore celui de la Strophe attribuée au même Rodolphe de
+                           Neuchâtel et qui se trouve dans la publication de Mr. Pfeiffer. Du reste si
+                           l'original était à Heidelberg, j'aurai l'occasion d'y faire faire ce travail
+                           par l'un de mes compatriotes qui y est p^r ses études.
+                           J'ai été à Berne passer qq jours p^r y faire un fac-simile de la charte de
+                           1218; ein gelungenes Werk. Je vous enverrai cela vers an dix
+                           un exemplaire de cette bulle d'or de Fréderic II. qui a été imprimée
+                           mais qui ne l'a pas été à ma guise -
+                           Je vous retourne votre dossier de ms. avec mes meilleurs remerciements;
+                           vous pourrez vous assurer que j'en ai eu grand soin; vous y trouverez
+                           le portrait du comte Rodolphe (que j'ai réduit à l'échelle plus petite de
+                           celui de l'édition de Stuttgart), et les armes dont vous m'avez demandé
+                           une clef que probablement je ne vous aurai pas donnée à votre
+                           satisfaction.
+                           Quant à votre Weingartner Lieder Handschrift, Stuttgart 1843.
+                           Je ne puis vous l'envoyer, bien que je n'en aie plus besoin,
+                           à cause de la forme que prend le paquet. J'aime mieux vous
+                           l'adresser un autre fois, ou vous l'apporter moi-même -
+                           Vous
+                           Vous m'obligeriez beaucoup, Monsieur, en m'écrivant un mot de
+                           recu de mon envoi -
+                           Je vous renouvelle, M^r le Baron, avec empressement l'hommage de
+                           ma gratitude et de mon respect.
+                           Neuchatel 9 mai 1845. Matile
+                           L'attmosphère politique est calme en Suisse; on s'apercoit de plus en plus
+                           que l'argent qui a mis en mouvement toutes ces masses, vient de Paris -
+                           Je pense que nous ne sommes pas au bout et l'automne pourrait bien
+                           nous ramener l'orage; en attendant jouissons du bonheur que donne
+                           la paix; c'est toujour autant de gagné -
+                           Les 5. V. sont appliquées au dos intérieur de l'enveloppe extérieure en carton.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,483 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (01.05.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>86</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0147">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0147</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Scheer den 1 May 1808.
+                           <br>Gestern Abends kam ich bei einem sehr zweifelhaften Wetter
+                           <br>hier an und Siehe, diesen morgen bei meinem Erwachen,
+                           <br>stralt mir die Sonne in der herrlichsten Pracht eines
+                           <br>Maientags entgegen. Ach wie schön, Geliebte! war mir
+                           <br>dieser Tag vorigen Frühling.! du denkst heute gewiß
+                           <br>auch an unsern lieben hohen Stein, an das kleine einfache
+                           <br>Fest welches wir dir am ersten Morgen des Mays da gaben
+                           <br>und an die Seligen Minuten die uns hernach unter
+                           <br>traulichem Kosen, in dem Schatten grüner Nacht verflossen!
+                           <br>ja gewiß Theure! denkst du an diese himmlisch süssen
+                           <br>Stunden und so feiern wir zugleich, obschon getrennt, am
+                           <br>heutigen Tage ein Fest der zärtlichsten Liebe in holder Erinnerung.</p>
+                        
+                        <p>
+                           <br>Da haben Sie mir ein Stük v. einem Hofrate aus der
+                           <br>Hofküche v. Regensburg geschikt, der auf ein Haar dem
+                           <br>langsamen Doktor aus der Marionetten Comoedie gleichet,
+                           <br>mit dem werde ich ein Stük Arbeit bekommen. Diesen
+                           <br>Morgen brachte er mir schon einen mächtigen Pak Acten –
+                           <br>und sagte mir daß die haupt Actenstüke noch v. der Regierung
+                           <br>zu Buchau eingesandt werden müßten, daß sieht traurig
+                           <br>aus – der gute Freund meint, die Untersuchung könne wol
+                           <br>ein Par monate dauren; gehorsamer Diener! da bin ich
+                           <br>nicht v. der Parthie. Den Fürsten hat man eine Instruction
+                           <br>für die Comission unterschreiben lassen, die mit dem was er
+                           <br>an mich schrieb nicht übereinstimmt. Ich soll nämlich</p>
+                        
+                        <p>
+                           <br>unter der Leitung des H. hofrat Kayser arbeiten und dieser das
+                           <br>ganze Geschäfte dirigiren, ja wenn ich das zum voraus
+                           <br>gewust hätte, so würde ich Scheer diesen Sommer schwerlich
+                           <br>gesehen haben, indessen le Vin est tiré, il faut le boire!
+                           <br>auf jeden fall werde ich an dem Protocolle dieser Comission
+                           <br>Keinen Teil nehmen und meinen Bericht besonders an den
+                           <br>Fürsten abstatten. Der gute Herr scheint auch nicht viel
+                           <br>Gewalt über seine Diener zu haben; denn v. drei ganz be-
+                           <br>stimmten Befelen, die er in unserer Comissions Sache an die
+                           <br>Regierung zu Buchau erlassen, hat diese auch noch
+                           <br>nicht einen einzigen befolgt. Hofrat Kayser soll ein
+                           <br>anhänger des Praesidenten v. Westerhold sein, welcher ein
+                           <br>Schwager v. Aichners Gegner Jenison ist, und der dritte</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>Comissaire Oberforstmeister v. Imhof ist gar ein Bruder
+                           <br>dessen der in Benken das Referat gegen A. gehabt
+                           <br>hat; wenn also Freund A. nicht ganz rein ist; so wird er
+                           <br>einen harten Stand haben, denn von mir hat er nichts zu hofen
+                           <br>und wenn er mein leiblicher Vater wäre. Indessen muss ich
+                           <br>nun doch anfangen die Acten zu durchlesen da mit ich
+                           <br>wenigstens Vorläufig mit der Geschichte dieser Sache bekannt
+                           <br>werde; adieu also liebe, theure, Einzige! Morgen mehr,
+                           <br>möchtest du so süss träumen als ich es diese Nacht zu
+                           <br>thun hofe, dann begegnen sich unsre Seelen diese Nacht
+                           <br>gewiss in wonnevoller Umarmung - gute Nacht theure
+                           <br>süsse - an meinem Herzen ruht die Kette mit dem Herzchen
+                           <br>das du im Dunkel jener laube zu Lausanne selbst daran hiengst,
+                           <br>in meinem Herzen lebst du meine Betty ewig und einzig.</p>
+                        
+                        <p>
+                           <br>5.
+                           <br>Montags.
+                           <br>Süssen guten Morgen, Einzige! ich habe v. dir getraeumt du
+                           <br>himmlisch süsse! mehr vermag meine arme Sprache nicht
+                           <br>mit Worten auszudrüken - welche Nacht! noch bebt jede
+                           <br>meiner Nerven in berauschender Erinnerung; doch stille!
+                           <br>dafür ist die Sprache der armen menschen nicht gemacht. -
+                           <br>noch immer sind wir in Erwartung der Dinge die da von
+                           <br>Buchau kommen sollen, und wie es scheint nicht
+                           <br>kommen werden, ich habe also darauf gedrungen einmal
+                           <br>die Besichtigung der Waldungen anzufangen, und wenn
+                           <br>heute keine Acten kommen; so wird man morgen die
+                           <br>beiden betreffenden Parteien einladen sich nach Ostrach
+                           <br>zu uns zu begeben damit das Ding doch einmal einen
+                           <br>anfang gewinnt.</p>
+                        
+                        <p>
+                           <br>Hier neben dem Schlosse ist ein ziemlich grosser, oben
+                           <br>ganz Flacher Hügel, auf dem man, ich weiss nicht
+                           <br>soll ich sagen : einen Garten oder einen Spaziergang, in
+                           <br>einem etwas vermischten Geschmak angelegt hat –
+                           <br>indessen geniesset man da einer sehr schoenen aussicht
+                           <br>und wenn einmal die Baeume belaubt sein werden; so
+                           <br>giebts auch kühle Schattigte Gänge und Lauben darinnen,
+                           <br>und was das beste ist man sieht keinen Menschen
+                           <br>und wird v. keinem Menschen gestört auf diesem
+                           <br>einsamen Hügel.</p>
+                        
+                        <p>
+                           <br>Dienstags den 3ten May 1808.
+                           <br>Ich bin ein sonderbarer Mensch, und könnte mit mir
+                           <br>selbst hadern daß ich unmögliches verlange, diesen
+                           <br>morgen kam die Post aus deiner Gegend du Angebethete!
+                           <br>und ich war unbesonnen genug Briefe zu erwarten;
+                           <br>ja unbesonnen muß ich mich nennen; denn hätte ich nur
+                           <br>einen Augenblik nachdenken wollen, so müßte mir ein=
+                           <br>gefallen sein das die Briefe Samstag um 4 Uhr schon
+                           <br>auf der Post sein müssen, und daß ich erst Samstags
+                           <br>um 10 Uhr vor mittag abgereiset bin: aber so gehts uns
+                           <br>armen Sterblichen, unsre Wünsche eilen immer unserer
+                           <br>Vernunft zuvor – werden wir denn ewig Kinder bleiben?
+                           <br>Ja meine Einzige! in der Liebe laß uns kindisch</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>und kindlich bleiben, bis an das Ende unserer Tage;
+                           <br>denn nur so erhalten wir dies himmlische Gefühl
+                           <br>rein und ächt, mögen unsre Haare auch mit
+                           <br>dem Laufe der Zeit sich bleichen; ich fühle es
+                           <br>innig und wahr: unser Herz bleibt ewig jung und
+                           <br>dies Gefühl, das mir das Princip des Lebens ist,
+                           <br>kennt keinen Wechsel der Zeiten.
+                           <br>Da halte ich eben dein holdes Bild, das Geschenk
+                           <br>glüklicherer Stunden in meinen Händen, vor meinen
+                           <br>Augen, und drüke es mit der nämlichen Wärme an
+                           <br>meine heissen Lippen, mit der ich zum erstenmale
+                           <br>in deine Arme sank; denkst du in dieser Stunde
+                           <br>an deinen Getreuen; so sind unsre Seelen beisammen.</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>Unser Geschäfte geht noch immer den schnekengang,
+                           <br>und wenn wir nicht bald in den Stand gesezt werden
+                           <br>anzufangen; so wird es bald vollends den Krebs gang
+                           <br>gehen. Heute gehen endlich einmal die Boten an die
+                           <br>Betrefenden ab, und morgen reisen wir nach Ostrach,
+                           <br>um die dortigen Waldungen zu inspiciren. 7000 Morg
+                           <br>Wald sollen aufs genaueste durch gangen, und alle
+                           <br>sich zeigende Bemänglungen exact aufgenommen
+                           <br>werden - das wird bei dieser Hize ein starkes Stük
+                           <br>arbeit für deinen Freund. Ich gebe diesen Brief
+                           <br>heute auf die Post und so bekommst du ihn Freitags -
+                           <br>arme Betty! die Zeit wird dir lang werden, wie lange</p>
+                        
+                        <p>
+                           <br>ist sie mir schon geworden; ich bin mir selbst
+                           <br>oft gram über meine Ungeduld die theuren Züge
+                           <br>deiner Hand wieder zu sehen – indessen will ich
+                           <br>mich mit der süssen Hofnung trösten, daß dein
+                           <br>heiliges Versprechen gesund zu bleiben von dir auch
+                           <br>heilig gehalten wird. Ich denke immer daran,
+                           <br>daß du mir gesagt hast, du werdest den 13. oder 14. nach
+                           <br>Disching abreisen – heute ist schon der 3te, Schwerlich
+                           <br>werde ich bis dahin zurük sein: aber ein noch süsserer
+                           <br>Genuss könnte mir werden, der süsseste den du holde!
+                           <br>zu geben vermagst, wenn du deine Reise so einrichten
+                           <br>würdest, daß du den ersten Tag in Mengen über nachtest,</p>
+                        
+                        <p>
+                           <br>und den andern Tag erst abends in Tischingen eintrifst.
+                           <br>Mengen ist nur eine halbe stunde v. Scheer, wenn ich nun den
+                           <br>tag deiner abreise bestimmt einen tag zuvor wüste; so käme
+                           <br>ich abends zu dir nach Mengen. Man müßte den Brief
+                           <br>an den Forstmeister Fischler einschließen und ihn ersuchen,
+                           <br>mir denselben sogleich mit einem Boten hierher zu senden,
+                           <br>da aber Fischler oft im Walde ist, so müßte auf die addresse
+                           <br>geschrieben werden: in Abwesenheit zu eröfnen, in
+                           <br>dem Brief an mich darf nichts stehn als die Nachricht
+                           <br>an welchem Tag du nach Mengen kommst.
+                           <br>Man behauptet zwar daß wir wenigstens bis den 10 oder
+                           <br>11 in Ostrach Arbeit haben werden: aber ich habe</p>
+                        
+                        <p>
+                           <br>12.
+                           <br>nun ein mal den Kopf aufgesezt, daß ich bis Sonntag
+                           <br>abends wider hier sein will, und wenn die ganze Com̃ission
+                           <br>darüber die Füsse einbüssen sollte.
+                           <br>Gottes bester, kräftigster Segen über dich Einzige!
+                           <br>Schikest du mir nicht bald Etwas für unsre Lieben
+                           <br>am Fusse des Wikon?
+                           <br>Lebe wol Ewig Einzig Gelibte! sorge für deine Gesund=
+                           <br>heit, das ist für mein Leben, fasse Mut und Geduld -
+                           <br>ach! in Mengen wartet der schönste Lohn auf unsre
+                           <br>sehnende Herzen. Von Ostrach aus mehr.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Scheer den 1 May 1808.
+                           Gestern Abends kam ich bei einem sehr zweifelhaften Wetter
+                           hier an und Siehe, diesen morgen bei meinem Erwachen,
+                           stralt mir die Sonne in der herrlichsten Pracht eines
+                           Maientags entgegen. Ach wie schön, Geliebte! war mir
+                           dieser Tag vorigen Frühling.! du denkst heute gewiß
+                           auch an unsern lieben hohen Stein, an das kleine einfache
+                           Fest welches wir dir am ersten Morgen des Mays da gaben
+                           und an die Seligen Minuten die uns hernach unter
+                           traulichem Kosen, in dem Schatten grüner Nacht verflossen!
+                           ja gewiß Theure! denkst du an diese himmlisch süssen
+                           Stunden und so feiern wir zugleich, obschon getrennt, am
+                           heutigen Tage ein Fest der zärtlichsten Liebe in holder Erinnerung.</p>
+                        
+                        <p>
+                           Da haben Sie mir ein Stük v. einem Hofrate aus der
+                           Hofküche v. Regensburg geschikt, der auf ein Haar dem
+                           langsamen Doktor aus der Marionetten Comoedie gleichet,
+                           mit dem werde ich ein Stük Arbeit bekommen. Diesen
+                           Morgen brachte er mir schon einen mächtigen Pak Acten –
+                           und sagte mir daß die haupt Actenstüke noch v. der Regierung
+                           zu Buchau eingesandt werden müßten, daß sieht traurig
+                           aus – der gute Freund meint, die Untersuchung könne wol
+                           ein Par monate dauren; gehorsamer Diener! da bin ich
+                           nicht v. der Parthie. Den Fürsten hat man eine Instruction
+                           für die Comission unterschreiben lassen, die mit dem was er
+                           an mich schrieb nicht übereinstimmt. Ich soll nämlich</p>
+                        
+                        <p>
+                           unter der Leitung des H. hofrat Kayser arbeiten und dieser das
+                           ganze Geschäfte dirigiren, ja wenn ich das zum voraus
+                           gewust hätte, so würde ich Scheer diesen Sommer schwerlich
+                           gesehen haben, indessen le Vin est tiré, il faut le boire!
+                           auf jeden fall werde ich an dem Protocolle dieser Comission
+                           Keinen Teil nehmen und meinen Bericht besonders an den
+                           Fürsten abstatten. Der gute Herr scheint auch nicht viel
+                           Gewalt über seine Diener zu haben; denn v. drei ganz be-
+                           stimmten Befelen, die er in unserer Comissions Sache an die
+                           Regierung zu Buchau erlassen, hat diese auch noch
+                           nicht einen einzigen befolgt. Hofrat Kayser soll ein
+                           anhänger des Praesidenten v. Westerhold sein, welcher ein
+                           Schwager v. Aichners Gegner Jenison ist, und der dritte</p>
+                        
+                        <p>
+                           4.
+                           Comissaire Oberforstmeister v. Imhof ist gar ein Bruder
+                           dessen der in Benken das Referat gegen A. gehabt
+                           hat; wenn also Freund A. nicht ganz rein ist; so wird er
+                           einen harten Stand haben, denn von mir hat er nichts zu hofen
+                           und wenn er mein leiblicher Vater wäre. Indessen muss ich
+                           nun doch anfangen die Acten zu durchlesen da mit ich
+                           wenigstens Vorläufig mit der Geschichte dieser Sache bekannt
+                           werde; adieu also liebe, theure, Einzige! Morgen mehr,
+                           möchtest du so süss träumen als ich es diese Nacht zu
+                           thun hofe, dann begegnen sich unsre Seelen diese Nacht
+                           gewiss in wonnevoller Umarmung - gute Nacht theure
+                           süsse - an meinem Herzen ruht die Kette mit dem Herzchen
+                           das du im Dunkel jener laube zu Lausanne selbst daran hiengst,
+                           in meinem Herzen lebst du meine Betty ewig und einzig.</p>
+                        
+                        <p>
+                           5.
+                           Montags.
+                           Süssen guten Morgen, Einzige! ich habe v. dir getraeumt du
+                           himmlisch süsse! mehr vermag meine arme Sprache nicht
+                           mit Worten auszudrüken - welche Nacht! noch bebt jede
+                           meiner Nerven in berauschender Erinnerung; doch stille!
+                           dafür ist die Sprache der armen menschen nicht gemacht. -
+                           noch immer sind wir in Erwartung der Dinge die da von
+                           Buchau kommen sollen, und wie es scheint nicht
+                           kommen werden, ich habe also darauf gedrungen einmal
+                           die Besichtigung der Waldungen anzufangen, und wenn
+                           heute keine Acten kommen; so wird man morgen die
+                           beiden betreffenden Parteien einladen sich nach Ostrach
+                           zu uns zu begeben damit das Ding doch einmal einen
+                           anfang gewinnt.</p>
+                        
+                        <p>
+                           Hier neben dem Schlosse ist ein ziemlich grosser, oben
+                           ganz Flacher Hügel, auf dem man, ich weiss nicht
+                           soll ich sagen : einen Garten oder einen Spaziergang, in
+                           einem etwas vermischten Geschmak angelegt hat –
+                           indessen geniesset man da einer sehr schoenen aussicht
+                           und wenn einmal die Baeume belaubt sein werden; so
+                           giebts auch kühle Schattigte Gänge und Lauben darinnen,
+                           und was das beste ist man sieht keinen Menschen
+                           und wird v. keinem Menschen gestört auf diesem
+                           einsamen Hügel.</p>
+                        
+                        <p>
+                           Dienstags den 3ten May 1808.
+                           Ich bin ein sonderbarer Mensch, und könnte mit mir
+                           selbst hadern daß ich unmögliches verlange, diesen
+                           morgen kam die Post aus deiner Gegend du Angebethete!
+                           und ich war unbesonnen genug Briefe zu erwarten;
+                           ja unbesonnen muß ich mich nennen; denn hätte ich nur
+                           einen Augenblik nachdenken wollen, so müßte mir ein=
+                           gefallen sein das die Briefe Samstag um 4 Uhr schon
+                           auf der Post sein müssen, und daß ich erst Samstags
+                           um 10 Uhr vor mittag abgereiset bin: aber so gehts uns
+                           armen Sterblichen, unsre Wünsche eilen immer unserer
+                           Vernunft zuvor – werden wir denn ewig Kinder bleiben?
+                           Ja meine Einzige! in der Liebe laß uns kindisch</p>
+                        
+                        <p>
+                           8.
+                           und kindlich bleiben, bis an das Ende unserer Tage;
+                           denn nur so erhalten wir dies himmlische Gefühl
+                           rein und ächt, mögen unsre Haare auch mit
+                           dem Laufe der Zeit sich bleichen; ich fühle es
+                           innig und wahr: unser Herz bleibt ewig jung und
+                           dies Gefühl, das mir das Princip des Lebens ist,
+                           kennt keinen Wechsel der Zeiten.
+                           Da halte ich eben dein holdes Bild, das Geschenk
+                           glüklicherer Stunden in meinen Händen, vor meinen
+                           Augen, und drüke es mit der nämlichen Wärme an
+                           meine heissen Lippen, mit der ich zum erstenmale
+                           in deine Arme sank; denkst du in dieser Stunde
+                           an deinen Getreuen; so sind unsre Seelen beisammen.</p>
+                        
+                        <p>
+                           9.
+                           Unser Geschäfte geht noch immer den schnekengang,
+                           und wenn wir nicht bald in den Stand gesezt werden
+                           anzufangen; so wird es bald vollends den Krebs gang
+                           gehen. Heute gehen endlich einmal die Boten an die
+                           Betrefenden ab, und morgen reisen wir nach Ostrach,
+                           um die dortigen Waldungen zu inspiciren. 7000 Morg
+                           Wald sollen aufs genaueste durch gangen, und alle
+                           sich zeigende Bemänglungen exact aufgenommen
+                           werden - das wird bei dieser Hize ein starkes Stük
+                           arbeit für deinen Freund. Ich gebe diesen Brief
+                           heute auf die Post und so bekommst du ihn Freitags -
+                           arme Betty! die Zeit wird dir lang werden, wie lange</p>
+                        
+                        <p>
+                           ist sie mir schon geworden; ich bin mir selbst
+                           oft gram über meine Ungeduld die theuren Züge
+                           deiner Hand wieder zu sehen – indessen will ich
+                           mich mit der süssen Hofnung trösten, daß dein
+                           heiliges Versprechen gesund zu bleiben von dir auch
+                           heilig gehalten wird. Ich denke immer daran,
+                           daß du mir gesagt hast, du werdest den 13. oder 14. nach
+                           Disching abreisen – heute ist schon der 3te, Schwerlich
+                           werde ich bis dahin zurük sein: aber ein noch süsserer
+                           Genuss könnte mir werden, der süsseste den du holde!
+                           zu geben vermagst, wenn du deine Reise so einrichten
+                           würdest, daß du den ersten Tag in Mengen über nachtest,</p>
+                        
+                        <p>
+                           und den andern Tag erst abends in Tischingen eintrifst.
+                           Mengen ist nur eine halbe stunde v. Scheer, wenn ich nun den
+                           tag deiner abreise bestimmt einen tag zuvor wüste; so käme
+                           ich abends zu dir nach Mengen. Man müßte den Brief
+                           an den Forstmeister Fischler einschließen und ihn ersuchen,
+                           mir denselben sogleich mit einem Boten hierher zu senden,
+                           da aber Fischler oft im Walde ist, so müßte auf die addresse
+                           geschrieben werden: in Abwesenheit zu eröfnen, in
+                           dem Brief an mich darf nichts stehn als die Nachricht
+                           an welchem Tag du nach Mengen kommst.
+                           Man behauptet zwar daß wir wenigstens bis den 10 oder
+                           11 in Ostrach Arbeit haben werden: aber ich habe</p>
+                        
+                        <p>
+                           12.
+                           nun ein mal den Kopf aufgesezt, daß ich bis Sonntag
+                           abends wider hier sein will, und wenn die ganze Com̃ission
+                           darüber die Füsse einbüssen sollte.
+                           Gottes bester, kräftigster Segen über dich Einzige!
+                           Schikest du mir nicht bald Etwas für unsre Lieben
+                           am Fusse des Wikon?
+                           Lebe wol Ewig Einzig Gelibte! sorge für deine Gesund=
+                           heit, das ist für mein Leben, fasse Mut und Geduld -
+                           ach! in Mengen wartet der schönste Lohn auf unsre
+                           sehnende Herzen. Von Ostrach aus mehr.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.073611, 9.293333], label: "Scheer", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

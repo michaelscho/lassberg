@@ -1,0 +1,410 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Niklaus Friedrich von Mülinen an Joseph von Laßberg (06.01.1830).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XXVI.105.6</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2284</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>(erhalten d 13 Januar 1830)
+                           <br>Bern d. 6n Janua 1830
+                           <br>Ihr Brief mein werthester Herr und Freund -
+                           <br>freute mich in doppelter Rüksicht, indem er
+                           <br>mir erstlich zeigte, daß obschon die alte Gicht
+                           <br>sich wiedrum bey Ihnen eingenistet hat, Sie
+                           <br>sich ganz ordentlich mit derselben zu vertragen
+                           <br>wißen, und sie Ihrer bewundrungswürdigen
+                           <br>thätigkeit nicht im wege ist, und dan zweytens,
+                           <br>daß es Ihnen gelungen ist die Constantia Sacra
+                           <br>zum druke zu fördern. Empfangen Sie für -
+                           <br>leztes meinen Glükwunsch und meinen besten
+                           <br>dank. Alle Ihre Verabredungen deßhalb sind ganz
+                           <br>treflich und entsprechen ganz meinen Wünschen.
+                           <br>Ich habe leider kein vollständiges Repertorium
+                           <br>meiner Urkunden, in jedem Bande ein Register,
+                           <br>und dan hilft mir wen ich auf orth und -
+                           <br>Stelle bin mein gedächtnis, tant bien que mal
+                           <br>nach, um das gesuchte aufzufinden. Jezt bin
+                           <br>ich hier von meinen litterarisch Samlungen
+                           <br>entfernt, doch hoffe ich Ihnen einige intereßante
+                           <br>Bischoffl Constanzische Urkunden bald verschaffen
+                           <br>zu könen. Beyliegend finden Sie nebst -
+                           <br>dem Siegel Herz Johans von Schwaben zwey -
+                           <br>das Stift Zofingen betreffende, die ich von
+                           <br>den originalien abgeschrieben habe. Ich schreibe
+                           <br>an Hl Lindiner in Zürich, Ihnen mein lieber
+                           <br>Freyherr, zwey merkwürdige die Comende -
+                           <br>Bubikon betreffende Urkunden zuzusenden
+                           <br>die er mir einst mitgetheilt hat. Unser -</p>
+                        
+                        <p>
+                           <br>OberlehensComissarius Wyß hat mir versprochen
+                           <br>mir Copien einiger bißher ungedrukten
+                           <br>Constanzischen Urkunden die sich im hiesigen
+                           <br>Staatsarchiv befinden verfertigen zu laßen
+                           <br>die ich Ihnen dan zusenden werde. Eine
+                           <br>reichhaltige in der äußern gelehrten Welt
+                           <br>wenig bekante Quelle, ist das Solothurnische
+                           <br>Wochenblatt, welches mehr als 2000, bißher
+                           <br>ungedrukte Urkunden enthält. Wen Sie es
+                           <br>nicht besizen, so will ich dem Buchhändler
+                           <br>Vogelsang schreiben Ihnen die 4. lezten reichhaltigsten
+                           <br>Jahrgänge zuzusenden. Gewiß finden Sie daselbst
+                           <br>mehrere Akten die in die Constantia sacra
+                           <br>aufgenohmen werden sollten.
+                           <br>Ich hatte mein lieber Freyherr Ihren Wunsch
+                           <br>in Rüksicht des Prof. Grims, nicht vergeßen,
+                           <br>erkundigte mich nach den in hiesigem Archiv
+                           <br>vorhandenen Dorfoffnungen, und erfuhr,
+                           <br>daß Prof Grim mit unserm Prof. Wyß in
+                           <br>Briefwechsel gestanden, und man lezterm
+                           <br>zu Handen des erstern schon vor vielen
+                           <br>Monathen einige derselben übergeben habe.
+                           <br>Sie wißen in welcher traurigen Lage sich
+                           <br>Prof. Wyß befindet, ich habe ihn indeßen durch
+                           <br>einen seiner Freunde fragen laßen, ob diese
+                           <br>Schriften noch bey ihm liegen oder ob er sie an Grim
+                           <br>übersandt habe.
+                           <br>H Diakon Puppikofer hat mir in Ihrem Nahmen
+                           <br>Verehrtester Freund seinen zweyten Band überschikt.
+                           <br>Die Geschichte einer Gegend die keine selbstständige
+                           <br>Regierung hatte kan wohl kein sehr großes Interesse
+                           <br>darbieten, indeßen enthält der Band manches
+                           <br>merkwürdige besonders über den Zeitpunkt der
+                           <br>fanatischen Religions Streitigkeit. Die Dorfordnung
+                           <br>von Thurlinden ist sehr bemerkenswerth. Was
+                           <br>bedeuten wohl in derselben die Theilungen. Zellweger
+                           <br>hat mich darüber befragt, ich kan ihm aber keine
+                           <br>bestimte Auskunft geben. Waren vielleicht in den
+                           <br>Thurgauischen Dorfschaften, wie in unserm Oberlande
+                           <br>sogenante Bäuerten, Corporationen der freyen
+                           <br>Gutsbesizer mit gemeinsamem Eigenthum?
+                           <br>Vielen Dank für das mir von Puppikofer zugesandte
+                           <br>Exemplar. Er sandte mir zugleich beyde Bände
+                           <br>für unsre Geschichtforschende Gesellschaft.
+                           <br>Jezt da so viel in Deutschland über den alten Unterschied
+                           <br>der Stände geschrieben wird, und man angenohmen zu
+                           <br>haben scheint, daß erst im 14ten Jahrhundert ein gesezlicher
+                           <br>Unterschied zwischen den Schöppenbahren Wapensgenoß
+                           <br>freyen Geschlechtern, und dem Ritterstand entstanden
+                           <br>sey, indem biß dahin die erstern promiscue mit den
+                           <br>andern als Johamter, deutsche Herrn und Domherrn
+                           <br>gefunden werden, so ist mir doch lezthin eine
+                           <br>ältere Urkunde im Archiv unsrer Herrn von Büren
+                           <br>zu Vaumarcus zur Hand gekomen die das
+                           <br>Gegentheil zu beweisen scheint und die Ihnen nicht
+                           <br>uninteressant vorkomen muß. Graf Hartman
+                           <br>der jüngere von Kyburg gab 1256. 18. Kal. Nov. zu
+                           <br>Hizkirch Bruder Dietrich dem Meister und den Brüdern
+                           <br>des deutschen Ordens in Elsaß Burgund und Breisgau
+                           <br>das Recht. " ut tam milites nostros qui vulgo
+                           <br>dicuntur Ministeriales nostri, quam alios homines
+                           <br>nominem vel karakterem nobilitatis habentes,
+                           <br>Si non sunt militaribus insigniis decorati, —</p>
+                        
+                        <p>
+                           <br>dum̄odo sint de militari prosapia civiliter sive –
+                           <br>legitime descendentes, quibuscunque placuerit
+                           <br>in ordine vestro Domino famulari, cum rebus –
+                           <br>suis mobilibus &amp; im̄obilibus habeatis ex nostra
+                           <br>permissione recipiendi liberam facultatem. pp.
+                           <br>Hier haben Sie also bestim̄t einen Ritteradel.
+                           <br>Ich bin diesen Winter sehr späth, erst im vorigen
+                           <br>Monath in die Stadt gekom̄en; Allein meine Gesundheit
+                           <br>nöthigt mich fast im̄er in unserm kalten Clima
+                           <br>in diesem harten Winter das Zim̄er zu hüten
+                           <br>Seit meinem Zufall im Herbst, circuliert mein
+                           <br>Blut mit Mühe, ich bin im̄er körperlich schwach –
+                           <br>und müde, und meine beyden Arme und Hände
+                           <br>sind im̄er steif, so daß ich oft Mühe habe den –
+                           <br>Löffel und die Feder zu führen. Ich will mich mit
+                           <br>der Hoffnung trösten, daß es nach dem Eintritt
+                           <br>einer beßeren Witterung auch mit mir beßer –
+                           <br>kommen wird. Wen̄ es das Wetter nur zuläßt
+                           <br>und ich noch lebe, so gehe ich anfangs März –
+                           <br>wieder in meine Karthause. Hier ist es mir –
+                           <br>unheimlich weil ich meine Bücher vermiße, –
+                           <br>dort aber ist es mir so behaglich wie einer Ratze
+                           <br>in einem Greyerzer Käse. Wahrscheinlich werde ich –
+                           <br>nicht mehr in Bern seyn, wen̄ Sie im Frühjahr
+                           <br>mit dem Parzifal einrücken, indeßen hoffe ich
+                           <br>daß Sie Ihren hiesigen Aufenthalt zwischen Armins
+                           <br>Sulgenbach und meiner Karthause theilen werden.
+                           <br>Leben Sie recht wohl in diesem neuen Jahr
+                           <br>Gott erhalte Sie Ihren Freunden und den Wißenschaften
+                           <br>und vergeßen Sie den alten Invaliden nicht
+                           <br>Fr. von Mulinen
+                           <br>Ich hatte lezthin Hormayrn ersucht, mir
+                           <br>über die große Stiftung Ks. Heinrichs an das
+                           <br>Bißtum Bamberg, in welcher sich Stein,
+                           <br>Twiel und ein Theil des Thurgaus befanden
+                           <br>und über die Transmission dieser –
+                           <br>Besizungen an die Hh von Klingen,
+                           <br>einige Erläuterungen zu verschaffen, da
+                           <br>er izt alle Bayerischen Archive unter seiner
+                           <br>Aufsicht hat. Er hat nach Bamberg
+                           <br>geschrieben und ich erwarte nächstens
+                           <br>die gewünschte Auskunft –</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           (erhalten d 13 Januar 1830)
+                           Bern d. 6n Janua 1830
+                           Ihr Brief mein werthester Herr und Freund -
+                           freute mich in doppelter Rüksicht, indem er
+                           mir erstlich zeigte, daß obschon die alte Gicht
+                           sich wiedrum bey Ihnen eingenistet hat, Sie
+                           sich ganz ordentlich mit derselben zu vertragen
+                           wißen, und sie Ihrer bewundrungswürdigen
+                           thätigkeit nicht im wege ist, und dan zweytens,
+                           daß es Ihnen gelungen ist die Constantia Sacra
+                           zum druke zu fördern. Empfangen Sie für -
+                           leztes meinen Glükwunsch und meinen besten
+                           dank. Alle Ihre Verabredungen deßhalb sind ganz
+                           treflich und entsprechen ganz meinen Wünschen.
+                           Ich habe leider kein vollständiges Repertorium
+                           meiner Urkunden, in jedem Bande ein Register,
+                           und dan hilft mir wen ich auf orth und -
+                           Stelle bin mein gedächtnis, tant bien que mal
+                           nach, um das gesuchte aufzufinden. Jezt bin
+                           ich hier von meinen litterarisch Samlungen
+                           entfernt, doch hoffe ich Ihnen einige intereßante
+                           Bischoffl Constanzische Urkunden bald verschaffen
+                           zu könen. Beyliegend finden Sie nebst -
+                           dem Siegel Herz Johans von Schwaben zwey -
+                           das Stift Zofingen betreffende, die ich von
+                           den originalien abgeschrieben habe. Ich schreibe
+                           an Hl Lindiner in Zürich, Ihnen mein lieber
+                           Freyherr, zwey merkwürdige die Comende -
+                           Bubikon betreffende Urkunden zuzusenden
+                           die er mir einst mitgetheilt hat. Unser -</p>
+                        
+                        <p>
+                           OberlehensComissarius Wyß hat mir versprochen
+                           mir Copien einiger bißher ungedrukten
+                           Constanzischen Urkunden die sich im hiesigen
+                           Staatsarchiv befinden verfertigen zu laßen
+                           die ich Ihnen dan zusenden werde. Eine
+                           reichhaltige in der äußern gelehrten Welt
+                           wenig bekante Quelle, ist das Solothurnische
+                           Wochenblatt, welches mehr als 2000, bißher
+                           ungedrukte Urkunden enthält. Wen Sie es
+                           nicht besizen, so will ich dem Buchhändler
+                           Vogelsang schreiben Ihnen die 4. lezten reichhaltigsten
+                           Jahrgänge zuzusenden. Gewiß finden Sie daselbst
+                           mehrere Akten die in die Constantia sacra
+                           aufgenohmen werden sollten.
+                           Ich hatte mein lieber Freyherr Ihren Wunsch
+                           in Rüksicht des Prof. Grims, nicht vergeßen,
+                           erkundigte mich nach den in hiesigem Archiv
+                           vorhandenen Dorfoffnungen, und erfuhr,
+                           daß Prof Grim mit unserm Prof. Wyß in
+                           Briefwechsel gestanden, und man lezterm
+                           zu Handen des erstern schon vor vielen
+                           Monathen einige derselben übergeben habe.
+                           Sie wißen in welcher traurigen Lage sich
+                           Prof. Wyß befindet, ich habe ihn indeßen durch
+                           einen seiner Freunde fragen laßen, ob diese
+                           Schriften noch bey ihm liegen oder ob er sie an Grim
+                           übersandt habe.
+                           H Diakon Puppikofer hat mir in Ihrem Nahmen
+                           Verehrtester Freund seinen zweyten Band überschikt.
+                           Die Geschichte einer Gegend die keine selbstständige
+                           Regierung hatte kan wohl kein sehr großes Interesse
+                           darbieten, indeßen enthält der Band manches
+                           merkwürdige besonders über den Zeitpunkt der
+                           fanatischen Religions Streitigkeit. Die Dorfordnung
+                           von Thurlinden ist sehr bemerkenswerth. Was
+                           bedeuten wohl in derselben die Theilungen. Zellweger
+                           hat mich darüber befragt, ich kan ihm aber keine
+                           bestimte Auskunft geben. Waren vielleicht in den
+                           Thurgauischen Dorfschaften, wie in unserm Oberlande
+                           sogenante Bäuerten, Corporationen der freyen
+                           Gutsbesizer mit gemeinsamem Eigenthum?
+                           Vielen Dank für das mir von Puppikofer zugesandte
+                           Exemplar. Er sandte mir zugleich beyde Bände
+                           für unsre Geschichtforschende Gesellschaft.
+                           Jezt da so viel in Deutschland über den alten Unterschied
+                           der Stände geschrieben wird, und man angenohmen zu
+                           haben scheint, daß erst im 14ten Jahrhundert ein gesezlicher
+                           Unterschied zwischen den Schöppenbahren Wapensgenoß
+                           freyen Geschlechtern, und dem Ritterstand entstanden
+                           sey, indem biß dahin die erstern promiscue mit den
+                           andern als Johamter, deutsche Herrn und Domherrn
+                           gefunden werden, so ist mir doch lezthin eine
+                           ältere Urkunde im Archiv unsrer Herrn von Büren
+                           zu Vaumarcus zur Hand gekomen die das
+                           Gegentheil zu beweisen scheint und die Ihnen nicht
+                           uninteressant vorkomen muß. Graf Hartman
+                           der jüngere von Kyburg gab 1256. 18. Kal. Nov. zu
+                           Hizkirch Bruder Dietrich dem Meister und den Brüdern
+                           des deutschen Ordens in Elsaß Burgund und Breisgau
+                           das Recht. " ut tam milites nostros qui vulgo
+                           dicuntur Ministeriales nostri, quam alios homines
+                           nominem vel karakterem nobilitatis habentes,
+                           Si non sunt militaribus insigniis decorati, —</p>
+                        
+                        <p>
+                           dum̄odo sint de militari prosapia civiliter sive –
+                           legitime descendentes, quibuscunque placuerit
+                           in ordine vestro Domino famulari, cum rebus –
+                           suis mobilibus &amp; im̄obilibus habeatis ex nostra
+                           permissione recipiendi liberam facultatem. pp.
+                           Hier haben Sie also bestim̄t einen Ritteradel.
+                           Ich bin diesen Winter sehr späth, erst im vorigen
+                           Monath in die Stadt gekom̄en; Allein meine Gesundheit
+                           nöthigt mich fast im̄er in unserm kalten Clima
+                           in diesem harten Winter das Zim̄er zu hüten
+                           Seit meinem Zufall im Herbst, circuliert mein
+                           Blut mit Mühe, ich bin im̄er körperlich schwach –
+                           und müde, und meine beyden Arme und Hände
+                           sind im̄er steif, so daß ich oft Mühe habe den –
+                           Löffel und die Feder zu führen. Ich will mich mit
+                           der Hoffnung trösten, daß es nach dem Eintritt
+                           einer beßeren Witterung auch mit mir beßer –
+                           kommen wird. Wen̄ es das Wetter nur zuläßt
+                           und ich noch lebe, so gehe ich anfangs März –
+                           wieder in meine Karthause. Hier ist es mir –
+                           unheimlich weil ich meine Bücher vermiße, –
+                           dort aber ist es mir so behaglich wie einer Ratze
+                           in einem Greyerzer Käse. Wahrscheinlich werde ich –
+                           nicht mehr in Bern seyn, wen̄ Sie im Frühjahr
+                           mit dem Parzifal einrücken, indeßen hoffe ich
+                           daß Sie Ihren hiesigen Aufenthalt zwischen Armins
+                           Sulgenbach und meiner Karthause theilen werden.
+                           Leben Sie recht wohl in diesem neuen Jahr
+                           Gott erhalte Sie Ihren Freunden und den Wißenschaften
+                           und vergeßen Sie den alten Invaliden nicht
+                           Fr. von Mulinen
+                           Ich hatte lezthin Hormayrn ersucht, mir
+                           über die große Stiftung Ks. Heinrichs an das
+                           Bißtum Bamberg, in welcher sich Stein,
+                           Twiel und ein Theil des Thurgaus befanden
+                           und über die Transmission dieser –
+                           Besizungen an die Hh von Klingen,
+                           einige Erläuterungen zu verschaffen, da
+                           er izt alle Bayerischen Archive unter seiner
+                           Aufsicht hat. Er hat nach Bamberg
+                           geschrieben und ich erwarte nächstens
+                           die gewünschte Auskunft –</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

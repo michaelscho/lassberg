@@ -27,9 +27,9 @@ Unterschriftszeile), nicht allein aufgrund seiner Rolle in `<correspAction>`.
 | Rolle | Enthält `<rs>`-Markup? | `@type` | `@resp` |
 |---|---|---|---|
 | Diplomatische Transkription (Originalorthographie) | **Ja — einzige Fassung mit Markup** | `original` oder `print` — s. u. | `#transkribus #MiS` oder `ocr` |
-| Normalisierte/modernisierte Fassung | Nein (reiner Text) | `normalized` | `GPT3.5`, `#GPT4` |
-| Englische Übersetzung | Nein | `translation` | `#GPT4` |
-| Deutsche Zusammenfassung | Nein | `summary` | `#GPT4` |
+| Normalisierte/modernisierte Fassung | Nein (reiner Text) | `normalized` | `GPT3.5`, `#GPT4`, `#check-letter-annotations`, `#claude` |
+| Englische Übersetzung | Nein | `translation` | `#GPT4`, `#check-letter-annotations`, `#claude` |
+| Deutsche Zusammenfassung | Nein | `summary` | `#GPT4`, `#check-letter-annotations`, `#claude` |
 
 Nicht jeder Brief hat bereits alle vier Fassungen — Normalisierung/Übersetzung/Zusammenfassung
 werden in einem späteren Pipeline-Schritt ergänzt (siehe `CLAUDE.md`). Das Fehlen einzelner
@@ -56,6 +56,12 @@ gedruckte Vorlage stehen nebeneinander in `<sourceDesc>`) — der Unterschied li
 *welche* der beiden Quellen für die vorliegende Transkription tatsächlich abgetippt/erkannt wurde.
 `@type`/`@resp` am `<div>` sind daher die primäre Quelle der Wahrheit hierfür, `<lb>`-Präsenz ist
 das korroborierende Signal. Bei Unklarheit gilt: `resp="ocr"` → `type="print"`, nie `type="original"`.
+
+**Zitate in der normalisierten Fassung (Regel vom 2026-11-17):** Lateinische, mittelhochdeutsche
+und andere fremdsprachige Zitate bleiben in `<div type="normalized">` wörtlich wie in der
+Transkription stehen, auch wenn sie fehlerhaft sind. Normalisiert wird nur der neuhochdeutsche Text
+des Briefschreibers. Verse (etwa Wackernagels eigene mittelhochdeutsche Lieder in Brief 1209) werden
+übernommen, in der Übersetzung nur als Hinweis vermerkt.
 
 ### `<opener>`, `<closer>`, `<dateline>`, `<salute>`, `<signed>`
 
@@ -165,6 +171,65 @@ Ort/Datum/Absender als Dorsalnotiz und vermerkt sein Antwortdatum):
 
 Wie bei `<opener>`/`<closer>` gilt: Diese Auszeichnung wird nur ergänzt, wenn ein Brief ohnehin
 geprüft wird — kein separater Nacherfassungs-Durchlauf für den Bestand.
+
+### Kustoden und Streichungen (`<fw type="catch">`, `<del>`)
+
+Ein Kustode (das am Seitenende wiederholte erste Wort der Folgeseite) steht als
+`<fw type="catch">` an seiner Stelle vor dem `<pb>`. Das Wort der Folgeseite bleibt im Fließtext.
+Eine gestrichene, aber lesbare Stelle steht als `<del>`. Beide Elemente bleiben in der
+diplomatischen Fassung und entfallen in der normalisierten Fassung.
+
+```xml
+erlaubt die frühere, damals unerlaubte, zu wider<lb break="no" …/><fw type="catch">holen:</fw>
+<pb n="2" …/><lb …/>holen: möge Ihnen das Buch …        <!-- lassberg-letter-2080.xml -->
+
+mich durch herren doktor <lb …/><del>Lachmann</del> <rs type="person" key="…#lassberg-correspondent-0495"
+    >Maßmann</rs> zu beschenken                          <!-- lassberg-letter-1173.xml -->
+```
+
+Eingangs- und Ablagevermerke des Empfängers am Briefkopf („Erhalten durch … am 14 Maerz 1831“,
+der Absendername als Ablagevermerk) stehen wie Rückvermerke als `<fw type="docket">` vor dem
+`<opener>`, siehe Abschnitt „Archivalische Apparate“.
+
+### Kommentare im Brieftext (`<note type="commentary">`)
+
+Muss eine Auszeichnung erläutert werden (unsichere Identifizierung, mögliche Alternative), steht
+direkt hinter dem `<rs>` ein `<note type="commentary" resp="…">`. Die Briefseite zeigt ihn als
+Marker „[Anm.]“ mit dem Kommentar als Tooltip, nie als Fließtext. Die normalisierte Fassung,
+Übersetzung und Zusammenfassung enthalten keine solchen Notizen.
+
+```xml
+die <rs type="manuscript" key="…#lassberg-witness-0100 …#lassberg-witness-0119">Handschrift</rs><note
+    type="commentary" resp="#claude">Verknüpft mit Laßbergs Handschriften des Gauriel und der Minneburg;
+    Laßberg kann ebenso eigene Abschriften geschickt haben.</note>     <!-- lassberg-letter-1781.xml -->
+```
+
+Mehrere Schlüssel in einem `@key` sind auch bei Handschriften zulässig (wie bei Personen, s. u.).
+Eine Handschrift ohne Schlüssel erscheint auf der Briefseite als „Handschrift, nicht identifiziert“.
+
+### Mehrere Personen in einer Erwähnung
+
+Nennt eine einzige Textstelle mehrere Registerpersonen zugleich („die Br. Grimm“, „die Grimm“),
+trägt das `<rs>` alle Schlüssel in `@key`, durch Leerzeichen getrennt. Im
+`<note type="mentioned">` erhält jede Person einen eigenen `<ref>`. Lassen sich die Personen
+dagegen einzeln benennen („ein par zwillinge Hildegund und Hildegard“), bekommt jede ihr eigenes
+`<rs>`.
+
+```xml
+die Verbannung und Verfolgung der <rs type="person"
+    key="../register/lassberg-persons.xml#lassberg-correspondent-0170 ../register/lassberg-persons.xml#lassberg-correspondent-0362"
+    >Br. Grimm</rs>                                      <!-- lassberg-letter-2080.xml -->
+```
+
+`scripts/parse_tei.py` (`bare_ids()`) und `letter-to-html.xsl` werten jeden Schlüssel einzeln
+aus. Der Tooltip zeigt dann „Jacob Grimm / Wilhelm Grimm“ und je einen GND-Link. Ältere
+Briefe (1779, 1786, 1802, 1857, 1952) führen im `<note type="mentioned">` noch einen einzigen
+`<ref>` mit beiden Zielen in `@target`. Das wird ebenfalls korrekt gelesen und beim nächsten
+Durchgang durch den Brief auf getrennte `<ref>` umgestellt.
+
+Für Gruppen ohne Registereintrag (etwa „die Gebrüder Schlegel“, solange einer fehlt) wird kein
+Sammeleintrag angelegt. Es werden die vorhandenen Einzelpersonen verlinkt, und die fehlende
+Person wird über `add-register-entry` ergänzt.
 
 ### `<correspAction>` und `<note type="mentioned">`
 
@@ -309,6 +374,28 @@ zu einem Brief ein Volltext existiert, von wem er stammt (`@subtype`) und wie ve
 |---|---|
 | `gt` | Ground Truth: jede Zeile am Scan geprüft und korrigiert (für Training/Evaluation verwendbar) |
 | `silver` | vollständiger Text, nicht zeilenweise geprüft (BLB-Volltext wie geliefert; vereinzelte Korrekturen ändern daran nichts) |
+| `unchecked` | maschinelle Transkription der Edition (Kraken + gemini-4-argon), die niemand am Scan geprüft hat; nur bei `subtype="own"` |
+
+**Maschinelle Transkriptionen** (seit 2026-12-07): `scripts/htr/import_production.py` (`make htr-import`)
+liest `data/Transkriptionen_Production.zip` (gitignored, Produktionslauf vom 2026-11-28) und legt für
+jeden Registerbrief ohne Briefdatei eine Briefdatei an. Beim ersten Lauf waren das 839 Briefe. Eine
+solche Datei ist an `<div type="original" resp="#kraken #gemini">` zu erkennen. Sie enthält den
+Text mit `<pb>` und `<lb>` je Seite und Zeile, aber keine `<rs>`-Auszeichnung und keine normalisierte,
+übersetzte oder zusammengefasste Fassung, und ihr `revisionDesc` steht auf `draft`. `<pb corresp>`
+verweist auf die PageXML-Datei in `data/pagexml/<ID>/`, `<lb corresp>` auf die `TextLine` darin, wenn
+die Textzeile einer PageXML-Zeile genau entspricht. Eine Handschriftenseite, für die Gemini keinen
+Text geliefert hat, steht als `<gap reason="not-transcribed" unit="page" quantity="1"/>` im Text
+und im Registervermerk (11 Briefe). Im Register schreibt das Skript
+`<note type="transcription" subtype="own" ana="unchecked">` und setzt `scan` von `none` auf
+`internal`. Der Publikationsstand wird dadurch `preview_transcription`. Die Briefseite zeigt statt des
+üblichen Preview-Banners einen roten Hinweis „Machine transcription, not checked", das Register das
+Badge „Maschinell, ungeprüft". Das Skript überschreibt nur Dateien, die es selbst geschrieben hat
+(`--force`), und lässt Einträge mit einem `own`-Vermerk anderer Qualität unberührt.
+`build/htr/import_report.tsv` nennt je Brief die QA-Flags des Laufs, fehlende Seiten und ob das
+Registerdatum im Text vorkommt (`date_in_text` = `none` ist ein Hinweis auf einen falschen oder
+unvollständigen Scan, aber kein Beweis, weil Jahreszahlen oft abgekürzt geschrieben sind). Wer einen
+solchen Brief am Scan korrigiert hat, ändert `resp` auf `#MiS`, ergänzt einen `change`-Eintrag und
+setzt den Registervermerk auf die dann zutreffende Qualität.
 
 Kein Vermerk heißt: keine Aussage (z. B. Transkribus-Dokumente ohne `done_`). Beide Skripte
 ergänzen oder aktualisieren nur, sie entfernen nichts; `sync_gt.py` meldet Briefe, die in
@@ -328,7 +415,7 @@ bekommt `ana="gt"` von Hand. Der Vermerk ist **kein** Bearbeitungs- oder Publika
 | `person` | `data/register/lassberg-persons.xml` | `key=""` lassen, nicht erfinden |
 | `place` | `data/register/lassberg-places.xml` | `key=""` lassen, nicht erfinden |
 | `bibl` | `data/register/lassberg-literature.xml` (das **Werk**, nicht das Exemplar) | `key=""` lassen |
-| `witness` | **Handschriften:** `data/register/lassberg-manuscripts.xml` (`<msDesc>`, s. u.); **Urkunden/Druckexemplare:** `bibl type="charter"` in `lassberg-literature.xml` (das Zielregister ergibt sich aus dem Key) | `key=""` lassen |
+| `manuscript` | **Handschriften:** `data/register/lassberg-manuscripts.xml` (`<msDesc>`, s. u.); **Urkunden/Druckexemplare:** `bibl type="charter"` in `lassberg-literature.xml` (das Zielregister ergibt sich aus dem Key) | `key=""` lassen |
 | `object` | kein Register (Platzhalter für sonstige, nicht-textuelle Gegenstände) | immer `key=""` |
 | `misc` | kein Register | immer `key=""` |
 
@@ -560,6 +647,13 @@ generell: die spezifischste **belegbare** Ebene wählen, nicht raten — im Zwei
 Werk-Ebene verorten und die genauere Zuordnung offenlassen, statt eine Ausgabe oder ein Exemplar
 zu erfinden, das sich aus dem Text nicht sicher ergibt.
 
+
+**Ausgabe nicht sicher bestimmbar (Regel vom 2026-11-17):** Ist nur plausibel, aber nicht belegt,
+welche Ausgabe gemeint ist, zeigt das `<rs>` auf den Werkeintrag. Die vermutete Ausgabe steht dort
+als `<note type="edition">` mit Beleg und Briefnummer. Beispiel: „Eggen und Sigenot“ in
+`lassberg-letter-1741.xml` → `lassberg-literature-0236` (Eckenlied) und `-0191` (Sigenot), jeweils
+mit Note auf Laßbergs Drucke von 1832 bzw. 1830. Erst wenn die Ausgabe belegt ist, bekommt sie einen
+eigenen Eintrag, und der Schlüssel wird umgestellt.
 ## Handschriften- und Druckexemplare, Urkunden (Textzeugen)
 
 Laßbergs Briefe kreisen zu einem großen Teil um den Leihverkehr, Abschriften und den Verbleib
@@ -587,12 +681,20 @@ bekannten Unterscheidung zwischen Text und **Textzeuge** (engl. *witness*).
 
 ### Auszeichnung im Brief
 
-Im Fließtext: `<rs type="witness" key="…">`. Nur in der Transkriptions-`div`
+**Seit 2026-11-17** heißt der `@type`-Wert im Brieftext `manuscript` (vorher `witness`). `witness`
+bezeichnet in TEI den Textzeugen einer kritischen Edition; in den Briefen geht es aber um konkrete
+Gegenstände (Codices, Fragmente, Urkunden), oft ohne Bezug auf ein bestimmtes Werk. Umgestellt wurden
+349 Stellen in 136 Briefen. Unverändert bleiben die Register-IDs (`lassberg-witness-NNNN`), die
+RDF-URIs und der interne Entitätstyp `witness` in `build/`, `graph/` und `json/explore/`, damit
+bestehende Verweise stabil bleiben. Code, der `<rs>` auswertet (`letter-to-html.xsl`,
+`scripts/manuscripts/apply_proposals.py`), akzeptiert beide Werte.
+
+Im Fließtext: `<rs type="manuscript" key="…">`. Nur in der Transkriptions-`div`
 (`type="original"` oder `type="print"`). In `<note type="mentioned">` einmal pro Handschrift und
 Brief `<ref type="cmif:mentionsBibl">` (CMIF kennt keine eigene Kategorie für Textzeugen).
 
 ```xml
-Nun bin ich doch frohe, daß der <rs type="witness"
+Nun bin ich doch frohe, daß der <rs type="manuscript"
     key="../register/lassberg-manuscripts.xml#lassberg-witness-0001"
     resp="#manuscript-scan">Colmarer liedercodex</rs> wieder aufgefunden ist.
 
@@ -603,18 +705,18 @@ Nun bin ich doch frohe, daß der <rs type="witness"
 
 Regeln:
 
-1. **`witness` = eine bestimmte, identifizierbare Handschrift**, egal ob über den Namen
+1. **`manuscript` = eine bestimmte, identifizierbare Handschrift**, egal ob über den Namen
    („Weingartner Codex"), die Signatur („Cod. pal. 357"), den Besitzer („Neukirchs Hs.") oder den
    Aufbewahrungsort genannt. Pronomen und Anaphern werden nicht ausgezeichnet.
 2. **Werk vs. Handschrift:** „das Nibelungenlied" → `rs type="bibl"`. „meine Handschrift der
-   Nibelungen" → `rs type="witness"`. Nicht verschachteln; der Werkbezug steht im Register
+   Nibelungen" → `rs type="manuscript"`. Nicht verschachteln; der Werkbezug steht im Register
    (`msItem/title/@key`).
 3. **Unspezifische Nennungen** („eine alte Handschrift", „einige Pergamentblätter") werden nicht
    ausgezeichnet. Ist eine Handschrift spezifisch, aber nicht identifizierbar: `key=""`.
-4. **Urkunden und Druckexemplare** bleiben `rs type="witness"` mit Key auf einen
+4. **Urkunden und Druckexemplare** bleiben `rs type="manuscript"` mit Key auf einen
    `bibl type="charter"` im Literaturregister.
 5. Bestehendes `rs type="object"|"misc"|"bibl"`, das eigentlich eine Handschrift meint, wird
-   **umtypisiert** (`@type` → `witness`, `@key` setzen).
+   **umtypisiert** (`@type` → `manuscript`, `@key` setzen).
 6. Maschinell gesetzte oder geänderte `<rs>` tragen `resp="#manuscript-scan"`. Es wird **kein**
    `<change>` in `revisionDesc` geschrieben (das Statusmodell liest den letzten `change/@status`).
 
@@ -654,7 +756,7 @@ Exemplare/Urkunden sind ein eigener `<bibl>`-Eintrag mit `@type="charter"` in
 
 ```xml
 <!-- Fließtext -->
-Empfangen Sie meinen besten Dank für die abschrift der <rs type="witness"
+Empfangen Sie meinen besten Dank für die abschrift der <rs type="manuscript"
     key="../register/lassberg-literature.xml#lassberg-literature-0227">urkunde von 1222</rs>.
 
 <!-- Registereintrag -->
@@ -672,12 +774,12 @@ erfinden.
 
 ### Abgrenzung zu `object`/`misc`
 
-`type="witness"` gilt für Text tragende Objekte (Handschriften, Drucke, Abschriften, Urkunden).
+`type="manuscript"` gilt für Text tragende Objekte (Handschriften, Drucke, Abschriften, Urkunden).
 Für sonstige im Brief erwähnte physische Gegenstände **ohne** (bekannten) Textinhalt — Siegel,
 Reliquiare, Alltagsgegenstände — bleibt `type="object"` bzw. `type="misc"` zuständig. Für diese
 existiert seit 2026-07-14 ein minimales Register, `data/register/lassberg-objects.xml`
 (TEI `<object>`-Elemente mit `<objectIdentifier>`/`<objectName>`/`<desc>`, `xml:id`-Muster
 `lassberg-object-NNNN`) — bislang nur mit einem Eintrag befüllt. `key=""` bleibt weiterhin der
 Normalzustand für Objekterwähnungen, die (noch) nicht ins Register aufgenommen wurden; anders als
-bei `witness`/`bibl` gibt es für `object`-Erwähnungen **keinen** `<note type="mentioned">`-Eintrag,
+bei `manuscript`/`bibl` gibt es für `object`-Erwähnungen **keinen** `<note type="mentioned">`-Eintrag,
 da CMIF keine Objekt-Kategorie kennt.

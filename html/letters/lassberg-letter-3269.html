@@ -1,0 +1,583 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (16.08.1805).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b, Nr. 4</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>n/a</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-3269">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-3269</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No. 4. D. den 16 Aug: 1805.
+                           <br>Aber mal eine unverzeihliche faulheit v. der hiesigen Post, auf welche
+                           <br>ich lezten Samstag einen Brief an dich meine Colma! abgegeben habe.
+                           <br>ich werde aber diesen Brief selbst aufgeben, und ein Recepisse nehmen:
+                           <br>auch den Herrn Posthalter versichern, daß man sich nach Carlsruhe
+                           <br>wenden wird, wenn er in Besorgung der Briefe nicht mehr Pünktlich=
+                           <br>keit zeiget. Den deinigen No. 4. erhielt ich gestern unter Couvert
+                           <br>des Posthalters v. Möskirch, wobej mir einfällt, dich zu fragen,
+                           <br>ob du demselben für seine mit deiner Correspondenz gehabten Be=
+                           <br>mühung, wie ich dich bat; oder seiner Frau ein Geschenk gemacht
+                           <br>hast?
+                           <br>Was die durch die Grävin Crescenz anoncirte Bitte des Herren
+                           <br>Fischler um Expectanz auf die Of. Forstmeisters stelle betrift; so</p>
+                        
+                        <p>
+                           <br>muß ich dir sagen, daß es gegen die angenommenen Dienstgrund=
+                           <br>säze ist, und gegen alle vernunft Dienstexspectanzen zu erteilen.
+                           <br>Die famille meiner Frau verlangte als Conditio sine qua non
+                           <br>daß ich auf d. Dienst meines Vaters ein Exspectanz Decret
+                           <br>bei bringe, und ich wurde hier wiederholt abgewiesen. Ich
+                           <br>glaube doch daß die Dienste meines Vaters wenigstens so viel Rük=
+                           <br>sichten verdienten als die des alten Fischlers; der wie mir
+                           <br>scheint zufrieden sein könnte, vom Hundsjungen /: denn das
+                           <br>war er bei meinem Grosvater :/ bis zum Oberforstmeister avancirt
+                           <br>zu sein. Der herr Landgrav hat, der erste im Fürstenbergschen, die
+                           <br>2 Oberforstmeisters aus dieser Classe v. Leuten gemacht und
+                           <br>es soll also so fort gehen und dem Adel durch dieses auch</p>
+                        
+                        <p>
+                           <br>hier zu Lande alle Versorgungs Wege verschlossen werden ! –
+                           <br>Wenn die Expectanz Decrete wieder anfangen in Gang zu kommen
+                           <br>so werden wir in einigen Jare, durch die Neigung des Herren Vor=
+                           <br>mund's, Leute anzustellen, alle bessern Pläze in Voraus besezt sehen – ,
+                           <br>und wenn der Fürst ein mal zur Regierung kömmt ; so werden
+                           <br>ihm die Hände so gebunden sein, daß wenig Leute mehr anzu=
+                           <br>stellen haben wird. Es ist überhaupt lächerlich, jezt Exspectanz
+                           <br>Decrete zu erteilen, da die Zukunft noch so verhüllt ist.
+                           <br>Der Gr. Crescenz nehme ich es nicht übel, daß Sie nach den Wünschen
+                           <br>Ihres Mannes spricht : aber jedem ders mit meinem Fürsten gut
+                           <br>meint, könnte ich es nicht verzeihen auf Etwas anzutragen, das
+                           <br>nach und nach alle Ordnung untergräbt und allen Diensteifer lähmt.</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>Mir scheint Du kannst Ihr gerade zu antworten, daß du in
+                           <br>Geschäfts Sachen, besonders was Dienstbesezungen sind nie ge=
+                           <br>fragt werdest, und folglich auch diese Sache nicht zu deiner
+                           <br>Notiz kommen werde; daß du aber, um die Eifersucht anderer zu
+                           <br>nicht zu reizen, es dir zum Gesez gemacht habest dich in keine
+                           <br>Geschäfte zu mischen, wovon dir keine officielle Mitteilung ge=
+                           <br>schehe.
+                           <br>Was der H. Landgrav über Mersberg schreibt, kömmt mir
+                           <br>lächerlich vor. Für Eines war ja nie die Rede davon, dies Gut gegen
+                           <br>andere Grundstüke einzu tauschen, fürs andre kann Er doch nicht
+                           <br>ignoriren, daß die hiesige Administration, nach der Anno: 1806 ge=
+                           <br>troffenen Convention, bey der Cassa in Prag, schon: 44000 flor: liegen</p>
+                        
+                        <p>
+                           <br>haben muß, die man nicht heraus bringen kann, und folglich der
+                           <br>v. Ihm vorgestellte Fall gerade schon, nur umgekehrt, existirt, indem
+                           <br>die hiesige Administration schon Eigentum in Böhmen hat – ich
+                           <br>sehe nicht ein, wie die Landrechten in Prag etwas dawiderhaben können
+                           <br>wenn man über diese 44000 f disponirt, da Sie v. Ihnen nun ein mal
+                           <br>zur Sustentation der Pupillen angewiesen sind, und wenn der Herr
+                           <br>Landgrav denn überlegen möchte, daß der Hamsmann Flush eben so
+                           <br>gut rechnen kann als Er, und das Gut gewiß nicht kaufen
+                           <br>würde, wenn er fände daß es nichts trägt: aber der Ausdruk:
+                           <br>Je ne pourrais donc consentir a en faire l’aiquisition avec des fonds
+                           <br>des Terres en Souabe – scheint alle weitere remonstrationen ab=
+                           <br>zu schneiden. Es ist mir schon eingefallen, ob der Fürst Metternich</p>
+                        
+                        <p>
+                           <br>nicht eine terminweise zalung einginge, und nicht Du oder Lina;
+                           <br>oder beide zusamen, die acquisition machen könntet? Du durch
+                           <br>anweisung deines järlichen Vormundschaftl: honorars, und Lina durch
+                           <br>anweisung ihrer v. der F: Mira beziehenden 2000 f = 6000 f in 6
+                           <br>jaren längstens wäre das ganze bezalt. Nach dem nun im Badischen
+                           <br>angenommenen Code Napoleon, ist dein Sohn mit dem 21 ten jare majo=
+                           <br>ren, in 9 jaren folglich, ist er meister Hersberg dir wieder abzunehmen.
+                           <br>Hievon könntest du Anlas nehmen den F: v. Metternich in Ochsenhausen
+                           <br>zu sprechen, und unterwegs in Bieberach, das auszuführen, was ich
+                           <br>dir in meinem Briefe N.º 3. vorschlug. Überlege dies wol meine Colma!
+                           <br>und sage mir deine Meinung wieder hierüber; denn diese Art
+                           <br>Rosinen zu sehen scheint mir noch immer die sicherste z. sein.</p>
+                        
+                        <p>
+                           <br>Nun komme ich an den Garten; denn ich will das Departement
+                           <br>der auswärtigen angelegenheiten zu erst absolviren, eh ich zu
+                           <br>Dir, zu meiner Colma! spreche.
+                           <br>Ich gehe v. dem Erfarungs saze aus, daß jeder Garten auf den ein
+                           <br>eigner Gärtner gehalten wird, mehr kostet, als er einträgt, und
+                           <br>daß folglich hier blos vom Vergnügen die Rede sein kann. Viel be=
+                           <br>quemer würde es sein sein gemüse selbst zu ziehen, Blumen im
+                           <br>freien, Blumen in Töpfen gehört mit zu den Freuden des Land=
+                           <br>lebens: aber da muss ein Gärtner sein, willst du den jungen Veith
+                           <br>in deine Dienste nehmen; so ist die frage: wo du den blaz zu
+                           <br>deinem garten wählen sollst, bald entschieden, du kannst keinen
+                           <br>andern nehmen als den längs der grosen Mauer, in der Mitte</p>
+                        
+                        <p>
+                           <br>derselben ist eine Gloriette aus der sich etwas recht hübsches
+                           <br>machen lässt: allein, über das Wie, und die ganze Anlage des
+                           <br>Gartens, bin ich mit mir selbst noch nicht einig und ich bitte
+                           <br>dich, die öffentliche Verhandelung der Sache so lange aufzuschieben
+                           <br>bis ich hinaufkomme; denn daran wirst du hofentlich nicht
+                           <br>zweifeln das es wenigstens den nächsten Monath geschieht.
+                           <br>Mit der Anlage des Gartens kann doch nicht begonnen werden,
+                           <br>bis, die Gartenfrüchte heraus sind.
+                           <br>Nun noch die Prinzessinn Stephanie. Du kannst es auf keinen
+                           <br>fall ausweichen dieser Altesse imperiale, deine Visite zu
+                           <br>machen, wenn kein anderes Motiv wäre, als das es deinem
+                           <br>Karl nüzen kann. Du wirst am besten tun je eher je lieber</p>
+                        
+                        <p>
+                           <br>hinzugehen, das wird dann gewiß gut aufgenommen werden.
+                           <br>Ich weiß nicht ob Sie eine Obersthofmeisterin bei sich hat, wenn
+                           <br>nicht; so würde ich gerade zu an Sie schreiben, sagen daß
+                           <br>du schon ein mal da gewesen seiest: aber ihre Abwesenheit
+                           <br>vernommen habest, und folglich Sie bittest einen Tag zu be=
+                           <br>stimmen pp. Dann bitte ich dich aber, ziehe weder Brillanten,
+                           <br>noch Perlen an; sondern sei so einfach als möglich.
+                           <br>Sie soll ein sehr gutes, munteres und geistreiches Weibchen
+                           <br>sein, Was kann die Arme für das Übrige. Du darfst
+                           <br>darauf zählen, daß du Sie einen Tag in Heiligenberg haben
+                           <br>mußt, nimm also deine Masregeln darnach.</p>
+                        
+                        <p>
+                           <br>Beigelegt findest du eine Rechnung v. mir für gemachte Aus:
+                           <br>lagen, deren Betrag ich mir an den Hofzalmeister zu
+                           <br>assigniren bitte.
+                           <br>Die Pflanze v. der du mir schriebst, ist nicht Cactus ficus
+                           <br>indica; sondern: Cactus opuntia, sie blühet wirklich
+                           <br>auch in deinem Gärtchen hier, wo ich oft hingehe. Wenn
+                           <br>wieder ein Wagen hinauf gehet könnte man noch mehr Pflanz
+                           <br>hinauf senden, du müßtest mir aber zu erst das Verzeichniß
+                           <br>derjenigen senden, die ich das erste mal abgab, damit ich
+                           <br>nichts doppelt schike. Ich meine, der kleine Gärtner sollte
+                           <br>den guten Hofkaplan ein wenig unterrichten, wie die Pflanz</p>
+                        
+                        <p>
+                           <br>im Winter zu behandeln sind, damit man den nächsten Früling
+                           <br>nicht Alles verdorben antrift. Ich hatte dich gebeten
+                           <br>die Schöne: Anemone Silvestris, die immer im Frühling
+                           <br>neben dem Wege nach des Amtmanns Garten blüht,
+                           <br>ausgraben und in Töpfe sezen zu lassen, man sollte sie
+                           <br>jezt noch an ihren tiefeingeschnittenen Blättern, unter dem
+                           <br>Grase erkennen.
+                           <br>Du bist begierig z. wissen, ob der Praesidt: deinen Auftrag an
+                           <br>mich ausgerichtet hat? – Antwort: nein! – es könnte sein,
+                           <br>daß Er v. Aussen Aufträge hätte mich nicht hinaufzulassen,
+                           <br>da wird er sich aber hässlich verrechnet haben, wenn er glaubt
+                           <br>daß ich mich so behandeln lasse.
+                           <br>Wegen den 300 f für die Gesellschaft, bitte ich Dich, ja nicht zu</p>
+                        
+                        <p>
+                           <br>12.
+                           <br>eilen, denn ich fürchte, sie löset sich in Kurzem ganz auf.
+                           <br>Noch Eines dieser Art! der ganze Ort hier findet es sonderbar,
+                           <br>daß Du, die Fürstin, es nicht einmal dahin bringst, den Hofbedienten
+                           <br>Jäkle nach Heiligenberg kommen zu lassen, der ohne dein
+                           <br>Wissen bei einem Badischen Comissaire Dienste thut. Der Pursche
+                           <br>lügt unverschämt und mag nicht arbeiten. Ich, an deiner Stelle,
+                           <br>würde mit nächster Post an den Hofmarschall schreiben: Ich, die
+                           <br>Fürstin, befele Ihnen den Bedienten Jäkle auf der Stelle herauf
+                           <br>zu senden, ohne alle Einwendung. Fange nur einmal bey den
+                           <br>Bedienten an, Dich als Fürstin zu zeigen, so werden die andern dich
+                           <br>bald dafür erkennen. Aber du bist zu gut; oder wie soll
+                           <br>ich es nennen –?– durch Ernst macht man sich v. Menschen
+                           <br>dieser Art achten, und ohne Achtung ist man nicht geliebt.</p>
+                        
+                        <p>
+                           <br>13.
+                           <br>Nun theure, ewig einzig Geliebte! noch ein Wörtchen v. Uns! –
+                           <br>Den Einschluß erhielt ich aus dem Tale, und werde erst morgen
+                           <br>darauf antworten. Warum schreibt mir Luther nicht: ob er schon
+                           <br>laufen kann, ob er schon einige Töne articulirt, ob er schon die so
+                           <br>lang erwarteten Zähne hat? Wie sües müßte Dir aus seinem
+                           <br>Engelsmunde das holde: Mama! tönen! O mein Angebetetes!
+                           <br>welche Wonne, müßte das Wiedersehen deinem herzen gewähren!
+                           <br>Mir wird schwindlicht vor freude, wenn ich daran denke! –
+                           <br>Gewiß hast du alle deine Kinder, wie wenig Mütter geliebt: aber
+                           <br>ein solches – ein so schmerzlich erworbenes – das geht über Alles.
+                           <br>Ich weiß nicht, ob es mir nicht mehr freude Machte, ein unsicht=</p>
+                        
+                        <p>
+                           <br>barer Zuschauer zu sein, wenn du ihn in deinen Armen
+                           <br>haltest. Aber du wirst mir dann erzälen, wie du ihn
+                           <br>gefunden hast, ich werde alle die Stellen küssen, die er be=
+                           <br>rührt hat, wie den lezten Jasmin, den du mir sandtest,
+                           <br>den du an deinen Busen gedrükt hast, an den Wohn=
+                           <br>siz der treuesten, zärtlichsten Liebe, an meinen Busen,
+                           <br>an den einzig meinen. Ach so haben unsre beiden
+                           <br>Herzen einander wieder ein mal mittelbar berühret, denn
+                           <br>ich drükte die Blume auch an meinen Busen, und
+                           <br>verschlang sie unter tausend Küssen. Meine Colmar!
+                           <br>meine Einzige, mein Alles! wann werde ich deine holde</p>
+                        
+                        <p>
+                           <br>Lippen wieder berühren, wann werden meine verwaiseten Arme
+                           <br>dich wieder umschlingen! Bald – bald; denn die Gewißheit
+                           <br>die ich habe dich noch in H. zu sehen, macht jede Kluft
+                           <br>aus Zeit oder Raum gewebt, und zwischen dir und mir auf-
+                           <br>gespannt, in meinen Augen klein, denn ich sehe dich
+                           <br>jenseits so klar, so hell die liebende Arme gegen
+                           <br>mich ausstreken, daß ich nichts anders mehr sehe als
+                           <br>Dich und nur Dich, mein holdes Leben! Eh unsre
+                           <br>Bäume ihren Schmuk verlieren, eh die kalte herbstluft
+                           <br>über die Stopel läuft komme ich zu dir – und wäre es
+                           <br>auch ein wenig kühler als jezt, an deinem liebe warmen</p>
+                        
+                        <p>
+                           <br>13.
+                           <br>Busen, an deinen süssen Lippen, in deinen schüzenden
+                           <br>Armen, wird ewig der Frühling mir lächeln.
+                           <br>Der Praesident sagte mir lezten Sonntag: Von Allen, habe
+                           <br>ich gefunden daß die Fürstin am besten aussieht! Oh –
+                           <br>meine Colma! hättest du in jenem Augenblike sehen
+                           <br>können, wie mein herz vor Wonne, bei diesen Worten
+                           <br>aufhüpfte, wenigstens fühlte ich es so lebhaft, daß ich
+                           <br>vom stul weg nach dem fenster gieng, um nicht durch
+                           <br>das glühende Rot meiner Wangen mein Inneres Ge-
+                           <br>fühl zu verraten. Ich umarme dich mit dem
+                           <br>heiligen Kusse; ich hänge an deinen Lippen, an deinem
+                           <br>halse an deinem himmlisch süssen Busen! –
+                           <br>Salgar</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No. 4. D. den 16 Aug: 1805.
+                           Aber mal eine unverzeihliche faulheit v. der hiesigen Post, auf welche
+                           ich lezten Samstag einen Brief an dich meine Colma! abgegeben habe.
+                           ich werde aber diesen Brief selbst aufgeben, und ein Recepisse nehmen:
+                           auch den Herrn Posthalter versichern, daß man sich nach Carlsruhe
+                           wenden wird, wenn er in Besorgung der Briefe nicht mehr Pünktlich=
+                           keit zeiget. Den deinigen No. 4. erhielt ich gestern unter Couvert
+                           des Posthalters v. Möskirch, wobej mir einfällt, dich zu fragen,
+                           ob du demselben für seine mit deiner Correspondenz gehabten Be=
+                           mühung, wie ich dich bat; oder seiner Frau ein Geschenk gemacht
+                           hast?
+                           Was die durch die Grävin Crescenz anoncirte Bitte des Herren
+                           Fischler um Expectanz auf die Of. Forstmeisters stelle betrift; so</p>
+                        
+                        <p>
+                           muß ich dir sagen, daß es gegen die angenommenen Dienstgrund=
+                           säze ist, und gegen alle vernunft Dienstexspectanzen zu erteilen.
+                           Die famille meiner Frau verlangte als Conditio sine qua non
+                           daß ich auf d. Dienst meines Vaters ein Exspectanz Decret
+                           bei bringe, und ich wurde hier wiederholt abgewiesen. Ich
+                           glaube doch daß die Dienste meines Vaters wenigstens so viel Rük=
+                           sichten verdienten als die des alten Fischlers; der wie mir
+                           scheint zufrieden sein könnte, vom Hundsjungen /: denn das
+                           war er bei meinem Grosvater :/ bis zum Oberforstmeister avancirt
+                           zu sein. Der herr Landgrav hat, der erste im Fürstenbergschen, die
+                           2 Oberforstmeisters aus dieser Classe v. Leuten gemacht und
+                           es soll also so fort gehen und dem Adel durch dieses auch</p>
+                        
+                        <p>
+                           hier zu Lande alle Versorgungs Wege verschlossen werden ! –
+                           Wenn die Expectanz Decrete wieder anfangen in Gang zu kommen
+                           so werden wir in einigen Jare, durch die Neigung des Herren Vor=
+                           mund's, Leute anzustellen, alle bessern Pläze in Voraus besezt sehen – ,
+                           und wenn der Fürst ein mal zur Regierung kömmt ; so werden
+                           ihm die Hände so gebunden sein, daß wenig Leute mehr anzu=
+                           stellen haben wird. Es ist überhaupt lächerlich, jezt Exspectanz
+                           Decrete zu erteilen, da die Zukunft noch so verhüllt ist.
+                           Der Gr. Crescenz nehme ich es nicht übel, daß Sie nach den Wünschen
+                           Ihres Mannes spricht : aber jedem ders mit meinem Fürsten gut
+                           meint, könnte ich es nicht verzeihen auf Etwas anzutragen, das
+                           nach und nach alle Ordnung untergräbt und allen Diensteifer lähmt.</p>
+                        
+                        <p>
+                           4.
+                           Mir scheint Du kannst Ihr gerade zu antworten, daß du in
+                           Geschäfts Sachen, besonders was Dienstbesezungen sind nie ge=
+                           fragt werdest, und folglich auch diese Sache nicht zu deiner
+                           Notiz kommen werde; daß du aber, um die Eifersucht anderer zu
+                           nicht zu reizen, es dir zum Gesez gemacht habest dich in keine
+                           Geschäfte zu mischen, wovon dir keine officielle Mitteilung ge=
+                           schehe.
+                           Was der H. Landgrav über Mersberg schreibt, kömmt mir
+                           lächerlich vor. Für Eines war ja nie die Rede davon, dies Gut gegen
+                           andere Grundstüke einzu tauschen, fürs andre kann Er doch nicht
+                           ignoriren, daß die hiesige Administration, nach der Anno: 1806 ge=
+                           troffenen Convention, bey der Cassa in Prag, schon: 44000 flor: liegen</p>
+                        
+                        <p>
+                           haben muß, die man nicht heraus bringen kann, und folglich der
+                           v. Ihm vorgestellte Fall gerade schon, nur umgekehrt, existirt, indem
+                           die hiesige Administration schon Eigentum in Böhmen hat – ich
+                           sehe nicht ein, wie die Landrechten in Prag etwas dawiderhaben können
+                           wenn man über diese 44000 f disponirt, da Sie v. Ihnen nun ein mal
+                           zur Sustentation der Pupillen angewiesen sind, und wenn der Herr
+                           Landgrav denn überlegen möchte, daß der Hamsmann Flush eben so
+                           gut rechnen kann als Er, und das Gut gewiß nicht kaufen
+                           würde, wenn er fände daß es nichts trägt: aber der Ausdruk:
+                           Je ne pourrais donc consentir a en faire l’aiquisition avec des fonds
+                           des Terres en Souabe – scheint alle weitere remonstrationen ab=
+                           zu schneiden. Es ist mir schon eingefallen, ob der Fürst Metternich</p>
+                        
+                        <p>
+                           nicht eine terminweise zalung einginge, und nicht Du oder Lina;
+                           oder beide zusamen, die acquisition machen könntet? Du durch
+                           anweisung deines järlichen Vormundschaftl: honorars, und Lina durch
+                           anweisung ihrer v. der F: Mira beziehenden 2000 f = 6000 f in 6
+                           jaren längstens wäre das ganze bezalt. Nach dem nun im Badischen
+                           angenommenen Code Napoleon, ist dein Sohn mit dem 21 ten jare majo=
+                           ren, in 9 jaren folglich, ist er meister Hersberg dir wieder abzunehmen.
+                           Hievon könntest du Anlas nehmen den F: v. Metternich in Ochsenhausen
+                           zu sprechen, und unterwegs in Bieberach, das auszuführen, was ich
+                           dir in meinem Briefe N.º 3. vorschlug. Überlege dies wol meine Colma!
+                           und sage mir deine Meinung wieder hierüber; denn diese Art
+                           Rosinen zu sehen scheint mir noch immer die sicherste z. sein.</p>
+                        
+                        <p>
+                           Nun komme ich an den Garten; denn ich will das Departement
+                           der auswärtigen angelegenheiten zu erst absolviren, eh ich zu
+                           Dir, zu meiner Colma! spreche.
+                           Ich gehe v. dem Erfarungs saze aus, daß jeder Garten auf den ein
+                           eigner Gärtner gehalten wird, mehr kostet, als er einträgt, und
+                           daß folglich hier blos vom Vergnügen die Rede sein kann. Viel be=
+                           quemer würde es sein sein gemüse selbst zu ziehen, Blumen im
+                           freien, Blumen in Töpfen gehört mit zu den Freuden des Land=
+                           lebens: aber da muss ein Gärtner sein, willst du den jungen Veith
+                           in deine Dienste nehmen; so ist die frage: wo du den blaz zu
+                           deinem garten wählen sollst, bald entschieden, du kannst keinen
+                           andern nehmen als den längs der grosen Mauer, in der Mitte</p>
+                        
+                        <p>
+                           derselben ist eine Gloriette aus der sich etwas recht hübsches
+                           machen lässt: allein, über das Wie, und die ganze Anlage des
+                           Gartens, bin ich mit mir selbst noch nicht einig und ich bitte
+                           dich, die öffentliche Verhandelung der Sache so lange aufzuschieben
+                           bis ich hinaufkomme; denn daran wirst du hofentlich nicht
+                           zweifeln das es wenigstens den nächsten Monath geschieht.
+                           Mit der Anlage des Gartens kann doch nicht begonnen werden,
+                           bis, die Gartenfrüchte heraus sind.
+                           Nun noch die Prinzessinn Stephanie. Du kannst es auf keinen
+                           fall ausweichen dieser Altesse imperiale, deine Visite zu
+                           machen, wenn kein anderes Motiv wäre, als das es deinem
+                           Karl nüzen kann. Du wirst am besten tun je eher je lieber</p>
+                        
+                        <p>
+                           hinzugehen, das wird dann gewiß gut aufgenommen werden.
+                           Ich weiß nicht ob Sie eine Obersthofmeisterin bei sich hat, wenn
+                           nicht; so würde ich gerade zu an Sie schreiben, sagen daß
+                           du schon ein mal da gewesen seiest: aber ihre Abwesenheit
+                           vernommen habest, und folglich Sie bittest einen Tag zu be=
+                           stimmen pp. Dann bitte ich dich aber, ziehe weder Brillanten,
+                           noch Perlen an; sondern sei so einfach als möglich.
+                           Sie soll ein sehr gutes, munteres und geistreiches Weibchen
+                           sein, Was kann die Arme für das Übrige. Du darfst
+                           darauf zählen, daß du Sie einen Tag in Heiligenberg haben
+                           mußt, nimm also deine Masregeln darnach.</p>
+                        
+                        <p>
+                           Beigelegt findest du eine Rechnung v. mir für gemachte Aus:
+                           lagen, deren Betrag ich mir an den Hofzalmeister zu
+                           assigniren bitte.
+                           Die Pflanze v. der du mir schriebst, ist nicht Cactus ficus
+                           indica; sondern: Cactus opuntia, sie blühet wirklich
+                           auch in deinem Gärtchen hier, wo ich oft hingehe. Wenn
+                           wieder ein Wagen hinauf gehet könnte man noch mehr Pflanz
+                           hinauf senden, du müßtest mir aber zu erst das Verzeichniß
+                           derjenigen senden, die ich das erste mal abgab, damit ich
+                           nichts doppelt schike. Ich meine, der kleine Gärtner sollte
+                           den guten Hofkaplan ein wenig unterrichten, wie die Pflanz</p>
+                        
+                        <p>
+                           im Winter zu behandeln sind, damit man den nächsten Früling
+                           nicht Alles verdorben antrift. Ich hatte dich gebeten
+                           die Schöne: Anemone Silvestris, die immer im Frühling
+                           neben dem Wege nach des Amtmanns Garten blüht,
+                           ausgraben und in Töpfe sezen zu lassen, man sollte sie
+                           jezt noch an ihren tiefeingeschnittenen Blättern, unter dem
+                           Grase erkennen.
+                           Du bist begierig z. wissen, ob der Praesidt: deinen Auftrag an
+                           mich ausgerichtet hat? – Antwort: nein! – es könnte sein,
+                           daß Er v. Aussen Aufträge hätte mich nicht hinaufzulassen,
+                           da wird er sich aber hässlich verrechnet haben, wenn er glaubt
+                           daß ich mich so behandeln lasse.
+                           Wegen den 300 f für die Gesellschaft, bitte ich Dich, ja nicht zu</p>
+                        
+                        <p>
+                           12.
+                           eilen, denn ich fürchte, sie löset sich in Kurzem ganz auf.
+                           Noch Eines dieser Art! der ganze Ort hier findet es sonderbar,
+                           daß Du, die Fürstin, es nicht einmal dahin bringst, den Hofbedienten
+                           Jäkle nach Heiligenberg kommen zu lassen, der ohne dein
+                           Wissen bei einem Badischen Comissaire Dienste thut. Der Pursche
+                           lügt unverschämt und mag nicht arbeiten. Ich, an deiner Stelle,
+                           würde mit nächster Post an den Hofmarschall schreiben: Ich, die
+                           Fürstin, befele Ihnen den Bedienten Jäkle auf der Stelle herauf
+                           zu senden, ohne alle Einwendung. Fange nur einmal bey den
+                           Bedienten an, Dich als Fürstin zu zeigen, so werden die andern dich
+                           bald dafür erkennen. Aber du bist zu gut; oder wie soll
+                           ich es nennen –?– durch Ernst macht man sich v. Menschen
+                           dieser Art achten, und ohne Achtung ist man nicht geliebt.</p>
+                        
+                        <p>
+                           13.
+                           Nun theure, ewig einzig Geliebte! noch ein Wörtchen v. Uns! –
+                           Den Einschluß erhielt ich aus dem Tale, und werde erst morgen
+                           darauf antworten. Warum schreibt mir Luther nicht: ob er schon
+                           laufen kann, ob er schon einige Töne articulirt, ob er schon die so
+                           lang erwarteten Zähne hat? Wie sües müßte Dir aus seinem
+                           Engelsmunde das holde: Mama! tönen! O mein Angebetetes!
+                           welche Wonne, müßte das Wiedersehen deinem herzen gewähren!
+                           Mir wird schwindlicht vor freude, wenn ich daran denke! –
+                           Gewiß hast du alle deine Kinder, wie wenig Mütter geliebt: aber
+                           ein solches – ein so schmerzlich erworbenes – das geht über Alles.
+                           Ich weiß nicht, ob es mir nicht mehr freude Machte, ein unsicht=</p>
+                        
+                        <p>
+                           barer Zuschauer zu sein, wenn du ihn in deinen Armen
+                           haltest. Aber du wirst mir dann erzälen, wie du ihn
+                           gefunden hast, ich werde alle die Stellen küssen, die er be=
+                           rührt hat, wie den lezten Jasmin, den du mir sandtest,
+                           den du an deinen Busen gedrükt hast, an den Wohn=
+                           siz der treuesten, zärtlichsten Liebe, an meinen Busen,
+                           an den einzig meinen. Ach so haben unsre beiden
+                           Herzen einander wieder ein mal mittelbar berühret, denn
+                           ich drükte die Blume auch an meinen Busen, und
+                           verschlang sie unter tausend Küssen. Meine Colmar!
+                           meine Einzige, mein Alles! wann werde ich deine holde</p>
+                        
+                        <p>
+                           Lippen wieder berühren, wann werden meine verwaiseten Arme
+                           dich wieder umschlingen! Bald – bald; denn die Gewißheit
+                           die ich habe dich noch in H. zu sehen, macht jede Kluft
+                           aus Zeit oder Raum gewebt, und zwischen dir und mir auf-
+                           gespannt, in meinen Augen klein, denn ich sehe dich
+                           jenseits so klar, so hell die liebende Arme gegen
+                           mich ausstreken, daß ich nichts anders mehr sehe als
+                           Dich und nur Dich, mein holdes Leben! Eh unsre
+                           Bäume ihren Schmuk verlieren, eh die kalte herbstluft
+                           über die Stopel läuft komme ich zu dir – und wäre es
+                           auch ein wenig kühler als jezt, an deinem liebe warmen</p>
+                        
+                        <p>
+                           13.
+                           Busen, an deinen süssen Lippen, in deinen schüzenden
+                           Armen, wird ewig der Frühling mir lächeln.
+                           Der Praesident sagte mir lezten Sonntag: Von Allen, habe
+                           ich gefunden daß die Fürstin am besten aussieht! Oh –
+                           meine Colma! hättest du in jenem Augenblike sehen
+                           können, wie mein herz vor Wonne, bei diesen Worten
+                           aufhüpfte, wenigstens fühlte ich es so lebhaft, daß ich
+                           vom stul weg nach dem fenster gieng, um nicht durch
+                           das glühende Rot meiner Wangen mein Inneres Ge-
+                           fühl zu verraten. Ich umarme dich mit dem
+                           heiligen Kusse; ich hänge an deinen Lippen, an deinem
+                           halse an deinem himmlisch süssen Busen! –
+                           Salgar</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

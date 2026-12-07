@@ -1,0 +1,487 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (09.06.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>223</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0339">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0339</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Don: Montags den 9tn Juny 1817
+                           <br>Euere Durchlaucht
+                           <br>beide gnädige Schreiben No 1 &amp; 2 vom 4tn
+                           <br>dieses sind mir lezten Freitag mit derselben Post zuge
+                           <br>kommen, hoffentlich haben Sie gnädigste Frau indeß
+                           <br>auch meine bede Sendschreiben erhalten. Serenissimus
+                           <br>kamen gestern Abends halb 9 Uhr im besten Wolsein von
+                           <br>St- gart zurük u. empfiengen mich sehr gnädig: allein,
+                           <br>die Nachrichten, welche Sie in betref Ihres Herren Schwagers
+                           <br>mit brachten, schlugen mich sehr nieder. Sie wißen gnädigste
+                           <br>Fürstin! daß ich nie der Apostel dieses Herren war; aber
+                           <br>seine lezte Handelung, bei welcher er mit Hintansezung
+                           <br>aller persöhnlichen Rüksichten, ja mit der voraus sichtlichen
+                           <br>Aufopferung ds grösten Teils seines Einkommens, wie ein
+                           <br>ächter teutscher Edelmann sich der Partei für Warheit und
+                           <br>Recht anschloß, diese Handelung hat mich vollkommen
+                           <br>mit ihm ausgesöhnt: aufrichtig teile ich dagegen den</p>
+                        
+                        <p>
+                           <br>den gerechten Schmerz der guten Fürstin Lina über ein
+                           <br>eben so unerwartetes als schmerzliches Ereigniß. Möge
+                           <br>Sie in dem bewußtsein, dß ihr Gemal es bfer erfüllter
+                           <br>Pflicht geword umd in der Hilfe und thätigen Teil-
+                           <br>name eines liebenden Bruders Trost u. beruhigung finden!
+                           <br>Auf eine edlere u. ehrenvollere Weise hätte der Fürst
+                           <br>v. H. den W. Dienst nicht verlaßsen konnen! –
+                           <br>Diesen Morgen übergab Alex: Serenissimo seine
+                           <br>Eingabe, worin er um belaßung auf seinem bisherig
+                           <br>Dienstposten bittet. Der D. Fürst antwortete ihm im
+                           <br>allgemeinen, dß es ihm allzeit z. Vergnügen ge-
+                           <br>reichen werde den Mittgliedern einer Famille, welche
+                           <br>seinem Hauße so lange treu gedient, etwas Angenehmes
+                           <br>zu erweißen. Das Weitere ist zu erwarten!
+                           <br>Max Schrekenstein ist vorgestern angekommen, gestern
+                           <br>sprach ich ihn bei Dr. Frau Mutter. Er gefällt mir recht
+                           <br>wohl, scheint sich sehr gebildet zu haben und spricht sich sehr
+                           <br>gut aus, auch in seinem Äußern /: er gleicht am meisten</p>
+                        
+                        <p>
+                           <br>unter seinen Geschwistern seinen Vater :/ zeichnet er sich sehr
+                           <br>vorteilhaft aus. Hier läßt man ihn bereits, wie alle Leute
+                           <br>die gegenwärtig hieher kommen, in die Dienste ds Fürsten
+                           <br>treten. Das müßige Volk muß etwas zu schwäzen
+                           <br>haben! Diesen Augenblik sagt man mir daß Aichner und
+                           <br>Stotzingen bei Hofe angefaren sind. Neue Projekte,
+                           <br>neue Plaudereien, neuer Unsinn der lieben Doneschinger
+                           <br>wird nun zum Vorschein kommen! —
+                           <br>Ich meines Ortes Pake meine Sachen ruhig fort und bin
+                           <br>von allen diesen Geschichten so wenig affizirt daß alle
+                           <br>meine Berechnungen sich auf den Zeitpunkt meiner
+                           <br>Abreise reduziren.
+                           <br>Heute begegnete mir der sonderbar Fall daß
+                           <br>die alte lahme Lieutenantin Vequemont zu mir kam u. mir
+                           <br>eine Bittschrift an den Fürsten zustellen wollte. Als ich
+                           <br>ihr sagte, daß ich nicht mehr im Dienste ds Fürsten seie,
+                           <br>rief sie aus: ist das möglich u. die Tränen fielen der
+                           <br>guten Alten aus den Augen. Ich sagte ihr hierauf</p>
+                        
+                        <p>
+                           <br>sie müße zu dem Graven v. E. gehen. Ey, was soll
+                           <br>mir der helfen, erwiederte sie, der kennt mich nicht, ist
+                           <br>kein Fürstenberger, u. ist halt doch kein Lasberg.
+                           <br>Solche Sachen thun wol und wehe, aber es ist mir doch nicht
+                           <br>leid dafür. Ein Mann, dem ich vor Zeiten manches mit
+                           <br>Fuhrwerk zu verdienen gab, wollte mich dismal prellen
+                           <br>u. forderte 88 fl für eine Fuhr nach Eppishaus, dis hörte
+                           <br>ein anderer burger v. hier, kam zu mir und sagte: Ich
+                           <br>höre die Donaueschinger haben vergeßen was Sie und ihre
+                           <br>voreltern für die Fürsten u. ihr Land für treue
+                           <br>dienste getan, laßen sie mich fahren, ich führe ihnen
+                           <br>den Wagen für 60 fl u. freue mich noch dabei ihnen
+                           <br>einen dienst zu thun. Das hatte ich nicht nötig um
+                           <br>mich wehmütig zu machen! – Mein oberer Stok ist
+                           <br>schon ganz ausgeräumt, nun brechen sie u. hammern
+                           <br>u. mauren mir über dem Kopf, als wenn sie einen
+                           <br>Termin zu versäumen hätten. die Par Tage hätte
+                           <br>man doch wol noch zuwarten können! – auch gut!</p>
+                        
+                        <p>
+                           <br>Wie ich höre, soll Hauger am 7t nach Heiligenberg abgereißt
+                           <br>folglich schon dort eingetroffen sein. Herzogenrath schreibt mir
+                           <br>daß er ihm sogleich bei seiner Ankunft Küche u. Keller und
+                           <br>was zur Haußhaltung gehört übergeben wolle. Nun ermangelt
+                           <br>aber noch immer Herzogenraths Rechnung! sollte er auf meine
+                           <br>Ankunft in Heiligenberg warten müßen; so würde sich das
+                           <br>vielleicht zu lange verziehen; würden Euere Durchlaucht es
+                           <br>aber genehmigen; so kommte er die Rechnung hieher bringen
+                           <br>u. ich dieselbe mit ihm hier abhören. Ich erwarte hierüber
+                           <br>E. D. gnädige Entschließung. E. D. schreiben mir daß Worblingen
+                           <br>verkauft seie, aber nicht an wen? Voumard wird sich nun mit
+                           <br>seinem Placement d'argent schon eine Weile gedulden müßen,
+                           <br>und bei dem Prinzen fürchte ich, daß vor lauter negoziren
+                           <br>am Ende wieder nichts aus dem Handel wird. Wohl dem,
+                           <br>der sein Ruhepläzchen gefunden hat, mit oder ohne Birn-
+                           <br>baum, aber nur nicht sans Bredouille. Apropos; oder nicht
+                           <br>a propos! wißen E. D. daß der Prinz de la Tremoille-
+                           <br>Tarente die Mademoiselle de St Didier, eine reiche Erbin</p>
+                        
+                        <p>
+                           <br>mit 300.000 fl Einkünften heuratet! so laß ich heute in
+                           <br>den rheinischen Blättern. Ceci est pourtant quelque chose S. A!
+                           <br>Die große Revolution welche in Brasilien ausgebroch u. nicht
+                           <br>mehr zu bezweifeln ist, dürfte wol in dem Reise Plan der
+                           <br>durchl Erzherzogin v. Oesterreich eine Verändrung machen.
+                           <br>Diese Begebenheit ist von unabsehbaren Folgen und wenn
+                           <br>die neuen Freistaaten einmal in Eins zusamenschmelz,
+                           <br>so mag Europa um die Weltherrschaft zittern. Unbe-
+                           <br>greiflich ist dabei Englands Gleichgiltigkeit, welches offen-
+                           <br>bar in Gefar steht seinen Handel dabei einzubüßen.
+                           <br>Welch eine lange Reihe von Kriegen muß diese Staats-
+                           <br>umwälzung nach sich ziehen! die wir wie ich hoffe solange
+                           <br>wir noch leben, ruhig in dem Schatten unseres Birnbaums
+                           <br>werd aus der Ferne werd betrachten können.
+                           <br>Dienstag Morgens.
+                           <br>gestern war Thee bei Serenissimo um 7 Uhr Abends, wobei
+                           <br>Mde des Forges de Canapée einaam. Heute um 12 Uhr
+                           <br>fahren Se Durchl zum MittagEssen nach d. Wartenberg-</p>
+                        
+                        <p>
+                           <br>wer ausser Aichner u. Stotzingen noch mit kommt ist mir
+                           <br>zur Stunde noch unbekannt, Nachmittags soll v. Wartemberg
+                           <br>aus in d. Tiergarten gefaren werden. Enzenberg sagte mir
+                           <br>disen Morgen: Serenissimus hätten befolen, die Schweine
+                           <br>im Tiergarten alle sogleich abzuschießen; weil ds Futter bei
+                           <br>dr gegenwärtigen Teuerung z. hoch zu stehen komme.
+                           <br>Ich erwiederte daß ich in Eppishh meine Schweine jezo
+                           <br>auch mit barem u. ofenbarem Verluste füttere, dß
+                           <br>ich aber nicht gesinnt seie sie deswegen jezt zu schlachten;
+                           <br>weil ich ds nächste Jar auch wünsche Schweinefleisch z. eßen,
+                           <br>und daß vielleicht in ein Par Jaren bei Serenmo der
+                           <br>Wunsch Schwarzwild z. haben, wieder kommen u. dann
+                           <br>Reue eintreten könnte es ganz vertilgt z. haben:
+                           <br>allein, der Hr Minister schienen nicht meiner Meinung zu
+                           <br>sein, u. so wird warscheinlich disen Abend beim Heim-
+                           <br>faren vom Wartemberg eine kleine Jagd statt haben.
+                           <br>hätten E. D. dis voraus gewußt; so hätte d. Anschaffung
+                           <br>dieser ganz ausgegangenen Wildart wohl unterbleiben
+                           <br>und Ihnen mehrere 100 fl erspart werden konnen.</p>
+                        
+                        <p>
+                           <br>Aukner will auf der Post z. Pfullendorf vernommen
+                           <br>haben, daß die Pferde für Ihro Durch. dort auf heute
+                           <br>bestellt sind; ich adressire also nicht mehr nach Meßkirch;
+                           <br>sondern ersuche d. Postverwaltung Stokach, dieses
+                           <br>Paket pr Expressum nach Heiligenberg zu senden; sollten
+                           <br>E. D. noch nicht da sein; so übermacht es H. Herzogenrath
+                           <br>durch boten nach Inzighofen.
+                           <br>Enzenberg sagte mir diesen
+                           <br>Morgen, ds Vidualiz E. D. seie auch schon bestimmt und
+                           <br>zwar auf eine Art, welche den großen Verdiensten E. D.
+                           <br>um den Pupillen und ds fürstl Hauß entsprechend seie.
+                           <br>Ich sagte nichts darüber, dachte mir aber: es kommt
+                           <br>alles auf den Maßstab an u. ist derselbe vieleicht in die
+                           <br>unrechten Hände geraten. Vederemo!
+                           <br>Inliegendes Gedichtch könnte E. D. vieleicht auf
+                           <br>einige Minutn unterhalten, darum bin ich so frei es
+                           <br>bei zu legn. Im Billard wird von meiner Seite hier
+                           <br>gar nichts getan, worüber ich nicht böse bin und mir ver-
+                           <br>spreche bei meiner Zurükkunft nach Heiligenberg</p>
+                        
+                        <p>
+                           <br>mich reichlich z. entschädigen und die Bredouille so oft als
+                           <br>möglich z. nehmen. Gestern spielten Serenissimus nach
+                           <br>Tische mit H v. Stotzingen, wobei eine zalreiche Galerie
+                           <br>die Geschiklichkeit der beden Meister bewunderte.
+                           <br>Morgen schike ich einen Wagen mit Geräthschaften nach
+                           <br>Eppishsn und will froh sein, wenn es dann mit noch
+                           <br>einem abgetan ist; so daß ich mit Ende der Woche mit meinen
+                           <br>häußlich angelegenheiten fertig sein werde, u sodann die
+                           <br>papierenen Geschäfte beginnen mit welch ich hoffe schneller
+                           <br>im Reinen z. sein. Euerer Durchlaucht küße ich und
+                           <br>alles was Laßberg heißet tausendmal die Hände und
+                           <br>eile diesen Brief noch auf d. Post zu bring.
+                           <br>Euerer Durchlaucht
+                           <br>ewig dankbarster
+                           <br>unterthänigster
+                           <br>Laßberg mppia</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Don: Montags den 9tn Juny 1817
+                           Euere Durchlaucht
+                           beide gnädige Schreiben No 1 &amp; 2 vom 4tn
+                           dieses sind mir lezten Freitag mit derselben Post zuge
+                           kommen, hoffentlich haben Sie gnädigste Frau indeß
+                           auch meine bede Sendschreiben erhalten. Serenissimus
+                           kamen gestern Abends halb 9 Uhr im besten Wolsein von
+                           St- gart zurük u. empfiengen mich sehr gnädig: allein,
+                           die Nachrichten, welche Sie in betref Ihres Herren Schwagers
+                           mit brachten, schlugen mich sehr nieder. Sie wißen gnädigste
+                           Fürstin! daß ich nie der Apostel dieses Herren war; aber
+                           seine lezte Handelung, bei welcher er mit Hintansezung
+                           aller persöhnlichen Rüksichten, ja mit der voraus sichtlichen
+                           Aufopferung ds grösten Teils seines Einkommens, wie ein
+                           ächter teutscher Edelmann sich der Partei für Warheit und
+                           Recht anschloß, diese Handelung hat mich vollkommen
+                           mit ihm ausgesöhnt: aufrichtig teile ich dagegen den</p>
+                        
+                        <p>
+                           den gerechten Schmerz der guten Fürstin Lina über ein
+                           eben so unerwartetes als schmerzliches Ereigniß. Möge
+                           Sie in dem bewußtsein, dß ihr Gemal es bfer erfüllter
+                           Pflicht geword umd in der Hilfe und thätigen Teil-
+                           name eines liebenden Bruders Trost u. beruhigung finden!
+                           Auf eine edlere u. ehrenvollere Weise hätte der Fürst
+                           v. H. den W. Dienst nicht verlaßsen konnen! –
+                           Diesen Morgen übergab Alex: Serenissimo seine
+                           Eingabe, worin er um belaßung auf seinem bisherig
+                           Dienstposten bittet. Der D. Fürst antwortete ihm im
+                           allgemeinen, dß es ihm allzeit z. Vergnügen ge-
+                           reichen werde den Mittgliedern einer Famille, welche
+                           seinem Hauße so lange treu gedient, etwas Angenehmes
+                           zu erweißen. Das Weitere ist zu erwarten!
+                           Max Schrekenstein ist vorgestern angekommen, gestern
+                           sprach ich ihn bei Dr. Frau Mutter. Er gefällt mir recht
+                           wohl, scheint sich sehr gebildet zu haben und spricht sich sehr
+                           gut aus, auch in seinem Äußern /: er gleicht am meisten</p>
+                        
+                        <p>
+                           unter seinen Geschwistern seinen Vater :/ zeichnet er sich sehr
+                           vorteilhaft aus. Hier läßt man ihn bereits, wie alle Leute
+                           die gegenwärtig hieher kommen, in die Dienste ds Fürsten
+                           treten. Das müßige Volk muß etwas zu schwäzen
+                           haben! Diesen Augenblik sagt man mir daß Aichner und
+                           Stotzingen bei Hofe angefaren sind. Neue Projekte,
+                           neue Plaudereien, neuer Unsinn der lieben Doneschinger
+                           wird nun zum Vorschein kommen! —
+                           Ich meines Ortes Pake meine Sachen ruhig fort und bin
+                           von allen diesen Geschichten so wenig affizirt daß alle
+                           meine Berechnungen sich auf den Zeitpunkt meiner
+                           Abreise reduziren.
+                           Heute begegnete mir der sonderbar Fall daß
+                           die alte lahme Lieutenantin Vequemont zu mir kam u. mir
+                           eine Bittschrift an den Fürsten zustellen wollte. Als ich
+                           ihr sagte, daß ich nicht mehr im Dienste ds Fürsten seie,
+                           rief sie aus: ist das möglich u. die Tränen fielen der
+                           guten Alten aus den Augen. Ich sagte ihr hierauf</p>
+                        
+                        <p>
+                           sie müße zu dem Graven v. E. gehen. Ey, was soll
+                           mir der helfen, erwiederte sie, der kennt mich nicht, ist
+                           kein Fürstenberger, u. ist halt doch kein Lasberg.
+                           Solche Sachen thun wol und wehe, aber es ist mir doch nicht
+                           leid dafür. Ein Mann, dem ich vor Zeiten manches mit
+                           Fuhrwerk zu verdienen gab, wollte mich dismal prellen
+                           u. forderte 88 fl für eine Fuhr nach Eppishaus, dis hörte
+                           ein anderer burger v. hier, kam zu mir und sagte: Ich
+                           höre die Donaueschinger haben vergeßen was Sie und ihre
+                           voreltern für die Fürsten u. ihr Land für treue
+                           dienste getan, laßen sie mich fahren, ich führe ihnen
+                           den Wagen für 60 fl u. freue mich noch dabei ihnen
+                           einen dienst zu thun. Das hatte ich nicht nötig um
+                           mich wehmütig zu machen! – Mein oberer Stok ist
+                           schon ganz ausgeräumt, nun brechen sie u. hammern
+                           u. mauren mir über dem Kopf, als wenn sie einen
+                           Termin zu versäumen hätten. die Par Tage hätte
+                           man doch wol noch zuwarten können! – auch gut!</p>
+                        
+                        <p>
+                           Wie ich höre, soll Hauger am 7t nach Heiligenberg abgereißt
+                           folglich schon dort eingetroffen sein. Herzogenrath schreibt mir
+                           daß er ihm sogleich bei seiner Ankunft Küche u. Keller und
+                           was zur Haußhaltung gehört übergeben wolle. Nun ermangelt
+                           aber noch immer Herzogenraths Rechnung! sollte er auf meine
+                           Ankunft in Heiligenberg warten müßen; so würde sich das
+                           vielleicht zu lange verziehen; würden Euere Durchlaucht es
+                           aber genehmigen; so kommte er die Rechnung hieher bringen
+                           u. ich dieselbe mit ihm hier abhören. Ich erwarte hierüber
+                           E. D. gnädige Entschließung. E. D. schreiben mir daß Worblingen
+                           verkauft seie, aber nicht an wen? Voumard wird sich nun mit
+                           seinem Placement d'argent schon eine Weile gedulden müßen,
+                           und bei dem Prinzen fürchte ich, daß vor lauter negoziren
+                           am Ende wieder nichts aus dem Handel wird. Wohl dem,
+                           der sein Ruhepläzchen gefunden hat, mit oder ohne Birn-
+                           baum, aber nur nicht sans Bredouille. Apropos; oder nicht
+                           a propos! wißen E. D. daß der Prinz de la Tremoille-
+                           Tarente die Mademoiselle de St Didier, eine reiche Erbin</p>
+                        
+                        <p>
+                           mit 300.000 fl Einkünften heuratet! so laß ich heute in
+                           den rheinischen Blättern. Ceci est pourtant quelque chose S. A!
+                           Die große Revolution welche in Brasilien ausgebroch u. nicht
+                           mehr zu bezweifeln ist, dürfte wol in dem Reise Plan der
+                           durchl Erzherzogin v. Oesterreich eine Verändrung machen.
+                           Diese Begebenheit ist von unabsehbaren Folgen und wenn
+                           die neuen Freistaaten einmal in Eins zusamenschmelz,
+                           so mag Europa um die Weltherrschaft zittern. Unbe-
+                           greiflich ist dabei Englands Gleichgiltigkeit, welches offen-
+                           bar in Gefar steht seinen Handel dabei einzubüßen.
+                           Welch eine lange Reihe von Kriegen muß diese Staats-
+                           umwälzung nach sich ziehen! die wir wie ich hoffe solange
+                           wir noch leben, ruhig in dem Schatten unseres Birnbaums
+                           werd aus der Ferne werd betrachten können.
+                           Dienstag Morgens.
+                           gestern war Thee bei Serenissimo um 7 Uhr Abends, wobei
+                           Mde des Forges de Canapée einaam. Heute um 12 Uhr
+                           fahren Se Durchl zum MittagEssen nach d. Wartenberg-</p>
+                        
+                        <p>
+                           wer ausser Aichner u. Stotzingen noch mit kommt ist mir
+                           zur Stunde noch unbekannt, Nachmittags soll v. Wartemberg
+                           aus in d. Tiergarten gefaren werden. Enzenberg sagte mir
+                           disen Morgen: Serenissimus hätten befolen, die Schweine
+                           im Tiergarten alle sogleich abzuschießen; weil ds Futter bei
+                           dr gegenwärtigen Teuerung z. hoch zu stehen komme.
+                           Ich erwiederte daß ich in Eppishh meine Schweine jezo
+                           auch mit barem u. ofenbarem Verluste füttere, dß
+                           ich aber nicht gesinnt seie sie deswegen jezt zu schlachten;
+                           weil ich ds nächste Jar auch wünsche Schweinefleisch z. eßen,
+                           und daß vielleicht in ein Par Jaren bei Serenmo der
+                           Wunsch Schwarzwild z. haben, wieder kommen u. dann
+                           Reue eintreten könnte es ganz vertilgt z. haben:
+                           allein, der Hr Minister schienen nicht meiner Meinung zu
+                           sein, u. so wird warscheinlich disen Abend beim Heim-
+                           faren vom Wartemberg eine kleine Jagd statt haben.
+                           hätten E. D. dis voraus gewußt; so hätte d. Anschaffung
+                           dieser ganz ausgegangenen Wildart wohl unterbleiben
+                           und Ihnen mehrere 100 fl erspart werden konnen.</p>
+                        
+                        <p>
+                           Aukner will auf der Post z. Pfullendorf vernommen
+                           haben, daß die Pferde für Ihro Durch. dort auf heute
+                           bestellt sind; ich adressire also nicht mehr nach Meßkirch;
+                           sondern ersuche d. Postverwaltung Stokach, dieses
+                           Paket pr Expressum nach Heiligenberg zu senden; sollten
+                           E. D. noch nicht da sein; so übermacht es H. Herzogenrath
+                           durch boten nach Inzighofen.
+                           Enzenberg sagte mir diesen
+                           Morgen, ds Vidualiz E. D. seie auch schon bestimmt und
+                           zwar auf eine Art, welche den großen Verdiensten E. D.
+                           um den Pupillen und ds fürstl Hauß entsprechend seie.
+                           Ich sagte nichts darüber, dachte mir aber: es kommt
+                           alles auf den Maßstab an u. ist derselbe vieleicht in die
+                           unrechten Hände geraten. Vederemo!
+                           Inliegendes Gedichtch könnte E. D. vieleicht auf
+                           einige Minutn unterhalten, darum bin ich so frei es
+                           bei zu legn. Im Billard wird von meiner Seite hier
+                           gar nichts getan, worüber ich nicht böse bin und mir ver-
+                           spreche bei meiner Zurükkunft nach Heiligenberg</p>
+                        
+                        <p>
+                           mich reichlich z. entschädigen und die Bredouille so oft als
+                           möglich z. nehmen. Gestern spielten Serenissimus nach
+                           Tische mit H v. Stotzingen, wobei eine zalreiche Galerie
+                           die Geschiklichkeit der beden Meister bewunderte.
+                           Morgen schike ich einen Wagen mit Geräthschaften nach
+                           Eppishsn und will froh sein, wenn es dann mit noch
+                           einem abgetan ist; so daß ich mit Ende der Woche mit meinen
+                           häußlich angelegenheiten fertig sein werde, u sodann die
+                           papierenen Geschäfte beginnen mit welch ich hoffe schneller
+                           im Reinen z. sein. Euerer Durchlaucht küße ich und
+                           alles was Laßberg heißet tausendmal die Hände und
+                           eile diesen Brief noch auf d. Post zu bring.
+                           Euerer Durchlaucht
+                           ewig dankbarster
+                           unterthänigster
+                           Laßberg mppia</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

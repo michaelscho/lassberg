@@ -1,0 +1,299 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Caspar Zellweger (01.07.1825).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Trogen, Kantonsbibliothek Appenzell A.Rh., Fa Zellweger 40/C 01, Bd. 4, S. 1252-1255</p>
+                        <p><strong>Registernummer (Laßberg): </strong>152</p>
+                        <p><strong>Registernummer (Harris): </strong>507</p>
+                        <p><strong>Gedruck in: </strong><a href="https://books.google.de/books?id=KIHHQBvr1nkC">Carl Ritter, Briefwechsel zwischen Joseph Freiherrn von Lassberg und Johann Caspar
+                              Zellweger. St.Gallen 1889, S. 72/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>152. No 85.
+                           <br>Eppishausen am 3 July 1825 1252
+                           <br>J. von Laßberg
+                           <br>beantw. d. 5. d.
+                           <br>Ich hoffe daß es nicht Krankheit seie, was Sie mein verehrtester Freund!
+                           <br>verhindert hat versprochener maßen gestern in der Villa Epponis einzutretten;
+                           <br>das Wetter war so schöne, daß ich mich schon frühe vor Mittag auf den Weg
+                           <br>machte, um Sie recht bald zu begegnen: allein, ich musste one Sie in
+                           <br>meine Klause zurükkeren; noch biß Abends wagte ich immer auf Ire An=
+                           <br>kunft zu hoffen: nun aber habe ich darauf Verzicht getan, da man auch in
+                           <br>Bischofszelle keine Nachricht von dem dort mit Inen zusamentreffenden
+                           <br>Hrrn Hirzel hat. Haben Sie doch die Liebe, mich recht bald über Ir
+                           <br>Befinden zu beruhigen, und nun nemen Sie noch mals meinen herzlichen Dank
+                           <br>für Ire freundliche Aufname und Bewirtung: es war mir wol bei Inen und ich
+                           <br>hätte gewunschen länger bleiben zu können; aber mein Officium des Bücher=
+                           <br>machens ließ mir dies mal keine längere Ruhe zu: Vorgestern Morgens kam
+                           <br>ich mit meinem Sone wieder nach Constanz, von wo er nach seinem Amte
+                           <br>zurükkerte. Kommende Woche bin ich gesinnt meine SchwiegerTochter in Gaiß
+                           <br>zu besuchen, wenn das Wetter es erlaubt; möchte ich Sie mein teurer Freund,
+                           <br>dann auch dort antreffen!. Bei meiner Ankunft in Constanz fand ich eine
+                           <br>alte Pergament Handschrift, aus welcher mir abermal ein noch unbekannter
+                           <br>schwäbischer Dichter des XIII J: H. sich kund gab: er heißt Hugo von</p>
+                        
+                        <p>
+                           <br>1253.
+                           <br>Langenstein, aus dem Höwgau, und war Teutschordens Ritter. Dieser
+                           <br>fromme Bruder dichtete im Jar 1223. über 30.000 Verse von dem Märtyrtum
+                           <br>der Jungfrau Martina. Arnold v. Langenstein schenkte im Jar 1282 die
+                           <br>Insel Maynaw samt mereren Besizungen, mit Bewilligung der Abtey Reichen-
+                           <br>au, von welcher sie zu Lehen gieng, dem teutschen Orden: eine Sage unter
+                           <br>dem Volke, die vor 30 Jaren noch im Gange war, erzält die Sache auf
+                           <br>eine andere Weise. Ein Fräulein v. Bodmann liebte einen jungen Ritter
+                           <br>von Langenstein und wollte sich mit im vermälen, als eben ein Kreuzzug
+                           <br>ausgerufen u. geprediget ward (: warscheinlich der lezte von 1315:) und der
+                           <br>R. v. Langenstein aus Frömmigkeit u: Pflichtgefül sich entschloß denselben
+                           <br>mit zumachen. Er fiel in Gefangenschaft der Sarazenen und tat da das Ge-
+                           <br>lübde in einen geistl: Ritterorden zu tretten, wenn er wieder frei würde; dieß
+                           <br>geschahe u. er hielt sein Wort. Trostlos war das arme Edelfräulein als sie
+                           <br>den Freund ires Herzens in dem weissen Mantel mit dem schwarzen
+                           <br>Kreuze erblikte; auch sie entschloß sich ehelos zu bleiben, und um irem
+                           <br>Geliebten einen auch über ir Grab hinaus reichenden Beweiß irer Liebe u.
+                           <br>Treue zu geben, vermachte sie seinem Orden die schöne Insel nebst dazu
+                           <br>gehörigen Gütern, unter der Bedingung, daß der Ritter von Langenstein da-
+                           <br>selbst Komthur werden solle. Wirklich erscheint um das Jar 1319 einer</p>
+                        
+                        <p>
+                           <br>1254.
+                           <br>von Langenstein, als der 6te in der Reihe der Komthure zu Maynau.
+                           <br>Schade, daß es nicht der im Jar 1223 dichtende Hugo v. L. sein kann!
+                           <br>Ich sende Inen hir das Büchlein des Herrn Leichtlen, welches
+                           <br>Sie, wie ich hoffe unterhalten wird da es unter vielem Neuen Einiges
+                           <br>Gute enthält. Können Sie mir die von dem verstorbenen Pfarrer Fuchs
+                           <br>abgeschriebenen Fabeln, welche Sie mir bei meiner lezten Anwesenheit
+                           <br>in Trogen zeigten, auf einige Zeit leihen; so würde es mir ser angenem
+                           <br>sein, besonders wenn Sie die gütige Erlaubniß hinzufügen wollten,
+                           <br>selbe abschreiben und einst benuzen zu därfen, was ich one Ire aus-
+                           <br>drükliche Bewilligung nicht tun würde. Ich habe wirklich einen
+                           <br>Codex picturatus der Bonerschen Fabeln aus der öffentl: Bibliotheke
+                           <br>zu Basel vor mir, und es wäre mir interessant Fuchsens Apographum
+                           <br>in Bezug auf d. Sprache damit zu vergleichen. Von H. Pf: Kirchhofer
+                           <br>fand ich auch einen Brief zu Hause, er trägt mir auf Inen, wenn
+                           <br>ich Sie sehe, viele Empfelungen auszurichten, und macht mir Hof-
+                           <br>nung In disen Sommer hir zu sehen. In Nürnberg wird mit dem
+                           <br>August dises Jares anfangend die Kunstsammelung des verstorbenen
+                           <br>Hauptmanns v. Derschau versteigert, darinn kommen 72 alte Glaß-
+                           <br>Gemälde vor, unter welchen merere vorzüglich schöne von dem</p>
+                        
+                        <p>
+                           <br>1255.
+                           <br>Stand Appenzell, besonders Ausser Rhoden, und Appenzellischen
+                           <br>Privaten. Einige nach Holbeinischen Zeichnungen. Diese Gelegen=
+                           <br>heit solche Kunst Schäze wieder ins Land zu bringen, kömmt wol
+                           <br>nicht wieder. Sie würden besonders dem neuen Pfarrhof zu Trogen zu
+                           <br>einer bleibenden Zierde dienen. Hat Herr Oberst Honerlag keinen
+                           <br>Katalog dieser Sammlung erhalten; so will ich Inen den meinigen
+                           <br>schiken. Vielleicht findet die Appenzell: Vaterländ: Gesellschaft
+                           <br>etwas für sie Brauchbares darin. Können Sie diesen in der
+                           <br>höchsten Eile geschriebenen Brief nicht lesen; so seie dies die Srafe
+                           <br>für Ir Ausbleiben: aber Sie werden nicht viel dabei verlieren.
+                           <br>Leben Sie wol, aufrichtig geliebt und vereret von Irem
+                           <br>ergebensten
+                           <br>JLaßberg
+                           <br>Hrn: Pfarrer Frey viele Empfelung.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           152. No 85.
+                           Eppishausen am 3 July 1825 1252
+                           J. von Laßberg
+                           beantw. d. 5. d.
+                           Ich hoffe daß es nicht Krankheit seie, was Sie mein verehrtester Freund!
+                           verhindert hat versprochener maßen gestern in der Villa Epponis einzutretten;
+                           das Wetter war so schöne, daß ich mich schon frühe vor Mittag auf den Weg
+                           machte, um Sie recht bald zu begegnen: allein, ich musste one Sie in
+                           meine Klause zurükkeren; noch biß Abends wagte ich immer auf Ire An=
+                           kunft zu hoffen: nun aber habe ich darauf Verzicht getan, da man auch in
+                           Bischofszelle keine Nachricht von dem dort mit Inen zusamentreffenden
+                           Hrrn Hirzel hat. Haben Sie doch die Liebe, mich recht bald über Ir
+                           Befinden zu beruhigen, und nun nemen Sie noch mals meinen herzlichen Dank
+                           für Ire freundliche Aufname und Bewirtung: es war mir wol bei Inen und ich
+                           hätte gewunschen länger bleiben zu können; aber mein Officium des Bücher=
+                           machens ließ mir dies mal keine längere Ruhe zu: Vorgestern Morgens kam
+                           ich mit meinem Sone wieder nach Constanz, von wo er nach seinem Amte
+                           zurükkerte. Kommende Woche bin ich gesinnt meine SchwiegerTochter in Gaiß
+                           zu besuchen, wenn das Wetter es erlaubt; möchte ich Sie mein teurer Freund,
+                           dann auch dort antreffen!. Bei meiner Ankunft in Constanz fand ich eine
+                           alte Pergament Handschrift, aus welcher mir abermal ein noch unbekannter
+                           schwäbischer Dichter des XIII J: H. sich kund gab: er heißt Hugo von</p>
+                        
+                        <p>
+                           1253.
+                           Langenstein, aus dem Höwgau, und war Teutschordens Ritter. Dieser
+                           fromme Bruder dichtete im Jar 1223. über 30.000 Verse von dem Märtyrtum
+                           der Jungfrau Martina. Arnold v. Langenstein schenkte im Jar 1282 die
+                           Insel Maynaw samt mereren Besizungen, mit Bewilligung der Abtey Reichen-
+                           au, von welcher sie zu Lehen gieng, dem teutschen Orden: eine Sage unter
+                           dem Volke, die vor 30 Jaren noch im Gange war, erzält die Sache auf
+                           eine andere Weise. Ein Fräulein v. Bodmann liebte einen jungen Ritter
+                           von Langenstein und wollte sich mit im vermälen, als eben ein Kreuzzug
+                           ausgerufen u. geprediget ward (: warscheinlich der lezte von 1315:) und der
+                           R. v. Langenstein aus Frömmigkeit u: Pflichtgefül sich entschloß denselben
+                           mit zumachen. Er fiel in Gefangenschaft der Sarazenen und tat da das Ge-
+                           lübde in einen geistl: Ritterorden zu tretten, wenn er wieder frei würde; dieß
+                           geschahe u. er hielt sein Wort. Trostlos war das arme Edelfräulein als sie
+                           den Freund ires Herzens in dem weissen Mantel mit dem schwarzen
+                           Kreuze erblikte; auch sie entschloß sich ehelos zu bleiben, und um irem
+                           Geliebten einen auch über ir Grab hinaus reichenden Beweiß irer Liebe u.
+                           Treue zu geben, vermachte sie seinem Orden die schöne Insel nebst dazu
+                           gehörigen Gütern, unter der Bedingung, daß der Ritter von Langenstein da-
+                           selbst Komthur werden solle. Wirklich erscheint um das Jar 1319 einer</p>
+                        
+                        <p>
+                           1254.
+                           von Langenstein, als der 6te in der Reihe der Komthure zu Maynau.
+                           Schade, daß es nicht der im Jar 1223 dichtende Hugo v. L. sein kann!
+                           Ich sende Inen hir das Büchlein des Herrn Leichtlen, welches
+                           Sie, wie ich hoffe unterhalten wird da es unter vielem Neuen Einiges
+                           Gute enthält. Können Sie mir die von dem verstorbenen Pfarrer Fuchs
+                           abgeschriebenen Fabeln, welche Sie mir bei meiner lezten Anwesenheit
+                           in Trogen zeigten, auf einige Zeit leihen; so würde es mir ser angenem
+                           sein, besonders wenn Sie die gütige Erlaubniß hinzufügen wollten,
+                           selbe abschreiben und einst benuzen zu därfen, was ich one Ire aus-
+                           drükliche Bewilligung nicht tun würde. Ich habe wirklich einen
+                           Codex picturatus der Bonerschen Fabeln aus der öffentl: Bibliotheke
+                           zu Basel vor mir, und es wäre mir interessant Fuchsens Apographum
+                           in Bezug auf d. Sprache damit zu vergleichen. Von H. Pf: Kirchhofer
+                           fand ich auch einen Brief zu Hause, er trägt mir auf Inen, wenn
+                           ich Sie sehe, viele Empfelungen auszurichten, und macht mir Hof-
+                           nung In disen Sommer hir zu sehen. In Nürnberg wird mit dem
+                           August dises Jares anfangend die Kunstsammelung des verstorbenen
+                           Hauptmanns v. Derschau versteigert, darinn kommen 72 alte Glaß-
+                           Gemälde vor, unter welchen merere vorzüglich schöne von dem</p>
+                        
+                        <p>
+                           1255.
+                           Stand Appenzell, besonders Ausser Rhoden, und Appenzellischen
+                           Privaten. Einige nach Holbeinischen Zeichnungen. Diese Gelegen=
+                           heit solche Kunst Schäze wieder ins Land zu bringen, kömmt wol
+                           nicht wieder. Sie würden besonders dem neuen Pfarrhof zu Trogen zu
+                           einer bleibenden Zierde dienen. Hat Herr Oberst Honerlag keinen
+                           Katalog dieser Sammlung erhalten; so will ich Inen den meinigen
+                           schiken. Vielleicht findet die Appenzell: Vaterländ: Gesellschaft
+                           etwas für sie Brauchbares darin. Können Sie diesen in der
+                           höchsten Eile geschriebenen Brief nicht lesen; so seie dies die Srafe
+                           für Ir Ausbleiben: aber Sie werden nicht viel dabei verlieren.
+                           Leben Sie wol, aufrichtig geliebt und vereret von Irem
+                           ergebensten
+                           JLaßberg
+                           Hrn: Pfarrer Frey viele Empfelung.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

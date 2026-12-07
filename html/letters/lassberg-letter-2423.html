@@ -1,0 +1,376 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an August Ludwig Reyscher (06.05.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.fol.767,I</p>
+                        <p><strong>Registernummer (Laßberg): </strong>62</p>
+                        <p><strong>Registernummer (Harris): </strong>1220</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>62
+                           <br>Cod. hist. fol. 767 / I / L.
+                           <br>6. Mai 43.
+                           <br>Wolgeborener, Hochzuvererender Herr Professor!
+                           <br>Wer recht hat, dem muß auch recht widerfaren! Immer hatte ich gehoert, daß Herr
+                           <br>Professor Wakernagel blos Philologe, nie, daß er auch Iurist seie, und als ich einst
+                           einem
+                           <br>dem H. Wakernagel wolbekannten schweizerischen gelerten meine verwunderung darüber
+                           <br>aeusserte, daß W: die herausgabe eines Schwaebischen gesezbuches unterneme: bekam
+                           ich zur Antwort:
+                           <br>es neme in selbst wunder, da W: so viel er wisse, kein rechtsgelerter seie. bona fide
+                           also
+                           <br>aeusserte ich die vermutung: daß der iuristische teil der fraglichen ausgabe dem Herren
+                           Bluntschli
+                           <br>anheim fallen werde. Ist es nun andem, daß, wie H. Prof. Wakernagel versichert, nicht
+                           nur der
+                           <br>philologische, sondern auch der iuristische commentar dieser ausgabe, ganz und gar
+                           nur im
+                           <br>selbst angehoeren werde, was ich, so wie ich H. Prof. Wakernagel kenne, keinen augenblik
+                           <br>mer bezweifeln kann; so habe ich in meinem Schreiben an Euer Wolgeboren, allerdings
+                           <br>eine unwarheit gesagt; aber eben so gewiß eine unwillkürliche und eine absichtlose.
+                           <br>Sonderbar ist es, daß ich, der von iugend auf: Warheit über alles! zu meinem
+                           <br>walspruche genommen hatte, nun am spaeten abende meines lebens /: vor wenig tagen
+                           feirte ich
+                           <br>meinen vierundsiebenzigsten geburts tag :/: zum ersten male einer unwarheit beschuldiget
+                           <br>werde!! – Beinahe durch zehen iare, seit ich die bekanntschaft des H. Prof: Wakernagel
+                           <br>gemacht habe, stand ich zu demselben in freundschaftlicher verbindlich keit: er hat
+                           mir öffentlich,
+                           <br>eben so schmeichelhafte als unverdiente, beweise einer freundlichen hochachtung gegeben,
+                           indem
+                           <br>er mir einen teil seines trefflichen lesebuches zuzueignen die güte hatte. aber dem
+                           der
+                           <br>recht hat, muß auch recht widerfaren! und so würde ich, wenn ich auch könnte,
+                           <br>keinen schritt tun, um die einrükung des schreibens Herrn Prof. Wakernagels an den
+                           <br>Herrn Prof. Reyscher, in die Zeitschrift für Deutsches Recht und Deutsche Rechts=
+                           <br>wissenschaft abzuwenden.</p>
+                        
+                        <p>
+                           <br>Rükstehendes habe ich abschriftlich an H. Prof. Wakernagel gesendet, und bin übrigens
+                           überzeugt,
+                           <br>zweifeln
+                           <br>daß er glaubt und nicht kann, daß die von im angefochtene stelle, von mir
+                           <br>sine ira &amp; sine animo nocendi nieder geschrieben worden seie; auch hat diese recrimination
+                           <br>meine meinung von und meine achtung für Herrn P. Wakernagel nicht im geringsten veraendert.
+                           <br>Eine leidige geschichte! die aber am 10. April, meinem 74 geburtstage durch eine freudige
+                           <br>überraschung, welche mir anderthalb duzend schwaebische maenner durch eine /: zum
+                           glüke nicht
+                           <br>oeffentliche :/ urkunde der liebe und achtung bereitet habe, mer als aufgewogen ist.
+                           nam ego magis
+                           <br>amo omnia ea omnia, quae sine populo teste &amp; sine venditatione fiunt!
+                           <br>Noch wünschte ich manches zu sagen; aber der abgang der post, und angekommener
+                           <br>besuch, draengen mich zu schliessen. Leben Sie wol, Gott befolen! von Irem
+                           <br>von ganzem herzen ergebenen
+                           <br>Auf der alten Mersburg am 6 May 1843. Joseph von Laßberg.
+                           <br>Weib und kinder grüssen mit mir und wir bitten Sie auch unsern lieben Uhland
+                           <br>herzlich von uns zu grüssen.</p>
+                        
+                        <p>
+                           <br>Cod. hist. fol. 767 II/L 13. Apr. 43.
+                           <br>(Beilage zu Lassberg
+                           <br>6. V. 1843)
+                           <br>Hochzuverehrender Herr Professor!
+                           <br>Der zwischen uns schwebende Handel geræth in eine unangenehme Weitläuftigkeit.
+                           <br>Als Hr von Laßberg Ihnen den Schmæhbrief gegen Hrn Staatsrath
+                           <br>Bluntschli zusendete, trugen Sie kein Bedenken denselben unverändert, ja
+                           <br>durch eigene Zuthat noch verstärkt, aufzunehmen. Und nun, da ich, alles
+                           <br>Übrige bei Seite laßend, nur eine mich betreffende Unwahrheit berichtigt
+                           <br>haben will, wünschen Sie Kürzung und Milderung meiner Worte, und der
+                           <br>klare Sachverhalt soll durch neue Rückbemerkungen von Ihrer und Laßbergs
+                           <br>Seite verwischt werden.
+                           <br>Hr v. Laßberg hatte also geschrieben „den Wackernagelschen Schwaben-
+                           <br>des
+                           <br>spiegel, an dem übrigens der juristische Theil der Bearbeitung Hrn
+                           <br>Dr Bluntschli heimfällt” u. s w. Das klingt doch wohl wie der positivste
+                           <br>Bericht einer erwiesenen oder erweisbaren Thatsache. Ich nannte das eine
+                           <br>Unwahrheit, soll es aber nun nach Ihrem Vorschlage nur eine Unrichtigkeit
+                           <br>nennen, weil Hr v. L. jezo behauptet „Bona fide äußerte ich die Ver-
+                           <br>muthung daß der juristische Theil der fraglichen Ausgabe dem Hrn Bl.
+                           <br>an-</p>
+                        
+                        <p>
+                           <br>anheimfallen werde.” Mir dünkt jedoch, diese authentische Inter-
+                           <br>pretation enthalte wieder eine „Unrichtigkeit.”
+                           <br>Und welchen Grund hatte jene s. g. Vermuthung? Eine Ansicht
+                           <br>die ich im Büchersaal der Meersburg am wenigsten erwartet hätte,
+                           <br>daß man næmlich ein graduierter Jurist seyn müße um den Schwsp.
+                           <br>herausgeben zu dürfen. Gut und richtig, sobald die Juristen ebensoviel
+                           <br>von Kritik und deutscher Grammatik verstünden, als die deutschen
+                           <br>Philologen vom Recht zu verstehen pflegen. Noch aber kenne ich nur
+                           <br>Ein Beispiel jener Art.
+                           <br>Allerdings bin ich, wie auch Sie so gütig gewesen sind hervorzuheben,
+                           <br>dem Berufstitel nach nur ein Sprachgelehrter; aber ich frage Sie auf
+                           <br>Ihr Gewißen: Ist meine Arbeit weniger juristisch und in juristischer
+                           <br>Beziehung weniger werth als die Laßbergische?
+                           <br>Und doch kann ich noch froh seyn jezt wenigstens als Grammatiker
+                           <br>prædiciert zu werden, nachdem man früher, um Hrn Fues zu ermuthigen,
+                           <br>die „unrichtige” Rede in Umlauf gesezt, ich sey ja nur ein Belletrist.</p>
+                        
+                        <p>
+                           <br>Der ausgesprochene Zweck Ihres verehrlichen Schreibens vom 8. d. M. ist,
+                           <br>mich zu dieser und jener Änderung meiner eingesendeten Erklærung zu
+                           <br>veranlaßen; Sie erreichen noch mehr: ich ziehe dieselbe gänzlich zurück;
+                           <br>nicht weil ich das gegen Hrn Staatsrath Bluntschlj und mich beobachtete
+                           <br>Verfahren nun etwa anders beurtheilte als früher, sondern weil ich
+                           <br>durch meine „herausfordernden“ Worte über den Werth des Stillschweigens
+                           <br>Sie nicht verleiten möchte nun erst recht zu reden. Ich bin zu wenig
+                           <br>Jurist um an der processualischen Perspective auf Tripliken, die Ihr
+                           <br>Brief mir eröffnet, Gefallen zu finden.
+                           <br>Sie erhalten mithin beiliegend nur das Schreiben des Hrn von
+                           <br>Laßberg zurück; dünkt es Ihnen zweckmæßig, demselben auch dieß mein
+                           <br>vorliegendes wieder mitzutheilen, so erlaube ichs Ihnen gern.
+                           <br>Ihre wiederholte Einladung, ich möchte fortan ein Mitarbeiter
+                           <br>Ihrer Zeitschrift werden, hat mir schon aus dem einen Grunde, daß
+                           <br>der Hr Staatsrath Bluntschlj mein Freund und Schwager ist, nur
+                           <br>befremdlich seyn können.
+                           <br>Im</p>
+                        
+                        <p>
+                           <br>Im Übrigen bitte ich Sie die Versicherung meiner besondern Hochachtung
+                           <br>zu genehmigen.
+                           <br>Basel 13. Apr. 1848.
+                           <br>Wilh. Wackernagel Dr.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           62
+                           Cod. hist. fol. 767 / I / L.
+                           6. Mai 43.
+                           Wolgeborener, Hochzuvererender Herr Professor!
+                           Wer recht hat, dem muß auch recht widerfaren! Immer hatte ich gehoert, daß Herr
+                           Professor Wakernagel blos Philologe, nie, daß er auch Iurist seie, und als ich einst
+                           einem
+                           dem H. Wakernagel wolbekannten schweizerischen gelerten meine verwunderung darüber
+                           aeusserte, daß W: die herausgabe eines Schwaebischen gesezbuches unterneme: bekam
+                           ich zur Antwort:
+                           es neme in selbst wunder, da W: so viel er wisse, kein rechtsgelerter seie. bona fide
+                           also
+                           aeusserte ich die vermutung: daß der iuristische teil der fraglichen ausgabe dem Herren
+                           Bluntschli
+                           anheim fallen werde. Ist es nun andem, daß, wie H. Prof. Wakernagel versichert, nicht
+                           nur der
+                           philologische, sondern auch der iuristische commentar dieser ausgabe, ganz und gar
+                           nur im
+                           selbst angehoeren werde, was ich, so wie ich H. Prof. Wakernagel kenne, keinen augenblik
+                           mer bezweifeln kann; so habe ich in meinem Schreiben an Euer Wolgeboren, allerdings
+                           eine unwarheit gesagt; aber eben so gewiß eine unwillkürliche und eine absichtlose.
+                           Sonderbar ist es, daß ich, der von iugend auf: Warheit über alles! zu meinem
+                           walspruche genommen hatte, nun am spaeten abende meines lebens /: vor wenig tagen
+                           feirte ich
+                           meinen vierundsiebenzigsten geburts tag :/: zum ersten male einer unwarheit beschuldiget
+                           werde!! – Beinahe durch zehen iare, seit ich die bekanntschaft des H. Prof: Wakernagel
+                           gemacht habe, stand ich zu demselben in freundschaftlicher verbindlich keit: er hat
+                           mir öffentlich,
+                           eben so schmeichelhafte als unverdiente, beweise einer freundlichen hochachtung gegeben,
+                           indem
+                           er mir einen teil seines trefflichen lesebuches zuzueignen die güte hatte. aber dem
+                           der
+                           recht hat, muß auch recht widerfaren! und so würde ich, wenn ich auch könnte,
+                           keinen schritt tun, um die einrükung des schreibens Herrn Prof. Wakernagels an den
+                           Herrn Prof. Reyscher, in die Zeitschrift für Deutsches Recht und Deutsche Rechts=
+                           wissenschaft abzuwenden.</p>
+                        
+                        <p>
+                           Rükstehendes habe ich abschriftlich an H. Prof. Wakernagel gesendet, und bin übrigens
+                           überzeugt,
+                           zweifeln
+                           daß er glaubt und nicht kann, daß die von im angefochtene stelle, von mir
+                           sine ira &amp; sine animo nocendi nieder geschrieben worden seie; auch hat diese recrimination
+                           meine meinung von und meine achtung für Herrn P. Wakernagel nicht im geringsten veraendert.
+                           Eine leidige geschichte! die aber am 10. April, meinem 74 geburtstage durch eine freudige
+                           überraschung, welche mir anderthalb duzend schwaebische maenner durch eine /: zum
+                           glüke nicht
+                           oeffentliche :/ urkunde der liebe und achtung bereitet habe, mer als aufgewogen ist.
+                           nam ego magis
+                           amo omnia ea omnia, quae sine populo teste &amp; sine venditatione fiunt!
+                           Noch wünschte ich manches zu sagen; aber der abgang der post, und angekommener
+                           besuch, draengen mich zu schliessen. Leben Sie wol, Gott befolen! von Irem
+                           von ganzem herzen ergebenen
+                           Auf der alten Mersburg am 6 May 1843. Joseph von Laßberg.
+                           Weib und kinder grüssen mit mir und wir bitten Sie auch unsern lieben Uhland
+                           herzlich von uns zu grüssen.</p>
+                        
+                        <p>
+                           Cod. hist. fol. 767 II/L 13. Apr. 43.
+                           (Beilage zu Lassberg
+                           6. V. 1843)
+                           Hochzuverehrender Herr Professor!
+                           Der zwischen uns schwebende Handel geræth in eine unangenehme Weitläuftigkeit.
+                           Als Hr von Laßberg Ihnen den Schmæhbrief gegen Hrn Staatsrath
+                           Bluntschli zusendete, trugen Sie kein Bedenken denselben unverändert, ja
+                           durch eigene Zuthat noch verstärkt, aufzunehmen. Und nun, da ich, alles
+                           Übrige bei Seite laßend, nur eine mich betreffende Unwahrheit berichtigt
+                           haben will, wünschen Sie Kürzung und Milderung meiner Worte, und der
+                           klare Sachverhalt soll durch neue Rückbemerkungen von Ihrer und Laßbergs
+                           Seite verwischt werden.
+                           Hr v. Laßberg hatte also geschrieben „den Wackernagelschen Schwaben-
+                           des
+                           spiegel, an dem übrigens der juristische Theil der Bearbeitung Hrn
+                           Dr Bluntschli heimfällt” u. s w. Das klingt doch wohl wie der positivste
+                           Bericht einer erwiesenen oder erweisbaren Thatsache. Ich nannte das eine
+                           Unwahrheit, soll es aber nun nach Ihrem Vorschlage nur eine Unrichtigkeit
+                           nennen, weil Hr v. L. jezo behauptet „Bona fide äußerte ich die Ver-
+                           muthung daß der juristische Theil der fraglichen Ausgabe dem Hrn Bl.
+                           an-</p>
+                        
+                        <p>
+                           anheimfallen werde.” Mir dünkt jedoch, diese authentische Inter-
+                           pretation enthalte wieder eine „Unrichtigkeit.”
+                           Und welchen Grund hatte jene s. g. Vermuthung? Eine Ansicht
+                           die ich im Büchersaal der Meersburg am wenigsten erwartet hätte,
+                           daß man næmlich ein graduierter Jurist seyn müße um den Schwsp.
+                           herausgeben zu dürfen. Gut und richtig, sobald die Juristen ebensoviel
+                           von Kritik und deutscher Grammatik verstünden, als die deutschen
+                           Philologen vom Recht zu verstehen pflegen. Noch aber kenne ich nur
+                           Ein Beispiel jener Art.
+                           Allerdings bin ich, wie auch Sie so gütig gewesen sind hervorzuheben,
+                           dem Berufstitel nach nur ein Sprachgelehrter; aber ich frage Sie auf
+                           Ihr Gewißen: Ist meine Arbeit weniger juristisch und in juristischer
+                           Beziehung weniger werth als die Laßbergische?
+                           Und doch kann ich noch froh seyn jezt wenigstens als Grammatiker
+                           prædiciert zu werden, nachdem man früher, um Hrn Fues zu ermuthigen,
+                           die „unrichtige” Rede in Umlauf gesezt, ich sey ja nur ein Belletrist.</p>
+                        
+                        <p>
+                           Der ausgesprochene Zweck Ihres verehrlichen Schreibens vom 8. d. M. ist,
+                           mich zu dieser und jener Änderung meiner eingesendeten Erklærung zu
+                           veranlaßen; Sie erreichen noch mehr: ich ziehe dieselbe gänzlich zurück;
+                           nicht weil ich das gegen Hrn Staatsrath Bluntschlj und mich beobachtete
+                           Verfahren nun etwa anders beurtheilte als früher, sondern weil ich
+                           durch meine „herausfordernden“ Worte über den Werth des Stillschweigens
+                           Sie nicht verleiten möchte nun erst recht zu reden. Ich bin zu wenig
+                           Jurist um an der processualischen Perspective auf Tripliken, die Ihr
+                           Brief mir eröffnet, Gefallen zu finden.
+                           Sie erhalten mithin beiliegend nur das Schreiben des Hrn von
+                           Laßberg zurück; dünkt es Ihnen zweckmæßig, demselben auch dieß mein
+                           vorliegendes wieder mitzutheilen, so erlaube ichs Ihnen gern.
+                           Ihre wiederholte Einladung, ich möchte fortan ein Mitarbeiter
+                           Ihrer Zeitschrift werden, hat mir schon aus dem einen Grunde, daß
+                           der Hr Staatsrath Bluntschlj mein Freund und Schwager ist, nur
+                           befremdlich seyn können.
+                           Im</p>
+                        
+                        <p>
+                           Im Übrigen bitte ich Sie die Versicherung meiner besondern Hochachtung
+                           zu genehmigen.
+                           Basel 13. Apr. 1848.
+                           Wilh. Wackernagel Dr.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

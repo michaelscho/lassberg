@@ -1,0 +1,279 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (14.12.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>119</p>
+                        <p><strong>Registernummer (Harris): </strong>259</p>
+                        <p><strong>Gedruck in: </strong><a href="-">Karl Siegfried Bader, Abentheuerlicher Bericht über eine Schweizerreise im Dezember
+                              1817. In: Heimat-Klänge. Kulturelle Beilage zu den Zuger Nachrichten Nr. 12 und 13
+                              vom 7./12.9.1956, S. 12.9.1956</a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0392">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0392</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>119.
+                           <br>Bern den 14 Xbrs 1817. Abends halb 7 Uhr.
+                           <br>Obschon ich nicht weiß, ob dieser Brief noch vor mir Deine schönen
+                           <br>lieben Augen zu sehen bekommen wird; so glaube ich doch diese
+                           <br>einsamen Abendstunden nicht beßer genießen zu können, als in
+                           <br>der Unterhaltung mit Der, die mir auf der ganzen weiten
+                           <br>Welt das Theuerste u. Liebste ist, und bei welcher meine Gedanken
+                           <br>ohnehin immerdar weilen. Gestern früh halb 6 Uhr fuhr ich
+                           <br>von Lenzburg ab und um halb 10 Uhr saß ich schon bei unserm
+                           <br>guten Freunde L: in Zoffingen, dem meine Erscheinung ganz
+                           <br>unerwartet kam u. der seine Buben sogleich aus der Schule holen
+                           <br>ließ; die ebenfalls die größte Freude hatten mich zu sehen
+                           <br>u. beide recht gesund u. zufrieden aussehen. Nach einem halb
+                           <br>stündigen Aufenthalte sezte ich meine Reise fort, speißte in
+                           <br>Morgenthal über Mittag u. kam bei einbrechender Nacht
+                           <br>nach dem oftbesprochenen Kilchberg, wo aber Postmeister</p>
+                        
+                        <p>
+                           <br>Stokars Madchen mit dem sentimentalischen Zug, nicht mehr: da-
+                           <br>gegen aber eine ältlichte, geschwäzige u. nichts weniger als an-
+                           <br>genehme Wirtin vorhande war. Der gestrige Tag schien mir der
+                           <br>kälteste den wir noch hatten, u. ich war so erfroren, daß ich, so sehr ich
+                           <br>mir es vorgenommen hatte, außser stand war an mein liebes
+                           <br>Miheln zu schreiben; ich suchte u. nahm sogleich den Ofersiz
+                           <br>ein, auf dem ich eben im begriffe war einzuschlafen als man
+                           <br>mich zur Suppe rief, die ich eiligst nebst noch ein Par Platten ver-
+                           <br>schlang u. mich dan ins kalte Bett legte, in dem ich wol über
+                           <br>eine Stunde schnatterte bis ich einschlief. Haute frühe um 6 Uhr
+                           <br>giengs weiter! Der ganze Weg u. alles was man v. da aus sehn
+                           <br>kan, kam mir so bekannt vor als wen ich erst gestern da durch-
+                           <br>gereißt wäre. In Hindelbank konnte ich mich nicht enthalten einen
+                           <br>Augenblik /: nicht wegen Mde Langhans, sondern :/ wegen den
+                           <br>vielen Glaßgemählde in d. Kirche zu gehen. Es fiel mir abermals
+                           <br>auf darunter so viele Wappen schwäbischer Geschlechter zu find,
+                           <br>besonders aus dem Hegau, als Bodmann, Stoffeln, Geming etc.</p>
+                        
+                        <p>
+                           <br>Ich langte zwar gleich nach 9 Uhr vor den Thoren an: aber meine gnädige
+                           <br>Herren v. Bern hatten verordnet, dß sie während d. Gottes dienstes geschloßen
+                           <br>bleiben sollten; endlich schlug es 10 Uhr u. ich gelangte in den langersehnten
+                           <br>Falken, welcher übrigens nicht mehr superlativement comfortable
+                           <br>ist, wie anno: 1806 d'heureuse Memoire. Kaum abgestiegen gieng
+                           <br>ich zu einem H. Jonquiere, der mir z. Kühen verhelfen sollte, nach dem ich
+                           <br>mich mit ihm besprochen hatte, gieng ich zum diken Olry, den ich alt
+                           <br>aber sehr wol u. gutes Mutes fand. Er sammelt jezt Gemälde u.
+                           <br>lebt ganz u. gar in diesem Geschäfte. Er zeigte Freude mich zu sehen
+                           <br>u. seine erste Frage war nach dir, er wollte mich zu Tische haben; allein,
+                           <br>ein Akers mann u. ein Minister haben gar zerschiedene Geschäfte, u. ich
+                           <br>mußte den meinigen nachgehen. Ich gieng noch zu Banquier Zer-
+                           <br>leder pour avoir du Geld – il est malade - a demain donc! indeßen
+                           <br>war die Eßstunde gekommen. Über tisch, wenig Gesellschaft, keine Unter-
+                           <br>haltung. 4 deputirte aus dem, der Republik bern einverleibten
+                           <br>Brundtrutter Lande, die über diese Veränderung eben nicht froh, schienen.</p>
+                        
+                        <p>
+                           <br>Nach Tische war ich mit H. Jonquiere fils in 5-6 Ställen vor den Thoren
+                           <br>bis auf eine Stunde von der Stadt entfernet. Hübsches Vieh, aber nicht
+                           <br>von dem schönen großen. Man sagt, die Gegend sei nie so ausgekauft
+                           <br>gewesen wie jezo. Die Tyroler, die bayern u. der Teufel haben alles
+                           <br>geholt. Morgen frühe soll ich Schöneres sehen. Ich fühle eine förmliche
+                           <br>Angst morgen Vormittag nicht fertig z. werden, u. werde am Ende
+                           <br>kauffen, nur dß ich nicht länger wegbleiben darf, was im Grunde nicht
+                           <br>klug ist: aber wer ist immer klug? Ich glaubte dß man hier nur
+                           <br>Kuh! rufen dürfe, um duzendweiß die schönsten herbei laufen zu
+                           <br>sehen: aber hier lautet es ganz anderst. Das Nächste mal wollen
+                           <br>wirs beßer machen! für dismal ist es wahrlich schade um den weiten
+                           <br>Weg den ich gemacht habe, in einem oftnen Fuhrwerke u. bei einer
+                           <br>sehr empfindlichen Kälte: allein, Kühe hin, Kühe her! ich kan mein
+                           <br>liebes Mysele nicht länger auf mich warten laßen! Si cependant
+                           <br>au lieu de Jeudi Soir, je n'arriverais que Vendredi, ne Vous
+                           <br>inquietez pas! ich hoffe es wird nicht der fall sein: allein, man
+                           <br>kans doch nicht wißen. Adieu Mysele! Tout a Toi</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           119.
+                           Bern den 14 Xbrs 1817. Abends halb 7 Uhr.
+                           Obschon ich nicht weiß, ob dieser Brief noch vor mir Deine schönen
+                           lieben Augen zu sehen bekommen wird; so glaube ich doch diese
+                           einsamen Abendstunden nicht beßer genießen zu können, als in
+                           der Unterhaltung mit Der, die mir auf der ganzen weiten
+                           Welt das Theuerste u. Liebste ist, und bei welcher meine Gedanken
+                           ohnehin immerdar weilen. Gestern früh halb 6 Uhr fuhr ich
+                           von Lenzburg ab und um halb 10 Uhr saß ich schon bei unserm
+                           guten Freunde L: in Zoffingen, dem meine Erscheinung ganz
+                           unerwartet kam u. der seine Buben sogleich aus der Schule holen
+                           ließ; die ebenfalls die größte Freude hatten mich zu sehen
+                           u. beide recht gesund u. zufrieden aussehen. Nach einem halb
+                           stündigen Aufenthalte sezte ich meine Reise fort, speißte in
+                           Morgenthal über Mittag u. kam bei einbrechender Nacht
+                           nach dem oftbesprochenen Kilchberg, wo aber Postmeister</p>
+                        
+                        <p>
+                           Stokars Madchen mit dem sentimentalischen Zug, nicht mehr: da-
+                           gegen aber eine ältlichte, geschwäzige u. nichts weniger als an-
+                           genehme Wirtin vorhande war. Der gestrige Tag schien mir der
+                           kälteste den wir noch hatten, u. ich war so erfroren, daß ich, so sehr ich
+                           mir es vorgenommen hatte, außser stand war an mein liebes
+                           Miheln zu schreiben; ich suchte u. nahm sogleich den Ofersiz
+                           ein, auf dem ich eben im begriffe war einzuschlafen als man
+                           mich zur Suppe rief, die ich eiligst nebst noch ein Par Platten ver-
+                           schlang u. mich dan ins kalte Bett legte, in dem ich wol über
+                           eine Stunde schnatterte bis ich einschlief. Haute frühe um 6 Uhr
+                           giengs weiter! Der ganze Weg u. alles was man v. da aus sehn
+                           kan, kam mir so bekannt vor als wen ich erst gestern da durch-
+                           gereißt wäre. In Hindelbank konnte ich mich nicht enthalten einen
+                           Augenblik /: nicht wegen Mde Langhans, sondern :/ wegen den
+                           vielen Glaßgemählde in d. Kirche zu gehen. Es fiel mir abermals
+                           auf darunter so viele Wappen schwäbischer Geschlechter zu find,
+                           besonders aus dem Hegau, als Bodmann, Stoffeln, Geming etc.</p>
+                        
+                        <p>
+                           Ich langte zwar gleich nach 9 Uhr vor den Thoren an: aber meine gnädige
+                           Herren v. Bern hatten verordnet, dß sie während d. Gottes dienstes geschloßen
+                           bleiben sollten; endlich schlug es 10 Uhr u. ich gelangte in den langersehnten
+                           Falken, welcher übrigens nicht mehr superlativement comfortable
+                           ist, wie anno: 1806 d'heureuse Memoire. Kaum abgestiegen gieng
+                           ich zu einem H. Jonquiere, der mir z. Kühen verhelfen sollte, nach dem ich
+                           mich mit ihm besprochen hatte, gieng ich zum diken Olry, den ich alt
+                           aber sehr wol u. gutes Mutes fand. Er sammelt jezt Gemälde u.
+                           lebt ganz u. gar in diesem Geschäfte. Er zeigte Freude mich zu sehen
+                           u. seine erste Frage war nach dir, er wollte mich zu Tische haben; allein,
+                           ein Akers mann u. ein Minister haben gar zerschiedene Geschäfte, u. ich
+                           mußte den meinigen nachgehen. Ich gieng noch zu Banquier Zer-
+                           leder pour avoir du Geld – il est malade - a demain donc! indeßen
+                           war die Eßstunde gekommen. Über tisch, wenig Gesellschaft, keine Unter-
+                           haltung. 4 deputirte aus dem, der Republik bern einverleibten
+                           Brundtrutter Lande, die über diese Veränderung eben nicht froh, schienen.</p>
+                        
+                        <p>
+                           Nach Tische war ich mit H. Jonquiere fils in 5-6 Ställen vor den Thoren
+                           bis auf eine Stunde von der Stadt entfernet. Hübsches Vieh, aber nicht
+                           von dem schönen großen. Man sagt, die Gegend sei nie so ausgekauft
+                           gewesen wie jezo. Die Tyroler, die bayern u. der Teufel haben alles
+                           geholt. Morgen frühe soll ich Schöneres sehen. Ich fühle eine förmliche
+                           Angst morgen Vormittag nicht fertig z. werden, u. werde am Ende
+                           kauffen, nur dß ich nicht länger wegbleiben darf, was im Grunde nicht
+                           klug ist: aber wer ist immer klug? Ich glaubte dß man hier nur
+                           Kuh! rufen dürfe, um duzendweiß die schönsten herbei laufen zu
+                           sehen: aber hier lautet es ganz anderst. Das Nächste mal wollen
+                           wirs beßer machen! für dismal ist es wahrlich schade um den weiten
+                           Weg den ich gemacht habe, in einem oftnen Fuhrwerke u. bei einer
+                           sehr empfindlichen Kälte: allein, Kühe hin, Kühe her! ich kan mein
+                           liebes Mysele nicht länger auf mich warten laßen! Si cependant
+                           au lieu de Jeudi Soir, je n'arriverais que Vendredi, ne Vous
+                           inquietez pas! ich hoffe es wird nicht der fall sein: allein, man
+                           kans doch nicht wißen. Adieu Mysele! Tout a Toi</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [46.94805556,7.4475], label: "Bern", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

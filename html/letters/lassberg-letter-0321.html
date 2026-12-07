@@ -1,0 +1,323 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (05.02.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>101</p>
+                        <p><strong>Registernummer (Harris): </strong>214</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0321">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0321</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>No. 101.
+                           <br>Euer Durchlaucht
+                           <br>Soll ich unterthänigst melden, daß der Stoker
+                           <br>so wol ds braunfarbe, as ds Schlaf zimmer u. Kabinet beinah ganz fertig
+                           <br>gemacht hat; in den beiden leztern fehlen jedoch noch nachstehende Sachen:
+                           <br>In dem Schlafzimmer, zu ausfütterung der Wand im alkoven ds bettes:
+                           <br>25 Ehlen Perkal. In dem Kabinet, zu einem doppelten Fenster vor-
+                           <br>hang /: zu dem Einen hat er noch Perkal genug:/ 19 Ehlen Perkal.
+                           <br>damit diese arbeit nicht aufgehalten wird, und ED. bei Ihrer An-
+                           <br>kunft wenigstens 4 Zimmer ganz fertig finden, habe ich dem Stoker
+                           <br>Einundfünfzig Ehlen vom feinsten Perkal, welche ich zu Hemden für mich
+                           <br>bestimmt hatte, zugestellt und demselben aufgetragen diese Arbeit
+                           <br>unausgesezt zu betreiben. In ds Speißzimmer und in ds Billardzimmer
+                           <br>fehlen noch: 172 Ehlen Perkal und 160 Ehlen breite, weisse Franzen.
+                           <br>da der bildhauer die Stäbe in ds Speißzimmer erst auf die Fastnacht zu
+                           <br>liefern versprochen hat; hingegen der Vergolder jene in ds Billardzimmer
+                           <br>schon wirklich abgeliefert; so koennte dieses zuerst unternommen
+                           <br>werden, wenn Franzen vorhanden wären; denn die erforderlichen 36 Stab
+                           <br>Perkal getraute ich mir bald zu bekommen. Da nun der Posamentier
+                           <br>von Neufrach sich anheischig gemacht hat, die Franzen nach den von Stuttgardt
+                           <br>geschikten Mustern, um den nämlichen Preiß zu liefern und man sie</p>
+                        
+                        <p>
+                           <br>von ihm doch viel schneller bekommt; so habe ich die benötigten 90 Ehlen
+                           <br>Franzen in Gottes Namen bei ihm bestellen laßen, damit E. D. bei Ihrer
+                           <br>Ankunft auch dises Zimmer fertig finden.
+                           <br>Anschließend habe ich die Ehre E. D. untertänigst zu übersenden:
+                           <br>No 99. Eine bittschrift der verwittweten Hofräthin Franz,
+                           <br>No 3 des Referent Protocolles zu gnädigsten Erledigung.
+                           <br>No. 113. ds Referats Protokolles des verfloßenen Jares, zu derselbign Absicht.
+                           <br>No. 2. ds Ref. Protokolls l. J. ebenfalls zu gdgsten Vollziehung.
+                           <br>Briefe sind mit lezter Post keine an E. D. angekommen, auch nicht
+                           <br>an den Durchl Fürsten. E. D. gnädiges Schreiben vom 1. &amp; 2. dieses aus Stuttgdt
+                           <br>habe ich gestern erhalten, u. den Einschluß an Frau v. Unruh pünktlich besorgt.
+                           <br>Ich ersehe daraus E. D. auf Übermorgen angesezte Reise nach Carlsruhe: aber
+                           <br>nicht, dß H v Sensburg E. D. v. Stuttgardt aus an ihn erlaßenes Schreiben be-
+                           <br>antwortet hätte, was mich ein wenig besorgt macht, da ich glaubte dß er sich dadurch
+                           <br>sehr geehrt fühlen u. noch viel mehr beeilen sollte, dem in ihn gesezten
+                           <br>Zutrauen z. entsprchn u. sogleich zu antwortn. Für die Person E. D. habe
+                           <br>ich bei dieser Angelegenheit nur einen Wunsch, d. i. dß Sie sich in Carlsruhe
+                           <br>durchaus nichts vergeben u. den lezten Schritt Irer vormundschaftlich Verwaltung
+                           <br>mit all der Würde machen möchten, die Ihre Geburt u. der Name Fürsten-
+                           <br>berg fordern. Da der Fürst z. Fürstenberg v. dem G: H: Ministerium eher
+                           <br>schlechter als beßer, wie der lezte seiner bauren behandelt wird; so sehe ich nicht
+                           <br>ein, wie die dispensations Taxe für 8 Monate ihm höher als jeden andern</p>
+                        
+                        <p>
+                           <br>angesezt werden kann.
+                           <br>In Stuttgardt sieht die Sache mit den 2000 fl Taxe ein wenig schmuzig
+                           <br>aus u. es ist bei dem jezt herrschenden Sisteme, wol nicht ein Nachlaß zu hoffen.
+                           <br>Ich würde an E. D. Stelle die Sache dem Fürsten gesagt u. ihm freigestellt haben,
+                           ob
+                           <br>er die Taxe zahlen; oder lieber bis zur Majorennitäts Erklärung v. Baden warten
+                           <br>will? Ich bitte E: D. recht inständig dafür zu sorgen, dß der durchl Fürst in Carls-
+                           <br>ruhe ja niemanden vorübergehe, wo der Anstand u. die Verhältniße ver-
+                           <br>langen, dß ein Besuch abgestattet werde. Nirgends sieht man mehr auf
+                           <br>solche Kleinigkeiten als gerade dort. Und wenn der Fürst auch glauben sollte
+                           <br>da keine Freunde nöthig zu haben; so ist es doch immer beßer wenn er die
+                           <br>Zahl seiner Feinde nicht vermehrt. Begierig wäre ich zu wißen, was die
+                           <br>Herren v. Donauösching an S. D. den Fürsten geschrieben, u. ob derselbe in Betref
+                           <br>der Trochtelfing: Sache eine Resolution erlaßen? – doch, vielleicht gehört auch
+                           <br>dieses zu den Geheimnißen. Abermals habe ich nichts für Sigmaring erhalten!
+                           <br>es ist nun ein ganzer Monat seit der Sache verfloßen, sollten die Präsente
+                           <br>noch länger ausbleiben; so dürfte man dort vielleicht schon stillschweigend
+                           <br>darauf verzichtet haben. Nach dem Befehle E D. addressire ich dieses Paket von
+                           <br>hier aus gerade nach Carlsruhe, poste restante, und schließe ein Schreiben an E: D.
+                           <br>bei dß ich ebenfalls heute abends als Einschluß erhalten habe.
+                           <br>Der verhagelte Pfarrer v. Lacberg in Inneringen hat eine Bittschrift um Nachlaß
+                           <br>seiner Schirmfrüchte eingegeben; ich habe ihm geschrieben, sich deßhalb an Se
+                           <br>durchlaucht den Fürsten zu wenden, u. bitte E: D. unterthänigst sich gdgst zu
+                           <br>erkundig, ob Serenissimus deßhalb etwas erhalte, auch was Sie hierüber resolvirt haben?</p>
+                        
+                        <p>
+                           <br>Zugleich soll ich E D. untertänigst melden dß ich dem Koche erlaubt habe auf 8 Tage
+                           <br>nach Hause zu gehen, u. dß er gestern wieder zurük gekommen, so solle auch
+                           <br>der auf 4 Tage entlaßene Kutscher Hauger morgen wieder einrüken.
+                           <br>Von Enzenberg höre ich gar nichts, vermutlich hat er jezo seine Reise
+                           <br>nach Donauöschingen schon gemacht u. sich in seinem neuen Wohnorte
+                           <br>umgesehen. So wol von der durchl Fürstin v. Siegmaring als von dem H
+                           <br>Prälaten v. Kirchberg habe ich über die übersendeten Fasanen sehr verbind-
+                           <br>liche Schreiben erhalten, lezterer beschenkte mich mit 5 schönen Abbildungen
+                           <br>bei
+                           <br>der in Salzburg ausgegrabenen römm: Alterthümer. Montjoie
+                           <br>dem ich auch 3 Stük übermachte, befand sich leider in Stuttgardt.
+                           <br>Aichner bombardirt mich auf ein Par Tage zu ihm zu kommen;
+                           <br>allein, ich habe keine Zeit. Darf ich mich unterstehen E. D. untertänigst
+                           <br>zu bitten Seiner Durchlaucht dem Fürsten für die gdgste Erinerung
+                           <br>meiner, den untertänigsten Dank abzustatten u. mich hochdemselben zu
+                           <br>Gnaden zu empfehlen! Ubrigens küße ich ehrfurchts voll E D:
+                           <br>huldvolle Hände und verharre in tiefster Verehrung
+                           <br>Eüerer Durchlaucht
+                           <br>Heiligenberg am 5 Hornungs.
+                           <br>1817.
+                           <br>untertänigst treugehorsamster
+                           <br>Oberjägermeister Geisberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           No. 101.
+                           Euer Durchlaucht
+                           Soll ich unterthänigst melden, daß der Stoker
+                           so wol ds braunfarbe, as ds Schlaf zimmer u. Kabinet beinah ganz fertig
+                           gemacht hat; in den beiden leztern fehlen jedoch noch nachstehende Sachen:
+                           In dem Schlafzimmer, zu ausfütterung der Wand im alkoven ds bettes:
+                           25 Ehlen Perkal. In dem Kabinet, zu einem doppelten Fenster vor-
+                           hang /: zu dem Einen hat er noch Perkal genug:/ 19 Ehlen Perkal.
+                           damit diese arbeit nicht aufgehalten wird, und ED. bei Ihrer An-
+                           kunft wenigstens 4 Zimmer ganz fertig finden, habe ich dem Stoker
+                           Einundfünfzig Ehlen vom feinsten Perkal, welche ich zu Hemden für mich
+                           bestimmt hatte, zugestellt und demselben aufgetragen diese Arbeit
+                           unausgesezt zu betreiben. In ds Speißzimmer und in ds Billardzimmer
+                           fehlen noch: 172 Ehlen Perkal und 160 Ehlen breite, weisse Franzen.
+                           da der bildhauer die Stäbe in ds Speißzimmer erst auf die Fastnacht zu
+                           liefern versprochen hat; hingegen der Vergolder jene in ds Billardzimmer
+                           schon wirklich abgeliefert; so koennte dieses zuerst unternommen
+                           werden, wenn Franzen vorhanden wären; denn die erforderlichen 36 Stab
+                           Perkal getraute ich mir bald zu bekommen. Da nun der Posamentier
+                           von Neufrach sich anheischig gemacht hat, die Franzen nach den von Stuttgardt
+                           geschikten Mustern, um den nämlichen Preiß zu liefern und man sie</p>
+                        
+                        <p>
+                           von ihm doch viel schneller bekommt; so habe ich die benötigten 90 Ehlen
+                           Franzen in Gottes Namen bei ihm bestellen laßen, damit E. D. bei Ihrer
+                           Ankunft auch dises Zimmer fertig finden.
+                           Anschließend habe ich die Ehre E. D. untertänigst zu übersenden:
+                           No 99. Eine bittschrift der verwittweten Hofräthin Franz,
+                           No 3 des Referent Protocolles zu gnädigsten Erledigung.
+                           No. 113. ds Referats Protokolles des verfloßenen Jares, zu derselbign Absicht.
+                           No. 2. ds Ref. Protokolls l. J. ebenfalls zu gdgsten Vollziehung.
+                           Briefe sind mit lezter Post keine an E. D. angekommen, auch nicht
+                           an den Durchl Fürsten. E. D. gnädiges Schreiben vom 1. &amp; 2. dieses aus Stuttgdt
+                           habe ich gestern erhalten, u. den Einschluß an Frau v. Unruh pünktlich besorgt.
+                           Ich ersehe daraus E. D. auf Übermorgen angesezte Reise nach Carlsruhe: aber
+                           nicht, dß H v Sensburg E. D. v. Stuttgardt aus an ihn erlaßenes Schreiben be-
+                           antwortet hätte, was mich ein wenig besorgt macht, da ich glaubte dß er sich dadurch
+                           sehr geehrt fühlen u. noch viel mehr beeilen sollte, dem in ihn gesezten
+                           Zutrauen z. entsprchn u. sogleich zu antwortn. Für die Person E. D. habe
+                           ich bei dieser Angelegenheit nur einen Wunsch, d. i. dß Sie sich in Carlsruhe
+                           durchaus nichts vergeben u. den lezten Schritt Irer vormundschaftlich Verwaltung
+                           mit all der Würde machen möchten, die Ihre Geburt u. der Name Fürsten-
+                           berg fordern. Da der Fürst z. Fürstenberg v. dem G: H: Ministerium eher
+                           schlechter als beßer, wie der lezte seiner bauren behandelt wird; so sehe ich nicht
+                           ein, wie die dispensations Taxe für 8 Monate ihm höher als jeden andern</p>
+                        
+                        <p>
+                           angesezt werden kann.
+                           In Stuttgardt sieht die Sache mit den 2000 fl Taxe ein wenig schmuzig
+                           aus u. es ist bei dem jezt herrschenden Sisteme, wol nicht ein Nachlaß zu hoffen.
+                           Ich würde an E. D. Stelle die Sache dem Fürsten gesagt u. ihm freigestellt haben,
+                           ob
+                           er die Taxe zahlen; oder lieber bis zur Majorennitäts Erklärung v. Baden warten
+                           will? Ich bitte E: D. recht inständig dafür zu sorgen, dß der durchl Fürst in Carls-
+                           ruhe ja niemanden vorübergehe, wo der Anstand u. die Verhältniße ver-
+                           langen, dß ein Besuch abgestattet werde. Nirgends sieht man mehr auf
+                           solche Kleinigkeiten als gerade dort. Und wenn der Fürst auch glauben sollte
+                           da keine Freunde nöthig zu haben; so ist es doch immer beßer wenn er die
+                           Zahl seiner Feinde nicht vermehrt. Begierig wäre ich zu wißen, was die
+                           Herren v. Donauösching an S. D. den Fürsten geschrieben, u. ob derselbe in Betref
+                           der Trochtelfing: Sache eine Resolution erlaßen? – doch, vielleicht gehört auch
+                           dieses zu den Geheimnißen. Abermals habe ich nichts für Sigmaring erhalten!
+                           es ist nun ein ganzer Monat seit der Sache verfloßen, sollten die Präsente
+                           noch länger ausbleiben; so dürfte man dort vielleicht schon stillschweigend
+                           darauf verzichtet haben. Nach dem Befehle E D. addressire ich dieses Paket von
+                           hier aus gerade nach Carlsruhe, poste restante, und schließe ein Schreiben an E: D.
+                           bei dß ich ebenfalls heute abends als Einschluß erhalten habe.
+                           Der verhagelte Pfarrer v. Lacberg in Inneringen hat eine Bittschrift um Nachlaß
+                           seiner Schirmfrüchte eingegeben; ich habe ihm geschrieben, sich deßhalb an Se
+                           durchlaucht den Fürsten zu wenden, u. bitte E: D. unterthänigst sich gdgst zu
+                           erkundig, ob Serenissimus deßhalb etwas erhalte, auch was Sie hierüber resolvirt haben?</p>
+                        
+                        <p>
+                           Zugleich soll ich E D. untertänigst melden dß ich dem Koche erlaubt habe auf 8 Tage
+                           nach Hause zu gehen, u. dß er gestern wieder zurük gekommen, so solle auch
+                           der auf 4 Tage entlaßene Kutscher Hauger morgen wieder einrüken.
+                           Von Enzenberg höre ich gar nichts, vermutlich hat er jezo seine Reise
+                           nach Donauöschingen schon gemacht u. sich in seinem neuen Wohnorte
+                           umgesehen. So wol von der durchl Fürstin v. Siegmaring als von dem H
+                           Prälaten v. Kirchberg habe ich über die übersendeten Fasanen sehr verbind-
+                           liche Schreiben erhalten, lezterer beschenkte mich mit 5 schönen Abbildungen
+                           bei
+                           der in Salzburg ausgegrabenen römm: Alterthümer. Montjoie
+                           dem ich auch 3 Stük übermachte, befand sich leider in Stuttgardt.
+                           Aichner bombardirt mich auf ein Par Tage zu ihm zu kommen;
+                           allein, ich habe keine Zeit. Darf ich mich unterstehen E. D. untertänigst
+                           zu bitten Seiner Durchlaucht dem Fürsten für die gdgste Erinerung
+                           meiner, den untertänigsten Dank abzustatten u. mich hochdemselben zu
+                           Gnaden zu empfehlen! Ubrigens küße ich ehrfurchts voll E D:
+                           huldvolle Hände und verharre in tiefster Verehrung
+                           Eüerer Durchlaucht
+                           Heiligenberg am 5 Hornungs.
+                           1817.
+                           untertänigst treugehorsamster
+                           Oberjägermeister Geisberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.82083333,9.3125], label: "Heiligenberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

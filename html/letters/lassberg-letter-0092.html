@@ -1,0 +1,475 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (29.01.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>20/32</p>
+                        <p><strong>Registernummer (Harris): </strong>50</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0092">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0092</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>32.
+                           <br>D. 29t Januar 1 806.
+                           <br>Endlich ein Brief, und nun hab ich auch wieder Thränen;
+                           <br>du lebst Mathilde! aber wie? – und daran bin ich
+                           <br>Schuld, ich Unglüklicher, der alle stunde tausend-
+                           <br>mal das seinige dahin gäbe, um dich
+                           <br>glüklich zu wissen. O, warum musste ich dir
+                           <br>Nachricht v. meiner Krankheit geben, warum er-
+                           <br>wartete ich v. Stunde z. stunde die Depechen aus
+                           <br>Schafh: eh ich dir schreiben wollte, warum
+                           <br>schrieb ich nicht wenigstens gleich nach Kpps Ab-
+                           <br>reise, der Gott weiß wo, in der Welt herum fährt?
+                           <br>Alle diese Vorwürfe muss ich mir machen, und
+                           <br>mein Herz kann mit nichts drauf antworten,
+                           <br>als mit dem Bewustsein Matthilden stets gleich
+                           <br>heiß, treu und rein geliebt zu haben.
+                           <br>Daß Kpp. der den 11.tn hier abgieng am 18t noch nicht
+                           <br>angekommen war, ist mir unerklärbar. Ist er
+                           <br>krank geworden, ist er unterwegs gar verunglükt,
+                           <br>o, so ist es noch schlimmer als je; was wirst du
+                           <br>Geliebte! denken? – ach, was mich die nicht
+                           <br>gut verhüllten Worte deines Briefes nur zu sehr</p>
+                        
+                        <p>
+                           <br>4
+                           <br>ahnden laßen; Mißtrauen in die Stärke meiner
+                           <br>Liebe! Also auch Du koenntest an Salgar
+                           <br>zweifeln, auch Du ihn verkennen? Ohn-
+                           <br>möglich! Mathilde müßte nicht Mathilde,
+                           <br>nicht der Innbegriff alles Edlen und Guten sein,
+                           <br>das sich meine Seele mit Ihr denkt, wenn
+                           <br>ein scheinbares Stillschweigen von wenigen
+                           <br>Wochen, ihren Glauben an den Geliebten
+                           <br>ihres Herzens zerstören koennte.
+                           <br>Warum Einzig Geliebte! warum rufest Du
+                           <br>mich nicht? warum laßest du ewige Sehn-
+                           <br>sucht an deinem Herzen nagen, da es dich nur
+                           <br>ein Wort kostet mich zu deinen Füssen zu sehn.
+                           <br>Aber du weißt, du kennst ja meine Dienstver-
+                           <br>hältniße, und daß nur die Erlaubniß des
+                           <br>L-d gr. mich ermächtigen kann meinen
+                           <br>Plaz zu verlassen. Wie würden deine und
+                           <br>meine Feinde triumphiren, wenn sie einen An-
+                           <br>laß hätten mich vollends aus meinem Vater-
+                           <br>lande hinaus zu werfen, und deinem Sohne</p>
+                        
+                        <p>
+                           <br>4
+                           <br>auch noch den lezten Getreuen zu rauben, der
+                           <br>Muth genug hat ihn zur Selbstständigkeit
+                           <br>anzufeuern und die Stimme der Warheit vor
+                           <br>ihm hören zu lassen: aber du Mathilde! du
+                           <br>darfst nur wollen, du darfst beim Ldgf. nur einen
+                           <br>Urlaub für mich verlangen meine Melly zu besuchen,
+                           <br>und nichts steht unsern Wünschen mehr im Wege.
+                           <br>Ich traue dir nicht den Gedanken zu, daß eine
+                           <br>Rüksicht auf mich, mich einen Augenblik
+                           <br>abhielt, zu deinen füssen zu eilen, das kann
+                           <br>meine Mathilde v. mir nie glauben: aber sie
+                           <br>würde, Sie müßte mich verachten, wenn ich
+                           <br>mich in den fall sezte, dienstlos mit meinen
+                           <br>unschuldigen Kindern im Elende irren zu
+                           <br>müßen; denn arm, wie ich bin, und was ich
+                           <br>immer sein werde; weil ich Muth habe es zu
+                           <br>bleiben, kann ich meine famille nur mit
+                           <br>meinem Sold ernähren. Wär ich kinderlos;
+                           <br>so würden alle meine Wünsche sich dahin be=</p>
+                        
+                        <p>
+                           <br>gränzen in der Gestalt deines lezten Dieners,
+                           <br>unzertrennlich um dich zu sein. Ein süsser
+                           <br>Blik von Dir, gält mir statt allen Ehren und
+                           <br>Würden und den höchsten Sold, den ein Monarch
+                           <br>seinem Günstling geben kann, würde ich gering
+                           <br>achten, um ein Wort, um einen Händedruk
+                           <br>von Dir. Wie dein Schatten wollte ich dich
+                           <br>umgeben, jeden deiner Wünsche dir ablauschen,
+                           <br>und wenn ich dir nichts mehr zu geben
+                           <br>wüsste als ein armes Blümchen; so wollt ich
+                           <br>hinzusezen: Auch das sind Worte!
+                           <br>Aber, sind wir unglükliche Kinder des
+                           <br>Schiksals, für solche Seligkeit gemacht?
+                           <br>ist unser ganzes Leben, nicht eine fort=
+                           <br>laufende Kette von Entbehrungen; nur
+                           <br>in Augenbliken schwebt das Glük zu
+                           <br>uns hernieder, nur Augenblike verweilt es,
+                           <br>und genossen oder ungenossen, entschlüpft es
+                           <br>schon im nächsten Augenblike unsichtbar</p>
+                        
+                        <p>
+                           <br>unsern Händen. Glaube mir Theuerste! ich leide wie
+                           <br>du durch unsre schmerzliche Trennung, aber immer noch
+                           <br>hielt mich die frohe Hofnung des Wiedersehens aufrecht,
+                           <br>das Andenken der verflossenen Tage, und die schönen
+                           <br>Bilder der kommenden, die mir meine Phantasie so
+                           <br>lebhaft vormalte, erquikten und stärkten meine
+                           <br>sehnende Seele, und die Kraft deines Geistes ließ
+                           <br>mich hofen, daß auch du wie Salgar sein werdest;
+                           <br>nun aber ist nichts als Sehnsucht, glühende
+                           <br>unaufhörlich bewegende Sehnsucht bei mir an
+                           <br>die Stelle jener glüklichen Stimmung getreten,
+                           <br>und ich begrüsse nie den Tag, ohne mir sogleich
+                           <br>auch dessen Ende zu wünschen, denn nur die
+                           <br>Nacht ist für mich, nur dann bin ich allein
+                           <br>und ganz bei meiner angebetheten Mathilde.
+                           <br>Dann stehle ich mich gewöhnlich in Gedanken an
+                           <br>dein einsames Lager, und in süßes Anschauen
+                           <br>versunken, vergesse ich Welt, Menschen und Alles
+                           <br>was außer uns noch leben und weben mag.</p>
+                        
+                        <p>
+                           <br>Bald erscheinst du mir in sanftem, ruhigem
+                           <br>Schlummer, und ich wähne deine Seele, wie die
+                           <br>meinige abwesend, an dem Bette deines Getreuen,
+                           <br>bald sehe ich dich bewegt, unruhig dich auf
+                           <br>deinem Lager hin und her wälzend, deine Lippen
+                           <br>leise meinen Namen aussprechend, deine Arme
+                           <br>rasch sich öffnend, und – kannst du es mir
+                           <br>verdenken, daß dann dein traeumender Freund
+                           <br>sich schnell hineinstürzt, und nichts mehr
+                           <br>fühlt, als daß die Wogen eines Meeres von
+                           <br>Wonne über ihm zusammenschlagen! –
+                           <br>Oft, Mathilde! gehe ich allein mit dir durch
+                           <br>einsame Wälder, trauliches Gespräch kürzt uns
+                           <br>den langen Weg, ein freundliches vertrautes
+                           <br>Pläzchen ladet uns zum Sizen ein, deine Hand
+                           <br>liegt in der Meinigen, niemand als du und ich
+                           <br>sind mehr auf der Welt, die grünen Schatten
+                           <br>die uns umgeben, sind unser Dach, die Quelle
+                           <br>die zu unsern Füßen rieselt unser Trank und</p>
+                        
+                        <p>
+                           <br>Die Beeren des Waldes, unsre Kost - da sizen wir
+                           <br>denn und werden nicht müde zu kosen, und
+                           <br>ich wünsche mir ewig so zu sizen, dich vest
+                           <br>umschlungen in meinen Armen haltend.
+                           <br>oder der Sturm überfällt uns auf unserm
+                           <br>Gange, Regen strömt aus dichten Wolken,
+                           <br>Bäche stürzen v. den Bergen und wälzen
+                           <br>uns Felsen entgegen – da faße ich dich auf
+                           <br>meine Arme, und trage dich über Ströme
+                           <br>und abgründe in eine sichere Grotte, wo ich
+                           <br>auf weichem Mose mit dir lagernd, in
+                           <br>deinem himmlischen Lächeln die Seligkeiten
+                           <br>Elisiums erndte und nichts mehr fühle als
+                           <br>Dich. Wie oft ist mein Kißen beim Er=
+                           <br>wachen noch naß von süßen Trähnen
+                           <br>der Empfindung, für die keine Sprache
+                           <br>Worte und nur Herzen wie die unsrigen</p>
+                        
+                        <p>
+                           <br>Raum haben – aber ach! der neidische Tag
+                           <br>trennt mich immer v. der Seele meines
+                           <br>Lebens, was Wunder, wenn ich denn auch
+                           <br>den ganzen Tag hindurch für Alles anst
+                           <br>todbin was mich nicht an Dich erinnert!
+                           <br>Und doch Mathilde! doch hätte ich Muth
+                           <br>dies traurige Leben zu ertragen, wenn ich
+                           <br>dich gefaßt und auf die Zukunft hofend,
+                           <br>ruhig wüßte. Laß Geliebte! deinen Geist
+                           <br>und Muth siegen, beschwichtige die stürmische
+                           <br>Wünsche deines Herzens doch wenigstens für
+                           <br>den Augenblik, und wende alle deine Sorge
+                           <br>mit Ueberlegung auf die Mittel, den Augenblik
+                           <br>unserer Wieder Vereinigung herbeizuführen.
+                           <br>Schreibe mir einmal einen ostensibeln Brief,
+                           <br>und dazu nur die 3 einzigen Worte:
+                           <br>Mathilde rufet dich!
+                           <br>dann sollst du sehen mit welcher Geschwindig
+                           <br>keit in deine Arme eilet
+                           <br>Salgar</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           32.
+                           D. 29t Januar 1 806.
+                           Endlich ein Brief, und nun hab ich auch wieder Thränen;
+                           du lebst Mathilde! aber wie? – und daran bin ich
+                           Schuld, ich Unglüklicher, der alle stunde tausend-
+                           mal das seinige dahin gäbe, um dich
+                           glüklich zu wissen. O, warum musste ich dir
+                           Nachricht v. meiner Krankheit geben, warum er-
+                           wartete ich v. Stunde z. stunde die Depechen aus
+                           Schafh: eh ich dir schreiben wollte, warum
+                           schrieb ich nicht wenigstens gleich nach Kpps Ab-
+                           reise, der Gott weiß wo, in der Welt herum fährt?
+                           Alle diese Vorwürfe muss ich mir machen, und
+                           mein Herz kann mit nichts drauf antworten,
+                           als mit dem Bewustsein Matthilden stets gleich
+                           heiß, treu und rein geliebt zu haben.
+                           Daß Kpp. der den 11.tn hier abgieng am 18t noch nicht
+                           angekommen war, ist mir unerklärbar. Ist er
+                           krank geworden, ist er unterwegs gar verunglükt,
+                           o, so ist es noch schlimmer als je; was wirst du
+                           Geliebte! denken? – ach, was mich die nicht
+                           gut verhüllten Worte deines Briefes nur zu sehr</p>
+                        
+                        <p>
+                           4
+                           ahnden laßen; Mißtrauen in die Stärke meiner
+                           Liebe! Also auch Du koenntest an Salgar
+                           zweifeln, auch Du ihn verkennen? Ohn-
+                           möglich! Mathilde müßte nicht Mathilde,
+                           nicht der Innbegriff alles Edlen und Guten sein,
+                           das sich meine Seele mit Ihr denkt, wenn
+                           ein scheinbares Stillschweigen von wenigen
+                           Wochen, ihren Glauben an den Geliebten
+                           ihres Herzens zerstören koennte.
+                           Warum Einzig Geliebte! warum rufest Du
+                           mich nicht? warum laßest du ewige Sehn-
+                           sucht an deinem Herzen nagen, da es dich nur
+                           ein Wort kostet mich zu deinen Füssen zu sehn.
+                           Aber du weißt, du kennst ja meine Dienstver-
+                           hältniße, und daß nur die Erlaubniß des
+                           L-d gr. mich ermächtigen kann meinen
+                           Plaz zu verlassen. Wie würden deine und
+                           meine Feinde triumphiren, wenn sie einen An-
+                           laß hätten mich vollends aus meinem Vater-
+                           lande hinaus zu werfen, und deinem Sohne</p>
+                        
+                        <p>
+                           4
+                           auch noch den lezten Getreuen zu rauben, der
+                           Muth genug hat ihn zur Selbstständigkeit
+                           anzufeuern und die Stimme der Warheit vor
+                           ihm hören zu lassen: aber du Mathilde! du
+                           darfst nur wollen, du darfst beim Ldgf. nur einen
+                           Urlaub für mich verlangen meine Melly zu besuchen,
+                           und nichts steht unsern Wünschen mehr im Wege.
+                           Ich traue dir nicht den Gedanken zu, daß eine
+                           Rüksicht auf mich, mich einen Augenblik
+                           abhielt, zu deinen füssen zu eilen, das kann
+                           meine Mathilde v. mir nie glauben: aber sie
+                           würde, Sie müßte mich verachten, wenn ich
+                           mich in den fall sezte, dienstlos mit meinen
+                           unschuldigen Kindern im Elende irren zu
+                           müßen; denn arm, wie ich bin, und was ich
+                           immer sein werde; weil ich Muth habe es zu
+                           bleiben, kann ich meine famille nur mit
+                           meinem Sold ernähren. Wär ich kinderlos;
+                           so würden alle meine Wünsche sich dahin be=</p>
+                        
+                        <p>
+                           gränzen in der Gestalt deines lezten Dieners,
+                           unzertrennlich um dich zu sein. Ein süsser
+                           Blik von Dir, gält mir statt allen Ehren und
+                           Würden und den höchsten Sold, den ein Monarch
+                           seinem Günstling geben kann, würde ich gering
+                           achten, um ein Wort, um einen Händedruk
+                           von Dir. Wie dein Schatten wollte ich dich
+                           umgeben, jeden deiner Wünsche dir ablauschen,
+                           und wenn ich dir nichts mehr zu geben
+                           wüsste als ein armes Blümchen; so wollt ich
+                           hinzusezen: Auch das sind Worte!
+                           Aber, sind wir unglükliche Kinder des
+                           Schiksals, für solche Seligkeit gemacht?
+                           ist unser ganzes Leben, nicht eine fort=
+                           laufende Kette von Entbehrungen; nur
+                           in Augenbliken schwebt das Glük zu
+                           uns hernieder, nur Augenblike verweilt es,
+                           und genossen oder ungenossen, entschlüpft es
+                           schon im nächsten Augenblike unsichtbar</p>
+                        
+                        <p>
+                           unsern Händen. Glaube mir Theuerste! ich leide wie
+                           du durch unsre schmerzliche Trennung, aber immer noch
+                           hielt mich die frohe Hofnung des Wiedersehens aufrecht,
+                           das Andenken der verflossenen Tage, und die schönen
+                           Bilder der kommenden, die mir meine Phantasie so
+                           lebhaft vormalte, erquikten und stärkten meine
+                           sehnende Seele, und die Kraft deines Geistes ließ
+                           mich hofen, daß auch du wie Salgar sein werdest;
+                           nun aber ist nichts als Sehnsucht, glühende
+                           unaufhörlich bewegende Sehnsucht bei mir an
+                           die Stelle jener glüklichen Stimmung getreten,
+                           und ich begrüsse nie den Tag, ohne mir sogleich
+                           auch dessen Ende zu wünschen, denn nur die
+                           Nacht ist für mich, nur dann bin ich allein
+                           und ganz bei meiner angebetheten Mathilde.
+                           Dann stehle ich mich gewöhnlich in Gedanken an
+                           dein einsames Lager, und in süßes Anschauen
+                           versunken, vergesse ich Welt, Menschen und Alles
+                           was außer uns noch leben und weben mag.</p>
+                        
+                        <p>
+                           Bald erscheinst du mir in sanftem, ruhigem
+                           Schlummer, und ich wähne deine Seele, wie die
+                           meinige abwesend, an dem Bette deines Getreuen,
+                           bald sehe ich dich bewegt, unruhig dich auf
+                           deinem Lager hin und her wälzend, deine Lippen
+                           leise meinen Namen aussprechend, deine Arme
+                           rasch sich öffnend, und – kannst du es mir
+                           verdenken, daß dann dein traeumender Freund
+                           sich schnell hineinstürzt, und nichts mehr
+                           fühlt, als daß die Wogen eines Meeres von
+                           Wonne über ihm zusammenschlagen! –
+                           Oft, Mathilde! gehe ich allein mit dir durch
+                           einsame Wälder, trauliches Gespräch kürzt uns
+                           den langen Weg, ein freundliches vertrautes
+                           Pläzchen ladet uns zum Sizen ein, deine Hand
+                           liegt in der Meinigen, niemand als du und ich
+                           sind mehr auf der Welt, die grünen Schatten
+                           die uns umgeben, sind unser Dach, die Quelle
+                           die zu unsern Füßen rieselt unser Trank und</p>
+                        
+                        <p>
+                           Die Beeren des Waldes, unsre Kost - da sizen wir
+                           denn und werden nicht müde zu kosen, und
+                           ich wünsche mir ewig so zu sizen, dich vest
+                           umschlungen in meinen Armen haltend.
+                           oder der Sturm überfällt uns auf unserm
+                           Gange, Regen strömt aus dichten Wolken,
+                           Bäche stürzen v. den Bergen und wälzen
+                           uns Felsen entgegen – da faße ich dich auf
+                           meine Arme, und trage dich über Ströme
+                           und abgründe in eine sichere Grotte, wo ich
+                           auf weichem Mose mit dir lagernd, in
+                           deinem himmlischen Lächeln die Seligkeiten
+                           Elisiums erndte und nichts mehr fühle als
+                           Dich. Wie oft ist mein Kißen beim Er=
+                           wachen noch naß von süßen Trähnen
+                           der Empfindung, für die keine Sprache
+                           Worte und nur Herzen wie die unsrigen</p>
+                        
+                        <p>
+                           Raum haben – aber ach! der neidische Tag
+                           trennt mich immer v. der Seele meines
+                           Lebens, was Wunder, wenn ich denn auch
+                           den ganzen Tag hindurch für Alles anst
+                           todbin was mich nicht an Dich erinnert!
+                           Und doch Mathilde! doch hätte ich Muth
+                           dies traurige Leben zu ertragen, wenn ich
+                           dich gefaßt und auf die Zukunft hofend,
+                           ruhig wüßte. Laß Geliebte! deinen Geist
+                           und Muth siegen, beschwichtige die stürmische
+                           Wünsche deines Herzens doch wenigstens für
+                           den Augenblik, und wende alle deine Sorge
+                           mit Ueberlegung auf die Mittel, den Augenblik
+                           unserer Wieder Vereinigung herbeizuführen.
+                           Schreibe mir einmal einen ostensibeln Brief,
+                           und dazu nur die 3 einzigen Worte:
+                           Mathilde rufet dich!
+                           dann sollst du sehen mit welcher Geschwindig
+                           keit in deine Arme eilet
+                           Salgar</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

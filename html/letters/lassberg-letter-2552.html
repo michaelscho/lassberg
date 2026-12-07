@@ -1,0 +1,307 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Franz Viktor Pfeiffer (05.08.1845).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Stuttgart, Württembergische Landesbibliothek, Cod.hist.qt.407,9</p>
+                        <p><strong>Registernummer (Laßberg): </strong>109</p>
+                        <p><strong>Registernummer (Harris): </strong>1271</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.digitale-sammlungen.de/en/view/bsb10620870?page=1">Franz Pfeiffer (Hg.), Briefwechsel zwischen Joseph Freiherrn von Laßberg und Ludwig
+                              Uhland. Wien 1870, S. 295</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>109.
+                           <br>Auf der alten Meersburg am 5 August.
+                           <br>1845.
+                           <br>Josephus Laßbergius, Francisco αὐλήτοι,
+                           <br>salutem &amp; omne bonum!
+                           <br>Gestern abends kam Decan Greith aus S. Gallen, mit
+                           <br>einem monachus Einsidlensis zu mir unde Sie können
+                           <br>denken, mein werter freund! daß ich, als wir nach dem
+                           <br>nachtessen allein beisamen waren, sogleich das ge=
+                           <br>spraech auf Sie gelenkt habe. die sache stehet noch, wie
+                           <br>ich sie Inen früher überschrieben habe: so lange kein
+                           <br>bischof gemacht ist, wird auch die bibliothecarstelle
+                           <br>nicht definitive besezzt; dies ist ein casus reservatus
+                           <br>für den Greith, im fall er nicht bischof würde; aber,
+                           <br>er hat mir nun in beziehung auf Sie einen andern vor=
+                           <br>schlag gemacht, der mir nicht übel gefällt und den
+                           <br>Sie nun in überlegung nemen mögen. es ist folgender:
+                           <br>Sie sollen sich um die professur der teutschen sprache und
+                           <br>literatur, am S. gallischen Lycaeum melden, welche er Inen
+                           <br>verschaffen zu können glaubt. diese stelle tragt zwar iärlich
+                           <br>nur achthundert gulden; aber sie gewärt demienigen, der
+                           <br>sie bekleidet, noch viele zeit zu eigenen arbeiten; die biblio=
+                           <br>theke stünde ganz zu Irem gebrauche und Sie würden, wenn
+                           <br>Sie es wünschten, auch den titel als Unterbibliothecar erhalten,
+                           <br>was Inen (wenn Greith bischof würde) Inen schon eine
+                           <br>ansprache auf das Bibliothecariat gaebe, zu welchem, wie
+                           <br>mir Greith sagt, sich bereits nicht weniger als 28. competenten
+                           <br>gemeldet haben. ich fragte: ob es in S. Gallen teuer zu leben
+                           <br>sei? die antwort war, daß ein unverheurateter mann</p>
+                        
+                        <p>
+                           <br>mit 800 fl. in S. Gallen recht wol leben koenne, bescheidne
+                           <br>wonungen würden Sie in der nähe des stifts, und ser billige
+                           <br>kost in der in dem stifte selbst befindlichen restauration finden,
+                           <br>welche von merern angestellten besucht wird.
+                           <br>Nun mein lieber Auletes! wie gefällt Inen dieser vorschlag?
+                           <br>da Sie sich schon früher gegen mich geaeussert haben, Sie
+                           <br>wünschten vor allem, wieder in der vaterländischen Schweiz
+                           <br>vesten fuß zu fassen; so schiene mir dies anerbieten die
+                           <br>beste gelegenheit dazu und ich meine Sie würden nicht
+                           <br>übel tun die fronte capillata, beim schopf zu nemen.
+                           <br>Entschliessen Sie sich dazu; so rate ich, one langen verzug,
+                           <br>An Herren Decan und Pfarr Rector Greith Hochwürden
+                           <br>nach St. Gallen zu schreiben; denn mir scheint er wünscht
+                           <br>in dieser sache begrüsst zu werden; also carpe diem,
+                           <br>dum fervet olla.
+                           <br>Ich habe diesen morgen Moriz Engelhard aus Straßburg,
+                           <br>mit seiner frau, Greith und den Bibliothecar Gallus Morell
+                           <br>von Einsiedlen, nach Heiligenberg und Salmannsweiler
+                           <br>füren lassen, und mich sogleich hingesezzt, um an freund
+                           <br>Pfeiffer zu schreiben; diesen abend kommen sie zurük, um
+                           <br>mit dem dampfschiffe nach Constanz zu gehen.
+                           <br>Sie werden verwundert sein zu hören, daß ich
+                           <br>noch immer nicht an Herren Dr. Holland geschrieben
+                           <br>habe! allein, es war bisher rein unmoeglich die bibliothek
+                           <br>arbeit anzufangen. Seit einem vierteliar war mein haus
+                           <br>keinen tag von gästen und besuchen leer: diese guten und</p>
+                        
+                        <p>
+                           <br>lieben leute nemen und namen alle meine zeit in beschlag
+                           <br>und doch bestehet das leben aus lauter zeit!!! –
+                           <br>wie hätte ich da, wenn Herr Dr. Holland auch hier gewesen
+                           <br>wäre, bei im sein und in anweisen und helfen können?
+                           <br>was doch, wenigstens in der ersten zeit, unerläßlich gewesen
+                           <br>wäre. nun ist der sommer beinahe vorüber und die
+                           <br>arbeit würde doch vor winter unmöglich zustande
+                           <br>gebracht werden können. das vor allem zu bewirkende
+                           <br>ist, die umstellung und ordnung der bücher, für deren zal
+                           <br>der vorhandene raum, kaum mer ausreichen will. in den
+                           <br>onehin so kurzen wintertagen könnte in den unheizbaren
+                           <br>gewölben des büchersaales doch nicht gearbeitet werden;
+                           <br>es wird also wol nichts anders übrig bleiben, als das
+                           <br>ganze geschaeft auf den kommenden May zu vertagen.
+                           <br>Fragen Sie doch H. Dr. Holland: ob er lust hätte um dise
+                           <br>zeit zu kommen, und welche seine bedingungen sind?
+                           <br>Ich muß schon wieder abbrechen, da ein besuch kömmt;
+                           <br>will Inen aber meine nachricht S. Gallen betreffend, nicht
+                           <br>länger vorenthalten. Leben Sie wol! von uns allen bestens
+                           <br>gegrüßt.
+                           <br>Ir
+                           <br>JvLaßberg
+                           <br>explicit. am 6 August. 1845.
+                           <br>Wann kommt dann Staelins II.r band einmal heraus!?</p>
+                        
+                        <p>
+                           <br>De his, quae tibi de S. Gallensi C.-H'i scripsi, altissimum habeto
+                           <br>silentium!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           109.
+                           Auf der alten Meersburg am 5 August.
+                           1845.
+                           Josephus Laßbergius, Francisco αὐλήτοι,
+                           salutem &amp; omne bonum!
+                           Gestern abends kam Decan Greith aus S. Gallen, mit
+                           einem monachus Einsidlensis zu mir unde Sie können
+                           denken, mein werter freund! daß ich, als wir nach dem
+                           nachtessen allein beisamen waren, sogleich das ge=
+                           spraech auf Sie gelenkt habe. die sache stehet noch, wie
+                           ich sie Inen früher überschrieben habe: so lange kein
+                           bischof gemacht ist, wird auch die bibliothecarstelle
+                           nicht definitive besezzt; dies ist ein casus reservatus
+                           für den Greith, im fall er nicht bischof würde; aber,
+                           er hat mir nun in beziehung auf Sie einen andern vor=
+                           schlag gemacht, der mir nicht übel gefällt und den
+                           Sie nun in überlegung nemen mögen. es ist folgender:
+                           Sie sollen sich um die professur der teutschen sprache und
+                           literatur, am S. gallischen Lycaeum melden, welche er Inen
+                           verschaffen zu können glaubt. diese stelle tragt zwar iärlich
+                           nur achthundert gulden; aber sie gewärt demienigen, der
+                           sie bekleidet, noch viele zeit zu eigenen arbeiten; die biblio=
+                           theke stünde ganz zu Irem gebrauche und Sie würden, wenn
+                           Sie es wünschten, auch den titel als Unterbibliothecar erhalten,
+                           was Inen (wenn Greith bischof würde) Inen schon eine
+                           ansprache auf das Bibliothecariat gaebe, zu welchem, wie
+                           mir Greith sagt, sich bereits nicht weniger als 28. competenten
+                           gemeldet haben. ich fragte: ob es in S. Gallen teuer zu leben
+                           sei? die antwort war, daß ein unverheurateter mann</p>
+                        
+                        <p>
+                           mit 800 fl. in S. Gallen recht wol leben koenne, bescheidne
+                           wonungen würden Sie in der nähe des stifts, und ser billige
+                           kost in der in dem stifte selbst befindlichen restauration finden,
+                           welche von merern angestellten besucht wird.
+                           Nun mein lieber Auletes! wie gefällt Inen dieser vorschlag?
+                           da Sie sich schon früher gegen mich geaeussert haben, Sie
+                           wünschten vor allem, wieder in der vaterländischen Schweiz
+                           vesten fuß zu fassen; so schiene mir dies anerbieten die
+                           beste gelegenheit dazu und ich meine Sie würden nicht
+                           übel tun die fronte capillata, beim schopf zu nemen.
+                           Entschliessen Sie sich dazu; so rate ich, one langen verzug,
+                           An Herren Decan und Pfarr Rector Greith Hochwürden
+                           nach St. Gallen zu schreiben; denn mir scheint er wünscht
+                           in dieser sache begrüsst zu werden; also carpe diem,
+                           dum fervet olla.
+                           Ich habe diesen morgen Moriz Engelhard aus Straßburg,
+                           mit seiner frau, Greith und den Bibliothecar Gallus Morell
+                           von Einsiedlen, nach Heiligenberg und Salmannsweiler
+                           füren lassen, und mich sogleich hingesezzt, um an freund
+                           Pfeiffer zu schreiben; diesen abend kommen sie zurük, um
+                           mit dem dampfschiffe nach Constanz zu gehen.
+                           Sie werden verwundert sein zu hören, daß ich
+                           noch immer nicht an Herren Dr. Holland geschrieben
+                           habe! allein, es war bisher rein unmoeglich die bibliothek
+                           arbeit anzufangen. Seit einem vierteliar war mein haus
+                           keinen tag von gästen und besuchen leer: diese guten und</p>
+                        
+                        <p>
+                           lieben leute nemen und namen alle meine zeit in beschlag
+                           und doch bestehet das leben aus lauter zeit!!! –
+                           wie hätte ich da, wenn Herr Dr. Holland auch hier gewesen
+                           wäre, bei im sein und in anweisen und helfen können?
+                           was doch, wenigstens in der ersten zeit, unerläßlich gewesen
+                           wäre. nun ist der sommer beinahe vorüber und die
+                           arbeit würde doch vor winter unmöglich zustande
+                           gebracht werden können. das vor allem zu bewirkende
+                           ist, die umstellung und ordnung der bücher, für deren zal
+                           der vorhandene raum, kaum mer ausreichen will. in den
+                           onehin so kurzen wintertagen könnte in den unheizbaren
+                           gewölben des büchersaales doch nicht gearbeitet werden;
+                           es wird also wol nichts anders übrig bleiben, als das
+                           ganze geschaeft auf den kommenden May zu vertagen.
+                           Fragen Sie doch H. Dr. Holland: ob er lust hätte um dise
+                           zeit zu kommen, und welche seine bedingungen sind?
+                           Ich muß schon wieder abbrechen, da ein besuch kömmt;
+                           will Inen aber meine nachricht S. Gallen betreffend, nicht
+                           länger vorenthalten. Leben Sie wol! von uns allen bestens
+                           gegrüßt.
+                           Ir
+                           JvLaßberg
+                           explicit. am 6 August. 1845.
+                           Wann kommt dann Staelins II.r band einmal heraus!?</p>
+                        
+                        <p>
+                           De his, quae tibi de S. Gallensi C.-H'i scripsi, altissimum habeto
+                           silentium!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.7,9.26666667], label: "Meersburg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

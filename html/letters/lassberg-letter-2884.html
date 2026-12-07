@@ -1,0 +1,317 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Heinrich Bernhard von Andlaw-Birseck an Joseph von Laßberg (09.10.1849).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1534</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>3055</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1534/">https://dl.ub.uni-freiburg.de/diglit/autogr1534/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Hochverehrter Herr und Freund!
+                           <br>Wenn ich nicht durch die Rückkehr
+                           <br>des jungen Ueberbringers nach Meersburg
+                           <br>eine sichere Gelegenheit gefunden und
+                           <br>erst gestern die ersten Abzüge der
+                           <br>beiliegenden Schrift erhalten hätte, so
+                           <br>würde ich nicht so lange gesäumt haben,
+                           <br>den zweifachen Dank für den schönen
+                           <br>Tag in Meersburg und die Ehre und
+                           <br>Freude der Bekanntschaft des Hrn von
+                           <br>Droste auszusprechen der mir das
+                           <br>liebe Schreiben meines verehrtesten
+                           <br>Freundes überbrachte. Welch ein liebens-
+                           <br>würdiger Mann! eine schöne Zugabe zu
+                           <br>den übrigen Eigenschaften des Gemüths
+                           <br>und Herzens.</p>
+                        
+                        <p>
+                           <br>Das Bedürfniß engerer Verbindung
+                           <br>in allen Theilen Deutschlands ist erwacht und
+                           <br>findet auch seinen Ausdruck in den Verei-
+                           <br>nen. Ich höre die Versamlung in Regensburg
+                           <br>verspreche günstige Erfolge auch in diesem
+                           <br>Sinn eines gemeinschaftlichen Wirkens. Leider
+                           <br>war es mir nicht möglich dahin zu gehen,
+                           <br>ich schrieb an Moritz Lieber den geistreichen
+                           <br>Uebersetzer der Werke des sardinischen Mini-
+                           <br>sters Grafen Maistre, wovon ich Ihnen sprach,
+                           <br>um ihn zu bitten in der Versamlung Baden
+                           <br>zu vertreten. Ich glaube daß die politische
+                           <br>Gesinnung erst dann wieder Wurzel fa-
+                           <br>ßen wird, wenn eine christliche Gesinnung
+                           <br>wieder besteht, denn der Mangel an
+                           <br>Gesinnung ist meines Erachtens die
+                           <br>Hauptkrankheit des Volkes. Deshalb
+                           <br>thut es vor allem Noth, daß tüchtige
+                           <br>Männer sich die Hände biethen und</p>
+                        
+                        <p>
+                           <br>die Localinteressen der Kirche, Schule, Armen-
+                           <br>wesens mit Eifer wahren. Ich habe es daher
+                           <br>mit Freuden begrüßt daß Sie in Meersburg
+                           <br>dahin zu wirken suchen. Das Neue und
+                           <br>Kühne spricht das Volk immer an. Gott segne
+                           <br>Ihr Wirken! Sie werden vermuthlich in
+                           <br>diesen Tagen die Beschlüße des Capitels Wie-
+                           <br>senthal lesen und daraus erkennen, was
+                           <br>für ein guter Geist sich regt. + Es sollten
+                           <br>von Seite anderer Capitel oder wenigstens
+                           <br>Einzelner Beistimmungen erfolgen.
+                           <br>Auf Missionen und Selbstständigkeit
+                           <br>der Kirche, was auch das Stiftungsver-
+                           <br>mögen betrifft, muß durch die Vereine
+                           <br>zunächst hingewirkt werden. Behalten
+                           <br>Sie Ueberlingen im Auge, wo so gute Elemen-
+                           <br>te sind. Der Seebothe daßelbst und
+                           <br>der Höhgauer Erzähler sind jeder Be-
+                           <br>achtung werth. Ich ersehe aus den Blättern
+                           <br>+ Zeller war dabei besonders thätig, er wirkt sehr
+                           <br>gut in Säkingen, nächstens soll dort, am Grabe
+                           <br>ds hl Fridolin eine Mission statt finden. Ihr
+                           <br>Andenken erfreute ihn ungemein. -</p>
+                        
+                        <p>
+                           <br>ein recht ächter!
+                           <br>Eben erfahre ich von Bregenzer, daß
+                           <br>sich der Verein doch entschieden weigert,
+                           <br>mit Bedauern für Sie, daß Dekan Hain
+                           <br>nach Waldshut kommt, er findet dort ein
+                           <br>weites, unangebautes Feld! Empfelen Sie
+                           <br>mich ihm schönstens und geben Sie ihm gefälligst,
+                           <br>wenn er noch anwesend ist, eines der Hefte.
+                           <br>Ich lege aus Scherz noch ein Gedicht bei,
+                           <br>das mir der Verfaßer, der nicht richtig schreibt
+                           <br>noch ließt auf der Reise, als ich mit ihm
+                           <br>bei Todtmoos zusamentraf, vorsagte und ich
+                           <br>zum Druck beförderte; mir scheint, es
+                           <br>werde auf Manchen den Eindruck nicht
+                           <br>verfehlen. Endlich erlaubt sich meine Tochter
+                           <br>Etwas von ihrer sehr unbedeutenden Arbeit
+                           <br>für Ihre jungen Damen beizulegen. Wir
+                           <br>sind Alle von Ihrer und der Ihrigen überaus
+                           <br>großen Freundlichkeit innigst gerührt; es
+                           <br>wird ein wahres Fest für uns seyn, wenn
+                           <br>es die Umstände erlauben, im Frühjahr
+                           <br>der gütigen Einladung zu folgen.
+                           <br>Mit den schönsten Empfelungen an die gnä-
+                           <br>digen Damen und dem Ausdruck meiner
+                           <br>unbegränzten Verehrung und Anhänglichkeit
+                           <br>Hugstetten den 9t October 1849
+                           <br>Ganz der Ihrige
+                           <br>Heinrich Andlaw</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Hochverehrter Herr und Freund!
+                           Wenn ich nicht durch die Rückkehr
+                           des jungen Ueberbringers nach Meersburg
+                           eine sichere Gelegenheit gefunden und
+                           erst gestern die ersten Abzüge der
+                           beiliegenden Schrift erhalten hätte, so
+                           würde ich nicht so lange gesäumt haben,
+                           den zweifachen Dank für den schönen
+                           Tag in Meersburg und die Ehre und
+                           Freude der Bekanntschaft des Hrn von
+                           Droste auszusprechen der mir das
+                           liebe Schreiben meines verehrtesten
+                           Freundes überbrachte. Welch ein liebens-
+                           würdiger Mann! eine schöne Zugabe zu
+                           den übrigen Eigenschaften des Gemüths
+                           und Herzens.</p>
+                        
+                        <p>
+                           Das Bedürfniß engerer Verbindung
+                           in allen Theilen Deutschlands ist erwacht und
+                           findet auch seinen Ausdruck in den Verei-
+                           nen. Ich höre die Versamlung in Regensburg
+                           verspreche günstige Erfolge auch in diesem
+                           Sinn eines gemeinschaftlichen Wirkens. Leider
+                           war es mir nicht möglich dahin zu gehen,
+                           ich schrieb an Moritz Lieber den geistreichen
+                           Uebersetzer der Werke des sardinischen Mini-
+                           sters Grafen Maistre, wovon ich Ihnen sprach,
+                           um ihn zu bitten in der Versamlung Baden
+                           zu vertreten. Ich glaube daß die politische
+                           Gesinnung erst dann wieder Wurzel fa-
+                           ßen wird, wenn eine christliche Gesinnung
+                           wieder besteht, denn der Mangel an
+                           Gesinnung ist meines Erachtens die
+                           Hauptkrankheit des Volkes. Deshalb
+                           thut es vor allem Noth, daß tüchtige
+                           Männer sich die Hände biethen und</p>
+                        
+                        <p>
+                           die Localinteressen der Kirche, Schule, Armen-
+                           wesens mit Eifer wahren. Ich habe es daher
+                           mit Freuden begrüßt daß Sie in Meersburg
+                           dahin zu wirken suchen. Das Neue und
+                           Kühne spricht das Volk immer an. Gott segne
+                           Ihr Wirken! Sie werden vermuthlich in
+                           diesen Tagen die Beschlüße des Capitels Wie-
+                           senthal lesen und daraus erkennen, was
+                           für ein guter Geist sich regt. + Es sollten
+                           von Seite anderer Capitel oder wenigstens
+                           Einzelner Beistimmungen erfolgen.
+                           Auf Missionen und Selbstständigkeit
+                           der Kirche, was auch das Stiftungsver-
+                           mögen betrifft, muß durch die Vereine
+                           zunächst hingewirkt werden. Behalten
+                           Sie Ueberlingen im Auge, wo so gute Elemen-
+                           te sind. Der Seebothe daßelbst und
+                           der Höhgauer Erzähler sind jeder Be-
+                           achtung werth. Ich ersehe aus den Blättern
+                           + Zeller war dabei besonders thätig, er wirkt sehr
+                           gut in Säkingen, nächstens soll dort, am Grabe
+                           ds hl Fridolin eine Mission statt finden. Ihr
+                           Andenken erfreute ihn ungemein. -</p>
+                        
+                        <p>
+                           ein recht ächter!
+                           Eben erfahre ich von Bregenzer, daß
+                           sich der Verein doch entschieden weigert,
+                           mit Bedauern für Sie, daß Dekan Hain
+                           nach Waldshut kommt, er findet dort ein
+                           weites, unangebautes Feld! Empfelen Sie
+                           mich ihm schönstens und geben Sie ihm gefälligst,
+                           wenn er noch anwesend ist, eines der Hefte.
+                           Ich lege aus Scherz noch ein Gedicht bei,
+                           das mir der Verfaßer, der nicht richtig schreibt
+                           noch ließt auf der Reise, als ich mit ihm
+                           bei Todtmoos zusamentraf, vorsagte und ich
+                           zum Druck beförderte; mir scheint, es
+                           werde auf Manchen den Eindruck nicht
+                           verfehlen. Endlich erlaubt sich meine Tochter
+                           Etwas von ihrer sehr unbedeutenden Arbeit
+                           für Ihre jungen Damen beizulegen. Wir
+                           sind Alle von Ihrer und der Ihrigen überaus
+                           großen Freundlichkeit innigst gerührt; es
+                           wird ein wahres Fest für uns seyn, wenn
+                           es die Umstände erlauben, im Frühjahr
+                           der gütigen Einladung zu folgen.
+                           Mit den schönsten Empfelungen an die gnä-
+                           digen Damen und dem Ausdruck meiner
+                           unbegränzten Verehrung und Anhänglichkeit
+                           Hugstetten den 9t October 1849
+                           Ganz der Ihrige
+                           Heinrich Andlaw</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.068056,7.783611], label: "Hugstetten", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

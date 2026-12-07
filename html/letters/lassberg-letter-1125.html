@@ -1,0 +1,426 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Gustav Schwab an Joseph von Laßberg (12.11.1826).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11431 (HS00900330)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2139</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Theurer, innigst verehrter Herr Baron!
+                           <br>Was werden Sie von mir denken, daß ich den zweiten Brief an mich komen
+                           <br>lasse, ehe ich den ersten, der so voll unverdienter Güte gegen mich ist, beant-
+                           <br>wortet habe? Ich kan mir nicht denken daß Sie mich für unempfindlich
+                           <br>gegen dessen Inhalt halten! Ich wollte nur imer warten, bis ich vollends
+                           <br>sämtliche Aushängebogen meines Bodensee's in Händen hätte,
+                           <br>und sie mit einem vollständigen Exemplar Ihnen übersenden könte;
+                           <br>nun gieng es aber in Augsburg unerwartet langsam, und noch imer sind
+                           <br>die letzten Gedichte, Titel, Inhaltsanzeige, das Sündenregister von Druck-
+                           <br>fehlern und der Index nicht gedruckt. Alles zusamen erhalten
+                           <br>Sie nun, sobald es fertig ist, und dan wage ich es auch,
+                           <br>hinaufusend auf Ihr erprobtes, hilfreiches Wohlwollen einen Probe-
+                           <br>druck der ersten Charte. Leider muß ich sagen, der ersten: den auf
+                           <br>einmal hat sich Cotta's Sin geändert; die schon fertige Bodensee karte
+                           <br>(eben diese erste) soll doch dazu; das Rheinthal, und am Rande Hohentwiel,
+                           <br>Heiligenberg u. die Waldburg mit den nächsten Umgebungen auf eine
+                           <br>zweite Charte. Aber beide will er einer Revision unterwerfen lassen
+                           <br>und als ich ihm gesagt, daß ich es gewagt Sie um diesen grossen Liebes-
+                           <br>dienst zu bitten, so ergriff er dieß mit beiden Händen. Es folgt also
+                           <br>jenes, Ihnen schon bekante, Blatt mit der nächsten Sendung.
+                           <br>Uhland, mit dem ich heute einem fröhlichen Mahl auf unsrem
+                           <br>Museum beigewohnt, dankt von ganzem Herzen für Ihre innigen Grüsse
+                           <br>und ich habe von Ihm, Ema und meiner lieben Sophie die herzlichsten
+                           <br>Empfehlungen zu schreiben. Meine l. Frau malt sich, nach den Umrissen
+                           <br>die ich ihr gegeben, die villa Epponis und den schönen See, den
+                           <br>sie kaum im Profil gesehen hat, schon lange aus, den sie weiß, daß
+                           <br>eine Einladung von Ihnen kein blosses Compliment ist. Sie
+                           <br>sind also nicht sicher, daß wir nicht in einem der künftigen Herbste
+                           <br>angerückt komen! Bis dahin empfiehlt sich meine liebe Frau
+                           <br>der Fortdauer Ihres gewogenen Andenkens dringend,</p>
+                        
+                        <p>
+                           <br>Ich eile zu Ihrem aureus; gleich nach dem Empfang Ihres zweiten lieben
+                           <br>Briefes lief ich zu Uhland und Lebret; jener aber ist dieser Materie fremd.
+                           <br>Dagegen hat Herr Lebret (der kürzlich von unsrem König mit dem
+                           <br>Kronorden geschmückt worden ist) mir das beiliegende, ein wenig
+                           <br>orakelhafte Gutachten gestellt (er ist nehmlich Inspector des hies. Münz-
+                           <br>cabinets). Seine Hauptquelle ist, was er mir mündlich nicht verschwiegen
+                           <br>hat, Muratori. Ich selbst habe gar kein Urtheil; aber noch fallen mir
+                           <br>zwei Münzfreunde hier ein, die ich auch befragen will. Der erste
+                           <br>ist mein Bruder, Director beim Justizministerium; ich zweifle aber, ob
+                           <br>seine Kentniße sich in dieses Gebiet erstrecken und weiß nur daß er die
+                           <br>vollständigste Wallensteins Thaler=Samlung hat, die vielleicht irgend-
+                           <br>wo existirt. Der andre ist ein Herr Binder aus Augsburg, ein ver-
+                           <br>möglicher Exkaufman, der hier privatisirt, und einen kleinen Handel
+                           <br>mit Münzen aller Art treibt, auch eine Samlung besitzen soll.
+                           <br>Wißen diese etwas, so erhalten Sie sogleich Kunde.
+                           <br>Herrn Andler habe ich auch wieder wegen des Baienburgischen
+                           <br>Geschlechtes besucht; aber er hat durchaus den Namen nirgends finden
+                           <br>können. –
+                           <br>Wie freundlich gedenken Sie unsres Herbstes! Er war vom herrlich-
+                           <br>sten Wetter begünstigt, und fiel reichlicher aus als man bei sehr
+                           <br>kühnen Hofnungen erwartet hatte; auch der Qualität nach ist er
+                           <br>zu den beßern zu rechnen, was schon daraus zu schließen ist, daß
+                           <br>aller verkauft wurde und die nicht allzuniedrigen Preiße (von
+                           <br>12–50 f) am Ende noch hinaufgingen. – Wen der Wein auf Ihrer
+                           <br>schönen Villa geworden ist wie jener rothe, funkelnde, den Sie
+                           <br>mir aus dem großen gläsernen Humpen so reichlich einschenkten,
+                           <br>so wünsche ich Ihnen wahrlich Glück!
+                           <br>Wie viel Ehre wird von Ihnen Herrn Abels Bildern erwiesen!
+                           <br>Der sehr gute, junge Man war außer sich vor Freuden, als er
+                           <br>von mir hörte, daß Sie dieselben Ihrer Aufmerksamkeit würdigen.
+                           <br>Er wollte sich die Freiheit nehmen, Ihnen selbst zu schreiben; ich
+                           <br>weiß nicht ob es geschehen.</p>
+                        
+                        <p>
+                           <br>Letzthin war Sülpiz Boißerée bei mir, und da er hörte, daß ich von
+                           <br>einem Briefe durch Sie erfreut worden und ungesäumt antworten werde,
+                           <br>gab er mir die angelegentlichsten Empfehlungen auf, und zugleich den
+                           <br>Auftrag, bei Ihnen innigst verehrter Herr Baron, anzufragen, ob Sie
+                           <br>definitiv wünschten, daß Herr Weng die Bilder des Weingartner
+                           <br>Codex lithographire. Dieser ist jezt nach München gereiset, würde das
+                           <br>Geschäft aber ohne Anstand dort vollenden.
+                           <br>Ich muß schließen da die Poststunde mahnt. – Ich durchlaufe Ihre
+                           <br>beiden Briefe noch einmal, ob ich nichts vergessen habe. Ich finde
+                           <br>nichts, als daß ich nicht weiß, wie ich eine solche Gesinnung von Ihrer
+                           <br>Seite verdient habe und verdienen kann!
+                           <br>Eins habe ich doch vergessen; von der angenehmen Überraschung
+                           <br>zu sagen, die mir Ihre Appenzellerinnen neben meinen Romanzen
+                           <br>verursacht haben, und von der noch angenehmern, daß Ihnen diese meine
+                           <br>Arbeit nicht mißfallen hat. Ich will es nur gestehen; ich hatte sie
+                           <br>zu Eppishausen in der Tasche, aber nicht das Herz, sie herauszuziehen.
+                           <br>doch ich muß enden.
+                           <br>Voll von Dank, Verehrung und Liebe, hochzuverehrender
+                           <br>Herr Baron! ewig
+                           <br>Ihr
+                           <br>NB. Der Conradus rex romanorum II. ist Conradus filius Heinrici III. electus 1089
+                           <br>coronatus aquisgrani 1092. florentiae 1101. ibique sepultus. dieser hat das siglum
+                           <br>mit d. legende prima sedes bei strada 418.
+                           <br>Stuttgart den 12ten Nov. 1826.
+                           <br>G. Schwab.</p>
+                        
+                        <p>
+                           <br>Sr Hochwohlgeboren
+                           <br>dem Herrn Geheimen Rath pp
+                           <br>Freiherrn von Laßberg
+                           <br>auf
+                           <br>Eppishausen
+                           <br>im Thurgau
+                           <br>über Constanz.</p>
+                        
+                        <p>
+                           <br>11465
+                           <br>den 11 Nov. 26.
+                           <br>Hochverehrtester Herr Professor,
+                           <br>Es ist gewiß nicht Mangel an Eifer, der mich bewegt, Euer
+                           <br>Wohlgebohrn gleich mit einem allzuabsolutklingenden
+                           <br>Non liquet! zu begrüssen. Aber leyder stim̄t alles
+                           <br>in dem Ergebniß überein: Nein! dieß ist kein Hohen-
+                           <br>staufischer aureus – 1) Netto die Grösse u. das Gewicht ei-
+                           <br>nes Dukaten. Mein Friederich II.*) – Sie sollen ihn gegen den
+                           <br>Conrad halten, wenn er hieher wandern darf 2) Conra-
+                           <br>du. Rex Romanorunm. Wie vil Worte für diese Zeit!
+                           <br>3) Das M? Ich gebe Ihnen dagegen ein H. ein C. u. was nicht
+                           <br>sonst? Sie errathen ohne mich, daß dies willkührliche Münz-
+                           <br>Zeichen, wobei jede andre Übereinkunft, als gerade die frag-
+                           <br>liche zu Grunde liegt. 4) Das treugegebene Siglum – ist
+                           <br>das Zeichen von Genua, welches ein Castell mit drei Thür-
+                           <br>men abbilden soll. Damit ist aber auch der Conrad gegeben,
+                           <br>er mag nun der Sage, oder der Geschichte angehören. Die
+                           <br>*) Lebret besitzt eine Goldmünze von Kaiser Friedrich II, wie er
+                           <br>mir gesagt.</p>
+                        
+                        <p>
+                           <br>1363 folgte auf Simon, der 5te Dux Gabriel Adorno u: blieb bis 1370 worauf
+                           <br>Dominico Fregoso folgte.
+                           <br>Die legende auf dem Revers ist: Dux Ianuensium quintus. [unlesbar].
+                           <br>SilberMünzen des 16ten u. ff. Jahrhunderte neñen ihn
+                           <br>ausdrüklich Conrad den Zweiten, den Gründer u. Be-
+                           <br>schüzer dieser Stadt. 5) DVX nemlich Ianuensi-
+                           <br>um welches aber nicht mehr auf Conrad geht, wie
+                           <br>der Beisaz lehrt Primus † u. dieß ist Simon Boccane-
+                           <br>gra erwehlt 1339. aber von den bösen Republicanern
+                           <br>1344. wieder vertrieben - doch als Quartus wieder erwehlt
+                           <br>u. 1363. mit Gift hingerichtet. - wiewol hierüber noch
+                           <br>manches zu eriñern wäre. Von Oct. Strada kein
+                           <br>Wort, damit ich nicht eigensinnig erscheine. Indeß tröstet
+                           <br>mich die erleuchtete Bemerkung der 2ten Seite: einmal
+                           <br>wegen dem offenbar in einem neueren Stile gearbei-
+                           <br>teten Kranze. U. am Ende soll ja nicht Ich sondern
+                           <br>Sie erkeñen. Darf ich hinzusezen auch Hr. D. Uhland,
+                           <br>der bei Hohenstaufen so sehr betheiligt ist?. Bleiben Sie also
+                           <br>einstweilen Fürsprecher, u. lassen Sich die Münze zur Selbst-
+                           <br>ansicht senden. - Sonst mit aller Begeisterung für Sie
+                           <br>u. Ihren Zauber mit wahrer Verehrung Ihr Lebret.
+                           <br>† diesen Beisatz von dem Ihr Schreiben nichts erwähnt, hat
+                           <br>Lebt. auf andern-Münzen gefunden</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Theurer, innigst verehrter Herr Baron!
+                           Was werden Sie von mir denken, daß ich den zweiten Brief an mich komen
+                           lasse, ehe ich den ersten, der so voll unverdienter Güte gegen mich ist, beant-
+                           wortet habe? Ich kan mir nicht denken daß Sie mich für unempfindlich
+                           gegen dessen Inhalt halten! Ich wollte nur imer warten, bis ich vollends
+                           sämtliche Aushängebogen meines Bodensee's in Händen hätte,
+                           und sie mit einem vollständigen Exemplar Ihnen übersenden könte;
+                           nun gieng es aber in Augsburg unerwartet langsam, und noch imer sind
+                           die letzten Gedichte, Titel, Inhaltsanzeige, das Sündenregister von Druck-
+                           fehlern und der Index nicht gedruckt. Alles zusamen erhalten
+                           Sie nun, sobald es fertig ist, und dan wage ich es auch,
+                           hinaufusend auf Ihr erprobtes, hilfreiches Wohlwollen einen Probe-
+                           druck der ersten Charte. Leider muß ich sagen, der ersten: den auf
+                           einmal hat sich Cotta's Sin geändert; die schon fertige Bodensee karte
+                           (eben diese erste) soll doch dazu; das Rheinthal, und am Rande Hohentwiel,
+                           Heiligenberg u. die Waldburg mit den nächsten Umgebungen auf eine
+                           zweite Charte. Aber beide will er einer Revision unterwerfen lassen
+                           und als ich ihm gesagt, daß ich es gewagt Sie um diesen grossen Liebes-
+                           dienst zu bitten, so ergriff er dieß mit beiden Händen. Es folgt also
+                           jenes, Ihnen schon bekante, Blatt mit der nächsten Sendung.
+                           Uhland, mit dem ich heute einem fröhlichen Mahl auf unsrem
+                           Museum beigewohnt, dankt von ganzem Herzen für Ihre innigen Grüsse
+                           und ich habe von Ihm, Ema und meiner lieben Sophie die herzlichsten
+                           Empfehlungen zu schreiben. Meine l. Frau malt sich, nach den Umrissen
+                           die ich ihr gegeben, die villa Epponis und den schönen See, den
+                           sie kaum im Profil gesehen hat, schon lange aus, den sie weiß, daß
+                           eine Einladung von Ihnen kein blosses Compliment ist. Sie
+                           sind also nicht sicher, daß wir nicht in einem der künftigen Herbste
+                           angerückt komen! Bis dahin empfiehlt sich meine liebe Frau
+                           der Fortdauer Ihres gewogenen Andenkens dringend,</p>
+                        
+                        <p>
+                           Ich eile zu Ihrem aureus; gleich nach dem Empfang Ihres zweiten lieben
+                           Briefes lief ich zu Uhland und Lebret; jener aber ist dieser Materie fremd.
+                           Dagegen hat Herr Lebret (der kürzlich von unsrem König mit dem
+                           Kronorden geschmückt worden ist) mir das beiliegende, ein wenig
+                           orakelhafte Gutachten gestellt (er ist nehmlich Inspector des hies. Münz-
+                           cabinets). Seine Hauptquelle ist, was er mir mündlich nicht verschwiegen
+                           hat, Muratori. Ich selbst habe gar kein Urtheil; aber noch fallen mir
+                           zwei Münzfreunde hier ein, die ich auch befragen will. Der erste
+                           ist mein Bruder, Director beim Justizministerium; ich zweifle aber, ob
+                           seine Kentniße sich in dieses Gebiet erstrecken und weiß nur daß er die
+                           vollständigste Wallensteins Thaler=Samlung hat, die vielleicht irgend-
+                           wo existirt. Der andre ist ein Herr Binder aus Augsburg, ein ver-
+                           möglicher Exkaufman, der hier privatisirt, und einen kleinen Handel
+                           mit Münzen aller Art treibt, auch eine Samlung besitzen soll.
+                           Wißen diese etwas, so erhalten Sie sogleich Kunde.
+                           Herrn Andler habe ich auch wieder wegen des Baienburgischen
+                           Geschlechtes besucht; aber er hat durchaus den Namen nirgends finden
+                           können. –
+                           Wie freundlich gedenken Sie unsres Herbstes! Er war vom herrlich-
+                           sten Wetter begünstigt, und fiel reichlicher aus als man bei sehr
+                           kühnen Hofnungen erwartet hatte; auch der Qualität nach ist er
+                           zu den beßern zu rechnen, was schon daraus zu schließen ist, daß
+                           aller verkauft wurde und die nicht allzuniedrigen Preiße (von
+                           12–50 f) am Ende noch hinaufgingen. – Wen der Wein auf Ihrer
+                           schönen Villa geworden ist wie jener rothe, funkelnde, den Sie
+                           mir aus dem großen gläsernen Humpen so reichlich einschenkten,
+                           so wünsche ich Ihnen wahrlich Glück!
+                           Wie viel Ehre wird von Ihnen Herrn Abels Bildern erwiesen!
+                           Der sehr gute, junge Man war außer sich vor Freuden, als er
+                           von mir hörte, daß Sie dieselben Ihrer Aufmerksamkeit würdigen.
+                           Er wollte sich die Freiheit nehmen, Ihnen selbst zu schreiben; ich
+                           weiß nicht ob es geschehen.</p>
+                        
+                        <p>
+                           Letzthin war Sülpiz Boißerée bei mir, und da er hörte, daß ich von
+                           einem Briefe durch Sie erfreut worden und ungesäumt antworten werde,
+                           gab er mir die angelegentlichsten Empfehlungen auf, und zugleich den
+                           Auftrag, bei Ihnen innigst verehrter Herr Baron, anzufragen, ob Sie
+                           definitiv wünschten, daß Herr Weng die Bilder des Weingartner
+                           Codex lithographire. Dieser ist jezt nach München gereiset, würde das
+                           Geschäft aber ohne Anstand dort vollenden.
+                           Ich muß schließen da die Poststunde mahnt. – Ich durchlaufe Ihre
+                           beiden Briefe noch einmal, ob ich nichts vergessen habe. Ich finde
+                           nichts, als daß ich nicht weiß, wie ich eine solche Gesinnung von Ihrer
+                           Seite verdient habe und verdienen kann!
+                           Eins habe ich doch vergessen; von der angenehmen Überraschung
+                           zu sagen, die mir Ihre Appenzellerinnen neben meinen Romanzen
+                           verursacht haben, und von der noch angenehmern, daß Ihnen diese meine
+                           Arbeit nicht mißfallen hat. Ich will es nur gestehen; ich hatte sie
+                           zu Eppishausen in der Tasche, aber nicht das Herz, sie herauszuziehen.
+                           doch ich muß enden.
+                           Voll von Dank, Verehrung und Liebe, hochzuverehrender
+                           Herr Baron! ewig
+                           Ihr
+                           NB. Der Conradus rex romanorum II. ist Conradus filius Heinrici III. electus 1089
+                           coronatus aquisgrani 1092. florentiae 1101. ibique sepultus. dieser hat das siglum
+                           mit d. legende prima sedes bei strada 418.
+                           Stuttgart den 12ten Nov. 1826.
+                           G. Schwab.</p>
+                        
+                        <p>
+                           Sr Hochwohlgeboren
+                           dem Herrn Geheimen Rath pp
+                           Freiherrn von Laßberg
+                           auf
+                           Eppishausen
+                           im Thurgau
+                           über Constanz.</p>
+                        
+                        <p>
+                           11465
+                           den 11 Nov. 26.
+                           Hochverehrtester Herr Professor,
+                           Es ist gewiß nicht Mangel an Eifer, der mich bewegt, Euer
+                           Wohlgebohrn gleich mit einem allzuabsolutklingenden
+                           Non liquet! zu begrüssen. Aber leyder stim̄t alles
+                           in dem Ergebniß überein: Nein! dieß ist kein Hohen-
+                           staufischer aureus – 1) Netto die Grösse u. das Gewicht ei-
+                           nes Dukaten. Mein Friederich II.*) – Sie sollen ihn gegen den
+                           Conrad halten, wenn er hieher wandern darf 2) Conra-
+                           du. Rex Romanorunm. Wie vil Worte für diese Zeit!
+                           3) Das M? Ich gebe Ihnen dagegen ein H. ein C. u. was nicht
+                           sonst? Sie errathen ohne mich, daß dies willkührliche Münz-
+                           Zeichen, wobei jede andre Übereinkunft, als gerade die frag-
+                           liche zu Grunde liegt. 4) Das treugegebene Siglum – ist
+                           das Zeichen von Genua, welches ein Castell mit drei Thür-
+                           men abbilden soll. Damit ist aber auch der Conrad gegeben,
+                           er mag nun der Sage, oder der Geschichte angehören. Die
+                           *) Lebret besitzt eine Goldmünze von Kaiser Friedrich II, wie er
+                           mir gesagt.</p>
+                        
+                        <p>
+                           1363 folgte auf Simon, der 5te Dux Gabriel Adorno u: blieb bis 1370 worauf
+                           Dominico Fregoso folgte.
+                           Die legende auf dem Revers ist: Dux Ianuensium quintus. [unlesbar].
+                           SilberMünzen des 16ten u. ff. Jahrhunderte neñen ihn
+                           ausdrüklich Conrad den Zweiten, den Gründer u. Be-
+                           schüzer dieser Stadt. 5) DVX nemlich Ianuensi-
+                           um welches aber nicht mehr auf Conrad geht, wie
+                           der Beisaz lehrt Primus † u. dieß ist Simon Boccane-
+                           gra erwehlt 1339. aber von den bösen Republicanern
+                           1344. wieder vertrieben - doch als Quartus wieder erwehlt
+                           u. 1363. mit Gift hingerichtet. - wiewol hierüber noch
+                           manches zu eriñern wäre. Von Oct. Strada kein
+                           Wort, damit ich nicht eigensinnig erscheine. Indeß tröstet
+                           mich die erleuchtete Bemerkung der 2ten Seite: einmal
+                           wegen dem offenbar in einem neueren Stile gearbei-
+                           teten Kranze. U. am Ende soll ja nicht Ich sondern
+                           Sie erkeñen. Darf ich hinzusezen auch Hr. D. Uhland,
+                           der bei Hohenstaufen so sehr betheiligt ist?. Bleiben Sie also
+                           einstweilen Fürsprecher, u. lassen Sich die Münze zur Selbst-
+                           ansicht senden. - Sonst mit aller Begeisterung für Sie
+                           u. Ihren Zauber mit wahrer Verehrung Ihr Lebret.
+                           † diesen Beisatz von dem Ihr Schreiben nichts erwähnt, hat
+                           Lebt. auf andern-Münzen gefunden</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

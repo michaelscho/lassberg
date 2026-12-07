@@ -1,0 +1,265 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Jakob Horner (15.02.1820).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong>92</p>
+                        <p><strong>Registernummer (Harris): </strong>338</p>
+                        <p><strong>Gedruck in: </strong><a href="-">H. Blümmer, Aus Briefen an J.J. Horner (1773-1831). In: Zürcher Taschenbuch NP 14
+                              (1891), S. 1-26, S. 20/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>XCII.
+                           <br>Wolgeborner,
+                           <br>insonders hochverehrter Herr und Freund!
+                           <br>Hier beiliegend habe ich die Ehre Ihnen ein Exemplar d. ersten
+                           <br>Bandes meines Liedersaal für die Bibliotheke auf der Wasserkirche
+                           <br>zu übermachen; weil ich nicht weiß wie die Bücher dort gebunden werden
+                           <br>konnte ich es nicht anders machen. Auch kann ich in diesem Augenblike
+                           <br>nicht finden; welche Bogen Euere Wolgeboren shon haben; werde
+                           <br>also die fehlenden nachsenden. Ich bin so frei auch ein Exemplar für Hr
+                           <br>Hr Prof: v. Orelly beizulegen. Was meine bei Ihnen noch seit
+                           <br>der lezten Büchersendung ausstehende Schuld betrift; so hielte ich es
+                           <br>nicht der Mühe wert für eine so kleine Summe einen Wechsel zu
+                           <br>machen; ich lege daher einen auf 50 fl Rheinish bei, mit der Bitte
+                           <br>mir den Übershuß gut zu behalten. Ich würde Ihnen den
+                           <br>Homer d. Argl: May zum betrachten gesandt haben; wenn nicht mein
+                           <br>alter Freund Profr: Hug in Freiburg denselben wirklich bei Handen</p>
+                        
+                        <p>
+                           <br>hatte, so bald er zurükkömmt sollen Sie ihn haben. Das beste daran
+                           <br>sind ohne zweifel die Scholien zur Odyssee. von dem Texte
+                           <br>der Jlias sind kaum 800 Verse gerettet, und diese enthalten
+                           <br>einige, aber nicht sehr wichtige var: Lect: die bilder sind als
+                           <br>kunstgegenstand wichtig, könnten aber für den Preiß von 80 th.
+                           <br>mehr ausgefüret sein. Nun ist auch ein Specimen der Gothisch
+                           <br>Codd: rescript: erschienen, mit der Haupt Ausgabe wird es wol noch
+                           <br>eine Weile anstehen; mir scheint der gute Mann scheuet
+                           <br>sich in ein Wasser zu gehen, dem er nicht auf d. Grund siehet.
+                           <br>dabei kommen denn wie gewönlich mehrere Trompeter Stükch zum
+                           <br>Vorschein! universus mundus exercet histrioniam! –
+                           <br>H. M. Usteri wird Jhnen von dem Wunsche d. H: Minister v. Stein
+                           <br>gesproch haben, eine neue Ausgabe d. Maness: Kodex z. veranstalten,
+                           <br>und hielt es nicht für so schwer die Hdschft: aus Paris zu bekommen:</p>
+                        
+                        <p>
+                           <br>allein, H. Hase's Gutachten aus Paris häuft eine Menge Discrimmina
+                           <br>auf unter welchen die Furcht: die Teutschen möchten dn Codex nicht
+                           <br>zurükstellen, oben an steht. Ich habe nun als Medium vorgeschlagen,
+                           <br>daß die Handschrift nach Zürich als einen neutralen Ort gesendet werde,
+                           <br>in welchem Falle die dortige Regg: für die Zurükgabe gut stehen
+                           <br>müßte, und habe ds Zutrauen zu Ihrer Regierung, dß sie Patriotismus
+                           <br>genug besizt, dieses zu tun. Was sagen Sie dazu? Vederemo!
+                           <br>Ich weiß nicht, ob ich zu der auf den 18 &amp; 19 dieses angesagten Versteigerung
+                           <br>auf dr Korherren, nicht zu spät komme? Ist es noch Zeit; so bin ich
+                           <br>so frei Sie Verehrtester Herr! abermals um Ihre gütige Verwendung
+                           <br>für mich in dieser Angelegenheit zu bitten, u. überlaße die Preise
+                           <br>ganz Ihrer eigenen Ansicht, nur bei No. 946 /: dem Thesaurus ds
+                           <br>Heinrich Stephanus :/ möchte ich nicht über 4 Louisd'ors mitgehen.
+                           <br>Voriges Jar erhielt ich durch H. M. Maurer mehrere Werke aus der damaligen</p>
+                        
+                        <p>
+                           <br>Versteigerung, aber keine Rechnung dazu; ich habe zwar H. Prof. v.
+                           <br>Orellj ersucht H. M. Maurer in meinem Namen gefälligst hierauf
+                           <br>zu erinneren: allein, keine Antwort erhalten; wünschte aber recht
+                           <br>sehr diesen Gegenstand zu berichtigen. Verzeihen Sie doch meine, bei=
+                           <br>nah an Unbescheidenheit gränzende Überlast mit Aufträgen! Sollten
+                           <br>Sie nicht sehr beweilt sein, der Versteigerung beizu wonen; so bitte ich
+                           <br>den Auftrag H. Pfarrer Bleuler zu überlaßen, welcher sich zu Comissionen
+                           <br>dsfalls angebotn hat, den ich aber nicht d. Ehre habe zu kennen.
+                           <br>Mit vollkommenster Hochachtung
+                           <br>Eur Wolgeboren!
+                           <br>Eppishausen am 15. febr 1820.
+                           <br>gehorsamer Diener
+                           <br>J v Laßberg
+                           <br>N. S. Die H. H. Caspar Schultheß &amp; Comp, welche mit
+                           <br>den H H Macaire zu Costanz viele Geschäfte machn, werdn ds Wechselchn gerne für
+                           <br>voll annehmen.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           XCII.
+                           Wolgeborner,
+                           insonders hochverehrter Herr und Freund!
+                           Hier beiliegend habe ich die Ehre Ihnen ein Exemplar d. ersten
+                           Bandes meines Liedersaal für die Bibliotheke auf der Wasserkirche
+                           zu übermachen; weil ich nicht weiß wie die Bücher dort gebunden werden
+                           konnte ich es nicht anders machen. Auch kann ich in diesem Augenblike
+                           nicht finden; welche Bogen Euere Wolgeboren shon haben; werde
+                           also die fehlenden nachsenden. Ich bin so frei auch ein Exemplar für Hr
+                           Hr Prof: v. Orelly beizulegen. Was meine bei Ihnen noch seit
+                           der lezten Büchersendung ausstehende Schuld betrift; so hielte ich es
+                           nicht der Mühe wert für eine so kleine Summe einen Wechsel zu
+                           machen; ich lege daher einen auf 50 fl Rheinish bei, mit der Bitte
+                           mir den Übershuß gut zu behalten. Ich würde Ihnen den
+                           Homer d. Argl: May zum betrachten gesandt haben; wenn nicht mein
+                           alter Freund Profr: Hug in Freiburg denselben wirklich bei Handen</p>
+                        
+                        <p>
+                           hatte, so bald er zurükkömmt sollen Sie ihn haben. Das beste daran
+                           sind ohne zweifel die Scholien zur Odyssee. von dem Texte
+                           der Jlias sind kaum 800 Verse gerettet, und diese enthalten
+                           einige, aber nicht sehr wichtige var: Lect: die bilder sind als
+                           kunstgegenstand wichtig, könnten aber für den Preiß von 80 th.
+                           mehr ausgefüret sein. Nun ist auch ein Specimen der Gothisch
+                           Codd: rescript: erschienen, mit der Haupt Ausgabe wird es wol noch
+                           eine Weile anstehen; mir scheint der gute Mann scheuet
+                           sich in ein Wasser zu gehen, dem er nicht auf d. Grund siehet.
+                           dabei kommen denn wie gewönlich mehrere Trompeter Stükch zum
+                           Vorschein! universus mundus exercet histrioniam! –
+                           H. M. Usteri wird Jhnen von dem Wunsche d. H: Minister v. Stein
+                           gesproch haben, eine neue Ausgabe d. Maness: Kodex z. veranstalten,
+                           und hielt es nicht für so schwer die Hdschft: aus Paris zu bekommen:</p>
+                        
+                        <p>
+                           allein, H. Hase's Gutachten aus Paris häuft eine Menge Discrimmina
+                           auf unter welchen die Furcht: die Teutschen möchten dn Codex nicht
+                           zurükstellen, oben an steht. Ich habe nun als Medium vorgeschlagen,
+                           daß die Handschrift nach Zürich als einen neutralen Ort gesendet werde,
+                           in welchem Falle die dortige Regg: für die Zurükgabe gut stehen
+                           müßte, und habe ds Zutrauen zu Ihrer Regierung, dß sie Patriotismus
+                           genug besizt, dieses zu tun. Was sagen Sie dazu? Vederemo!
+                           Ich weiß nicht, ob ich zu der auf den 18 &amp; 19 dieses angesagten Versteigerung
+                           auf dr Korherren, nicht zu spät komme? Ist es noch Zeit; so bin ich
+                           so frei Sie Verehrtester Herr! abermals um Ihre gütige Verwendung
+                           für mich in dieser Angelegenheit zu bitten, u. überlaße die Preise
+                           ganz Ihrer eigenen Ansicht, nur bei No. 946 /: dem Thesaurus ds
+                           Heinrich Stephanus :/ möchte ich nicht über 4 Louisd'ors mitgehen.
+                           Voriges Jar erhielt ich durch H. M. Maurer mehrere Werke aus der damaligen</p>
+                        
+                        <p>
+                           Versteigerung, aber keine Rechnung dazu; ich habe zwar H. Prof. v.
+                           Orellj ersucht H. M. Maurer in meinem Namen gefälligst hierauf
+                           zu erinneren: allein, keine Antwort erhalten; wünschte aber recht
+                           sehr diesen Gegenstand zu berichtigen. Verzeihen Sie doch meine, bei=
+                           nah an Unbescheidenheit gränzende Überlast mit Aufträgen! Sollten
+                           Sie nicht sehr beweilt sein, der Versteigerung beizu wonen; so bitte ich
+                           den Auftrag H. Pfarrer Bleuler zu überlaßen, welcher sich zu Comissionen
+                           dsfalls angebotn hat, den ich aber nicht d. Ehre habe zu kennen.
+                           Mit vollkommenster Hochachtung
+                           Eur Wolgeboren!
+                           Eppishausen am 15. febr 1820.
+                           gehorsamer Diener
+                           J v Laßberg
+                           N. S. Die H. H. Caspar Schultheß &amp; Comp, welche mit
+                           den H H Macaire zu Costanz viele Geschäfte machn, werdn ds Wechselchn gerne für
+                           voll annehmen.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

@@ -1,0 +1,373 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Karl Alois Fickler an Joseph von Laßberg (16.08.1853).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Freiburg i.Br., Universitätsbibliothek, Autograph Nr. 1612</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>3164</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/autogr1612/">https://dl.ub.uni-freiburg.de/diglit/autogr1612/</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Manheim 16 August 1853.
+                           <br>Hochverehrtester Freiherr
+                           <br>freundlichster Göner und Herr!
+                           <br>Gestern Abend erhielt ich Ihren verehrten Brief vom 21/7 - 13/8 und
+                           <br>drücke ungesäumt zuerst meine Freude aus, daß die
+                           <br>Besorgniß, Sie möchten unwohl sein, welche durch Ihr
+                           <br>längeres Schweigen erregt war, von Ihnen selbst gehoben
+                           <br>wurde. Zwar hatte ich von den hohen Besuchen gelesen,
+                           <br>welche Ihren Verehrern gewiß mehr Freude machten, als Ihnen,
+                           <br>allein könten diese nicht dem Wiedergenesenden gelten?
+                           <br>An diese Freudenbezeugung aber muß sich leider eine Reihe
+                           <br>Selbstanklagen schließen. Einmal hatte mich in der That in
+                           <br>Baden das Andenken an Sie und dessen, was Sie für
+                           <br>die Wissenschaft gethan, so sehr überwältigt, daß ich
+                           <br>auf die Gefahr hin, Ihre Bescheidenheit zu verlezen,
+                           <br>oder aus Molaßsandstein ein Denkmal auszuführen,
+                           <br>welches in Marmor gesezt sein sollte, Ihr Lebensbild
+                           <br>an eine Reihe Fürstenberg'scher Skizzen anschloß.
+                           <br>Als Entschuldigung möge mir dienen, daß, wen je
+                           <br>– was ich doch bezweifle – jene Zeilen, die Zahl
+                           <br>der Verehrer gemehrt haben sollten, die zu Ihrem
+                           <br>gastlichem Size wallten, ich mich der Hoffnung hin-
+                           <br>geben durfte, Sie werden die kleine Last um deswillen
+                           <br>leichter tragen, weil in derselben eine Ehre der Wissenschaft
+                           <br>liegt, deren würdiger Vertreter Sie sind, einer Wissen-
+                           <br>schaft, die bisher ja so sehr Aschenbrödel war, daß ihre
+                           <br>Jünger froh sein durften, wen die Großen dieser Erde sie
+                           <br>nur – für unschädliche Narren ansahen!
+                           <br>Aus diesem Gesichtspunkte müßen Sie mir nochmals verzeihen,
+                           <br>wen Sie Ihren Namen mit einem Verse aus Levin-Schückings
+                           <br>Lied in der Allgemeinen Zeitung aus einer gewissen
+                           <br>Reise nach Vorarlberg wiederklingen hören.
+                           <br>v.</p>
+                        
+                        <p>
+                           <br>Gerade auf dieser Reise aber führte mich, während Sie am
+                           <br>Anfange Ihres Briefes schrieben, das Dampfboot unter
+                           <br>den Thürmen Ihres Schloßses vorüber, ohne daß die
+                           <br>knappe Zeit mir vergön̄t hätte, bei Ihnen, und auf Heiligenberg
+                           <br>persönlich meine Verehrung darzubringen.
+                           <br>Ich hatte von Baden-Baden aus gerade noch so viel Zeit übrig,
+                           <br>in Schaffhausen auf archivalische Entdeckungen auszu-
+                           <br>gehen, von Eschenz ab bei Herrn Zeerleder einen Abendbesuch
+                           <br>zu machen und im Bregenzerwalde etwas Bergluft zu schlürfen.
+                           <br>Den Schluß der Reise machte eine Rückfahrt von 101 Stunden
+                           <br>in 26 Tagesstunden und doch kam ich einen Tag zu spät
+                           <br>aus der verstatteten Som̄erferienzeit zurück.
+                           <br>Daß ich in Schaffhausen nicht feierte, mögen Sie daraus
+                           <br>entnehmen, daß ich über ein Duzend unbekan̄ter Urkunden
+                           <br>aus dem XI-XIII Jahrhundert abschrieb, oder auszog.
+                           <br>Ich seze die Regesta einiger der wichtigern her, damit
+                           <br>Sie, wen̄ Sie die Abschriften wünschen, die betr.
+                           <br>Anzahl Bogen Ihres Urkundenpapirs mir überschicken mögen.
+                           <br>1. 1050. 1 Merz Hilzingen. Eberhard der Selige tauscht mit Herzog
+                           <br>Berthold v. Zäringen, als Vogt der bambergischen Kirchengüter
+                           <br>bei Schaffhausen, Güter aus. (Die einzige Urk. die wir von
+                           <br>Berhtolt I haben)
+                           <br>2. 1045 Heinrich III verleiht Eberh. d. Sel. das Münzrecht in Schaffhausen.
+                           <br>Colon. VI Id. Julii.
+                           <br>3. 1080 Gregor VII an̄ulirt die von seinem Vorgänger d. Grafen Eberhard
+                           <br>überlaßsene Kastvogtei u Abtsbesezung in Allerheiligen.
+                           <br>4. 1059 Heinr. IV giebt d. Grafen Eberhard das Münzrecht
+                           <br>in Kirchheim.</p>
+                        
+                        <p>
+                           <br>5. 1122. Erzb. Bruno v. Trier schlichtet einen Zwist
+                           <br>zw. Kloster Allerhl. und seinem Kastvogte u bestim̄t
+                           <br>dessen Rechte.
+                           <br>6. 1120(?) Bisch. Otto v. Bamberg best. den ad 1 angef. Tausch.
+                           <br>etc. etc.
+                           <br>Wen̄ Sie diese Bogen mit den für Constanz so erheblichen
+                           <br>Manuscripten mir senden, so werden Sie mich äußerst
+                           <br>verbinden, wen̄ Sie Neugart beilegen kön̄en, wird meine
+                           <br>Dankesschuld sich nur noch steigern. Unsere Ferien begin̄en
+                           <br>erst den 8t September und von ihnen werde ich noch
+                           <br>einige Tage der ruhigen Ausarbeitung des fast im Sturme
+                           <br>Gewon̄enen hier widmen.
+                           <br>Vielleicht erhalte ich dan̄ noch einen Fingerzeig, wo
+                           <br>die Kloster Stein'schen Urkunden hingekom̄en
+                           <br>sind und jage diesen nach; – ich möchte
+                           <br>nemlich jezt um jeden Preis an den ältesten Hegau
+                           <br>gehen und an diesen, so Gott will, Constanz und
+                           <br>die Baar anschließen. Dan̄ klappe ich das Buch zu
+                           <br>und überlasse Anderes Andern.
+                           <br>Gestern erhielt ich von Bergman̄ einen Brief aus dem
+                           <br>croatischen Grenzlande mit folgender Stelle, die ich Ihnen
+                           <br>zur Ken̄tnißnahme mittheile:
+                           <br>„Meines Wissens hat Herr Baron v. Laßberg noch einen
+                           <br>ungedruckten Band von Trutpert Neugart, der wen̄ er
+                           <br>genügend ausgearbeitet ist, vielleicht durch die kaiserl.
+                           <br>Akademie herausgegeben werden kön̄te."
+                           <br>Doch ich denke Sie würden auf dieses Expediens nicht ge=
+                           <br>wartet haben, wen̄ Sie Lust hätten, ihn zu vollenden
+                           <br>und der Öffentlichkeit zu übergeben.</p>
+                        
+                        <p>
+                           <br>Stälin kon̄te ich leider in Stuttgart auch nicht besuchen;
+                           <br>seine Frau sprach ich einige Augenblicke in Fridrichshafen.
+                           <br>Ich habe ihm inzwischen vor einigen Tagen
+                           <br>von meinen Entdeckungen Nachricht gegeben u.
+                           <br>namentl. von ihm – wie bisher vergebl. von
+                           <br>Böhmer Aufschluß gesucht über die von Ihnen
+                           <br>mitgetheilte Habsburger Urkde, in welcher ein Samson als
+                           <br>Sohn Rudolfs v. Habsburg erwähnt ist.
+                           <br>Und nun empfangen Sie nochmals meinen Dank für die
+                           <br>Gewogenheit, mit der Sie mir so schäzbare Mittheilungen
+                           <br>machten und versprachen.
+                           <br>Das Zeerledersche Urkundenbuch von Bern werden Sie
+                           <br>wohl inzwischen erhalten haben; ich hoffe es nach Ihnen zu
+                           <br>bekom̄en.
+                           <br>Die bischöfl. Const. Urk. über den Pfarrsaz von Frickingen
+                           <br>hat gar bald seine Frucht getragen, indem wir des Grafen
+                           <br>Hug Sohn sobald darauf als Pfarrer in Frickingen treffen.
+                           <br>Durch die Heimathanweisung Hartman̄'s von Au haben Sie
+                           <br>eben wieder Ihren großen Verdiensten um den Schwäbischen
+                           <br>Min̄esang ein neues hinzugefügt.
+                           <br>Ich empfehle mich Ihrer fernern Gewogenheit und bin wie
+                           <br>im̄er mit unbegrenzter Verehrung
+                           <br>Ihr ergebenster
+                           <br>Fickler</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Manheim 16 August 1853.
+                           Hochverehrtester Freiherr
+                           freundlichster Göner und Herr!
+                           Gestern Abend erhielt ich Ihren verehrten Brief vom 21/7 - 13/8 und
+                           drücke ungesäumt zuerst meine Freude aus, daß die
+                           Besorgniß, Sie möchten unwohl sein, welche durch Ihr
+                           längeres Schweigen erregt war, von Ihnen selbst gehoben
+                           wurde. Zwar hatte ich von den hohen Besuchen gelesen,
+                           welche Ihren Verehrern gewiß mehr Freude machten, als Ihnen,
+                           allein könten diese nicht dem Wiedergenesenden gelten?
+                           An diese Freudenbezeugung aber muß sich leider eine Reihe
+                           Selbstanklagen schließen. Einmal hatte mich in der That in
+                           Baden das Andenken an Sie und dessen, was Sie für
+                           die Wissenschaft gethan, so sehr überwältigt, daß ich
+                           auf die Gefahr hin, Ihre Bescheidenheit zu verlezen,
+                           oder aus Molaßsandstein ein Denkmal auszuführen,
+                           welches in Marmor gesezt sein sollte, Ihr Lebensbild
+                           an eine Reihe Fürstenberg'scher Skizzen anschloß.
+                           Als Entschuldigung möge mir dienen, daß, wen je
+                           – was ich doch bezweifle – jene Zeilen, die Zahl
+                           der Verehrer gemehrt haben sollten, die zu Ihrem
+                           gastlichem Size wallten, ich mich der Hoffnung hin-
+                           geben durfte, Sie werden die kleine Last um deswillen
+                           leichter tragen, weil in derselben eine Ehre der Wissenschaft
+                           liegt, deren würdiger Vertreter Sie sind, einer Wissen-
+                           schaft, die bisher ja so sehr Aschenbrödel war, daß ihre
+                           Jünger froh sein durften, wen die Großen dieser Erde sie
+                           nur – für unschädliche Narren ansahen!
+                           Aus diesem Gesichtspunkte müßen Sie mir nochmals verzeihen,
+                           wen Sie Ihren Namen mit einem Verse aus Levin-Schückings
+                           Lied in der Allgemeinen Zeitung aus einer gewissen
+                           Reise nach Vorarlberg wiederklingen hören.
+                           v.</p>
+                        
+                        <p>
+                           Gerade auf dieser Reise aber führte mich, während Sie am
+                           Anfange Ihres Briefes schrieben, das Dampfboot unter
+                           den Thürmen Ihres Schloßses vorüber, ohne daß die
+                           knappe Zeit mir vergön̄t hätte, bei Ihnen, und auf Heiligenberg
+                           persönlich meine Verehrung darzubringen.
+                           Ich hatte von Baden-Baden aus gerade noch so viel Zeit übrig,
+                           in Schaffhausen auf archivalische Entdeckungen auszu-
+                           gehen, von Eschenz ab bei Herrn Zeerleder einen Abendbesuch
+                           zu machen und im Bregenzerwalde etwas Bergluft zu schlürfen.
+                           Den Schluß der Reise machte eine Rückfahrt von 101 Stunden
+                           in 26 Tagesstunden und doch kam ich einen Tag zu spät
+                           aus der verstatteten Som̄erferienzeit zurück.
+                           Daß ich in Schaffhausen nicht feierte, mögen Sie daraus
+                           entnehmen, daß ich über ein Duzend unbekan̄ter Urkunden
+                           aus dem XI-XIII Jahrhundert abschrieb, oder auszog.
+                           Ich seze die Regesta einiger der wichtigern her, damit
+                           Sie, wen̄ Sie die Abschriften wünschen, die betr.
+                           Anzahl Bogen Ihres Urkundenpapirs mir überschicken mögen.
+                           1. 1050. 1 Merz Hilzingen. Eberhard der Selige tauscht mit Herzog
+                           Berthold v. Zäringen, als Vogt der bambergischen Kirchengüter
+                           bei Schaffhausen, Güter aus. (Die einzige Urk. die wir von
+                           Berhtolt I haben)
+                           2. 1045 Heinrich III verleiht Eberh. d. Sel. das Münzrecht in Schaffhausen.
+                           Colon. VI Id. Julii.
+                           3. 1080 Gregor VII an̄ulirt die von seinem Vorgänger d. Grafen Eberhard
+                           überlaßsene Kastvogtei u Abtsbesezung in Allerheiligen.
+                           4. 1059 Heinr. IV giebt d. Grafen Eberhard das Münzrecht
+                           in Kirchheim.</p>
+                        
+                        <p>
+                           5. 1122. Erzb. Bruno v. Trier schlichtet einen Zwist
+                           zw. Kloster Allerhl. und seinem Kastvogte u bestim̄t
+                           dessen Rechte.
+                           6. 1120(?) Bisch. Otto v. Bamberg best. den ad 1 angef. Tausch.
+                           etc. etc.
+                           Wen̄ Sie diese Bogen mit den für Constanz so erheblichen
+                           Manuscripten mir senden, so werden Sie mich äußerst
+                           verbinden, wen̄ Sie Neugart beilegen kön̄en, wird meine
+                           Dankesschuld sich nur noch steigern. Unsere Ferien begin̄en
+                           erst den 8t September und von ihnen werde ich noch
+                           einige Tage der ruhigen Ausarbeitung des fast im Sturme
+                           Gewon̄enen hier widmen.
+                           Vielleicht erhalte ich dan̄ noch einen Fingerzeig, wo
+                           die Kloster Stein'schen Urkunden hingekom̄en
+                           sind und jage diesen nach; – ich möchte
+                           nemlich jezt um jeden Preis an den ältesten Hegau
+                           gehen und an diesen, so Gott will, Constanz und
+                           die Baar anschließen. Dan̄ klappe ich das Buch zu
+                           und überlasse Anderes Andern.
+                           Gestern erhielt ich von Bergman̄ einen Brief aus dem
+                           croatischen Grenzlande mit folgender Stelle, die ich Ihnen
+                           zur Ken̄tnißnahme mittheile:
+                           „Meines Wissens hat Herr Baron v. Laßberg noch einen
+                           ungedruckten Band von Trutpert Neugart, der wen̄ er
+                           genügend ausgearbeitet ist, vielleicht durch die kaiserl.
+                           Akademie herausgegeben werden kön̄te."
+                           Doch ich denke Sie würden auf dieses Expediens nicht ge=
+                           wartet haben, wen̄ Sie Lust hätten, ihn zu vollenden
+                           und der Öffentlichkeit zu übergeben.</p>
+                        
+                        <p>
+                           Stälin kon̄te ich leider in Stuttgart auch nicht besuchen;
+                           seine Frau sprach ich einige Augenblicke in Fridrichshafen.
+                           Ich habe ihm inzwischen vor einigen Tagen
+                           von meinen Entdeckungen Nachricht gegeben u.
+                           namentl. von ihm – wie bisher vergebl. von
+                           Böhmer Aufschluß gesucht über die von Ihnen
+                           mitgetheilte Habsburger Urkde, in welcher ein Samson als
+                           Sohn Rudolfs v. Habsburg erwähnt ist.
+                           Und nun empfangen Sie nochmals meinen Dank für die
+                           Gewogenheit, mit der Sie mir so schäzbare Mittheilungen
+                           machten und versprachen.
+                           Das Zeerledersche Urkundenbuch von Bern werden Sie
+                           wohl inzwischen erhalten haben; ich hoffe es nach Ihnen zu
+                           bekom̄en.
+                           Die bischöfl. Const. Urk. über den Pfarrsaz von Frickingen
+                           hat gar bald seine Frucht getragen, indem wir des Grafen
+                           Hug Sohn sobald darauf als Pfarrer in Frickingen treffen.
+                           Durch die Heimathanweisung Hartman̄'s von Au haben Sie
+                           eben wieder Ihren großen Verdiensten um den Schwäbischen
+                           Min̄esang ein neues hinzugefügt.
+                           Ich empfehle mich Ihrer fernern Gewogenheit und bin wie
+                           im̄er mit unbegrenzter Verehrung
+                           Ihr ergebenster
+                           Fickler</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.48777778,8.46611111], label: "Mannheim", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

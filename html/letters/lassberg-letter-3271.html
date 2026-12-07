@@ -1,0 +1,396 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (31.08.1808).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, </p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>n/a</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>25.
+                           <br>den 31 August. Morgens.
+                           <br>Dank dir angebetete Kolmie! daß du ungeachtet deiner vielen
+                           <br>Verhinderungen, dennoch einen Augenblik gefunden hast,
+                           <br>mir zu sagen, was ich tausendmal schon v. dir gehört habe,
+                           <br>und nie aufhören werde mit Entzüken v. meiner Einzigen zu
+                           <br>hören – daß du mich liebest und mein bist, ganz und einzig
+                           <br>mein – o Colmie! diese Worte sagen mir mehr als alles
+                           <br>übrige was du noch sagen könntest, und sie sind hin=
+                           <br>reichend mir Leben, Trost und Mut zu geben.
+                           <br>Ich freue mich über das schöne Wetter und durchwandle in
+                           <br>Gedanken mit dir alle die Laubgänge, welche dein Schloss
+                           <br>umgeben, size mit dir in allen Grotten und Lauben,
+                           <br>an allen Quellen, auf allen Bänken und unter jedem
+                           <br>Baume, in Erinnerung seliger Vergangenheit.</p>
+                        
+                        <p>
+                           <br>26.
+                           <br>Aus der lezten Zeitung wirst du mehr Neues erfaren
+                           <br>haben, als ich dir sagen kann, indess will ich doch aus einem
+                           <br>gestern erhaltenen Briefe des guten Postmeisters Stokar
+                           <br>einen Nachtrag liefern mit dem du deinen Podagrischen
+                           <br>Bruder regaliren kannst.
+                           <br>„ Voici un Morcéau d'Envellope d'une Lettre qui m'est
+                           <br>„ venue retour, parlaquelle vous verrez que Hartancourt
+                           <br>„ n'existe plus, il est mort à l'hopital de Rennes en
+                           <br>„ Bretagne. Nous ne sçavons rien de nos regiments
+                           <br>„ Suisses en Espagne, qui n'auront pas mal perdu
+                           <br>„ du Monde dans ce Pais la. Un Capitaine suisse,
+                           <br>„ d'ou je ne sçais, doit avoir écrit, qu'il ne lui</p>
+                        
+                        <p>
+                           <br>27.
+                           <br>„ restaient plus que 25 hommes de sa Compagnie. Des Voia=
+                           <br>„ geurs me dit on, ont debité hier: que Madrid avait eté
+                           <br>„ pris d'Assaut par les Insurgés. J'ai de la peine a le
+                           <br>„ Croire - toute fois l'on dit le Roi Joseph de Retour
+                           <br>„ a Baionne. Le petit Benvent /: Talleyrand :/ doit avoir
+                           <br>„ de l' Einquartierung chéz lui, savoir, le Exroy d'Espagne
+                           <br>„ avec cent Domestiques et cela pour avoir méconseillé
+                           <br>„ l'Entreprise d'espagne, et même refusé d'en expedier les
+                           <br>„ Aretés. Quelle fiere Punition pour un Rapace.
+                           <br>„ Hier l'ober Amtmann Renz de Blumenfeld a dit publique=
+                           <br>„ ment ici, que le Corps des Wirtembergeois, depuis les
+                           <br>„ Generaux jus qu'au dernier Officier, même sur une Lettre
+                           <br>„ trés obligeante du Roy, avaient refusé unanimément
+                           <br>„ et pour la deuxieme fois, de passer le Rhin et de</p>
+                        
+                        <p>
+                           <br>„ marcher en France, ou en Espagne, pas même au Camp
+                           <br>„ de Mayence, l'on dit que les Badois feront la même
+                           <br>„ Chose. J'espêre au reste que vous garderez ces bonnes
+                           <br>„ ou mauvaises Nouvelles dans votre petit Cercle; car
+                           <br>„ l'on aime pas a faire le Nouvelliste ici .
+                           <br>„ Ne m'oubliés pas s'il vous plait, auprès de Mlle. Max,
+                           <br>„ je fais toujours des Voeux pour sa Conservation, elle
+                           <br>„ pourrait bien en faire pour mon Rajeunissement,
+                           <br>„ je crois bonnement, si vous decouvriez au mont
+                           <br>„ Heiligenberg la fontaine de Jouvence, je laisserais
+                           <br>„ la Vignes, Champs et Jardins, pour m'y trainer a
+                           <br>„ pied. Je vous prie de vouloir bien presenter mon
+                           <br>„ Devouement respectueux a S. A. S. votre si bonne
+                           <br>„ Princesse, je me trouve toujours trés heureux de rece=</p>
+                        
+                        <p>
+                           <br>„ voir de ses Ordres, qui seront ponctuellement suivies.
+                           <br>„ Elle a bien voulu m'inviter a heiligenberg, si le tems
+                           <br>„ me le permet j'y irai; Comme je suis un petit Echan=
+                           <br>„ tillon de Laboureur, Jardinier et Vigneron et actuelle=
+                           <br>„ ment la Chasse, je ne puis pas dire positivement ce
+                           <br>„ que je ferai, je depens de differents autres Circonstances,
+                           <br>„ Comme le Mariage prochain de ma Niece, tout cela fait
+                           <br>„ un Ensemble qui lie et occupe. Je vous supose aussi
+                           <br>„ perché a heiligenberg, ou, si l'on y a eté une fois, l'on
+                           <br>„ ne peut s'empecher de souhaiter y revenir. Quel Sejour
+                           <br>„ delicieux que cela doit faire dans la belle saison! et
+                           <br>„ quand on se promene dans la grande Salle, quoique
+                           <br>„ un peu Caldo – l'on ne peut s'empecher d'avoir:</p>
+                        
+                        <p>
+                           <br>30.
+                           <br>„ eine Anwandlung d'Idées Chevaleresques, j'espere au reste
+                           <br>„ que vous ne porteres pas vos grands Eperons dans ce Pais,
+                           <br>„ qui nous ont causé tant d'Embarras au Comencement
+                           <br>„ de notre Voiage a Lausanne il y a quelques Années.
+                           <br>„ Je mene aussi un peu la Vie d'un vieux Ritter dans
+                           <br>„ ma Campagne de Stokerberg, mais je trouve bien peu
+                           <br>„ de Nourriture pour mon Esprit a penser, que de mes
+                           <br>„ Ancetres y ont demeuré. Ma petite Demeure s'est
+                           <br>„ trouvé cette Eté pour un Moment bien embellie par
+                           <br>„ la presence de la charmante Grande Duchesse Constantin
+                           <br>„ de Russie, la quelle par un Concours de petits Evenements
+                           <br>„ m'a honoré dernierement a son Passage de Schafhouse,
+                           <br>„ en acceptant un dejeuner chez moi. Quelle jolie et aimable Personne!
+                           <br>„ l'on peut reelement dire qu'elle honorerait touts les Etats, depuis
+                           <br>„ la Laitiere, jusqu'a la grande Duchesse. &amp;c. &amp;c. „</p>
+                        
+                        <p>
+                           <br>31.
+                           <br>Wir haben indessen erfaren daß die ersten 2 Battaillons badischer
+                           <br>Infanterie, unter Commando des Obersten v. Corbek, in Mez
+                           <br>eingerükt sind, wo auch die Nassauischen, Hessen Darmstädtsche
+                           <br>und Primatischen Contingente angelangt seien und zu =
+                           <br>sammen unter Commando eines Französchen Divisionairs ein
+                           <br>Corps v. 10.000 Mann Formiren werden.
+                           <br>Und nun genug Politik, lasse uns zu uns zurük
+                           <br>kehren meine Helene. Auch ich habe eine Tuberose
+                           <br>in meinem Zimmer stehen, an welcher schon 3 blumen
+                           <br>offen sind – alle Morgen um 6 Uhr stelle ich sie vors
+                           <br>Fenster und alle abend um 9 uhr wieder herein – ich denke
+                           <br>so oft ich ihren köstlichen Geruch einathme daß
+                           <br>du in jenem Augenblike vielleicht das nemliche
+                           <br>thust – ich werfe ihr Küsse zu, und wünsche daß</p>
+                        
+                        <p>
+                           <br>32
+                           <br>der Wind sie in dem süssen Duft der Blume z. dir trage.
+                           <br>Morgen gehe ich mit Autfenberg nach Unadingen um
+                           <br>die neue Flos einrichtung z. besichtigen, da bin ich viel
+                           <br>im Walde, und ich wähne immer dir näher zu sein
+                           <br>wenn ich im Schatten eines Waldes wandle. Omeine
+                           <br>Colma! ich darf nur meine Augen Schliessen; so steht
+                           <br>deine hohe Gestalt vor mir im dunkeln Schatten
+                           <br>der Fichten. Mögen diese Zeilen dich gesund und
+                           <br>stark durch hofnung antreffen! – Noch eins – daß
+                           <br>du dein Bett verändert hast, gefällt mir nicht, die
+                           <br>Stelle wo es stand wäre mir heilig gewesen. Aus
+                           <br>dem Einschlusse wirst du sehen, daß in wenig Tage
+                           <br>Bett und Schreibkasten an komen – wenn sie nur
+                           <br>auch nach deinem Wunsche ausgefallen sind, und
+                           <br>das hinein gehörige Bett gleich in Arbeit genomen
+                           <br>wird! – Ich umarme dich tausend mal mit dem
+                           <br>heiligen Kusse der treuesten heissesten Liebe. E.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           25.
+                           den 31 August. Morgens.
+                           Dank dir angebetete Kolmie! daß du ungeachtet deiner vielen
+                           Verhinderungen, dennoch einen Augenblik gefunden hast,
+                           mir zu sagen, was ich tausendmal schon v. dir gehört habe,
+                           und nie aufhören werde mit Entzüken v. meiner Einzigen zu
+                           hören – daß du mich liebest und mein bist, ganz und einzig
+                           mein – o Colmie! diese Worte sagen mir mehr als alles
+                           übrige was du noch sagen könntest, und sie sind hin=
+                           reichend mir Leben, Trost und Mut zu geben.
+                           Ich freue mich über das schöne Wetter und durchwandle in
+                           Gedanken mit dir alle die Laubgänge, welche dein Schloss
+                           umgeben, size mit dir in allen Grotten und Lauben,
+                           an allen Quellen, auf allen Bänken und unter jedem
+                           Baume, in Erinnerung seliger Vergangenheit.</p>
+                        
+                        <p>
+                           26.
+                           Aus der lezten Zeitung wirst du mehr Neues erfaren
+                           haben, als ich dir sagen kann, indess will ich doch aus einem
+                           gestern erhaltenen Briefe des guten Postmeisters Stokar
+                           einen Nachtrag liefern mit dem du deinen Podagrischen
+                           Bruder regaliren kannst.
+                           „ Voici un Morcéau d'Envellope d'une Lettre qui m'est
+                           „ venue retour, parlaquelle vous verrez que Hartancourt
+                           „ n'existe plus, il est mort à l'hopital de Rennes en
+                           „ Bretagne. Nous ne sçavons rien de nos regiments
+                           „ Suisses en Espagne, qui n'auront pas mal perdu
+                           „ du Monde dans ce Pais la. Un Capitaine suisse,
+                           „ d'ou je ne sçais, doit avoir écrit, qu'il ne lui</p>
+                        
+                        <p>
+                           27.
+                           „ restaient plus que 25 hommes de sa Compagnie. Des Voia=
+                           „ geurs me dit on, ont debité hier: que Madrid avait eté
+                           „ pris d'Assaut par les Insurgés. J'ai de la peine a le
+                           „ Croire - toute fois l'on dit le Roi Joseph de Retour
+                           „ a Baionne. Le petit Benvent /: Talleyrand :/ doit avoir
+                           „ de l' Einquartierung chéz lui, savoir, le Exroy d'Espagne
+                           „ avec cent Domestiques et cela pour avoir méconseillé
+                           „ l'Entreprise d'espagne, et même refusé d'en expedier les
+                           „ Aretés. Quelle fiere Punition pour un Rapace.
+                           „ Hier l'ober Amtmann Renz de Blumenfeld a dit publique=
+                           „ ment ici, que le Corps des Wirtembergeois, depuis les
+                           „ Generaux jus qu'au dernier Officier, même sur une Lettre
+                           „ trés obligeante du Roy, avaient refusé unanimément
+                           „ et pour la deuxieme fois, de passer le Rhin et de</p>
+                        
+                        <p>
+                           „ marcher en France, ou en Espagne, pas même au Camp
+                           „ de Mayence, l'on dit que les Badois feront la même
+                           „ Chose. J'espêre au reste que vous garderez ces bonnes
+                           „ ou mauvaises Nouvelles dans votre petit Cercle; car
+                           „ l'on aime pas a faire le Nouvelliste ici .
+                           „ Ne m'oubliés pas s'il vous plait, auprès de Mlle. Max,
+                           „ je fais toujours des Voeux pour sa Conservation, elle
+                           „ pourrait bien en faire pour mon Rajeunissement,
+                           „ je crois bonnement, si vous decouvriez au mont
+                           „ Heiligenberg la fontaine de Jouvence, je laisserais
+                           „ la Vignes, Champs et Jardins, pour m'y trainer a
+                           „ pied. Je vous prie de vouloir bien presenter mon
+                           „ Devouement respectueux a S. A. S. votre si bonne
+                           „ Princesse, je me trouve toujours trés heureux de rece=</p>
+                        
+                        <p>
+                           „ voir de ses Ordres, qui seront ponctuellement suivies.
+                           „ Elle a bien voulu m'inviter a heiligenberg, si le tems
+                           „ me le permet j'y irai; Comme je suis un petit Echan=
+                           „ tillon de Laboureur, Jardinier et Vigneron et actuelle=
+                           „ ment la Chasse, je ne puis pas dire positivement ce
+                           „ que je ferai, je depens de differents autres Circonstances,
+                           „ Comme le Mariage prochain de ma Niece, tout cela fait
+                           „ un Ensemble qui lie et occupe. Je vous supose aussi
+                           „ perché a heiligenberg, ou, si l'on y a eté une fois, l'on
+                           „ ne peut s'empecher de souhaiter y revenir. Quel Sejour
+                           „ delicieux que cela doit faire dans la belle saison! et
+                           „ quand on se promene dans la grande Salle, quoique
+                           „ un peu Caldo – l'on ne peut s'empecher d'avoir:</p>
+                        
+                        <p>
+                           30.
+                           „ eine Anwandlung d'Idées Chevaleresques, j'espere au reste
+                           „ que vous ne porteres pas vos grands Eperons dans ce Pais,
+                           „ qui nous ont causé tant d'Embarras au Comencement
+                           „ de notre Voiage a Lausanne il y a quelques Années.
+                           „ Je mene aussi un peu la Vie d'un vieux Ritter dans
+                           „ ma Campagne de Stokerberg, mais je trouve bien peu
+                           „ de Nourriture pour mon Esprit a penser, que de mes
+                           „ Ancetres y ont demeuré. Ma petite Demeure s'est
+                           „ trouvé cette Eté pour un Moment bien embellie par
+                           „ la presence de la charmante Grande Duchesse Constantin
+                           „ de Russie, la quelle par un Concours de petits Evenements
+                           „ m'a honoré dernierement a son Passage de Schafhouse,
+                           „ en acceptant un dejeuner chez moi. Quelle jolie et aimable Personne!
+                           „ l'on peut reelement dire qu'elle honorerait touts les Etats, depuis
+                           „ la Laitiere, jusqu'a la grande Duchesse. &amp;c. &amp;c. „</p>
+                        
+                        <p>
+                           31.
+                           Wir haben indessen erfaren daß die ersten 2 Battaillons badischer
+                           Infanterie, unter Commando des Obersten v. Corbek, in Mez
+                           eingerükt sind, wo auch die Nassauischen, Hessen Darmstädtsche
+                           und Primatischen Contingente angelangt seien und zu =
+                           sammen unter Commando eines Französchen Divisionairs ein
+                           Corps v. 10.000 Mann Formiren werden.
+                           Und nun genug Politik, lasse uns zu uns zurük
+                           kehren meine Helene. Auch ich habe eine Tuberose
+                           in meinem Zimmer stehen, an welcher schon 3 blumen
+                           offen sind – alle Morgen um 6 Uhr stelle ich sie vors
+                           Fenster und alle abend um 9 uhr wieder herein – ich denke
+                           so oft ich ihren köstlichen Geruch einathme daß
+                           du in jenem Augenblike vielleicht das nemliche
+                           thust – ich werfe ihr Küsse zu, und wünsche daß</p>
+                        
+                        <p>
+                           32
+                           der Wind sie in dem süssen Duft der Blume z. dir trage.
+                           Morgen gehe ich mit Autfenberg nach Unadingen um
+                           die neue Flos einrichtung z. besichtigen, da bin ich viel
+                           im Walde, und ich wähne immer dir näher zu sein
+                           wenn ich im Schatten eines Waldes wandle. Omeine
+                           Colma! ich darf nur meine Augen Schliessen; so steht
+                           deine hohe Gestalt vor mir im dunkeln Schatten
+                           der Fichten. Mögen diese Zeilen dich gesund und
+                           stark durch hofnung antreffen! – Noch eins – daß
+                           du dein Bett verändert hast, gefällt mir nicht, die
+                           Stelle wo es stand wäre mir heilig gewesen. Aus
+                           dem Einschlusse wirst du sehen, daß in wenig Tage
+                           Bett und Schreibkasten an komen – wenn sie nur
+                           auch nach deinem Wunsche ausgefallen sind, und
+                           das hinein gehörige Bett gleich in Arbeit genomen
+                           wird! – Ich umarme dich tausend mal mit dem
+                           heiligen Kusse der treuesten heissesten Liebe. E.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

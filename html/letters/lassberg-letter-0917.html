@@ -1,0 +1,268 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Jakob Horner (23.06.1824).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong>137</p>
+                        <p><strong>Registernummer (Harris): </strong>475</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>137.
+                           <br>14.
+                           <br>Wolgeborner Herr!
+                           <br>verehrter Freund!
+                           <br>Mit recht inniger Teilname sehe ich aus der zweiten Lieferung der griechischen
+                           <br>Altertümer, womit Sie die Güte hatten, mich neuerlich zu beschenken, die
+                           <br>fortschreitende Vervollkommenung dieses eben so schönen und nüzlichen als ange=
+                           <br>nemen Werkes, dem es an glüklichem Fortgang und Absaz nicht felen kann. Ich
+                           <br>glaube aber auch es demselben an mehr als einem Orte angesehen zu haben, daß es
+                           <br>das Schoßkind Ihrer Muße ist. Empfangen Sie meinen verbindlichsten Dank für
+                           <br>dieses schäzbare Andenken! Ich hofte dieser Tage es durch den zweiten Band
+                           <br>ds Liedersaales erwiedern, aber nicht ersezen, zu können: allein so wol der H Burgdorfer
+                           <br>mit dem Titelkupfer, als der Buchdruker mit der Vorrede, halten mich von einer
+                           <br>Woche zur andern hin. Ich habe in der Vorrede wieder einige Sänger vorgefürt, von
+                           <br>denen ich Ihnen Heinrich v. Klingenberg, als einen halben Zürcher zu besonderer
+                           <br>berüksichtigung empfele. Wenn Sie in den Urkunden ds großen Münsters, wo er Probst</p>
+                        
+                        <p>
+                           <br>wan Etwas über ihn auffinden sollten; so bitte ich recht inständig um deßen Mitteilung.
+                           <br>Er ist wol einer der merkwürdigsten Männer seiner Zeit und verdiente eine eigene
+                           <br>Biographie. Ich hoffe auch daß Sie mit dem Gehalte ds IIten Bandes zufrieden
+                           <br>sein werden, er scheint mir an poëts: Reichtume u. Mannigfaltigkeit dem Ersten
+                           <br>vorzugehen. Der Dritte, welcher den Schluß dieser Handschrift enthält, ist zum
+                           <br>Druke fertig: allein, ich bin entschloßen nicht eher damit anfangen zu laßen, bis
+                           <br>ich die lezte Zeile ds Zweiten in Händen habe. Nach und nach keren Mut und
+                           <br>Liebe zu der alten lieben Arbeit zu mir zurük: allein, ich füle es nur zu
+                           <br>sehr: non sum qualis eram, bonae sub Regno Cynarae! darum habe ich es
+                           <br>auch noch nicht gewagt, an die Exegese zum NibelungenLied weitere Hand an-
+                           <br>zulegen; die innere Frölichkeit hat mich, wol auf immer verlaßen. daher kömmt,
+                           <br>daß ich auch die Exemplare ds Niblg Liedes habe in Zürch bisher liegen laßen,
+                           <br>wie ich Alles liegen ließ. Es wäre mir nun aber doch recht, wenn Hr Hagenbuch
+                           <br>mir die Exemplare hieher senden wollte. am füglichsten könnte es wol durch den
+                           <br>Arboner Boten, nach u. nach in mereren Sendungen geschehen, da der Zentner
+                           <br>Fracht bei ihm einen bestimmten Preis hat. Worüber ich Hr Hagenbuch sich mit</p>
+                        
+                        <p>
+                           <br>den Boten zu verständigen bitte. Auch wünschte ich die Handschrift d H. Prof. v. Orelly,
+                           <br>nachwelchen der Abdruk gemacht worden, bald wieder zu erhalten. Verzeihung,
+                           <br>Verehrtester Herr und Freund! daß ich Sie hiemit bemühe: allein, Sie waren
+                           <br>stets so gütig gegen mich, daß ich es so gar wage eine neue Bitte hinzuzufügen,
+                           <br>jene die auf beiliegenden Zettel verzeichneten Nummern, mir durch Ihren
+                           <br>Hr Son, den ich recht freundlich darum ersuche, in der lavaterschen Auktion heraus
+                           <br>steigern zu laßen. Ich habe nach dem mir die bücher selbst mer oder weniger wichtig
+                           <br>sind, dieselben mer oder weniger unterstrichen, die 3mal unterstrichenen,
+                           <br>möchte ich durchaus haben. Im Fache der alten teutschen Dichtkunst, scheint mir
+                           <br>das vergangene Jar besonders unfruchtbar gewesen zu sein; denn an v. der Hagns
+                           <br>Ausgabe v. den Werken Gottfrieds v. Strasburg scheint mir die Literatur eben
+                           <br>keinen großen Gewinn gemacht zu haben. Es ist wieder ganz eine Aus=
+                           <br>gabe in seiner bekannten Manier. Uhland schreibt mir, daß er nach nun be=
+                           <br>endigtem Landtage, mit Liebe wieder an seine schon im vorigen Jare be=
+                           <br>gonnene Arbeit über den Minnesang gehen werde. Sein Walter von der</p>
+                        
+                        <p>
+                           <br>Vogelweide berechtiget uns, hierüber Etwas tüchtiges von ihm zu erwarten.
+                           <br>Nächsten Monat erwarte ich einen Besuch von dem guten Prof. Conz aus
+                           <br>Tübingen, und auf den August will der Gr: Joh: Mailath aus dem
+                           <br>tiefen Ungarn herauf eine fart nach dem alten Sänger Gaue machen.
+                           <br>Seine Handschrift von dem neüentdekten Gedichte über Carl den Großen und
+                           <br>die Stiftung der Schotten Klöster in Teütschland, liegt noch immer bei mir;
+                           <br>wären Sie begierig sie kennen zu lernen; so könnte ich sie Ihnen auf 14 Tage
+                           <br>senden. Emfelen Sie mich dem H. Martin Usterj u. H. Prof. v.
+                           <br>Orelly auf das freündschaftlichste, und genehmigen Sie die aufrichtige
+                           <br>Verehrung
+                           <br>Ihres
+                           <br>Eppishausen am 23 Juny
+                           <br>ergebensten
+                           <br>1824
+                           <br>JLaßberg.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           137.
+                           14.
+                           Wolgeborner Herr!
+                           verehrter Freund!
+                           Mit recht inniger Teilname sehe ich aus der zweiten Lieferung der griechischen
+                           Altertümer, womit Sie die Güte hatten, mich neuerlich zu beschenken, die
+                           fortschreitende Vervollkommenung dieses eben so schönen und nüzlichen als ange=
+                           nemen Werkes, dem es an glüklichem Fortgang und Absaz nicht felen kann. Ich
+                           glaube aber auch es demselben an mehr als einem Orte angesehen zu haben, daß es
+                           das Schoßkind Ihrer Muße ist. Empfangen Sie meinen verbindlichsten Dank für
+                           dieses schäzbare Andenken! Ich hofte dieser Tage es durch den zweiten Band
+                           ds Liedersaales erwiedern, aber nicht ersezen, zu können: allein so wol der H Burgdorfer
+                           mit dem Titelkupfer, als der Buchdruker mit der Vorrede, halten mich von einer
+                           Woche zur andern hin. Ich habe in der Vorrede wieder einige Sänger vorgefürt, von
+                           denen ich Ihnen Heinrich v. Klingenberg, als einen halben Zürcher zu besonderer
+                           berüksichtigung empfele. Wenn Sie in den Urkunden ds großen Münsters, wo er Probst</p>
+                        
+                        <p>
+                           wan Etwas über ihn auffinden sollten; so bitte ich recht inständig um deßen Mitteilung.
+                           Er ist wol einer der merkwürdigsten Männer seiner Zeit und verdiente eine eigene
+                           Biographie. Ich hoffe auch daß Sie mit dem Gehalte ds IIten Bandes zufrieden
+                           sein werden, er scheint mir an poëts: Reichtume u. Mannigfaltigkeit dem Ersten
+                           vorzugehen. Der Dritte, welcher den Schluß dieser Handschrift enthält, ist zum
+                           Druke fertig: allein, ich bin entschloßen nicht eher damit anfangen zu laßen, bis
+                           ich die lezte Zeile ds Zweiten in Händen habe. Nach und nach keren Mut und
+                           Liebe zu der alten lieben Arbeit zu mir zurük: allein, ich füle es nur zu
+                           sehr: non sum qualis eram, bonae sub Regno Cynarae! darum habe ich es
+                           auch noch nicht gewagt, an die Exegese zum NibelungenLied weitere Hand an-
+                           zulegen; die innere Frölichkeit hat mich, wol auf immer verlaßen. daher kömmt,
+                           daß ich auch die Exemplare ds Niblg Liedes habe in Zürch bisher liegen laßen,
+                           wie ich Alles liegen ließ. Es wäre mir nun aber doch recht, wenn Hr Hagenbuch
+                           mir die Exemplare hieher senden wollte. am füglichsten könnte es wol durch den
+                           Arboner Boten, nach u. nach in mereren Sendungen geschehen, da der Zentner
+                           Fracht bei ihm einen bestimmten Preis hat. Worüber ich Hr Hagenbuch sich mit</p>
+                        
+                        <p>
+                           den Boten zu verständigen bitte. Auch wünschte ich die Handschrift d H. Prof. v. Orelly,
+                           nachwelchen der Abdruk gemacht worden, bald wieder zu erhalten. Verzeihung,
+                           Verehrtester Herr und Freund! daß ich Sie hiemit bemühe: allein, Sie waren
+                           stets so gütig gegen mich, daß ich es so gar wage eine neue Bitte hinzuzufügen,
+                           jene die auf beiliegenden Zettel verzeichneten Nummern, mir durch Ihren
+                           Hr Son, den ich recht freundlich darum ersuche, in der lavaterschen Auktion heraus
+                           steigern zu laßen. Ich habe nach dem mir die bücher selbst mer oder weniger wichtig
+                           sind, dieselben mer oder weniger unterstrichen, die 3mal unterstrichenen,
+                           möchte ich durchaus haben. Im Fache der alten teutschen Dichtkunst, scheint mir
+                           das vergangene Jar besonders unfruchtbar gewesen zu sein; denn an v. der Hagns
+                           Ausgabe v. den Werken Gottfrieds v. Strasburg scheint mir die Literatur eben
+                           keinen großen Gewinn gemacht zu haben. Es ist wieder ganz eine Aus=
+                           gabe in seiner bekannten Manier. Uhland schreibt mir, daß er nach nun be=
+                           endigtem Landtage, mit Liebe wieder an seine schon im vorigen Jare be=
+                           gonnene Arbeit über den Minnesang gehen werde. Sein Walter von der</p>
+                        
+                        <p>
+                           Vogelweide berechtiget uns, hierüber Etwas tüchtiges von ihm zu erwarten.
+                           Nächsten Monat erwarte ich einen Besuch von dem guten Prof. Conz aus
+                           Tübingen, und auf den August will der Gr: Joh: Mailath aus dem
+                           tiefen Ungarn herauf eine fart nach dem alten Sänger Gaue machen.
+                           Seine Handschrift von dem neüentdekten Gedichte über Carl den Großen und
+                           die Stiftung der Schotten Klöster in Teütschland, liegt noch immer bei mir;
+                           wären Sie begierig sie kennen zu lernen; so könnte ich sie Ihnen auf 14 Tage
+                           senden. Emfelen Sie mich dem H. Martin Usterj u. H. Prof. v.
+                           Orelly auf das freündschaftlichste, und genehmigen Sie die aufrichtige
+                           Verehrung
+                           Ihres
+                           Eppishausen am 23 Juny
+                           ergebensten
+                           1824
+                           JLaßberg.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

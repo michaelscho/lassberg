@@ -1,0 +1,344 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Johann Jakob Horner an Joseph von Laßberg (07.04.1821).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, Ms M 8.32a</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>1901</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>15
+                           <br>Zürich den 7. April 1821.
+                           <br>Euer Hochwohlgebornen
+                           <br>hätte ich gerne schon mit meiner Antwort auf Ihr Schreiben
+                           <br>vom 16. März auch die verlangte Zeichnung der Kirche zu Greifensee übersendet.
+                           <br>Sie ist nun zwar bey Herrn Stadler bestellt; aber dieser hat noch nie Zeit und
+                           <br>besonders noch nie günstiges Wetter gehabt, um dahin zu reiten, und genaue Maße,
+                           <br>die er noch nicht hat, von den Haupttheilen zu nehmen, wird es aber bey erster
+                           <br>günstiger Witterung eben so sehr zu seinem eigenen Vergnügen als in Folge
+                           <br>dieses Auftrages thun, da wirklich diesem Gebäude mit einer Erweiterung gedroht
+                           <br>ist, um eine benachbarte Gemeinde noch zu der von Greifensee zu stoßen, wodurch
+                           <br>wahrscheinlich die vorhandene Kirche zu Grunde gerichtet würde. Die Note Edlibachs,
+                           <br>welche Euer Hochwohlgebornen mir mitgetheilt haben, bezieht sich indessen gar
+                           <br>nicht auf die Kirche zu Greifensee, sondern auf die schon 1529. wieder zerstörte Capelle
+                           zu
+                           <br>Nänikon, eben dem kleinen Dorfe, das jetzt in die Kirchgemeinde Greifensee aufgenommen
+                           <br>zu werden verlangt. Die Kirche zu Greifensee ist offenbar viel älter als 1444, von
+                           einem
+                           <br>Herrn von Landenberg gestiftet, dessen Gemahlin eine von Schellenberg war. Bey der
+                           <br>Belagerung wurde der Altarstein aus der Schloß=Capelle genommen, auch nachher nur
+                           das
+                           <br>Schloß und nicht die Kirche zerstört. Bis die Zeichnungen fertig seyn werden, hoffe
+                           ich
+                           <br>noch einiges Geschichtliches über dieses Monument ausmitteln zu können.
+                           <br>Über die viereckigten Fleckgen an den Tuniken der Krieger im Maischen
+                           <br>Homer habe ich nichts herauszubringen vermocht, da dergleichen Abzeichen sonst
+                           <br>auf keinem mir bekannten Denkmahle des Alterthums sonst vorkommen. Ich vermuthe,
+                           <br>da der Codex wahrscheinlich in Constantinopel verfertigt ist, daß dieses eben so
+                           <br>gut wie die Streifen an den Kleidern der Wagenlenker ein Partey=Abzeichen
+                           <br>aus der byzantinischen Zeit sey.
+                           <br>Wenn nicht wir sämtliche Professoren am Gymnasium jetzt allzu=</p>
+                        
+                        <p>
+                           <br>sehr beschäftigt wären, um ein Werk, das nicht gerade in unser Fach einschlägt,
+                           <br>durchlesen zu können, so würde ich wohl von Ihrem freundschaftlichen Aner=
+                           <br>biethen wegen des Eusebios Gebrauch machen; indessen bin ich Ihnen auf
+                           <br>jeden Fall dafür sehr dankbar, und werde vielleicht später einmahl die
+                           <br>Freyheit nehmen, Sie dafür anzusprechen.
+                           <br>den 13. April
+                           <br>Mit Bedauern hatte ich schon früher von Herrn Rathsherrn
+                           <br>Usteri vernommen, daß Ihro Durchlaucht die Fürstinn von Fürstenberg
+                           <br>bereits seit längerer Zeit krank seyen, und muß nun noch dazu ver=
+                           <br>nehmen, daß auch Euer Hochwohlgebornen sich unpäßlich befinden.
+                           <br>Ich wünsche Ihnen von Herzen baldige Besserung und hoffe, daß
+                           <br>dieses Jahr die Bäder zu Baden eine gänzliche Herstellung
+                           <br>bewirken werden.
+                           <br>Durch Versehen des Brieftragers war Ihr Schreiben vom
+                           <br>3. April abermahls meinem Bruder zugekommen, der in Geschäften ab=
+                           <br>wesend mir dasselbe erst am Abend des Auctionstages zusenden
+                           <br>konte, so daß mir bey Frieß nur noch eine Nachlese übrig blieb,
+                           <br>die indessen reichlich genug ausgefallen ist. Ein Paar Numern
+                           <br>habe ich wegen schlechter Beschaffenheit nicht nehmen wollen, obgleich
+                           <br>sie noch zu haben waren z. B. die Zwerge von Callot in abscheulich</p>
+                        
+                        <p>
+                           <br>illuminirten Nachstichen, auf Breter geklebt und in Rahmen gefaßt; ferner
+                           <br>die Ritterübungen No. 1834 mit gäntzlich abgeschnittenem Rande und sonst
+                           <br>beschädigt; die 7. Blätter von Albr. Dürer, die nicht aus der Passion, sondern
+                           <br>dem Leben der Maria sind. Herr Frieß hat mir zweÿ Conti zugesen-
+                           <br>det einen von f 14.39.ß von der 87. Auction, der noch nicht bezahlt seÿn soll, und
+                           dann
+                           <br>den der 89sten von f 34.21.ß. Ich behalte beÿde hier und ersuche Euer Hochwohl-
+                           <br>gebornen mir f 49.20. Schilling Zürich Valuta zu übermachen, damit
+                           <br>ich Ihnen dann die Conti acquittirt zusenden könne. Laut in-
+                           <br>liegendem Zeddel hat Herr F. die Bücher heute an Sie abgesandt.
+                           <br>Mit vollkommener Hochachtung
+                           <br>Euer Hochwohlgebornen
+                           <br>Ergebenster
+                           <br>J. Horner Prof.
+                           <br>No. 43. kleine Stadt.
+                           <br>P.S. Frieß soll Ihnen folgende Nummern senden. 174. 321. 381. 1108.
+                           <br>1111. 1144. 1257. 1327. 1365. 1388. 1390. 1391. 1426. 1432.
+                           <br>1467. 1487. 1496. 1498.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwohlgebornen
+                           <br>Herrn Freyherrn von Laßberg
+                           <br>zu
+                           <br>Eppishausen
+                           <br>Cant. Thurgau.</p>
+                        
+                        <p>
+                           <br>Sr. Gn. Hr. Baron v. Lassberg in Eppishausen
+                           <br>89te Auction. f. ß.
+                           <br>174. v. 28.
+                           <br>321. 25
+                           <br>381. 32
+                           <br>1108. 5. 20
+                           <br>1111. 2. 24
+                           <br>1144. 2. 30
+                           <br>1237. 25
+                           <br>1327. 20
+                           <br>1365. 31
+                           <br>1388. 5. 8
+                           <br>1390 2. 20
+                           <br>1391. 2. 30
+                           <br>1426. 1. 10
+                           <br>1432. 1. 34
+                           <br>1467. 24.
+                           <br>1487. 3. 10.
+                           <br>1496 26.
+                           <br>1498. 1. 4.
+                           <br>für das Kistli 20.
+                           <br>aquitt
+                           <br>f 34-21.
+                           <br>C. Bries.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           15
+                           Zürich den 7. April 1821.
+                           Euer Hochwohlgebornen
+                           hätte ich gerne schon mit meiner Antwort auf Ihr Schreiben
+                           vom 16. März auch die verlangte Zeichnung der Kirche zu Greifensee übersendet.
+                           Sie ist nun zwar bey Herrn Stadler bestellt; aber dieser hat noch nie Zeit und
+                           besonders noch nie günstiges Wetter gehabt, um dahin zu reiten, und genaue Maße,
+                           die er noch nicht hat, von den Haupttheilen zu nehmen, wird es aber bey erster
+                           günstiger Witterung eben so sehr zu seinem eigenen Vergnügen als in Folge
+                           dieses Auftrages thun, da wirklich diesem Gebäude mit einer Erweiterung gedroht
+                           ist, um eine benachbarte Gemeinde noch zu der von Greifensee zu stoßen, wodurch
+                           wahrscheinlich die vorhandene Kirche zu Grunde gerichtet würde. Die Note Edlibachs,
+                           welche Euer Hochwohlgebornen mir mitgetheilt haben, bezieht sich indessen gar
+                           nicht auf die Kirche zu Greifensee, sondern auf die schon 1529. wieder zerstörte Capelle
+                           zu
+                           Nänikon, eben dem kleinen Dorfe, das jetzt in die Kirchgemeinde Greifensee aufgenommen
+                           zu werden verlangt. Die Kirche zu Greifensee ist offenbar viel älter als 1444, von
+                           einem
+                           Herrn von Landenberg gestiftet, dessen Gemahlin eine von Schellenberg war. Bey der
+                           Belagerung wurde der Altarstein aus der Schloß=Capelle genommen, auch nachher nur
+                           das
+                           Schloß und nicht die Kirche zerstört. Bis die Zeichnungen fertig seyn werden, hoffe
+                           ich
+                           noch einiges Geschichtliches über dieses Monument ausmitteln zu können.
+                           Über die viereckigten Fleckgen an den Tuniken der Krieger im Maischen
+                           Homer habe ich nichts herauszubringen vermocht, da dergleichen Abzeichen sonst
+                           auf keinem mir bekannten Denkmahle des Alterthums sonst vorkommen. Ich vermuthe,
+                           da der Codex wahrscheinlich in Constantinopel verfertigt ist, daß dieses eben so
+                           gut wie die Streifen an den Kleidern der Wagenlenker ein Partey=Abzeichen
+                           aus der byzantinischen Zeit sey.
+                           Wenn nicht wir sämtliche Professoren am Gymnasium jetzt allzu=</p>
+                        
+                        <p>
+                           sehr beschäftigt wären, um ein Werk, das nicht gerade in unser Fach einschlägt,
+                           durchlesen zu können, so würde ich wohl von Ihrem freundschaftlichen Aner=
+                           biethen wegen des Eusebios Gebrauch machen; indessen bin ich Ihnen auf
+                           jeden Fall dafür sehr dankbar, und werde vielleicht später einmahl die
+                           Freyheit nehmen, Sie dafür anzusprechen.
+                           den 13. April
+                           Mit Bedauern hatte ich schon früher von Herrn Rathsherrn
+                           Usteri vernommen, daß Ihro Durchlaucht die Fürstinn von Fürstenberg
+                           bereits seit längerer Zeit krank seyen, und muß nun noch dazu ver=
+                           nehmen, daß auch Euer Hochwohlgebornen sich unpäßlich befinden.
+                           Ich wünsche Ihnen von Herzen baldige Besserung und hoffe, daß
+                           dieses Jahr die Bäder zu Baden eine gänzliche Herstellung
+                           bewirken werden.
+                           Durch Versehen des Brieftragers war Ihr Schreiben vom
+                           3. April abermahls meinem Bruder zugekommen, der in Geschäften ab=
+                           wesend mir dasselbe erst am Abend des Auctionstages zusenden
+                           konte, so daß mir bey Frieß nur noch eine Nachlese übrig blieb,
+                           die indessen reichlich genug ausgefallen ist. Ein Paar Numern
+                           habe ich wegen schlechter Beschaffenheit nicht nehmen wollen, obgleich
+                           sie noch zu haben waren z. B. die Zwerge von Callot in abscheulich</p>
+                        
+                        <p>
+                           illuminirten Nachstichen, auf Breter geklebt und in Rahmen gefaßt; ferner
+                           die Ritterübungen No. 1834 mit gäntzlich abgeschnittenem Rande und sonst
+                           beschädigt; die 7. Blätter von Albr. Dürer, die nicht aus der Passion, sondern
+                           dem Leben der Maria sind. Herr Frieß hat mir zweÿ Conti zugesen-
+                           det einen von f 14.39.ß von der 87. Auction, der noch nicht bezahlt seÿn soll, und
+                           dann
+                           den der 89sten von f 34.21.ß. Ich behalte beÿde hier und ersuche Euer Hochwohl-
+                           gebornen mir f 49.20. Schilling Zürich Valuta zu übermachen, damit
+                           ich Ihnen dann die Conti acquittirt zusenden könne. Laut in-
+                           liegendem Zeddel hat Herr F. die Bücher heute an Sie abgesandt.
+                           Mit vollkommener Hochachtung
+                           Euer Hochwohlgebornen
+                           Ergebenster
+                           J. Horner Prof.
+                           No. 43. kleine Stadt.
+                           P.S. Frieß soll Ihnen folgende Nummern senden. 174. 321. 381. 1108.
+                           1111. 1144. 1257. 1327. 1365. 1388. 1390. 1391. 1426. 1432.
+                           1467. 1487. 1496. 1498.</p>
+                        
+                        <p>
+                           Sr. Hochwohlgebornen
+                           Herrn Freyherrn von Laßberg
+                           zu
+                           Eppishausen
+                           Cant. Thurgau.</p>
+                        
+                        <p>
+                           Sr. Gn. Hr. Baron v. Lassberg in Eppishausen
+                           89te Auction. f. ß.
+                           174. v. 28.
+                           321. 25
+                           381. 32
+                           1108. 5. 20
+                           1111. 2. 24
+                           1144. 2. 30
+                           1237. 25
+                           1327. 20
+                           1365. 31
+                           1388. 5. 8
+                           1390 2. 20
+                           1391. 2. 30
+                           1426. 1. 10
+                           1432. 1. 34
+                           1467. 24.
+                           1487. 3. 10.
+                           1496 26.
+                           1498. 1. 4.
+                           für das Kistli 20.
+                           aquitt
+                           f 34-21.
+                           C. Bries.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.374444,8.541111], label: "Zürich", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

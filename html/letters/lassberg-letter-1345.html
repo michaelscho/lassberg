@@ -1,0 +1,707 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Heinrich Tanner (12.08.1829).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Aarau, Staatsarchiv, NL. A. 0171 0002, Band 1, 5a + 12</p>
+                        <p><strong>Registernummer (Laßberg): </strong>195</p>
+                        <p><strong>Registernummer (Harris): </strong>666</p>
+                        <p><strong>Gedruck in: </strong><a href="https://www.e-periodica.ch/digbib/view?pid=arg-001%253A1948%253A60">Eduard Vischer, Politik und Freundschaft. Der Briefwechsel des Freiherrn J. von Laßberg
+                              und K.R. Tanners in Auswahl. In: Argovia 60 (1948), S. 89-149, S. 121/t</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>5.
+                           <br>5.a
+                           <br>den teutschen helden = und minne = sang zu benuzen; er blieb nur ein
+                           <br>par wochen. dann kam ein H. Dr Mejer aus Zürich um meine
+                           <br>handschrift des Quintilian zu vergleichen und endlich kam auch
+                           <br>noch der liebe gute hans Caspr. Orellÿ, mir der liebste unter
+                           <br>allen Aureliern und bearbeitete durch 8 tage meine beiden ciceroni=
+                           <br>anischen handschriften; denn der unermüdliche bereitet schon
+                           <br>wieder eine neue ausgabe seines Cicero, da die noch nicht völlig
+                           <br>ausgedrukte einen reißenden abgang findet. Wärend dem arbeitete
+                           <br>ich an meinem episcopatus Constantiensis, welcher nur langsam
+                           <br>der preße entgegengehen kann. Sie sehen, die villa epponis ist
+                           <br>eine art von literar: manufactur geworden, wo man nach ver-
+                           <br>schiedenen mustern arbeitet. Jezt aber möchte ich auch wieder
+                           <br>einmal aus dem bücherstaube heraus und in den Bergen neue
+                           <br>lebensluft in meine lungen pumpen. vielleicht gehe ich das
+                           <br>rheintal hinauf an den von mir noch nicht besuchten Wallen=
+                           <br>stadter /: sollte heißen Walenstädter:/ see und wenn der jupiter
+                           <br>pluvius es erlaubt, auf die neue gotthardts strasse, von der
+                           <br>man so viel wunderschönes erzält. da wird es freilich nicht
+                           <br>viel ausbeute für meine arbeit geben, aber doch reichen
+                           <br>und reinen natur genuß. dann kommt der winter und da
+                           <br>deke ich mich wieder ein wie eine schneke; ich lasse mir
+                           <br>eben neben der Inen bekannten blauen stube, ein kämmerchen
+                           <br>mit einem kleinen ofen zu richten in deme ich recht warm
+                           <br>zu sizen und lustig fort zu arbeiten hoffe.
+                           <br>lich von der betrübten mutter den manen des unglüklichen sones
+                           <br>auf der todesstätte errichtet; das ganze von den schwarzen
+                           <br>Ingenium</p>
+                        
+                        <p>
+                           <br>was macht denn die Sanscritta? Sie melden ja kein
+                           <br>wort davon mein lieber! hoffentlich haben Sie doch dies
+                           <br>schöne studium nicht gänzlich und für immer auf die
+                           <br>seite gelegt? es wäre wol jammer schade, da meines wissens
+                           <br>in der Schweiz niemand sich damit beschäftiget. Ich meines
+                           <br>ortes zweifle nicht daß, wenn uns teutschen einmal diese
+                           <br>literatur zugänglicher geworden ist, eine menge wichtiger
+                           <br>notizen, ja selbst urkunden für die geschichte unsrer sprache
+                           <br>daraus hervorgehen müßsen. Die hauptsache bleibt immer
+                           <br>die vergleichung des indischen mit unsern ältesten sprach=
+                           <br>urkunden, dem gothischen. Nemen Sie also die Sanscritta
+                           <br>wieder mutvoll zur hand und lassen Sie sich durch keine
+                           <br>schwierigkeiten ermüden. Dolor hic tibi proderit olim.
+                           <br>Von der hagens Minnesänger. 3 bände in 4to Leipzig. bei B.
+                           <br>sind auch erschienen, mit holländischen buchstaben gedruckt,
+                           <br>die man uns für altteutsche aufbinden will. Das ganze
+                           <br>ist wieder in der bekannten vdrHagenschen Manier, nachläßig,
+                           <br>willkürlich und one hinlängliche kritik, wie one erklek=
+                           <br>liche sprachkenntniß; so daß man mit bedauren warnemen m
+                           <br>wie der gute mann in den 20 iaren die er nun in der thiotisc
+                           <br>arbeitet, nichts mer gelernt hat. Nun ist er gar vorsteher
+                           <br>der teutschen gesellschaft zu Berlin geworden, quod f
+                           <br>faustumque sit! mich hat er diesen winter ganz jämmerlich
+                           <br>geplagt, ich habe über drittehalbtausend verse für sein buch
+                           <br>abgeschrieben.</p>
+                        
+                        <p>
+                           <br>ausser dem ist so viel ich weiſs, nichts von bedeutung im fache
+                           <br>der theotisca getan worden. Lachmann, einer der tüchtigsten
+                           <br>arbeiter, hat sich wieder zur klassischen literatur gewendet
+                           <br>und kürzlich einen Tibull herausgegeben. Docen, der bei
+                           <br>aller anerkannten tüchtigkeit, nie etwas groſses geleistet hat,
+                           <br>ist gestorben, und durch Schmäller, der an der Bibliotheke seine
+                           <br>stelle erhielt, hinlänglich ersezt. Die übrigen schweigen
+                           <br>und der schöne funke, der die liebe zu unserer alten sprache und
+                           <br>literatur entzündet hatte, drohet, statt in lebendige flamme
+                           <br>aus zubrechen, aus mangel an narung zu erlöschen. So sind
+                           <br>jezt deine söne Teutonia! müheloses kinderspiel kann sie
+                           <br>einen augenblik anziehen, aber das edle und ernste vermag
+                           <br>nicht mer sie vestzuhalten. Leben Sie wol und behalten
+                           <br>Sie immer ein wenig lieb Iren alten
+                           <br>meister Sepp von
+                           <br>Eppishusen
+                           <br>Das Arauer iarzeitenbuch, zusamt der St. Sebastians
+                           <br>Bruderschaft, habe ich noch nicht erhalten, werde es auch
+                           <br>wenn es kommt, so schnell noch nicht benuzen können;
+                           <br>Sie müssen sich also schon auf eine längere abwesenheit
+                           <br>gefasst machen. Wer ist jezt Bibliothecar in Arau?
+                           <br>und ist noch immer über die Zurlaubenschen handschriften
+                           <br>kein repertorium gemacht?
+                           <br>tobers 1826. 6.,
+                           <br>öglich Ire freundlichen
+                           <br>waldklause zurükgekomen
+                           <br>schreiben, und brachte
+                           <br>en zu, machte noch einen
+                           <br>in Constanz meinen alten
+                           <br>; dann folgte ein besuch
+                           <br>t Ire grüſse bei dem fürsten
+                           <br>ieder hier an.
+                           <br>galisch: Hug meinte /: er hat
+                           <br>a, eine alte röm: familien
+                           <br>allein, das weiſs man doch
+                           <br>sehen, die concav geschlagen
+                           <br>d; es müſste also der nummus
+                           <br>bloses zierat.
+                           <br>d noch mer auf den Aureus
+                           <br>Mörikofer übersenden wollen,
+                           <br>h wünschte ser diese zwei
+                           <br>mir ein daſs ich Inen noch
+                           <br>lich von der betrübten mutter den manen des unglüklichen sones
+                           <br>auf der todesstätte errichtet; das ganze von den schwarzen
+                           <br>Ingenium!</p>
+                        
+                        <p>
+                           <br>Aarau</p>
+                        
+                        <p>
+                           <br>Zürich d 13. Sept.
+                           <br>1829.
+                           <br>13.,
+                           <br>Mein l. Freund.
+                           <br>„Was du nicht willst, daß dir geschieht, das thu auch einem Andern nicht“ – muß ich
+                           nicht dir zwar, aber mir selbst
+                           <br>195
+                           <br>Eppishausen am X 12 august 1829.
+                           <br>12.,
+                           <br>Ich habe mein wertester Tannerus! Ir büchlein zwar einige
+                           <br>wochen früher gelesen, als es mir durch Ire hand gesendet zu-
+                           <br>kam; indessen hat es mich doch nicht wenig erfreut, daß Sie
+                           <br>mich nicht vergessen haben, und solches sogar vor aller welt
+                           <br>sagen wollen; die epitheta, welche Sie mir beilegen zu wollen
+                           <br>die güte haben, sehe ich als attribute des stilus curiae, in
+                           <br>dedicationssachen an, aus welchen jeder so viel oder so wenig
+                           <br>macht als er kann und mag. Empfangen Sie meinen besten
+                           <br>dank für diesen öffentlichen beweis Ires freundschaftlichen
+                           <br>wolwollens für einen alten mann, der der welt vergessen hat
+                           <br>und auch von ir vergessen zu werden wünschet – oblitus eorum,
+                           <br>obliviscendus et illis. Die gedichte haben mir größten teils
+                           <br>gefallen; doch gebe ich der Nonne im sarge, den vorzug.
+                           <br>Was Sie mir von dem erfreulichen fortschreiten Ires kantons
+                           <br>sagen, habe ich mit herzlicher teilname vernommen; möchte
+                           <br>es doch auch von allen übrigen gesagt werden können! –
+                           <br>Daß auch Sie angefochten werden, finde ich ganz natür-
+                           <br>lich; wer das schwert ergreiffet muß auch einen gegner
+                           <br>finden, und die polemik ist in der politik eben so wenig
+                           <br>ein friedliches handwerk als in der theologie; sed acuit
+                           <br>ingenium!
+                           <br>Redakteur des Beobachters auch begegnet,
+                           <br>gegen meinen Willen in ein an-
+                           <br>inder sehr ungehalten darüber. Also
+                           <br>r zu oder wünscht, daß sie anderwärts
+                           <br>nen, obwohl der Suspensionsartikel
+                           <br>in dieser Zeit kein bequemes
+                           <br>mir scheint, nicht an dem Staatsschrei-
+                           <br>richtung, daß man eine untergeord-
+                           <br>u. streng seyn wegen der Obern.
+                           <br>zu geschweigen, auch kein Beamter
+                           <br>lang eine ähnliche Einrichtung
+                           <br>wenig vorsichtiger fahren, die Sache
+                           <br>daß er einer größeren Opposition
+                           <br>der Fall war. Ein Streit mit
+                           <br>tale Diversion. Grüße mir freund-
+                           <br>he siehst.
+                           <br>Dein Nüscheler.</p>
+                        
+                        <p>
+                           <br>Vor der Kupferstecherei, mag ich nicht reden, gegenwärtig ist sie
+                           <br>weniger als 0 — nicht einmal habe ich einen Druker der mir ein
+                           <br>nicht verschmierter oder sonst brauchbarer Druk Ziehen könte -
+                           <br>Ist es dir mögl. Freund! so komme einmal zu uns, diese Erh
+                           <br>diesen Genuß möchte ich Dir so herzlich gönen, dan muß mein
+                           <br>Grabstichel ruhe
+                           <br>Bis dieß geschehe
+                           <br>nur zuweilen.
+                           <br>meiner Abreise
+                           <br>deshalb wirkl.
+                           <br>nicht in Schinzn
+                           <br>Herr Durst wird
+                           <br>in dieses herrliche
+                           <br>öden Ebenen. –
+                           <br>Dr. Haurler wird
+                           <br>schien ihm hier b
+                           <br>grüße ihn von
+                           <br>Deinen kl. Dürer
+                           <br>Restaurateur ge
+                           <br>als daß er dir
+                           <br>bei mir kanst
+                           <br>einmal mit Na
+                           <br>andern Kleinere
+                           <br>Komst Du nach A
+                           <br>freundlich deine l.
+                           <br>Herr Murte bei
+                           <br>Schreibe du mir
+                           <br>hut
+                           <br>d 11: meine Frau hat dir so
+                           <br>laßen – du ersehest nu
+                           <br>ihr nicht gebilligt wi
+                           <br>Ihrer anfrage über den H. oberst Schmiel; oder von Schmie
+                           <br>kann ich ungeachtet meiner von Inen angefürten bekannt
+                           <br>schaften in Oesterreich, nicht entsprechen; weil H. Sch
+                           <br>kein österreicher; sondern vom linken rhein ufer aus kaisers
+                           <br>lautern /: jezo in rhein-baiern :/ zu hause ist. was ich von se
+                           <br>familien verhältnißen weiß, ist daß noch vor einigen Jaren ei
+                           <br>bruder von Im major im österreich: infanterie regimente Jordis w
+                           <br>was vielleicht anlaß mag gegeben haben in für einen österreicher zu halte
+                           <br>Ubrigens kann ich Sie versichern, daß unter dem ritterschaftl: ade
+                           <br>sowol des ober- als des nieder-rheines kein geschlecht dieses namen
+                           <br>vorkömmt. caetera desiderantur!
+                           <br>Ihr freund schaftliches anerbieten, mir die von Inen verzeichneten
+                           <br>dorfrechte abschreiben zu laßen, erkenne ich mit dem verbindlichsten
+                           <br>danke, doch möchte ich vorher wißen, was etwa /: circa sagen –
+                           <br>die Thurgauer :/ die Kosten des abschreibens betragen möchten?
+                           <br>Sollten sie 2–3 große taler nicht übersteigen; so bitte ich sogleich
+                           <br>damit anfangen zu laßen. Kürzlich erhielt ich eine solche offnug
+                           <br>welcher Grimm schon lange vergeblich nachgejagd hatte; sie giebt
+                           <br>den diplomat: beweis ab, daß das so heftig bestrittene „Jus primae
+                           <br>noctis”, in Teutschland wirklich bestund, und zwar zu Mur in
+                           <br>dem heutigen kanton Zürich. Die mir auszugs weise mitgeteilte
+                           <br>urkunde des Meris schwandner archivs de anno 1293 ist mir
+                           <br>zu intressant, als ds ich Sie nicht um eine vollständige und getreue</p>
+                        
+                        <p>
+                           <br>Zürich d. 13. Sept.
+                           <br>1829.
+                           <br>Mein l. Freund.
+                           <br>"Was du nicht willst, daß dir geschicht, das thu auch einem Andern nicht" - muß ich
+                           nicht dir zwar, aber mir selbst
+                           <br>Redakteur des Beobachters auch begegnete
+                           <br>gegen meinen Willen in eine an=
+                           <br>linden sehr ungehalten darüber. Also
+                           <br>er zu Oeri wünscht, daß sie anderwärts
+                           <br>ienen, obwohl der Burgensionsartikel
+                           <br>in dieser Zeit kein bequemer
+                           <br>mir scheint, nicht an dem Staatsschrei=
+                           <br>nrichtung, daß man eine untergeord=
+                           <br>u. streng seyn wegen den Obern.
+                           <br>zu gesinnen, auch kein Beamter
+                           <br>lang eine äheliche Einrichtung
+                           <br>wenig vorsichtiger fahren, die Saß=
+                           <br>daß er eine großere Opposition
+                           <br>der Fall war. Ein Streit mit
+                           <br>tale Diversion. Grüße mir freund=
+                           <br>he sieht.
+                           <br>Dein Nüscheler.
+                           <br>abschrift bitten sollte. der 12te unter den aufgefürten bürgen, ist
+                           <br>der bei Bodmer vorkommende minnesänger, er hieß heinrich von
+                           <br>Rambach, war marschalk der graven v. homberg-rapertschwil,
+                           <br>und der 14te bürge Werner v. Rambach war sein bruder. beide
+                           <br>kommen um dieselbe zeit auch in Toggenburg. urkunden vor.
+                           <br>Den nummus consularis, den Sie nicht kennen, könnte ich vielleicht
+                           <br>in dem großern werke des Fulvius Ursinus: Familiae romanae,
+                           <br>Romae. MDLXXVII in folio auffinden, welches für das reichste
+                           <br>in diesem teile der numismatic gehalten wird.
+                           <br>aus den mitgeteilten zeichnungen weiß ich nichts zu machen; solche
+                           <br>sachen muß man durchaus in der hand halten, um darüber zu urteilen
+                           <br>was man in teutschen gräbern von dieser art zierden findet, war
+                           <br>meistens den römern abgenommene beute. Nun haben Sie doch
+                           <br>Ire kleine sammlung mit einigen nicht unbedeutenden stüken vermert,
+                           <br>und ich freue mich mit Inen darüber, mein lieber Tannerus! - aber
+                           <br>nun sollen Sie sich auch mit mir freuen und das nicht wenig! -
+                           <br>denn mir ist eine der ältesten handschriften teutscher gedichte (:nach
+                           <br>der karoling. epoche nämlich:) zu teil geworden, die darin enthaltne
+                           <br>stüke sind alle noch ungedrukt, und von jnen nur junge und schlechte
+                           <br>zum teil überarbeitete papierhandschriften bekannt. Hören Sie!
+                           <br>Codex membranaceus, in folio minori, ante medium Sec: XIII manu
+                           <br>nitidissima et minima scriptus folia 74 complectens, et continens:
+                           <br>α. Wilhelm v. Orlienz durch Rud: v: Ems. ß. mariä leben
+                           <br>und jesus kindheit von Conrad v. Fuozizbrunnen. γ. mariä himel-</p>
+                        
+                        <p>
+                           <br>4
+                           <br>fart von Conrad von himelsfürte. D. der Riese Sigenot aus [unlesbar]
+                           <br>kreise des heldenbuchs und E. Ekken ausfart aus demselben
+                           <br>cyclus. zusammen von etwa 24000 versen. die beiden lez[ten]
+                           <br>stüke sind von der höchsten wichtigkeit, da sie zu unsern
+                           <br>ältesten gedichten gehören und den einzigen reinen und noc[h]
+                           <br>nicht interpollirten text darstellen. B. von 3047 versen habe
+                           <br>schon abgeschrieben und gestern an meinen freund Hug nach Frei[burg]
+                           <br>im breisgau versandt, welcher das liebliche gedicht in der zeit[=]
+                           <br>schrift für das erzbistum, will abdruken lassen. diese han[d=]
+                           <br>schrift lag merere iarhunderte in einer ehemaligen montfortisch[en]
+                           <br>burg am bodensee vergessen, bis sie endlich durch zufall in d[ie]
+                           <br>hände des dortigen pfarrers kam, dem ich sie abkaufte: ein
+                           <br>reisender, der im vorigen herbste den Gr: v. Mülinen auf seiner
+                           <br>karthause am Thunersee besuchte, gab die erste kunde da=
+                           <br>von, eine gleich darauf versuchte recognoscirung derselben fi[el]
+                           <br>unglüklich aus; aber diesen Sommer sandte ich noch einmal ein[en]
+                           <br>ausspäher in den gau der alten lenzienser, und dieser war s[o]
+                           <br>glüklich den hort zu entdeken, welchen zu veräussern der from[me]
+                           <br>leutpriester sich alsbald bereitwillig erklärte, und nun stehet er
+                           <br>in der villa epponis neben seinem ältern bruder dem nibelungen=
+                           <br>liede, und soll, ob gott mir meine augen und hände lassen
+                           <br>will, auch einmal das liecht der welt erbliken.
+                           <br>Diesen Sommer habe ich meist besuch von gelerten gehabt. zuerst
+                           <br>kam Uhland aus stuttgart, um einige franz: Bernerhandschriften
+                           <br>die mir hieher geliehen wurden, zu seinem grossen werke über</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           5.
+                           5.a
+                           den teutschen helden = und minne = sang zu benuzen; er blieb nur ein
+                           par wochen. dann kam ein H. Dr Mejer aus Zürich um meine
+                           handschrift des Quintilian zu vergleichen und endlich kam auch
+                           noch der liebe gute hans Caspr. Orellÿ, mir der liebste unter
+                           allen Aureliern und bearbeitete durch 8 tage meine beiden ciceroni=
+                           anischen handschriften; denn der unermüdliche bereitet schon
+                           wieder eine neue ausgabe seines Cicero, da die noch nicht völlig
+                           ausgedrukte einen reißenden abgang findet. Wärend dem arbeitete
+                           ich an meinem episcopatus Constantiensis, welcher nur langsam
+                           der preße entgegengehen kann. Sie sehen, die villa epponis ist
+                           eine art von literar: manufactur geworden, wo man nach ver-
+                           schiedenen mustern arbeitet. Jezt aber möchte ich auch wieder
+                           einmal aus dem bücherstaube heraus und in den Bergen neue
+                           lebensluft in meine lungen pumpen. vielleicht gehe ich das
+                           rheintal hinauf an den von mir noch nicht besuchten Wallen=
+                           stadter /: sollte heißen Walenstädter:/ see und wenn der jupiter
+                           pluvius es erlaubt, auf die neue gotthardts strasse, von der
+                           man so viel wunderschönes erzält. da wird es freilich nicht
+                           viel ausbeute für meine arbeit geben, aber doch reichen
+                           und reinen natur genuß. dann kommt der winter und da
+                           deke ich mich wieder ein wie eine schneke; ich lasse mir
+                           eben neben der Inen bekannten blauen stube, ein kämmerchen
+                           mit einem kleinen ofen zu richten in deme ich recht warm
+                           zu sizen und lustig fort zu arbeiten hoffe.
+                           lich von der betrübten mutter den manen des unglüklichen sones
+                           auf der todesstätte errichtet; das ganze von den schwarzen
+                           Ingenium</p>
+                        
+                        <p>
+                           was macht denn die Sanscritta? Sie melden ja kein
+                           wort davon mein lieber! hoffentlich haben Sie doch dies
+                           schöne studium nicht gänzlich und für immer auf die
+                           seite gelegt? es wäre wol jammer schade, da meines wissens
+                           in der Schweiz niemand sich damit beschäftiget. Ich meines
+                           ortes zweifle nicht daß, wenn uns teutschen einmal diese
+                           literatur zugänglicher geworden ist, eine menge wichtiger
+                           notizen, ja selbst urkunden für die geschichte unsrer sprache
+                           daraus hervorgehen müßsen. Die hauptsache bleibt immer
+                           die vergleichung des indischen mit unsern ältesten sprach=
+                           urkunden, dem gothischen. Nemen Sie also die Sanscritta
+                           wieder mutvoll zur hand und lassen Sie sich durch keine
+                           schwierigkeiten ermüden. Dolor hic tibi proderit olim.
+                           Von der hagens Minnesänger. 3 bände in 4to Leipzig. bei B.
+                           sind auch erschienen, mit holländischen buchstaben gedruckt,
+                           die man uns für altteutsche aufbinden will. Das ganze
+                           ist wieder in der bekannten vdrHagenschen Manier, nachläßig,
+                           willkürlich und one hinlängliche kritik, wie one erklek=
+                           liche sprachkenntniß; so daß man mit bedauren warnemen m
+                           wie der gute mann in den 20 iaren die er nun in der thiotisc
+                           arbeitet, nichts mer gelernt hat. Nun ist er gar vorsteher
+                           der teutschen gesellschaft zu Berlin geworden, quod f
+                           faustumque sit! mich hat er diesen winter ganz jämmerlich
+                           geplagt, ich habe über drittehalbtausend verse für sein buch
+                           abgeschrieben.</p>
+                        
+                        <p>
+                           ausser dem ist so viel ich weiſs, nichts von bedeutung im fache
+                           der theotisca getan worden. Lachmann, einer der tüchtigsten
+                           arbeiter, hat sich wieder zur klassischen literatur gewendet
+                           und kürzlich einen Tibull herausgegeben. Docen, der bei
+                           aller anerkannten tüchtigkeit, nie etwas groſses geleistet hat,
+                           ist gestorben, und durch Schmäller, der an der Bibliotheke seine
+                           stelle erhielt, hinlänglich ersezt. Die übrigen schweigen
+                           und der schöne funke, der die liebe zu unserer alten sprache und
+                           literatur entzündet hatte, drohet, statt in lebendige flamme
+                           aus zubrechen, aus mangel an narung zu erlöschen. So sind
+                           jezt deine söne Teutonia! müheloses kinderspiel kann sie
+                           einen augenblik anziehen, aber das edle und ernste vermag
+                           nicht mer sie vestzuhalten. Leben Sie wol und behalten
+                           Sie immer ein wenig lieb Iren alten
+                           meister Sepp von
+                           Eppishusen
+                           Das Arauer iarzeitenbuch, zusamt der St. Sebastians
+                           Bruderschaft, habe ich noch nicht erhalten, werde es auch
+                           wenn es kommt, so schnell noch nicht benuzen können;
+                           Sie müssen sich also schon auf eine längere abwesenheit
+                           gefasst machen. Wer ist jezt Bibliothecar in Arau?
+                           und ist noch immer über die Zurlaubenschen handschriften
+                           kein repertorium gemacht?
+                           tobers 1826. 6.,
+                           öglich Ire freundlichen
+                           waldklause zurükgekomen
+                           schreiben, und brachte
+                           en zu, machte noch einen
+                           in Constanz meinen alten
+                           ; dann folgte ein besuch
+                           t Ire grüſse bei dem fürsten
+                           ieder hier an.
+                           galisch: Hug meinte /: er hat
+                           a, eine alte röm: familien
+                           allein, das weiſs man doch
+                           sehen, die concav geschlagen
+                           d; es müſste also der nummus
+                           bloses zierat.
+                           d noch mer auf den Aureus
+                           Mörikofer übersenden wollen,
+                           h wünschte ser diese zwei
+                           mir ein daſs ich Inen noch
+                           lich von der betrübten mutter den manen des unglüklichen sones
+                           auf der todesstätte errichtet; das ganze von den schwarzen
+                           Ingenium!</p>
+                        
+                        <p>
+                           Aarau</p>
+                        
+                        <p>
+                           Zürich d 13. Sept.
+                           1829.
+                           13.,
+                           Mein l. Freund.
+                           „Was du nicht willst, daß dir geschieht, das thu auch einem Andern nicht“ – muß ich
+                           nicht dir zwar, aber mir selbst
+                           195
+                           Eppishausen am X 12 august 1829.
+                           12.,
+                           Ich habe mein wertester Tannerus! Ir büchlein zwar einige
+                           wochen früher gelesen, als es mir durch Ire hand gesendet zu-
+                           kam; indessen hat es mich doch nicht wenig erfreut, daß Sie
+                           mich nicht vergessen haben, und solches sogar vor aller welt
+                           sagen wollen; die epitheta, welche Sie mir beilegen zu wollen
+                           die güte haben, sehe ich als attribute des stilus curiae, in
+                           dedicationssachen an, aus welchen jeder so viel oder so wenig
+                           macht als er kann und mag. Empfangen Sie meinen besten
+                           dank für diesen öffentlichen beweis Ires freundschaftlichen
+                           wolwollens für einen alten mann, der der welt vergessen hat
+                           und auch von ir vergessen zu werden wünschet – oblitus eorum,
+                           obliviscendus et illis. Die gedichte haben mir größten teils
+                           gefallen; doch gebe ich der Nonne im sarge, den vorzug.
+                           Was Sie mir von dem erfreulichen fortschreiten Ires kantons
+                           sagen, habe ich mit herzlicher teilname vernommen; möchte
+                           es doch auch von allen übrigen gesagt werden können! –
+                           Daß auch Sie angefochten werden, finde ich ganz natür-
+                           lich; wer das schwert ergreiffet muß auch einen gegner
+                           finden, und die polemik ist in der politik eben so wenig
+                           ein friedliches handwerk als in der theologie; sed acuit
+                           ingenium!
+                           Redakteur des Beobachters auch begegnet,
+                           gegen meinen Willen in ein an-
+                           inder sehr ungehalten darüber. Also
+                           r zu oder wünscht, daß sie anderwärts
+                           nen, obwohl der Suspensionsartikel
+                           in dieser Zeit kein bequemes
+                           mir scheint, nicht an dem Staatsschrei-
+                           richtung, daß man eine untergeord-
+                           u. streng seyn wegen der Obern.
+                           zu geschweigen, auch kein Beamter
+                           lang eine ähnliche Einrichtung
+                           wenig vorsichtiger fahren, die Sache
+                           daß er einer größeren Opposition
+                           der Fall war. Ein Streit mit
+                           tale Diversion. Grüße mir freund-
+                           he siehst.
+                           Dein Nüscheler.</p>
+                        
+                        <p>
+                           Vor der Kupferstecherei, mag ich nicht reden, gegenwärtig ist sie
+                           weniger als 0 — nicht einmal habe ich einen Druker der mir ein
+                           nicht verschmierter oder sonst brauchbarer Druk Ziehen könte -
+                           Ist es dir mögl. Freund! so komme einmal zu uns, diese Erh
+                           diesen Genuß möchte ich Dir so herzlich gönen, dan muß mein
+                           Grabstichel ruhe
+                           Bis dieß geschehe
+                           nur zuweilen.
+                           meiner Abreise
+                           deshalb wirkl.
+                           nicht in Schinzn
+                           Herr Durst wird
+                           in dieses herrliche
+                           öden Ebenen. –
+                           Dr. Haurler wird
+                           schien ihm hier b
+                           grüße ihn von
+                           Deinen kl. Dürer
+                           Restaurateur ge
+                           als daß er dir
+                           bei mir kanst
+                           einmal mit Na
+                           andern Kleinere
+                           Komst Du nach A
+                           freundlich deine l.
+                           Herr Murte bei
+                           Schreibe du mir
+                           hut
+                           d 11: meine Frau hat dir so
+                           laßen – du ersehest nu
+                           ihr nicht gebilligt wi
+                           Ihrer anfrage über den H. oberst Schmiel; oder von Schmie
+                           kann ich ungeachtet meiner von Inen angefürten bekannt
+                           schaften in Oesterreich, nicht entsprechen; weil H. Sch
+                           kein österreicher; sondern vom linken rhein ufer aus kaisers
+                           lautern /: jezo in rhein-baiern :/ zu hause ist. was ich von se
+                           familien verhältnißen weiß, ist daß noch vor einigen Jaren ei
+                           bruder von Im major im österreich: infanterie regimente Jordis w
+                           was vielleicht anlaß mag gegeben haben in für einen österreicher zu halte
+                           Ubrigens kann ich Sie versichern, daß unter dem ritterschaftl: ade
+                           sowol des ober- als des nieder-rheines kein geschlecht dieses namen
+                           vorkömmt. caetera desiderantur!
+                           Ihr freund schaftliches anerbieten, mir die von Inen verzeichneten
+                           dorfrechte abschreiben zu laßen, erkenne ich mit dem verbindlichsten
+                           danke, doch möchte ich vorher wißen, was etwa /: circa sagen –
+                           die Thurgauer :/ die Kosten des abschreibens betragen möchten?
+                           Sollten sie 2–3 große taler nicht übersteigen; so bitte ich sogleich
+                           damit anfangen zu laßen. Kürzlich erhielt ich eine solche offnug
+                           welcher Grimm schon lange vergeblich nachgejagd hatte; sie giebt
+                           den diplomat: beweis ab, daß das so heftig bestrittene „Jus primae
+                           noctis”, in Teutschland wirklich bestund, und zwar zu Mur in
+                           dem heutigen kanton Zürich. Die mir auszugs weise mitgeteilte
+                           urkunde des Meris schwandner archivs de anno 1293 ist mir
+                           zu intressant, als ds ich Sie nicht um eine vollständige und getreue</p>
+                        
+                        <p>
+                           Zürich d. 13. Sept.
+                           1829.
+                           Mein l. Freund.
+                           "Was du nicht willst, daß dir geschicht, das thu auch einem Andern nicht" - muß ich
+                           nicht dir zwar, aber mir selbst
+                           Redakteur des Beobachters auch begegnete
+                           gegen meinen Willen in eine an=
+                           linden sehr ungehalten darüber. Also
+                           er zu Oeri wünscht, daß sie anderwärts
+                           ienen, obwohl der Burgensionsartikel
+                           in dieser Zeit kein bequemer
+                           mir scheint, nicht an dem Staatsschrei=
+                           nrichtung, daß man eine untergeord=
+                           u. streng seyn wegen den Obern.
+                           zu gesinnen, auch kein Beamter
+                           lang eine äheliche Einrichtung
+                           wenig vorsichtiger fahren, die Saß=
+                           daß er eine großere Opposition
+                           der Fall war. Ein Streit mit
+                           tale Diversion. Grüße mir freund=
+                           he sieht.
+                           Dein Nüscheler.
+                           abschrift bitten sollte. der 12te unter den aufgefürten bürgen, ist
+                           der bei Bodmer vorkommende minnesänger, er hieß heinrich von
+                           Rambach, war marschalk der graven v. homberg-rapertschwil,
+                           und der 14te bürge Werner v. Rambach war sein bruder. beide
+                           kommen um dieselbe zeit auch in Toggenburg. urkunden vor.
+                           Den nummus consularis, den Sie nicht kennen, könnte ich vielleicht
+                           in dem großern werke des Fulvius Ursinus: Familiae romanae,
+                           Romae. MDLXXVII in folio auffinden, welches für das reichste
+                           in diesem teile der numismatic gehalten wird.
+                           aus den mitgeteilten zeichnungen weiß ich nichts zu machen; solche
+                           sachen muß man durchaus in der hand halten, um darüber zu urteilen
+                           was man in teutschen gräbern von dieser art zierden findet, war
+                           meistens den römern abgenommene beute. Nun haben Sie doch
+                           Ire kleine sammlung mit einigen nicht unbedeutenden stüken vermert,
+                           und ich freue mich mit Inen darüber, mein lieber Tannerus! - aber
+                           nun sollen Sie sich auch mit mir freuen und das nicht wenig! -
+                           denn mir ist eine der ältesten handschriften teutscher gedichte (:nach
+                           der karoling. epoche nämlich:) zu teil geworden, die darin enthaltne
+                           stüke sind alle noch ungedrukt, und von jnen nur junge und schlechte
+                           zum teil überarbeitete papierhandschriften bekannt. Hören Sie!
+                           Codex membranaceus, in folio minori, ante medium Sec: XIII manu
+                           nitidissima et minima scriptus folia 74 complectens, et continens:
+                           α. Wilhelm v. Orlienz durch Rud: v: Ems. ß. mariä leben
+                           und jesus kindheit von Conrad v. Fuozizbrunnen. γ. mariä himel-</p>
+                        
+                        <p>
+                           4
+                           fart von Conrad von himelsfürte. D. der Riese Sigenot aus [unlesbar]
+                           kreise des heldenbuchs und E. Ekken ausfart aus demselben
+                           cyclus. zusammen von etwa 24000 versen. die beiden lez[ten]
+                           stüke sind von der höchsten wichtigkeit, da sie zu unsern
+                           ältesten gedichten gehören und den einzigen reinen und noc[h]
+                           nicht interpollirten text darstellen. B. von 3047 versen habe
+                           schon abgeschrieben und gestern an meinen freund Hug nach Frei[burg]
+                           im breisgau versandt, welcher das liebliche gedicht in der zeit[=]
+                           schrift für das erzbistum, will abdruken lassen. diese han[d=]
+                           schrift lag merere iarhunderte in einer ehemaligen montfortisch[en]
+                           burg am bodensee vergessen, bis sie endlich durch zufall in d[ie]
+                           hände des dortigen pfarrers kam, dem ich sie abkaufte: ein
+                           reisender, der im vorigen herbste den Gr: v. Mülinen auf seiner
+                           karthause am Thunersee besuchte, gab die erste kunde da=
+                           von, eine gleich darauf versuchte recognoscirung derselben fi[el]
+                           unglüklich aus; aber diesen Sommer sandte ich noch einmal ein[en]
+                           ausspäher in den gau der alten lenzienser, und dieser war s[o]
+                           glüklich den hort zu entdeken, welchen zu veräussern der from[me]
+                           leutpriester sich alsbald bereitwillig erklärte, und nun stehet er
+                           in der villa epponis neben seinem ältern bruder dem nibelungen=
+                           liede, und soll, ob gott mir meine augen und hände lassen
+                           will, auch einmal das liecht der welt erbliken.
+                           Diesen Sommer habe ich meist besuch von gelerten gehabt. zuerst
+                           kam Uhland aus stuttgart, um einige franz: Bernerhandschriften
+                           die mir hieher geliehen wurden, zu seinem grossen werke über</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

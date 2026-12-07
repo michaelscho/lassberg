@@ -1,0 +1,312 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Albert Lucian Constans Schott an Joseph von Laßberg (02.04.1842).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11468 (HS00894021)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2744</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>64.
+                           <br>Stuttgart 2 April 1842.
+                           <br>Hochwolgeborener Herr Baron!
+                           <br>Daß ich auf Ihr verehrtes Schreiben
+                           <br>vom 6 Nov. 1841 jetzt erst antworte, müßen Sie einem
+                           <br>Man̄e verzeihen, der, seit zwei Jahren ohne bestim̄te Beschäft=
+                           <br>igung, einer Flut unbestim̄ter zum Raube gewesen ist u.
+                           <br>sie sich oft über dem Kopfe zusam̄enschlagen sieht. Auch hatte
+                           <br>ich auf den Hauptinhalt Ihrer damaligen Mittheilungen,
+                           <br>die Angelegenheit unsres deutschen Domes, nichts zu sagen,
+                           <br>wenigstens nichts Erfreuliches.
+                           <br>Der Vorschlag, den Sie damals machten, einen neuen Ver=
+                           <br>ein zu bilden, war damals nicht unwerther als er jetzt ist, aber
+                           <br>ich hätte wenigstens hier nicht dran denken dürfen, und wen̄
+                           <br>ich sagte, daß es „Zeit sei, an der Sache zu schüren,“ so meinte
+                           <br>ich einen Brand, der von unsrem kleinen Anfang über ganz
+                           <br>Deutschland ergehen sollte. In diesem Sin̄ schrieb ich einen Arti=
+                           <br>kel für die allgemeine Zeitung (Nr. 312 des Jahres 1841) be=
+                           <br>titelt: Der Dombau zu Cöln. Es scheint, der Grundgedanke
+                           <br>desselben, daß ganz Deutschland und zwar nach seiner groß=
+                           <br>artigen Gliederung in Stäm̄e, dieses Werk an Kindesstatt
+                           <br>an̄ehmen, u. daß dem Schwabenfenster ein bairisches, sächsisches
+                           <br>usw. sich anschließen solle, hat offene Ohren gefunden, die
+                           <br>Sache wächst langsam, aber sicher. Nun scheint mirs Zeit,
+                           <br>auch hier aufs Neue Hand ans Werk zu legen.
+                           <br>Ihr Gedanke einen neuen Verein zu stiften, kan̄ allein,</p>
+                        
+                        <p>
+                           <br>from̄en. Die Ausführung wäre etwa folgende. So wie ich von Cöln,
+                           <br>wohin ich am 25 Merz um den Riß des Schwabenfensters ge=
+                           <br>schrieben habe, Antwort habe, wird der alte Verein zusammenberuf=
+                           <br>en; das ist mit Cotta schon verabredet. Sein Gelöbnis, das Wapp=
+                           <br>en malen zu lassen, wird der alte Verein halten; schwerlich aber wird
+                           <br>er sich dazu verstehen, noch länger zu dauern, den̄ die Meisten sind
+                           <br>lau. Die übrigen kön̄en dan̄ den Kern eines neuen Vereins bild=
+                           <br>en. In öffentlichen Blättern müßte ein Aufruf erscheinen, des
+                           <br>Inhalts, daß nach der Theilnahme, welche der Vorgang der Schwab=
+                           <br>en gefunden, diese jezt nicht unthätig bleiben dürfen. Es solle da=
+                           <br>her, wer irgend etwas beizutragen sich berufen fühle, dem "schwäbi=
+                           <br>schen Vereine für den Cölner Dombau" beitreten, durch die Erklärung,
+                           <br>daß er fünf Jahre lang jährlich eine gewisse Sum̄e von belieb=
+                           <br>iger Größe zu steuern verspreche. Unterzeichnen u. zur An̄ahme
+                           <br>der Beiträge sich bereit erklären müßten sich eine Anzahl ehren=
+                           <br>werther Män̄er in verschiedenen Theilen des Landes, wodurch un=
+                           <br>mittelbar Filialvereine gebildet wären. Den Cölnern würde freige=
+                           <br>stellt, ob sie die Beiträge in Geld, oder in Steinen wünschen; auch
+                           <br>der von Ihnen ausgesprochene Gedanke, ein ganzes Fenster mit
+                           <br>Glasgemälden zu versehen, müßte dem Vereine dort vorgelegt
+                           <br>werden, obwol mir scheint, daß für den Anfang viele Steine das
+                           <br>Beste wären, damit nur einmal etwas emporsteigt. Sämtliche
+                           <br>Mitglieder des Vereines würden aus der Anzahl der hier Lebend=
+                           <br>en einen Ausschuß zur Besorgung der Geschäfte wählen. So un=
+                           <br>gefähr denken wir jezt über die Sache; Ihr guter Rath, der ihr schon
+                           <br>manches genüzt hat, wird auch dißmal nicht ausbleiben. Auf
+                           <br>Lauigkeit, Ausflüchte, verkehrte politische u. confessionelle Ansich=
+                           <br>ten wird man auch dißmal stoßen, doch ist der Anfang gelungen,</p>
+                        
+                        <p>
+                           <br>der allenthalben das Schwerste ist, weshalb am Ende zweifeln?
+                           <br>Daß mein Harren belohnt u. meine Ernennung zum
+                           <br>am hiesigen obern Gymnasium
+                           <br>Lehrer der deutschen Sprache u. Literatur endlich erfolgt ist,
+                           <br>hat Ihnen Pfeiffer geschrieben; ich darf Ihnen sogar schon dan-
+                           <br>ken für die Theilnahme, die Sie mir in dieser Sache geschenkt
+                           <br>haben. Möchte mirs immer geschehen wie dißmal, daß meine
+                           <br>Freude nicht allein persönlich, sondern auch um der Sache will-
+                           <br>en groß sei. Ich glaube, von diesem meinem Gelingen auch
+                           <br>für unser liebes Schwaben, in dem die deutschen Studien noch
+                           <br>stiefmütterlich bedacht sind, mittelbar also für Deutschland
+                           <br>etwas erwarten zu dürfen, und es ist mir, als ob ich die Kraft
+                           <br>besäße, zu säen u. zu pflanzen; ja als ob ich noch selbst Früch-
+                           <br>te davon erblicken dürfte. Gott gebe mir seinen Segen!
+                           <br>Möchte ich auch von Ihnen hören, daß der Winter so freundlich
+                           <br>verflossen ist, wie Sie sichs damals durch den Aufenthalt werther
+                           <br>Gäste u. durch die Freude an den Kindern versprachen. Meine
+                           <br>Schaar ist nun seit 3 Monaten durch eine Adelheid zum lieb-
+                           <br>en Kleeblatt geworden u. obwol es Mädchen sind, wirds doch
+                           <br>in der ländlichen Wohnung vom Morgen bis zum Abend
+                           <br>nicht ruhig.
+                           <br>Mit der Bitte mich Ihrer verehrten Gattin in wolwoll-
+                           <br>endes Andenken zu empfehlen und Ihre Freundschaft mir
+                           <br>stäts ungemindert zu bewahren, bin ich
+                           <br>hochachtungsvoll ergeben
+                           <br>Albert Schott</p>
+                        
+                        <p>
+                           <br>Seiner Hochwolgeboren
+                           <br>dem Freiherrn Joseph von Laßberg
+                           <br>Meersburg
+                           <br>am Bodensee</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           64.
+                           Stuttgart 2 April 1842.
+                           Hochwolgeborener Herr Baron!
+                           Daß ich auf Ihr verehrtes Schreiben
+                           vom 6 Nov. 1841 jetzt erst antworte, müßen Sie einem
+                           Man̄e verzeihen, der, seit zwei Jahren ohne bestim̄te Beschäft=
+                           igung, einer Flut unbestim̄ter zum Raube gewesen ist u.
+                           sie sich oft über dem Kopfe zusam̄enschlagen sieht. Auch hatte
+                           ich auf den Hauptinhalt Ihrer damaligen Mittheilungen,
+                           die Angelegenheit unsres deutschen Domes, nichts zu sagen,
+                           wenigstens nichts Erfreuliches.
+                           Der Vorschlag, den Sie damals machten, einen neuen Ver=
+                           ein zu bilden, war damals nicht unwerther als er jetzt ist, aber
+                           ich hätte wenigstens hier nicht dran denken dürfen, und wen̄
+                           ich sagte, daß es „Zeit sei, an der Sache zu schüren,“ so meinte
+                           ich einen Brand, der von unsrem kleinen Anfang über ganz
+                           Deutschland ergehen sollte. In diesem Sin̄ schrieb ich einen Arti=
+                           kel für die allgemeine Zeitung (Nr. 312 des Jahres 1841) be=
+                           titelt: Der Dombau zu Cöln. Es scheint, der Grundgedanke
+                           desselben, daß ganz Deutschland und zwar nach seiner groß=
+                           artigen Gliederung in Stäm̄e, dieses Werk an Kindesstatt
+                           an̄ehmen, u. daß dem Schwabenfenster ein bairisches, sächsisches
+                           usw. sich anschließen solle, hat offene Ohren gefunden, die
+                           Sache wächst langsam, aber sicher. Nun scheint mirs Zeit,
+                           auch hier aufs Neue Hand ans Werk zu legen.
+                           Ihr Gedanke einen neuen Verein zu stiften, kan̄ allein,</p>
+                        
+                        <p>
+                           from̄en. Die Ausführung wäre etwa folgende. So wie ich von Cöln,
+                           wohin ich am 25 Merz um den Riß des Schwabenfensters ge=
+                           schrieben habe, Antwort habe, wird der alte Verein zusammenberuf=
+                           en; das ist mit Cotta schon verabredet. Sein Gelöbnis, das Wapp=
+                           en malen zu lassen, wird der alte Verein halten; schwerlich aber wird
+                           er sich dazu verstehen, noch länger zu dauern, den̄ die Meisten sind
+                           lau. Die übrigen kön̄en dan̄ den Kern eines neuen Vereins bild=
+                           en. In öffentlichen Blättern müßte ein Aufruf erscheinen, des
+                           Inhalts, daß nach der Theilnahme, welche der Vorgang der Schwab=
+                           en gefunden, diese jezt nicht unthätig bleiben dürfen. Es solle da=
+                           her, wer irgend etwas beizutragen sich berufen fühle, dem "schwäbi=
+                           schen Vereine für den Cölner Dombau" beitreten, durch die Erklärung,
+                           daß er fünf Jahre lang jährlich eine gewisse Sum̄e von belieb=
+                           iger Größe zu steuern verspreche. Unterzeichnen u. zur An̄ahme
+                           der Beiträge sich bereit erklären müßten sich eine Anzahl ehren=
+                           werther Män̄er in verschiedenen Theilen des Landes, wodurch un=
+                           mittelbar Filialvereine gebildet wären. Den Cölnern würde freige=
+                           stellt, ob sie die Beiträge in Geld, oder in Steinen wünschen; auch
+                           der von Ihnen ausgesprochene Gedanke, ein ganzes Fenster mit
+                           Glasgemälden zu versehen, müßte dem Vereine dort vorgelegt
+                           werden, obwol mir scheint, daß für den Anfang viele Steine das
+                           Beste wären, damit nur einmal etwas emporsteigt. Sämtliche
+                           Mitglieder des Vereines würden aus der Anzahl der hier Lebend=
+                           en einen Ausschuß zur Besorgung der Geschäfte wählen. So un=
+                           gefähr denken wir jezt über die Sache; Ihr guter Rath, der ihr schon
+                           manches genüzt hat, wird auch dißmal nicht ausbleiben. Auf
+                           Lauigkeit, Ausflüchte, verkehrte politische u. confessionelle Ansich=
+                           ten wird man auch dißmal stoßen, doch ist der Anfang gelungen,</p>
+                        
+                        <p>
+                           der allenthalben das Schwerste ist, weshalb am Ende zweifeln?
+                           Daß mein Harren belohnt u. meine Ernennung zum
+                           am hiesigen obern Gymnasium
+                           Lehrer der deutschen Sprache u. Literatur endlich erfolgt ist,
+                           hat Ihnen Pfeiffer geschrieben; ich darf Ihnen sogar schon dan-
+                           ken für die Theilnahme, die Sie mir in dieser Sache geschenkt
+                           haben. Möchte mirs immer geschehen wie dißmal, daß meine
+                           Freude nicht allein persönlich, sondern auch um der Sache will-
+                           en groß sei. Ich glaube, von diesem meinem Gelingen auch
+                           für unser liebes Schwaben, in dem die deutschen Studien noch
+                           stiefmütterlich bedacht sind, mittelbar also für Deutschland
+                           etwas erwarten zu dürfen, und es ist mir, als ob ich die Kraft
+                           besäße, zu säen u. zu pflanzen; ja als ob ich noch selbst Früch-
+                           te davon erblicken dürfte. Gott gebe mir seinen Segen!
+                           Möchte ich auch von Ihnen hören, daß der Winter so freundlich
+                           verflossen ist, wie Sie sichs damals durch den Aufenthalt werther
+                           Gäste u. durch die Freude an den Kindern versprachen. Meine
+                           Schaar ist nun seit 3 Monaten durch eine Adelheid zum lieb-
+                           en Kleeblatt geworden u. obwol es Mädchen sind, wirds doch
+                           in der ländlichen Wohnung vom Morgen bis zum Abend
+                           nicht ruhig.
+                           Mit der Bitte mich Ihrer verehrten Gattin in wolwoll-
+                           endes Andenken zu empfehlen und Ihre Freundschaft mir
+                           stäts ungemindert zu bewahren, bin ich
+                           hochachtungsvoll ergeben
+                           Albert Schott</p>
+                        
+                        <p>
+                           Seiner Hochwolgeboren
+                           dem Freiherrn Joseph von Laßberg
+                           Meersburg
+                           am Bodensee</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

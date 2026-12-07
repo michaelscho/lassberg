@@ -1,0 +1,425 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (28.06.1817).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>237</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0354">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0354</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Don: Samstags den 28 Juny 1817.
+                           <br>Euere Durchlaucht
+                           <br>haben eine zu richtige Meinung von
+                           <br>meinen Empfindungen für Sie u. Ihr ganzes hochfürstliches
+                           <br>Hauß, um nicht versichert zu sein, daß der gestrige Posttag
+                           <br>für mich kein Tag der Freude sein konnte. Das erste mal
+                           <br>daß ich nicht mit einigen Zeilen von der theuersten Hand,
+                           <br>die ich so oft im Geiste küsse, beglükt wurde! ich will E.
+                           <br>D. nicht mit der Herzählung der Menge peinlicher Ge-
+                           <br>danken beschwerlich fallen, welche dies Stillschweigen not-
+                           <br>wendig in meiner Seele erweken mußte; der uner-
+                           <br>träglichste von allen, daß E. D. eine plözliche Unpäßlich-
+                           <br>keit angestoßen haben möchte, ist auch derjenige der am
+                           <br>längsten bei mir anhielt. Da, wie mir schien, auch der
+                           <br>durchl. Fürst kein Schreiben v. Ihnen gnädigste Frau! er-
+                           <br>hielt /: wenigstens erwähnte er deßen nicht :/ so wurde
+                           <br>meine Lage dadurch um nichts gebessert, und ich</p>
+                        
+                        <p>
+                           <br>darf versichern, daß ich manche Nacht schon angenehmer
+                           <br>zugebracht habe als die lezte. Was mich noch einiger
+                           <br>maßen aufrecht erhält, ist die Hofnung: dß im Falle
+                           <br>eines Übelbefindens H. D., heute sicher durch außer-
+                           <br>ordentliche Gelegenheit Nachricht v. Heiligenberg gegeb
+                           <br>werden muß. Wenn es doch nur schon Abend wäre!
+                           <br>Eine Reise nach Inzighofen oder Gnadenthal, kann ich
+                           <br>mir nicht denken; denn in diesem Falle, hätten H. D.
+                           <br>sicher über Meßkirch geschrieben.
+                           <br>Die Angelegenheit in Stokach
+                           <br>wegen der Forderung an die Posthalterin Menziger, habe ich
+                           <br>besorgt; ich glaubte es seie genug, wenn H. D. die sich
+                           <br>auf 70 fl. belaufenden Zinse fallen laßen, da der weitere
+                           <br>Nachlaß doch nur den Gläubigern zu gut kommen würde,
+                           <br>und Sie bei einer allenfalsigen Gant, ohne Hypothekar
+                           <br>Sicherheit, doch mit Ihrer Forderung in die lezte Klaße
+                           <br>locirt werden.</p>
+                        
+                        <p>
+                           <br>Bei meiner Ankunft dahier wurden mir einige Kontos gebracht,
+                           <br>die ich Hr Herzogenrath nach Heiligenberg sandte, dieser statt
+                           <br>sie zu berichtigen; oder wenigstens mir attestirt zurükzusenden,
+                           <br>gab sie dem Kammerdiener Hauger, bei dem sie noch liegen
+                           <br>müßen. Alle Tage werde ich v. den Leuten, welche sie ein-
+                           <br>gaben überloffen. Wann E. D. die Gnade haben wollten
+                           <br>Hauger zu befehlen, dß er mir diese Konten zu sendet;
+                           <br>so kommte ich solche selbst berichtigen; oder dem Hof -
+                           <br>zalmeister anweisen: obschon mir Lezterer gestern
+                           <br>schrieb: " daß ihm über die jezigen Zalungs umstände und
+                           <br>" Lage E. D. wo, was und wann etwas bezalt werden
+                           <br>" solle? noch nichts offizielles zugekommen seie, und er
+                           <br>" mit hin dieß Falls in voller Ungewißheit schwebe. "
+                           <br>Wie ich extrajudicialiter vernehme; soll ds Vidualiz
+                           <br>E. D. auf die Rent Kasse zu Heiligenberg angewiesen</p>
+                        
+                        <p>
+                           <br>2
+                           <br>werden, wodurch Sie ganz außer berührung mit dem
+                           <br>flegelhaften Hofzalmeister kommen; weswegen ich es auch für
+                           <br>ganz zwekwidrig halte, demselben ds Schreiben, worinn
+                           <br>E. D. ihm järlich 8 Louisd'ors Douceur anweisen, z. übergeben.
+                           <br>Euer Durchlaucht hatten mir aufgetragen Ihnen
+                           <br>jene Handschrift der fürstl bibliothek, welche mehrere alte
+                           <br>teutsche Gesänge /: unter andern auch ds schöne Einladungs
+                           <br>Gedicht an d. Geliebte :/ enthält, mit zu bringen; weil
+                           <br>sie es sich bei Ihrem lezten Hiersein nicht vollständig konten
+                           <br>vorlesen laßen. Ich gieng gestern zu H. Schloßer aufs
+                           <br>Archiv, der es in meiner gegenwart vergeblich suchte /:
+                           <br>nachdem er es vorher wahrscheinlich auf d. Seite gestellt
+                           <br>hatte :/ u. mich mit dem Bedaurn, dß er mir es nicht
+                           <br>geben könne, entließ. Diesen Morgen sagte mir
+                           <br>Herzogenrath: Schloßer seie in großer Verlegenheit</p>
+                        
+                        <p>
+                           <br>2
+                           <br>gewesen, indem er sage von dem H. Chef den Auftrag
+                           <br>zu haben: ohne deßen specielle Erlaubniß, nichts aus der
+                           <br>Bibliothek abzugeben. Von jeher, auch unter der Administra-
+                           <br>tion E. D., war die Bibliothek dem öffentlich Gebrauche
+                           <br>geöffnet und jeder rechtliche Mann, der der Flucht oder Untreue
+                           <br>nicht mehr und nicht weniger verdächtig war als ich, konnte
+                           <br>gegen Schein, Bücher daraus erhalten; daß sich die Admi-
+                           <br>nistrations Grundsäze auch hierin möchten geändert haben,
+                           <br>dß man auch E. D. nur ex speciali mandato Seiner Exzellenz
+                           <br>ds H. Chef Bücher verabfolgen darf, – ds konnte ich freilich
+                           <br>nicht vermuten und bin dahero an dem gegebenen Refus
+                           <br>ganz unschuldig – Ob E. D. nun durch bittliche Vorstellung
+                           <br>an Se Exzellenz einen weitern Versuch machen wollen,
+                           <br>muß ich ganz Ihrem hohen Ermeßen anheimstellen.
+                           <br>Auf solche Weise müßte ich auch auf ds mir von der durchl.
+                           <br>Fürstin Lina zugedachte Amt eines Historiographen Verzicht
+                           <br>leisten.</p>
+                        
+                        <p>
+                           <br>d 29.t Morgens.
+                           <br>Wieder eine lange traurige Nacht vorüber, und noch
+                           <br>immer keine Nachricht von dem heiligen Berge!
+                           <br>Was soll ich thun; soll ich einen Boten abschiken?
+                           <br>so kann ich es nicht thun, ohne es vorher dem H.
+                           <br>zu sagen und dann kann ich doch nicht schreiben, was
+                           <br>ich möchte und sollte. – Soll ich heute noch warten,
+                           <br>auch morgen noch, oder gar auf den übermorgigen
+                           <br>Post-Tag? – ich weiß nicht was ich thun werde; aber
+                           <br>entschloßen bin ich, nicht mehr zu klagen und vest
+                           <br>zu glauben, dß die Ursache dieses Stillschweigens
+                           <br>nicht von da her rührt, von wo sie mich betrüben
+                           <br>könnte. Ich bin ganz gewiß dß zwischen heute u
+                           <br>morgen eine Nachricht kommt, welche die Wolken, die
+                           <br>sich um mich gesammelt haben, gänzlich zerstreuen wird.
+                           <br>Vielleicht ist sie schon hier; denn eben jehe ich dß</p>
+                        
+                        <p>
+                           <br>Kaufmann Sitaly mit Postpferden zum Thor hereinfaren, der
+                           <br>auf seiner Tour warscheinlich auch in Heiligenberg
+                           <br>gewesen ist.
+                           <br>Das bewuste Buch wurde mir gestern abends noch von dem Reg:
+                           <br>Schloßer durch H. Herzogenrath geschikt u. von mir deßen
+                           <br>Empfang im Namen E. D. bescheiniget.
+                           <br>den 1 July 1817.
+                           <br>diesen Morgen vor abgang der Post, erhielt ich E. D. gdgstes
+                           <br>Schreiben vom 25 dieses welches warscheinlich lezten freitag
+                           <br>schon hätte hier eintreffen sollen. Ich eile Ihnen solches
+                           <br>anzu zeigen u. dß so sehnlich erwartete Schreiben zu lesen.
+                           <br>Nachdem ich es nun gelesen sage ich E. D. tausend dank dafür,
+                           <br>kan aber, da die Post in einer halben Stunde abgeht nicht
+                           <br>aus führlich darauf antworten. Durch einen eigenen boten
+                           <br>soll das morgen oder übermorgen geschehn. Heute geht
+                           <br>Leonhard mit dem Postwagen ab nach augsburg um</p>
+                        
+                        <p>
+                           <br>da giebt es dann noch viel zu thun u. zu schreiben.
+                           <br>Alexander gieng diesen morgen nach Wolfach zurük
+                           <br>u. legt sich E. D. nochmals dankbarst zu Füßen;
+                           <br>ds benehmen ds Fürsten gegen ihn, blieb bis zum
+                           <br>lezten Augenblike dsselbe. Enzenberg kam
+                           <br>gestern Abend mit Hozingern u. dem guten Buol
+                           <br>hier an. Hier lege ich E. D. Eine Abschrift aus
+                           <br>dem bewusten Codex bei, welche Ihnen vieleicht
+                           <br>einige Minuten Unterhaltung gewähren wird.
+                           <br>Dieser Tage schike ich E. D. einen Boten –
+                           <br>Neues weiß man gar nchts; überall steht es sehr
+                           <br>schön in d. Feldern, Gott erhalte uns seinen Segen,
+                           <br>der See soll zu Constanz schon wirklich 7 zoll höher stehn
+                           <br>als d der höchste Waßerstand voriges Jar war.
+                           <br>Viel Waßer, wenig Wein! Ich küße untertängst die
+                           <br>Hand und verbleibe Euer Durchlaucht dankbarster
+                           <br>Jnnth.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Don: Samstags den 28 Juny 1817.
+                           Euere Durchlaucht
+                           haben eine zu richtige Meinung von
+                           meinen Empfindungen für Sie u. Ihr ganzes hochfürstliches
+                           Hauß, um nicht versichert zu sein, daß der gestrige Posttag
+                           für mich kein Tag der Freude sein konnte. Das erste mal
+                           daß ich nicht mit einigen Zeilen von der theuersten Hand,
+                           die ich so oft im Geiste küsse, beglükt wurde! ich will E.
+                           D. nicht mit der Herzählung der Menge peinlicher Ge-
+                           danken beschwerlich fallen, welche dies Stillschweigen not-
+                           wendig in meiner Seele erweken mußte; der uner-
+                           träglichste von allen, daß E. D. eine plözliche Unpäßlich-
+                           keit angestoßen haben möchte, ist auch derjenige der am
+                           längsten bei mir anhielt. Da, wie mir schien, auch der
+                           durchl. Fürst kein Schreiben v. Ihnen gnädigste Frau! er-
+                           hielt /: wenigstens erwähnte er deßen nicht :/ so wurde
+                           meine Lage dadurch um nichts gebessert, und ich</p>
+                        
+                        <p>
+                           darf versichern, daß ich manche Nacht schon angenehmer
+                           zugebracht habe als die lezte. Was mich noch einiger
+                           maßen aufrecht erhält, ist die Hofnung: dß im Falle
+                           eines Übelbefindens H. D., heute sicher durch außer-
+                           ordentliche Gelegenheit Nachricht v. Heiligenberg gegeb
+                           werden muß. Wenn es doch nur schon Abend wäre!
+                           Eine Reise nach Inzighofen oder Gnadenthal, kann ich
+                           mir nicht denken; denn in diesem Falle, hätten H. D.
+                           sicher über Meßkirch geschrieben.
+                           Die Angelegenheit in Stokach
+                           wegen der Forderung an die Posthalterin Menziger, habe ich
+                           besorgt; ich glaubte es seie genug, wenn H. D. die sich
+                           auf 70 fl. belaufenden Zinse fallen laßen, da der weitere
+                           Nachlaß doch nur den Gläubigern zu gut kommen würde,
+                           und Sie bei einer allenfalsigen Gant, ohne Hypothekar
+                           Sicherheit, doch mit Ihrer Forderung in die lezte Klaße
+                           locirt werden.</p>
+                        
+                        <p>
+                           Bei meiner Ankunft dahier wurden mir einige Kontos gebracht,
+                           die ich Hr Herzogenrath nach Heiligenberg sandte, dieser statt
+                           sie zu berichtigen; oder wenigstens mir attestirt zurükzusenden,
+                           gab sie dem Kammerdiener Hauger, bei dem sie noch liegen
+                           müßen. Alle Tage werde ich v. den Leuten, welche sie ein-
+                           gaben überloffen. Wann E. D. die Gnade haben wollten
+                           Hauger zu befehlen, dß er mir diese Konten zu sendet;
+                           so kommte ich solche selbst berichtigen; oder dem Hof -
+                           zalmeister anweisen: obschon mir Lezterer gestern
+                           schrieb: " daß ihm über die jezigen Zalungs umstände und
+                           " Lage E. D. wo, was und wann etwas bezalt werden
+                           " solle? noch nichts offizielles zugekommen seie, und er
+                           " mit hin dieß Falls in voller Ungewißheit schwebe. "
+                           Wie ich extrajudicialiter vernehme; soll ds Vidualiz
+                           E. D. auf die Rent Kasse zu Heiligenberg angewiesen</p>
+                        
+                        <p>
+                           2
+                           werden, wodurch Sie ganz außer berührung mit dem
+                           flegelhaften Hofzalmeister kommen; weswegen ich es auch für
+                           ganz zwekwidrig halte, demselben ds Schreiben, worinn
+                           E. D. ihm järlich 8 Louisd'ors Douceur anweisen, z. übergeben.
+                           Euer Durchlaucht hatten mir aufgetragen Ihnen
+                           jene Handschrift der fürstl bibliothek, welche mehrere alte
+                           teutsche Gesänge /: unter andern auch ds schöne Einladungs
+                           Gedicht an d. Geliebte :/ enthält, mit zu bringen; weil
+                           sie es sich bei Ihrem lezten Hiersein nicht vollständig konten
+                           vorlesen laßen. Ich gieng gestern zu H. Schloßer aufs
+                           Archiv, der es in meiner gegenwart vergeblich suchte /:
+                           nachdem er es vorher wahrscheinlich auf d. Seite gestellt
+                           hatte :/ u. mich mit dem Bedaurn, dß er mir es nicht
+                           geben könne, entließ. Diesen Morgen sagte mir
+                           Herzogenrath: Schloßer seie in großer Verlegenheit</p>
+                        
+                        <p>
+                           2
+                           gewesen, indem er sage von dem H. Chef den Auftrag
+                           zu haben: ohne deßen specielle Erlaubniß, nichts aus der
+                           Bibliothek abzugeben. Von jeher, auch unter der Administra-
+                           tion E. D., war die Bibliothek dem öffentlich Gebrauche
+                           geöffnet und jeder rechtliche Mann, der der Flucht oder Untreue
+                           nicht mehr und nicht weniger verdächtig war als ich, konnte
+                           gegen Schein, Bücher daraus erhalten; daß sich die Admi-
+                           nistrations Grundsäze auch hierin möchten geändert haben,
+                           dß man auch E. D. nur ex speciali mandato Seiner Exzellenz
+                           ds H. Chef Bücher verabfolgen darf, – ds konnte ich freilich
+                           nicht vermuten und bin dahero an dem gegebenen Refus
+                           ganz unschuldig – Ob E. D. nun durch bittliche Vorstellung
+                           an Se Exzellenz einen weitern Versuch machen wollen,
+                           muß ich ganz Ihrem hohen Ermeßen anheimstellen.
+                           Auf solche Weise müßte ich auch auf ds mir von der durchl.
+                           Fürstin Lina zugedachte Amt eines Historiographen Verzicht
+                           leisten.</p>
+                        
+                        <p>
+                           d 29.t Morgens.
+                           Wieder eine lange traurige Nacht vorüber, und noch
+                           immer keine Nachricht von dem heiligen Berge!
+                           Was soll ich thun; soll ich einen Boten abschiken?
+                           so kann ich es nicht thun, ohne es vorher dem H.
+                           zu sagen und dann kann ich doch nicht schreiben, was
+                           ich möchte und sollte. – Soll ich heute noch warten,
+                           auch morgen noch, oder gar auf den übermorgigen
+                           Post-Tag? – ich weiß nicht was ich thun werde; aber
+                           entschloßen bin ich, nicht mehr zu klagen und vest
+                           zu glauben, dß die Ursache dieses Stillschweigens
+                           nicht von da her rührt, von wo sie mich betrüben
+                           könnte. Ich bin ganz gewiß dß zwischen heute u
+                           morgen eine Nachricht kommt, welche die Wolken, die
+                           sich um mich gesammelt haben, gänzlich zerstreuen wird.
+                           Vielleicht ist sie schon hier; denn eben jehe ich dß</p>
+                        
+                        <p>
+                           Kaufmann Sitaly mit Postpferden zum Thor hereinfaren, der
+                           auf seiner Tour warscheinlich auch in Heiligenberg
+                           gewesen ist.
+                           Das bewuste Buch wurde mir gestern abends noch von dem Reg:
+                           Schloßer durch H. Herzogenrath geschikt u. von mir deßen
+                           Empfang im Namen E. D. bescheiniget.
+                           den 1 July 1817.
+                           diesen Morgen vor abgang der Post, erhielt ich E. D. gdgstes
+                           Schreiben vom 25 dieses welches warscheinlich lezten freitag
+                           schon hätte hier eintreffen sollen. Ich eile Ihnen solches
+                           anzu zeigen u. dß so sehnlich erwartete Schreiben zu lesen.
+                           Nachdem ich es nun gelesen sage ich E. D. tausend dank dafür,
+                           kan aber, da die Post in einer halben Stunde abgeht nicht
+                           aus führlich darauf antworten. Durch einen eigenen boten
+                           soll das morgen oder übermorgen geschehn. Heute geht
+                           Leonhard mit dem Postwagen ab nach augsburg um</p>
+                        
+                        <p>
+                           da giebt es dann noch viel zu thun u. zu schreiben.
+                           Alexander gieng diesen morgen nach Wolfach zurük
+                           u. legt sich E. D. nochmals dankbarst zu Füßen;
+                           ds benehmen ds Fürsten gegen ihn, blieb bis zum
+                           lezten Augenblike dsselbe. Enzenberg kam
+                           gestern Abend mit Hozingern u. dem guten Buol
+                           hier an. Hier lege ich E. D. Eine Abschrift aus
+                           dem bewusten Codex bei, welche Ihnen vieleicht
+                           einige Minuten Unterhaltung gewähren wird.
+                           Dieser Tage schike ich E. D. einen Boten –
+                           Neues weiß man gar nchts; überall steht es sehr
+                           schön in d. Feldern, Gott erhalte uns seinen Segen,
+                           der See soll zu Constanz schon wirklich 7 zoll höher stehn
+                           als d der höchste Waßerstand voriges Jar war.
+                           Viel Waßer, wenig Wein! Ich küße untertängst die
+                           Hand und verbleibe Euer Durchlaucht dankbarster
+                           Jnnth.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

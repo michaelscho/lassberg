@@ -1,0 +1,399 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (03.03.1813).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>236</p>
+                        <p><strong>Registernummer (Harris): </strong>168</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0251">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0251</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>236.
+                           <br>Donauoeschingen den 3 Maerz 1813.
+                           <br>Euer Durchlaucht
+                           <br>gnädigstes Schreiben vom 1 dieses erhielt ich gestern abend,
+                           <br>und zugleich mit demselb den Anschluß, den ich mir aber untertänigst zurük ausbitten
+                           muß.
+                           <br>Ich war eben beschäftiget einige Papiere meines sel.: Vaters zu durchsuchen und
+                           <br>traf auf ein Paket Briefe ds Fürsten Joseph Willhelm an meinen Großvater, von
+                           <br>denen mich einige bis zu Tränen rührten; auch bei Durchlesung ds Schreibens meines
+                           <br>durchlt Fürsten floßen Tränen: aber sie waren nicht so süß als die erstern.
+                           <br>Unwillkürlich mußte ich mich dabei an etwas zu erinnern, ds ich mir ganz und gar
+                           <br>auszuschlagen und zu vergeßen mir vorgenommen hatte. Vor einiger Zeit blieb
+                           <br>ein Akademiker v. Freiburg ein Wirtemberger auf der Post zu Geisingen über Nacht,
+                           <br>der Pfarrer, der Rentmeister, der Oberförster und der Posthalter Sauthier waren
+                           <br>in der Stube und ds Gespräch fiel, wie begreiflich auf unsern jungen Fürsten.
+                           <br>Unter manchen Partikularitäten fiel der Student auch auf den (: wie Er ihn nannte:)
+                           <br>unbändigen Stolz ds Prinzen und behauptete schlüßlich in einem vertrautern
+                           <br>Zirkel die Worte aus deßen Munde gehört zu haben: „Ich laße meine Mutter
+                           <br>„jezt noch eine Zeitlang fortmachen: aber wenn ich einmal meine Regierung
+                           <br>„anfange, soll mein Erstes sein den H. Landes oberforstmeister zum Teufel zu jage.“</p>
+                        
+                        <p>
+                           <br>Euer Durchlaucht trauen mir doch wol zu, dß ich dieser Studentenhistorie
+                           <br>als sie mir erzält wurde, keinen Glauben beimaß, und auch selbst jezt noch
+                           <br>nicht viel mehr Glauben beimesse: allein Ihnen vor der sich auch die innersten
+                           <br>Falten meines Herzens aufthun, Ihnen muß ich gestehen, dß nach durch-
+                           <br>lesung dieses briefes ds Fürsten, ich unwillkürlich an jene wahre oder un-
+                           <br>wahre Anecdote erinnert ward.
+                           <br>Als Gegenstük hiezu muß ich E: D: erzälen, dß nur erst gestern abends
+                           <br>Alexander uns sagte, bei seiner lezten Visite (: Sonntags :/ habe der H. Prae=
+                           <br>sident sich gegen ihn geäussert: E: D: hätten für gut gefund wegen
+                           <br>einem Spielgeld von f 400. für d. Prinzessin Lina sich mit seiner Umgehung,
+                           <br>an ds G: H: Ministerium zu wenden, und ds Ministerium habe ihm die
+                           <br>Sache denn doch Communicirt; viel wichtiger seien die Verfügung E. D.
+                           <br>in betref der O(jägermeister v. Lasbergl: Erben, und ihm hiemit durch
+                           <br>E: D: selbst der Weg gebahnt, die Sache vor ds Ministerium z. bring.
+                           <br>Für den Augenblik habe er die Sache dem Hofrat Fischer als Cassadeparte-
+                           <br>mentarius zum referat gegeben. Man werde dann sehen was man thun werde. etc.</p>
+                        
+                        <p>
+                           <br>E. D. sehen nun doch wol ein, dß Sie sich diesmal von Ihrem großmütigen Herzen
+                           <br>haben übereilen laßen und dß Ihr aufrichtiger und in keiner Lage seines Lebens
+                           <br>sich verläugnender Referent, ohne Gefar für seine Bescheidenheit hätte zu Rate
+                           <br>gezogen werden können. Allererst entstund die Frage, ob es unumgänglich
+                           <br>notwendig, nüzlich und den Verhältnißen eines mediatisirten Fürsten
+                           <br>Convenabel seie einen Oberjägermeister zu haben? dann, ob es nicht
+                           <br>dem gegenwärtigen Finanz Zustande ds Fürsten zuträglich, und in alleweg
+                           <br>rätlich seie einen beträchtlichen Teil der besoldung ds OIgrmstrs zum
+                           <br>besten der Reserve Cassa einzuziehen? – Gesezt ds Gutachten
+                           <br>der Kollegien fiele gegen die Wünsche E: D: aus, würden Sie es nicht
+                           <br>ungerne thun, Ihre zum Teile schon ausgesprochenen beschlüße
+                           <br>zurükzunehmen? diese Unannehmlichkeit hätte ausgewichen
+                           <br>werden können.</p>
+                        
+                        <p>
+                           <br>außer der Wonung meines Oheims, u. jener ds Kollers, habe ich noch keines Mensch
+                           <br>Haus betretten, und ausser Freiberg war noch niemand bei mir, d. i. von
+                           <br>den regierenden, oder regieren wollenden. Ich frage nach nichts, und höre
+                           <br>auch nichts, obschon man hier eine halbe Stunde nach der Session alles erfaren
+                           <br>kann, was da gesprochen und beschloßen worden ist. E. D. werden also früher
+                           <br>erfaren als ich wie die H.H. votirt haben. Morgenfrüh geht Alexander
+                           <br>nach Wolfach und kömmt Sonntags zurük. Max geht mit ihm. Montags
+                           <br>fängt die Versteigerung an. Wir haben ungefär 1100 f Geld gefunden,
+                           <br>und etwa 5000 f in Capitalbriefen. Schulden sind schon über 4000 f. heraus.
+                           <br>die Mobiliarschaft ist geringer als bei einem Bürgersmann. 4 goldne
+                           <br>Dosen und 1. BrillantRing, werden zusammen nicht auf tausend fl. ge-
+                           <br>bracht werden können, die Wiesen können etwa 1100 f abwerfen.
+                           <br>Ich würde mich glüklich schäzen, wenn mein Anteil hinreichte dsjenige
+                           <br>zu bezalen, was ich meinen Gschwistern schuldig bin.
+                           <br>B.</p>
+                        
+                        <p>
+                           <br>B.
+                           <br>Euer Durchlaucht sende ich im fernern Anschluße die Würtembergiana
+                           <br>wieder zurük; ich habe auf eine von E. D. erwartende Vollmacht anti-
+                           <br>cipirt und ds hiesige Rent amt, jenes z. Wolfach u. den Schaffner z.
+                           <br>Horb zu Vollziehung ds im Königl Dekrete enthaltenen Auftrages
+                           <br>angegangen. Ds näml: muß nach Trochtelfing v. Heiligenberg aus
+                           <br>geschehen Amtenhaußen und Möhring will Ich besorg. Ich hoffe ds sich die
+                           <br>einschlägigen Schrifften mittlerweile gefunden haben, und von H. Bücheler
+                           <br>einiges vorbereitet ist. Ist es möglich; so komme ich übermorgen selbst
+                           <br>nach Heiligenberg, um E. D. meine untertänigst Dienste auf
+                           <br>24 Stunden zu wiedmen; denn Sonntag Abends muß ich wieder
+                           <br>hier sein. Ich sage, wenn es möglich ist; denn noch ist mir nicht klar
+                           <br>wie ich es in Stand sezen soll: allein, Gott wird helfen, ud
+                           <br>an mir soll es nicht liegen wenns nicht sein kann, ich hoffe aber es
+                           <br>wird sein können.</p>
+                        
+                        <p>
+                           <br>Ich bitte E. D. untertänigst mich überall zu gnade zu empfehlen, und
+                           <br>meine Entschuldigung z. übernehmen dß ich noch nirgends meinen
+                           <br>schriftlichen dank für alle empfangene Teilname, erstattet habe.
+                           <br>Ich hoffe dß eben diese Teil name, die ich mit dankerfülltem
+                           <br>Herzen empfinde, mich entschuldig soll. Mein Kopf ist noch so
+                           <br>wüste, mein Gemüth noch so bewegt, dß ich zu den meisten
+                           <br>Verrichtung beinahe unbrauchbar bin.
+                           <br>Zum Schluße fällt mir bei, dß für E. D. sowol als für
+                           <br>die durchl. Prinzeßin, angenehm, nüzlich und anständig sein dürfte,
+                           <br>die Haldane von Hochenegg nach Heiligenberg kommen zu laßen.
+                           <br>Leztere würde sich durch diesen Auftrag sehr beglükt fühlen. Ein Par
+                           <br>Zeilen von der Hand E: D: und sie ist in 24 Stund bei Ihnen. Max
+                           <br>wird wol noch einige Zeit bei ihrer Schwester bleiben müßen, und ganz ohne</p>
+                        
+                        <p>
+                           <br>eine Dame können E: D: doch nicht wohl sein. E. D. kennen mich zu gut,
+                           <br>als in diesem unterthänigsten Vorschlage etwas anders als meine
+                           <br>gute Meinung zu erbliken. Der Onkel Hofmarschall, war gestern
+                           <br>bei uns im Hause, gieng aber nicht in den obern Stok, er ist ziemlich
+                           <br>gut getröstet, über meine Erwartung, möchte ich von ihm sowol als von den
+                           <br>übrigen sagen, von mir kann ich es nicht sagen, möchte es auch nicht sagen
+                           <br>können. Die Tränen scheinen zwar versiegt zu sein, allein der
+                           <br>Schmerz nagt noch immer an meinem Innersten, und mein
+                           <br>theurer Heiliger schwebt mir unaufhörlich vor. Wie rührend ist der
+                           <br>Wunsch E. D: bei uns sein zu können! Ja wenn Trost möglich ist, so
+                           <br>kann er nur von Ihnen kommen gnädigste Frau! Darum
+                           <br>will ich auch kommen und ihn von Ihrer beglükenden Gegenwart
+                           <br>holen. Ich sage, ich wil, wenn ich nur auch werde können.</p>
+                        
+                        <p>
+                           <br>Eines der herbsten Opfer, die ich meiner hisigen Anwesenheit bringen
+                           <br>muß, ist die Verbindlich keit, die Menge von Leuten zu empfangen
+                           <br>anzuhören, und zu besprechen, die alle tage, vor und Nach mittags,
+                           <br>wie die blinden, lahmen und siechen ds Evangeliums zu dem H. Christus,
+                           <br>in ihren eignen Angelegenheiten zu mir kommen, und alle E. D.
+                           <br>wollen empfohlen sein. Da muß ich denn oft meine Geduld in
+                           <br>beide Hände nehmen, damit sie mir nicht entfällt.
+                           <br>Dann die allerliebsten Stadtgeschichten auf unsrer Rechanz, die die un-
+                           <br>zeitigste Dienstfertig keit mir täglich zu Hause trägt; dabei denke ich
+                           <br>aber wie M. T. Cicero: has Vitilitigationes ego praeterfluere sino!
+                           <br>Gott erhalte meine beste Fürstin, zum Troste
+                           <br>Ihres
+                           <br>getreusten Dieners
+                           <br>Dalberg</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           236.
+                           Donauoeschingen den 3 Maerz 1813.
+                           Euer Durchlaucht
+                           gnädigstes Schreiben vom 1 dieses erhielt ich gestern abend,
+                           und zugleich mit demselb den Anschluß, den ich mir aber untertänigst zurük ausbitten
+                           muß.
+                           Ich war eben beschäftiget einige Papiere meines sel.: Vaters zu durchsuchen und
+                           traf auf ein Paket Briefe ds Fürsten Joseph Willhelm an meinen Großvater, von
+                           denen mich einige bis zu Tränen rührten; auch bei Durchlesung ds Schreibens meines
+                           durchlt Fürsten floßen Tränen: aber sie waren nicht so süß als die erstern.
+                           Unwillkürlich mußte ich mich dabei an etwas zu erinnern, ds ich mir ganz und gar
+                           auszuschlagen und zu vergeßen mir vorgenommen hatte. Vor einiger Zeit blieb
+                           ein Akademiker v. Freiburg ein Wirtemberger auf der Post zu Geisingen über Nacht,
+                           der Pfarrer, der Rentmeister, der Oberförster und der Posthalter Sauthier waren
+                           in der Stube und ds Gespräch fiel, wie begreiflich auf unsern jungen Fürsten.
+                           Unter manchen Partikularitäten fiel der Student auch auf den (: wie Er ihn nannte:)
+                           unbändigen Stolz ds Prinzen und behauptete schlüßlich in einem vertrautern
+                           Zirkel die Worte aus deßen Munde gehört zu haben: „Ich laße meine Mutter
+                           „jezt noch eine Zeitlang fortmachen: aber wenn ich einmal meine Regierung
+                           „anfange, soll mein Erstes sein den H. Landes oberforstmeister zum Teufel zu jage.“</p>
+                        
+                        <p>
+                           Euer Durchlaucht trauen mir doch wol zu, dß ich dieser Studentenhistorie
+                           als sie mir erzält wurde, keinen Glauben beimaß, und auch selbst jezt noch
+                           nicht viel mehr Glauben beimesse: allein Ihnen vor der sich auch die innersten
+                           Falten meines Herzens aufthun, Ihnen muß ich gestehen, dß nach durch-
+                           lesung dieses briefes ds Fürsten, ich unwillkürlich an jene wahre oder un-
+                           wahre Anecdote erinnert ward.
+                           Als Gegenstük hiezu muß ich E: D: erzälen, dß nur erst gestern abends
+                           Alexander uns sagte, bei seiner lezten Visite (: Sonntags :/ habe der H. Prae=
+                           sident sich gegen ihn geäussert: E: D: hätten für gut gefund wegen
+                           einem Spielgeld von f 400. für d. Prinzessin Lina sich mit seiner Umgehung,
+                           an ds G: H: Ministerium zu wenden, und ds Ministerium habe ihm die
+                           Sache denn doch Communicirt; viel wichtiger seien die Verfügung E. D.
+                           in betref der O(jägermeister v. Lasbergl: Erben, und ihm hiemit durch
+                           E: D: selbst der Weg gebahnt, die Sache vor ds Ministerium z. bring.
+                           Für den Augenblik habe er die Sache dem Hofrat Fischer als Cassadeparte-
+                           mentarius zum referat gegeben. Man werde dann sehen was man thun werde. etc.</p>
+                        
+                        <p>
+                           E. D. sehen nun doch wol ein, dß Sie sich diesmal von Ihrem großmütigen Herzen
+                           haben übereilen laßen und dß Ihr aufrichtiger und in keiner Lage seines Lebens
+                           sich verläugnender Referent, ohne Gefar für seine Bescheidenheit hätte zu Rate
+                           gezogen werden können. Allererst entstund die Frage, ob es unumgänglich
+                           notwendig, nüzlich und den Verhältnißen eines mediatisirten Fürsten
+                           Convenabel seie einen Oberjägermeister zu haben? dann, ob es nicht
+                           dem gegenwärtigen Finanz Zustande ds Fürsten zuträglich, und in alleweg
+                           rätlich seie einen beträchtlichen Teil der besoldung ds OIgrmstrs zum
+                           besten der Reserve Cassa einzuziehen? – Gesezt ds Gutachten
+                           der Kollegien fiele gegen die Wünsche E: D: aus, würden Sie es nicht
+                           ungerne thun, Ihre zum Teile schon ausgesprochenen beschlüße
+                           zurükzunehmen? diese Unannehmlichkeit hätte ausgewichen
+                           werden können.</p>
+                        
+                        <p>
+                           außer der Wonung meines Oheims, u. jener ds Kollers, habe ich noch keines Mensch
+                           Haus betretten, und ausser Freiberg war noch niemand bei mir, d. i. von
+                           den regierenden, oder regieren wollenden. Ich frage nach nichts, und höre
+                           auch nichts, obschon man hier eine halbe Stunde nach der Session alles erfaren
+                           kann, was da gesprochen und beschloßen worden ist. E. D. werden also früher
+                           erfaren als ich wie die H.H. votirt haben. Morgenfrüh geht Alexander
+                           nach Wolfach und kömmt Sonntags zurük. Max geht mit ihm. Montags
+                           fängt die Versteigerung an. Wir haben ungefär 1100 f Geld gefunden,
+                           und etwa 5000 f in Capitalbriefen. Schulden sind schon über 4000 f. heraus.
+                           die Mobiliarschaft ist geringer als bei einem Bürgersmann. 4 goldne
+                           Dosen und 1. BrillantRing, werden zusammen nicht auf tausend fl. ge-
+                           bracht werden können, die Wiesen können etwa 1100 f abwerfen.
+                           Ich würde mich glüklich schäzen, wenn mein Anteil hinreichte dsjenige
+                           zu bezalen, was ich meinen Gschwistern schuldig bin.
+                           B.</p>
+                        
+                        <p>
+                           B.
+                           Euer Durchlaucht sende ich im fernern Anschluße die Würtembergiana
+                           wieder zurük; ich habe auf eine von E. D. erwartende Vollmacht anti-
+                           cipirt und ds hiesige Rent amt, jenes z. Wolfach u. den Schaffner z.
+                           Horb zu Vollziehung ds im Königl Dekrete enthaltenen Auftrages
+                           angegangen. Ds näml: muß nach Trochtelfing v. Heiligenberg aus
+                           geschehen Amtenhaußen und Möhring will Ich besorg. Ich hoffe ds sich die
+                           einschlägigen Schrifften mittlerweile gefunden haben, und von H. Bücheler
+                           einiges vorbereitet ist. Ist es möglich; so komme ich übermorgen selbst
+                           nach Heiligenberg, um E. D. meine untertänigst Dienste auf
+                           24 Stunden zu wiedmen; denn Sonntag Abends muß ich wieder
+                           hier sein. Ich sage, wenn es möglich ist; denn noch ist mir nicht klar
+                           wie ich es in Stand sezen soll: allein, Gott wird helfen, ud
+                           an mir soll es nicht liegen wenns nicht sein kann, ich hoffe aber es
+                           wird sein können.</p>
+                        
+                        <p>
+                           Ich bitte E. D. untertänigst mich überall zu gnade zu empfehlen, und
+                           meine Entschuldigung z. übernehmen dß ich noch nirgends meinen
+                           schriftlichen dank für alle empfangene Teilname, erstattet habe.
+                           Ich hoffe dß eben diese Teil name, die ich mit dankerfülltem
+                           Herzen empfinde, mich entschuldig soll. Mein Kopf ist noch so
+                           wüste, mein Gemüth noch so bewegt, dß ich zu den meisten
+                           Verrichtung beinahe unbrauchbar bin.
+                           Zum Schluße fällt mir bei, dß für E. D. sowol als für
+                           die durchl. Prinzeßin, angenehm, nüzlich und anständig sein dürfte,
+                           die Haldane von Hochenegg nach Heiligenberg kommen zu laßen.
+                           Leztere würde sich durch diesen Auftrag sehr beglükt fühlen. Ein Par
+                           Zeilen von der Hand E: D: und sie ist in 24 Stund bei Ihnen. Max
+                           wird wol noch einige Zeit bei ihrer Schwester bleiben müßen, und ganz ohne</p>
+                        
+                        <p>
+                           eine Dame können E: D: doch nicht wohl sein. E. D. kennen mich zu gut,
+                           als in diesem unterthänigsten Vorschlage etwas anders als meine
+                           gute Meinung zu erbliken. Der Onkel Hofmarschall, war gestern
+                           bei uns im Hause, gieng aber nicht in den obern Stok, er ist ziemlich
+                           gut getröstet, über meine Erwartung, möchte ich von ihm sowol als von den
+                           übrigen sagen, von mir kann ich es nicht sagen, möchte es auch nicht sagen
+                           können. Die Tränen scheinen zwar versiegt zu sein, allein der
+                           Schmerz nagt noch immer an meinem Innersten, und mein
+                           theurer Heiliger schwebt mir unaufhörlich vor. Wie rührend ist der
+                           Wunsch E. D: bei uns sein zu können! Ja wenn Trost möglich ist, so
+                           kann er nur von Ihnen kommen gnädigste Frau! Darum
+                           will ich auch kommen und ihn von Ihrer beglükenden Gegenwart
+                           holen. Ich sage, ich wil, wenn ich nur auch werde können.</p>
+                        
+                        <p>
+                           Eines der herbsten Opfer, die ich meiner hisigen Anwesenheit bringen
+                           muß, ist die Verbindlich keit, die Menge von Leuten zu empfangen
+                           anzuhören, und zu besprechen, die alle tage, vor und Nach mittags,
+                           wie die blinden, lahmen und siechen ds Evangeliums zu dem H. Christus,
+                           in ihren eignen Angelegenheiten zu mir kommen, und alle E. D.
+                           wollen empfohlen sein. Da muß ich denn oft meine Geduld in
+                           beide Hände nehmen, damit sie mir nicht entfällt.
+                           Dann die allerliebsten Stadtgeschichten auf unsrer Rechanz, die die un-
+                           zeitigste Dienstfertig keit mir täglich zu Hause trägt; dabei denke ich
+                           aber wie M. T. Cicero: has Vitilitigationes ego praeterfluere sino!
+                           Gott erhalte meine beste Fürstin, zum Troste
+                           Ihres
+                           getreusten Dieners
+                           Dalberg</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

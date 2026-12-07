@@ -1,0 +1,432 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Justinus Kerner an Joseph von Laßberg (15.01.1855).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, A:Kerner, Zug.-Nr. 11418 (HS00757739)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>3180</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>7
+                           <br>7
+                           <br>40
+                           <br>1855.
+                           <br>Verehrtester! –
+                           <br>Wie sehr haben Sie mich durch Ihr
+                           <br>so gütiges, so liebes, liebes u.
+                           <br>interessantes Schreiben erfreut.
+                           <br>Sie sind so gütig gegen mich und
+                           <br>oft wird mir angst u. bange
+                           <br>dabei, – weil ich tief fühlen muß
+                           <br>daß ich die Freundschaft, die Liebe
+                           <br>eines so geistig hoch stehenden Mannes
+                           <br>gar nicht verdiene, ihrer nicht würdig
+                           <br>bin! –
+                           <br>Es macht mir Ihr Krankseyn große
+                           <br>Sorge, das sich regende Podagra
+                           <br>tröstet mich allein, das ist eine
+                           <br>Ableitung von der Brust u. möchte
+                           <br>es sich nur mehr einstellen, so grausam
+                           <br>bin ich, Ihnen das zu wünschen.
+                           <br>11418</p>
+                        
+                        <p>
+                           <br>Ruhe, Stille, wird Ihnen nöthig seyn
+                           <br>u. die wird Ihnen jezt der Winter
+                           <br>geben, nur seine Stürme werden Ihnen
+                           <br>nicht günstig seyn. Die Windharfe
+                           <br>soll nur nicht schreyn, sondern Ihnen
+                           <br>ein leises Schlaflied singen u.
+                           <br>Sie in süße Träume von ro-
+                           <br>mantischer Vorzeit einwiegen.
+                           <br>Als mich die Leute im vorigen
+                           <br>Herbste als fragten (auch schon noch
+                           <br>im Sommer) wo ich gewesen seye, so
+                           <br>mußte ich doch sagen ich seye bey Ihnen
+                           <br>(als einem ganz Unwürdigen) in Meersburg
+                           <br>gewesen u. mußte ihnen dann doch
+                           <br>auch erzählen, wie gut es mir
+                           <br>bey Ihnen ergangen, wie gastfreÿ
+                           <br>wie unterhaltend, wie tröstlich und dich-
+                           <br>terisch Sie seÿen, wie herrlich die Gegend</p>
+                        
+                        <p>
+                           <br>die Becher, die alte Burg mit Dago-
+                           <br>berts Thurm, die reichen Sammlungen
+                           <br>aller Art, die Hirsch- u. Stein-
+                           <br>bokhörner u. s. in infinitum fort
+                           <br>u. da sagten die Zuhörer denn
+                           <br>jedesmal (zu meinem Schreken oder
+                           <br>Neid) sagten die Zuhörer:
+                           <br>"Ach! da wollen wir doch auch
+                           <br>bald hin!" daß ich oft gern,
+                           <br>Ihnen den Strom abwehrend, gesagt
+                           <br>hätte: "Ja! aber das Pflaster in das
+                           <br>Schloß hinauf ist sehr schlecht und
+                           <br>für Frauen, Pfarrer u. Kriegs-
+                           <br>räthe gar nicht zu gehen!"
+                           <br>Ja, leider! jener Kriegsrath mit
+                           <br>dem Pfarrer u. den Weibsleuten
+                           <br>kam auch gleich nach meinem Er-
+                           <br>zäehlungen zu Ihnen. —</p>
+                        
+                        <p>
+                           <br>An mein Freund, den Dichter
+                           <br>Kobell, schrieb ich auch von
+                           <br>meinem Aufenthalt bey Ihnen als
+                           <br>er sich gerade bey König Max zu
+                           <br>Hohenschwangau aufhielt, der er-
+                           <br>zählte alles dem König und
+                           <br>dieser sagte dan: „ich habe schon
+                           <br>oft so viel Interessantes von
+                           <br>dem H. v. Lasberg gehört und
+                           <br>ich wünsche schon lange ihn auch
+                           <br>kenen zu lernen. –
+                           <br>Zulezt komt auch dieser noch!
+                           <br>u. er ist ein „guter Man“ –
+                           <br>Mein König Ludwig kan auch
+                           <br>noch komen. Ach! er machte mir
+                           <br>große Sorge! Im gleichen Alter
+                           <br>wie mich traf ihn der Schlag auf's
+                           <br>Herz, der Todt seiner Gattin, und
+                           <br>in diesem Alter ist so ein Schlag</p>
+                        
+                        <p>
+                           <br>ein Todtschlag. Er scheint sich wieder
+                           <br>zu erholen, aber auf wie lange?
+                           <br>Er schrieb mir. Auf das Papier
+                           <br>träufelten ihm Thränen, wie die
+                           <br>Fleken zeigen. –
+                           <br>Mein Heimath, o mein theures
+                           <br>mich nachbrechendes Herz! stirbt
+                           <br>täglich u meine Körperkräfte
+                           <br>schwinden mehr u mehr, kaum
+                           <br>kan ich noch aufrecht sizen.
+                           <br>Auch Sie, Geliebte! traf ein
+                           <br>groses Leid. Als ich diesen Todt
+                           <br>erfuhr, dachte ich sogleich Ihret-
+                           <br>halb. Das ist arg. Ich sah im Jahre
+                           <br>1848. den edlen Fürsten auf meh-
+                           <br>mal u sprach ihn. Er gefiel mir
+                           <br>sehr. Nun! auch er ist dahin,
+                           <br>wohin auch unsre Fahrt bald geht,</p>
+                        
+                        <p>
+                           <br>Meine Gedanken, mein Herz, der
+                           <br>beste Theil meines Lebens ist
+                           <br>täglich bij Ihnen, aber jetzt
+                           <br>zittern meine Hände u. vergehen
+                           <br>meine Augen, ich muß die Feder
+                           <br>niederlegen, nur noch mein Geist
+                           <br>fortschwebt, aber jezt gelangt er
+                           <br>noch nicht zu Ihnen, aber bald
+                           <br>wird uns Raum u. Zeit, Berge
+                           <br>u. Thal verschwinden u. da
+                           <br>wollen wir ganz bij einander
+                           <br>sein, – – – ach! ach! aber –
+                           <br>ich bin es nicht werth, o reichen
+                           <br>Sie mir dan nur Ihren Finger
+                           <br>mit dem Tropfen Wasser!
+                           <br>Der herliche Glatzwahlde wird
+                           <br>vielfach bewundert u. ich daran</p>
+                        
+                        <p>
+                           <br>beneidet, – aber ich sehe es weber
+                           <br>den Vergnügen doch wieder mit
+                           <br>Freude an – den ich hab es Ihm
+                           <br>wahrhaft gewollt!! –
+                           <br>Werden Sie wieder gesund;
+                           <br>wie ich es auch wohl wieder
+                           <br>werde! –
+                           <br>Ich lege mich Ihnen zu Füßen
+                           <br>u küße sie.
+                           <br>In Liebe u. Verehrung
+                           <br>Ihr Sie herzlich liebender
+                           <br>Ferdinand Koean.
+                           <br>Münch. 15t Jan
+                           <br>35.</p>
+                        
+                        <p>
+                           <br>Diß soll ich seyn, ich weiß es nicht,
+                           <br>Getroffen ist nicht mein Gesicht,
+                           <br>Getroffen aber ist der Rok
+                           <br>Des Körpers Haltung u. der Stok.
+                           <br>Justinus Kerner</p>
+                        
+                        <p>
+                           <br>10
+                           <br>40
+                           <br>11411</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           7
+                           7
+                           40
+                           1855.
+                           Verehrtester! –
+                           Wie sehr haben Sie mich durch Ihr
+                           so gütiges, so liebes, liebes u.
+                           interessantes Schreiben erfreut.
+                           Sie sind so gütig gegen mich und
+                           oft wird mir angst u. bange
+                           dabei, – weil ich tief fühlen muß
+                           daß ich die Freundschaft, die Liebe
+                           eines so geistig hoch stehenden Mannes
+                           gar nicht verdiene, ihrer nicht würdig
+                           bin! –
+                           Es macht mir Ihr Krankseyn große
+                           Sorge, das sich regende Podagra
+                           tröstet mich allein, das ist eine
+                           Ableitung von der Brust u. möchte
+                           es sich nur mehr einstellen, so grausam
+                           bin ich, Ihnen das zu wünschen.
+                           11418</p>
+                        
+                        <p>
+                           Ruhe, Stille, wird Ihnen nöthig seyn
+                           u. die wird Ihnen jezt der Winter
+                           geben, nur seine Stürme werden Ihnen
+                           nicht günstig seyn. Die Windharfe
+                           soll nur nicht schreyn, sondern Ihnen
+                           ein leises Schlaflied singen u.
+                           Sie in süße Träume von ro-
+                           mantischer Vorzeit einwiegen.
+                           Als mich die Leute im vorigen
+                           Herbste als fragten (auch schon noch
+                           im Sommer) wo ich gewesen seye, so
+                           mußte ich doch sagen ich seye bey Ihnen
+                           (als einem ganz Unwürdigen) in Meersburg
+                           gewesen u. mußte ihnen dann doch
+                           auch erzählen, wie gut es mir
+                           bey Ihnen ergangen, wie gastfreÿ
+                           wie unterhaltend, wie tröstlich und dich-
+                           terisch Sie seÿen, wie herrlich die Gegend</p>
+                        
+                        <p>
+                           die Becher, die alte Burg mit Dago-
+                           berts Thurm, die reichen Sammlungen
+                           aller Art, die Hirsch- u. Stein-
+                           bokhörner u. s. in infinitum fort
+                           u. da sagten die Zuhörer denn
+                           jedesmal (zu meinem Schreken oder
+                           Neid) sagten die Zuhörer:
+                           "Ach! da wollen wir doch auch
+                           bald hin!" daß ich oft gern,
+                           Ihnen den Strom abwehrend, gesagt
+                           hätte: "Ja! aber das Pflaster in das
+                           Schloß hinauf ist sehr schlecht und
+                           für Frauen, Pfarrer u. Kriegs-
+                           räthe gar nicht zu gehen!"
+                           Ja, leider! jener Kriegsrath mit
+                           dem Pfarrer u. den Weibsleuten
+                           kam auch gleich nach meinem Er-
+                           zäehlungen zu Ihnen. —</p>
+                        
+                        <p>
+                           An mein Freund, den Dichter
+                           Kobell, schrieb ich auch von
+                           meinem Aufenthalt bey Ihnen als
+                           er sich gerade bey König Max zu
+                           Hohenschwangau aufhielt, der er-
+                           zählte alles dem König und
+                           dieser sagte dan: „ich habe schon
+                           oft so viel Interessantes von
+                           dem H. v. Lasberg gehört und
+                           ich wünsche schon lange ihn auch
+                           kenen zu lernen. –
+                           Zulezt komt auch dieser noch!
+                           u. er ist ein „guter Man“ –
+                           Mein König Ludwig kan auch
+                           noch komen. Ach! er machte mir
+                           große Sorge! Im gleichen Alter
+                           wie mich traf ihn der Schlag auf's
+                           Herz, der Todt seiner Gattin, und
+                           in diesem Alter ist so ein Schlag</p>
+                        
+                        <p>
+                           ein Todtschlag. Er scheint sich wieder
+                           zu erholen, aber auf wie lange?
+                           Er schrieb mir. Auf das Papier
+                           träufelten ihm Thränen, wie die
+                           Fleken zeigen. –
+                           Mein Heimath, o mein theures
+                           mich nachbrechendes Herz! stirbt
+                           täglich u meine Körperkräfte
+                           schwinden mehr u mehr, kaum
+                           kan ich noch aufrecht sizen.
+                           Auch Sie, Geliebte! traf ein
+                           groses Leid. Als ich diesen Todt
+                           erfuhr, dachte ich sogleich Ihret-
+                           halb. Das ist arg. Ich sah im Jahre
+                           1848. den edlen Fürsten auf meh-
+                           mal u sprach ihn. Er gefiel mir
+                           sehr. Nun! auch er ist dahin,
+                           wohin auch unsre Fahrt bald geht,</p>
+                        
+                        <p>
+                           Meine Gedanken, mein Herz, der
+                           beste Theil meines Lebens ist
+                           täglich bij Ihnen, aber jetzt
+                           zittern meine Hände u. vergehen
+                           meine Augen, ich muß die Feder
+                           niederlegen, nur noch mein Geist
+                           fortschwebt, aber jezt gelangt er
+                           noch nicht zu Ihnen, aber bald
+                           wird uns Raum u. Zeit, Berge
+                           u. Thal verschwinden u. da
+                           wollen wir ganz bij einander
+                           sein, – – – ach! ach! aber –
+                           ich bin es nicht werth, o reichen
+                           Sie mir dan nur Ihren Finger
+                           mit dem Tropfen Wasser!
+                           Der herliche Glatzwahlde wird
+                           vielfach bewundert u. ich daran</p>
+                        
+                        <p>
+                           beneidet, – aber ich sehe es weber
+                           den Vergnügen doch wieder mit
+                           Freude an – den ich hab es Ihm
+                           wahrhaft gewollt!! –
+                           Werden Sie wieder gesund;
+                           wie ich es auch wohl wieder
+                           werde! –
+                           Ich lege mich Ihnen zu Füßen
+                           u küße sie.
+                           In Liebe u. Verehrung
+                           Ihr Sie herzlich liebender
+                           Ferdinand Koean.
+                           Münch. 15t Jan
+                           35.</p>
+                        
+                        <p>
+                           Diß soll ich seyn, ich weiß es nicht,
+                           Getroffen ist nicht mein Gesicht,
+                           Getroffen aber ist der Rok
+                           Des Körpers Haltung u. der Stok.
+                           Justinus Kerner</p>
+                        
+                        <p>
+                           10
+                           40
+                           11411</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [49.15180556,9.28569444], label: "Weinsberg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

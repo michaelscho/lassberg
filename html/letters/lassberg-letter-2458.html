@@ -1,0 +1,280 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Bernhard Zeerleder an Joseph von Laßberg (27.11.1843).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Bern, Burgerbibliothek, Mss.h.h.XLIV.180.32</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2819</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>24
+                           <br>27.11.43.
+                           <br>Lb. Festesthaber,
+                           <br>wollen meinen Dank für die schönen
+                           <br>Sachen genehmigen. Der Stuhl
+                           <br>wird schwerlich seinesgleichen haben,
+                           <br>nur haben einige der Wappenschilde
+                           <br>mir verzweifelt unheraldisch geschin=
+                           <br>nen.
+                           <br>Hier das Musieebüchlein, samt den
+                           <br>nöthigen Subsidien. Nemlich die v.
+                           <br>Zwingli selbst gedichtete Melodie, welche
+                           <br>vielleicht als Schlüßel dienen kann,
+                           <br>und der Text zu dem lahmen Gauch,
+                           <br>der mitaußist immer mich wohl schon
+                           <br>gelustet hat. Von den beiden Ur=
+                           <br>kunden bitte ich nur die pergamentene
+                           <br>mir Zurükzuschiken, welche v. d. Burg=
+                           <br>grafen nicht gewöhnlichem Reichtume
+                           <br>zeugt: die andere ist nur als ein</p>
+                        
+                        <p>
+                           <br>Ihrem tapfern Urahn herrührend in=
+                           <br>tereßant.
+                           <br>Die Doppelschrift an Lindinner ist be=
+                           <br>reits abgegangen, und ich erkannte die
+                           <br>Hds.
+                           <br>Sie wollen nicht, daß ich den Ihnen ge=
+                           <br>bührenden Titel beilege, und geben mir
+                           <br>einen, der mir nicht gebührt; ich bitte
+                           <br>um Erlaubniß die Adreße beizulegen,
+                           <br>unter welcher die Frau Priorin in S.
+                           <br>Katharinathal mit ihren Briefen mich
+                           <br>beehrt, und lege einen der meinigen
+                           <br>an diese schönste, klügste, und keuscheste
+                           <br>Frau des Thurgaues bei, ob Ihrer krieg=
+                           <br>rischen, dadurch mich zu empfehlen.
+                           <br>Wißen Sie daß die neusten Forschungen
+                           <br>erwiesen haben, daß der Vf. des Büchleins
+                           <br>de imitatione Christi im Jahr 1220
+                           <br>gelebt hat?
+                           <br>Steinegg ist schon im J. 1412 an die
+                           <br>Muntprat übergegangen, und durch Walthers
+                           <br>Erbtochter an Burckard von Heimen, einen
+                           <br>Bürger von Costanz; von deßen Nachkommen
+                           <br>es an den liederlichen Hans Claus von
+                           <br>Mugkiel gelangte, und von diesem an Josua
+                           <br>von Beroldingen, deßen erste Erwer=
+                           <br>bung im Thurgau, und somit die erste
+                           <br>Stufe zu des Hauses jetzigen Größe
+                           <br>Steinegg gewesen ist. Besitzen Sie
+                           <br>in Ihrem reichen Schatz einige Urkunden
+                           <br>über diese Verhältniße, so bitte ich um
+                           <br>gefällige Mittheilung. Auch gehe ich
+                           <br>damit um den Appenzeller Krieg zu
+                           <br>bearbeiten, und bitte auch aus demselben
+                           <br>mir gütigst mitzutheilen.+ Auf welche
+                           <br>seltsame Weise die Lanze in den Lieben=
+                           <br>felsischen Namen sich eingeschlichen, glaube
+                           <br>ich gefunden zu haben. +besonders
+                           <br>was es den Sold betrift, den Kayser</p>
+                        
+                        <p>
+                           <br>Albert Klein, Bischof ohne Pfründen
+                           <br>zu sein, dessen ganze Verwandschaft
+                           <br>zu finden ich glücklich genug war:
+                           <br>sechs Geschwisterk. waren geistlichen
+                           <br>Standes.
+                           <br>Ew. Hochwohlgeboren wollen die
+                           <br>Ergebenheit genehmigen, mit der zu
+                           <br>sein ich die Ehre habe
+                           <br>Dero gehorsamer Diener
+                           <br>K.
+                           <br>Mainz, d. 27. November 1848.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           24
+                           27.11.43.
+                           Lb. Festesthaber,
+                           wollen meinen Dank für die schönen
+                           Sachen genehmigen. Der Stuhl
+                           wird schwerlich seinesgleichen haben,
+                           nur haben einige der Wappenschilde
+                           mir verzweifelt unheraldisch geschin=
+                           nen.
+                           Hier das Musieebüchlein, samt den
+                           nöthigen Subsidien. Nemlich die v.
+                           Zwingli selbst gedichtete Melodie, welche
+                           vielleicht als Schlüßel dienen kann,
+                           und der Text zu dem lahmen Gauch,
+                           der mitaußist immer mich wohl schon
+                           gelustet hat. Von den beiden Ur=
+                           kunden bitte ich nur die pergamentene
+                           mir Zurükzuschiken, welche v. d. Burg=
+                           grafen nicht gewöhnlichem Reichtume
+                           zeugt: die andere ist nur als ein</p>
+                        
+                        <p>
+                           Ihrem tapfern Urahn herrührend in=
+                           tereßant.
+                           Die Doppelschrift an Lindinner ist be=
+                           reits abgegangen, und ich erkannte die
+                           Hds.
+                           Sie wollen nicht, daß ich den Ihnen ge=
+                           bührenden Titel beilege, und geben mir
+                           einen, der mir nicht gebührt; ich bitte
+                           um Erlaubniß die Adreße beizulegen,
+                           unter welcher die Frau Priorin in S.
+                           Katharinathal mit ihren Briefen mich
+                           beehrt, und lege einen der meinigen
+                           an diese schönste, klügste, und keuscheste
+                           Frau des Thurgaues bei, ob Ihrer krieg=
+                           rischen, dadurch mich zu empfehlen.
+                           Wißen Sie daß die neusten Forschungen
+                           erwiesen haben, daß der Vf. des Büchleins
+                           de imitatione Christi im Jahr 1220
+                           gelebt hat?
+                           Steinegg ist schon im J. 1412 an die
+                           Muntprat übergegangen, und durch Walthers
+                           Erbtochter an Burckard von Heimen, einen
+                           Bürger von Costanz; von deßen Nachkommen
+                           es an den liederlichen Hans Claus von
+                           Mugkiel gelangte, und von diesem an Josua
+                           von Beroldingen, deßen erste Erwer=
+                           bung im Thurgau, und somit die erste
+                           Stufe zu des Hauses jetzigen Größe
+                           Steinegg gewesen ist. Besitzen Sie
+                           in Ihrem reichen Schatz einige Urkunden
+                           über diese Verhältniße, so bitte ich um
+                           gefällige Mittheilung. Auch gehe ich
+                           damit um den Appenzeller Krieg zu
+                           bearbeiten, und bitte auch aus demselben
+                           mir gütigst mitzutheilen.+ Auf welche
+                           seltsame Weise die Lanze in den Lieben=
+                           felsischen Namen sich eingeschlichen, glaube
+                           ich gefunden zu haben. +besonders
+                           was es den Sold betrift, den Kayser</p>
+                        
+                        <p>
+                           Albert Klein, Bischof ohne Pfründen
+                           zu sein, dessen ganze Verwandschaft
+                           zu finden ich glücklich genug war:
+                           sechs Geschwisterk. waren geistlichen
+                           Standes.
+                           Ew. Hochwohlgeboren wollen die
+                           Ergebenheit genehmigen, mit der zu
+                           sein ich die Ehre habe
+                           Dero gehorsamer Diener
+                           K.
+                           Mainz, d. 27. November 1848.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.32195,9.43146], label: "Steinegg", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

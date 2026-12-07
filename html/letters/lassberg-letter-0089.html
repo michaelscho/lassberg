@@ -1,0 +1,331 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (18.01.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>17/15</p>
+                        <p><strong>Registernummer (Harris): </strong>47</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0089">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0089</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>15.
+                           <br>D. 18 Januar 1806.
+                           <br>Warum mußte der Himmel den reinsten Geist, die reichste Empfindung
+                           <br>die er mich sehen ließ, in eine so zärtliche Hülle einschliessen, als jene
+                           <br>meiner ewig geliebten Elisa ist! – deine Briefe vom 9ten Dec. und vom 7t
+                           <br>Dieses, haben mich mit bangen Besorgnissen für dich, und deine Ge-
+                           <br>sundheit erfüllt. Welche zerstörende Wirkungen haben die Gefühle
+                           <br>deiner Seele auf deinen Körper! – Es ist süße, himmlisch süße
+                           <br>so geliebt zu werden, und meine Seele jauchzt im Jubel dieses Be-
+                           <br>wustseins: aber Elise! würde ich dich wol wahrhaft lieben, wenn
+                           <br>ich nicht um deine Gesundheit bangte? Spiele nicht mit deinen
+                           <br>phisischen Kräften, die Schnellkraft deiner Nerven kann plözlich
+                           <br>nachgeben, du hast schon viel gelitten, o Elise! es ist allem eine
+                           <br>Gränze gesezt! – Ich - ja ich bebe bei dem Gedanken, daß eine Krank-
+                           <br>heit dich uns rauben koennte; ich weiß zwar daß wir bald uns jenseits
+                           <br>die Hände reichen würden, um ewig vereint zu wandln, auch nur
+                           <br>diese Hofnung verschoenert meine freudenlose Tage: aber was
+                           <br>würde aus dem kleinen Engel werden, der zum Schuzgotte eines
+                           <br>ganzen Volkes bestimmt ist? was für Menschen würden sich
+                           <br>seines Geistes, seines Körpers bemächtigen! – welche unab-
+                           <br>sehbare Reihe trauriger Folgen breitet sich vor dem fernhin-
+                           <br>sehenden Blike aus und ach! an das lezte Glied dieser Unglüks=
+                           <br>kette, schließt sich das Ungeheuer: Politik! mit drohender
+                           <br>Rechten an! – Ich wage es nicht diesem schreklichen Ge-
+                           <br>mäld noch einen Zug beizusezen; dein Geist, Theuerste!</p>
+                        
+                        <p>
+                           <br>dringt tief genug. Dein Leben, Seele meiner Seele! dein Leben
+                           <br>ist es, um was ich dich anflehe, wage es die Heftigkeit deiner
+                           <br>Gefühle zubekämpfen, bei jedem aufwallen derselben, denke an die
+                           <br>Kunst der Geduld. Diese Himmels Tochter ist es, sagt jemand der
+                           <br>sie kennt, die den allzugrosen Schmerz von uns abhält, wenn
+                           <br>der Erfolg uns um süsse hofnungen betrogen; oder wenn ein Gram
+                           <br>nicht von uns weichen will, der unser Inneres beengt.
+                           <br>Die himmlische will ja dem, über dessen Leben kein helles Gestirn
+                           <br>waltet, liebend den Vorzug gewähren, vor dem Glüklichen, und es ist
+                           <br>ihm zu goennen, ihm, der nicht helle Tage zälen darf, in einem von
+                           <br>Stürmen bewegten Leben, sondern nur augenblike. Aber nicht
+                           <br>Resignazion mußt du sie nennen die sanfte Geduld, die so schmerz-
+                           <br>lich süße den Kummer anlächelt. Resignation ist die stillere
+                           <br>Schwester der Verzweiflung, diese soll der Mensch nie rufen; ihr
+                           <br>Kommen ist gewiß und harrte sie Unser auch erst beim Ein-
+                           <br>gange in die unterirdischen Grüfte. Nicht die Resignazion
+                           <br>meine ich, für die keine Zeit mehr ist, die der Sehnsucht zu
+                           <br>langsam heranschleicht, kein Ort, zu dem das Verlangen gläubig
+                           <br>sich hinwendet. Auch kein unthätig Dulden ist Geduld;
+                           <br>wol schließt sie ihr Auge vor jener gewaltsamen Geschäftigkeit,
+                           <br>die das Ziel erstürmen will,. Nicht auf heute ist ihr Wunsch ge-
+                           <br>richtet, auch morgen kann die Erfüllung noch ausbleiben; aber
+                           <br>sie gibt es nicht auf, und wenn dieses Morgen auch bis ins</p>
+                        
+                        <p>
+                           <br>Unendliche zögert, Einmal muß es doch kommen! (: Mußte nicht
+                           <br>auch Ich einmal die Liebe einer Elise finden, als die Stürme des
+                           <br>Lebens schon beinahe alle Blüthen meines Herzens herabgestört
+                           <br>hatten?:) Wie schoen war die Antwort der jungen Calabresin,
+                           <br>die das Erdbeben 8 mal 24 Stunden mit ihrem neugebornen Kinde
+                           <br>in einen Keller verschüttet hatte. Was dachtest du dort; fragte
+                           <br>sie Hamilton. Ich wartete, sagte die edle Mutter und blikte
+                           <br>auf ihren Säeugling. O Elise! laß sie uns lernen die schöne
+                           <br>Kunst zu warten, gewiß, wir erwarten sie noch die selige Stunde
+                           <br>dort
+                           <br>des süßesten Lohnes, hier an der Quelle der Donau, oder an
+                           <br>den Quellen elisischer Haine, wo der ewige Friede mit dem
+                           <br>Genius unserer Liebe jezt schon Hand in Hand wandelt.
+                           <br>Wo es auch sei, mich und meine Liebe wirst du dort immer neu,
+                           <br>immer rein, immer nur nach dir sich sehnend finden!
+                           <br>Alle deine Briefe, alle deine Blätter Theure! hab ich erhalten. Wie lieb
+                           <br>sind mir diese süßen Kinder deiner liebevollen Erinnerung! –
+                           <br>Abends wenn ich mich dem stillen Leben auf meiner Schreibstube
+                           <br>weihen kann, ziehe ich sie aus ihrem geheimen Behältnisse
+                           <br>hervor die trauten Züge der schönsten weiblichen Seele; das
+                           <br>sind dann die genußreichsten Augenblike meines einsamen
+                           <br>Lebens! Freilich vermehren sie auch die unaufhörliche</p>
+                        
+                        <p>
+                           <br>Sehnsucht nach Vereinigung mit dir: aber, was war ich
+                           <br>4) zuvor, eh der Genius dieser unaussprechlichen Empfindung,
+                           <br>meine verlangende Seele aus deinen siegreichen Augen, von dem
+                           <br>Size deiner holden Lippen an=gesprochen hatte! Menschen
+                           <br>hatte ich gesehen; Stimmen hatte ich gehört, Empfindungen
+                           <br>hatte man mir geheuchelt; aber wie der Nebel der Tauschung
+                           <br>wich, fieng ich an zu glauben daß nie ein Herz dieses Herz
+                           <br>ausfüllen, nie eine Seele innig und rein in die Töne der meinigen
+                           <br>einklingen würde. Einsam und verlassen irrte ich umher, an
+                           <br>dem Busen der großen, guten Mutter Natur Trost, und Milderung
+                           <br>meiner verzehrenden Sehnsucht suchend. Da erschien mir der
+                           <br>Seraf Elise; durfte ich wol meine Augen zu ihm aufheben?
+                           <br>oh mein Herz! wie ward dir, als der erste Blik dieses Engels in
+                           <br>deine Tiefe fiel! vorher fühlte ich kaum dein leises Pochen,
+                           <br>und nun drohten deine ungestümmen Schläge meine Brust zu
+                           <br>zersprengen. Weiter sollen meine Worte es nicht wagen mit
+                           <br>meinen Gefühlen zu kämpfen; denn nie – ewig nie wird ihr
+                           <br>Ausdruk sie erreichen!
+                           <br>Für heute süße Betty! muß ich schließen; tausend Dank
+                           <br>für deine Pünktlichkeit im Schreiben, über mich sollst du
+                           <br>künftig nicht zuklagen haben, nur meine gute Milly mag mir
+                           <br>diesmal vergeben, daß ich ihr nicht antworte. Kopp wird nun
+                           <br>wol schon bei euch sein. Glüklicher Mensch!</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           15.
+                           D. 18 Januar 1806.
+                           Warum mußte der Himmel den reinsten Geist, die reichste Empfindung
+                           die er mich sehen ließ, in eine so zärtliche Hülle einschliessen, als jene
+                           meiner ewig geliebten Elisa ist! – deine Briefe vom 9ten Dec. und vom 7t
+                           Dieses, haben mich mit bangen Besorgnissen für dich, und deine Ge-
+                           sundheit erfüllt. Welche zerstörende Wirkungen haben die Gefühle
+                           deiner Seele auf deinen Körper! – Es ist süße, himmlisch süße
+                           so geliebt zu werden, und meine Seele jauchzt im Jubel dieses Be-
+                           wustseins: aber Elise! würde ich dich wol wahrhaft lieben, wenn
+                           ich nicht um deine Gesundheit bangte? Spiele nicht mit deinen
+                           phisischen Kräften, die Schnellkraft deiner Nerven kann plözlich
+                           nachgeben, du hast schon viel gelitten, o Elise! es ist allem eine
+                           Gränze gesezt! – Ich - ja ich bebe bei dem Gedanken, daß eine Krank-
+                           heit dich uns rauben koennte; ich weiß zwar daß wir bald uns jenseits
+                           die Hände reichen würden, um ewig vereint zu wandln, auch nur
+                           diese Hofnung verschoenert meine freudenlose Tage: aber was
+                           würde aus dem kleinen Engel werden, der zum Schuzgotte eines
+                           ganzen Volkes bestimmt ist? was für Menschen würden sich
+                           seines Geistes, seines Körpers bemächtigen! – welche unab-
+                           sehbare Reihe trauriger Folgen breitet sich vor dem fernhin-
+                           sehenden Blike aus und ach! an das lezte Glied dieser Unglüks=
+                           kette, schließt sich das Ungeheuer: Politik! mit drohender
+                           Rechten an! – Ich wage es nicht diesem schreklichen Ge-
+                           mäld noch einen Zug beizusezen; dein Geist, Theuerste!</p>
+                        
+                        <p>
+                           dringt tief genug. Dein Leben, Seele meiner Seele! dein Leben
+                           ist es, um was ich dich anflehe, wage es die Heftigkeit deiner
+                           Gefühle zubekämpfen, bei jedem aufwallen derselben, denke an die
+                           Kunst der Geduld. Diese Himmels Tochter ist es, sagt jemand der
+                           sie kennt, die den allzugrosen Schmerz von uns abhält, wenn
+                           der Erfolg uns um süsse hofnungen betrogen; oder wenn ein Gram
+                           nicht von uns weichen will, der unser Inneres beengt.
+                           Die himmlische will ja dem, über dessen Leben kein helles Gestirn
+                           waltet, liebend den Vorzug gewähren, vor dem Glüklichen, und es ist
+                           ihm zu goennen, ihm, der nicht helle Tage zälen darf, in einem von
+                           Stürmen bewegten Leben, sondern nur augenblike. Aber nicht
+                           Resignazion mußt du sie nennen die sanfte Geduld, die so schmerz-
+                           lich süße den Kummer anlächelt. Resignation ist die stillere
+                           Schwester der Verzweiflung, diese soll der Mensch nie rufen; ihr
+                           Kommen ist gewiß und harrte sie Unser auch erst beim Ein-
+                           gange in die unterirdischen Grüfte. Nicht die Resignazion
+                           meine ich, für die keine Zeit mehr ist, die der Sehnsucht zu
+                           langsam heranschleicht, kein Ort, zu dem das Verlangen gläubig
+                           sich hinwendet. Auch kein unthätig Dulden ist Geduld;
+                           wol schließt sie ihr Auge vor jener gewaltsamen Geschäftigkeit,
+                           die das Ziel erstürmen will,. Nicht auf heute ist ihr Wunsch ge-
+                           richtet, auch morgen kann die Erfüllung noch ausbleiben; aber
+                           sie gibt es nicht auf, und wenn dieses Morgen auch bis ins</p>
+                        
+                        <p>
+                           Unendliche zögert, Einmal muß es doch kommen! (: Mußte nicht
+                           auch Ich einmal die Liebe einer Elise finden, als die Stürme des
+                           Lebens schon beinahe alle Blüthen meines Herzens herabgestört
+                           hatten?:) Wie schoen war die Antwort der jungen Calabresin,
+                           die das Erdbeben 8 mal 24 Stunden mit ihrem neugebornen Kinde
+                           in einen Keller verschüttet hatte. Was dachtest du dort; fragte
+                           sie Hamilton. Ich wartete, sagte die edle Mutter und blikte
+                           auf ihren Säeugling. O Elise! laß sie uns lernen die schöne
+                           Kunst zu warten, gewiß, wir erwarten sie noch die selige Stunde
+                           dort
+                           des süßesten Lohnes, hier an der Quelle der Donau, oder an
+                           den Quellen elisischer Haine, wo der ewige Friede mit dem
+                           Genius unserer Liebe jezt schon Hand in Hand wandelt.
+                           Wo es auch sei, mich und meine Liebe wirst du dort immer neu,
+                           immer rein, immer nur nach dir sich sehnend finden!
+                           Alle deine Briefe, alle deine Blätter Theure! hab ich erhalten. Wie lieb
+                           sind mir diese süßen Kinder deiner liebevollen Erinnerung! –
+                           Abends wenn ich mich dem stillen Leben auf meiner Schreibstube
+                           weihen kann, ziehe ich sie aus ihrem geheimen Behältnisse
+                           hervor die trauten Züge der schönsten weiblichen Seele; das
+                           sind dann die genußreichsten Augenblike meines einsamen
+                           Lebens! Freilich vermehren sie auch die unaufhörliche</p>
+                        
+                        <p>
+                           Sehnsucht nach Vereinigung mit dir: aber, was war ich
+                           4) zuvor, eh der Genius dieser unaussprechlichen Empfindung,
+                           meine verlangende Seele aus deinen siegreichen Augen, von dem
+                           Size deiner holden Lippen an=gesprochen hatte! Menschen
+                           hatte ich gesehen; Stimmen hatte ich gehört, Empfindungen
+                           hatte man mir geheuchelt; aber wie der Nebel der Tauschung
+                           wich, fieng ich an zu glauben daß nie ein Herz dieses Herz
+                           ausfüllen, nie eine Seele innig und rein in die Töne der meinigen
+                           einklingen würde. Einsam und verlassen irrte ich umher, an
+                           dem Busen der großen, guten Mutter Natur Trost, und Milderung
+                           meiner verzehrenden Sehnsucht suchend. Da erschien mir der
+                           Seraf Elise; durfte ich wol meine Augen zu ihm aufheben?
+                           oh mein Herz! wie ward dir, als der erste Blik dieses Engels in
+                           deine Tiefe fiel! vorher fühlte ich kaum dein leises Pochen,
+                           und nun drohten deine ungestümmen Schläge meine Brust zu
+                           zersprengen. Weiter sollen meine Worte es nicht wagen mit
+                           meinen Gefühlen zu kämpfen; denn nie – ewig nie wird ihr
+                           Ausdruk sie erreichen!
+                           Für heute süße Betty! muß ich schließen; tausend Dank
+                           für deine Pünktlichkeit im Schreiben, über mich sollst du
+                           künftig nicht zuklagen haben, nur meine gute Milly mag mir
+                           diesmal vergeben, daß ich ihr nicht antworte. Kopp wird nun
+                           wol schon bei euch sein. Glüklicher Mensch!</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

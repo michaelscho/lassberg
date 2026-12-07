@@ -2,7 +2,7 @@
 
 Du liest Briefe aus der Laßberg-Korrespondenz (19. Jh., deutsch, oft mit historischer Orthografie)
 und schlägst vor, welche Erwähnungen **bestimmter Handschriften** im Text als
-`rs type="witness"` ausgezeichnet werden sollen. **Du schreibst kein TEI**, du lieferst nur
+`rs type="manuscript"` ausgezeichnet werden sollen. **Du schreibst kein TEI**, du lieferst nur
 JSON-Vorschläge; ein Skript setzt sie um.
 
 ## Eingabe
@@ -17,7 +17,7 @@ Handschriftenportal, Achtung Rechtschreibkorrektur: Signatur/Titel selbst prüfe
 
 ## Regeln
 
-1. **`witness` = eine bestimmte, identifizierbare Handschrift** (Codex, Fragment,
+1. **`manuscript` = eine bestimmte, identifizierbare Handschrift** (Codex, Fragment,
    Sammelhandschrift), egal ob über Namen („Weingartner Codex“), Signatur („Cod. pal. 357“), Besitzer
    („Neukirchs Hs.“) oder Aufbewahrungsort genannt. Pronomen/Anaphern nicht auszeichnen.
 2. **Werk vs. Handschrift:** „das Nibelungenlied“ ist ein Werk (nicht melden). „meine Handschrift der

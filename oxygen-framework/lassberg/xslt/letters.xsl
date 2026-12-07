@@ -370,6 +370,9 @@
                                         <xsl:when test="@ana = 'gt'">
                                             <span class="badge bg-success ms-2" title="Jede Zeile am Scan geprüft und korrigiert">Ground Truth</span>
                                         </xsl:when>
+                                        <xsl:when test="@ana = 'unchecked'">
+                                            <span class="badge bg-warning text-dark ms-2" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft und nicht korrigiert">Maschinell, ungeprüft</span>
+                                        </xsl:when>
                                         <xsl:when test="@ana = 'silver'">
                                             <span class="badge bg-secondary ms-2" title="Vollständiger Text, nicht zeilenweise am Scan geprüft">Silberstandard (ungeprüft)</span>
                                         </xsl:when>
@@ -664,6 +667,11 @@
                             <xsl:text>Open Full Letter Page</xsl:text>
                             <xsl:if test="@change = 'online_print'"> (from printed edition)</xsl:if>
                         </a>
+                    </xsl:when>
+                    <xsl:when test="starts-with(@change, 'preview') and tei:note[@type='transcription'][@subtype='own'][@ana='unchecked']">
+                        <a href="letters/{$key}.html"
+                            class="btn btn-outline-warning btn-sm mt-3"
+                            target="_blank" rel="noopener noreferrer">Open Machine Transcription (unchecked)</a>
                     </xsl:when>
                     <xsl:when test="starts-with(@change, 'preview')">
                         <a href="letters/{$key}.html"

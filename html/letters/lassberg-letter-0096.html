@@ -1,0 +1,331 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (19.02.1806).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong>24/49</p>
+                        <p><strong>Registernummer (Harris): </strong>54</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0096">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0096</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>49.
+                           <br>D. 19 febr. 1806.
+                           <br>Tausend Dank, meine Theuerste! für deine Zeilen
+                           <br>vom 8 &amp; 9 dieses! wie froh bin ich, wie glüklich
+                           <br>daß du mit deinem Salgar zufrieden bist; in
+                           <br>solchen Augenbliken vergesse ich alles Übrige und
+                           <br>lebe blos in dem süssen Bewußtsein deiner
+                           <br>holden Liebe. Lasse mich doch in jedem
+                           <br>deiner lieben Briefe lesen, daß deine Gesund-
+                           <br>heit sich bessert, beständig beschäftige
+                           <br>ich mich mit dem Plane, der uns diesen
+                           <br>Sommer zusamen führen soll, ohne das
+                           <br>heilige Geheimniß unserer Herzen zu ver-
+                           <br>rathen; noch weiß ich nicht wie dies
+                           <br>möglich sein wird, wenn du nicht einen
+                           <br>nähern Ort als Spa zu deiner Badecur</p>
+                        
+                        <p>
+                           <br>wählest; denn, eine Reise z. meiner Tante
+                           <br>nach Mecheln, würde, da ich bekanntlich
+                           <br>nie mals mit ihr in Relation stund,
+                           <br>niemanden hier irre führen: ich gebe
+                           <br>aber die hofnung nicht auf Etwas aus-
+                           <br>zu denken, daß besser taugt.
+                           <br>für
+                           <br>Schon vor langer Zeit hatte ich Hofnung
+                           <br>meinen Ältisten Sohn einen Freiplaz in
+                           <br>der Ingenieur Akademie zu Wien zu er-
+                           <br>halten, wenn sich dieselbe realisirt
+                           <br>haette; so wäre es ganz natürlich gewesen,
+                           <br>daß ich ihn selbst hingeführt haette,
+                           <br>und dann würde ein Besuch in dem
+                           <br>nahen Baden; oder in einem andern</p>
+                        
+                        <p>
+                           <br>Bade Oesterreichs; oder Böhmens niemanden
+                           <br>aufgefallen sein, du hättest v. dem Ld-
+                           <br>graven für mich die Erlaubniß ver-
+                           <br>langen koennen, deine böhmischen
+                           <br>Waldungen zu besichtigen, und keine
+                           <br>Seele würde dieß anders als natürlich
+                           <br>gefunden haben, und mein aufenthalt
+                           <br>wäre auf diese Art ganz v. dir abge-
+                           <br>hangen: allein die Leute, welche
+                           <br>mir Hofnung zudiesem Freiplaz
+                           <br>machten, welche mir sogar den Zeit-
+                           <br>punkt schon bestimmt hatten, wo</p>
+                        
+                        <p>
+                           <br>ich das Decret v. dem E. H. Johann
+                           <br>unterschrieben erhalten sollte, diese
+                           <br>Leute, meine Mathilde! sind nicht
+                           <br>mehr am Plaze, und sonst habe ich
+                           <br>keine Bekanntschaften in der Monar=
+                           <br>chie. Indessen sollte es doch sonderbar
+                           <br>zugehen, wenn es nicht ein Mittel gäbe,
+                           <br>zusamen zu kommen, und die Augen
+                           <br>der Neugierigen irre zu führen!
+                           <br>Schon zwei mal, war ich, seit meinem
+                           <br>lezten Briefe im Vorschlage zu Sendung.</p>
+                        
+                        <p>
+                           <br>einmal mit dem geheimen Rath Wirth
+                           <br>nach München zugehn, um dem König
+                           <br>zur Königswürde Glük zu wünschen,
+                           <br>und das andre mal zum Kriegsminister
+                           <br>Berthier, wegen Hirschen die an Napoleon
+                           <br>gesandt werden sollen: allein, es sollte
+                           <br>nun einmal nicht sein; weil gewiße
+                           <br>Leute nicht wollten, und da es noch
+                           <br>lange von dem Wollen dieser Leute abhängen
+                           <br>wird, was ich sein soll! so werde ich
+                           <br>eben fortfahren Nichts zu sein, bis ich</p>
+                        
+                        <p>
+                           <br>vielleicht ganz aufhöre zu sein. Im
+                           <br>Grunde verliere ich so viel nicht dabei,
+                           <br>denn, in der Lage worinn sich mein
+                           <br>armes Vaterland izzo befindet, kann
+                           <br>auf auch der geschikteste, muthigste
+                           <br>und weiseste Patriot nichts Groses
+                           <br>wirken. Lass uns also warten, und
+                           <br>unser Schiksal der Vorsicht anheim-
+                           <br>stellen, deren Wege sich oft so uner-
+                           <br>wartet da öfnen, wo keines Menschen
+                           <br>auge einen Ausgang ahndete.</p>
+                        
+                        <p>
+                           <br>Morgen geht Klfr nach Paris, was da
+                           <br>geschehen soll, ist ein Geheimniß,
+                           <br>wenigstens für mich. Man spricht von
+                           <br>Austauschungen in der Gegend der Alb,
+                           <br>wo denn Elisens höle, auch mit weg=
+                           <br>gegeben würde. Ach! –
+                           <br>Lebe wohl, Theure! ewig und einzig
+                           <br>geliebte Mathilde! Leben meines
+                           <br>Lebens! tausend mal umarme ich
+                           <br>dich mit dem heiligen Kusse!
+                           <br>Salgar.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           49.
+                           D. 19 febr. 1806.
+                           Tausend Dank, meine Theuerste! für deine Zeilen
+                           vom 8 &amp; 9 dieses! wie froh bin ich, wie glüklich
+                           daß du mit deinem Salgar zufrieden bist; in
+                           solchen Augenbliken vergesse ich alles Übrige und
+                           lebe blos in dem süssen Bewußtsein deiner
+                           holden Liebe. Lasse mich doch in jedem
+                           deiner lieben Briefe lesen, daß deine Gesund-
+                           heit sich bessert, beständig beschäftige
+                           ich mich mit dem Plane, der uns diesen
+                           Sommer zusamen führen soll, ohne das
+                           heilige Geheimniß unserer Herzen zu ver-
+                           rathen; noch weiß ich nicht wie dies
+                           möglich sein wird, wenn du nicht einen
+                           nähern Ort als Spa zu deiner Badecur</p>
+                        
+                        <p>
+                           wählest; denn, eine Reise z. meiner Tante
+                           nach Mecheln, würde, da ich bekanntlich
+                           nie mals mit ihr in Relation stund,
+                           niemanden hier irre führen: ich gebe
+                           aber die hofnung nicht auf Etwas aus-
+                           zu denken, daß besser taugt.
+                           für
+                           Schon vor langer Zeit hatte ich Hofnung
+                           meinen Ältisten Sohn einen Freiplaz in
+                           der Ingenieur Akademie zu Wien zu er-
+                           halten, wenn sich dieselbe realisirt
+                           haette; so wäre es ganz natürlich gewesen,
+                           daß ich ihn selbst hingeführt haette,
+                           und dann würde ein Besuch in dem
+                           nahen Baden; oder in einem andern</p>
+                        
+                        <p>
+                           Bade Oesterreichs; oder Böhmens niemanden
+                           aufgefallen sein, du hättest v. dem Ld-
+                           graven für mich die Erlaubniß ver-
+                           langen koennen, deine böhmischen
+                           Waldungen zu besichtigen, und keine
+                           Seele würde dieß anders als natürlich
+                           gefunden haben, und mein aufenthalt
+                           wäre auf diese Art ganz v. dir abge-
+                           hangen: allein die Leute, welche
+                           mir Hofnung zudiesem Freiplaz
+                           machten, welche mir sogar den Zeit-
+                           punkt schon bestimmt hatten, wo</p>
+                        
+                        <p>
+                           ich das Decret v. dem E. H. Johann
+                           unterschrieben erhalten sollte, diese
+                           Leute, meine Mathilde! sind nicht
+                           mehr am Plaze, und sonst habe ich
+                           keine Bekanntschaften in der Monar=
+                           chie. Indessen sollte es doch sonderbar
+                           zugehen, wenn es nicht ein Mittel gäbe,
+                           zusamen zu kommen, und die Augen
+                           der Neugierigen irre zu führen!
+                           Schon zwei mal, war ich, seit meinem
+                           lezten Briefe im Vorschlage zu Sendung.</p>
+                        
+                        <p>
+                           einmal mit dem geheimen Rath Wirth
+                           nach München zugehn, um dem König
+                           zur Königswürde Glük zu wünschen,
+                           und das andre mal zum Kriegsminister
+                           Berthier, wegen Hirschen die an Napoleon
+                           gesandt werden sollen: allein, es sollte
+                           nun einmal nicht sein; weil gewiße
+                           Leute nicht wollten, und da es noch
+                           lange von dem Wollen dieser Leute abhängen
+                           wird, was ich sein soll! so werde ich
+                           eben fortfahren Nichts zu sein, bis ich</p>
+                        
+                        <p>
+                           vielleicht ganz aufhöre zu sein. Im
+                           Grunde verliere ich so viel nicht dabei,
+                           denn, in der Lage worinn sich mein
+                           armes Vaterland izzo befindet, kann
+                           auf auch der geschikteste, muthigste
+                           und weiseste Patriot nichts Groses
+                           wirken. Lass uns also warten, und
+                           unser Schiksal der Vorsicht anheim-
+                           stellen, deren Wege sich oft so uner-
+                           wartet da öfnen, wo keines Menschen
+                           auge einen Ausgang ahndete.</p>
+                        
+                        <p>
+                           Morgen geht Klfr nach Paris, was da
+                           geschehen soll, ist ein Geheimniß,
+                           wenigstens für mich. Man spricht von
+                           Austauschungen in der Gegend der Alb,
+                           wo denn Elisens höle, auch mit weg=
+                           gegeben würde. Ach! –
+                           Lebe wohl, Theure! ewig und einzig
+                           geliebte Mathilde! Leben meines
+                           Lebens! tausend mal umarme ich
+                           dich mit dem heiligen Kusse!
+                           Salgar.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.95305556,8.50333333], label: "Donaueschingen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

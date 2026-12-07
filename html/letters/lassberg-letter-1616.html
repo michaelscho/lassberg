@@ -1,0 +1,266 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Johann Caspar von Orelli (07.01.1832).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Zürich, Zentralbibliothek, Handschriftenabteilung, FA vOrelli 4</p>
+                        <p><strong>Registernummer (Laßberg): </strong>5</p>
+                        <p><strong>Registernummer (Harris): </strong>803</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>5.
+                           <br>Eppishausen am 7. Januar 1832.
+                           <br>10
+                           <br>Nicht eine kleine; sondern [unlesbar] recht große freude haben Sie, mein teurer Aurelius!
+                           <br>dem alten einsiedler am fusse der alpen, durch Iren Helpericus gemacht, und empfangen
+                           <br>Sie meinen herzlichsten dank für dieses öffentliche bekenntniß Irer Liebe für
+                           <br>einen mann, dem zwar das digito monstrari, nie ser am herzen lag, dessen herz
+                           <br>aber darum nichts weniger als unempfindlich ist, gegen das lob und die achtung
+                           <br>solcher männer, wie Aurelius Tigurinus; a laudatis enim laudari viris,
+                           <br>haec demum laus est. Was das Fecit meines sones Fridericus ahenobarbus
+                           <br>anbetrifft; so will mir beinahe vorkommen, als wenn Sie dieser conjectur
+                           <br>zuviele ere erwiesen hätten: der ausdruk ist etwas ungewönlich für jene zeit;
+                           <br>an ferius, ferus oder noch andere namen, ist wol nicht zu denken; aber, da das
+                           <br>siglum am ende ein r – fcr̃ hat, warum nicht lieber an das einfache und
+                           <br>so nahe liegende: frater helperic̃ denken? übrigens muß man allerdings
+                           <br>das siglum selbst gesehen haben, wenn man etwas darüber sagen soll.
+                           <br>Die wiedererwekung des alten Helferich wird allen freunden der alten ge=
+                           <br>schichte ein wichtiges und höchst willkommenes geschenke sein, besonders
+                           <br>so wie Sie in ausgestat[unlesbar] haben. über die heimat des verf: möchte ich nur
+                           <br>so viel sagen, daß ein inneres gefül mich angezogen und veranlasst hat,
+                           <br>wenigstens eine walverwandschaft zwischen im und dem monachus San
+                           <br>gallensis, dessen Carolus magnus bei Canisius /: ed: Basnage :/ stehet zu
+                           <br>finden, und welcher seine hofannecdoten aus dem munde des</p>
+                        
+                        <p>
+                           <br>Thurgauers Isambard, sones des gaugrafen Warin aufgeschrieben hat. dem seie nun
+                           <br>wie im wolle; so würde ich doch nie auf den Lupus raten, sondern allzeit
+                           <br>und zwar one alle vorliebe auf einen alemannen; allein, damit dieser brief nicht
+                           <br>zu einer dissertation werde, wozu ich auch noch zu wenig vorbereitet bin, da
+                           <br>ich den Helferich erst einmal und zwar mer gefressen als gelesen habe; so
+                           <br>wollen wir uns zu etwas anderm wenden. Die stürmischen und unglük=
+                           <br>schwangern zeiten, in welchen wir nun leider leben müssen, haben auf meinen
+                           <br>inneren frieden und auf mein einsames und einzelnes würken, keinen einfluss –
+                           <br>da die menschen nun einmal närrisch geworden sind und die köstliche ruhe,
+                           <br>welche sie nun schon 15-16 jare genossen haben, nimmer ertragen können;
+                           <br>so muss man sie schon machen lassen, bis das cholerische fieber seine stadien
+                           <br>durchlaufen hat; es scheint sich auch schon seinem perihelium zu nähern, und
+                           <br>eine menge verständiger leute fangen an, aus dem rauschänlichen traume zu
+                           <br>erwachen, und einzusehen, daß die bessern im volke sich vereinigen müssen,
+                           <br>um den krieg der leute die nichts haben gegen die jenigen, welche etwas besizen zu
+                           <br>endigen. was mich tröstet, ist die überzeugung, daß die wissenschaften nicht
+                           <br>mer zu grunde gehen können und kein krieg mer würkungen hervorbring
+                           <br>kann, änlich denjenigen der Kriege des III. IV. u. V. iarhunderts; wir wollen also
+                           <br>den dingen die da kommen sollen, mit gutem mute und aufrechtem haupte
+                           <br>entgegen gehen, quod ad me, quandocunque natura spiritum repetet, aut</p>
+                        
+                        <p>
+                           <br>ratio dimittet, testatus exibo, bonam conscientiam me amasse, bona studia, nullius
+                           <br>libertatem per me imminutam esse, minime meam. von Inen mein teurer Freund!
+                           <br>erwartet ire vaterstadt noch viele und große dienste, welche Sie eben so bereit sein
+                           <br>werden ir zu leisten, als Sie fähig dazu sind. Iren überfluss von Exemplaren,
+                           <br>mit welchen Sie mich beschenkt haben, habe ich unter meine freunde Hug,
+                           <br>Grimm und Uhland verteilet; ich denke sie seien an die rechten orte gekomen.
+                           <br>Herzliche freude haben mir die zeilen Irer lieben ehelichen wirtinne
+                           <br>gemacht, und wenn es nicht so grimmig kalt wäre, und ich nicht vor kurzem
+                           <br>erst einen heftigen husten los geworden wäre; so hätte ich mich auf der stelle
+                           <br>aufgemacht, um der freundlichen einladung zu folgen: ich sage Ir den innigsten
+                           <br>dank dafür und bitte Sie beikommende tasse pro strena anzunemen, alle
+                           <br>morgen iren Kaffe daraus zu trinken und bei erblikung des kleinen gemäldes
+                           <br>jedesmal zu denken, daß in diesem hause ein mann wonet, der Inen und also
+                           <br>auch Ir von ganzem herzen ergeben ist. Hier muss ich meinen brief
+                           <br>schliessen; denn ein gelerter westphale und lieber freund H. v. Haxthausen tritt
+                           <br>eben in meine stube. Vale charissime Aurelj &amp; amare perge
+                           <br>Tuum Laßbergium
+                           <br>Das lied auf d. heil. Anno, ist durch meine veranlassung,
+                           <br>in der Bodleyanischen bibliotheke zu Oxford wieder
+                           <br>aufgefunden. noch habe ich spur von einem viel wichtigeren fund in der Schweiz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           5.
+                           Eppishausen am 7. Januar 1832.
+                           10
+                           Nicht eine kleine; sondern [unlesbar] recht große freude haben Sie, mein teurer Aurelius!
+                           dem alten einsiedler am fusse der alpen, durch Iren Helpericus gemacht, und empfangen
+                           Sie meinen herzlichsten dank für dieses öffentliche bekenntniß Irer Liebe für
+                           einen mann, dem zwar das digito monstrari, nie ser am herzen lag, dessen herz
+                           aber darum nichts weniger als unempfindlich ist, gegen das lob und die achtung
+                           solcher männer, wie Aurelius Tigurinus; a laudatis enim laudari viris,
+                           haec demum laus est. Was das Fecit meines sones Fridericus ahenobarbus
+                           anbetrifft; so will mir beinahe vorkommen, als wenn Sie dieser conjectur
+                           zuviele ere erwiesen hätten: der ausdruk ist etwas ungewönlich für jene zeit;
+                           an ferius, ferus oder noch andere namen, ist wol nicht zu denken; aber, da das
+                           siglum am ende ein r – fcr̃ hat, warum nicht lieber an das einfache und
+                           so nahe liegende: frater helperic̃ denken? übrigens muß man allerdings
+                           das siglum selbst gesehen haben, wenn man etwas darüber sagen soll.
+                           Die wiedererwekung des alten Helferich wird allen freunden der alten ge=
+                           schichte ein wichtiges und höchst willkommenes geschenke sein, besonders
+                           so wie Sie in ausgestat[unlesbar] haben. über die heimat des verf: möchte ich nur
+                           so viel sagen, daß ein inneres gefül mich angezogen und veranlasst hat,
+                           wenigstens eine walverwandschaft zwischen im und dem monachus San
+                           gallensis, dessen Carolus magnus bei Canisius /: ed: Basnage :/ stehet zu
+                           finden, und welcher seine hofannecdoten aus dem munde des</p>
+                        
+                        <p>
+                           Thurgauers Isambard, sones des gaugrafen Warin aufgeschrieben hat. dem seie nun
+                           wie im wolle; so würde ich doch nie auf den Lupus raten, sondern allzeit
+                           und zwar one alle vorliebe auf einen alemannen; allein, damit dieser brief nicht
+                           zu einer dissertation werde, wozu ich auch noch zu wenig vorbereitet bin, da
+                           ich den Helferich erst einmal und zwar mer gefressen als gelesen habe; so
+                           wollen wir uns zu etwas anderm wenden. Die stürmischen und unglük=
+                           schwangern zeiten, in welchen wir nun leider leben müssen, haben auf meinen
+                           inneren frieden und auf mein einsames und einzelnes würken, keinen einfluss –
+                           da die menschen nun einmal närrisch geworden sind und die köstliche ruhe,
+                           welche sie nun schon 15-16 jare genossen haben, nimmer ertragen können;
+                           so muss man sie schon machen lassen, bis das cholerische fieber seine stadien
+                           durchlaufen hat; es scheint sich auch schon seinem perihelium zu nähern, und
+                           eine menge verständiger leute fangen an, aus dem rauschänlichen traume zu
+                           erwachen, und einzusehen, daß die bessern im volke sich vereinigen müssen,
+                           um den krieg der leute die nichts haben gegen die jenigen, welche etwas besizen zu
+                           endigen. was mich tröstet, ist die überzeugung, daß die wissenschaften nicht
+                           mer zu grunde gehen können und kein krieg mer würkungen hervorbring
+                           kann, änlich denjenigen der Kriege des III. IV. u. V. iarhunderts; wir wollen also
+                           den dingen die da kommen sollen, mit gutem mute und aufrechtem haupte
+                           entgegen gehen, quod ad me, quandocunque natura spiritum repetet, aut</p>
+                        
+                        <p>
+                           ratio dimittet, testatus exibo, bonam conscientiam me amasse, bona studia, nullius
+                           libertatem per me imminutam esse, minime meam. von Inen mein teurer Freund!
+                           erwartet ire vaterstadt noch viele und große dienste, welche Sie eben so bereit sein
+                           werden ir zu leisten, als Sie fähig dazu sind. Iren überfluss von Exemplaren,
+                           mit welchen Sie mich beschenkt haben, habe ich unter meine freunde Hug,
+                           Grimm und Uhland verteilet; ich denke sie seien an die rechten orte gekomen.
+                           Herzliche freude haben mir die zeilen Irer lieben ehelichen wirtinne
+                           gemacht, und wenn es nicht so grimmig kalt wäre, und ich nicht vor kurzem
+                           erst einen heftigen husten los geworden wäre; so hätte ich mich auf der stelle
+                           aufgemacht, um der freundlichen einladung zu folgen: ich sage Ir den innigsten
+                           dank dafür und bitte Sie beikommende tasse pro strena anzunemen, alle
+                           morgen iren Kaffe daraus zu trinken und bei erblikung des kleinen gemäldes
+                           jedesmal zu denken, daß in diesem hause ein mann wonet, der Inen und also
+                           auch Ir von ganzem herzen ergeben ist. Hier muss ich meinen brief
+                           schliessen; denn ein gelerter westphale und lieber freund H. v. Haxthausen tritt
+                           eben in meine stube. Vale charissime Aurelj &amp; amare perge
+                           Tuum Laßbergium
+                           Das lied auf d. heil. Anno, ist durch meine veranlassung,
+                           in der Bodleyanischen bibliotheke zu Oxford wieder
+                           aufgefunden. noch habe ich spur von einem viel wichtigeren fund in der Schweiz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [47.545,9.23759], label: "Eppishausen", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

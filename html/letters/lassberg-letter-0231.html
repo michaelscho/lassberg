@@ -1,0 +1,615 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Joseph von Laßberg an Elisabeth zu Fürstenberg (04.08.1812).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Donaueschingen, Fürstlich Fürstenbergisches Archiv, OB 19, Vol. 70/2b</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>155</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                        <p><strong>Digitalisat: </strong><a href="https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0231">https://dl.ub.uni-freiburg.de/diglit/lassberg-letter-0231</a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>Dienstags den 4 augt. 1812
+                           <br>1.
+                           <br>Kaum warst du abgereiset als mir einfiel, daß du von
+                           <br>mir verlangt hast, ich solle um meine Gesundheit zu
+                           <br>shonen alle Tage fleißig Bewegung machen; ich nahm
+                           <br>also meine Pfeiffe und gieng hinaus auf unsre Wege
+                           <br>und in unsre Wälder, und wo hätten die ersten mich
+                           <br>hinfüren können um mich aufs lebhafteste an dich
+                           <br>zu erinnern, als zu jenem Baume in dessen
+                           <br>Schatten so süße Stunden uns verschwunden sind.
+                           <br>Kein grüner Kranz umgab dessen silberweißen Stamm,
+                           <br>kein frisches Laub bezeichnete die Stelle, wo Himmel</p>
+                        
+                        <p>
+                           <br>2.
+                           <br>und Erde uns so oft in eins zusammenfloß; ich brachte
+                           <br>dem einsamen Freunde ein frisches Laub und stekte
+                           <br>es zwischen die Zeugen vergangener aber nicht ver-
+                           <br>geßener Freuden; denn zu einem Kranze war kein
+                           <br>Anlaß vorhanden. Um 10 Uhr war ich wieder
+                           <br>zuhause und fieng an zu arbeiten bis die Gloke
+                           <br>um 2 mich in den Saal rief in dem ich deinen Plaz
+                           <br>einnahm und mir wie verloren und allein vorkam;
+                           <br>es war mir eine wehmütige Empfindung an die
+                           <br>vorige Tischgesellschaft zu denken, von welcher ich</p>
+                        
+                        <p>
+                           <br>3.
+                           <br>jedoch mir niemanden zurükwünschte als dich.
+                           <br>Nach Tische gieng ich auf einen Augenblik zu den Arbeits-
+                           <br>leuten (: du siehst wie fromm und getreu ich deinen
+                           <br>Auftraegen nachkomme :) und um 4 Uhr saß ich schon
+                           <br>wieder an dem Schreibtische. Ich kann nicht sagen daß
+                           <br>ich Con amore gearbeitet habe; denn meine Gedanken be-
+                           <br>gleiteten dich unabläßig, aber etwas habe ich denn doch
+                           <br>getan. Abends gieng ich zu Oberamtmanns und da
+                           <br>ich keine Anmahnung zum Nachtspeisen empfand so legte
+                           <br>ich mich schon um neun Uhr zubette, dafür saß ich</p>
+                        
+                        <p>
+                           <br>4.
+                           <br>aber auch schon um Sechs Uhr Morgens den 5 ten /: denn
+                           <br>ich schreibe dir jezt in einem fort bis die Post abgeht :/
+                           <br>in deinem kleinen Virutsch und fuhr in den sogenannten
+                           <br>untern Thiergarten kam aber um halb 8 Schon wieder
+                           <br>nach hause , um mich in Gesellschaft deines Secretairs
+                           <br>neuerdings an den Schreibtisch zu pflanzen : möchte ich
+                           <br>hinzusezen können : mit gutem Erfolge ! allein die
+                           <br>reine frische Morgenluft hatte mich so faul gemacht,
+                           <br>daß ich mir lieber einen Vakanztag gewunschen hätte,
+                           <br>ich verfiel in Traeumereien und dachte immer nur an die</p>
+                        
+                        <p>
+                           <br>teure Reisende, als um halb Eilfuhr jemand ziemlich
+                           <br>vernehmlich an meiner Türe klopfte, und auf mein nicht weniger
+                           <br>deutliches: Herein! in die Stube trat – rate einmal Wer?
+                           <br>niemand anders als der, den Wir für dieses Jar schon
+                           <br>aufgegeben hatten, nämlich Herr Theodor von Sydow welt-
+                           <br>berühmter Declamator. Nun, dachte ich, in Gottes Namen!
+                           <br>aufs Wenigste ist für die Ohren gesorgt; denn zu hören
+                           <br>wirds denn da genug geben; und so wars denn auch,
+                           <br>denn, nach einem Strome von Fragen über dich und deine
+                           <br>famille und alles was sie angeht und nicht angehet,</p>
+                        
+                        <p>
+                           <br>6.
+                           <br>hub das Maennlein an zu erzälen von seinen merkwürdig
+                           <br>Fatis zu Wasser und zu Lande, seit seinem lezten Hiersein
+                           <br>und schloß mit der Beteurung daß eine unnennbare Sehn-
+                           <br>sucht ihn hergetrieben habe über zweihundert Stunden weit,
+                           <br>nach welchem ich ihm vorschlug zu Tische zu gehen,
+                           <br>ce qui n'était pas de refus. Nach Tische erklärte ich ihm
+                           <br>mit trokenen dürren Worten, daß ich eine Menge Geschäfte
+                           <br>hätte und ihn vor Abends neun Uhr nicht wiedersehen könne.
+                           <br>Mit der liebenswürdigsten Naïveté antwortete man mir daß
+                           <br>man sich gar nichts daraus mache und suchen werde</p>
+                        
+                        <p>
+                           <br>mit Spazieren gehn sich zu zerstreuen. Abends beim Souper
+                           <br>fieng man an auf den Strauch zu klopfen, um zu hören ob
+                           <br>ich nicht ungefär den Zeitpunkt deiner Zurükkunft zu
+                           <br>bestimmen im stande seie? nun gieng mir ein erfreuliches
+                           <br>Liecht auf. „Ich kann ihnen gar nichts bestimmtes hierüber
+                           <br>„sagen mein allervortrefflichster Herr v. Sydow! aber Sie
+                           <br>„wißen ja wohl wie es denn zu gehen pflegt, l'homme
+                           <br>„propose et Dieu dispose!“ „O ja, versezte man, „wenn
+                           <br>„die Fr. keinen Tag bestimmt hat, so bin ich schon gewiß daß
+                           <br>„sie vor 4 Wochen nicht von Tschch: zurükkomen wird;</p>
+                        
+                        <p>
+                           <br>8.
+                           <br>" denn wenn man einmal bei der Fürstin T. ist, so kömmt
+                           <br>" man nicht sobald los. " Ich unterließ nicht diese Idée
+                           <br>zu goutiren und in bittere Klagen über eine solange Abwesen-
+                           <br>heit auszubrechen. Somit verließen wir einander heute,
+                           <br>das ist heute den 5.t nachts um halb 10 Uhr, in der Stund
+                           <br>in welcher du noch nicht einmal zu Tische zu gehen gedenkst.
+                           <br>Morgen ist Posttag und da könnte ich, wenn die
+                           <br>Posten ein bisschen freundlich wären, deinem Versprechen
+                           <br>gemäß ein Par Zeilen von der lieben, teuren Hand erhalten
+                           <br>die ich lieber in dieser Stunde dahin drüken möchte,</p>
+                        
+                        <p>
+                           <br>9.
+                           <br>wo alles in gewaltigen Pulsen für dich schlägt. Michfreut
+                           <br>nur daß das Wetter dir auf deiner Reise so günstig war; denn
+                           <br>bis diesen abend hat es bei uns nicht geregnet, auf morgen
+                           <br>haben wir aber keine gute aussichten.
+                           <br>Ich war heute morgens in deinen Zimmern, O, theure
+                           <br>ewig geliebte Elise! jede stelle indeinen Gemächern hiess: Remem-
+                           <br>brance! als ich in das blaue Kabinetchen kam um die schlüssel
+                           <br>da zu holen - wie wehmütig blikte ich auf die Stelle, von
+                           <br>der dein freundliches auge mich so oft willkommen hiess,
+                           <br>nun fühle ich es lebhafter als je daß du mir weggezogn,</p>
+                        
+                        <p>
+                           <br>10.
+                           <br>mir fehlt der süße abend Gruß, und der Gedanke daß er
+                           <br>mir noch 8 Tage, vielleicht noch länger, fehlen wird,
+                           <br>macht mich jezt schon miß mutig, wie wird es erst sein
+                           <br>in ein par Tagen!
+                           <br>Von meiner Gesundheit, die du mir so sehr anempfolen
+                           <br>hast, muß ich dir denn nun auch ein par Wörtchen
+                           <br>sagen. Im Ganzen ist Sie gut, auch nehme ich
+                           <br>die Pillen alle morgen um halb Sechs regelmäßig und
+                           <br>pünktlich nach Vorschrift; allein abends vergesse ich sie
+                           <br>meistens: doch machen sie nichtsdestoweniger täglich</p>
+                        
+                        <p>
+                           <br>die vorgeschriebene Wirkung, auch scheint mir der Unterleib
+                           <br>viel weniger gedehnt und hart als zuvor: allein von einer
+                           <br>günstigen Veränderung in Bezug auf den apetit kann ich
+                           <br>noch nichts sagen, doch mag das allein essen auch nicht
+                           <br>wenig dazu beitragen daß es mir weniger schmekt; denn
+                           <br>gestern war ich in einer kleinen Viertelstunde mit meinem
+                           <br>Mittagessen fertig, was nun heute Herr von Sydow kaum
+                           <br>zu einer kleinen halben Stunde auszudehnen im stande
+                           <br>war. Zum ausreiten konnte ich mich nicht entschließsen
+                           <br>weil kleine Promenaden zu Pferde meine Sache nicht sind,</p>
+                        
+                        <p>
+                           <br>12.
+                           <br>und zu grosen ich keine Zeit habe. Ja es war eine
+                           <br>Zeit wo ich gerne zu Pferde gieng und wo ich täglich
+                           <br>gerne zu Pferde gegangen wäre: allein, es giebt keine
+                           <br>Kitty und keine Coquette mehr!– und gewißse Leute
+                           <br>sind nun auch zu faul zum reiten. Nun, gute nacht,
+                           <br>nun lege ich mich ins Bette und zünde mein Pfeiffchen an,
+                           <br>und rauche und denke dabei an dich, du Einzige! et
+                           <br>cèla fait toujours Plaisir, und dann, je nun und dann
+                           <br>schlafe ich nach und nach ein und träume die liebe
+                           <br>lange Nacht von dem, was ferne v. mir ist und doch so
+                           <br>unaussprechlich lieb und süßse.</p>
+                        
+                        <p>
+                           <br>13.
+                           <br>den 6t Morgens um 6 Uhr.
+                           <br>Ein trauriger trüber regnerischer Morgen, für den Land-
+                           <br>mann der seine Ernde einbringen sollte, doppelt unwillkommen.
+                           <br>aber mir willkommen auch unter Nebel und Regen du lieber
+                           <br>guter Tag; denn du sollst mir Nachricht bringen von
+                           <br>der süssen holden die ich minne, ohne die ich nichts be-
+                           <br>ginne, und an die ich stündlich sinne, die ich ewig lieb ge-
+                           <br>winne und die jezt vermutlich noch im weichen sanften
+                           <br>Bettchen liegt und schlummert und traeumt, und vielleicht,
+                           <br>vielleicht? nein, ganz gewiss eben so innig zärtlich und
+                           <br>sehnsuchts voll an mich denkt als ich an Sie, und von
+                           <br>dieser feinen, süssen soll ich heute ein Briefchen sehen.</p>
+                        
+                        <p>
+                           <br>14.
+                           <br>Die Post ist zwar gekommen aber gebracht hat sie mir nichts
+                           <br>von der jenigen die mir versprochen hatte von Ulm aus zu
+                           <br>schreiben. Ich aber sage zu dem thörigten Herzen das
+                           <br>sich nicht zufrieden geben will : Wort gehalten hat sie
+                           <br>doch, aber die Post, die häßliche faule Post hat den
+                           <br>lieben süßen Brief nicht mitgenommen; oder der
+                           <br>Brief kömmt morgen an mit der Reichspost. So sage
+                           <br>ich, und das glaube ich auch, und anders glaube ich
+                           <br>nicht, denn mein Herz kann nicht trügen und ich weiß
+                           <br>ein Herz das auch nicht trügen kann, aber schreiben
+                           <br>kann es freundliche holde Briefe, und solche hat es</p>
+                        
+                        <p>
+                           <br>15.
+                           <br>auch geschrieben, und sie werden kommen morgiges tages, man
+                           <br>wird es sehen: aber es ist so traurig daß ich diesen Brief muß
+                           <br>mit der heutig Post schon abgehen lassen, ohne dir sagen zu
+                           <br>zu können: den Brief den du mir v. Ulm aus geschrieben
+                           <br>hast, habe ich tausend mal an meine Lippen gedrükt.!
+                           <br>Ich habe vergessen dir zu sagen daß ich den Miniatur maler den
+                           <br>morgen deiner abreise ausgezalt habe, er hatte Lust hier
+                           <br>deine Zurükkunft abzuwarten, ich sagte ihm aber daß er
+                           <br>warscheinlich sodann v. Dir werde wieder einberufen werd,
+                           <br>worauf er sich entschloß zu gehen, doch erst heute weil er da</p>
+                        
+                        <p>
+                           <br>16.
+                           <br>Gesellschaft finde nach Constanz zurükzugehen.
+                           <br>Herr v. Sydow hat mir nun in allem Vertrauen ent¬
+                           <br>dekt das er deine Zurükkunft nicht abzuwarten ge¬
+                           <br>denke, morgen oder übermorgen nach Constanz, aber
+                           <br>nur auf einen Sprung, gehe, und dann zu Königsegg
+                           <br>auf acht Tage nach Aulendorf zu gehen gesinnt
+                           <br>seie, von wo er denn seine wichtige Reise nach München
+                           <br>antreten werde, indeme die Königin v. Baiern ihm in
+                           <br>Carlsruhe gesagt habe: er möchte nach München
+                           <br>kommen und sie werde dafür besorgt sein, das er</p>
+                        
+                        <p>
+                           <br>ein stabiles Unterkommen da finde. Ich fand das nun so
+                           <br>vortreflich, daß ich es nicht wagte ihm das mindeste gegen die
+                           <br>ausfürung dieses Planes einzureden: ich muß im Gegen-
+                           <br>teile gestehn, daß ich ihm wirklich ernstlich zugesprochen
+                           <br>haben diese gute Gelegenheit nicht zu versäumen, und ja
+                           <br>nicht zu vergessen daß die alten sie hinten kahl und nur am
+                           <br>vorderkopfe mit einem Schopfe abgebildet haben.
+                           <br>Neues ist mit der Post nichts eingelaufen, ich habe deinem
+                           <br>Befele gemäß alles geöffnet, allein es war nichts das</p>
+                        
+                        <p>
+                           <br>18.
+                           <br>die Mühe lohnte darunter, als ein Brief von Frau von
+                           <br>Münster den ich dir hier beischliesse. Der Engelländer
+                           <br>hat auch geschrieben an Dich, an den Prinzen, an Bazin
+                           <br>an mich; ich halte es aber für überflüssig das Paquet mit
+                           <br>diesen Episteln zu vergrössern. Herr Banziger ist
+                           <br>gestern mit dem Hofkaplan auf den Göhrenberg und
+                           <br>kömmt heute zurük, das Wetter war ihnen nicht so
+                           <br>günstig als dir, denn heute regnets beinahe unaus-
+                           <br>hörlich. Sonstige Novitaeten kann ich dir keine berichten</p>
+                        
+                        <p>
+                           <br>indeme die Lindenbergsche Novitaetenstaffette heute nicht ange-
+                           <br>kommen ist. Menschen und Thiere in Diensten ihro Durchl.
+                           <br>sind gesund, von den erstern aber giebt es welche von denen
+                           <br>man nur dem Leibe nach sagen kann daß sie gesund seien.
+                           <br>Darum süsser guter Arzt meiner Seele! gieb mir bald
+                           <br>etwas zu vernehmen, und vergiß nicht in den Armen
+                           <br>der Freundschaft, daß auch hier arme sind die sich
+                           <br>liebend den deinigen öffnen.
+                           <br>Salgar.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           Dienstags den 4 augt. 1812
+                           1.
+                           Kaum warst du abgereiset als mir einfiel, daß du von
+                           mir verlangt hast, ich solle um meine Gesundheit zu
+                           shonen alle Tage fleißig Bewegung machen; ich nahm
+                           also meine Pfeiffe und gieng hinaus auf unsre Wege
+                           und in unsre Wälder, und wo hätten die ersten mich
+                           hinfüren können um mich aufs lebhafteste an dich
+                           zu erinnern, als zu jenem Baume in dessen
+                           Schatten so süße Stunden uns verschwunden sind.
+                           Kein grüner Kranz umgab dessen silberweißen Stamm,
+                           kein frisches Laub bezeichnete die Stelle, wo Himmel</p>
+                        
+                        <p>
+                           2.
+                           und Erde uns so oft in eins zusammenfloß; ich brachte
+                           dem einsamen Freunde ein frisches Laub und stekte
+                           es zwischen die Zeugen vergangener aber nicht ver-
+                           geßener Freuden; denn zu einem Kranze war kein
+                           Anlaß vorhanden. Um 10 Uhr war ich wieder
+                           zuhause und fieng an zu arbeiten bis die Gloke
+                           um 2 mich in den Saal rief in dem ich deinen Plaz
+                           einnahm und mir wie verloren und allein vorkam;
+                           es war mir eine wehmütige Empfindung an die
+                           vorige Tischgesellschaft zu denken, von welcher ich</p>
+                        
+                        <p>
+                           3.
+                           jedoch mir niemanden zurükwünschte als dich.
+                           Nach Tische gieng ich auf einen Augenblik zu den Arbeits-
+                           leuten (: du siehst wie fromm und getreu ich deinen
+                           Auftraegen nachkomme :) und um 4 Uhr saß ich schon
+                           wieder an dem Schreibtische. Ich kann nicht sagen daß
+                           ich Con amore gearbeitet habe; denn meine Gedanken be-
+                           gleiteten dich unabläßig, aber etwas habe ich denn doch
+                           getan. Abends gieng ich zu Oberamtmanns und da
+                           ich keine Anmahnung zum Nachtspeisen empfand so legte
+                           ich mich schon um neun Uhr zubette, dafür saß ich</p>
+                        
+                        <p>
+                           4.
+                           aber auch schon um Sechs Uhr Morgens den 5 ten /: denn
+                           ich schreibe dir jezt in einem fort bis die Post abgeht :/
+                           in deinem kleinen Virutsch und fuhr in den sogenannten
+                           untern Thiergarten kam aber um halb 8 Schon wieder
+                           nach hause , um mich in Gesellschaft deines Secretairs
+                           neuerdings an den Schreibtisch zu pflanzen : möchte ich
+                           hinzusezen können : mit gutem Erfolge ! allein die
+                           reine frische Morgenluft hatte mich so faul gemacht,
+                           daß ich mir lieber einen Vakanztag gewunschen hätte,
+                           ich verfiel in Traeumereien und dachte immer nur an die</p>
+                        
+                        <p>
+                           teure Reisende, als um halb Eilfuhr jemand ziemlich
+                           vernehmlich an meiner Türe klopfte, und auf mein nicht weniger
+                           deutliches: Herein! in die Stube trat – rate einmal Wer?
+                           niemand anders als der, den Wir für dieses Jar schon
+                           aufgegeben hatten, nämlich Herr Theodor von Sydow welt-
+                           berühmter Declamator. Nun, dachte ich, in Gottes Namen!
+                           aufs Wenigste ist für die Ohren gesorgt; denn zu hören
+                           wirds denn da genug geben; und so wars denn auch,
+                           denn, nach einem Strome von Fragen über dich und deine
+                           famille und alles was sie angeht und nicht angehet,</p>
+                        
+                        <p>
+                           6.
+                           hub das Maennlein an zu erzälen von seinen merkwürdig
+                           Fatis zu Wasser und zu Lande, seit seinem lezten Hiersein
+                           und schloß mit der Beteurung daß eine unnennbare Sehn-
+                           sucht ihn hergetrieben habe über zweihundert Stunden weit,
+                           nach welchem ich ihm vorschlug zu Tische zu gehen,
+                           ce qui n'était pas de refus. Nach Tische erklärte ich ihm
+                           mit trokenen dürren Worten, daß ich eine Menge Geschäfte
+                           hätte und ihn vor Abends neun Uhr nicht wiedersehen könne.
+                           Mit der liebenswürdigsten Naïveté antwortete man mir daß
+                           man sich gar nichts daraus mache und suchen werde</p>
+                        
+                        <p>
+                           mit Spazieren gehn sich zu zerstreuen. Abends beim Souper
+                           fieng man an auf den Strauch zu klopfen, um zu hören ob
+                           ich nicht ungefär den Zeitpunkt deiner Zurükkunft zu
+                           bestimmen im stande seie? nun gieng mir ein erfreuliches
+                           Liecht auf. „Ich kann ihnen gar nichts bestimmtes hierüber
+                           „sagen mein allervortrefflichster Herr v. Sydow! aber Sie
+                           „wißen ja wohl wie es denn zu gehen pflegt, l'homme
+                           „propose et Dieu dispose!“ „O ja, versezte man, „wenn
+                           „die Fr. keinen Tag bestimmt hat, so bin ich schon gewiß daß
+                           „sie vor 4 Wochen nicht von Tschch: zurükkomen wird;</p>
+                        
+                        <p>
+                           8.
+                           " denn wenn man einmal bei der Fürstin T. ist, so kömmt
+                           " man nicht sobald los. " Ich unterließ nicht diese Idée
+                           zu goutiren und in bittere Klagen über eine solange Abwesen-
+                           heit auszubrechen. Somit verließen wir einander heute,
+                           das ist heute den 5.t nachts um halb 10 Uhr, in der Stund
+                           in welcher du noch nicht einmal zu Tische zu gehen gedenkst.
+                           Morgen ist Posttag und da könnte ich, wenn die
+                           Posten ein bisschen freundlich wären, deinem Versprechen
+                           gemäß ein Par Zeilen von der lieben, teuren Hand erhalten
+                           die ich lieber in dieser Stunde dahin drüken möchte,</p>
+                        
+                        <p>
+                           9.
+                           wo alles in gewaltigen Pulsen für dich schlägt. Michfreut
+                           nur daß das Wetter dir auf deiner Reise so günstig war; denn
+                           bis diesen abend hat es bei uns nicht geregnet, auf morgen
+                           haben wir aber keine gute aussichten.
+                           Ich war heute morgens in deinen Zimmern, O, theure
+                           ewig geliebte Elise! jede stelle indeinen Gemächern hiess: Remem-
+                           brance! als ich in das blaue Kabinetchen kam um die schlüssel
+                           da zu holen - wie wehmütig blikte ich auf die Stelle, von
+                           der dein freundliches auge mich so oft willkommen hiess,
+                           nun fühle ich es lebhafter als je daß du mir weggezogn,</p>
+                        
+                        <p>
+                           10.
+                           mir fehlt der süße abend Gruß, und der Gedanke daß er
+                           mir noch 8 Tage, vielleicht noch länger, fehlen wird,
+                           macht mich jezt schon miß mutig, wie wird es erst sein
+                           in ein par Tagen!
+                           Von meiner Gesundheit, die du mir so sehr anempfolen
+                           hast, muß ich dir denn nun auch ein par Wörtchen
+                           sagen. Im Ganzen ist Sie gut, auch nehme ich
+                           die Pillen alle morgen um halb Sechs regelmäßig und
+                           pünktlich nach Vorschrift; allein abends vergesse ich sie
+                           meistens: doch machen sie nichtsdestoweniger täglich</p>
+                        
+                        <p>
+                           die vorgeschriebene Wirkung, auch scheint mir der Unterleib
+                           viel weniger gedehnt und hart als zuvor: allein von einer
+                           günstigen Veränderung in Bezug auf den apetit kann ich
+                           noch nichts sagen, doch mag das allein essen auch nicht
+                           wenig dazu beitragen daß es mir weniger schmekt; denn
+                           gestern war ich in einer kleinen Viertelstunde mit meinem
+                           Mittagessen fertig, was nun heute Herr von Sydow kaum
+                           zu einer kleinen halben Stunde auszudehnen im stande
+                           war. Zum ausreiten konnte ich mich nicht entschließsen
+                           weil kleine Promenaden zu Pferde meine Sache nicht sind,</p>
+                        
+                        <p>
+                           12.
+                           und zu grosen ich keine Zeit habe. Ja es war eine
+                           Zeit wo ich gerne zu Pferde gieng und wo ich täglich
+                           gerne zu Pferde gegangen wäre: allein, es giebt keine
+                           Kitty und keine Coquette mehr!– und gewißse Leute
+                           sind nun auch zu faul zum reiten. Nun, gute nacht,
+                           nun lege ich mich ins Bette und zünde mein Pfeiffchen an,
+                           und rauche und denke dabei an dich, du Einzige! et
+                           cèla fait toujours Plaisir, und dann, je nun und dann
+                           schlafe ich nach und nach ein und träume die liebe
+                           lange Nacht von dem, was ferne v. mir ist und doch so
+                           unaussprechlich lieb und süßse.</p>
+                        
+                        <p>
+                           13.
+                           den 6t Morgens um 6 Uhr.
+                           Ein trauriger trüber regnerischer Morgen, für den Land-
+                           mann der seine Ernde einbringen sollte, doppelt unwillkommen.
+                           aber mir willkommen auch unter Nebel und Regen du lieber
+                           guter Tag; denn du sollst mir Nachricht bringen von
+                           der süssen holden die ich minne, ohne die ich nichts be-
+                           ginne, und an die ich stündlich sinne, die ich ewig lieb ge-
+                           winne und die jezt vermutlich noch im weichen sanften
+                           Bettchen liegt und schlummert und traeumt, und vielleicht,
+                           vielleicht? nein, ganz gewiss eben so innig zärtlich und
+                           sehnsuchts voll an mich denkt als ich an Sie, und von
+                           dieser feinen, süssen soll ich heute ein Briefchen sehen.</p>
+                        
+                        <p>
+                           14.
+                           Die Post ist zwar gekommen aber gebracht hat sie mir nichts
+                           von der jenigen die mir versprochen hatte von Ulm aus zu
+                           schreiben. Ich aber sage zu dem thörigten Herzen das
+                           sich nicht zufrieden geben will : Wort gehalten hat sie
+                           doch, aber die Post, die häßliche faule Post hat den
+                           lieben süßen Brief nicht mitgenommen; oder der
+                           Brief kömmt morgen an mit der Reichspost. So sage
+                           ich, und das glaube ich auch, und anders glaube ich
+                           nicht, denn mein Herz kann nicht trügen und ich weiß
+                           ein Herz das auch nicht trügen kann, aber schreiben
+                           kann es freundliche holde Briefe, und solche hat es</p>
+                        
+                        <p>
+                           15.
+                           auch geschrieben, und sie werden kommen morgiges tages, man
+                           wird es sehen: aber es ist so traurig daß ich diesen Brief muß
+                           mit der heutig Post schon abgehen lassen, ohne dir sagen zu
+                           zu können: den Brief den du mir v. Ulm aus geschrieben
+                           hast, habe ich tausend mal an meine Lippen gedrükt.!
+                           Ich habe vergessen dir zu sagen daß ich den Miniatur maler den
+                           morgen deiner abreise ausgezalt habe, er hatte Lust hier
+                           deine Zurükkunft abzuwarten, ich sagte ihm aber daß er
+                           warscheinlich sodann v. Dir werde wieder einberufen werd,
+                           worauf er sich entschloß zu gehen, doch erst heute weil er da</p>
+                        
+                        <p>
+                           16.
+                           Gesellschaft finde nach Constanz zurükzugehen.
+                           Herr v. Sydow hat mir nun in allem Vertrauen ent¬
+                           dekt das er deine Zurükkunft nicht abzuwarten ge¬
+                           denke, morgen oder übermorgen nach Constanz, aber
+                           nur auf einen Sprung, gehe, und dann zu Königsegg
+                           auf acht Tage nach Aulendorf zu gehen gesinnt
+                           seie, von wo er denn seine wichtige Reise nach München
+                           antreten werde, indeme die Königin v. Baiern ihm in
+                           Carlsruhe gesagt habe: er möchte nach München
+                           kommen und sie werde dafür besorgt sein, das er</p>
+                        
+                        <p>
+                           ein stabiles Unterkommen da finde. Ich fand das nun so
+                           vortreflich, daß ich es nicht wagte ihm das mindeste gegen die
+                           ausfürung dieses Planes einzureden: ich muß im Gegen-
+                           teile gestehn, daß ich ihm wirklich ernstlich zugesprochen
+                           haben diese gute Gelegenheit nicht zu versäumen, und ja
+                           nicht zu vergessen daß die alten sie hinten kahl und nur am
+                           vorderkopfe mit einem Schopfe abgebildet haben.
+                           Neues ist mit der Post nichts eingelaufen, ich habe deinem
+                           Befele gemäß alles geöffnet, allein es war nichts das</p>
+                        
+                        <p>
+                           18.
+                           die Mühe lohnte darunter, als ein Brief von Frau von
+                           Münster den ich dir hier beischliesse. Der Engelländer
+                           hat auch geschrieben an Dich, an den Prinzen, an Bazin
+                           an mich; ich halte es aber für überflüssig das Paquet mit
+                           diesen Episteln zu vergrössern. Herr Banziger ist
+                           gestern mit dem Hofkaplan auf den Göhrenberg und
+                           kömmt heute zurük, das Wetter war ihnen nicht so
+                           günstig als dir, denn heute regnets beinahe unaus-
+                           hörlich. Sonstige Novitaeten kann ich dir keine berichten</p>
+                        
+                        <p>
+                           indeme die Lindenbergsche Novitaetenstaffette heute nicht ange-
+                           kommen ist. Menschen und Thiere in Diensten ihro Durchl.
+                           sind gesund, von den erstern aber giebt es welche von denen
+                           man nur dem Leibe nach sagen kann daß sie gesund seien.
+                           Darum süsser guter Arzt meiner Seele! gieb mir bald
+                           etwas zu vernehmen, und vergiß nicht in den Armen
+                           der Freundschaft, daß auch hier arme sind die sich
+                           liebend den deinigen öffnen.
+                           Salgar.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>

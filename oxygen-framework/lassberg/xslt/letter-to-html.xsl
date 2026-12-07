@@ -86,7 +86,22 @@
                              revisionDesc status is "published" count as reviewed editions. -->
                         <xsl:variable name="latestStatus"
                             select="(/tei:TEI/tei:teiHeader/tei:revisionDesc//tei:change)[last()]/@status"/>
-                        <xsl:if test="not($latestStatus = 'published')">
+                        <!-- Machine transcriptions (scripts/htr/import_production.py, div/@resp
+                             "#kraken #gemini") get their own, more explicit banner for as long
+                             as they are not published. -->
+                        <xsl:variable name="machineText"
+                            select="contains((tei:text//tei:div[@type = 'original'])[1]/@resp, '#gemini')"/>
+                        <xsl:if test="$machineText and not($latestStatus = 'published')">
+                            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert">
+                                <strong>Machine transcription, not checked.</strong> This text was
+                                produced automatically from the scan (line segmentation with Kraken,
+                                text recognition with Gemini). No editor has compared it with the
+                                manuscript, and it carries no annotations. It can contain misreadings,
+                                lines in the wrong order, missing pages or pages that belong to
+                                another document. Please do not cite it without checking the scan.
+                            </div>
+                        </xsl:if>
+                        <xsl:if test="not($latestStatus = 'published') and not($machineText)">
                             <div class="alert alert-warning letter-preview-banner" role="alert">
                                 <strong>Unreviewed working text.</strong> The encoding of this letter
                                 has not yet been editorially reviewed
@@ -233,6 +248,10 @@
                                     <xsl:when test="$transcriptionDiv/@type = 'print'">
                                         <span class="transcription-source badge-print"
                                             title="OCR-Texterfassung aus der gedruckten Edition, siehe Metadaten/Gedruckt in">Transcribed from the printed edition (OCR)</span>
+                                    </xsl:when>
+                                    <xsl:when test="$transcriptionDiv/@type = 'original' and contains($transcriptionDiv/@resp, '#gemini')">
+                                        <span class="transcription-source badge-machine"
+                                            title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span>
                                     </xsl:when>
                                     <xsl:when test="$transcriptionDiv/@type = 'original'">
                                         <span class="transcription-source badge-manuscript"
@@ -491,6 +510,23 @@
         <div class="letter-fw"><xsl:apply-templates mode="#current"/></div>
     </xsl:template>
 
+    <!-- Catchword (Kustode): inline and muted, not a block inside the paragraph (docs/TEI.md
+         "Kustoden und Streichungen"). -->
+    <xsl:template match="tei:fw[@type = 'catch']" mode="#default flowing">
+        <span class="letter-fw-catch" title="Kustode"><xsl:apply-templates mode="#current"/></span>
+    </xsl:template>
+
+    <!-- Struck-through but legible text in the source. -->
+    <xsl:template match="tei:del" mode="#default flowing">
+        <del class="letter-del" title="im Original gestrichen"><xsl:apply-templates mode="#current"/></del>
+    </xsl:template>
+
+    <!-- Editorial comment inside the transcription (docs/TEI.md "Kommentare im Brieftext"):
+         rendered as a marker with the comment as tooltip, never as running text. -->
+    <xsl:template match="tei:note[@type = 'commentary']" mode="#default flowing">
+        <sup class="letter-commentary" data-bs-toggle="tooltip" data-bs-placement="auto" title="{normalize-space(.)}">[Anm.]</sup>
+    </xsl:template>
+
     <xsl:template match="tei:add" mode="#default flowing">
         <div class="letter-add"><xsl:apply-templates mode="#current"/></div>
     </xsl:template>
@@ -506,15 +542,21 @@
 
     <xsl:template match="tei:lb" mode="flowing"/>
 
+    <!-- A manuscript page for which the text recognition returned nothing (machine
+         transcriptions, scripts/htr/import_production.py) -->
+    <xsl:template match="tei:gap[@reason = 'not-transcribed']" mode="#default flowing">
+        <span class="text-muted fst-italic">[Seite <xsl:value-of select="preceding-sibling::tei:pb[1]/@n"/> wurde von der Texterkennung nicht erfasst und fehlt]</span>
+    </xsl:template>
+
     <!-- Template for rs elements: using an attribute value template -->
     <xsl:template match="tei:rs" mode="#default flowing">
-        <xsl:variable name="rsKey" select="substring-after(./@key, '#')"/>
+        <xsl:variable name="rsKey" select="for $k in tokenize(normalize-space(./@key), '\s+') return substring-after($k, '#')"/>
         <xsl:variable name="rsType" select="./@type"/>
         <xsl:variable name="rsKeyText">
             <xsl:choose>
                 <!-- Case for Person -->
                 <xsl:when test="$rsType = 'person'">
-                    <xsl:value-of select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey]/tei:persName/text()"/>
+                    <xsl:value-of select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey]/tei:persName[1]/normalize-space()" separator=" / "/>
                 </xsl:when>
                 
                 <!-- Case for Place -->
@@ -523,10 +565,12 @@
                 </xsl:when>
                 
                 <!-- Manuscript (msDesc in lassberg-manuscripts.xml): "name – place, library, shelfmark" -->
-                <xsl:when test="$rsType = 'witness' and starts-with($rsKey, 'lassberg-witness-')">
-                    <xsl:variable name="ms" select="document('../../../data/register/lassberg-manuscripts.xml')//tei:msDesc[@xml:id = $rsKey]/tei:msIdentifier"/>
-                    <xsl:variable name="where" select="string-join(($ms/tei:settlement, $ms/tei:repository, $ms/tei:idno[@type = 'shelfmark'])[normalize-space(.) != ''], ', ')"/>
-                    <xsl:value-of select="string-join((normalize-space($ms/tei:msName), $where)[normalize-space(.) != ''], ' – ')"/>
+                <xsl:when test="$rsType = ('witness', 'manuscript') and starts-with($rsKey[1], 'lassberg-witness-')">
+                    <xsl:for-each select="document('../../../data/register/lassberg-manuscripts.xml')//tei:msDesc[@xml:id = $rsKey]/tei:msIdentifier">
+                        <xsl:variable name="where" select="string-join((tei:settlement, tei:repository, tei:idno[@type = 'shelfmark'])[normalize-space(.) != ''], ', ')"/>
+                        <xsl:value-of select="string-join((normalize-space(tei:msName), $where)[normalize-space(.) != ''], ' – ')"/>
+                        <xsl:if test="position() != last()"><xsl:text> / </xsl:text></xsl:if>
+                    </xsl:for-each>
                 </xsl:when>
 
                 <!-- "bibl" (abstract work/edition) and "witness" (specific manuscript/print/charter
@@ -534,7 +578,10 @@
                      Druckexemplare, Urkunden") both resolve into lassberg-literature.xml as a
                      <bibl> element with the same title/author/idno shape - only the corpus-facing
                      @type on <rs> differs, not the underlying register structure. -->
-                <xsl:when test="$rsType = 'bibl' or $rsType = 'witness'">
+                <xsl:when test="$rsType = ('witness', 'manuscript') and empty($rsKey)">
+                    <xsl:text>Handschrift, nicht identifiziert</xsl:text>
+                </xsl:when>
+                <xsl:when test="$rsType = ('bibl', 'witness', 'manuscript')">
                     <xsl:variable name="authors">
                         <xsl:for-each select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/tei:author">
                             <xsl:variable name="authorRef" select="substring-after(@key, '#')"/>
@@ -576,12 +623,12 @@
             data-bs-placement="auto"
             title="&lt;strong&gt;{$rsKeyText}&lt;/strong&gt;">
             <xsl:apply-templates mode="#current"/>
-            <xsl:variable name="rsKey" select="substring-after(./@key, '#')"/>
+            <xsl:variable name="rsKey" select="for $k in tokenize(normalize-space(./@key), '\s+') return substring-after($k, '#')"/>
             <xsl:variable name="rsType" select="./@type"/>
             <xsl:choose>
                 <!-- Case for Person -->
                 <xsl:when test="$rsType = 'person'">
-                    <a href="{document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey]/@ref}"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"/></a>
+                    <xsl:for-each select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey]"><a href="{@ref}"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"/></a></xsl:for-each>
                 </xsl:when>
                 
                 <!-- Case for Place -->
@@ -590,15 +637,14 @@
                 </xsl:when>
                 
                 <!-- Case for manuscripts: link to the Handschriftenportal -->
-                <xsl:when test="$rsType = 'witness' and starts-with($rsKey, 'lassberg-witness-')">
-                    <xsl:variable name="hspId" select="document('../../../data/register/lassberg-manuscripts.xml')//tei:msDesc[@xml:id = $rsKey]/tei:msIdentifier/tei:altIdentifier[@type = 'hsp']/tei:idno"/>
-                    <xsl:if test="$hspId">
-                        <xsl:text> </xsl:text><a href="https://handschriftenportal.de/search?hspobjectid={$hspId}" target="_blank" rel="noopener noreferrer">(HSP)</a>
-                    </xsl:if>
+                <xsl:when test="$rsType = ('witness', 'manuscript') and starts-with($rsKey[1], 'lassberg-witness-')">
+                    <xsl:for-each select="document('../../../data/register/lassberg-manuscripts.xml')//tei:msDesc[@xml:id = $rsKey]/tei:msIdentifier/tei:altIdentifier[@type = 'hsp']/tei:idno">
+                        <xsl:text> </xsl:text><a href="https://handschriftenportal.de/search?hspobjectid={normalize-space(.)}" target="_blank" rel="noopener noreferrer">(HSP)</a>
+                    </xsl:for-each>
                 </xsl:when>
 
                 <!-- Case for Literature and Witness/Exemplar (see note above) -->
-                <xsl:when test="$rsType = 'bibl' or $rsType = 'witness'">
+                <xsl:when test="$rsType = ('bibl', 'witness', 'manuscript')">
                     <xsl:variable name="link" select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/tei:idno/text()"/>
                     <xsl:if test="$link">
                         <xsl:text></xsl:text>

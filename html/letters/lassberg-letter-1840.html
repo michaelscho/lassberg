@@ -1,0 +1,448 @@
+<html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>The Lassberg Letters</title>
+      <link href="../../css/styles.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+      <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"><script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script></head>
+   <body>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+         <div class="container"><a class="navbar-brand" href="../../index.html">The Laßberg Letters</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                  <li class="nav-item"><a class="nav-link" href="../../index.html">Welcome</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../letters.html">Letters</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../persons.html">Persons</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../places.html">Places</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../manuscripts.html">Manuscripts</a></li>
+                  <li class="nav-item"><a class="nav-link" href="../explore.html">Explore</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
+                  <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
+               </ul>
+            </div>
+         </div>
+      </nav>
+      <header class="page-header py-4">
+         <div class="container">
+            <h1 class="mb-2">Brief von Carl Gustav Abel an Joseph von Laßberg (20.03.1836).</h1>
+            <p class="lead mb-0">
+               
+               <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                  Texterkennung mit gemini-4-argon, Lauf vom 2026-11-28). Der Text wurde nicht am
+                  Scan geprüft, nicht korrigiert und nicht annotiert. Lizenz: </p>
+               
+               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+                  4.0</a>
+               
+               </p>
+         </div>
+      </header>
+      <main class="py-4">
+         <div class="container">
+            <div class="alert alert-danger letter-preview-banner letter-machine-banner" role="alert"><strong>Machine transcription, not checked.</strong> This text was
+               produced automatically from the scan (line segmentation with Kraken,
+               text recognition with Gemini). No editor has compared it with the
+               manuscript, and it carries no annotations. It can contain misreadings,
+               lines in the wrong order, missing pages or pages that belong to
+               another document. Please do not cite it without checking the scan.
+               </div>
+            <div class="row g-4">
+               <div class="col-lg-4 order-lg-2">
+                  <aside class="letter-sidebar">
+                     <section id="metadata" class="mb-4">
+                        <h2 class="h5">Metadata</h2>
+                        <p><strong>Signatur: </strong>Marbach am Neckar, Schiller Nationalmuseum, B:Laßberg, Zug.-Nr. 11526 (HS00588146)</p>
+                        <p><strong>Registernummer (Laßberg): </strong></p>
+                        <p><strong>Registernummer (Harris): </strong>2533</p>
+                        <p><strong>Gedruck in: </strong><a href=""></a></p>
+                     </section>
+                     <section id="map" class="mb-4">
+                        <h2 class="h5">Places</h2>
+                        <div id="mapid"></div>
+                        <p class="map-legend small text-muted mt-1 mb-0"><span class="legend-dot" style="background:#1d4e89"></span> place of sending
+                           <span class="legend-dot ms-2" style="background:#b57cc0"></span> places mentioned
+                           </p>
+                     </section>
+                  </aside>
+               </div>
+               <div class="col-lg-8 order-lg-1">
+                  <section id="original-text" class="mb-4">
+                     <h2>Original Text
+                        <span class="transcription-source badge-machine" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span></h2>
+                     <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Textansicht"><button type="button" id="view-lines-btn" class="btn btn-outline-secondary active" onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button><button type="button" id="view-flow-btn" class="btn btn-outline-secondary" onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button></div>
+                     <div id="view-lines">
+                        
+                        <p>
+                           <br>erhalten am 30 Maerz 1836.
+                           <br>antwort: No. 8j.
+                           <br>Stuttgard d. 20. März 1836.
+                           <br>Verehrtester, bester Herr Baron!
+                           <br>Wie sehr wurde ich bey der Rükkehr von einer kleinen Reiße zu meinem Bruder Otto überrascht
+                           u. erfreut
+                           <br>durch Ihre freundliche Botschaft vom 5.! Der Segen des Himmels ist mit Ihrem Hause.
+                           Zwey liebe Töchterchen,
+                           <br>und Frau u. Kinder gesund! Möge Gott beyden Aeltern in diesen Zwillingen eine reiche
+                           Quelle
+                           <br>von Freude im̄er und recht lange finden laßen. Von meiner freudigen herzlichen Theilnahme
+                           sind
+                           <br>Sie Beyde überzeugt, u. mit mir gleich denkt meine Frau. Bey Ihrem lezten Hierseyn
+                           wünschten Sie
+                           <br>sich ein Kind wie mein Mädchen zu besizen. Nun hat Ihnen der Him̄el deren 2 bescheert,
+                           u. er wird sie
+                           <br>Ihnen nicht gegeben haben, um weniger Freuden an ihnen zu erleben, als wir an unserer
+                           kleinen
+                           <br>Marie, die uns mit ihren 2. Brüdern unendlich viele Freude macht. Den bittern Kelch
+                           aber laße
+                           <br>der Herr an Ihnen vorüber gehen, den ich in den lezten Tagen des vorigen u. in den
+                           ersten des laufenden
+                           <br>Jahrs zu kosten hatte, durch mehrwöchige schmerzhafte Krankheit und den Tod meines
+                           jüngsten, im April vor. Jahrs
+                           <br>gebornen Knabens. – Gegenwärtig ist Gottlob! alles in meinem Hause wohl.
+                           <br>Daß Sie mir die frohe Kunde Ihrer Vaterfreuden selbst gaben, schlage ich sehr hoch
+                           an und es würde meine
+                           <br>Ergebenheit und Liebe zu Ihnen noch vermehren, wen̄ diese nicht schon ganz vollständig
+                           wäre. Aber,
+                           <br>werden Sie sagen, hievon sey mein langes Schweigen auf Ihr freundliches Schreiben
+                           vom 10. Febr. ein
+                           <br>sonderbarer Beweis. Ich wollte vorher eine H.Staufen Vereins Sizung abwarten, um Ihre
+                           Zweifel
+                           <br>desto authentischer zu beantworten. Die Sizung hat theils wegen Verhinderung einiger
+                           Haupt Mitglieder,
+                           <br>theils weil die definitive Erklärung der Gemeinde Staufen noch aussteht, noch nicht
+                           statt gefunden. Ich aber will nun
+                           <br>mit dem Schreiben nicht länger säumen.
+                           <br>Sie sagen selbst, daß Keinem mehr, als Ihnen die Hohenstaufen u. ihre Verdienste um
+                           Teutschland in Brust
+                           <br>u. Seele sizen. Wenn wir des HStaufen Vereins diß wißen u. dabey nicht vergeßen, daß
+                           auch Keiner
+                           <br>mehr als Sie, die Zeit, die Thaten, die Verdienste u. die Ehre unserer Hohenstaufen
+                           ken̄t und in die
+                           <br>Geschichte u. das Schriftenthum ihrer Zeit eingeweiht ist, so kön̄en Sie unsere Bitte,
+                           das Haupt unseres
+                           <br>Vereins zu seyn, gewiß nur natürlich und im wohlverstandenen Intereße unserer Vereins
+                           Zweke finden.</p>
+                        
+                        <p>
+                           <br>Es ist wahr, es schlägt manches Herz warm für die Zierde des Teutschen Volkes, für
+                           die Staufen, u. Raumer
+                           <br>z. B. hat viel zu ihrem Ruhme gethan u. ken̄t auch dieses Helden Geschlecht genau.
+                           Aber ist er ein Schwabe?
+                           <br>Ich liebe nicht die Tren̄ung der Teutschen nach ihren Stäm̄en; aber daß der Verein
+                           zu der H.Staufen Ehre haupt=
+                           <br>sächlich aus schwäbischen Män̄ern bestehen müße, fordern Sie wohl mit uns. Daß Sie
+                           nur gelegentlich
+                           <br>ein oder ein paarmal Sizungen beiwohnen kön̄en, vielleicht auch nie, bedachten wir
+                           wohl, aber wir bedachten
+                           <br>auch, daß Ihr Name unsere Sache ziert, Ihr Rath u. Ihr Eifer uns zur Seite steht u.
+                           wir durch unsere Bitte
+                           <br>an Sie nur eine allgemeine Ansicht und Anerken̄tniß aussprechen. Sehen Sie diese Worte
+                           nicht als die
+                           <br>des Ihnen ergebenen G. Abel, Secretärs u. Vice Vorstands des Vereins, sondern als
+                           den Ausdruck des ganzen
+                           <br>Vereins an. Ich darf also der nächsten Sizung verkündigen, daß Sie die Güte haben,
+                           unserem Wunsche u.
+                           <br>Bitte zu entsprechen. Von dem Stande der Sache u. von neuen Beschlüßen u. Begebenheiten
+                           sollen Sie stets
+                           <br>Nachricht erhalten, durch Briefe, den̄ ich zweifle, ob Sie diese Protokoll Abschriften
+                           wünschen.
+                           <br>Bis jezt ist noch wenig zu sagen. Den Antrag der Nachbarschaft von HStaufen, auf dem
+                           Berge einen Thurm oder
+                           <br>dergl. zu errichten, haben wir durchaus abgelehnt, den̄ Nur Ganz Großes wäre nicht
+                           zu winzig u. würdig. Zu Großem
+                           <br>aber wird niemals genug Geld kom̄en. Höchstens wird ein unbemerkbares Obdach auf einer
+                           vertieften Stelle
+                           <br>gegen Sturm u. Regen angebracht werden. Der nächste Vorwurf unseres Bestrebens ist
+                           Erhaltung u. sach- u.
+                           <br>Zeit- (HStaufen Zeit) gemäße Herstellung des Kirchleins. Auch das alte Stük Mauer
+                           soll gegen weitere
+                           <br>Zerstörung geschüzt werden. – Was das Kirchlein betrift, so wird allerdings wenig
+                           aus der alten Staufen-
+                           <br>Zeit herrühren. Zweifeln wir zu viel, so haben wir gar nichts. Wir wollen daher, wie
+                           gesagt, das alte
+                           <br>Gotteshaus erhalten u. herstellen. Weil aber Kirchen, wie andere Gebäude, wen̄ sie
+                           nicht mehr benuzt werden, bald
+                           <br>zu Grund gehen, so soll das alte Gebäude auch ferner für den Gottes Dienst bleiben,
+                           u. weil die Gemeinde nicht 2.
+                           <br>Kirchen braucht, auch aus der ganzen Sache nichts würde, wen̄ die Gemeinde eine ganz
+                           neue, etwa von der alten
+                           <br>abgetren̄te Kirche zu bauen hätte, so haben wir beschloßen, auf Anbauung der neuen
+                           an die alte anzutragen. Die
+                           <br>zum Bauen überhaupt wenig geneigte, u. darum in ihren Com̄unicationen mit uns höchst
+                           verzögerliche Gemeinde war
+                           <br>zu Vorlegung eines Bauplans nicht zu bewegen; daher wir ihr nun durch unser VereinsGlied
+                           Hn Baurath
+                           <br>Fischer einen Riß mit vollständigem Ueberschlag u. unter unserem Erbieten eines Beitrags
+                           von 1500 f. für den Fall des</p>
+                        
+                        <p>
+                           <br>baldigen Ausführung dieses Rißes durch die Gemeinde, mittheilten u. die bestim̄te
+                           Erklärung nun erwarten.
+                           <br>Dieser Bauplan ist nebenstehender Thurm alte Kirche Neue Kirche
+                           <br>Ehe wir mit der Gemeinde fest im Reinen sind, kön̄en wir uns öffentlich noch nicht
+                           hören laßen u. weder
+                           <br>über das, was – noch wie es werden soll, irgend Etwas sagen, u. deswegen haben wir
+                           bisher Stillschweigen
+                           <br>beobachtet, das aber, sobald die Gemeinde eingegangen ist, u. wir über das Weitere
+                           uns verständigt haben, auf einmal
+                           <br>gebrochen werden soll. Damit auch für die Zukunft das Alterthum erhalten wird, soll
+                           ein Theil der Ein̄ahmen
+                           <br>zu einer besondern Stiftung für die Erhaltung – ausgesezt werden.
+                           <br>Mein Bruder Otto war durch Ihre freundliche Erin̄erung sehr erfreut. Er giebt mir
+                           auf Ihrem u. Ihrer Frau Gemahlin
+                           <br>Andenken ihn bestens zu empfehlen; auch beauftragt er mich zu fragen, ob Ihre Fräulein
+                           Schwägerin noch Gelegenht. hte ihm
+                           <br>einige Weisen von isländischen et. Liedern abzuschreiben u. nach Eppishausen gehen
+                           zu laßen. Bey ihm ist Alles noch
+                           <br>im Alten; die Bücher Sam̄lung vermehrt sich im̄er mehr, seine Ehe aber bleibt leider
+                           ohne Kinder.
+                           <br>Die Bilder, welche Sie hier durchsägen u. restauriren laßen wollen, werde ich möglichst
+                           gut besorgen. Zu beyderlei
+                           <br>Arbeiten habe ich 2. sehr tüchtige Leute. Der Schreiner, der allein hier diese schwierige
+                           Arbeit versteht, hat mir in der
+                           <br>lezten Zeit 2. HolzGemälde in der Breite von 2. Sch. u. 4 S. hoch so gut u. kunstreich
+                           durchsägt, daß ich selbst erstaunte. Die
+                           <br>4 Bilder sind jezt nicht so dik, als 2. Meßerrüken, u. doch ganz unbeschädigt. Sodan̄
+                           mein Gemälde Hersteller
+                           <br>(GallerieJnspektor Daner von Ludwigsburg) ist für dieses Fach eben so tüchtig. Er
+                           hat im vor. Som̄er unter m. Augen
+                           <br>viele sehr verdorben scheinende Gemälde aufs beste hergestellt, u. namentlich weder
+                           beym Reinigen die Farben angegriffen,
+                           <br>noch beym Ausbeßern viel gemalt. Kurz ich darf beyde Leute recom̄andiren, u. ich hoffe,
+                           die Bilder, welche Sie
+                           <br>senden werden, – Ihnen schön u. bald wieder zurüksenden zu kön̄en; u. daß je mehr
+                           Sie mir zuschiken, diß mir
+                           <br>nur desto lieber ist, wißen Sie schon. — Jch habe seit meinem lezten Besuche in Eppishausen
+                           nur Weniges Neues
+                           <br>bekom̄en; doch ein Schnizwerk, merkwürdig durch s. Gegenstand u. wohl auch durch s.
+                           Alter: Barbaroßa wie er den
+                           <br>Abt belehnt, aus der, von einem Staufischen Kaiser erbauten, schönen Kirche zu Gmünd
+                           herrührend. –
+                           <br>Soll ich den Cod. trad. Weißenb. Jhnen sogleich zusenden, oder erst mit den Bildern?
+                           <br>Mein Brief ist groß geworden Haben Sie Nachsicht. – Nochmals meine herzlichen Glükwünsche
+                           zu Jhren Hausfreuden und meine
+                           <br>besten Wünsche für Jhr, Jhrer verehrten Frau Gemahlin und Jhrer kleinen Zwillinge
+                           Wohlergehen, und laßen Sie Jhrem
+                           <br>beyderseitigen freundlichen Andenken mich u. die Meinigen empfohlen seyn. Ganz Jhr
+                           <br>ergebenster G. Abel.</p>
+                        
+                        <p>
+                           <br>Sr. Hochwohlgebornen
+                           <br>Herrn Baron von Laßberg
+                           <br>auf
+                           <br>Eppishausen
+                           <br>bey Constanz.</p>
+                        </div>
+                     <div id="view-flow" class="d-none">
+                        
+                        <p>
+                           erhalten am 30 Maerz 1836.
+                           antwort: No. 8j.
+                           Stuttgard d. 20. März 1836.
+                           Verehrtester, bester Herr Baron!
+                           Wie sehr wurde ich bey der Rükkehr von einer kleinen Reiße zu meinem Bruder Otto überrascht
+                           u. erfreut
+                           durch Ihre freundliche Botschaft vom 5.! Der Segen des Himmels ist mit Ihrem Hause.
+                           Zwey liebe Töchterchen,
+                           und Frau u. Kinder gesund! Möge Gott beyden Aeltern in diesen Zwillingen eine reiche
+                           Quelle
+                           von Freude im̄er und recht lange finden laßen. Von meiner freudigen herzlichen Theilnahme
+                           sind
+                           Sie Beyde überzeugt, u. mit mir gleich denkt meine Frau. Bey Ihrem lezten Hierseyn
+                           wünschten Sie
+                           sich ein Kind wie mein Mädchen zu besizen. Nun hat Ihnen der Him̄el deren 2 bescheert,
+                           u. er wird sie
+                           Ihnen nicht gegeben haben, um weniger Freuden an ihnen zu erleben, als wir an unserer
+                           kleinen
+                           Marie, die uns mit ihren 2. Brüdern unendlich viele Freude macht. Den bittern Kelch
+                           aber laße
+                           der Herr an Ihnen vorüber gehen, den ich in den lezten Tagen des vorigen u. in den
+                           ersten des laufenden
+                           Jahrs zu kosten hatte, durch mehrwöchige schmerzhafte Krankheit und den Tod meines
+                           jüngsten, im April vor. Jahrs
+                           gebornen Knabens. – Gegenwärtig ist Gottlob! alles in meinem Hause wohl.
+                           Daß Sie mir die frohe Kunde Ihrer Vaterfreuden selbst gaben, schlage ich sehr hoch
+                           an und es würde meine
+                           Ergebenheit und Liebe zu Ihnen noch vermehren, wen̄ diese nicht schon ganz vollständig
+                           wäre. Aber,
+                           werden Sie sagen, hievon sey mein langes Schweigen auf Ihr freundliches Schreiben
+                           vom 10. Febr. ein
+                           sonderbarer Beweis. Ich wollte vorher eine H.Staufen Vereins Sizung abwarten, um Ihre
+                           Zweifel
+                           desto authentischer zu beantworten. Die Sizung hat theils wegen Verhinderung einiger
+                           Haupt Mitglieder,
+                           theils weil die definitive Erklärung der Gemeinde Staufen noch aussteht, noch nicht
+                           statt gefunden. Ich aber will nun
+                           mit dem Schreiben nicht länger säumen.
+                           Sie sagen selbst, daß Keinem mehr, als Ihnen die Hohenstaufen u. ihre Verdienste um
+                           Teutschland in Brust
+                           u. Seele sizen. Wenn wir des HStaufen Vereins diß wißen u. dabey nicht vergeßen, daß
+                           auch Keiner
+                           mehr als Sie, die Zeit, die Thaten, die Verdienste u. die Ehre unserer Hohenstaufen
+                           ken̄t und in die
+                           Geschichte u. das Schriftenthum ihrer Zeit eingeweiht ist, so kön̄en Sie unsere Bitte,
+                           das Haupt unseres
+                           Vereins zu seyn, gewiß nur natürlich und im wohlverstandenen Intereße unserer Vereins
+                           Zweke finden.</p>
+                        
+                        <p>
+                           Es ist wahr, es schlägt manches Herz warm für die Zierde des Teutschen Volkes, für
+                           die Staufen, u. Raumer
+                           z. B. hat viel zu ihrem Ruhme gethan u. ken̄t auch dieses Helden Geschlecht genau.
+                           Aber ist er ein Schwabe?
+                           Ich liebe nicht die Tren̄ung der Teutschen nach ihren Stäm̄en; aber daß der Verein
+                           zu der H.Staufen Ehre haupt=
+                           sächlich aus schwäbischen Män̄ern bestehen müße, fordern Sie wohl mit uns. Daß Sie
+                           nur gelegentlich
+                           ein oder ein paarmal Sizungen beiwohnen kön̄en, vielleicht auch nie, bedachten wir
+                           wohl, aber wir bedachten
+                           auch, daß Ihr Name unsere Sache ziert, Ihr Rath u. Ihr Eifer uns zur Seite steht u.
+                           wir durch unsere Bitte
+                           an Sie nur eine allgemeine Ansicht und Anerken̄tniß aussprechen. Sehen Sie diese Worte
+                           nicht als die
+                           des Ihnen ergebenen G. Abel, Secretärs u. Vice Vorstands des Vereins, sondern als
+                           den Ausdruck des ganzen
+                           Vereins an. Ich darf also der nächsten Sizung verkündigen, daß Sie die Güte haben,
+                           unserem Wunsche u.
+                           Bitte zu entsprechen. Von dem Stande der Sache u. von neuen Beschlüßen u. Begebenheiten
+                           sollen Sie stets
+                           Nachricht erhalten, durch Briefe, den̄ ich zweifle, ob Sie diese Protokoll Abschriften
+                           wünschen.
+                           Bis jezt ist noch wenig zu sagen. Den Antrag der Nachbarschaft von HStaufen, auf dem
+                           Berge einen Thurm oder
+                           dergl. zu errichten, haben wir durchaus abgelehnt, den̄ Nur Ganz Großes wäre nicht
+                           zu winzig u. würdig. Zu Großem
+                           aber wird niemals genug Geld kom̄en. Höchstens wird ein unbemerkbares Obdach auf einer
+                           vertieften Stelle
+                           gegen Sturm u. Regen angebracht werden. Der nächste Vorwurf unseres Bestrebens ist
+                           Erhaltung u. sach- u.
+                           Zeit- (HStaufen Zeit) gemäße Herstellung des Kirchleins. Auch das alte Stük Mauer
+                           soll gegen weitere
+                           Zerstörung geschüzt werden. – Was das Kirchlein betrift, so wird allerdings wenig
+                           aus der alten Staufen-
+                           Zeit herrühren. Zweifeln wir zu viel, so haben wir gar nichts. Wir wollen daher, wie
+                           gesagt, das alte
+                           Gotteshaus erhalten u. herstellen. Weil aber Kirchen, wie andere Gebäude, wen̄ sie
+                           nicht mehr benuzt werden, bald
+                           zu Grund gehen, so soll das alte Gebäude auch ferner für den Gottes Dienst bleiben,
+                           u. weil die Gemeinde nicht 2.
+                           Kirchen braucht, auch aus der ganzen Sache nichts würde, wen̄ die Gemeinde eine ganz
+                           neue, etwa von der alten
+                           abgetren̄te Kirche zu bauen hätte, so haben wir beschloßen, auf Anbauung der neuen
+                           an die alte anzutragen. Die
+                           zum Bauen überhaupt wenig geneigte, u. darum in ihren Com̄unicationen mit uns höchst
+                           verzögerliche Gemeinde war
+                           zu Vorlegung eines Bauplans nicht zu bewegen; daher wir ihr nun durch unser VereinsGlied
+                           Hn Baurath
+                           Fischer einen Riß mit vollständigem Ueberschlag u. unter unserem Erbieten eines Beitrags
+                           von 1500 f. für den Fall des</p>
+                        
+                        <p>
+                           baldigen Ausführung dieses Rißes durch die Gemeinde, mittheilten u. die bestim̄te
+                           Erklärung nun erwarten.
+                           Dieser Bauplan ist nebenstehender Thurm alte Kirche Neue Kirche
+                           Ehe wir mit der Gemeinde fest im Reinen sind, kön̄en wir uns öffentlich noch nicht
+                           hören laßen u. weder
+                           über das, was – noch wie es werden soll, irgend Etwas sagen, u. deswegen haben wir
+                           bisher Stillschweigen
+                           beobachtet, das aber, sobald die Gemeinde eingegangen ist, u. wir über das Weitere
+                           uns verständigt haben, auf einmal
+                           gebrochen werden soll. Damit auch für die Zukunft das Alterthum erhalten wird, soll
+                           ein Theil der Ein̄ahmen
+                           zu einer besondern Stiftung für die Erhaltung – ausgesezt werden.
+                           Mein Bruder Otto war durch Ihre freundliche Erin̄erung sehr erfreut. Er giebt mir
+                           auf Ihrem u. Ihrer Frau Gemahlin
+                           Andenken ihn bestens zu empfehlen; auch beauftragt er mich zu fragen, ob Ihre Fräulein
+                           Schwägerin noch Gelegenht. hte ihm
+                           einige Weisen von isländischen et. Liedern abzuschreiben u. nach Eppishausen gehen
+                           zu laßen. Bey ihm ist Alles noch
+                           im Alten; die Bücher Sam̄lung vermehrt sich im̄er mehr, seine Ehe aber bleibt leider
+                           ohne Kinder.
+                           Die Bilder, welche Sie hier durchsägen u. restauriren laßen wollen, werde ich möglichst
+                           gut besorgen. Zu beyderlei
+                           Arbeiten habe ich 2. sehr tüchtige Leute. Der Schreiner, der allein hier diese schwierige
+                           Arbeit versteht, hat mir in der
+                           lezten Zeit 2. HolzGemälde in der Breite von 2. Sch. u. 4 S. hoch so gut u. kunstreich
+                           durchsägt, daß ich selbst erstaunte. Die
+                           4 Bilder sind jezt nicht so dik, als 2. Meßerrüken, u. doch ganz unbeschädigt. Sodan̄
+                           mein Gemälde Hersteller
+                           (GallerieJnspektor Daner von Ludwigsburg) ist für dieses Fach eben so tüchtig. Er
+                           hat im vor. Som̄er unter m. Augen
+                           viele sehr verdorben scheinende Gemälde aufs beste hergestellt, u. namentlich weder
+                           beym Reinigen die Farben angegriffen,
+                           noch beym Ausbeßern viel gemalt. Kurz ich darf beyde Leute recom̄andiren, u. ich hoffe,
+                           die Bilder, welche Sie
+                           senden werden, – Ihnen schön u. bald wieder zurüksenden zu kön̄en; u. daß je mehr
+                           Sie mir zuschiken, diß mir
+                           nur desto lieber ist, wißen Sie schon. — Jch habe seit meinem lezten Besuche in Eppishausen
+                           nur Weniges Neues
+                           bekom̄en; doch ein Schnizwerk, merkwürdig durch s. Gegenstand u. wohl auch durch s.
+                           Alter: Barbaroßa wie er den
+                           Abt belehnt, aus der, von einem Staufischen Kaiser erbauten, schönen Kirche zu Gmünd
+                           herrührend. –
+                           Soll ich den Cod. trad. Weißenb. Jhnen sogleich zusenden, oder erst mit den Bildern?
+                           Mein Brief ist groß geworden Haben Sie Nachsicht. – Nochmals meine herzlichen Glükwünsche
+                           zu Jhren Hausfreuden und meine
+                           besten Wünsche für Jhr, Jhrer verehrten Frau Gemahlin und Jhrer kleinen Zwillinge
+                           Wohlergehen, und laßen Sie Jhrem
+                           beyderseitigen freundlichen Andenken mich u. die Meinigen empfohlen seyn. Ganz Jhr
+                           ergebenster G. Abel.</p>
+                        
+                        <p>
+                           Sr. Hochwohlgebornen
+                           Herrn Baron von Laßberg
+                           auf
+                           Eppishausen
+                           bey Constanz.</p>
+                        </div>
+                  </section>
+                  <div id="related-letters"></div>
+               </div>
+            </div>
+         </div>
+      </main>
+      <footer class="bg-dark text-white text-center py-3">
+         <div class="container">
+            <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
+         </div>
+      </footer><script src="../../js/related.js"></script><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script><script>
+                    var letterPlaces = [];
+                    
+                    letterPlaces.push({ coords: [48.7775,9.18], label: "Stuttgart", kind: "sent" });
+                    
+
+                    if (letterPlaces.length === 0) {
+                        document.getElementById('map').style.display = 'none';
+                    } else {
+                        var map = L.map('mapid', { scrollWheelZoom: false });
+                        // OpenStreetMap standard tiles (CARTO basemaps now require an API key).
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(map);
+
+                        var bounds = [];
+                        letterPlaces.forEach(function (p) {
+                            var isSent = p.kind === 'sent';
+                            var marker = L.circleMarker(p.coords, isSent
+                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
+                            ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
+                            bounds.push(p.coords);
+                        });
+                        if (bounds.length > 1) {
+                            map.fitBounds(bounds, { padding: [25, 25], maxZoom: 9 });
+                        } else {
+                            map.setView(bounds[0], 8);
+                        }
+                    }
+                </script><script>
+                    // Initialize all tooltips
+                    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                    tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                    new bootstrap.Tooltip(tooltipTriggerEl)
+                    })
+                </script></body>
+</html>
