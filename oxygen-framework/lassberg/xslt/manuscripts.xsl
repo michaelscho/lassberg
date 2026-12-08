@@ -164,7 +164,7 @@
                 <p class="small mb-2"><a href="explore.html?node={$id}" class="btn btn-outline-secondary btn-sm">Show network graph</a></p>
                 <xsl:if test="@ana = 'needs-review'">
                     <div class="alert alert-warning py-2 px-3 small">This entry is still under review.
-                        <xsl:if test="tei:note"> <xsl:value-of select="normalize-space(tei:note)"/></xsl:if>
+                        
                     </div>
                 </xsl:if>
                 <hr class="my-2"/>
@@ -197,7 +197,7 @@
         <li class="mb-1">
             <span class="text-muted"><xsl:value-of select="$role"/>: </span>
             <xsl:choose>
-                <xsl:when test="$cd/@change = 'online'">
+                <xsl:when test="$cd/@change != 'in_register'">
                     <a href="letters/{$letterId}.html" target="_blank" rel="noopener noreferrer"><xsl:value-of select="$letterId"/></a>
                 </xsl:when>
                 <xsl:otherwise>

@@ -677,6 +677,22 @@ als `<note type="edition">` mit Beleg und Briefnummer. Beispiel: „Eggen und Si
 `lassberg-letter-1741.xml` → `lassberg-literature-0236` (Eckenlied) und `-0191` (Sigenot), jeweils
 mit Note auf Laßbergs Drucke von 1832 bzw. 1830. Erst wenn die Ausgabe belegt ist, bekommt sie einen
 eigenen Eintrag, und der Schlüssel wird umgestellt.
+
+**Autor und Herausgeber (seit 2026-12-08):** `<author>` nennt den Verfasser des Textes, `<editor>`
+den Herausgeber einer Ausgabe, einer Sammlung oder einer Zeitschrift. Eine Ausgabe eines
+mittelalterlichen Textes hat deshalb beides, zum Beispiel Hartmann von Aue als `<author>` und Karl
+Lachmann als `<editor>` beim Gregorius von 1838. Übersetzer und Bearbeiter stehen als
+`<editor role="translator">`. Ist der Verfasser nicht bekannt, bleibt `<author key=""/>` leer. Es
+gibt keinen Verweis auf den Personeneintrag „Unbekannt“. Die Pipeline schreibt daraus
+`AUTHORED_BY` (`schema:author`) und `EDITED_BY` (`schema:editor`).
+
+**Beziehungen zwischen Einträgen (seit 2026-12-08):** `<relatedItem type="partOf" target="#…"/>`
+verbindet einen Teil mit seinem Gesamtwerk (Teile des Lesebuchs, ein Beitrag in einem Sammelband).
+`<relatedItem type="printedIn" target="#…"/>` verbindet einen Werkeintrag mit dem Druck, in dem
+der Text erschienen ist und über den die Briefe sprechen, zum Beispiel Waltharius und Ruodlieb
+(`-0107`, `-0108`) mit den „Lateinischen Gedichten“ von Grimm und Schmeller (`-0146`). Die Seite
+und der Beleg stehen in einer `<note type="edition">`.
+
 ## Handschriften- und Druckexemplare, Urkunden (Textzeugen)
 
 Laßbergs Briefe kreisen zu einem großen Teil um den Leihverkehr, Abschriften und den Verbleib

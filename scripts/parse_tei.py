@@ -275,6 +275,11 @@ def parse_literature(path: Path, warnings: Warnings) -> dict:
                 "key": bare_id(author.get("key")),
                 "label": text_content(author),
             } if author is not None else None,
+            # every <author> and <editor>; "author" above stays the first author for older callers
+            "authors": [{"key": bare_id(x.get("key")), "label": text_content(x)}
+                        for x in el.findall(tei("author")) if text_content(x)],
+            "editors": [{"key": bare_id(x.get("key")), "label": text_content(x), "role": x.get("role")}
+                        for x in el.findall(tei("editor")) if text_content(x)],
             "pub_place": {
                 "key": bare_id(pub_place.get("key")),
                 "label": text_content(pub_place),

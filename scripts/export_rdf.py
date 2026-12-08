@@ -84,6 +84,7 @@ KIND_BY_LABEL = {"Person": "person", "Place": "place", "Work": "work", "Witness"
 # Relationship type (from lib_pipeline.entity_relationships) -> RDF predicate.
 RELATIONSHIP_PREDICATES = {
     "AUTHORED_BY": SCHEMA.author,
+    "EDITED_BY": SCHEMA.editor,
     "PUBLISHED_AT": SCHEMA.locationCreated,
     "WITNESS_OF": SCHEMA.exampleOfWork,
 }

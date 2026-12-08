@@ -20,7 +20,7 @@ places.html) live:
   pre-filters the table to
 - persons/places -> their own register page, deep-linked the same way
   (persons.html?q=<name> / places.html?q=<name>)
-- literature/manuscripts -> letters.html?q=<title>, since there's no dedicated register page
+- literature -> literature.html?q=<title>, manuscripts -> manuscripts.html?q=<title>
   for them yet
 `external` is an optional GND/Wikidata/idno link shown as "more info" for register entries.
 
@@ -209,7 +209,9 @@ def build_literature_records():
         title = text_of(bibl.find("t:title", NS))
         if not bid or not title:
             continue
-        author = text_of(bibl.find("t:author", NS))
+        names = [text_of(x) for x in bibl.findall("t:author", NS)] + \
+                [text_of(x) + " (ed.)" for x in bibl.findall("t:editor", NS) if text_of(x)]
+        author = "; ".join(n for n in names if n)
         date = text_of(bibl.find("t:date", NS))
         idno = bibl.find("t:idno", NS)
         idno_text = text_of(idno) if idno is not None else ""
@@ -220,7 +222,7 @@ def build_literature_records():
             "title": display_title,
             "date": date,
             "text": " ".join(filter(None, [author, title, date])),
-            "url": f"letters.html?q={quote(title)}",
+            "url": f"literature.html?q={quote(title)}",
             "external": idno_text if idno_text.startswith("http") else "",
         })
     return records

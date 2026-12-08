@@ -195,9 +195,12 @@ def entity_relationships(entities: dict) -> list[dict]:
     """
     rels = []
     for work_id, work in entities["works"].items():
-        author = work.get("author")
-        if author and author.get("key"):
-            rels.append({"type": "AUTHORED_BY", "source": work_id, "target": author["key"]})
+        for author in work.get("authors") or []:
+            if author.get("key"):
+                rels.append({"type": "AUTHORED_BY", "source": work_id, "target": author["key"]})
+        for editor in work.get("editors") or []:
+            if editor.get("key"):
+                rels.append({"type": "EDITED_BY", "source": work_id, "target": editor["key"]})
         pub_place = work.get("pub_place")
         if pub_place and pub_place.get("key"):
             rels.append({"type": "PUBLISHED_AT", "source": work_id, "target": pub_place["key"]})

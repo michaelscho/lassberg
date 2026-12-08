@@ -201,7 +201,7 @@
                 </xsl:if>
                 <xsl:if test="@ana = 'needs-review'">
                     <div class="alert alert-warning py-2 px-3 small">This entry is still under review.
-                        <xsl:if test="tei:note[@type='review']"> <xsl:value-of select="normalize-space(tei:note[@type='review'])"/></xsl:if>
+                        
                     </div>
                 </xsl:if>
 
@@ -269,7 +269,7 @@
         <li class="mb-1">
             <span class="text-muted"><xsl:value-of select="$role"/>: </span>
             <xsl:choose>
-                <xsl:when test="$cd/@change = 'online'">
+                <xsl:when test="$cd/@change != 'in_register'">
                     <a href="letters/{$letterId}.html" target="_blank" rel="noopener noreferrer"><xsl:value-of select="$letterId"/></a>
                 </xsl:when>
                 <xsl:otherwise>

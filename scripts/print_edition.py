@@ -93,6 +93,7 @@ def load_registers():
         if not b.get(XID):
             continue
         au = [ws(a.text) for a in b.findall("t:author", NS) if ws(a.text) and ws(a.text) != "Unbekannt"]
+        au += [ws(a.text) + " (Hrsg.)" for a in b.findall("t:editor", NS) if ws(a.text)]
         ti = ws("".join(b.find("t:title", NS).itertext())) if b.find("t:title", NS) is not None else ""
         pl, dt = b.find("t:pubPlace", NS), b.find("t:date", NS)
         imp = " ".join(x for x in (ws(pl.text) if pl is not None else "", ws(dt.text) if dt is not None else "") if x)

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Shared page shell of the website: the icon links, the navigation bar and the footer.
-     Included by letters.xsl, persons.xsl, places.xsl, manuscripts.xsl and letter-to-html.xsl.
+     Included by letters.xsl, persons.xsl, places.xsl, literature.xsl, manuscripts.xsl and letter-to-html.xsl.
      The three static pages (index.html, html/explore.html, html/project.html) carry a
      hand-written copy of the same markup. Change them together. -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0">
 
     <!-- $base: path from the generated page to the site root ('../' for html/*.html,
          '../../' for html/letters/*.html). $active: 'letters', 'persons', 'places',
-         'manuscripts', 'explore', 'project' or empty. -->
+         'literature', 'manuscripts', 'explore', 'project' or empty. -->
     <!-- Favicon links for the page head. The icon is Laßberg's shield from Cod. Donaueschingen 74. -->
     <xsl:template name="site-icons">
         <xsl:param name="base" select="'../'"/>
@@ -45,6 +45,11 @@
                             <xsl:with-param name="href" select="concat($base, 'html/places.html')"/>
                             <xsl:with-param name="label" select="'Places'"/>
                             <xsl:with-param name="current" select="$active = 'places'"/>
+                        </xsl:call-template>
+                        <xsl:call-template name="site-nav-item">
+                            <xsl:with-param name="href" select="concat($base, 'html/literature.html')"/>
+                            <xsl:with-param name="label" select="'Literature'"/>
+                            <xsl:with-param name="current" select="$active = 'literature'"/>
                         </xsl:call-template>
                         <xsl:call-template name="site-nav-item">
                             <xsl:with-param name="href" select="concat($base, 'html/manuscripts.html')"/>

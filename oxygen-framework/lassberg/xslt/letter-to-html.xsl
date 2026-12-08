@@ -256,7 +256,9 @@
                                     <ul class="list-unstyled small mb-0">
                                         <xsl:for-each select="$mentionedBibl">
                                             <li class="mb-1">
-                                                <xsl:value-of select="normalize-space(tei:rs)"/>
+                                                <a href="../literature.html?q={encode-for-uri(normalize-space(tei:rs))}">
+                                                    <xsl:value-of select="normalize-space(tei:rs)"/>
+                                                </a>
                                                 <xsl:text> </xsl:text>
                                                 <a href="../explore.html?node={substring-after(@target, '#')}"
                                                     title="Show in the knowledge graph" class="small">graph</a>
@@ -808,10 +810,11 @@
                 </xsl:when>
                 <xsl:when test="$rsType = ('bibl', 'witness', 'manuscript')">
                     <xsl:variable name="authors">
-                        <xsl:for-each select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/tei:author">
+                        <xsl:for-each select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/(tei:author | tei:editor)[normalize-space(.) != '']">
                             <xsl:variable name="authorRef" select="substring-after(@key, '#')"/>
                             <xsl:variable name="authorName" select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $authorRef]/tei:persName/text()"/>
-                            <xsl:value-of select="$authorName"/>
+                            <xsl:value-of select="if (normalize-space(string-join($authorName, '')) != '') then normalize-space(($authorName)[1]) else normalize-space(.)"/>
+                            <xsl:if test="self::tei:editor"> (ed.)</xsl:if>
                             <xsl:if test="position() != last()">
                                 <xsl:text>; </xsl:text>
                             </xsl:if>
