@@ -1,6 +1,6 @@
 <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    exclude-result-prefixes="xs">
+    xmlns:f="urn:lassberg:letter-to-html" exclude-result-prefixes="xs f">
 
     <xsl:include href="site-shell.xsl"/>
 
@@ -496,7 +496,7 @@
          mode="#default flowing" so these also apply under mode="flowing" (the running-text view toggle,
          see the tei:lb templates below) — without it, Saxon's built-in rules would take over in
          that mode and strip all these wrappers/tooltips instead of reusing them. -->
-    <xsl:template match="tei:p" mode="#default flowing">
+    <xsl:template match="tei:p">
         <p><xsl:apply-templates mode="#current"/></p>
     </xsl:template>
 
@@ -524,8 +524,12 @@
         <p class="letter-signed"><xsl:apply-templates mode="#current"/></p>
     </xsl:template>
 
-    <xsl:template match="tei:postscript" mode="#default flowing">
+    <xsl:template match="tei:postscript">
         <div class="letter-postscript"><xsl:apply-templates mode="#current"/></div>
+    </xsl:template>
+
+    <xsl:template match="tei:postscript" mode="flowing">
+        <div class="letter-postscript"><xsl:call-template name="flow-blocks"/></div>
     </xsl:template>
 
     <!-- Archival apparatus (docs/TEI.md, "Archivalische Apparate") — never the letter's own
@@ -555,16 +559,202 @@
         <div class="letter-add"><xsl:apply-templates mode="#current"/></div>
     </xsl:template>
 
-    <!-- Manuscript-transcription line breaks (only present in type="original" divs). Default mode
-         renders the "zeilengenau" (line-accurate) view; mode="flowing" is the "Fließtext" toggle
-         target and suppresses the break entirely, letting the surrounding whitespace in the
-         source text (a plain space before/after most <lb/>) join the line back into running
-         prose instead. -->
+    <!-- ============================================================================
+         LINE BREAKS, PAGE BREAKS AND THE READING VIEW
+         The default mode renders the line-by-line view, mode="flowing" the reading view
+         ("Continuous text"). The reading view
+           - joins words that the manuscript divides at a line end ("Unglük=" + "lichen"),
+           - runs a paragraph on across a page break when the sentence continues,
+           - shows a page break as a small inline marker instead of a block,
+           - removes blanks before punctuation.
+         ============================================================================ -->
+
+    <!-- Signs that divide a word at a line end -->
+    <!-- (the recognition often sets a blank before the double hyphen: "da =") -->
+    <xsl:variable name="hyphenAtEnd" select="'( ?[=⸗¬]|-)\s*$'"/>
+
+    <!-- The next "leaf" after a node in document order: text with content, lb, pb or gap -->
+    <xsl:function name="f:next-leaf" as="node()?">
+        <xsl:param name="n" as="node()"/>
+        <xsl:sequence select="$n/following::node()[self::text()[normalize-space()] or self::tei:lb or self::tei:pb or self::tei:gap][1]"/>
+    </xsl:function>
+
+    <!-- The lb and pb elements that follow a node directly, and after them the leaf that ends
+         this run (usually the first text of the next line) -->
+    <xsl:function name="f:chain" as="node()*">
+        <xsl:param name="n" as="node()"/>
+        <xsl:variable name="x" select="f:next-leaf($n)"/>
+        <xsl:sequence select="if ($x[self::tei:lb or self::tei:pb]) then ($x, f:chain($x)) else $x"/>
+    </xsl:function>
+
+    <!-- Text of apparatus elements never takes part in joining words -->
+    <xsl:function name="f:apparatus" as="xs:boolean">
+        <xsl:param name="t" as="node()"/>
+        <xsl:sequence select="exists($t/ancestor::tei:fw | $t/ancestor::tei:note | $t/ancestor::tei:add)"/>
+    </xsl:function>
+
+    <!-- How a text node ends at a line break:
+         'join'     the word continues in lower case on the next line, the sign is dropped
+         'compound' the next line starts with a capital ("Donau=" + "Eschingen"), a hyphen stays
+         ''         no divided word. "Ein- und Ausgang" keeps its hyphen and its blank. -->
+    <xsl:function name="f:break-kind" as="xs:string">
+        <xsl:param name="t" as="node()"/>
+        <xsl:choose>
+            <xsl:when test="not($t/self::text()) or f:apparatus($t) or not(matches($t, concat('\p{L}', $hyphenAtEnd)))">
+                <xsl:sequence select="''"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:variable name="chain" select="f:chain($t)"/>
+                <xsl:variable name="next" select="$chain[last()]"/>
+                <xsl:sequence select="
+                    if (empty($chain[self::tei:lb]) or not($next/self::text()) or f:apparatus($next)) then ''
+                    else if (matches($next, '^\s*(und|oder|bis|u\.)\s')) then ''
+                    else if (matches($next, '^\s*[=⸗]?\p{Ll}')) then 'join'
+                    else if (matches($next, '^\s*[=⸗]?\p{Lu}')) then 'compound'
+                    else ''"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:function>
+
+    <!-- The text before a node whose divided word this node continues or interrupts: the last
+         text before $n if it ends in a divided word and its run of lb/pb reaches up to $n -->
+    <xsl:function name="f:open-word" as="text()?">
+        <xsl:param name="n" as="node()"/>
+        <xsl:variable name="prev" select="$n/preceding::text()[normalize-space()][1]"/>
+        <xsl:sequence select="$prev[f:break-kind(.) != ''][f:chain(.)[last()] is $n or f:chain(.)[last()] &gt;&gt; $n]"/>
+    </xsl:function>
+
+    <!-- Blanks before punctuation, which the text recognition produces on some pages -->
+    <xsl:function name="f:punct" as="xs:string">
+        <xsl:param name="s" as="xs:string"/>
+        <xsl:sequence select="replace($s, '([\p{L}\p{N}\)])[ \t]+([,;:!?.])(\s|$)', '$1$2$3')"/>
+    </xsl:function>
+
+    <!-- A paragraph that only exists because a new page starts: it begins with a pb (or follows
+         one), and the paragraph before it does not end with the end of a sentence -->
+    <xsl:function name="f:continues" as="xs:boolean">
+        <xsl:param name="p" as="element()"/>
+        <xsl:variable name="before" select="$p/preceding-sibling::*[not(self::tei:pb)][1]"/>
+        <xsl:variable name="startsPage"
+            select="exists($p/node()[not(self::text()[not(normalize-space())])][1][self::tei:pb]) or exists($p/preceding-sibling::*[1][self::tei:pb])"/>
+        <xsl:variable name="lastText"
+            select="($before//text()[normalize-space()][not(f:apparatus(.))])[last()]"/>
+        <xsl:sequence select="exists($p/self::tei:p) and $startsPage and exists($before/self::tei:p) and exists($lastText)
+            and not(matches($lastText, '[.!?][&quot;“”»«)\]]*\s*$'))"/>
+    </xsl:function>
+
+    <!-- Line view: one line of the manuscript per line. No empty line at the start of a
+         paragraph or after a page marker. -->
     <xsl:template match="tei:lb">
-        <br/>
+        <xsl:if test="preceding-sibling::node()[not(self::text()[not(normalize-space())])][1][not(self::tei:pb)]">
+            <br/>
+        </xsl:if>
     </xsl:template>
 
     <xsl:template match="tei:lb" mode="flowing"/>
+
+    <!-- Line view: a page break is a rule with the page number -->
+    <xsl:template match="tei:pb">
+        <span class="letter-pb" id="page-{@n}">
+            <span class="letter-pb-label">Page <xsl:value-of select="@n"/></span>
+        </span>
+    </xsl:template>
+
+    <!-- Reading view: a page break is a small marker in the running text. The first page gets
+         none. Inside a divided word the marker is moved behind the word (see text() below). -->
+    <xsl:template match="tei:pb" mode="flowing" name="pb-inline">
+        <xsl:param name="force" select="false()"/>
+        <xsl:variable name="isFirst" select="empty(preceding::text()[normalize-space()][ancestor::tei:div[1] is current()/ancestor::tei:div[1]])"/>
+        <xsl:if test="$force or not($isFirst or exists(f:open-word(.)))">
+            <xsl:text> </xsl:text>
+            <span class="letter-pb-inline" title="Page {@n} begins here">|<xsl:value-of select="@n"/>|</span>
+            <xsl:text> </xsl:text>
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template match="text()" mode="flowing">
+        <xsl:variable name="kind" select="f:break-kind(.)"/>
+        <xsl:variable name="open" select="f:open-word(.)"/>
+        <xsl:choose>
+            <!-- white space between the two halves of a divided word -->
+            <xsl:when test="not(normalize-space()) and exists($open)"/>
+            <xsl:when test="not(normalize-space())"><xsl:value-of select="."/></xsl:when>
+            <xsl:otherwise>
+                <xsl:variable name="s1" select="
+                    if ($kind = 'join') then replace(., $hyphenAtEnd, '')
+                    else if ($kind = 'compound') then replace(., $hyphenAtEnd, '-')
+                    else string(.)"/>
+                <!-- the second half of a divided word: no blank, and no repeated sign at the line start -->
+                <xsl:variable name="s2" select="if (exists($open)) then replace(replace($s1, '^\s+', ''), '^[=⸗]', '') else $s1"/>
+                <!-- a blank before punctuation that follows an inline element such as a name -->
+                <xsl:variable name="s3" select="
+                    if (preceding-sibling::node()[1][self::*][not(self::tei:lb or self::tei:pb)])
+                    then replace($s2, '^[ \t]+([,;:!?.])(\s|$)', '$1$2') else $s2"/>
+                <!-- the double hyphen of the manuscript is never shown in the reading view: where a
+                     word is not joined ("Welfen= und", "Donau=Eschingen") it becomes a hyphen -->
+                <xsl:variable name="s" select="
+                    replace(replace(replace(f:punct($s3),
+                        '(\p{L}) ?[=⸗¬] (und|oder|bis|u\.) ', '$1- $2 '),
+                        '(\p{L}) ?[=⸗¬] ?(\p{L})', '$1-$2'),
+                        '(\p{L}) ?[=⸗¬]', '$1-')"/>
+                <xsl:variable name="pages" select="if (exists($open)) then f:chain($open)[self::tei:pb] else ()"/>
+                <xsl:choose>
+                    <xsl:when test="exists($pages)">
+                        <!-- the rest of the divided word first, then the page marker -->
+                        <xsl:variable name="word" select="(tokenize($s, '\s+')[. != ''])[1]"/>
+                        <xsl:value-of select="$word"/>
+                        <xsl:for-each select="$pages">
+                            <xsl:call-template name="pb-inline">
+                                <xsl:with-param name="force" select="true()"/>
+                            </xsl:call-template>
+                        </xsl:for-each>
+                        <xsl:value-of select="replace(substring-after($s, $word), '^\s+', '')"/>
+                    </xsl:when>
+                    <xsl:otherwise><xsl:value-of select="$s"/></xsl:otherwise>
+                </xsl:choose>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <!-- Line view of a machine transcription: blanks before punctuation are an artefact of the
+         text recognition and are removed. Checked transcriptions are shown as they are. -->
+    <xsl:template match="tei:div[contains(@resp, '#gemini')]//text()[normalize-space()]">
+        <xsl:value-of select="f:punct(.)"/>
+    </xsl:template>
+
+    <!-- Reading view: the blocks of the transcription. Paragraphs that only continue a sentence
+         on a new page are merged into the paragraph before them. -->
+    <xsl:template match="tei:div[@type = ('original', 'print')]" mode="flowing">
+        <xsl:call-template name="flow-blocks"/>
+    </xsl:template>
+
+    <xsl:template name="flow-blocks">
+        <xsl:for-each-group select="*"
+            group-starting-with="*[not(f:continues(.))][not(self::tei:pb and following-sibling::*[1][f:continues(.)] and preceding-sibling::*[1][self::tei:p])]">
+            <xsl:choose>
+                <xsl:when test="self::tei:p">
+                    <p>
+                        <xsl:for-each select="current-group()">
+                            <xsl:choose>
+                                <xsl:when test="self::tei:p">
+                                    <xsl:variable name="lastBefore"
+                                        select="(preceding-sibling::tei:p[1]//text()[normalize-space()])[last()]"/>
+                                    <xsl:if test="position() &gt; 1 and not(f:break-kind($lastBefore) != '')">
+                                        <xsl:text> </xsl:text>
+                                    </xsl:if>
+                                    <xsl:apply-templates mode="flowing"/>
+                                </xsl:when>
+                                <xsl:otherwise><xsl:apply-templates select="." mode="flowing"/></xsl:otherwise>
+                            </xsl:choose>
+                        </xsl:for-each>
+                    </p>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:apply-templates select="current-group()" mode="flowing"/>
+                </xsl:otherwise>
+            </xsl:choose>
+        </xsl:for-each-group>
+    </xsl:template>
 
     <!-- A manuscript page for which the text recognition returned nothing (machine
          transcriptions, scripts/htr/import_production.py) -->

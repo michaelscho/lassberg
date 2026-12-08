@@ -1238,3 +1238,26 @@ table.sparql-results th { font-weight: 600; border-bottom-color: var(--ink); }
 span.letter-fw-catch { color: #777; font-size: .85em; margin-left: .3em; }
 del.letter-del { color: #777; }
 sup.letter-commentary { color: #2b6e73; cursor: help; margin-left: .15em; }
+
+/* Page breaks in the letter text. Line view: a rule that starts with the page number.
+   Reading view: a small marker in the running text. */
+.letter-pb {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.4rem 0 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.letter-pb::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+p > .letter-pb:first-child, #view-lines > .letter-pb:first-child { margin-top: 0.2rem; }
+
+.letter-pb-inline {
+    font-family: var(--sans);
+    font-size: 0.8em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    cursor: help;
+}
