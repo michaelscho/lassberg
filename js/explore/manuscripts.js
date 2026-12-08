@@ -63,31 +63,31 @@ function el(tag, attrs = {}, text) {
 }
 
 const CORE_LABELS = [
-  ["settlement-display", "Ort"], ["repository-display", "Bibliothek"], ["idno-display", "Signatur"],
-  ["title-display", "Titel (HSP)"], ["orig-date-lang-display", "Datierung"], ["orig-place-display", "Entstehungsort"],
-  ["leaves-count-display", "Umfang"], ["material-display", "Material"], ["dimensions-display", "Maße"],
+  ["settlement-display", "Place"], ["repository-display", "Library"], ["idno-display", "Shelfmark"],
+  ["title-display", "Title (HSP)"], ["orig-date-lang-display", "Date"], ["orig-place-display", "Place of origin"],
+  ["leaves-count-display", "Extent"], ["material-display", "Material"], ["dimensions-display", "Dimensions"],
 ];
 
 function licenceLabel(d) {
-  if (d.licence_status === "free") return "frei lizenziert";
-  if (d.licence_status === "restricted") return "Lizenz eingeschränkt (urheberrechtlich geschützt)";
-  return "Lizenz unbekannt";
+  if (d.licence_status === "free") return "free licence";
+  if (d.licence_status === "restricted") return "restricted licence (in copyright)";
+  return "licence unknown";
 }
 
 function renderDescription(d) {
   const box = el("div", { class: "card mb-3" });
   const body = el("div", { class: "card-body" });
   body.append(el("h4", { class: "h6" }, d.citation || d.id));
-  const meta = el("p", { class: "small text-muted mb-2" }, `${licenceLabel(d)} · Stand ${d.fetched_at || "?"} · `);
+  const meta = el("p", { class: "small text-muted mb-2" }, `${licenceLabel(d)} · as of ${d.fetched_at || "?"} · `);
   const link = el("a", { href: d.portal_url, target: "_blank", rel: "noopener" }, "im Handschriftenportal");
   meta.append(link);
   if (d.licence_url) {
-    meta.append(" · ", el("a", { href: d.licence_url, target: "_blank", rel: "noopener" }, "Lizenz"));
+    meta.append(" · ", el("a", { href: d.licence_url, target: "_blank", rel: "noopener" }, "Licence"));
   }
   body.append(meta);
   const c = d.content;
   if (!c) {
-    body.append(el("p", { class: "mb-0" }, "Der Beschreibungstext ist nicht frei lizenziert und wird hier nur zitiert und verlinkt."));
+    body.append(el("p", { class: "mb-0" }, "The text of this description has no free licence. It is only cited and linked here."));
   } else {
     if (c.headline) body.append(el("p", { class: "fw-semibold" }, c.headline));
     if (c.summary) body.append(el("p", {}, c.summary));
@@ -96,12 +96,12 @@ function renderDescription(d) {
       for (const it of c.items.slice(0, 40)) {
         ul.append(el("li", {}, [it.locus, it.author, it.title, it.incipit].filter(Boolean).join(" · ")));
       }
-      body.append(el("h5", { class: "h6" }, "Inhalt"), ul);
+      body.append(el("h5", { class: "h6" }, "Contents"), ul);
     }
-    if (c.history) body.append(el("h5", { class: "h6" }, "Geschichte"), el("p", { class: "small" }, c.history));
+    if (c.history) body.append(el("h5", { class: "h6" }, "History"), el("p", { class: "small" }, c.history));
     if (c.fulltext) {
       const det = el("details", { class: "small" });
-      det.append(el("summary", {}, "Volltext der Beschreibung"), el("p", {}, c.fulltext));
+      det.append(el("summary", {}, "Full text of the description"), el("p", {}, c.fulltext));
       body.append(det);
     }
   }
@@ -113,7 +113,7 @@ export function renderManuscript(doc) {
   const root = el("div", { class: "manuscript-detail" });
   if (doc._local) {
     root.append(el("div", { class: "alert alert-warning small" },
-      "Lokale Vollversion: enthält nicht frei lizenzierte HSP-Beschreibungen, nicht veröffentlichen."));
+      "Local full version. It contains HSP descriptions without a free licence and must not be published."));
   }
   root.append(el("h3", { class: "h5" }, doc.label || doc.id));
   root.append(el("p", { class: "text-muted" },
@@ -132,27 +132,27 @@ export function renderManuscript(doc) {
     }
     root.append(dl);
   }
-  root.append(el("h4", { class: "h6 mt-3" }, `Briefe (${doc.letters.length})`));
+  root.append(el("h4", { class: "h6 mt-3" }, `Letters (${doc.letters.length})`));
   if (doc.letters.length) {
     const ul = el("ul", { class: "small" });
     for (const l of doc.letters) {
       const li = el("li");
       li.append(el("a", { href: `letters.html?q=${encodeURIComponent(l.id)}` }, l.id),
-        ` · ${l.date || "o. D."} · ${l.sender || "?"} → ${l.recipient || "?"}`);
+        ` · ${l.date || "n. d."} · ${l.sender || "?"} → ${l.recipient || "?"}`);
       ul.append(li);
     }
     root.append(ul);
   } else {
-    root.append(el("p", { class: "small text-muted" }, "Noch in keinem ausgezeichneten Brief erwähnt."));
+    root.append(el("p", { class: "small text-muted" }, "Not yet mentioned in an annotated letter."));
   }
   if (doc.descriptions.length) {
-    root.append(el("h4", { class: "h6 mt-3" }, "Beschreibungen im Handschriftenportal"));
+    root.append(el("h4", { class: "h6 mt-3" }, "Descriptions in the Handschriftenportal"));
     for (const d of doc.descriptions) root.append(renderDescription(d));
   }
-  const attribution = el("p", { class: "small text-muted" }, "Daten: ");
+  const attribution = el("p", { class: "small text-muted" }, "Data: ");
   attribution.append(
     el("a", { href: doc.attribution?.url || "https://handschriftenportal.de/", target: "_blank", rel: "noopener" }, "Handschriftenportal"),
-    " (Momentaufnahme, s. „Stand“)");
+    " (snapshot, see the date given as \"as of\")");
   root.append(attribution);
   return root;
 }
@@ -179,11 +179,11 @@ export async function initManuscriptsUI() {
     results.replaceChildren(...hits.map((m) => {
       const b = el("button", { type: "button", class: "list-group-item list-group-item-action" });
       b.append(el("strong", {}, m.label || m.id), ` · ${[m.settlement, m.shelfmark].filter(Boolean).join(", ")}`,
-        m.n_letters ? ` · ${m.n_letters} Brief${m.n_letters > 1 ? "e" : ""}` : "");
+        m.n_letters ? ` · ${m.n_letters} letter${m.n_letters > 1 ? "s" : ""}` : "");
       b.addEventListener("click", () => show(m.id));
       return b;
     }));
-    status.textContent = hits.length ? "" : "Keine Treffer.";
+    status.textContent = hits.length ? "" : "No results.";
   }
 
   input.addEventListener("input", refresh);

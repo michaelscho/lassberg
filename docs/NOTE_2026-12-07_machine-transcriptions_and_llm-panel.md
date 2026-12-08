@@ -148,9 +148,9 @@ entry at the user's request and remains reachable as a custom endpoint. A local 
 pages served from localhost and returns 403 for other origins unless `OLLAMA_ORIGINS` names them.
 
 The Uni Bern GPUStack (`https://gpustack.unibe.ch/v1`, GPUStack v2.2.3) allows any origin and the
-`Authorization` header. The user loaded its model list with a key. The first model test returned
-an empty answer, which led to the reasoning-field fallback described above. After that fix the user
-reported that the chat works, without saying which provider was used. API keys are created in the
+`Authorization` header. The user confirmed on 2026-12-07 that it works with a key. The first model test returned
+an empty answer, which led to the reasoning-field fallback described above. After that fix the
+chat worked. API keys are created in the
 account menu of the web interface.
 
 ### Agent changes
@@ -184,3 +184,9 @@ No real Anthropic, OpenAI or Gemini key was used. The checks were as follows.
 - The agent needs a model with a context window of well over 10,000 tokens, since the prompt has
   several thousand tokens and tool results reach 12,000 characters.
 - The decision whether to keep the Anthropic `fallbacks` parameter is with the user.
+- The local Ollama (v0.40.17, RTX 3060 with 12 GB) loads models with a context length of 4096
+  tokens by default. The agent's system prompt has about 6,600 characters and tool results reach
+  12,000 characters, so longer runs exceed that limit and Ollama truncates silently. Setting
+  `OLLAMA_CONTEXT_LENGTH` to 16384 or more fixes this at the cost of more memory. Measured with a
+  free GPU, `gemma4:e4b` and `qwen3:14b` each load 100 % into VRAM. Two models loaded at once, or
+  other GPU work, push part of a model to the CPU (`ollama ps` shows the split).

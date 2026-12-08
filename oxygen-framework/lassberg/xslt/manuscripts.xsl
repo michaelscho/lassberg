@@ -4,6 +4,8 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     exclude-result-prefixes="tei xs">
 
+    <xsl:include href="site-shell.xsl"/>
+
     <xsl:output method="html" indent="yes" doctype-system="about:legacy-compat"/>
 
     <xsl:param name="letters-base" select="'../../../data/letters/'"/>
@@ -18,58 +20,39 @@
             <head>
                 <meta charset="UTF-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-                <title>Manuscripts - The Laßberg Project</title>
+                <title>Manuscripts | The Laßberg Letters</title>
 
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous"/>
                 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
-                <link rel="preconnect" href="https://fonts.googleapis.com"/>
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
-                <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
                 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
                 <link href="../css/styles.css" rel="stylesheet"/>
+                <xsl:call-template name="site-icons">
+                    <xsl:with-param name="base" select="'../'"/>
+                </xsl:call-template>
             </head>
             <body>
-                <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-                    <div class="container">
-                        <a class="navbar-brand" href="../index.html">The Laßberg Letters</a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarNav">
-                            <ul class="navbar-nav ms-auto">
-                                <li class="nav-item"><a class="nav-link" href="../index.html">Welcome</a></li>
-                                <li class="nav-item"><a class="nav-link" href="letters.html">Letters</a></li>
-                                <li class="nav-item"><a class="nav-link" href="persons.html">Persons</a></li>
-                                <li class="nav-item"><a class="nav-link" href="places.html">Places</a></li>
-                                <li class="nav-item"><a class="nav-link active" href="#">Manuscripts</a></li>
-                                <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
-                                <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
-                                <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
-                                <li class="nav-item"><a class="nav-link" href="https://www.zotero.org/groups/6109140/joseph_von_laberg/library" target="_blank">Literature</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
+                <xsl:call-template name="site-nav">
+                    <xsl:with-param name="base" select="'../'"/>
+                    <xsl:with-param name="active" select="'manuscripts'"/>
+                </xsl:call-template>
 
-                <header class="page-header py-5 bg-light text-center">
+                <header class="page-header">
                     <div class="container">
-                        <h1 class="display-5">Manuscripts</h1>
-                        <p class="lead text-muted">Manuscripts mentioned in the Laßberg correspondence or from Laßberg's collection, linked to the
+                        <h1>Manuscripts</h1>
+                        <p class="page-lede">Manuscripts mentioned in the Laßberg correspondence or from Laßberg's collection, linked to the
                             <a href="https://handschriftenportal.de/" target="_blank" rel="noopener noreferrer">Handschriftenportal</a>
                             where possible.</p>
                     </div>
                 </header>
 
-                <main class="py-5">
+                <main class="pb-4">
                     <div class="container">
-                        <div class="card shadow-sm mb-3">
-                            <div class="card-body">
-                                <label for="global-search" class="form-label small text-muted mb-1">Search across letters, persons, places, literature and manuscripts</label>
+                        <div class="site-search">
+                            <label for="global-search" class="form-label">Search across letters, persons, places, literature and manuscripts</label>
                                 <input type="search" class="form-control" id="global-search" placeholder="e.g. a name, a place, a title, or a word from a letter..." autocomplete="off"/>
                                 <div id="letter-search-results" class="list-group mt-2 d-none"></div>
-                            </div>
                         </div>
-                        <div class="card shadow-sm">
+                        <div class="card register-card">
                             <div class="card-header bg-light p-3">
                                 <div class="row gy-2 gx-3 align-items-center">
                                     <div class="col-lg col-md-6"><input type="text" class="form-control form-control-sm" id="filter-name" placeholder="Filter by name or shelfmark..."/></div>
@@ -109,9 +92,10 @@
                     </div>
                 </main>
 
-                <footer class="bg-dark text-white text-center py-3">
-                    <div class="container"><span class="small">Manuscript descriptions: <a class="text-white" href="https://handschriftenportal.de/">Handschriftenportal</a></span></div>
-                </footer>
+                <xsl:call-template name="site-footer">
+                    <xsl:with-param name="base" select="'../'"/>
+                    <xsl:with-param name="note">Manuscript descriptions: <a href="https://handschriftenportal.de/">Handschriftenportal</a>.</xsl:with-param>
+                </xsl:call-template>
 
                 <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
                 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>

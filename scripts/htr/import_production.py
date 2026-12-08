@@ -137,23 +137,46 @@ def display_date(when: str) -> str:
     return when if re.fullmatch(r"\d{4}", when or "") else "undatiert"
 
 
+_ROMAN = re.compile(r"^m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$")
+_ROMAN_VAL = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+
+
+def _roman(word: str) -> int | None:
+    """Value of a Roman numeral as the letters write it (MDcccxxj, XVI), else None."""
+    w = word.lower().replace("j", "i")
+    if len(w) < 2 or not _ROMAN.match(w):
+        return None
+    vals = [_ROMAN_VAL[c] for c in w]
+    return sum(-v if i + 1 < len(vals) and v < vals[i + 1] else v for i, v in enumerate(vals))
+
+
 def date_check(when: str, text: str) -> str:
     """Does the register date appear in the text? date = year and day close together,
-    year = only the year, none = neither, undated = register has no usable date."""
+    year = only the year, none = neither, undated = register has no usable date.
+
+    The letters write the year in several ways: 1825, 825, 25 (Bern d 30.t 7br 24), split by the
+    recognition (1 806) or in Roman numerals (XVI Martii. MDcccxxj). A short year counts only
+    next to the day, because a two-digit number alone says nothing. The month is not checked."""
     m = re.match(r"(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", when or "")
     if not m:
         return "undated"
-    year, day = m.group(1), m.group(3)
-    hits = [h.start() for h in re.finditer(year, text)]
-    if not hits:
-        return "none"
-    if not day:
-        return "year"
-    day_rx = re.compile(rf"(?<!\d)0?{int(day)}(?!\d)")
-    for h in hits:
-        if day_rx.search(text[max(0, h - 60):h + len(year) + 60].replace(year, " ")):
-            return "date"
-    return "year"
+    year, day = int(m.group(1)), int(m.group(3)) if m.group(3) else None
+    text = re.sub(rf"(?<!\d){str(year)[0]}\s{str(year)[1:]}(?!\d)", str(year), text)  # 1 806
+    tokens = []  # (start, end, value, written with four digits)
+    for t in re.finditer(r"\d+|[A-Za-z]+", text):
+        value = int(t.group()) if t.group().isdigit() else _roman(t.group())
+        if value is not None:
+            tokens.append((t.start(), t.end(), value, t.group().isdigit() and len(t.group()) == 4))
+    full = any(v == year for _, _, v, _ in tokens)
+    if day is None:
+        return "year" if full else "none"
+    for i, (start, end, value, _) in enumerate(tokens):
+        if value not in (year, year % 1000, year % 100):
+            continue
+        for j, (s2, e2, v2, four) in enumerate(tokens):
+            if j != i and v2 == day and not four and s2 < end + 60 and e2 > start - 60:
+                return "date"
+    return "year" if full else "none"
 
 
 # --------------------------------------------------------------------------- TEI

@@ -1,85 +1,99 @@
 <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:tei="http://www.tei-c.org/ns/1.0">
+    xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    exclude-result-prefixes="xs">
+
+    <xsl:include href="site-shell.xsl"/>
 
     <!-- Output HTML with indentation -->
     <xsl:output method="html" indent="yes"/>
 
     <!-- Main template: match the root TEI element -->
     <xsl:template match="/tei:TEI">
+        <!-- Head of the letter, set like the head of a letter in a printed edition:
+             correspondents, place and date come from the letter register (the master for
+             this data), the shelfmark from the letter file. "Unbekannt" is the register's
+             value for an unknown person, place or date. -->
+        <xsl:variable name="letterId" select="string(@xml:id)"/>
+        <xsl:variable name="regEntry"
+            select="document('../../../data/register/lassberg-letters.xml')//tei:correspDesc[@key = $letterId]"/>
+        <xsl:variable name="unknown" select="('', 'Unbekannt', 'unbekannt')"/>
+        <xsl:variable name="senders"
+            select="$regEntry/tei:correspAction[@type = 'sent']/tei:persName/normalize-space(.)[not(. = $unknown)]"/>
+        <xsl:variable name="recipients"
+            select="$regEntry/tei:correspAction[@type = 'received']/tei:persName/normalize-space(.)[not(. = $unknown)]"/>
+        <xsl:variable name="headTitle"
+            select="if ($regEntry)
+                    then concat(if (exists($senders)) then string-join($senders, ' and ') else 'Unknown sender',
+                                ' to ',
+                                if (exists($recipients)) then string-join($recipients, ' and ') else 'an unknown recipient')
+                    else normalize-space(tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title)"/>
+        <xsl:variable name="when"
+            select="normalize-space(($regEntry/tei:correspAction[@type = 'sent']/tei:date)[1]/@when)"/>
+        <xsl:variable name="headDate"
+            select="if ($when castable as xs:date)
+                    then format-date(xs:date($when), '[D] [MNn] [Y]', 'en', (), ())
+                    else if (matches($when, '^\d\d\d\d-\d\d$') and concat($when, '-01') castable as xs:date)
+                    then format-date(xs:date(concat($when, '-01')), '[MNn] [Y]', 'en', (), ())
+                    else if (matches($when, '^\d\d\d\d$')) then $when
+                    else 'undated'"/>
+        <xsl:variable name="headPlace"
+            select="normalize-space(($regEntry/tei:correspAction[@type = 'sent']/tei:placeName)[1])[not(. = $unknown)]"/>
+        <xsl:variable name="headSource"
+            select="string-join(((//tei:msIdentifier)[1]/(tei:settlement, tei:repository, tei:idno[@type = 'signature']))/normalize-space(.)[not(. = $unknown)], ', ')"/>
         <html xmlns:tei="http://www.tei-c.org/ns/1.0" lang="en">
             <head>
                 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
                 <meta charset="UTF-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-                <title>The Lassberg Letters</title>
-                <link href="../../css/styles.css" rel="stylesheet"/>
+                <title>
+                    <xsl:value-of select="$headTitle"/>
+                    <xsl:if test="$regEntry">
+                        <xsl:text>, </xsl:text>
+                        <xsl:value-of select="$headDate"/>
+                    </xsl:if>
+                    <xsl:text> | The Laßberg Letters</xsl:text>
+                </title>
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
                     rel="stylesheet"/>
-                <link rel="preconnect" href="https://fonts.googleapis.com"/>
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-                <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
                 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"/>
                 <!-- Leaflet CSS from CDN -->
                 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
                 <!-- Mirador JS -->
                 <script src="https://unpkg.com/mirador@latest/dist/mirador.min.js"></script>
+                <!-- Site stylesheet last, so that it overrides Bootstrap as on every other page -->
+                <link href="../../css/styles.css" rel="stylesheet"/>
+                <xsl:call-template name="site-icons">
+                    <xsl:with-param name="base" select="'../../'"/>
+                </xsl:call-template>
 
             </head>
             <body>
-                <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-                    <div class="container">
-                        <a class="navbar-brand" href="../../index.html">The Laßberg Letters</a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarNav">
-                            <ul class="navbar-nav ms-auto">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="../../index.html">Welcome</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="../letters.html">Letters</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="../persons.html">Persons</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="../places.html">Places</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="../manuscripts.html">Manuscripts</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="../explore.html">Explore</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb"
-                                        target="_blank">Data Analysis</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="https://github.com/michaelscho/lassberg"
-                                        target="_blank">Repository</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
+                <xsl:call-template name="site-nav">
+                    <xsl:with-param name="base" select="'../../'"/>
+                    <xsl:with-param name="active" select="'letters'"/>
+                </xsl:call-template>
 
-                <header class="page-header py-4">
+                <header class="page-header letter-head">
                     <div class="container">
-                        <h1 class="mb-2">
-                            <xsl:value-of
-                                select="tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title"/>
-                        </h1>
-                        <p class="lead mb-0">
-                            <xsl:apply-templates select="tei:teiHeader/tei:fileDesc/tei:publicationStmt"/>
+                        <p class="page-crumb">
+                            <a href="../letters.html">Letters</a>
+                            <span class="letter-id" title="Number of the letter in this edition">
+                                <xsl:value-of select="replace($letterId, '^lassberg-letter-', '')"/>
+                            </span>
                         </p>
+                        <h1><xsl:value-of select="$headTitle"/></h1>
+                        <xsl:if test="$regEntry">
+                            <p class="letter-dateline">
+                                <xsl:value-of select="string-join((if ($headPlace) then $headPlace else 'No place', $headDate), ', ')"/>
+                            </p>
+                        </xsl:if>
+                        <xsl:if test="$headSource != ''">
+                            <p class="letter-source"><xsl:value-of select="$headSource"/></p>
+                        </xsl:if>
                     </div>
                 </header>
 
-                <main class="py-4">
+                <main class="pb-4">
                     <div class="container">
                         <!-- Status banner (docs/TEI.md "Letter status model"): pages exist for
                              every encoded letter (preview tier), but only letters whose latest
@@ -106,7 +120,7 @@
                                 <strong>Unreviewed working text.</strong> The encoding of this letter
                                 has not yet been editorially reviewed
                                 (status: <xsl:value-of select="if ($latestStatus) then $latestStatus else 'draft'"/>).
-                                The text may contain transcription or OCR errors &#8212; please cite with caution.
+                                The text may contain transcription or OCR errors. Please cite with caution.
                             </div>
                         </xsl:if>
 
@@ -118,40 +132,52 @@
                         <!-- Metadata Section -->
                         <section id="metadata" class="mb-4">
                             <h2 class="h5">Metadata</h2>
-                            <p> <strong>Signatur: </strong> <xsl:value-of
+                            <p> <strong>Shelfmark: </strong> <xsl:value-of
                                 select="//tei:msIdentifier/tei:settlement"/>, <xsl:value-of
                                 select="//tei:msIdentifier/tei:repository"/>, <xsl:value-of
                                 select="//tei:msIdentifier/tei:idno[@type = 'signature']"/> </p>
-                            <p>
-                                <strong>Registernummer (Laßberg): </strong>
-                                <xsl:value-of
-                                    select="//tei:msIdentifier/tei:idno[@type = 'register-lassberg']"
-                                />
-                            </p>
-                            <p>
-                                <strong>Registernummer (Harris): </strong>
-                                <xsl:value-of
-                                    select="//tei:msIdentifier/tei:idno[@type = 'register-harris']"
-                                />
-                            </p>
-
-                            <p>
-                                <strong>Gedruck in: </strong>
-                                <a href="{//tei:additional/tei:surrogates/tei:bibl/tei:ref}">
+                            <xsl:if test="normalize-space(string-join(//tei:msIdentifier/tei:idno[@type = 'register-lassberg'], '')) != ''">
+                                <p>
+                                    <strong>Register number (Laßberg): </strong>
                                     <xsl:value-of
-                                        select="//tei:additional/tei:surrogates/tei:bibl/text()"/>
-                                </a>
-                            </p>
+                                        select="//tei:msIdentifier/tei:idno[@type = 'register-lassberg']"
+                                    />
+                                </p>
+                            </xsl:if>
+                            <xsl:if test="normalize-space(string-join(//tei:msIdentifier/tei:idno[@type = 'register-harris'], '')) != ''">
+                                <p>
+                                    <strong>Register number (Harris): </strong>
+                                    <xsl:value-of
+                                        select="//tei:msIdentifier/tei:idno[@type = 'register-harris']"
+                                    />
+                                </p>
+                            </xsl:if>
+
+                            <xsl:if test="normalize-space(string-join(//tei:additional/tei:surrogates/tei:bibl/text(), '')) != ''">
+                                <p>
+                                    <strong>Printed in: </strong>
+                                    <a href="{//tei:additional/tei:surrogates/tei:bibl/tei:ref}">
+                                        <xsl:value-of
+                                            select="//tei:additional/tei:surrogates/tei:bibl/text()"/>
+                                    </a>
+                                </p>
+                            </xsl:if>
                             <xsl:variable name="metadata-doc-id" select="/tei:TEI/@xml:id"/>
                             <xsl:variable name="scan"
                                 select="normalize-space(document('../../../data/register/lassberg-letters.xml')//tei:correspDesc[@key = $metadata-doc-id]/tei:note[@type = 'url_facsimile'])"/>
                             <xsl:if test="string-length($scan) &gt; 0">
                                 <p>
-                                    <strong>Digitalisat: </strong>
+                                    <strong>Digital facsimile: </strong>
                                     <a href="{$scan}">
                                         <xsl:value-of select="$scan"/>
                                     </a>
                                 </p>
+                            </xsl:if>
+                            <!-- Edition note and licence from the publicationStmt of the letter file -->
+                            <xsl:if test="normalize-space(/tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt) != ''">
+                                <div class="letter-edition-note">
+                                    <xsl:apply-templates select="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt"/>
+                                </div>
                             </xsl:if>
                         </section>
 
@@ -161,7 +187,7 @@
                             <h2 class="h5">Places</h2>
                             <div id="mapid"/>
                             <p class="map-legend small text-muted mt-1 mb-0">
-                                <span class="legend-dot" style="background:#1d4e89"/> place of sending
+                                <span class="legend-dot" style="background:#a03e22"/> place of sending
                                 <span class="legend-dot ms-2" style="background:#b57cc0"/> places mentioned
                             </p>
                         </section>
@@ -247,15 +273,15 @@
                                 <xsl:choose>
                                     <xsl:when test="$transcriptionDiv/@type = 'print'">
                                         <span class="transcription-source badge-print"
-                                            title="OCR-Texterfassung aus der gedruckten Edition, siehe Metadaten/Gedruckt in">Transcribed from the printed edition (OCR)</span>
+                                            title="Text captured by OCR from the printed edition, see Printed in under Metadata">Transcribed from the printed edition (OCR)</span>
                                     </xsl:when>
                                     <xsl:when test="$transcriptionDiv/@type = 'original' and contains($transcriptionDiv/@resp, '#gemini')">
                                         <span class="transcription-source badge-machine"
-                                            title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span>
+                                            title="Automatically produced text (Kraken + Gemini), not checked against the scan">Machine transcription from the manuscript (Kraken + Gemini), unchecked</span>
                                     </xsl:when>
                                     <xsl:when test="$transcriptionDiv/@type = 'original'">
                                         <span class="transcription-source badge-manuscript"
-                                            title="Diplomatische Transkription der Handschrift">Transcribed from the manuscript (Transkribus)</span>
+                                            title="Diplomatic transcription of the manuscript">Transcribed from the manuscript (Transkribus)</span>
                                     </xsl:when>
                                     <xsl:otherwise/>
                                 </xsl:choose>
@@ -286,13 +312,13 @@
                             <xsl:choose>
                                 <xsl:when test="$transcriptionDiv//tei:lb">
                                     <div class="btn-group btn-group-sm mb-2" role="group"
-                                        aria-label="Textansicht">
+                                        aria-label="Text view">
                                         <button type="button" id="view-lines-btn"
                                             class="btn btn-outline-secondary active"
-                                            onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Zeilengenau</button>
+                                            onclick="document.getElementById('view-lines').classList.remove('d-none'); document.getElementById('view-flow').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-flow-btn').classList.remove('active');">Line by line</button>
                                         <button type="button" id="view-flow-btn"
                                             class="btn btn-outline-secondary"
-                                            onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Fließtext</button>
+                                            onclick="document.getElementById('view-flow').classList.remove('d-none'); document.getElementById('view-lines').classList.add('d-none'); this.classList.add('active'); document.getElementById('view-lines-btn').classList.remove('active');">Continuous text</button>
                                     </div>
                                     <div id="view-lines">
                                         <xsl:apply-templates select="$transcriptionDiv"/>
@@ -327,7 +353,7 @@
                         
                         <xsl:if test="tei:text//tei:div[@type = 'normalized']">
                             <details id="normalised-text" class="text-version mb-4">
-                                <summary>Normalisierter Text</summary>
+                                <summary>Normalized text</summary>
                                 <div>
                                     <xsl:apply-templates
                                         select="tei:text//tei:div[@type = 'normalized']"/>
@@ -352,11 +378,9 @@
                     </div>
                 </main>
 
-                <footer class="bg-dark text-white text-center py-3">
-                    <div class="container">
-                        <p class="mb-0"><a href="../letters.html">Back to the Letters</a></p>
-                    </div>
-                </footer>
+                <xsl:call-template name="site-footer">
+                    <xsl:with-param name="base" select="'../../'"/>
+                </xsl:call-template>
 
                 <!-- Related-letters block (neuro-symbolic suggestions, precomputed) -->
                 <script src="../../js/related.js"/>
@@ -405,7 +429,7 @@
                         letterPlaces.forEach(function (p) {
                             var isSent = p.kind === 'sent';
                             var marker = L.circleMarker(p.coords, isSent
-                                ? { radius: 8, color: '#143761', weight: 2, fillColor: '#1d4e89', fillOpacity: 0.85 }
+                                ? { radius: 8, color: '#7c2d16', weight: 2, fillColor: '#a03e22', fillOpacity: 0.85 }
                                 : { radius: 6, color: '#8a3a91', weight: 1.5, fillColor: '#b57cc0', fillOpacity: 0.75 }
                             ).addTo(map).bindPopup((isSent ? 'Sent from: ' : 'Mentioned: ') + p.label);
                             bounds.push(p.coords);
@@ -518,7 +542,7 @@
 
     <!-- Struck-through but legible text in the source. -->
     <xsl:template match="tei:del" mode="#default flowing">
-        <del class="letter-del" title="im Original gestrichen"><xsl:apply-templates mode="#current"/></del>
+        <del class="letter-del" title="struck through in the original"><xsl:apply-templates mode="#current"/></del>
     </xsl:template>
 
     <!-- Editorial comment inside the transcription (docs/TEI.md "Kommentare im Brieftext"):
@@ -545,7 +569,7 @@
     <!-- A manuscript page for which the text recognition returned nothing (machine
          transcriptions, scripts/htr/import_production.py) -->
     <xsl:template match="tei:gap[@reason = 'not-transcribed']" mode="#default flowing">
-        <span class="text-muted fst-italic">[Seite <xsl:value-of select="preceding-sibling::tei:pb[1]/@n"/> wurde von der Texterkennung nicht erfasst und fehlt]</span>
+        <span class="text-muted fst-italic">[Page <xsl:value-of select="preceding-sibling::tei:pb[1]/@n"/> was not captured by the text recognition and is missing]</span>
     </xsl:template>
 
     <!-- Template for rs elements: using an attribute value template -->
@@ -579,7 +603,7 @@
                      <bibl> element with the same title/author/idno shape - only the corpus-facing
                      @type on <rs> differs, not the underlying register structure. -->
                 <xsl:when test="$rsType = ('witness', 'manuscript') and empty($rsKey)">
-                    <xsl:text>Handschrift, nicht identifiziert</xsl:text>
+                    <xsl:text>Manuscript, not identified</xsl:text>
                 </xsl:when>
                 <xsl:when test="$rsType = ('bibl', 'witness', 'manuscript')">
                     <xsl:variable name="authors">

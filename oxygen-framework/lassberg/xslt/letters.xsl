@@ -3,6 +3,8 @@
     xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     exclude-result-prefixes="tei xs">
+
+    <xsl:include href="site-shell.xsl"/>
     
 
     <xsl:output method="html" indent="yes" doctype-system="about:legacy-compat"/>
@@ -20,61 +22,42 @@
             <head>
                 <meta charset="UTF-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-                <title>Letters - The Laßberg Project</title>
+                <title>Letters | The Laßberg Letters</title>
 
                 <!-- Bootstrap + DataTables CSS -->
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous"/>
                 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
 
                 <!-- Fonts & Icons -->
-                <link rel="preconnect" href="https://fonts.googleapis.com"/>
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
-                <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
                 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
 
                 <!-- Your site styles -->
                 <link href="../css/styles.css" rel="stylesheet"/>
+                <xsl:call-template name="site-icons">
+                    <xsl:with-param name="base" select="'../'"/>
+                </xsl:call-template>
             </head>
             <body>
-                <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-                    <div class="container">
-                        <a class="navbar-brand" href="../index.html">The Laßberg Letters</a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarNav">
-                            <ul class="navbar-nav ms-auto">
-                                <li class="nav-item"><a class="nav-link" href="../index.html">Welcome</a></li>
-                                <li class="nav-item"><a class="nav-link active" href="#">Letters</a></li>
-                                <li class="nav-item"><a class="nav-link" href="persons.html">Persons</a></li>
-                                <li class="nav-item"><a class="nav-link" href="places.html">Places</a></li>
-                                <li class="nav-item"><a class="nav-link" href="manuscripts.html">Manuscripts</a></li>
-                                <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
-                                <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg/blob/main/analysis/Jupyter%20Notebooks/lassberg-letters.ipynb" target="_blank">Data Analysis</a></li>
-                                <li class="nav-item"><a class="nav-link" href="https://github.com/michaelscho/lassberg" target="_blank">Repository</a></li>
-                                <li class="nav-item"><a class="nav-link" href="https://www.zotero.org/groups/6109140/joseph_von_laberg/library" target="_blank">Literature</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
+                <xsl:call-template name="site-nav">
+                    <xsl:with-param name="base" select="'../'"/>
+                    <xsl:with-param name="active" select="'letters'"/>
+                </xsl:call-template>
 
-                <header class="page-header py-5 bg-light text-center">
+                <header class="page-header">
                     <div class="container">
-                        <h1 class="display-5">Letters</h1>
-                        <p class="lead text-muted">A comprehensive, filterable register of correspondence from the Laßberg collection.</p>
+                        <h1>Letters</h1>
+                        <p class="page-lede">The register of Laßberg's correspondence. Entries with a transcription link to the letter page.</p>
                     </div>
                 </header>
 
-                <main class="py-5">
+                <main class="pb-4">
                     <div class="container">
-                        <div class="card shadow-sm mb-3">
-                            <div class="card-body">
-                                <label for="global-search" class="form-label small text-muted mb-1">Search across letters, persons, places and literature</label>
+                        <div class="site-search">
+                            <label for="global-search" class="form-label">Search across letters, persons, places and literature</label>
                                 <input type="search" class="form-control" id="global-search" placeholder="e.g. a name, a place, a title, or a word from a letter..." autocomplete="off"/>
                                 <div id="letter-search-results" class="list-group mt-2 d-none"></div>
-                            </div>
                         </div>
-                        <div class="card shadow-sm">
+                        <div class="card register-card">
                             <div class="card-header bg-light p-3">
                                 <div class="row gy-2 gx-3 align-items-center">
                                     <div class="col-lg col-md-4"><input type="text" class="form-control form-control-sm" id="filter-id" placeholder="Filter by ID..."/></div>
@@ -127,11 +110,9 @@
                     </div>
                 </main>
 
-                <footer class="bg-dark text-white text-center py-3">
-                    <div class="container">
-                        
-                    </div>
-                </footer>
+                <xsl:call-template name="site-footer">
+                    <xsl:with-param name="base" select="'../'"/>
+                </xsl:call-template>
 
                 <!-- JS libs -->
                 <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
@@ -304,7 +285,7 @@
                     <!-- Left Stack -->
                     <div class="col-md-6">
                         <div class="detail-section mb-3">
-                            <strong>Signatur: </strong>
+                            <strong>Shelfmark: </strong>
                             <span class="text-muted">
                                 <xsl:value-of select="normalize-space(tei:note[@type='signatur'])"/>
                             </span>
@@ -326,7 +307,7 @@
                     <!-- Right Stack -->
                     <div class="col-md-6">
                         <div class="detail-section mb-3">
-                            <strong>Druck: </strong>
+                            <strong>Printed in: </strong>
                             <xsl:variable name="pub" select="tei:note[@type='published_in']"/>
                             <xsl:choose>
                                 <xsl:when test="$pub/@target">
@@ -357,7 +338,7 @@
                         
                         <xsl:if test="tei:note[@type='transcription']">
                             <div class="detail-section mb-3">
-                                <strong>Transkription: </strong>
+                                <strong>Transcription: </strong>
                                 <xsl:for-each select="tei:note[@type='transcription']">
                                     <xsl:if test="position() &gt; 1"><br/></xsl:if>
                                     <xsl:choose>
@@ -368,13 +349,13 @@
                                     </xsl:choose>
                                     <xsl:choose>
                                         <xsl:when test="@ana = 'gt'">
-                                            <span class="badge bg-success ms-2" title="Jede Zeile am Scan geprüft und korrigiert">Ground Truth</span>
+                                            <span class="badge bg-success ms-2" title="Every line checked against the scan and corrected">Ground Truth</span>
                                         </xsl:when>
                                         <xsl:when test="@ana = 'unchecked'">
-                                            <span class="badge bg-warning text-dark ms-2" title="Automatisch erzeugter Text (Kraken + Gemini), nicht am Scan geprüft und nicht korrigiert">Maschinell, ungeprüft</span>
+                                            <span class="badge bg-warning text-dark ms-2" title="Automatically produced text (Kraken + Gemini), not checked against the scan and not corrected">Machine, unchecked</span>
                                         </xsl:when>
                                         <xsl:when test="@ana = 'silver'">
-                                            <span class="badge bg-secondary ms-2" title="Vollständiger Text, nicht zeilenweise am Scan geprüft">Silberstandard (ungeprüft)</span>
+                                            <span class="badge bg-secondary ms-2" title="Complete text, not checked line by line against the scan">Silver standard (unchecked)</span>
                                         </xsl:when>
                                     </xsl:choose>
                                 </xsl:for-each>
@@ -386,16 +367,16 @@
                 <hr class="my-2"/>
                 
                 <!-- SUMMARY -->
-                <h6>Zusammenfassung</h6>
+                <h6>Summary</h6>
                 <p class="text-muted small mb-3">
                     <xsl:choose>
                         <xsl:when test="$letterDoc">
                             <xsl:value-of select="normalize-space(string($summary))"/>
                         </xsl:when>
-                        <xsl:otherwise>Keine Zusammenfassung verfügbar.</xsl:otherwise>
+                        <xsl:otherwise>No summary available.</xsl:otherwise>
                     </xsl:choose>
                     <xsl:text> </xsl:text>
-                    <span class="fst-italic">(Diese Zusammenfassung wurde automatisch erstellt.)</span>
+                    <span class="fst-italic">(This summary was generated automatically.)</span>
                 </p>
                 
                 <!-- MENTIONED ENTITIES -->
@@ -408,7 +389,7 @@
                         <button class="accordion-button collapsed" type="button"
                             data-bs-toggle="collapse" data-bs-target="#acc-{$key}-collapse-persons"
                             aria-expanded="false" aria-controls="acc-{$key}-collapse-persons">
-                            Erwähnte Personen
+                            Persons mentioned
                         </button>
                     </h2>
                     <div id="acc-{$key}-collapse-persons" class="accordion-collapse collapse"
@@ -450,7 +431,7 @@
                         <button class="accordion-button collapsed" type="button"
                             data-bs-toggle="collapse" data-bs-target="#acc-{$key}-collapse-places"
                             aria-expanded="false" aria-controls="acc-{$key}-collapse-places">
-                            Erwähnte Orte
+                            Places mentioned
                         </button>
                     </h2>
                     <div id="acc-{$key}-collapse-places" class="accordion-collapse collapse"
@@ -489,7 +470,7 @@
                         <button class="accordion-button collapsed" type="button"
                             data-bs-toggle="collapse" data-bs-target="#acc-{$key}-collapse-objs"
                             aria-expanded="false" aria-controls="acc-{$key}-collapse-objs">
-                            Handschriften
+                            Manuscripts
                         </button>
                     </h2>
                     <div id="acc-{$key}-collapse-objs" class="accordion-collapse collapse"
@@ -533,7 +514,7 @@
                                     </li>
                                 </xsl:for-each>
                                 <xsl:if test="not($resolvedWitnesses) and not($resolvedBibl[@type='charter'])">
-                                    <li class="text-muted">Keine Handschriften-/Druckexemplare verzeichnet.</li>
+                                    <li class="text-muted">No manuscripts or printed copies recorded.</li>
                                 </xsl:if>
                             </ul>
                         </div>
@@ -546,7 +527,7 @@
                         <button class="accordion-button collapsed" type="button"
                             data-bs-toggle="collapse" data-bs-target="#acc-{$key}-collapse-lit"
                             aria-expanded="false" aria-controls="acc-{$key}-collapse-lit">
-                            Erwähnte Literatur
+                            Literature mentioned
                         </button>
                     </h2>
                     <div id="acc-{$key}-collapse-lit" class="accordion-collapse collapse"
@@ -554,7 +535,7 @@
                         <div class="accordion-body">
                             
                             <!-- Historical Sources -->
-                            <strong>Historische Quellen</strong>
+                            <strong>Historical sources</strong>
                             <ul class="list-unstyled">
                                 <xsl:for-each select="$resolvedBibl[@type='historicalSource']">
                                     <li class="mb-2">
@@ -601,7 +582,7 @@
                             
                             
                             <!-- Contemporary Literature -->
-                            <strong>Zeitgenössische Literatur</strong>
+                            <strong>Contemporary literature</strong>
                             <ul class="list-unstyled mb-0">
                                 <xsl:for-each select="$resolvedBibl[@type='contemporaryPublication']">
                                     <li class="mb-2">
