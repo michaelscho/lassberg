@@ -6,6 +6,10 @@
 
 PYTHON := .venv-infra/bin/python
 
+# Local settings (NEO4J_PASSWORD) come from the gitignored .env, if it exists.
+-include .env
+export NEO4J_PASSWORD
+
 .PHONY: htr-import blb-harvest blb-alto blb-match blb-download blb-apply transkribus-gt hsp hsp-mirror hsp-index hsp-export test-network all parse embed cluster graph rdf sparql explore frontend cmif graph-json status status-write test clean
 
 all: parse embed cluster graph rdf explore

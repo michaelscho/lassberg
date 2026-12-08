@@ -198,6 +198,10 @@ direkt hinter dem `<rs>` ein `<note type="commentary" resp="…">`. Die Briefsei
 Marker „[Anm.]“ mit dem Kommentar als Tooltip, nie als Fließtext. Die normalisierte Fassung,
 Übersetzung und Zusammenfassung enthalten keine solchen Notizen.
 
+Ist die Identifizierung selbst unsicher, trägt das `<rs>` zusätzlich `cert="low"`, und der
+Kommentar nennt den Grund (Beispiel: „Heimenstein“ in lassberg-letter-2363.xml, verknüpft mit
+lassberg-place-0317). Ohne `@cert` gilt eine Verknüpfung als gesichert.
+
 ```xml
 die <rs type="manuscript" key="…#lassberg-witness-0100 …#lassberg-witness-0119">Handschrift</rs><note
     type="commentary" resp="#claude">Verknüpft mit Laßbergs Handschriften des Gauriel und der Minneburg;
@@ -355,6 +359,25 @@ eigenes Briefjournal), `aufbewahrungsort`/`aufbewahrungsinstitution`/`signatur` 
 (`none` | `internal` | `online`, s. Statusmodell Achse 3), `published_in` (Drucknachweis).
 Vereinzelt kommen `comment`, `iiif_manifest`, `iiif_canvas` hinzu. Leere Notes bleiben als leere
 Elemente stehen (Pipeline liest sie als „unbekannt", nicht als leeren String).
+
+**Unsichere Datierung** (seit 2026-12-08): Das Datum eines Briefes bleibt in `@when` das
+überlieferte Datum, auch wenn es zweifelhaft ist, weil CMIF an `<date>` nur `@when`, `@from`, `@to`,
+`@notBefore` und `@notAfter` kennt und kein `@cert`. Der Zweifel steht an drei Stellen. Im Register
+nennt der Text des `<date>` die Alternative in eckigen Klammern, und ein
+`<note type="dating" resp="#MiS">` begründet sie und enthält das alternative Datum als
+`<date when="…" cert="low">`. Die Website zeigt daraus „6 June 1834 (possibly 6 July 1834)". In der
+Briefdatei trägt das `<date>` im `<correspAction>` und in der `<dateline>` `cert="low"`. Hat sich
+der Schreiber vermutlich verschrieben, steht in der `<dateline>` zusätzlich
+`<choice><sic>…</sic><corr cert="low" resp="#MiS">…</corr></choice>`, gefolgt von einem
+`<note type="commentary">`. Die Briefseite zeigt nur den Wortlaut des `<sic>`.
+
+```xml
+<!-- lassberg-letters.xml, Brief 1781 -->
+<date when="1834-06-06">1834-06-06 [möglicherweise 1834-07-06]</date>
+<note type="dating" resp="#MiS">… vom <date when="1834-07-06" cert="low">6. Juli 1834</date> stammen könnte.</note>
+<!-- lassberg-letter-1781.xml -->
+Sonntags, <date when="1834-06-06" cert="low">6. <choice><sic>Juny</sic><corr cert="low" resp="#MiS">July</corr></choice> 1834</date>
+```
 
 **Transkription und Textqualität** (seit 2026-10-23): `<note type="transcription">` hält fest, dass
 zu einem Brief ein Volltext existiert, von wem er stammt (`@subtype`) und wie verlässlich er ist

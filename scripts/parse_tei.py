@@ -436,7 +436,7 @@ def parse_overall_register(path: Path, warnings: Warnings) -> dict:
 
 def parse_corresp_action(action: etree._Element | None) -> dict:
     if action is None:
-        return {"person": None, "place": None, "date": None, "date_precision": None}
+        return {"person": None, "place": None, "date": None, "date_precision": None, "date_text": None}
     persname = action.find(tei("persName"))
     placename = action.find(tei("placeName"))
     date_el = action.find(tei("date"))
@@ -446,11 +446,15 @@ def parse_corresp_action(action: etree._Element | None) -> dict:
         "place": bare_id(placename.get("key")) if placename is not None else None,
         "date": when,
         "date_precision": date_precision(when),
+        # Human-readable date, only set when it says more than @when (e.g. a possible misdating).
+        # Marked by a bracketed addition, e.g. "06.06.1834 [möglicherweise 06.07.1834]".
+        "date_text": (norm_ws(date_el.text) if date_el is not None and "[" in (date_el.text or "") else None),
     }
 
 
 TRANSCRIPTION_TYPES = {"original", "print"}
-EXCLUDE_INLINE_TAGS = {tei("fw"), tei("add")}
+# corr: proposed correction of a writer's slip (<choice><sic/><corr/></choice>), not letter text.
+EXCLUDE_INLINE_TAGS = {tei("fw"), tei("add"), tei("corr")}
 
 # Words the writer split at a line end ("Zurük=" <lb/> "kunft", "ver-" <lb/> "dient") are joined
 # again for search/embedding text. "=" and "¬" always mark such a split; "-" only counts when the
@@ -571,7 +575,8 @@ def parse_letter_file(path: Path, warnings: Warnings) -> dict:
     # not a data issue - checking anyway would flood warnings.log with non-actionable entries.
     if status in ("done", "reviewed", "published"):
         all_mentioned_ids = set(mentions["persons"]) | set(mentions["places"]) | set(mentions["works"]) | set(mentions["witnesses"])
-        stray_rs = rs_keys - all_mentioned_ids
+        # Objects (lassberg-objects.xml) have no cmif:mentions type and are not listed in the header.
+        stray_rs = {k for k in rs_keys - all_mentioned_ids if not k.startswith("lassberg-object-")}
         if stray_rs:
             warnings.add(
                 "rs-mentioned-mismatch",

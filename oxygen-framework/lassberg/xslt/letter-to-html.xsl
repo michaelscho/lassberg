@@ -29,13 +29,20 @@
                     else normalize-space(tei:teiHeader/tei:fileDesc/tei:titleStmt/tei:title)"/>
         <xsl:variable name="when"
             select="normalize-space(($regEntry/tei:correspAction[@type = 'sent']/tei:date)[1]/@when)"/>
-        <xsl:variable name="headDate"
+        <xsl:variable name="headDateMain"
             select="if ($when castable as xs:date)
                     then format-date(xs:date($when), '[D] [MNn] [Y]', 'en', (), ())
                     else if (matches($when, '^\d\d\d\d-\d\d$') and concat($when, '-01') castable as xs:date)
                     then format-date(xs:date(concat($when, '-01')), '[MNn] [Y]', 'en', (), ())
                     else if (matches($when, '^\d\d\d\d$')) then $when
                     else 'undated'"/>
+        <!-- Alternative date of a possibly misdated letter (register: note type="dating" with a
+             date inside, see docs/TEI.md "Unsichere Datierung"). -->
+        <xsl:variable name="altWhen" select="normalize-space(($regEntry/tei:note[@type = 'dating']/tei:date/@when)[1])"/>
+        <xsl:variable name="headDate"
+            select="if ($altWhen castable as xs:date)
+                    then concat($headDateMain, ' (possibly ', format-date(xs:date($altWhen), '[D] [MNn] [Y]', 'en', (), ()), ')')
+                    else $headDateMain"/>
         <xsl:variable name="headPlace"
             select="normalize-space(($regEntry/tei:correspAction[@type = 'sent']/tei:placeName)[1])[not(. = $unknown)]"/>
         <xsl:variable name="headSource"
@@ -554,6 +561,10 @@
     <xsl:template match="tei:note[@type = 'commentary']" mode="#default flowing">
         <sup class="letter-commentary" data-bs-toggle="tooltip" data-bs-placement="auto" title="{normalize-space(.)}">[Anm.]</sup>
     </xsl:template>
+
+    <!-- A possible slip of the writer: the text shows what the letter says (sic). The proposed
+         correction (corr) is not shown in the text and is explained in a commentary note. -->
+    <xsl:template match="tei:choice[tei:sic]/tei:corr" mode="#default flowing"/>
 
     <xsl:template match="tei:add" mode="#default flowing">
         <div class="letter-add"><xsl:apply-templates mode="#current"/></div>

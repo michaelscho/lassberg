@@ -64,6 +64,8 @@ def strip_tags_text(el):
     def walk(node):
         if not isinstance(node.tag, str):  # comment / processing instruction
             return
+        if node.tag == "{http://www.tei-c.org/ns/1.0}corr":  # proposed correction, not letter text
+            return
         if node.tag == "{http://www.tei-c.org/ns/1.0}lb":
             parts.append(LB_MARK)
         if node.text:

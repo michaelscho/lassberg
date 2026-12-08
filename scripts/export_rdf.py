@@ -341,7 +341,7 @@ def write_cmif_xml(repo_root: Path, base: Namespace, letters: list[dict], entiti
             pl.set("key", place)
             pl.text = places[place]["label"]
         if sent["date"]:
-            etree.SubElement(sent_action, "date", when=sent["date"]).text = sent["date"]
+            etree.SubElement(sent_action, "date", when=sent["date"]).text = sent.get("date_text") or sent["date"]
 
         received = letter["received"]
         if received["person"]:

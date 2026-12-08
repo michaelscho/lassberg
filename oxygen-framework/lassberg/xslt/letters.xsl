@@ -208,7 +208,11 @@
             </td>
             
             <td><xsl:value-of select="$key"/></td>
-            <td><xsl:value-of select="normalize-space(tei:correspAction[@type='sent']/tei:date/@when)"/></td>
+            <td><xsl:value-of select="normalize-space(tei:correspAction[@type='sent']/tei:date/@when)"/>
+                <xsl:if test="tei:note[@type='dating']/tei:date/@when">
+                    <xsl:text> (possibly </xsl:text><xsl:value-of select="(tei:note[@type='dating']/tei:date/@when)[1]"/><xsl:text>)</xsl:text>
+                </xsl:if>
+            </td>
             <td><xsl:apply-templates select="tei:correspAction[@type='sent']/tei:persName"/></td>
             <td><xsl:apply-templates select="tei:correspAction[@type='received']/tei:persName"/></td>
             <td><xsl:apply-templates select="tei:correspAction[@type='sent']/tei:placeName"/></td>
