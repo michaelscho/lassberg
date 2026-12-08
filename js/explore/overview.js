@@ -11,8 +11,8 @@
 
 let data = null;
 
-const ACCENT = "#1d4e89";      // site --accent: the data hue
-const TRACK = "#c9d5e3";       // lighter step of the same blue ramp: de-emphasized total
+const ACCENT = "#a03e22";      // site --accent: the data hue
+const TRACK = "#e6cfc7";       // lighter step of the same red ramp: de-emphasized total
 const SURFACE = "#ffffff";     // chart card surface (gaps/rings are drawn in this)
 
 async function loadData() {
@@ -77,7 +77,7 @@ function renderTimeline(svg, tooltip, years, corrYears, corrLabel) {
   for (let v = 0; v <= yMax; v += yMax / 2) {
     svg.appendChild(svgEl("line", {
       x1: CHART.left, x2: CHART.w - CHART.right, y1: y(v), y2: y(v),
-      stroke: "#e3e8ee", "stroke-width": 1,
+      stroke: "#e5e5e2", "stroke-width": 1,
     }));
     const tick = svgEl("text", { x: CHART.left - 6, y: y(v) + 4, "text-anchor": "end", class: "chart-tick" });
     tick.textContent = v.toLocaleString("en-US");
@@ -90,12 +90,10 @@ function renderTimeline(svg, tooltip, years, corrYears, corrLabel) {
     svg.appendChild(tick);
   }
 
-  // 4px rounded data-end, square baseline: path with rounded top corners only
-  function barPath(px, py, w, h) {
-    const r = Math.min(4, w / 2, h);
+  // plain rectangular column from the baseline up to the value
+  function barPath(px, py, w) {
     const base = CHART.top + plotH;
-    return `M${px},${base} L${px},${py + r} Q${px},${py} ${px + r},${py} L${px + w - r},${py} ` +
-           `Q${px + w},${py} ${px + w},${py + r} L${px + w},${base} Z`;
+    return `M${px},${base} L${px},${py} L${px + w},${py} L${px + w},${base} Z`;
   }
 
   const maxYearKey = yearKeys.find((yr) => years[yr] === maxVal);

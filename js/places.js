@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const mentions = node.attr('data-mentions');
         const radius = Number(node.attr('data-radius'));
         const marker = L.circleMarker([Number(lat), Number(lon)], {
-            radius: radius, color: '#143761', weight: 1.5, fillColor: '#1d4e89', fillOpacity: 0.6
+            radius: radius, color: '#7c2d16', weight: 1.5, fillColor: '#a03e22', fillOpacity: 0.6
         }).addTo(window.map).bindPopup(`${name} (${mentions} letters)`);
         placeMarkers[node.attr('data-key')] = marker;
     });

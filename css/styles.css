@@ -1,208 +1,504 @@
 /* =========================================================================
-   The Laßberg Letters — shared stylesheet
-   Used by index.html and both XSLT-generated shells (letters.xsl,
-   letter-to-html.xsl) via a relative <link>, so every rule here applies
-   across the welcome page, the register, and individual letter pages.
+   The Laßberg Letters: shared stylesheet
+   Loaded after Bootstrap by index.html, html/explore.html, html/project.html
+   and every XSLT-generated page (letters.xsl, persons.xsl, places.xsl,
+   manuscripts.xsl, letter-to-html.xsl).
+
+   Typography: Gentium (SIL) for headings, prose and the letter texts, because
+   it covers the combining overline, polytonic Greek and the other characters
+   that occur in the transcriptions. Source Sans 3 (Adobe) for navigation,
+   tables, forms and the Explore tools. Both are served from /fonts as the
+   unmodified upstream WOFF2 files (SIL Open Font License, see fonts/OFL-*).
    ========================================================================= */
 
-:root {
-    --ink: #1e2a38;          /* cool dark slate, not pure black */
-    --ink-muted: #5b6b7a;
-    --accent: #1d4e89;       /* muted archival blue instead of Bootstrap primary */
-    --accent-dark: #143761;
-    --paper: #f6f7f9;        /* soft cool off-white instead of stock Bootstrap grey */
-    --paper-alt: #eaedf2;
-    --rule: #d6dce4;
-    --manuscript: #3f6b5c;   /* muted green-teal: manuscript-sourced transcription */
-    --print-source: #8a6f45; /* muted brown: print/OCR-sourced transcription */
-    --footer-accent: #dcbf8a; /* warm gold on the dark footer — a classic navy/gold pairing */
+@font-face {
+    font-family: 'Gentium';
+    src: url('../fonts/Gentium-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
-/* --- FONTS & TYPOGRAPHY --- */
+@font-face {
+    font-family: 'Gentium';
+    src: url('../fonts/Gentium-Italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Gentium SemiBold stands in for bold: it is strong enough for emphasis in running text. */
+@font-face {
+    font-family: 'Gentium';
+    src: url('../fonts/Gentium-SemiBold.woff2') format('woff2');
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Sans 3';
+    src: url('../fonts/SourceSans3VF-Upright.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Sans 3';
+    src: url('../fonts/SourceSans3VF-Italic.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --ink: #1a1a1a;
+    --ink-muted: #5e5e5e;
+    --accent: #a03e22;       /* the red of Laßberg's painted shield (Cod. Donaueschingen 74, p. 1), darkened for
+                                text contrast. js/explore/overview.js, js/places.js and letter-to-html.xsl
+                                use the same value for data marks */
+    --accent-dark: #7c2d16;
+    --paper: #ffffff;
+    --paper-alt: #f4f4f2;    /* table stripes, filter bar */
+    --rule: #d9d9d6;
+    --manuscript: #3f6b5c;   /* transcription made from the manuscript */
+    --print-source: #8a6f45; /* transcription taken from a printed edition */
+    --machine: #8a4b00;      /* unchecked machine transcription */
+    --serif: 'Gentium', Georgia, 'Times New Roman', serif;
+    --sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+    /* Bootstrap reads these for body text and links */
+    --bs-body-font-family: var(--sans);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-dark);
+}
+
+/* --- BASE --- */
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
     color: var(--ink);
-    line-height: 1.7;
     background-color: var(--paper);
 }
 
-h1, h2, h3, h4, h5, h6, .navbar-brand {
-    font-family: 'Lora', serif;
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--serif);
+    font-weight: 400;
     color: var(--ink);
+    line-height: 1.25;
 }
 
-h2 {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.6rem;
-    margin-bottom: 1.5rem !important;
-    font-weight: 700;
-}
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.6rem; margin-top: 2.5rem; margin-bottom: 0.9rem; }
+h3 { font-size: 1.3rem; }
 
-/* --- NAVIGATION --- */
-.navbar.bg-dark {
-    background-color: var(--ink) !important;
-}
-
-.navbar-brand {
-    font-weight: 700;
-    font-size: 1.4rem;
-    letter-spacing: 0.01em;
-}
-
-/* --- FOOTER --- */
-footer {
-    background-color: var(--ink) !important;
-    font-size: 0.9rem;
-}
-
-footer a {
-    color: var(--footer-accent);
+main a, .accordion-body a, .site-footer a {
+    color: var(--accent);
     text-decoration: underline;
-    text-decoration-color: rgba(220, 191, 138, 0.4);
+    text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
 
-footer a:hover {
-    color: #fff;
-    text-decoration-color: currentColor;
-}
-
-/* --- MASTHEAD (replaces the old photo-hero) --- */
-.page-masthead {
-    padding: 4rem 0 3rem;
-    border-bottom: 1px solid var(--rule);
-    background-color: var(--paper-alt);
-    text-align: left;
-}
-
-.masthead-eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 0.8rem;
-    color: var(--accent);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.masthead-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-}
-
-.masthead-subtitle {
-    font-size: 1.15rem;
-    color: var(--ink-muted);
-    max-width: 40em;
-    margin-bottom: 0;
-}
-
-/* --- PAGE HEADER (letters.xsl / letter-to-html.xsl shells) --- */
-.page-header {
-    background-color: var(--paper-alt) !important;
-    border-bottom: 1px solid var(--rule);
-}
-
-/* --- MAIN CONTENT & SECTIONS --- */
-main p {
-    font-size: 1.05rem;
-    margin-bottom: 1.4rem;
-}
-
-main a, .accordion-body a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: rgba(29, 78, 137, 0.35);
-    text-underline-offset: 2px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-main a:hover, .accordion-body a:hover {
+main a:hover, .accordion-body a:hover, .site-footer a:hover {
     color: var(--accent-dark);
-    text-decoration-color: currentColor;
 }
+
+.text-muted { color: var(--ink-muted) !important; }
 
 .bg-light {
     background-color: var(--paper-alt) !important;
 }
 
-/* --- PROJECT GOALS (definition-list layout, replaces icon-circle cards) --- */
-.goals-section {
-    padding: 3rem 0;
+/* Bootstrap's rounded corners and shadows, reduced to plain edges */
+.form-control, .form-select, .alert, .list-group, .list-group-item:first-child,
+.list-group-item:last-child, .badge, .accordion-item, .accordion-button, .page-link {
+    border-radius: 2px !important;
 }
 
-.goals-list dt {
-    font-family: 'Lora', serif;
-    font-weight: 700;
-    color: var(--accent-dark);
-    margin-top: 1.5rem;
-    font-size: 1.05rem;
+.btn { --bs-btn-border-radius: 2px; }
+.btn-group-sm > .btn { --bs-btn-border-radius: 2px; }
+
+/* Bootstrap's default blue, replaced by the site colours */
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+    --bs-btn-disabled-bg: var(--accent);
+    --bs-btn-disabled-border-color: var(--accent);
+    --bs-btn-focus-shadow-rgb: 160, 62, 34;
 }
 
-.goals-list dt:first-child {
-    margin-top: 0;
+.pagination {
+    --bs-pagination-color: var(--ink);
+    --bs-pagination-hover-color: var(--accent-dark);
+    --bs-pagination-focus-color: var(--accent-dark);
+    --bs-pagination-focus-box-shadow: 0 0 0 2px rgba(160, 62, 34, 0.2);
+    --bs-pagination-active-bg: var(--ink);
+    --bs-pagination-active-border-color: var(--ink);
 }
 
-.goals-list dd {
-    margin-left: 0;
-    margin-bottom: 0;
-    color: var(--ink-muted);
+.form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.form-check-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(160, 62, 34, 0.2); }
+.card { --bs-card-border-radius: 2px; --bs-card-inner-border-radius: 1px; border-color: var(--rule); }
+.shadow-sm { box-shadow: none !important; }
+
+.form-control, .form-select { border-color: #b9b9b5; }
+
+.form-control:focus, .form-select:focus, .accordion-button:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(160, 62, 34, 0.2);
 }
 
-/* --- STATUS / DISCLAIMER --- */
-.alert-warning {
-    background-color: var(--paper-alt);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--accent);
+/* --- SITE HEADER AND NAVIGATION --- */
+.site-nav {
+    background-color: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.site-nav .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-family: var(--serif);
+    font-size: 1.45rem;
     color: var(--ink);
 }
 
-.disclaimer-band {
-    padding-top: 1.5rem;
+/* Laßberg's shield as painted into Cod. Donaueschingen 74, p. 1 (Badische Landesbibliothek) */
+.site-nav .brand-mark { height: 2.5rem; width: auto; }
+
+.site-nav .nav-link {
+    color: var(--ink-muted);
+    padding: 0.25rem 0;
+    margin-left: 1.5rem;
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav .nav-link:hover {
+    color: var(--ink);
+}
+
+.site-nav .nav-link.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+@media (max-width: 991.98px) {
+    .site-nav .nav-link { margin-left: 0; padding: 0.4rem 0; border-bottom: 0; }
+    .site-nav .nav-link.active { font-weight: 600; }
+}
+
+/* --- PAGE TITLE BLOCK --- */
+.page-header {
+    padding: 2.5rem 0 1.5rem;
+}
+
+.page-header h1 {
+    margin-bottom: 0.4rem;
+}
+
+.page-lede, .page-header .lead {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    max-width: 46rem;
+    margin-bottom: 0;
+}
+
+.page-crumb {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-crumb a { color: var(--ink-muted); }
+
+/* Head of a letter page, set like the head of a letter in a printed edition: number of the
+   letter, correspondents, place and date, shelfmark */
+.letter-head { padding-bottom: 0; margin-bottom: 1.5rem; }
+/* the rule is a pseudo-element so that it ends with the text column and not with the gutter */
+.letter-head .container::after { content: ""; display: block; border-bottom: 1px solid var(--ink); margin-top: 1.25rem; }
+.letter-head .page-crumb { display: flex; justify-content: space-between; align-items: baseline; }
+
+.letter-head .letter-id {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+    font-variant-numeric: oldstyle-nums;
+}
+
+.letter-head h1 { font-size: 2.1rem; margin-bottom: 0.25rem; }
+.letter-dateline { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin: 0 0 0.6rem; }
+.letter-source { color: var(--ink-muted); margin: 0; }
+
+/* Edition note and licence at the end of the metadata column */
+.letter-edition-note {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.6rem;
+}
+
+.letter-edition-note p { display: inline; }
+
+/* --- PROSE PAGES (welcome, project) --- */
+.prose {
+    max-width: 44rem;
+}
+
+.prose p, .prose li, .prose dd {
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    line-height: 1.55;
+}
+
+.prose p { margin-bottom: 1.1rem; }
+
+.prose h2:first-child { margin-top: 0; }
+
+.prose dl dt {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.22rem;
+    margin-top: 1rem;
+}
+
+.prose dl dd { margin-left: 0; margin-bottom: 0; }
+
+.prose p.prose-note {
+    font-family: var(--sans);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    margin: 0 0 2.25rem;
+}
+
+.prose p.prose-note strong { color: var(--ink); font-weight: 600; }
+
+/* Sections of the welcome and project pages: the heading stands in a margin column, a black
+   rule separates the sections */
+.hang {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 44rem);
+    column-gap: 3rem;
+    border-top: 1px solid var(--ink);
+    padding-top: 1rem;
+    margin-top: 2.5rem;
+}
+
+.hang > h2 { margin: 0; font-size: 1.5rem; }
+.hang .prose > p:first-child { margin-top: 0.15rem; }
+.hang .prose > :last-child { margin-bottom: 0; }
+
+@media (max-width: 991.98px) {
+    .hang { grid-template-columns: minmax(0, 1fr); }
+    .hang > h2 { margin-bottom: 0.75rem; }
+}
+
+/* Welcome page: title and contents on the left, a manuscript plate on the right */
+.opening { padding-top: 3rem; padding-bottom: 1rem; }
+.opening h1 { font-size: 2.6rem; margin-bottom: 0.5rem; }
+
+.plate { margin: 0; }
+.plate img, .portrait-inline img { width: 100%; height: auto; display: block; }
+
+.plate figcaption, .portrait-inline figcaption {
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .plate { margin-top: 1.5rem; }
+}
+
+.portrait-inline { float: right; width: 11rem; margin: 0.4rem 0 1rem 1.75rem; }
+
+@media (max-width: 575.98px) {
+    .portrait-inline { float: none; margin: 0 0 1.25rem; }
+}
+
+/* Table of contents with the size of each register */
+.contents { width: 100%; border-collapse: collapse; margin: 1.75rem 0 2rem; }
+.contents caption { caption-side: top; text-align: left; color: var(--ink); font-weight: 600; padding: 0 0 0.4rem; }
+.contents tr { border-top: 1px solid var(--rule); }
+.contents tr:last-child { border-bottom: 1px solid var(--rule); }
+.contents th, .contents td { padding: 0.55rem 0; vertical-align: baseline; }
+.contents th { width: 8.5rem; font-family: var(--serif); font-weight: 400; font-size: 1.25rem; }
+.contents th a { color: var(--ink); text-decoration: none; }
+.contents th a:hover { color: var(--accent); text-decoration: underline; }
+.contents td { color: var(--ink-muted); padding-right: 1rem; }
+
+.contents td.num {
+    width: 4.5rem;
+    padding-right: 0;
+    text-align: right;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-variant-numeric: oldstyle-nums tabular-nums;
+    white-space: nowrap;
+}
+
+/* Team and institution lists on the project page: name left, role and affiliation right */
+.fact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.fact-list li {
+    display: grid;
+    grid-template-columns: 17rem 1fr;
+    gap: 0.25rem 1.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+}
+
+.fact-list .fact-detail { color: var(--ink-muted); }
+
+@media (max-width: 767.98px) {
+    .fact-list li { grid-template-columns: 1fr; }
+}
+
+/* Under a margin heading the section rule already closes the list at the top */
+.hang .fact-list { border-top: 0; margin-bottom: 0; }
+.hang .fact-list li:first-child { padding-top: 0.2rem; }
+.hang .fact-list li:last-child { border-bottom: 0; }
+.hang .contact-cards { padding-top: 0.2rem; }
+
+/* Postal addresses in the contact section of the project page */
+.contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2.5rem;
+}
+
+.contact-cards address {
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .contact-cards { grid-template-columns: 1fr; }
+}
+
+/* --- FOOTER --- */
+.site-footer {
+    margin-top: 4rem;
+    padding: 2rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+}
+
+.site-footer .footer-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+}
+
+.site-footer .footer-head {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+}
+
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer li { margin-bottom: 0.3rem; line-height: 1.4; }
+
+.site-footer p { margin-bottom: 0.5rem; }
+
+/* Logos of the three institutions, each linked to its project page, and the funders as text */
+.footer-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 3rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.footer-logos img { height: 3.4rem; width: auto; display: block; }
+.footer-logos img.logo-seal { height: 4rem; }
+.footer-logos p { margin: 0 0 0 auto; max-width: 22rem; }
+
+@media (max-width: 767.98px) {
+    .footer-logos p { margin-left: 0; max-width: none; }
+}
+
+/* --- NOTICES --- */
+/* Neutral notice. The red machine-transcription banner keeps Bootstrap's alert-danger colours. */
+.alert-warning {
+    background-color: var(--paper-alt);
+    border: 1px solid var(--rule);
+    color: var(--ink);
 }
 
 /* =========================================================================
-   Letter transcription — diplomatic text and its apparatus
+   Letter transcription: diplomatic text and its apparatus
    ========================================================================= */
 
-#original-text, .collapsible-content {
-    font-family: 'Lora', serif;
-    font-size: 1.08rem;
-    line-height: 1.85;
+#original-text, .collapsible-content, details.text-version > div {
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    line-height: 1.6;
 }
 
-/* Source-of-transcription badge next to the "Original Text" heading */
+#original-text > h2 {
+    margin-top: 0;
+}
+
+/* Source of the transcription, set as a plain line under the "Original Text" heading */
 .transcription-source {
-    display: inline-block;
-    font-family: 'Roboto', sans-serif;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.2rem 0.55rem;
-    border-radius: 3px;
-    vertical-align: middle;
-    margin-left: 0.75rem;
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-top: 0.3rem;
+    color: var(--ink-muted);
 }
 
-.transcription-source.badge-manuscript {
-    color: var(--manuscript);
-    background-color: rgba(63, 93, 84, 0.12);
+.transcription-source.badge-manuscript { color: var(--manuscript); }
+.transcription-source.badge-machine { color: var(--machine); }
+.transcription-source.badge-print { color: var(--print-source); }
+
+#original-text .text-muted.small,
+#original-text .btn-group {
+    font-family: var(--sans);
 }
 
-.transcription-source.badge-machine {
-    color: #8a4b00;
-    background-color: rgba(214, 137, 16, 0.16);
-}
-
-.transcription-source.badge-print {
-    color: var(--print-source);
-    background-color: rgba(122, 106, 82, 0.14);
-}
-
-/* Epistolary formula elements (docs/TEI.md: opener/closer/dateline/salute/signed/address) —
-   deliberately understated: same voice as the surrounding prose, just grouped a little tighter
-   than body paragraphs so the formula reads as one unit. */
+/* Epistolary formula elements (docs/TEI.md: opener/closer/dateline/salute/signed/address):
+   same voice as the surrounding prose, grouped a little tighter than body paragraphs so the
+   formula reads as one unit. */
 .letter-opener, .letter-closer {
     margin: 0.9rem 0;
 }
@@ -221,33 +517,23 @@ main a:hover, .accordion-body a:hover {
     border-top: 1px solid var(--rule);
 }
 
-/* Archival apparatus (docs/TEI.md: <fw>/<add>) — deliberately not part of the
-   letter's own voice: sans-serif, muted, bracketed, smaller. */
+/* Archival apparatus (docs/TEI.md: <fw>/<add>) is not part of the letter's own voice:
+   sans-serif, muted and smaller. */
 .letter-fw, .letter-add {
-    font-family: 'Roboto', sans-serif;
-    font-size: 0.85rem;
+    font-family: var(--sans);
+    font-size: 0.92rem;
     font-style: normal;
+    line-height: 1.45;
     color: var(--ink-muted);
-    background-color: var(--paper-alt);
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    padding: 0.35rem 0.6rem;
-    margin: 0.5rem 0;
-    display: inline-block;
+    margin: 0.6rem 0;
 }
 
-.letter-fw::before {
-    content: "\2696\FE0E  ";
-    opacity: 0.6;
-}
-
-.letter-add::before {
-    content: "\21B3 ";
-    opacity: 0.6;
+.letter-fw p, .letter-add p {
+    margin: 0;
 }
 
 /* --- ENTITY SPANS --- */
-/* Subtle colored underline instead of solid highlighter backgrounds. */
+/* A coloured underline per entity type, no highlighter backgrounds. */
 span.rs-person, span.rs-place, span.rs-bibl, span.rs-object, span.rs-witness, span.rs-manuscript {
     background: none;
     padding: 0;
@@ -261,13 +547,12 @@ span.rs-place   { border-bottom-color: #8a3a91; }
 span.rs-bibl    { border-bottom-color: #3f7d4a; }
 span.rs-object  { border-bottom-color: #b8860b; }
 /* witness = a specific manuscript/print/charter exemplar (docs/TEI.md "Handschriften- und
-   Druckexemplare, Urkunden") - visually close to rs-bibl (both resolve into
-   lassberg-literature.xml) but a distinguishable shade to signal "specific copy, not the work". */
+   Druckexemplare, Urkunden"), close to rs-bibl but a distinguishable shade to signal
+   "specific copy, not the work". */
 span.rs-witness, span.rs-manuscript { border-bottom-color: #2b6e73; }
 
 #mapid {
     height: 300px;
-    border-radius: 4px;
     border: 1px solid var(--rule);
 }
 
@@ -277,26 +562,40 @@ span.rs-witness, span.rs-manuscript { border-bottom-color: #2b6e73; }
     top: 5rem;
     max-height: calc(100vh - 6rem);
     overflow-y: auto;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    border-left: 1px solid var(--rule);
+    padding-left: 1.5rem;
 }
 
-.letter-sidebar section {
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 0.9rem 1rem;
+@media (max-width: 991.98px) {
+    .letter-sidebar { position: static; max-height: none; border-left: 0; padding-left: 0; }
+}
+
+.letter-sidebar section + section {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.1rem;
 }
 
 .letter-sidebar h2 {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.4rem;
-    margin-bottom: 0.75rem !important;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+}
+
+.letter-sidebar h3 {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--ink-muted);
 }
 
 .letter-sidebar p {
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
+    overflow-wrap: anywhere;
 }
+
+.letter-sidebar strong { font-weight: 600; }
 
 .legend-dot {
     display: inline-block;
@@ -309,13 +608,11 @@ span.rs-witness, span.rs-manuscript { border-bottom-color: #2b6e73; }
 
 /* --- COLLAPSED TEXT VERSIONS (normalized / translation) --- */
 details.text-version summary {
-    font-family: 'Lora', serif;
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-family: var(--serif);
+    font-size: 1.6rem;
     color: var(--ink);
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 0.6rem;
-    margin-bottom: 1rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.8rem 0;
     cursor: pointer;
     list-style-position: outside;
 }
@@ -326,9 +623,8 @@ details.text-version summary:hover {
 
 details.text-version summary::after {
     content: " (click to expand)";
-    font-family: 'Roboto', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 400;
+    font-family: var(--sans);
+    font-size: 0.9rem;
     color: var(--ink-muted);
 }
 
@@ -347,40 +643,63 @@ details.text-version[open] summary::after {
 
 /* --- PERSONS / PLACES REGISTERS --- */
 .mention-badge {
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     color: var(--ink-muted);
     white-space: nowrap;
 }
 
 #places-map {
     height: 420px;
-    border-radius: 4px 4px 0 0;
+    border: 1px solid var(--rule);
 }
 
 a.place-map-link {
     text-decoration-style: dotted;
 }
 
-/* --- TABLES / ACCORDIONS (register page) --- */
-.card {
-    border-color: var(--rule);
+/* --- REGISTER PAGES: search field, filter bar, table --- */
+.site-search {
+    margin-bottom: 1.5rem;
 }
 
-.card.shadow-sm {
-    box-shadow: 0 1px 3px rgba(30, 42, 56, 0.08) !important;
+.site-search label {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.25rem;
+}
+
+/* The filter bar and the table share one frame without the card's box */
+.register-card {
+    border: 0;
+    background: none;
+}
+
+.register-card > .card-header {
+    background-color: var(--paper-alt) !important;
+    border: 1px solid var(--rule);
+    border-radius: 0 !important;
+}
+
+.register-card > .card-body {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.table {
+    --bs-table-striped-bg: var(--paper-alt);
+    --bs-table-hover-bg: #ebebe8;
+    font-variant-numeric: tabular-nums;
+}
+
+.table > thead th {
+    font-weight: 600;
+    border-bottom: 1px solid var(--ink);
 }
 
 .accordion-button:not(.collapsed) {
-    color: var(--accent-dark);
+    color: var(--ink);
     background-color: var(--paper-alt);
-}
-
-.accordion-button:focus {
-    box-shadow: 0 0 0 0.2rem rgba(29, 78, 137, 0.15);
-}
-
-.table-striped > tbody > tr:nth-of-type(odd) > * {
-    background-color: var(--paper-alt);
+    box-shadow: none;
 }
 
 /* Suppress DataTables' built-in dt-control marker (drawn via a CSS pseudo-element in
@@ -390,7 +709,7 @@ table.dataTable > tbody > tr.dt-hasChild td.dt-control:before {
     display: none !important;
 }
 
-/* Row expand/collapse control (register table) */
+/* Row expand/collapse control (register table): a bare chevron that turns when the row is open */
 .row-expand-btn {
     width: 1.75rem;
     height: 1.75rem;
@@ -398,28 +717,22 @@ table.dataTable > tbody > tr.dt-hasChild td.dt-control:before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--rule);
-    border-radius: 50%;
-    background-color: #fff;
+    border: 0;
+    background: none;
     color: var(--ink-muted);
     line-height: 1;
-    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .row-expand-btn:hover {
-    background-color: var(--paper-alt);
     color: var(--accent-dark);
-    border-color: var(--accent);
 }
 
 .row-expand-btn[aria-expanded="true"] {
-    background-color: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
+    color: var(--ink);
     transform: rotate(180deg);
 }
 
-/* --- SEARCH BOX (MiniSearch, see js/letters.js) --- */
+/* --- SEARCH BOX (MiniSearch, see js/search.js) --- */
 #letter-search-results {
     max-height: 320px;
     overflow-y: auto;
@@ -430,47 +743,46 @@ table.dataTable > tbody > tr.dt-hasChild td.dt-control:before {
 }
 
 #letter-search-results .search-kind {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 0.85rem;
     color: var(--ink-muted);
 }
 
 /* =========================================================================
-   Explore page (html/explore.html) — semantic search, cluster map,
-   graph & SPARQL, GraphRAG. Formerly frontend/style.css; everything here is
-   scoped to .explore-page / .explore-tabs so it can't leak into the
-   Bootstrap-driven register pages.
+   Explore page (html/explore.html): overview, semantic search, graph and
+   SPARQL, manuscripts, GraphRAG. Everything here is scoped to .explore-page
+   or .explore-tabs so it cannot leak into the register pages.
    ========================================================================= */
 
 nav.explore-tabs {
     display: flex;
-    gap: 0.5rem;
-    padding: 0 0.5rem;
-    background: var(--paper-alt);
-    border: 1px solid var(--rule);
-    border-radius: 6px 6px 0 0;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    border-bottom: 1px solid var(--rule);
     margin-bottom: 1.5rem;
 }
 
 nav.explore-tabs button {
     background: none;
     border: none;
-    border-bottom: 3px solid transparent;
-    padding: 0.6rem 1rem;
-    font-size: 1rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 0.5rem 0;
+    font-size: 1.0625rem;
     color: var(--ink-muted);
     cursor: pointer;
 }
 
+nav.explore-tabs button:hover { color: var(--ink); }
+
 nav.explore-tabs button.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    font-weight: 600;
+    color: var(--ink);
+    border-bottom-color: var(--ink);
 }
 
 .explore-panel { display: none; }
 .explore-panel.active { display: block; }
+
+.explore-page h2 { margin-top: 0; }
 
 .explore-page .search-box {
     display: flex;
@@ -482,8 +794,8 @@ nav.explore-tabs button.active {
 .explore-page .explore-panel textarea {
     flex: 1;
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
+    border: 1px solid #b9b9b5;
+    border-radius: 2px;
     font-size: 1rem;
 }
 
@@ -492,7 +804,7 @@ nav.explore-tabs button.active {
     color: white;
     border: none;
     padding: 0.5rem 1.25rem;
-    border-radius: 4px;
+    border-radius: 2px;
     font-size: 1rem;
     cursor: pointer;
 }
@@ -501,21 +813,20 @@ nav.explore-tabs button.active {
 .explore-page button.primary:disabled { background: var(--ink-muted); cursor: wait; }
 
 .explore-page .status {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--ink-muted);
     margin: 0.5rem 0;
+    max-width: 60rem;
 }
 
+/* Search hits and related letters: a ruled list, one entry per letter */
 .result-card, .rag-card {
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.6rem;
-    background: white;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.75rem 0;
 }
 
 .result-card .meta, .rag-card .meta {
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     color: var(--ink-muted);
     margin-bottom: 0.25rem;
 }
@@ -523,45 +834,41 @@ nav.explore-tabs button.active {
 .result-card .score, .rag-card .score {
     float: right;
     font-variant-numeric: tabular-nums;
-    color: var(--accent);
+    color: var(--ink-muted);
 }
 
-.result-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
-.result-card a:hover { text-decoration: underline; }
+.result-card a { font-weight: 600; }
 
-/* the matching passage (not the letter's opening line) - set apart like a quotation, since it's
-   an excerpt pulled from wherever in the letter the query actually matched */
+/* the matching passage (not the letter's opening line), set like a quotation because it is an
+   excerpt pulled from wherever in the letter the query matched */
 .result-snippet {
+    font-family: var(--serif);
+    font-size: 1.1rem;
     font-style: italic;
-    border-left: 2px solid var(--rule);
-    padding-left: 0.6rem;
     margin: 0.4rem 0 0;
 }
 
-/* Overview tab: stat strip, timeline chart, correspondent table, map */
+/* Overview tab: key figures, timeline chart, correspondent table, map */
 .stat-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-}
-
-.stat-tile {
-    flex: 1 1 9rem;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: white;
-    padding: 0.6rem 0.9rem;
+    gap: 0.5rem 2.5rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.9rem 0;
+    margin-bottom: 1.5rem;
 }
 
 .stat-label {
-    font-size: 0.78rem;
+    font-size: 0.92rem;
     color: var(--ink-muted);
 }
 
 .stat-value {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.2;
+    font-variant-numeric: lining-nums tabular-nums;
     color: var(--ink);
 }
 
@@ -570,64 +877,63 @@ nav.explore-tabs button.active {
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.75rem;
-    font-size: 0.9rem;
+    font-size: 0.98rem;
 }
 
 .filter-row select {
     max-width: 24rem;
     padding: 0.35rem 0.5rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
+    border: 1px solid #b9b9b5;
+    border-radius: 2px;
     background: white;
 }
 
+/* A chart or table block of the overview. overview.js draws gaps in white, so the surface
+   stays white. */
 .chart-card {
     position: relative;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: white;
-    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--rule);
+    padding: 1rem 0 0.5rem;
     margin-bottom: 1.25rem;
 }
 
 .chart-title {
-    font-size: 1rem;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    font-weight: 600;
     margin: 0 0 0.5rem;
-    border: none;
-    padding: 0;
 }
 
-/* the timeline SVG only - a bare ".chart-card svg" would also hit Leaflet's overlay/attribution
+/* the timeline SVG only: a bare ".chart-card svg" would also hit Leaflet's overlay/attribution
    SVGs inside the map card and blow them up to container width */
 #timeline-svg { width: 100%; height: auto; display: block; }
 
-.chart-tick { font-size: 11px; fill: var(--ink-muted); font-family: 'Roboto', sans-serif; }
-.chart-label { font-size: 11px; fill: var(--ink); font-weight: 600; font-family: 'Roboto', sans-serif; }
+.chart-tick { font-size: 11px; fill: var(--ink-muted); font-family: var(--sans); }
+.chart-label { font-size: 11px; fill: var(--ink); font-weight: 600; font-family: var(--sans); }
 
-.chart-legend { display: flex; gap: 1rem; font-size: 0.82rem; color: var(--ink-muted); }
+.chart-legend { display: flex; gap: 1rem; font-size: 0.9rem; color: var(--ink-muted); }
 .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
-.legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend-swatch { width: 12px; height: 12px; display: inline-block; }
 
 .chart-tooltip {
     position: absolute;
     background: var(--ink);
     color: white;
     padding: 0.4rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
+    font-size: 0.88rem;
     pointer-events: none;
     max-width: 260px;
     display: none;
     z-index: 10;
 }
 
-.chart-table summary { font-size: 0.82rem; color: var(--ink-muted); cursor: pointer; margin-top: 0.5rem; }
+.chart-table summary { font-size: 0.9rem; color: var(--ink-muted); cursor: pointer; margin-top: 0.5rem; }
 .chart-table div { max-height: 260px; overflow-y: auto; margin-top: 0.5rem; }
 
 .overview-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
+    gap: 0.5rem 2.5rem;
 }
 
 @media (max-width: 800px) {
@@ -639,17 +945,32 @@ nav.explore-tabs button.active {
 table.overview-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
 }
 table.overview-table th, table.overview-table td {
     border-bottom: 1px solid var(--rule);
-    padding: 0.3rem 0.4rem;
+    padding: 0.3rem 0.4rem 0.3rem 0;
     text-align: left;
     font-variant-numeric: tabular-nums;
 }
-table.overview-table th { position: sticky; top: 0; background: var(--paper-alt); }
+table.overview-table th {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    font-weight: 600;
+    border-bottom-color: var(--ink);
+}
 
-#overview-map { height: 420px; border-radius: 4px; }
+/* small "graph" link next to a name in the overview tables (js/explore/overview.js) */
+.explore-page a.badge {
+    font-size: 0.85rem;
+    font-weight: 400;
+    padding: 0;
+    margin-left: 0.4rem;
+    color: var(--ink-muted);
+}
+
+#overview-map { height: 420px; border: 1px solid var(--rule); }
 
 /* Graph tab: label autocomplete */
 .autocomplete-wrap { position: relative; flex: 1; display: flex; }
@@ -661,9 +982,9 @@ table.overview-table th { position: sticky; top: 0; background: var(--paper-alt)
     left: 0;
     right: 0;
     background: white;
-    border: 1px solid var(--rule);
-    border-radius: 0 0 6px 6px;
-    box-shadow: 0 4px 10px rgba(30, 42, 56, 0.12);
+    border: 1px solid #b9b9b5;
+    border-top: 0;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
     z-index: 20;
     max-height: 320px;
     overflow-y: auto;
@@ -680,22 +1001,28 @@ table.overview-table th { position: sticky; top: 0; background: var(--paper-alt)
     border: none;
     border-bottom: 1px solid var(--paper-alt);
     padding: 0.45rem 0.75rem;
-    font-size: 0.9rem;
+    font-size: 0.98rem;
     cursor: pointer;
 }
 
 .autocomplete-item:hover { background: var(--paper-alt); }
 
+.autocomplete-item .badge {
+    font-weight: 400;
+    color: var(--ink-muted);
+    padding: 0;
+}
+
 .expert-section { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.75rem; }
-.expert-section summary { color: var(--ink-muted); cursor: pointer; font-size: 0.9rem; }
+.expert-section summary { color: var(--ink-muted); cursor: pointer; font-size: 0.98rem; }
 .expert-section[open] summary { margin-bottom: 0.75rem; }
 
-/* GraphRAG LLM step */
+/* GraphRAG: LLM connection settings */
 .llm-settings-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 0.75rem;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     color: var(--ink-muted);
 }
 
@@ -703,16 +1030,16 @@ table.overview-table th { position: sticky; top: 0; background: var(--paper-alt)
 
 .llm-settings-grid input {
     padding: 0.4rem 0.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    font-size: 0.9rem;
+    border: 1px solid #b9b9b5;
+    border-radius: 2px;
+    font-size: 0.98rem;
 }
 
 .llm-settings-grid select {
     padding: 0.4rem 0.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    font-size: 0.9rem;
+    border: 1px solid #b9b9b5;
+    border-radius: 2px;
+    font-size: 0.98rem;
     background: white;
 }
 
@@ -720,29 +1047,28 @@ table.overview-table th { position: sticky; top: 0; background: var(--paper-alt)
 
 .llm-settings {
     border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: white;
     padding: 0.6rem 0.9rem;
     margin: 0.75rem 0;
 }
 
 .llm-settings summary {
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.98rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.llm-settings summary::after { content: "change"; margin-left: auto; color: var(--accent); font-size: 0.8rem; }
+.llm-settings summary::after { content: "change"; margin-left: auto; color: var(--accent); font-size: 0.9rem; }
 .llm-settings[open] summary::after { content: "hide"; }
 .llm-settings[open] summary { margin-bottom: 0.75rem; }
 
+/* connection state: grey untested, green ok, red error, amber waiting for a model choice */
 .llm-dot {
     width: 0.65rem;
     height: 0.65rem;
     border-radius: 50%;
-    background: #b5b0a6;
+    background: #b0b0ac;
     flex: none;
 }
 .llm-dot[data-state="ok"] { background: #2e7d4f; }
@@ -757,113 +1083,112 @@ table.overview-table th { position: sticky; top: 0; background: var(--paper-alt)
 .explore-page .llm-settings button:not(.primary),
 .explore-page .agent-chat .search-box button:not(.primary) {
     padding: 0.35rem 0.7rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-alt);
-    font-size: 0.85rem;
+    border: 1px solid #b9b9b5;
+    border-radius: 2px;
+    background: var(--paper);
+    font-size: 0.92rem;
     cursor: pointer;
 }
 .explore-page .llm-settings button:not(.primary):hover,
-.explore-page .agent-chat .search-box button:not(.primary):hover { background: var(--rule); }
+.explore-page .agent-chat .search-box button:not(.primary):hover { background: var(--paper-alt); }
 .explore-page .agent-chat .search-box button[hidden] { display: none; }
 
-.llm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.85rem; }
+.llm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.92rem; }
 
-.llm-result { font-size: 0.88rem; margin: 0.6rem 0 0.4rem; min-height: 1.2em; }
+.llm-result { font-size: 0.95rem; margin: 0.6rem 0 0.4rem; min-height: 1.2em; }
 .llm-result[data-state="ok"] { color: #2e7d4f; }
 .llm-result[data-state="error"] { color: #a13d3d; }
-.llm-result[data-state="choose"] { color: #8a4b00; }
+.llm-result[data-state="choose"] { color: var(--machine); }
 .llm-result[data-state="busy"] { color: var(--ink-muted); }
 
 .agent-working { font-style: italic; animation: llm-pulse 1.4s ease-in-out infinite; }
 
 .rag-card.llm-answer {
     white-space: pre-wrap;
-    border-left: 3px solid var(--accent);
 }
 
-/* GraphRAG research chat */
+/* GraphRAG research chat, set as a transcript: the question in semibold, the answer below it */
 .agent-chat {
     margin-top: 2rem;
     border-top: 1px solid var(--rule);
     padding-top: 1rem;
 }
 
-.agent-chat h3 { font-size: 1.1rem; }
+.agent-chat:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+
+.agent-chat h3 {
+    font-family: var(--sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.agent-chat h3 .badge {
+    font-size: 0.85rem;
+    font-weight: 400;
+    background: none !important;
+    color: var(--ink-muted);
+    padding: 0;
+}
+
+.agent-chat h3 .badge::before { content: "("; }
+.agent-chat h3 .badge::after { content: ")"; }
 
 .chat-log {
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: white;
-    padding: 0.75rem;
-    max-height: 480px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    max-height: 520px;
     overflow-y: auto;
     margin: 0.75rem 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.6rem;
 }
 
 .chat-msg {
-    max-width: 85%;
-    padding: 0.5rem 0.8rem;
-    border-radius: 8px;
+    max-width: 60rem;
     white-space: pre-wrap;
-    font-size: 0.95rem;
 }
 
 .chat-msg.user {
-    align-self: flex-end;
-    background: var(--accent);
-    color: white;
+    font-weight: 600;
 }
 
 .chat-msg.assistant {
-    align-self: flex-start;
-    background: var(--paper-alt);
-    border-left: 3px solid var(--accent);
     white-space: normal; /* rendered markdown blocks handle their own spacing */
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
 }
 
-.chat-msg.assistant .md p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.chat-msg.assistant .md p { margin: 0 0 0.6rem; }
 .chat-msg.assistant .md p:last-child { margin-bottom: 0; }
-.chat-msg.assistant .md h4 { font-size: 1rem; margin: 0.6rem 0 0.3rem; }
+.chat-msg.assistant .md h4 { font-family: var(--sans); font-weight: 600; font-size: 1.0625rem; margin: 0.6rem 0 0.3rem; }
 .chat-msg.assistant .md ul, .chat-msg.assistant .md ol { margin: 0 0 0.6rem; padding-left: 1.3rem; }
 .chat-msg.assistant .md li { margin-bottom: 0.25rem; }
 .chat-msg.assistant .md code {
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
+    background: var(--paper-alt);
     padding: 0 0.25rem;
     font-size: 0.85em;
 }
 .chat-msg.assistant .md pre {
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
+    background: var(--paper-alt);
     padding: 0.5rem;
     overflow-x: auto;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
 }
-.chat-msg.assistant .md a { color: var(--accent); }
 
 .chat-msg.error {
-    align-self: flex-start;
-    background: #fdf0ef;
-    border-left: 3px solid #a13d3d;
-    color: #7a2e2e;
+    color: #a13d3d;
 }
 
 .agent-trace {
-    align-self: stretch;
-    font-family: monospace;
-    font-size: 0.75rem;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.8rem;
     color: var(--ink-muted);
 }
 
 .agent-step {
-    padding: 0.1rem 0.5rem;
-    border-left: 2px solid var(--rule);
+    padding: 0.1rem 0 0.1rem 0.75rem;
     overflow-wrap: anywhere;
 }
 
@@ -881,34 +1206,33 @@ button.linklike:disabled { color: var(--ink-muted); cursor: not-allowed; }
 .model-row { display: flex; gap: 0.3rem; }
 .model-row input { flex: 1; min-width: 0; }
 .model-row button {
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--paper-alt);
+    border: 1px solid #b9b9b5;
+    border-radius: 2px;
+    background: var(--paper);
     padding: 0 0.6rem;
     cursor: pointer;
     font-size: 1rem;
 }
-.model-row button:hover { background: var(--rule); }
+.model-row button:hover { background: var(--paper-alt); }
 
 #sigma-container {
     width: 100%;
     height: 420px;
     border: 1px solid var(--rule);
-    border-radius: 6px;
     background: white;
 }
 
 table.sparql-results {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
 }
 table.sparql-results th, table.sparql-results td {
-    border: 1px solid var(--rule);
-    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.3rem 0.5rem 0.3rem 0;
     text-align: left;
 }
-table.sparql-results th { background: var(--paper-alt); }
+table.sparql-results th { font-weight: 600; border-bottom-color: var(--ink); }
 
 /* Transcription apparatus inline (catchword, deletion, editorial comment) */
 span.letter-fw-catch { color: #777; font-size: .85em; margin-left: .3em; }
