@@ -7,6 +7,51 @@
     <!-- Output HTML with indentation -->
     <xsl:output method="html" indent="yes"/>
 
+    <!-- The entry of a letter in the letter register -->
+    <xsl:function name="f:reg-letter" as="element()?">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:sequence select="(document('../../../data/register/lassberg-letters.xml')//tei:correspDesc[@key = $id])[1]"/>
+    </xsl:function>
+
+    <!-- "Sender to Recipient, 16 June 1834" for a letter of the register -->
+    <xsl:function name="f:letter-label" as="xs:string">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:variable name="e" select="f:reg-letter($id)"/>
+        <xsl:variable name="unknown" select="('', 'Unbekannt', 'unbekannt')"/>
+        <xsl:variable name="from" select="$e/tei:correspAction[@type = 'sent']/tei:persName/normalize-space(.)[not(. = $unknown)]"/>
+        <xsl:variable name="to" select="$e/tei:correspAction[@type = 'received']/tei:persName/normalize-space(.)[not(. = $unknown)]"/>
+        <xsl:variable name="when" select="normalize-space(($e/tei:correspAction[@type = 'sent']/tei:date)[1]/@when)"/>
+        <xsl:variable name="date" select="
+            if ($when castable as xs:date) then format-date(xs:date($when), '[D] [MNn] [Y]', 'en', (), ())
+            else if (matches($when, '^\d\d\d\d-\d\d$') and concat($when, '-01') castable as xs:date)
+            then format-date(xs:date(concat($when, '-01')), '[MNn] [Y]', 'en', (), ())
+            else if (matches($when, '^\d\d\d\d$')) then $when else 'undated'"/>
+        <!-- alternative date of a possibly misdated letter, as in the head of its own page -->
+        <xsl:variable name="altWhen" select="normalize-space(($e/tei:note[@type = 'dating']/tei:date/@when)[1])"/>
+        <xsl:variable name="alt" select="
+            if ($altWhen castable as xs:date)
+            then concat(' (possibly ', format-date(xs:date($altWhen), '[D] [MNn] [Y]', 'en', (), ()), ')') else ''"/>
+        <xsl:sequence select="
+            if (empty($e)) then $id
+            else concat(if (exists($from)) then string-join($from, ' and ') else 'Unknown sender', ' to ',
+                        if (exists($to)) then string-join($to, ' and ') else 'an unknown recipient', ', ', $date, $alt)"/>
+    </xsl:function>
+
+    <!-- A letter has a page of its own when it has a letter file -->
+    <xsl:function name="f:has-page" as="xs:boolean">
+        <xsl:param name="id" as="xs:string"/>
+        <xsl:sequence select="doc-available(concat('../../../data/letters/', $id, '.xml'))"/>
+    </xsl:function>
+
+    <xsl:function name="f:lang-name" as="xs:string">
+        <xsl:param name="code" as="xs:string?"/>
+        <xsl:sequence select="
+            if ($code = 'la') then 'Latin' else if ($code = 'gmh') then 'Middle High German'
+            else if ($code = 'goh') then 'Old High German' else if ($code = 'en') then 'English'
+            else if ($code = 'fr') then 'French' else if ($code = 'it') then 'Italian'
+            else if ($code = 'grc') then 'Greek' else string($code)"/>
+    </xsl:function>
+
     <!-- Main template: match the root TEI element -->
     <xsl:template match="/tei:TEI">
         <!-- Head of the letter, set like the head of a letter in a printed edition:
@@ -140,9 +185,7 @@
                         <section id="metadata" class="mb-4">
                             <h2 class="h5">Metadata</h2>
                             <p> <strong>Shelfmark: </strong> <xsl:value-of
-                                select="//tei:msIdentifier/tei:settlement"/>, <xsl:value-of
-                                select="//tei:msIdentifier/tei:repository"/>, <xsl:value-of
-                                select="//tei:msIdentifier/tei:idno[@type = 'signature']"/> </p>
+                                select="string-join((//tei:msIdentifier)[1]/(tei:settlement, tei:repository, tei:idno[@type = 'signature'])[normalize-space(.) != '']/normalize-space(.), ', ')"/> </p>
                             <xsl:if test="normalize-space(string-join(//tei:msIdentifier/tei:idno[@type = 'register-lassberg'], '')) != ''">
                                 <p>
                                     <strong>Register number (Laßberg): </strong>
@@ -180,10 +223,21 @@
                                     </a>
                                 </p>
                             </xsl:if>
-                            <!-- Edition note and licence from the publicationStmt of the letter file -->
-                            <xsl:if test="normalize-space(/tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt) != ''">
+                            <!-- Edition note (notesStmt/note[@type='edition'], in older files
+                                 publicationStmt/p) and licence (publicationStmt/availability) -->
+                            <xsl:variable name="fileDesc" select="/tei:TEI/tei:teiHeader/tei:fileDesc"/>
+                            <xsl:variable name="editionNote"
+                                select="$fileDesc/tei:notesStmt/tei:note[@type = 'edition'] | $fileDesc/tei:publicationStmt/tei:p"/>
+                            <xsl:variable name="licence" select="$fileDesc/tei:publicationStmt/tei:availability/tei:licence"/>
+                            <xsl:if test="normalize-space(string-join($editionNote, '')) != '' or exists($licence)">
                                 <div class="letter-edition-note">
-                                    <xsl:apply-templates select="/tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt"/>
+                                    <xsl:for-each select="$editionNote">
+                                        <p lang="de"><xsl:value-of select="normalize-space(.)"/></p>
+                                    </xsl:for-each>
+                                    <xsl:if test="exists($licence)">
+                                        <xsl:text> Licence: </xsl:text>
+                                        <xsl:apply-templates select="$licence[1]"/>
+                                    </xsl:if>
                                 </div>
                             </xsl:if>
                         </section>
@@ -199,12 +253,46 @@
                             </p>
                         </section>
 
+                        <!-- Place of the letter in the correspondence (correspDesc/correspContext,
+                             written by scripts/sync_corresp_context.py) -->
+                        <xsl:variable name="context" select="//tei:correspDesc/tei:correspContext/tei:ref"/>
+                        <xsl:if test="$context">
+                            <section id="context" class="mb-4">
+                                <h2 class="h5">In the correspondence</h2>
+                                <xsl:for-each-group select="$context" group-by="@type">
+                                    <h3 class="h6 mt-3">
+                                        <xsl:value-of select="
+                                            if (current-grouping-key() = 'replyTo') then 'Answers'
+                                            else if (current-grouping-key() = 'repliedBy') then 'Answered by'
+                                            else 'Letters mentioned'"/>
+                                    </h3>
+                                    <ul class="list-unstyled small mb-2">
+                                        <xsl:for-each select="current-group()">
+                                            <xsl:variable name="lid" select="substring-after(@target, '#')"/>
+                                            <li class="mb-1">
+                                                <xsl:choose>
+                                                    <xsl:when test="f:has-page($lid)">
+                                                        <a href="{$lid}.html"><xsl:value-of select="f:letter-label($lid)"/></a>
+                                                    </xsl:when>
+                                                    <xsl:otherwise>
+                                                        <xsl:value-of select="f:letter-label($lid)"/>
+                                                        <span class="text-muted"> (no text in the edition yet)</span>
+                                                    </xsl:otherwise>
+                                                </xsl:choose>
+                                            </li>
+                                        </xsl:for-each>
+                                    </ul>
+                                </xsl:for-each-group>
+                            </section>
+                        </xsl:if>
+
                         <!-- Mentioned entities (from teiHeader note[type=mentioned]) -->
                         <xsl:variable name="mentionedPersons" select="//tei:note[@type='mentioned']/tei:ref[@type='cmif:mentionsPerson']"/>
                         <xsl:variable name="mentionedPlaces" select="//tei:note[@type='mentioned']/tei:ref[@type='cmif:mentionsPlace']"/>
                         <xsl:variable name="mentionedBibl" select="//tei:note[@type='mentioned']/tei:ref[@type='cmif:mentionsBibl'][not(contains(@target, 'lassberg-manuscripts.xml'))]"/>
                         <xsl:variable name="mentionedManuscripts" select="//tei:note[@type='mentioned']/tei:ref[@type='cmif:mentionsBibl'][contains(@target, 'lassberg-manuscripts.xml')]"/>
-                        <xsl:if test="$mentionedPersons or $mentionedPlaces or $mentionedBibl or $mentionedManuscripts">
+                        <xsl:variable name="mentionedObjects" select="//tei:note[@type='mentioned']/tei:ref[@type='cmif:mentionsObject']"/>
+                        <xsl:if test="$mentionedPersons or $mentionedPlaces or $mentionedBibl or $mentionedManuscripts or $mentionedObjects">
                             <section id="mentioned" class="mb-4">
                                 <h2 class="h5">Mentioned in this letter</h2>
                                 <xsl:if test="$mentionedPersons">
@@ -246,6 +334,26 @@
                                                 <xsl:if test="$hspId != ''">
                                                     <xsl:text> </xsl:text>
                                                     <a href="https://handschriftenportal.de/search?hspobjectid={$hspId}" target="_blank" rel="noopener noreferrer">(HSP)</a>
+                                                </xsl:if>
+                                            </li>
+                                        </xsl:for-each>
+                                    </ul>
+                                </xsl:if>
+                                <xsl:if test="$mentionedObjects">
+                                    <h3 class="h6 mt-3">Objects</h3>
+                                    <ul class="list-unstyled small mb-2">
+                                        <xsl:for-each select="$mentionedObjects">
+                                            <xsl:variable name="obj" select="document('../../../data/register/lassberg-objects.xml')//tei:object[@xml:id = substring-after(current()/@target, '#')]"/>
+                                            <xsl:variable name="held" select="normalize-space($obj/tei:objectIdentifier/tei:idno[@type = 'inventory'])"/>
+                                            <xsl:variable name="wd" select="normalize-space($obj/tei:objectIdentifier/tei:idno[@type = 'wikidata'])"/>
+                                            <li class="mb-1">
+                                                <span lang="de" title="{normalize-space($obj/tei:desc)}">
+                                                    <xsl:value-of select="if ($obj) then normalize-space($obj/tei:objectIdentifier/tei:objectName) else normalize-space(tei:rs)"/>
+                                                </span>
+                                                <xsl:if test="$held != ''"><span class="text-muted"> (<xsl:value-of select="$held"/>)</span></xsl:if>
+                                                <xsl:if test="$wd != ''">
+                                                    <xsl:text> </xsl:text>
+                                                    <a href="{$wd}" target="_blank" rel="noopener noreferrer">(Wikidata)</a>
                                                 </xsl:if>
                                             </li>
                                         </xsl:for-each>
@@ -560,16 +668,96 @@
 
     <!-- Editorial comment inside the transcription (docs/TEI.md "Kommentare im Brieftext"):
          rendered as a marker with the comment as tooltip, never as running text. -->
-    <xsl:template match="tei:note[@type = 'commentary']" mode="#default flowing">
+    <xsl:template match="tei:note[@type = 'commentary']" mode="#default flowing" name="commentary-marker">
         <sup class="letter-commentary" data-bs-toggle="tooltip" data-bs-placement="auto" title="{normalize-space(.)}">[Anm.]</sup>
+    </xsl:template>
+
+    <!-- A comment on a block of verse stands behind the block in the file. Its marker is set at
+         the end of the last verse (see the tei:l templates), not on a line of its own. -->
+    <xsl:template match="tei:note[@type = 'commentary'][preceding-sibling::node()[not(self::text()[not(normalize-space())])][1][self::tei:lg or self::tei:quote[tei:lg]]]"
+        mode="#default flowing" priority="2"/>
+
+    <xsl:template name="verse-comment">
+        <xsl:variable name="block" select="(ancestor::tei:quote[tei:lg], ancestor::tei:lg[last()])[1]"/>
+        <xsl:if test=". is ($block//tei:l)[last()]">
+            <xsl:for-each select="$block/following-sibling::node()[not(self::text()[not(normalize-space())])][1][self::tei:note[@type = 'commentary']]">
+                <xsl:call-template name="commentary-marker"/>
+            </xsl:for-each>
+        </xsl:if>
     </xsl:template>
 
     <!-- A possible slip of the writer: the text shows what the letter says (sic). The proposed
          correction (corr) is not shown in the text and is explained in a commentary note. -->
     <xsl:template match="tei:choice[tei:sic]/tei:corr" mode="#default flowing"/>
 
+    <!-- An addition in the margin or without a stated place is set off as a block. It is a
+         span, because it can stand inside a paragraph. An addition above or below the line
+         stays in the running text. -->
     <xsl:template match="tei:add" mode="#default flowing">
-        <div class="letter-add"><xsl:apply-templates mode="#current"/></div>
+        <span class="letter-add" title="added{if (@place) then concat(' (', @place, ')') else ''}"><xsl:apply-templates mode="#current"/></span>
+    </xsl:template>
+
+    <xsl:template match="tei:add[@place = ('above', 'below', 'inline')]" mode="#default flowing">
+        <span class="letter-add-inline" title="added {@place} the line"><xsl:apply-templates mode="#current"/></span>
+    </xsl:template>
+
+    <!-- Uncertain reading, text supplied by the editor, text lost -->
+    <xsl:template match="tei:unclear" mode="#default flowing">
+        <span class="letter-unclear" title="uncertain reading"><xsl:apply-templates mode="#current"/></span>
+    </xsl:template>
+
+    <xsl:template match="tei:supplied" mode="#default flowing">
+        <span class="letter-supplied" title="lost in the original, supplied by the editor">[<xsl:apply-templates mode="#current"/>]</span>
+    </xsl:template>
+
+    <xsl:template match="tei:gap[@reason = ('damage', 'illegible')]" mode="#default flowing">
+        <span class="letter-gap" title="{if (@reason = 'damage') then 'text lost through damage' else 'illegible'}">[…]</span>
+    </xsl:template>
+
+    <!-- Passages in another language (docs/TEI.md "Fremdsprachige Stellen und Zitate") -->
+    <xsl:template match="tei:foreign" mode="#default flowing">
+        <span class="letter-foreign" lang="{@xml:lang}" title="{f:lang-name(@xml:lang)}"><xsl:apply-templates mode="#current"/></span>
+    </xsl:template>
+
+    <xsl:template match="tei:quote" mode="#default flowing">
+        <span class="letter-quote{if (@xml:lang) then ' letter-foreign' else ''}{if (tei:lg) then ' letter-quote-verse' else ''}">
+            <xsl:if test="@xml:lang">
+                <xsl:attribute name="lang" select="@xml:lang"/>
+                <xsl:attribute name="title" select="concat('Quotation, ', f:lang-name(@xml:lang))"/>
+            </xsl:if>
+            <xsl:apply-templates mode="#current"/>
+        </span>
+    </xsl:template>
+
+    <!-- Verse (docs/TEI.md "Verse und Gedichte"). The line view keeps the lines of the
+         manuscript: a group of verses is a block, and the line breaks come from lb. The reading
+         view sets one verse per line, the number of a poem above its first stanza and the
+         number of a stanza in front of it. All elements are spans, because verse can stand
+         inside a paragraph. -->
+    <xsl:template match="tei:lg">
+        <span class="letter-lg{if (@type) then concat(' letter-lg-', @type) else ''}">
+            <xsl:if test="@xml:lang"><xsl:attribute name="lang" select="@xml:lang"/></xsl:if>
+            <xsl:apply-templates mode="#current"/>
+        </span>
+    </xsl:template>
+
+    <xsl:template match="tei:lg" mode="flowing">
+        <span class="letter-lg letter-lg-reading{if (@type) then concat(' letter-lg-', @type) else ''}">
+            <xsl:if test="@xml:lang"><xsl:attribute name="lang" select="@xml:lang"/></xsl:if>
+            <xsl:apply-templates mode="#current"/>
+        </span>
+    </xsl:template>
+
+    <xsl:template match="tei:l">
+        <span class="letter-l"><xsl:apply-templates mode="#current"/><xsl:call-template name="verse-comment"/></span>
+    </xsl:template>
+
+    <xsl:template match="tei:l" mode="flowing">
+        <span class="letter-l letter-l-reading"><xsl:apply-templates mode="#current"/><xsl:call-template name="verse-comment"/></span>
+    </xsl:template>
+
+    <xsl:template match="tei:lg/tei:label" mode="#default flowing">
+        <span class="{if (following-sibling::tei:label) then 'letter-poem-no' else 'letter-stanza-no'}"><xsl:apply-templates mode="#current"/></span>
     </xsl:template>
 
     <!-- ============================================================================
@@ -613,7 +801,7 @@
     <xsl:function name="f:break-kind" as="xs:string">
         <xsl:param name="t" as="node()"/>
         <xsl:choose>
-            <xsl:when test="not($t/self::text()) or f:apparatus($t) or not(matches($t, concat('\p{L}', $hyphenAtEnd)))">
+            <xsl:when test="not($t/self::text()) or f:apparatus($t) or exists($t/ancestor::tei:l) or not(matches($t, concat('\p{L}', $hyphenAtEnd)))">
                 <xsl:sequence select="''"/>
             </xsl:when>
             <xsl:otherwise>
@@ -664,6 +852,15 @@
         </xsl:if>
     </xsl:template>
 
+    <!-- Inside verse the block of the lg already starts a new line: only a line break that has
+         text before it in the same group of verses is shown. -->
+    <xsl:template match="tei:lg//tei:lb" priority="1">
+        <xsl:variable name="lg" select="ancestor::tei:lg[1]"/>
+        <xsl:if test="exists(preceding::text()[normalize-space()][ancestor::tei:lg[1] is $lg])">
+            <br/>
+        </xsl:if>
+    </xsl:template>
+
     <xsl:template match="tei:lb" mode="flowing"/>
 
     <!-- Line view: a page break is a rule with the page number -->
@@ -685,18 +882,34 @@
         </xsl:if>
     </xsl:template>
 
+    <!-- <lb break="no"/> stands inside a word ("un" | "möglich"). The files often keep a blank
+         before the element, which must not separate the two halves in the reading view. -->
+    <xsl:function name="f:before-nobreak" as="xs:boolean">
+        <xsl:param name="t" as="node()"/>
+        <xsl:sequence select="exists($t/following::node()[not(self::text()[not(normalize-space())])][1][self::tei:lb[@break = 'no']])"/>
+    </xsl:function>
+    <xsl:function name="f:after-nobreak" as="xs:boolean">
+        <xsl:param name="t" as="node()"/>
+        <xsl:sequence select="exists($t/preceding::node()[not(self::text()[not(normalize-space())])][1][self::tei:lb[@break = 'no']])"/>
+    </xsl:function>
+
     <xsl:template match="text()" mode="flowing">
         <xsl:variable name="kind" select="f:break-kind(.)"/>
         <xsl:variable name="open" select="f:open-word(.)"/>
+        <xsl:variable name="t0" select="
+            if (f:before-nobreak(.) and f:after-nobreak(.)) then replace(., '^\s+|\s+$', '')
+            else if (f:before-nobreak(.)) then replace(., '\s+$', '')
+            else if (f:after-nobreak(.)) then replace(., '^\s+', '')
+            else string(.)"/>
         <xsl:choose>
             <!-- white space between the two halves of a divided word -->
-            <xsl:when test="not(normalize-space()) and exists($open)"/>
+            <xsl:when test="not(normalize-space()) and (exists($open) or f:before-nobreak(.) or f:after-nobreak(.))"/>
             <xsl:when test="not(normalize-space())"><xsl:value-of select="."/></xsl:when>
             <xsl:otherwise>
                 <xsl:variable name="s1" select="
-                    if ($kind = 'join') then replace(., $hyphenAtEnd, '')
-                    else if ($kind = 'compound') then replace(., $hyphenAtEnd, '-')
-                    else string(.)"/>
+                    if ($kind = 'join') then replace($t0, $hyphenAtEnd, '')
+                    else if ($kind = 'compound') then replace($t0, $hyphenAtEnd, '-')
+                    else $t0"/>
                 <!-- the second half of a divided word: no blank, and no repeated sign at the line start -->
                 <xsl:variable name="s2" select="if (exists($open)) then replace(replace($s1, '^\s+', ''), '^[=⸗]', '') else $s1"/>
                 <!-- a blank before punctuation that follows an inline element such as a name -->
@@ -782,13 +995,29 @@
         <xsl:variable name="rsKeyText">
             <xsl:choose>
                 <!-- Case for Person -->
-                <xsl:when test="$rsType = 'person'">
+                <xsl:when test="$rsType = 'person' and exists($rsKey)">
                     <xsl:value-of select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey]/tei:persName[1]/normalize-space()" separator=" / "/>
                 </xsl:when>
                 
                 <!-- Case for Place -->
-                <xsl:when test="$rsType = 'place'">
-                    <xsl:value-of select="document('../../../data/register/lassberg-places.xml')//tei:place[@xml:id = $rsKey]/tei:placeName/text()"/>
+                <xsl:when test="$rsType = 'place' and exists($rsKey)">
+                    <xsl:value-of select="document('../../../data/register/lassberg-places.xml')//tei:place[@xml:id = $rsKey]/tei:placeName/normalize-space(string-join(text(), ''))" separator=" / "/>
+                </xsl:when>
+
+                <!-- Object (lassberg-objects.xml) -->
+                <xsl:when test="$rsType = 'object' and exists($rsKey)">
+                    <xsl:value-of select="document('../../../data/register/lassberg-objects.xml')//tei:object[@xml:id = $rsKey]/tei:objectIdentifier/tei:objectName/normalize-space()" separator=" / "/>
+                </xsl:when>
+
+                <!-- Another letter (letter register) -->
+                <xsl:when test="$rsType = 'letter' and exists($rsKey)">
+                    <xsl:value-of select="for $k in $rsKey return f:letter-label($k)" separator=" / "/>
+                </xsl:when>
+                <xsl:when test="$rsType = 'letter'">
+                    <xsl:text>Letter, not identified or not preserved</xsl:text>
+                </xsl:when>
+                <xsl:when test="$rsType = ('person', 'place', 'object', 'bibl') and empty($rsKey)">
+                    <xsl:value-of select="concat(if ($rsType = 'person') then 'Person' else if ($rsType = 'place') then 'Place' else if ($rsType = 'object') then 'Object' else 'Work', ', not identified')"/>
                 </xsl:when>
                 
                 <!-- Manuscript (msDesc in lassberg-manuscripts.xml): "name – place, library, shelfmark" -->
@@ -809,30 +1038,32 @@
                     <xsl:text>Manuscript, not identified</xsl:text>
                 </xsl:when>
                 <xsl:when test="$rsType = ('bibl', 'witness', 'manuscript')">
-                    <xsl:variable name="authors">
-                        <xsl:for-each select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/(tei:author | tei:editor)[normalize-space(.) != '']">
-                            <xsl:variable name="authorRef" select="substring-after(@key, '#')"/>
-                            <xsl:variable name="authorName" select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $authorRef]/tei:persName/text()"/>
-                            <xsl:value-of select="if (normalize-space(string-join($authorName, '')) != '') then normalize-space(($authorName)[1]) else normalize-space(.)"/>
-                            <xsl:if test="self::tei:editor"> (ed.)</xsl:if>
-                            <xsl:if test="position() != last()">
-                                <xsl:text>; </xsl:text>
-                            </xsl:if>
-                        </xsl:for-each>
-                    </xsl:variable>
-
-                    <xsl:variable name="title" select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/tei:title"/>
-
-                    <xsl:if test="normalize-space($authors) != ''">
-                        <xsl:value-of select="normalize-space($authors)"/>
-                        <xsl:text>: </xsl:text>
-                    </xsl:if>
-
-                    <xsl:value-of select="$title"/>
-
-                    <xsl:if test="not(ends-with(normalize-space($title), '.'))">
-                        <xsl:text>.</xsl:text>
-                    </xsl:if>
+                    <!-- one "author: title." per linked entry, several entries divided by " / " -->
+                    <xsl:for-each select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]">
+                        <xsl:variable name="authors">
+                            <xsl:for-each select="(tei:author | tei:editor)[normalize-space(.) != '']">
+                                <xsl:variable name="authorRef" select="substring-after(@key, '#')"/>
+                                <xsl:variable name="authorName" select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $authorRef]/tei:persName/text()"/>
+                                <xsl:value-of select="if (normalize-space(string-join($authorName, '')) != '') then normalize-space(($authorName)[1]) else normalize-space(.)"/>
+                                <xsl:if test="self::tei:editor"> (ed.)</xsl:if>
+                                <xsl:if test="position() != last()">
+                                    <xsl:text>; </xsl:text>
+                                </xsl:if>
+                            </xsl:for-each>
+                        </xsl:variable>
+                        <xsl:variable name="title" select="normalize-space(string-join(tei:title, ' '))"/>
+                        <xsl:if test="normalize-space($authors) != ''">
+                            <xsl:value-of select="normalize-space($authors)"/>
+                            <xsl:text>: </xsl:text>
+                        </xsl:if>
+                        <xsl:value-of select="$title"/>
+                        <xsl:if test="not(ends-with($title, '.'))">
+                            <xsl:text>.</xsl:text>
+                        </xsl:if>
+                        <xsl:if test="position() != last()">
+                            <xsl:text> / </xsl:text>
+                        </xsl:if>
+                    </xsl:for-each>
                 </xsl:when>
 
 
@@ -856,12 +1087,26 @@
             <xsl:choose>
                 <!-- Case for Person -->
                 <xsl:when test="$rsType = 'person'">
-                    <xsl:for-each select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey]"><a href="{@ref}"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"/></a></xsl:for-each>
+                    <xsl:for-each select="document('../../../data/register/lassberg-persons.xml')//tei:person[@xml:id = $rsKey][normalize-space(@ref) != '']"><a href="{@ref}"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Logo_Gemeinsame_Normdatei_%28GND%29.svg" alt="GND Icon" height="12"/></a></xsl:for-each>
                 </xsl:when>
                 
                 <!-- Case for Place -->
                 <xsl:when test="$rsType = 'place'">
-                    <a href="{string(document('../../../data/register/lassberg-places.xml')//tei:place[@xml:id = $rsKey]/tei:placeName/@ref)}"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"/></a>
+                    <xsl:for-each select="document('../../../data/register/lassberg-places.xml')//tei:place[@xml:id = $rsKey]/tei:placeName[normalize-space(@ref) != '']"><a href="{@ref}"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"/></a></xsl:for-each>
+                </xsl:when>
+
+                <!-- Another letter: link to its page, if the edition has its text -->
+                <xsl:when test="$rsType = 'letter'">
+                    <xsl:for-each select="$rsKey[f:has-page(.)]">
+                        <a class="rs-letter-link" href="{.}.html" title="Open this letter">↗</a>
+                    </xsl:for-each>
+                </xsl:when>
+
+                <!-- Object: link to Wikidata, if the register has one -->
+                <xsl:when test="$rsType = 'object'">
+                    <xsl:for-each select="document('../../../data/register/lassberg-objects.xml')//tei:object[@xml:id = $rsKey]/tei:objectIdentifier/tei:idno[@type = 'wikidata']">
+                        <a href="{normalize-space(.)}" target="_blank" rel="noopener noreferrer"><img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Wikidata-logo.svg" alt="WIKIDATA Icon" height="12"/></a>
+                    </xsl:for-each>
                 </xsl:when>
                 
                 <!-- Case for manuscripts: link to the Handschriftenportal -->
@@ -873,12 +1118,13 @@
 
                 <!-- Case for Literature and Witness/Exemplar (see note above) -->
                 <xsl:when test="$rsType = ('bibl', 'witness', 'manuscript')">
-                    <xsl:variable name="link" select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]/tei:idno/text()"/>
-                    <xsl:if test="$link">
-                        <xsl:text></xsl:text>
-                        <a href="{$link}">📖</a>
-                        <xsl:text></xsl:text>
-                    </xsl:if>
+                    <!-- one link per linked entry: its first idno that is a URL -->
+                    <xsl:for-each select="document('../../../data/register/lassberg-literature.xml')//tei:bibl[@xml:id = $rsKey]">
+                        <xsl:variable name="link" select="(tei:idno/normalize-space(.)[starts-with(., 'http')])[1]"/>
+                        <xsl:if test="$link">
+                            <a href="{$link}">📖</a>
+                        </xsl:if>
+                    </xsl:for-each>
 
                 </xsl:when>
                 
@@ -895,14 +1141,22 @@
         <xsl:apply-templates/>
     </xsl:template>
 
-    <xsl:template match="//tei:ref">
+    <!-- A reference in the text that the edition resolves to a page of a digitised book
+         (docs/TEI.md "Seitengenaue Verweise auf Digitalisate") -->
+    <xsl:template match="//tei:ref" mode="#default flowing">
         <a>
             <xsl:if test="@target">
                 <xsl:attribute name="href">
                     <xsl:value-of select="@target"/>
                 </xsl:attribute>
             </xsl:if>
-            <xsl:apply-templates/>
+            <xsl:if test="ancestor::tei:text and starts-with(@target, 'http')">
+                <xsl:attribute name="class">letter-ref</xsl:attribute>
+                <xsl:attribute name="target">_blank</xsl:attribute>
+                <xsl:attribute name="rel">noopener noreferrer</xsl:attribute>
+                <xsl:attribute name="title">Open the page in the digitised copy</xsl:attribute>
+            </xsl:if>
+            <xsl:apply-templates mode="#current"/>
         </a>
     </xsl:template>
     

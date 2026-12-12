@@ -47,12 +47,15 @@ def text_of(el):
 # next line starts lower-case and not with und/oder ("Vor- <lb/> und Nachname" stays apart).
 # Same rule in src/build_search_index.py and scripts/parse_tei.py - change them together.
 LB_MARK = "\x00"
+NB_MARK = "\x01"
 _LINE_SPLIT_RX = re.compile(
     r"(?<=[^\W\d_])(?:[=¬]\s*\x00\s*[=¬-]?\s*(?=[^\W\d_])"
     r"|-\s*\x00\s*[=-]?\s*(?!(?:und|oder|u\.)\b)(?=[a-zäöüß]))")
 
 
 def join_line_splits(text: str) -> str:
+    # <lb break="no"/> stands inside a word: the blanks around it do not separate words
+    text = re.sub(r"\s*" + NB_MARK + r"\s*", "", text)
     return _LINE_SPLIT_RX.sub("", text).replace(LB_MARK, " ")
 
 
@@ -67,7 +70,7 @@ def strip_tags_text(el):
         if node.tag == "{http://www.tei-c.org/ns/1.0}corr":  # proposed correction, not letter text
             return
         if node.tag == "{http://www.tei-c.org/ns/1.0}lb":
-            parts.append(LB_MARK)
+            parts.append(NB_MARK if node.get("break") == "no" else LB_MARK)
         if node.text:
             parts.append(node.text)
         for child in node:

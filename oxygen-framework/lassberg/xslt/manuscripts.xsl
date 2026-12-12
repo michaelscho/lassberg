@@ -162,6 +162,9 @@
                         · <a href="explore.html?ms={$id}">Description in Explore</a></p>
                 </xsl:if>
                 <p class="small mb-2"><a href="explore.html?node={$id}" class="btn btn-outline-secondary btn-sm">Show network graph</a></p>
+                <xsl:for-each select="tei:note[@type = 'commentary']">
+                    <p class="small mt-2 mb-2" lang="de"><xsl:value-of select="normalize-space(.)"/></p>
+                </xsl:for-each>
                 <xsl:if test="@ana = 'needs-review'">
                     <div class="alert alert-warning py-2 px-3 small">This entry is still under review.
                         

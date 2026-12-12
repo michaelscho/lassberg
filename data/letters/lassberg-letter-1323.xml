@@ -5,10 +5,14 @@
         <fileDesc>
             <titleStmt>
                 <title>Brief von Joseph von Laßberg an Johann Adam Pupikofer (14.06.1829).</title>
-                <respStmt>
+                <respStmt xml:id="MiS">
                     <resp>Encoding to TEI</resp>
                     <resp>Processing, NER and Topic Modelling</resp>
                     <name>Michael Schonhardt</name>
+                </respStmt>
+                <respStmt xml:id="claude">
+                    <resp>Annotation, normalization, translation and summary (AI-generated)</resp>
+                    <name>Claude Fable 5.2 (Anthropic)</name>
                 </respStmt>
             </titleStmt>
             <publicationStmt>
@@ -16,8 +20,7 @@
                     Freiherr von Lassberg 1770-1855. Briefinventar und Prosopographie. Mit einer
                     Abhandlung zu Lassbergs Entwicklung zum Altertumsforscher. Die erste
                     geschlossene, wissenschaftlich fundierte Würdigung von Lassbergs Wirken und
-                    Werk. Beihefte zum Euphorion Heft 25/C. Heidelberg 1991.</bibl>. Briefe
-                    automatisiert mit GPT-3.5 normalisiert.</p>
+                    Werk. Beihefte zum Euphorion Heft 25/C. Heidelberg 1991.</bibl>. Textfassung auf Basis der Transkription in Transkribus. Normalisierung, Übersetzung und Zusammenfassung sind KI-erzeugt (siehe @resp der jeweiligen Fassung).</p>
             </publicationStmt>
             <sourceDesc>
                 <msDesc>
@@ -57,111 +60,47 @@
 
                 <!-- modelled using https://encoding-correspondence.bbaw.de/v1/CMIF.html as reference -->
                 <note type="mentioned">
-                    <ref type="cmif:mentionsBibl"
-                        target="../register/lassberg-literature.xml#lassberg-literature-0012"
-                        ><rs>Episcopatus Constantiensis Alemannicus sub metropoli Moguntina
-                        chronologice et diplomatice illustratus</rs></ref>
-                    <ref type="unknownType" target=""><rs>Unknown</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0509"
-                        ><rs>Thüringer (Adelsgeschlecht)</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0354"
-                        ><rs>Unbekannt</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0224"
-                        ><rs>Joseph Albrecht von Ittner</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0505"
-                        ><rs>Friedrich Schlegel</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0075"
-                        ><rs>Egbert Friedrich von Mülinen</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0288"
-                        ><rs>Ludwig Uhland</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0215"
-                        ><rs>Johann Rudolf Wyss</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0380"
-                        ><rs>Dalp</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0507"
-                        ><rs>Wilhelm von Orléans</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0170"
-                        ><rs>Jacob Grimm</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0134"
-                        ><rs>Georg Friedrich Benecke</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0260"
-                        ><rs>Karl Lachmann</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0145"
-                        ><rs>Gustav Schwab</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0508"
-                        ><rs>Konrad von Fußesbrunnen</rs></ref>
-                    <ref type="cmif:mentionsPerson" target=""><rs/></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0510"
-                        ><rs>Senn von Münsingen</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0511"
-                        ><rs>Heinrich von Signau</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0512"
-                        ><rs>Mechtild von Signau</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0506"
-                        ><rs>Ulrich von Langenstein</rs></ref>
-                    <ref type="cmif:mentionsPerson"
-                        target="../register/lassberg-persons.xml#lassberg-correspondent-0373"
-                        ><rs>Joseph von Laßberg</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0043"
-                        ><rs>Eppishausen</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0019"
-                        ><rs>Basel</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0178"
-                        ><rs>Schweiz</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0187"
-                        ><rs>Deutschland</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0230"
-                        ><rs>Kleinbasel</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0008"
-                        ><rs>Arbon</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0020"
-                        ><rs>Bern</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0134"
-                        ><rs>Schinznach</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0221"
-                        ><rs>Wasserburg</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0075"
-                        ><rs>Kassel</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0053"
-                        ><rs>Göttingen</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0022"
-                        ><rs>Berlin</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0231"
-                        ><rs>Schwendlenbad</rs></ref>
-                    <ref type="cmif:mentionsPlace"
-                        target="../register/lassberg-places.xml#lassberg-place-0232"
-                        ><rs>Schlosswil</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0043"><rs>Eppishausen</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-literature.xml#lassberg-literature-0264"><rs>Geschichte der Stadt und Landschaft Basel. 8 Bände</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0758"><rs>Peter Ochs</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0509"><rs>Thüringer (Adelsgeschlecht)</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0019"><rs>Basel</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0178"><rs>Schweiz</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0187"><rs>Deutschland</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0759"><rs>C. Türli (Kleinbasel, 1310)</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0335"><rs>Elsass</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0230"><rs>Kleinbasel</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0224"><rs>Joseph Albrecht von Ittner</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0166"><rs>Zürich</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0008"><rs>Arbon</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0505"><rs>Friedrich Schlegel</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0075"><rs>Niklaus Friedrich von Mülinen</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0306"><rs>Berner Handschrift des altfranzösischen Perceval</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0020"><rs>Bern</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0288"><rs>Ludwig Uhland</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0215"><rs>Johann Rudolf Wyss</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0134"><rs>Schinznach</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0380"><rs>Johann Felix Dalp</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-manuscripts.xml#lassberg-witness-0089"><rs>Wasserburger Codex</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0221"><rs>Wasserburg</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-literature.xml#lassberg-literature-0012"><rs>Episcopatus Constantiensis Alemannicus sub metropoli Moguntina chronologice et diplomatice illustratus</rs></ref>
+                    <ref type="cmif:mentionsBibl" target="../register/lassberg-literature.xml#lassberg-literature-0119"><rs>Willehalm von Orlens</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0075"><rs>Kassel</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0170"><rs>Jacob Grimm</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0053"><rs>Göttingen</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0134"><rs>Georg Friedrich Benecke</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0022"><rs>Berlin</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0260"><rs>Karl Lachmann</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0145"><rs>Gustav Schwab</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0373"><rs>Joseph von Laßberg</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0508"><rs>Konrad von Fußesbrunnen</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0754"><rs>Signau (Adelsgeschlecht)</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0231"><rs>Schwendlenbad</rs></ref>
+                    <ref type="cmif:mentionsPlace" target="../register/lassberg-places.xml#lassberg-place-0232"><rs>Schlosswil</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0510"><rs>Senn von Münsingen</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0511"><rs>Heinrich von Signau</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0512"><rs>Mechtild von Signau</rs></ref>
+                    <ref type="cmif:mentionsPerson" target="../register/lassberg-persons.xml#lassberg-correspondent-0506"><rs>Ulrich von Langenstein</rs></ref>
                 </note>
             </correspDesc>
         </profileDesc>
@@ -169,18 +108,20 @@
             <listChange>
                 <change when="2026-07-12" who="#status-migration" status="draft">Working transcription from manuscript scan (Transkribus), encoding not yet reviewed</change>
                 <!-- <change when="" who="" status="published">Final proofreading</change> -->
+                <change when="2026-12-11" who="#claude" status="draft">Annotation of persons, places, works and manuscripts completed</change>
             </listChange>
         </revisionDesc>
     </teiHeader>
     <text>
         <body>
             <div type="original" resp="#transkribus #MiS">
-                <p><rs type="place" key="../register/lassberg-places.xml#lassberg-place-0043"
-                    >E.</rs> am 14. Juny 1829. Ich bin lezthin mein lieber Freund und nachbar! noch
+                <opener><dateline><rs type="place" key="../register/lassberg-places.xml#lassberg-place-0043"
+                    >E.</rs> am <date when="1829-06-14">14. Juny 1829</date>.</dateline></opener>
+                <p>Ich bin lezthin mein lieber Freund und nachbar! noch
                     so taliter qualiter unter mein Dach gekommen, von dem Jupiter pluvius zwar noch
                     erreicht; aber nicht durchweicht, benezt aber nicht verlezt. Hier folgen die
-                    zwei lezten Ochsen, damit das achtgespan vollständig seie. Im lezten bande
-                    gefallt der herr obristzunftmeister mir nicht mer; das bestreben den schein
+                    zwei lezten <rs type="bibl" key="../register/lassberg-literature.xml#lassberg-literature-0264">Ochsen</rs>, damit das achtgespan vollständig seie. Im lezten bande
+                    gefallt der herr <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0758">obristzunftmeister</rs> mir nicht mer; das bestreben den schein
                     eines parteimannes von sich zu entfernen ist zu sichtbar, als daß nicht eine der
                     beabsichtigten entgegengesezte wirkung erfolgen sollte. R.J.P.! Was die <rs
                     type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0509"
@@ -188,8 +129,7 @@
                     dies, da wir einander so nahe wonen, besser zu einer mündlichen, als zu einer
                     epistolischen controverse, indessen danke ich Inen für den wiederspruch, der wie
                     ich hoffe, bei näherer verhandlung meine meinung nur noch mer bevestigen soll.
-                    Ich weiß wol daß <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0354">Düring</rs>
+                    Ich weiß wol daß Düring
                     nicht nur zu <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0019">Basel</rs>, sondern an
                     vielen orten in der <rs type="place"
@@ -199,18 +139,16 @@
                     häufig vorkommender tauf- und vor- name ist: aber wie viele duzend geschlechter
                     haben wir nicht [:selbst ser alte:], deren namen apellative und taufnamen sind?
                     Der <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0019"
-                    >Basler</rs> <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0354"
-                    >Türli-Türlin</rs> war aller warscheinlichkeit nach ein Elsässer, wo dieses
+                    >Basler</rs> <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0759">Türli-Türlin</rs> war aller warscheinlichkeit nach ein <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0335">Elsässer</rs>, wo dieses
                     geschlecht ursprünglich zu hause war. In <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0230">Kleinbasel</rs> sezten
                     sich immer gern auswärtige Edelleute und bildeten eine art von opposition gegen
-                    die republicanischen großBasler. Ich danke Inen viel mal, daß auch Sie, wie mein
+                    die republicanischen <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0019">großBasler</rs>. Ich danke Inen viel mal, daß auch Sie, wie mein
                     vorausgegangener teurer <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0224">Ittnerus</rs>
                     sagte, nicht nur für sich; sondern auch für Ire freunde lesen; das heisset ja
                     warhaft das beste mit einem teilen; ich werde es, wo ich immer kann zu erwiedern
-                    trachten. Das nobile Turegum, multarum copla rerum, will seine literar. schäze
+                    trachten. Das nobile <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0166">Turegum</rs>, multarum copla rerum, will seine literar. schäze
                     nicht von sich geben; auch ich habe noch nichts erhalten. vielleicht mit dem
                     heutigen <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0008">Arboner</rs> botten.
@@ -224,7 +162,7 @@
                     selbst enfüren; oder wie man von d. pferden sagt, mit mir selbst durchgehen
                     werde, und zwar bald; denn nach einem schreiben des alten biderben <rs
                     type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0075"
-                    >Mülinen</rs> dato 6 Junij könnten die <rs type="object" key="">franz. cod.</rs>
+                    >Mülinen</rs> dato 6 Junij könnten die <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0306" cert="low">franz. cod.</rs><note type="commentary" resp="#claude">Laßberg erwartet mehrere französische Handschriften der Berner Bibliothek. Sicher dazu gehört der altfranzösische Perceval, den Mülinen ihm nach dem Brief an Uhland aus denselben Tagen zusagte.</note>
                     von <rs type="place" key="../register/lassberg-places.xml#lassberg-place-0020"
                     >Bern</rs> bald in der <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0043">villa Eponis</rs>
@@ -240,23 +178,21 @@
                     ich mit dem besten willen, doch sobald nicht daran kommen kann, die wünsche des
                     <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0380">H. Dalp</rs>
-                    zu erfüllen. Mein neuer hausgenosse von <rs type="place"
+                    zu erfüllen. Mein <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0089">neuer hausgenosse</rs> von <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0221">Wasserburg</rs>. <rs
                     type="bibl" key="../register/lassberg-literature.xml#lassberg-literature-0012"
-                    >Der episcopatus Constantiensis</rs>. Die <rs type="object" key="">franz.
-                    msspte.</rs> aus <rs type="place"
+                    >Der episcopatus Constantiensis</rs>. Die <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0306" cert="low">franz.
+                    msspte.</rs><note type="commentary" resp="#claude">Laßberg erwartet mehrere französische Handschriften der Berner Bibliothek. Sicher dazu gehört der altfranzösische Perceval, den Mülinen ihm nach dem Brief an Uhland aus denselben Tagen zusagte.</note> aus <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0020">Bern</rs>. <rs
                     type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0288"
                     >Uhlands</rs> hierherkunft und noch eine ganze Litaney alter literarschulden,
                     multorum camelorum onus, wollen vorerst jr alteres recht haben; dann komme ich
                     erst an <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0380">H. Dalp</rs>;
-                    aber ich will und werde an in kommen, nur geduld! Von meiner erwerbung der <rs
-                    type="object" key="">cod.</rs> <rs type="place"
+                    aber ich will und werde an in kommen, nur geduld! Von meiner erwerbung der <rs type="manuscript" key="../register/lassberg-manuscripts.xml#lassberg-witness-0089">cod.</rs> <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0221">Wasserburg</rs>, bin
                     Ich dem publicum doch auch rechenschaft schuldig. Ich habe die literatur
-                    eingangs der II. abteilung des <rs type="person"
-                    key="../register/lassberg-persons.xml#lassberg-correspondent-0507">Wilhelm von
+                    eingangs der II. abteilung des <rs type="bibl" key="../register/lassberg-literature.xml#lassberg-literature-0119">Wilhelm von
                     Orlienz</rs>, etwa 200 verse abgeschrieben und an <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0288">Uhland</rs>
                     gesendet, von im sollen sie auch nach <rs type="place"
@@ -276,13 +212,13 @@
                     impromtu: vil liebü hern vnd fründ min! ich send vch hie ein rennerlin, wann es
                     soll rennen in dü lant durch das es vch wurd erkant, was ich vor kurzen stunden
                     altes nüv hab funden. da by einen schönen grüßz das rennerlin vch bringen müßz
-                    von dem alten Lazzbergäre, der schon so manig märe gelesen vnd gefunden hat, vnd
+                    von dem alten <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0373">Lazzbergäre</rs>, der schon so manig märe gelesen vnd gefunden hat, vnd
                     aber suchet frü und spat vnd dessen vast vnmüzzig ist, so lang im got sin leben
                     fristt etc. etc. Auch den <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0508">Conrad von
                     Fuozisbrunnen</rs> will h. v. <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0075">Mülinen</rs>
-                    schon gefunden haben. Er macht in zu einem <rs type="person">herren von
+                    schon gefunden haben. Er macht in zu einem <rs type="person" key="../register/lassberg-persons.xml#lassberg-correspondent-0754">herren von
                     Signau</rs> denen im XIII. iarhundert <rs type="place"
                     key="../register/lassberg-places.xml#lassberg-place-0231">Füzisbad</rs>
                     [:heutzutag <rs type="place"
@@ -299,84 +235,167 @@
                     >gemalin mechtild</rs> in 2r ehe einen <rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0506">Ulrich von
                     Langenstein</rs> heiratete. Es gehet doch nichts über die allzeitfertigen
-                    genealogen! Ich erwarte Sie morgen bei guter vormittagszeit, um mir die <rs
-                    type="object" key="">bücher</rs> auspaken zu helfen, die heute kommen sollen.
-                    Adieu! und viele grüsse an Ire hausgenossen! Totus quantustuus <rs type="person"
+                    genealogen! Ich erwarte Sie morgen bei guter vormittagszeit, um mir die bücher auspaken zu helfen, die heute kommen sollen.</p>
+                <closer><salute>Adieu! und viele grüsse an Ire hausgenossen! Totus quantustuus</salute> <signed><rs type="person"
                     key="../register/lassberg-persons.xml#lassberg-correspondent-0373"
-                    >Laßbergius</rs>. Soeben ist die <rs type="object" key="">bücherkiste</rs>
+                    >Laßbergius</rs>.</signed></closer>
+                <postscript><p>Soeben ist die bücherkiste
                     angekommen, sie ist groß und wiegt über 12 Ztr. es giebt also allerley zu
                     schauen, kommen Sie doch morgen; ich werde sie jnen in reihe und glieder
                     aufmarschirt vorstellen die bücher, darf ich bitten den einschluss d. morgigen
-                    boten zu besorgen? </p>
+                    boten zu besorgen? </p></postscript>
             </div>
-            <div type="normalized" resp="GPT3.5">
-                <p>E. am 14. Juni 1829. Ich bin letztens, mein lieber Freund und Nachbar, noch so
-                    taliter qualiter unter mein Dach gekommen, von dem Jupiter pluvius zwar noch
-                    erreicht; aber nicht durchweicht, benetzt aber nicht verletzt. Hier folgen die
-                    letzten Ochsen, damit das Achtgespann vollständig sei. Im letzten Band gefällt
-                    der Herr Obristzunftmeister mir nicht mehr; das Bestreben den Schein eines
-                    Parteimannes von sich zu entfernen ist zu sichtbar, als dass nicht eine der
-                    beabsichtigten entgegengesetzten Wirkung erfolgen sollte. R. J. P.! Was die
-                    Thüringer und das von mir über sie abgeleitete betrifft; so eignet sich dies, da
-                    wir einander so nah wohnen, besser zu einer mündlichen, als zu einer
-                    epistolischen Kontroverse, indessen danke ich Ihnen für den Widerspruch, der wie
-                    ich hoffe, bei näherer Verhandlung meine Meinung nur noch mehr befestigen soll.
-                    Ich weiß wohl, dass Thuring nicht nur zu Basel, sondern an vielen Orten in der
-                    Schweiz, ja selbst im übrigen Deutschland, ein häufig vorkommender Tauf- und
-                    Vorname ist: aber wie viele Dutzend Geschlechter haben wir nicht [selbst sehr
-                    alte:], deren Namen appellative und Taufnamen sind? Der Basler Türli-Türlin war
-                    aller Wahrscheinlichkeit nach ein Elsässer, wo dieses Geschlecht ursprünglich zu
-                    Hause war. In Kleinbasel setzten sich immer gern auswärtige Edelleute und
-                    bildeten eine Art von Opposition gegen die republikanischen Großbasler. Ich
-                    danke Ihnen vielmals, dass auch Sie, wie mein vorausgegangener, teurer Ittnerus
-                    sagte, nicht nur für sich; sondern auch für Ihre Freunde lesen; das heißt ja
-                    warhaft das Beste mit einem teilen; ich werde es, wo ich immer kann, zu erwidern
-                    trachten. Das nobile Turegum, multarum copia rerum, will seine literar. Schätze
-                    nicht von sich geben: auch ich habe noch nichts erhalten. Vielleicht mit dem
-                    heutigen Arboner Boten. Ich wünschte, dass Sie bei mir wären; der Augenblick des
-                    Auspackens ist immer einer der genussreichen, es geht mir dabei wie dem kürzlich
-                    verstorbenen Friedrich Schlegel mit den Speisen; zuerst verschlang er sie mit
-                    den Augen, und dann erst mit dem Mund. Dass mir die Ankunft der Bücher die
-                    Reiselust vertreiben konnte, glaube ich nicht; ich fühle eine solche Sehnsucht
-                    nach Veränderung meiner Lebensweise, dass ich wahrscheinlich einmal plötzlich
-                    mich selbst entführen; oder wie man von den Pferden sagt, mit mir selbst
-                    durchgehen werde. Und zwar bald; denn nach einem Schreiben des alten Biber
-                    Mühlinen ddto 6. Juni konnten die französischen Codices von Bern bald in der
-                    Villa Eponis anlangen, dann kommt Uhland und dann bin ich glebae und membranae
-                    adscriptus. H. v. Mühlinen schreibt mir auch, dass Professor Rudolf Wyss sehr
-                    krank im Bade zu Schinznach liege und man sehr um sein Leben fürchte. Sie sehen
-                    aus all dem, mein Bester! dass ich mit dem besten Willen doch sobald nicht daran
-                    kommen kann, die Wünsche des H. Dalp zu erfüllen. Mein neuer Hausgenosse von
-                    Wasserburg. Der Episcopatus Constantiensis. Die französischen Msptn. aus Bern.
-                    Uhlands Herkunft und noch eine ganze Liste alter literarischer Schulden,
-                    multorum camelorum onus, wollen vorerst ihr älteres Recht haben; dann komme ich
-                    erst an H. Dalp; aber ich will und werde an ihn kommen, nur Geduld! Von meiner
-                    Erwerbung der Codices Wasserburg bin ich dem Publikum doch auch Rechenschaft
-                    schuldig. Ich habe die Literatur eingangs der II. Abteilung des "Wilhelm von
-                    Orléans", etwa 200 Verse, abgeschrieben und an Uhland gesendet, von ihm sollen
-                    sie auch nach Kassel zu Jacob Grimm, nach Göttingen zu Benecke und nach Berlin
-                    zu Lachmann wandern: während dem Abschreiben ging mir die poetische Ader auf,
-                    und ich wollte die Sendung à la Schwab mit einigen Reimen begleiten; gab es aber
-                    wieder auf; weil sie mir beim Lesen nicht mehr so gut gefielen wie beim
-                    Hinschreiben. Dies war der Anfang der Improvisation: Viel lieber Herrn und
-                    Freund mein! Ich send euch hier ein Hürlein, wann es soll rennen in das Land,
-                    durch das es euch wurde erkannt, was ich vor kurzen Stunden altes Neues hab
-                    gefunden. Dazu einen schönen Gruß, das Hürlein muss euch bringen nütz von dem
-                    alten Lazzbergare, der schon so manig Mär und gelesen und gefunden hat, und aber
-                    sucht früh und spät und dessen fast unmäßig ist, so lang ihm Gott sein Leben
-                    fristt etc. etc. Auch den Conrad von Füeßbrunnen will H. v. Mühlinen schon
-                    gefunden haben. Er macht ihn zu einem Herrn von Signau, denen im 13. Jahrhundert
-                    das Füeßbad [heutzutage Schwendlenbad in der Pfarre Wyl bei Bern] angehörte und
-                    im 14. durch Heirat an die Sennen von Münsingen gelangte. Er könnte [sagt er]
-                    ein Sohn eines Freiherrn Heinrich von Signau gewesen sein, der 1200 lebte und
-                    dessen Gemahlin Mechthild in zweiter Ehe einen Ulrich von Langenstein heiratete.
-                    Es geht doch nichts über die allzeitfertigen Genealogen! Ich erwarte Sie morgen
-                    bei guter Vormittagszeit, um mir die Bücher auszupacken zu helfen, die heute
-                    kommen sollen. Adieu! und viele Grüße an Ihre Hausgenossen! Totus quantus tuus
-                    Laßbergius. Soeben ist die Bücherkiste angekommen, sie ist groß und wiegt über
-                    12 Zentner. Es gibt also allerlei zu schauen, kommen Sie doch morgen; ich werde
-                    sie Ihnen in Reihe und Glieder aufmarschiert vorstellen, die Bücher. Darf ich
-                    bitten, den Einschluss des morgigen Boten zu besorgen?</p>
+            <div type="normalized" resp="#claude">
+                <p>Eppishausen, am 14. Juni 1829.</p>
+                <p>Ich bin letzthin, mein lieber Freund und Nachbar, noch so taliter qualiter
+                    unter mein Dach gekommen, von dem Jupiter pluvius zwar noch erreicht, aber
+                    nicht durchweicht, benetzt, aber nicht verletzt. Hier folgen die zwei letzten
+                    Ochsen, damit das Achtgespann vollständig sei. Im letzten Bande gefällt der
+                    Herr Obristzunftmeister mir nicht mehr; das Bestreben, den Schein eines
+                    Parteimannes von sich zu entfernen, ist zu sichtbar, als dass nicht eine der
+                    beabsichtigten entgegengesetzte Wirkung erfolgen sollte. R.J.P.! Was die
+                    Thüringer und das von mir über sie Abgeleitete betrifft, so eignet sich dies,
+                    da wir einander so nahe wohnen, besser zu einer mündlichen als zu einer
+                    epistolischen Kontroverse. Indessen danke ich Ihnen für den Widerspruch, der,
+                    wie ich hoffe, bei näherer Verhandlung meine Meinung nur noch mehr befestigen
+                    soll. Ich weiß wohl, dass Düring nicht nur zu Basel, sondern an vielen Orten
+                    in der Schweiz, ja selbst im übrigen Deutschland ein häufig vorkommender Tauf-
+                    und Vorname ist; aber wie viele Dutzend Geschlechter haben wir nicht (selbst
+                    sehr alte), deren Namen Appellative und Taufnamen sind? Der Basler
+                    Türli-Türlin war aller Wahrscheinlichkeit nach ein Elsässer, wo dieses
+                    Geschlecht ursprünglich zu Hause war. In Kleinbasel setzten sich immer gern
+                    auswärtige Edelleute und bildeten eine Art von Opposition gegen die
+                    republikanischen Großbasler. Ich danke Ihnen vielmal, dass auch Sie, wie mein
+                    vorausgegangener teurer Ittnerus sagte, nicht nur für sich, sondern auch für
+                    Ihre Freunde lesen; das heißt ja wahrhaft das Beste mit einem teilen. Ich
+                    werde es, wo ich immer kann, zu erwidern trachten. Das nobile Turegum,
+                    multarum copla rerum, will seine literarischen Schätze nicht von sich geben;
+                    auch ich habe noch nichts erhalten, vielleicht mit dem heutigen Arboner Boten.
+                    Ich wünschte, dass Sie bei mir wären; der Augenblick des Auspackens ist immer
+                    einer der genussreichen. Es geht mir dabei wie dem kürzlich verstorbenen
+                    Friedrich Schlegel mit den Speisen: Zuerst verschlang er sie mit den Augen und
+                    dann erst mit dem Munde. Dass mir die Ankunft der Bücher die Reiselust
+                    vertreiben könnte, glaube ich nicht; ich fühle eine solche Sehnsucht nach
+                    Veränderung meiner Lebensweise, dass ich wahrscheinlich einmal plötzlich mich
+                    selbst entführen oder, wie man von den Pferden sagt, mit mir selbst durchgehen
+                    werde, und zwar bald; denn nach einem Schreiben des alten biederen Mülinen
+                    dato 6. Juni könnten die französischen Codices von Bern bald in der villa
+                    Eponis anlangen, dann kommt Uhland, und dann bin ich glebae und menbranae
+                    adscriptus. Herr von Mülinen schreibt mir auch, dass Professor Rudolf Wyss
+                    sehr krank im Bade zu Schinznach liege und man sehr für sein Leben fürchte.
+                    Sie sehen aus allem diesem, mein Bester, dass ich mit dem besten Willen doch
+                    sobald nicht daran kommen kann, die Wünsche des Herrn Dalp zu erfüllen. Mein
+                    neuer Hausgenosse von Wasserburg, der Episcopatus Constantiensis, die
+                    französischen Manuskripte aus Bern, Uhlands Hierherkunft und noch eine ganze
+                    Litanei alter Literarschulden, multorum camelorum onus, wollen vorerst ihr
+                    älteres Recht haben; dann komme ich erst an Herrn Dalp. Aber ich will und
+                    werde an ihn kommen, nur Geduld! Von meiner Erwerbung des Codex Wasserburg bin
+                    ich dem Publikum doch auch Rechenschaft schuldig. Ich habe die Literatur
+                    eingangs der II. Abteilung des Wilhelm von Orlens, etwa 200 Verse,
+                    abgeschrieben und an Uhland gesendet; von ihm sollen sie auch nach Kassel zu
+                    Jacob Grimm, nach Göttingen zu Benecke und nach Berlin zu Lachmann wandern.
+                    Während dem Abschreiben ging mir die poetische Ader auf, und ich wollte die
+                    Sendung à la Schwab mit einigen Reimen begleiten, gab es aber wieder auf, weil
+                    sie mir beim Lesen nicht mehr so gut gefielen wie beim Hinschreiben. Dies war
+                    der Anfang des Impromptu: vil liebü hern vnd fründ min! ich send vch hie ein
+                    rennerlin, wann es soll rennen in dü lant durch das es vch wurd erkant, was
+                    ich vor kurzen stunden altes nüv hab funden. da by einen schönen grüßz das
+                    rennerlin vch bringen müßz von dem alten Lazzbergäre, der schon so manig märe
+                    gelesen vnd gefunden hat, vnd aber suchet frü und spat vnd dessen vast
+                    vnmüzzig ist, so lang im got sin leben fristt etc. etc. Auch den Konrad von
+                    Fußesbrunnen will Herr von Mülinen schon gefunden haben. Er macht ihn zu einem
+                    Herren von Signau, denen im XIII. Jahrhundert Füzisbad (heutzutage
+                    Schwendlenbad in der Pfarre Wil bei Bern) angehörte und im XIV. durch Heirat
+                    an die Sennen von Münsingen gelangte. Er möchte (sagt er) ein Sohn eines
+                    Freiherrn Heinrich von Signau gewesen sein, der 1200 lebte und dessen Gemahlin
+                    Mechtild in zweiter Ehe einen Ulrich von Langenstein heiratete. Es geht doch
+                    nichts über die allzeit fertigen Genealogen! Ich erwarte Sie morgen bei guter
+                    Vormittagszeit, um mir die Bücher auspacken zu helfen, die heute kommen
+                    sollen.</p>
+                <p>Adieu, und viele Grüße an Ihre Hausgenossen! Totus quantustuus Laßbergius.</p>
+                <p>Soeben ist die Bücherkiste angekommen, sie ist groß und wiegt über 12 Zentner.
+                    Es gibt also allerlei zu schauen, kommen Sie doch morgen; ich werde sie Ihnen
+                    in Reihe und Glieder aufmarschiert vorstellen, die Bücher. Darf ich bitten,
+                    den Einschluss dem morgigen Boten zu besorgen?</p>
+            </div>
+            <div type="translation" resp="#claude">
+                <p>Eppishausen, 14 June 1829.</p>
+                <p>The other day, my dear friend and neighbour, I still got under my own roof
+                    after a fashion, caught by Jupiter Pluvius, it is true, but not soaked
+                    through, wetted but not harmed. Here follow the last two oxen of Ochs, so that
+                    the team of eight may be complete. In the last volume I no longer like the
+                    Chief Guild Master. His effort to rid himself of the appearance of a party man
+                    is too visible not to produce the opposite of the intended effect. May he rest
+                    in peace! As for the Thüringer family and what I have derived about them, this
+                    is better suited to a spoken than to an epistolary controversy, since we live
+                    so near to one another. Meanwhile I thank you for your contradiction, which,
+                    as I hope, will on closer discussion only confirm me the more in my opinion. I
+                    know well that Düring is a frequent baptismal and first name not only in Basel
+                    but in many places in Switzerland and even in the rest of Germany, but how
+                    many dozen families do we not have (even very old ones) whose names are
+                    appellatives and baptismal names? The Türli or Türlin of Basel was in all
+                    probability from Alsace, where this family was originally at home. Noblemen
+                    from elsewhere always liked to settle in Kleinbasel and formed a kind of
+                    opposition to the republican people of Grossbasel. I thank you many times that
+                    you too, as my late dear Ittner used to say, read not only for yourself but
+                    also for your friends, for that truly means sharing the best with someone. I
+                    shall try to return it wherever I can. Noble Zurich, rich in many things, will
+                    not part with its literary treasures. I too have received nothing yet, perhaps
+                    it will come with today's messenger from Arbon. I wish you were here with me,
+                    for the moment of unpacking is always one of the most enjoyable. It is with me
+                    as it was with the lately deceased Friedrich Schlegel and his food: he first
+                    devoured it with his eyes and only then with his mouth. I do not believe that
+                    the arrival of the books could drive away my wish to travel. I feel such a
+                    longing for a change in my way of life that one day I shall probably abduct
+                    myself all of a sudden or, as one says of horses, bolt with myself, and soon
+                    too, because according to a letter of the good old Mülinen dated 6 June the
+                    French codices from Bern could soon arrive at the villa Eponis, then Uhland
+                    comes, and then I am bound to the soil and to the parchment. Herr von Mülinen
+                    also writes to me that Professor Rudolf Wyss lies very ill at the baths of
+                    Schinznach and that his life is greatly feared for. You see from all this, my
+                    dear friend, that with the best will I cannot so soon get round to fulfilling
+                    the wishes of Mr Dalp. My new housemate from Wasserburg, the Episcopatus
+                    Constantiensis, the French manuscripts from Bern, Uhland's coming here and a
+                    whole litany of old literary debts, a load for many camels, first claim their
+                    older right, and only then do I come to Mr Dalp. But I will and shall come to
+                    him, only have patience! I also owe the public an account of my acquisition of
+                    the Wasserburg codex. I have copied the literary passage at the beginning of
+                    the second part of Wilhelm von Orlens, about 200 lines, and sent it to Uhland.
+                    From him it is to travel on to Jacob Grimm in Kassel, to Benecke in Göttingen
+                    and to Lachmann in Berlin. While I was copying, the poetic vein opened in me,
+                    and I wanted to accompany the parcel with a few rhymes in the manner of
+                    Schwab, but I gave it up again because they pleased me less in the reading
+                    than in the writing. This was the beginning of the impromptu. (There follow
+                    fourteen lines of verse in imitated Middle High German, in which the old
+                    "Lazzbergäre" sends his dear lords and friends a little courier that is to run
+                    through the lands, tell them what old novelty he has lately found and bring
+                    them a fair greeting from him, who has read and found so many a tale and still
+                    seeks early and late.) Herr von Mülinen claims to have found Konrad von
+                    Fußesbrunnen already, too. He makes him one of the lords of Signau, to whom
+                    Füzisbad (today Schwendlenbad in the parish of Schlosswil near Bern) belonged
+                    in the thirteenth century and from whom it passed by marriage to the Senn von
+                    Münsingen in the fourteenth. He may (so he says) have been a son of a Baron
+                    Heinrich von Signau who lived in 1200 and whose wife Mechtild took an Ulrich
+                    von Langenstein as her second husband. There is nothing like the ever-ready
+                    genealogists! I expect you tomorrow in good time in the morning, to help me
+                    unpack the books that are to come today.</p>
+                <p>Adieu, and many greetings to your household! Wholly yours, Laßbergius.</p>
+                <p>The chest of books has just arrived. It is large and weighs more than 12
+                    hundredweight, so there is all manner of things to look at. Do come tomorrow,
+                    and I shall present them to you drawn up in rank and file, the books. May I
+                    ask you to see that the enclosure goes with tomorrow's messenger?</p>
+            </div>
+            <div type="summary" resp="#claude">
+                <p>Laßberg schickt Johann Adam Pupikofer die beiden letzten Bände von Peter Ochs'
+                    Geschichte der Stadt und Landschaft Basel und will den Streit über das
+                    Geschlecht der Thüringer mündlich austragen. Er wartet auf Bücher aus Zürich,
+                    auf französische Handschriften aus Bern und auf den Besuch Ludwig Uhlands,
+                    weshalb er die Wünsche von Johann Felix Dalp noch nicht erfüllen kann. Aus dem
+                    Wasserburger Codex hat er etwa 200 Verse vom Anfang des zweiten Teils des
+                    Willehalm von Orlens für Uhland, Jacob Grimm, Georg Friedrich Benecke und Karl
+                    Lachmann abgeschrieben. Nach Niklaus Friedrich von Mülinen war Konrad von
+                    Fußesbrunnen ein Herr von Signau. Eine Nachschrift meldet die Ankunft der
+                    Bücherkiste.</p>
             </div>
         </body>
     </text>

@@ -22,6 +22,29 @@ umgekehrt** — mit Ausnahme des Absenders/Empfängers, der nur dann zusätzlich
 Notiz erscheint, wenn er dort auch tatsächlich namentlich erwähnt wird (z. B. in der
 Unterschriftszeile), nicht allein aufgrund seiner Rolle in `<correspAction>`.
 
+### Lizenz und Editionsvermerk im Kopf (seit 2026-12-11)
+
+Die Lizenz steht in `<publicationStmt>` hinter einem `<authority>`, weil TEI `<availability>` nur nach
+einer herausgebenden Stelle erlaubt. Der Vermerk zur Textgrundlage steht in
+`<notesStmt><note type="edition">`:
+
+```xml
+<publicationStmt>
+    <authority>Bridging the Gap: Die Laßberg-Korrespondenz</authority>
+    <availability>
+        <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
+    </availability>
+</publicationStmt>
+<notesStmt>
+    <note type="edition">Textfassung auf Basis der Transkription in Transkribus, …</note>
+</notesStmt>
+```
+
+893 Briefdateien haben diese Form. 232 ältere Dateien haben nur `<publicationStmt><p>…</p></publicationStmt>`
+ohne Lizenzangabe, was ebenfalls gültig ist. Die Briefseite zeigt den Vermerk und die Lizenz am Ende
+der Metadatenspalte, `<authority>` zeigt sie nicht. Geprüft wird gegen `tei_all.rng`. Am 2026-12-11
+waren 1106 von 1125 Briefdateien gültig.
+
 ### Die vier `<div>`-Fassungen
 
 | Rolle | Enthält `<rs>`-Markup? | `@type` | `@resp` |
@@ -56,6 +79,43 @@ gedruckte Vorlage stehen nebeneinander in `<sourceDesc>`) — der Unterschied li
 *welche* der beiden Quellen für die vorliegende Transkription tatsächlich abgetippt/erkannt wurde.
 `@type`/`@resp` am `<div>` sind daher die primäre Quelle der Wahrheit hierfür, `<lb>`-Präsenz ist
 das korroborierende Signal. Bei Unklarheit gilt: `resp="ocr"` → `type="print"`, nie `type="original"`.
+
+**Zwei Textzeugen in einer Datei (seit 2026-12-11):** Hat ein Brief eine Transkription der Handschrift
+und liegt zusätzlich der OCR-Text des Drucks vor, dann steht `<div type="original">` an erster Stelle
+und trägt als einzige Fassung das Markup. Der Drucktext folgt als letztes `<div type="print" resp="ocr">`
+ohne `<rs>`-Auszeichnung. Er dient der Prüfung der Transkription und wird auf der Website nicht
+angezeigt, weil alle Auswertungen die erste Transkriptions-Fassung nehmen. Bisher gilt das für
+`lassberg-letter-1532.xml`, dessen Drucktext der Import zuvor an die Datei von Brief 1531 angehängt
+hatte, und für die vier Horner-Briefe 0593, 0606, 0712 und 0838 (Auszüge bei Blümner 1891).
+
+**Drucktexte aus Einzelbrief-Scans (seit 2026-12-11):** Der gitignorierte Ordner `Briefeditionen/`
+enthält Scans gedruckter Editionen. Die Unterordner tragen Harris' Editionsnummer, die Dateien
+`NNNN_brief.pdf` die Harrisnummer des Briefs (`<note type="nummer_harris">` im Register). 94 solche
+Einzelbriefe sind als `<div type="print" resp="ocr">` mit Status `draft` eingespielt, 90 davon als
+neue Datei. Der Text wurde von einem Sprachmodell vom Seitenbild gelesen (`respStmt xml:id="claude"`)
+und nicht am Druck geprüft. Übernommen ist nur der Brieftext: Überschriften, Archivangaben, Regesten
+und Anmerkungen des Herausgebers fehlen, Anmerkungsziffern im Text sind entfernt, Ergänzungen des
+Herausgebers in eckigen Klammern stehen wie gedruckt. Zeilenumbrüche des Drucks sind nicht
+verzeichnet, am Zeilenende getrennte Wörter sind zusammengefügt. Die Schreibung folgt dem Druck, auch
+dort, wo der Herausgeber modernisiert (Dorneich ab dem zweiten Brief, Binder) oder Laßbergs Umlaute
+als Akut setzt (Brunhart: „fúr“, „gemálde“). Die neuen Dateien tragen `opener`, `closer` und
+`postscript`, aber keine `<rs>`-Auszeichnung. Der Editionsvermerk nennt den Druck und sagt, wenn der
+Druck nur Auszüge bietet. Arbeitsdateien und die Prüfliste liegen in `Briefeditionen/_import/`
+(`json/`, `build.py`, `check_json.py`, `import_report.tsv`).
+
+**Worttrennung am Zeilenende (`<lb break="no"/>`, präzisiert 2026-12-11):** Steht ein Trennzeichen
+in der Handschrift (`-`, `=`, `⸗`, `¬`), dann bleibt es in der Transkription stehen, und die
+Leseansicht fügt das Wort zusammen. Trennt die Handschrift ein Wort ohne Zeichen, oder wurde das
+Zeichen nicht transkribiert, dann trägt das `<lb>` das Attribut `break="no"`
+(`un <lb break="no" …/>möglich`). Das `<lb>` steht ohne Leerzeichen
+zwischen den beiden Worthälften. Die Briefdateien wurden am 2026-12-11 so bereinigt (167 Stellen in
+40 Dateien). Ein Leerzeichen an dieser Stelle bleibt trotzdem ohne Bedeutung, weil alle Auswertungen
+es entfernen: die Leseansicht (`letter-to-html.xsl`, Funktionen
+`f:before-nobreak` und `f:after-nobreak`), die Textextraktion für Pipeline und Suche
+(`scripts/parse_tei.py`, `src/build_search_index.py`) und die Druckfassung
+(`scripts/print_edition.py`, mit `.venv-infra/bin/python` aufrufen, weil der Satz mit Fußnoten auf
+der Seite WeasyPrint braucht). Die zeilengenaue Ansicht zeigt die beiden Worthälften unverändert
+auf zwei Zeilen.
 
 **Zitate in der normalisierten Fassung (Regel vom 2026-11-17):** Lateinische, mittelhochdeutsche
 und andere fremdsprachige Zitate bleiben in `<div type="normalized">` wörtlich wie in der
@@ -142,7 +202,8 @@ innerhalb des Transkriptions-`<div>`:
 | `<fw type="pageNum">` | Archivische Paginierung des Sammelbandes (nicht die Blattzählung der Handschrift selbst) |
 | `<fw type="number">` | Sonstige Registratur-/Journalnummern (Absender- wie Empfängerarchiv) |
 | `<fw type="docket">` | Rückvermerk/Dorsalnotiz — meist Ort, Datum und Absendername in Kurzform, oft vom Empfänger zur Ablage wiederholt |
-| `<add>` | Nachträglich hinzugefügter Vermerk, typischerweise die Antwortnotiz des Empfängers ("beantw. …") |
+| `<fw type="foreign">` | Zeilen einer ungeprüften Maschinentranskription, die nicht zum Brief gehören: Text anderer Stücke desselben Bandes, den die Zeilenerkennung mit erfasst hat, oder ein Platzhalter der Texterkennung. Sie bleiben bis zur Prüfung am Scan stehen und fehlen in der normalisierten Fassung (bisher nur `lassberg-letter-1764.xml`) |
+| `<fw type="docket"><add>…</add></fw>` | Nachträglich hinzugefügter Vermerk, typischerweise die Antwortnotiz des Empfängers ("beantw. …"). `<add>` steht seit 2026-12-11 in einem `<fw type="docket">`, weil TEI `<add>` nicht als Kind von `<div>` erlaubt |
 
 Beispiel (Anfang und Ende von `lassberg-letter-1015.xml` — die Zahlen "1264"/"163."/"No. 85." am
 Anfang entsprechen exakt der Archivsignatur aus `msIdentifier`; am Ende wiederholt der Empfänger
@@ -191,6 +252,24 @@ Eingangs- und Ablagevermerke des Empfängers am Briefkopf („Erhalten durch …
 der Absendername als Ablagevermerk) stehen wie Rückvermerke als `<fw type="docket">` vor dem
 `<opener>`, siehe Abschnitt „Archivalische Apparate“.
 
+### Öffentliche und interne Notizen (Regel vom 2026-12-11)
+
+Für Briefe und Register gilt dieselbe Unterscheidung.
+
+- `<note type="commentary">` ist der veröffentlichte Kommentar. Er ist für Leserinnen und Leser
+  geschrieben, steht auf Deutsch in ganzen Sätzen und nennt die Sache und ihre Quelle. Er
+  erscheint auf der Website (Briefseite als „[Anm.]“, Registerseiten in der Detailansicht), in
+  der Druckfassung und im Export. Im Handschriftenregister geht er als `schema:description` in
+  den Graphen und in das RDF.
+- `<note type="review">` ist die Arbeitsnotiz (Anlass des Eintrags, frühere Verknüpfungen,
+  offene Prüfungen, Abrufdaten). Sie erscheint nirgends und wird in einem Datenabzug für die
+  Veröffentlichung entfernt.
+- `<note type="edition">` im Literaturregister bleibt der öffentliche Hinweis auf Ausgaben.
+
+Eine Notiz ohne `@type` gibt es in den Registern nicht mehr. Die 125 älteren Notizen des
+Handschriftenregisters wurden am 2026-12-11 als `review` eingestuft. Ein Kommentar nennt keine
+Register-IDs, keine Anlagedaten und keine Bemerkungen zum Arbeitsablauf.
+
 ### Kommentare im Brieftext (`<note type="commentary">`)
 
 Muss eine Auszeichnung erläutert werden (unsichere Identifizierung, mögliche Alternative), steht
@@ -210,6 +289,124 @@ die <rs type="manuscript" key="…#lassberg-witness-0100 …#lassberg-witness-01
 
 Mehrere Schlüssel in einem `@key` sind auch bei Handschriften zulässig (wie bei Personen, s. u.).
 Eine Handschrift ohne Schlüssel erscheint auf der Briefseite als „Handschrift, nicht identifiziert“.
+
+### Zusätze des Schreibers (`<add place="…">`)
+
+Ein Zusatz, den der Schreiber selbst über der Zeile oder am Rand nachträgt, gehört zum Brieftext und
+steht als `<add>` mit `@place` an seiner Stelle im Absatz. `place="above"`, `"below"` und `"inline"`
+bleiben auf der Briefseite im laufenden Text, `place="margin"` wird als eigener Block abgesetzt
+(Beispiel: Laßbergs senkrecht geschriebene Randnotiz mit den Grüßen der Brüder Grimm in
+lassberg-letter-1802.xml). Ein `<add>` ohne `@place` bleibt den Vermerken des Empfängers vorbehalten
+(s. o. „Archivalische Apparate“).
+
+### Fremdsprachige Stellen und Zitate (`<foreign>`, `<quote>`) (seit 2026-12-12)
+
+Eine Wendung in einer anderen Sprache als der des Briefes steht in `<foreign xml:lang="…">`. Ein
+wörtliches Zitat steht in `<quote>`, bei einem fremdsprachigen Zitat mit `@xml:lang`. Die Quelle
+eines Zitats nennt ein Kommentar direkt hinter dem Element. Verwendet werden die Sprachkürzel `la`
+(Latein), `gmh` (Mittelhochdeutsch), `goh` (Althochdeutsch), `en`, `fr`, `it` und `grc`.
+
+```xml
+<foreign xml:lang="la">homo inglorius</foreign>
+<quote xml:lang="la">oblitus eorum, obliviscendus et illis!</quote><note type="commentary"
+    resp="#claude">Nach Horaz, Episteln 1,11,9: „oblitusque meorum, obliviscendus et illis“.</note>
+```
+
+Ausgezeichnet werden Wendungen und Zitate, die der Schreiber als fremde Sprache einsetzt. Lehnwörter
+und Fachwörter, die im Deutsch der Zeit üblich sind (Codex, Manuscript, Professor), bleiben ohne
+Auszeichnung. Latinisierte Ortsnamen wie „villa Epponis“ tragen `<foreign>` innerhalb des `<rs>`.
+Die Briefseite und die Leseausgabe setzen `<foreign>` und `<quote xml:lang>` kursiv, ein deutsches
+`<quote>` bleibt unverändert.
+
+### Verse und Gedichte (`<lg>`, `<l>`) (seit 2026-12-12)
+
+Verse stehen als `<l>` in einem `<lg>`. Ein Verszitat im laufenden Text ist ein `<quote>` mit einem
+`<lg>` und bleibt im `<p>`. Ein Gedicht, das der Brief als Ganzes mitteilt, steht als
+`<lg type="poem">` zwischen den Absätzen, also als Kind des `<div>`. Es trägt `@n` und `@xml:lang`,
+seine Strophen sind `<lg type="stanza" n="…">`. Die Zählung der Vorlage steht als `<label>` am Anfang
+der Strophe, bei der ersten Strophe zuerst die Nummer des Gedichts und dann die der Strophe. Die
+`<lb/>` der Vorlage bleiben erhalten. Wo ein Vers eine eigene Zeile der Handschrift füllt, steht das
+`<lb/>` als erstes Kind im `<l>`.
+
+```xml
+<lg type="poem" n="I" xml:lang="gmh">
+    <lg type="stanza" n="1">
+        <lb/><label>I.</label> <label>1.</label> <l>„Nu muoz ich von dir scheiden:</l>
+        <l><lb/>owê der herzenôt!</l>
+    </lg>
+    <lg type="stanza" n="2">
+        <lb/><label>2.</label> <l>Si want ir wîzen hende.</l>
+    </lg>
+</lg>                                                       <!-- lassberg-letter-1209.xml -->
+```
+
+Die Zeilenansicht der Briefseite folgt den Zeilen der Handschrift, die Leseansicht und die
+Leseausgabe setzen einen Vers je Zeile, die Strophenzahl vor die Strophe und die Nummer des Gedichts
+darüber. Die normalisierte Fassung gibt Verse als Fließtext mit Schrägstrichen wieder, die
+Übersetzung übersetzt mittelhochdeutsche Gedichte nicht.
+
+### Beschädigte und unsichere Stellen (`<unclear>`, `<supplied>`, `<gap>`)
+
+`<unclear>` umschließt eine unsichere Lesung. `<gap reason="damage"/>` steht für Text, der durch
+Beschädigung verloren ist, `<gap reason="illegible"/>` für eine unlesbare Stelle. Lässt sich der
+verlorene Text aus einem älteren Druck ergänzen, steht er in `<supplied>`, und ein Kommentar nennt die
+Quelle (Beispiel: die Ergänzungen nach Leitzmann 1916 in lassberg-letter-2214.xml). Auf der Briefseite
+erscheinen `<supplied>` in eckigen Klammern und `<gap>` als […].
+
+### Seitengenaue Verweise auf Digitalisate (`<ref target="…">`) (seit 2026-12-12)
+
+Nennt ein Brief eine Seite, Spalte oder Tafel eines Drucks, von dem ein Digitalisat frei zugänglich
+ist, umschließt `<ref target="…">` die Stellenangabe und zeigt auf genau diese Seite des Digitalisats.
+Der Link wird nur gesetzt, wenn die Seite am Bild geprüft ist. Das `<ref>` steht neben dem `<rs>` des
+Werks und nicht darin, weil die Briefseite beide als Link ausgibt.
+
+```xml
+das <rs type="object" key="…#lassberg-object-0007">Chorfenster</rs> <ref
+    target="https://www.digitale-sammlungen.de/de/view/bsb10501068?page=29">Tab: II. Nº. 6.</ref>
+```
+
+Das Digitalisat eines Werks als Ganzes gehört als `<idno>` in den Eintrag des Literaturregisters.
+
+### Verweise auf andere Briefe (`<rs type="letter">`, `<correspContext>`) (seit 2026-12-12)
+
+Erwähnt ein Brief einen anderen Brief, wird die Stelle als `<rs type="letter">` ausgezeichnet. Der
+`@key` zeigt auf den Eintrag des Briefregisters. Das gilt für den Brief, auf den geantwortet wird
+(„Ir wertes schreiben“), ebenso wie für Briefe Dritter („Uhland schrieb mir kürzlich“). Ein Brief,
+der nicht im Register steht oder nicht erhalten ist, bekommt `key=""` und, wo etwas über ihn bekannt
+ist, einen Kommentar. `cert="low"` kennzeichnet eine unsichere Zuordnung.
+
+```xml
+<rs type="letter" key="../register/lassberg-letters.xml#lassberg-letter-1952">Ir wertes schreiben</rs>
+```
+
+Im Kopf stehen diese Bezüge in `<correspContext>`, direkt hinter `<note type="mentioned">` in der
+`<correspDesc>`:
+
+```xml
+<correspContext>
+    <ref type="replyTo" target="../register/lassberg-letters.xml#lassberg-letter-1786">Wilhelm Wackernagel an Joseph von Laßberg, 23. Juni 1834</ref>
+    <ref type="repliedBy" target="../register/lassberg-letters.xml#lassberg-letter-1781">…</ref>
+    <ref type="mentioned" target="../register/lassberg-letters.xml#lassberg-letter-1785">Carl Gustav Abel an Joseph von Laßberg, 17. Juni 1834</ref>
+</correspContext>
+```
+
+`replyTo` nennt den Brief, den dieser Brief beantwortet. Das ist eine editorische Aussage und wird
+von Hand gesetzt, auch wenn der Text den beantworteten Brief nicht eigens erwähnt. `repliedBy` und
+`mentioned` schreibt `scripts/sync_corresp_context.py` aus den `replyTo`-Angaben aller Dateien und
+aus den `<rs type="letter">` im Text. Das Skript ist nach jeder Änderung an Briefverweisen
+auszuführen, `make parse` meldet Abweichungen als `rs-letter-context-mismatch`. Die Briefseite zeigt
+die Bezüge unter „In the correspondence“ und verlinkt Briefe, von denen die Edition einen Text hat.
+
+Briefverweise stehen nicht in `<note type="mentioned">`, weil CMIF keine Eigenschaft für die
+Beziehung zwischen zwei Briefen kennt. `<correspContext>` ist gültiges TEI, wird von correspSearch
+aber nicht ausgewertet. `scripts/export_rdf.py --cmif --cmif-context` schreibt die Bezüge zusätzlich
+in `rdf/cmif.xml`, der Standardexport lässt sie weg.
+
+### Datierte Ereignisse und Geldbeträge im Text (`<date>`, `<measure>`)
+
+Eine Datumsangabe im Brieftext, die sich auflösen lässt („am 9ten may“, „iarestage der leipziger
+schlacht“), steht in `<date when="…">` oder `<date from="…" to="…">`. Ein Geldbetrag kann als
+`<measure type="currency">` ausgezeichnet werden. Beide Elemente ändern die Darstellung nicht.
 
 ### Mehrere Personen in einer Erwähnung
 
@@ -267,10 +464,18 @@ Person wird über `add-register-entry` ergänzt.
 Registereintrag) als auch, sofern der Registereintrag selbst einen `@ref` (GND- oder
 Wikidata-URL) besitzt, denselben `@ref` noch einmal direkt am Element. `<note type="mentioned">`
 verwendet das [CMIF-Vokabular](https://encoding-correspondence.bbaw.de/v1/CMIF.html#c-4-2) mit
-genau drei `@type`-Werten: `cmif:mentionsPerson`, `cmif:mentionsPlace`, `cmif:mentionsBibl` — auch
-für die neue Kategorie der Handschriften-/Druckexemplare wird `cmif:mentionsBibl` verwendet (s.
+vier `@type`-Werten: `cmif:mentionsPerson`, `cmif:mentionsPlace`, `cmif:mentionsBibl` und seit
+2026-12-12 `cmif:mentionsObject` für Gegenstände mit einem Eintrag in `lassberg-objects.xml`. Auch
+für die Kategorie der Handschriften-/Druckexemplare wird `cmif:mentionsBibl` verwendet (s.
 u.), da CMIF keine eigene Kategorie für Textzeugen kennt; die Unterscheidung Werk vs. Exemplar
 ergibt sich dann aus dem Zielregister (`lassberg-literature.xml` vs. `lassberg-manuscripts.xml`).
+
+Körperschaften stehen in den Briefdateien als `cmif:mentionsPerson`, weil sie im Personenregister
+geführt werden. Der CMIF-Export (`make cmif`, `rdf/cmif.xml`) gibt sie als `cmif:mentionsOrg` aus.
+Er schreibt die Erwähnungen aller Briefe als `<note><ref type="cmif:mentions…" target="…">` und nimmt
+nur Einträge mit einer Normdaten-URI auf (GND, Wikidata, bei Werken die erste URL unter `<idno>`,
+bei Handschriften die Seite im Handschriftenportal). Verweise auf andere Briefe stehen nicht hier,
+sondern in `<correspContext>` (s. o. „Verweise auf andere Briefe“).
 
 ### `<revisionDesc>` als Bearbeitungsstatus — das Statusmodell (seit 2026-07-12)
 
@@ -404,7 +609,11 @@ liest `data/Transkriptionen_Production.zip` (gitignored, Produktionslauf vom 202
 jeden Registerbrief ohne Briefdatei eine Briefdatei an. Beim ersten Lauf waren das 839 Briefe. Eine
 solche Datei ist an `<div type="original" resp="#kraken #gemini">` zu erkennen. Sie enthält den
 Text mit `<pb>` und `<lb>` je Seite und Zeile, aber keine `<rs>`-Auszeichnung und keine normalisierte,
-übersetzte oder zusammengefasste Fassung, und ihr `revisionDesc` steht auf `draft`. `<pb corresp>`
+übersetzte oder zusammengefasste Fassung, und ihr `revisionDesc` steht auf `draft`. Neun dieser Dateien
+(0593, 1257, 1312, 1318, 1319, 1330, 1532, 1764, 1849) wurden am 2026-12-11 am ungeprüften Text
+ausgezeichnet und um Strukturelemente sowie die normalisierte, übersetzte und zusammengefasste Fassung
+ergänzt (`resp="#claude"`). Ihr Text ist weiterhin nicht am Scan geprüft, der Status bleibt `draft`,
+und `import_production.py` überschreibt eine Datei mit `<rs>` nicht mehr. `<pb corresp>`
 verweist auf die PageXML-Datei in `data/pagexml/<ID>/`, `<lb corresp>` auf die `TextLine` darin, wenn
 die Textzeile einer PageXML-Zeile genau entspricht. Eine Handschriftenseite, für die Gemini keinen
 Text geliefert hat, steht als `<gap reason="not-transcribed" unit="page" quantity="1"/>` im Text
@@ -439,7 +648,8 @@ bekommt `ana="gt"` von Hand. Der Vermerk ist **kein** Bearbeitungs- oder Publika
 | `place` | `data/register/lassberg-places.xml` | `key=""` lassen, nicht erfinden |
 | `bibl` | `data/register/lassberg-literature.xml` (das **Werk**, nicht das Exemplar) | `key=""` lassen |
 | `manuscript` | **Handschriften:** `data/register/lassberg-manuscripts.xml` (`<msDesc>`, s. u.); **Urkunden/Druckexemplare:** `bibl type="charter"` in `lassberg-literature.xml` (das Zielregister ergibt sich aus dem Key) | `key=""` lassen |
-| `object` | kein Register (Platzhalter für sonstige, nicht-textuelle Gegenstände) | immer `key=""` |
+| `object` | `data/register/lassberg-objects.xml` (Gegenstände ohne Textinhalt: Gemälde, Kronen, Altartafeln, Fenster) | `key=""` lassen |
+| `letter` | `data/register/lassberg-letters.xml` (ein anderer Brief, s. o. „Verweise auf andere Briefe“) | `key=""` lassen, Kommentar wenn der Brief nicht erhalten ist |
 | `misc` | kein Register | immer `key=""` |
 
 Für Organisationen/Körperschaften gibt es **kein eigenes Register und keinen eigenen
@@ -448,6 +658,20 @@ Personenregister geführt (s. Abschnitt „Personen"), entsprechend mit `<rs typ
 ausgezeichnet. Vereinzelt im Bestand vorkommendes `<rs type="organisation">` ist keine gültige
 Kategorie, sondern sollte auf `type="person"` mit Verweis auf einen `CorporateBody`-Eintrag
 korrigiert (oder, falls kein Eintrag existiert, als „noch nicht im Register" vermerkt) werden.
+
+Eine Institution wird mit ihrem eigenen Eintrag verknüpft und nicht mit dem Ort, an dem sie sitzt
+(Regel vom 2026-12-12). „die universität“ in einem Brief aus Basel verweist auf die Universität
+Basel, „auf der wasserkirche“ auf die Stadtbibliothek Zürich, „bibl: z: Basel“ auf die Öffentliche
+Bibliothek der Universität Basel. Steht der Ortsname im Wortlaut, bleibt er als `<rs type="place">`
+innerhalb des `<rs type="person">` der Institution ausgezeichnet. Eigene Einträge haben die
+Universitäten Basel, Zürich, Bern und Göttingen, ihre Bibliotheken, die Stadtbibliothek Zürich und
+das Basler Pädagogium, ebenso Verlage und Buchhandlungen.
+
+Eine Adresse, die ein Brief nennt („S. Johann 31.“, „zum grünen Helm. N. 415.“), ist ein
+`<rs type="place">` mit einem eigenen Ortseintrag für die Straße, die Vorstadt oder das Haus, sofern
+sich die Lage bestimmen lässt. Der Eintrag trägt Koordinaten und, wo vorhanden, die Wikidata-URI,
+und ein Kommentar im Brief nennt die heutige Adresse. Hausnummern einer alten Zählung, die sich nicht
+auf ein heutiges Haus umrechnen lassen, bleiben im Eintrag der Straße.
 
 ## Personen
 Zentraler Bestandteil der Brieferschließung sind die an der Korrespondenz beteiligten Personen. 
@@ -778,7 +1002,8 @@ Pflicht ist nur `msIdentifier`, alles andere ist optional:
         </msIdentifier>
         <msContents><msItem><title key="../register/lassberg-literature.xml#lassberg-literature-NNNN">…</title></msItem></msContents>
         <history><provenance>Sammlung Laßberg (Laßberg-Nr. 174)</provenance></history>
-        <note>Identifizierung/Quelle</note>
+        <note type="commentary">Öffentlicher Kommentar zur Handschrift</note>
+        <note type="review">Arbeitsnotiz zu Identifizierung und Quelle</note>
     </msDesc>
 </listBibl>
 ```
@@ -787,6 +1012,15 @@ Pflicht ist nur `msIdentifier`, alles andere ist optional:
   `former` (frühere Signatur, z. B. Laßberg-Nummer). HSP-IDs der Beschreibungen kommen nicht ins
   Register.
 - `@ana="needs-review"` bei unsicherer Identifizierung.
+
+Eine Beilage, die einer Handschrift beiliegt und im Brief eigens gemeint ist, bekommt einen eigenen
+`<msDesc>`-Eintrag (Regel vom 2026-12-12). Die Signatur ist die der Handschrift mit dem Zusatz
+„Beilage n“, und der Eintrag trägt keine HSP-Kennung, weil das Handschriftenportal Beilagen nicht als
+eigene Objekte führt. Der Eintrag der Handschrift nennt die Beilagen in `<physDesc><accMat>` mit
+einem `<ref target="#…">` auf ihre Einträge. Beispiel sind Laßbergs Abschriften des „Vasnacht
+krapffen“ und der „Arzny“, die als Beilage 1 und 2 im Cod. Donaueschingen 267 liegen
+(`lassberg-witness-0439` und `-0440` zu `lassberg-witness-0437`). Im Brief verweist das
+`<rs type="manuscript">` der Abschrift auf die Beilage und umschließt das `<rs type="bibl">` des Werks.
 
 ### Urkunden und Druckexemplare (`type="charter"`, Regelung vom 2026-07-14)
 
@@ -818,7 +1052,10 @@ Für sonstige im Brief erwähnte physische Gegenstände **ohne** (bekannten) Tex
 Reliquiare, Alltagsgegenstände — bleibt `type="object"` bzw. `type="misc"` zuständig. Für diese
 existiert seit 2026-07-14 ein minimales Register, `data/register/lassberg-objects.xml`
 (TEI `<object>`-Elemente mit `<objectIdentifier>`/`<objectName>`/`<desc>`, `xml:id`-Muster
-`lassberg-object-NNNN`) — bislang nur mit einem Eintrag befüllt. `key=""` bleibt weiterhin der
-Normalzustand für Objekterwähnungen, die (noch) nicht ins Register aufgenommen wurden; anders als
-bei `manuscript`/`bibl` gibt es für `object`-Erwähnungen **keinen** `<note type="mentioned">`-Eintrag,
-da CMIF keine Objekt-Kategorie kennt.
+`lassberg-object-NNNN`). `<objectIdentifier>` kann neben `<objectName>` ein
+`<idno type="inventory">` mit dem heutigen Standort und der Inventarnummer und ein
+`<idno type="wikidata">` tragen. Seit 2026-12-12 enthält das Register sieben Einträge, darunter die
+Grabkrone der Königin Anna, die Goldene Altartafel und den Basler Münsterschatz. Eine
+Objekterwähnung mit Registereintrag steht als `<ref type="cmif:mentionsObject">` in
+`<note type="mentioned">`. `key=""` bleibt für Objekte ohne Eintrag zulässig, etwa für
+Sammelbezeichnungen wie „meine handschriften und bücher“.

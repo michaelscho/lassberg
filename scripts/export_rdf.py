@@ -304,13 +304,70 @@ def add_letters(g: Graph, base: Namespace, voc: Namespace, letters: list[dict]):
                 g.add((letter_uri, CSVOC.mentions, entity_uri(base, kind, eid)))
 
 
-def write_cmif_xml(repo_root: Path, base: Namespace, letters: list[dict], entities: dict):
+def cmif_mentions(repo_root: Path, letter: dict, entities: dict, objects: dict) -> list[tuple[str, str, str]]:
+    """(cmif type, authority URI, label) for everything a letter mentions that has an authority
+    URI. CMIF 2 (https://encoding-correspondence.bbaw.de/v1/CMIF.html#c-4-2) names persons,
+    organisations, places, bibliographic items and objects. The edition files corporate bodies
+    in the persons register (gender="CorporateBody"), here they become cmif:mentionsOrg.
+    Entities without an authority URI are left out, because a CMIF target must be one."""
+    out = []
+    m = letter.get("mentions") or {}
+    for pid in m.get("persons", []):
+        e = entities["persons"].get(pid)
+        uri = e and (e["normdaten"].get("gnd") or e["normdaten"].get("wikidata"))
+        if uri:
+            out.append(("cmif:mentionsOrg" if e.get("corporate_body") else "cmif:mentionsPerson", uri, e["label"]))
+    for plid in m.get("places", []):
+        e = entities["places"].get(plid)
+        uri = e and (e["normdaten"].get("wikidata") or e["normdaten"].get("gnd") or e["normdaten"].get("other"))
+        if uri:
+            out.append(("cmif:mentionsPlace", uri, e["label"]))
+    for wid in m.get("works", []):
+        e = entities["works"].get(wid)
+        uris = [i["value"] for i in (e or {}).get("idno", []) if (i.get("value") or "").startswith("http")]
+        if uris:
+            out.append(("cmif:mentionsBibl", uris[0], e["label"]))
+    for wid in m.get("witnesses", []):
+        e = entities["witnesses"].get(wid)
+        if e and e.get("hsp_id"):
+            out.append(("cmif:mentionsBibl", hsp_portal_url(e["hsp_id"]),
+                        ", ".join(x for x in (e.get("settlement"), e.get("repository"), e.get("signature")) if x) or e["label"]))
+    for oid in letter.get("mentioned_objects", []):
+        o = objects.get(oid)
+        if o and o["uri"]:
+            out.append(("cmif:mentionsObject", o["uri"], o["label"]))
+    return out
+
+
+def load_objects(repo_root: Path) -> dict:
+    from lxml import etree
+
+    ns = {"t": "http://www.tei-c.org/ns/1.0"}
+    out = {}
+    root = etree.parse(str(repo_root / "data/register/lassberg-objects.xml")).getroot()
+    for o in root.iterfind(".//t:object", ns):
+        name = o.find("t:objectIdentifier/t:objectName", ns)
+        wd = o.find("t:objectIdentifier/t:idno[@type='wikidata']", ns)
+        out[o.get("{http://www.w3.org/XML/1998/namespace}id")] = {
+            "label": " ".join("".join(name.itertext()).split()) if name is not None else "",
+            "uri": (wd.text or "").strip() if wd is not None else "",
+        }
+    return out
+
+
+def write_cmif_xml(repo_root: Path, base: Namespace, letters: list[dict], entities: dict,
+                   with_context: bool = False):
     """Classic TEI-CMIF export, superseding data/register/register_cmif_output.xml (kept as-is,
-    not deleted - see README "superseded by" note)."""
+    not deleted - see README "superseded by" note). Mentions are written as CMIF 2 <note><ref>.
+    CMIF has no property for a relation between two letters. with_context adds the TEI element
+    <correspContext> (replyTo, repliedBy, mentioned) to a correspDesc. It is valid TEI, but it is
+    not part of CMIF and correspSearch does not read it, so it is off by default."""
     from lxml import etree
 
     persons = entities["persons"]
     places = entities["places"]
+    objects = load_objects(repo_root)
+    n_mentions = n_context = 0
 
     TEI_NS = "http://www.tei-c.org/ns/1.0"
     nsmap = {None: TEI_NS}
@@ -356,6 +413,22 @@ def write_cmif_xml(repo_root: Path, base: Namespace, letters: list[dict], entiti
                     pn.set("ref", gnd)
                 pn.text = persons[received["person"]]["label"]
 
+        refs = cmif_mentions(repo_root, letter, entities, objects)
+        if refs:
+            note = etree.SubElement(cd, "note")
+            for typ, uri, label in refs:
+                r = etree.SubElement(note, "ref", type=typ, target=uri)
+                r.text = label
+            n_mentions += len(refs)
+        ctx = letter.get("context") or {}
+        if with_context and any(ctx.values()):
+            cc = etree.SubElement(cd, "correspContext")
+            for typ, key in (("replyTo", "reply_to"), ("repliedBy", "replied_by"), ("mentioned", "mentioned")):
+                for lid in ctx.get(key, []):
+                    etree.SubElement(cc, "ref", type=typ, target=f"{base}letter/{lid}")
+                    n_context += 1
+
+    print(f"CMIF: {n_mentions} mentions with an authority URI, {n_context} letter relations")
     tree = etree.ElementTree(root)
     out_path = repo_root / "rdf" / "cmif.xml"
     tree.write(str(out_path), pretty_print=True, xml_declaration=True, encoding="UTF-8")
@@ -366,6 +439,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--cmif", action="store_true", help="also write rdf/cmif.xml")
+    parser.add_argument("--cmif-context", action="store_true",
+                        help="with --cmif: add <correspContext> (letter relations, not part of CMIF)")
     args = parser.parse_args()
 
     repo_root: Path = args.repo_root
@@ -400,7 +475,7 @@ def main():
     print(f"Round-trip parse OK: {len(check)} triples")
 
     if args.cmif:
-        write_cmif_xml(repo_root, base, letters, entities)
+        write_cmif_xml(repo_root, base, letters, entities, with_context=args.cmif_context)
 
 
 if __name__ == "__main__":

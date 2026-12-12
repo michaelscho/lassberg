@@ -534,7 +534,7 @@ main a:hover, .accordion-body a:hover, .site-footer a:hover {
 
 /* --- ENTITY SPANS --- */
 /* A coloured underline per entity type, no highlighter backgrounds. */
-span.rs-person, span.rs-place, span.rs-bibl, span.rs-object, span.rs-witness, span.rs-manuscript {
+span.rs-person, span.rs-place, span.rs-bibl, span.rs-object, span.rs-witness, span.rs-manuscript, span.rs-letter {
     background: none;
     padding: 0;
     border-radius: 0;
@@ -546,6 +546,9 @@ span.rs-person  { border-bottom-color: #b5622b; }
 span.rs-place   { border-bottom-color: #8a3a91; }
 span.rs-bibl    { border-bottom-color: #3f7d4a; }
 span.rs-object  { border-bottom-color: #b8860b; }
+/* a reference to another letter; the arrow behind it opens that letter */
+span.rs-letter  { border-bottom-color: #5b6b8c; }
+a.rs-letter-link { font-family: var(--sans); font-size: 0.8em; text-decoration: none; margin-left: 0.15em; }
 /* witness = a specific manuscript/print/charter exemplar (docs/TEI.md "Handschriften- und
    Druckexemplare, Urkunden"), close to rs-bibl but a distinguishable shade to signal
    "specific copy, not the work". */
@@ -1238,6 +1241,32 @@ table.sparql-results th { font-weight: 600; border-bottom-color: var(--ink); }
 span.letter-fw-catch { color: #777; font-size: .85em; margin-left: .3em; }
 del.letter-del { color: #777; }
 sup.letter-commentary { color: #2b6e73; cursor: help; margin-left: .15em; }
+
+/* An addition in the margin is a block of its own, also inside a paragraph */
+span.letter-add { display: block; }
+span.letter-add-inline { cursor: help; }
+
+/* Editorial marks: uncertain reading, text supplied by the editor, text lost */
+.letter-unclear { text-decoration: underline dotted #999; text-underline-offset: 0.2em; cursor: help; }
+.letter-supplied, .letter-gap { color: var(--ink-muted); cursor: help; }
+
+/* Passages and quotations in another language */
+.letter-foreign { font-style: italic; }
+
+/* Verse. Line view: a group of verses is a block, the lines are those of the manuscript.
+   Reading view: one verse per line, the stanza number in front of the stanza, the number of
+   a poem above its first stanza. */
+.letter-quote-verse, .letter-lg { display: block; }
+.letter-lg { margin: 0.7rem 0; }
+.letter-lg-poem { margin: 1.3rem 0; }
+.letter-lg .letter-lg { margin: 0 0 0.7rem; }
+.letter-stanza-no, .letter-poem-no { font-family: var(--sans); font-size: 0.9em; color: var(--ink-muted); }
+.letter-lg-reading { padding-left: 2.4em; }
+.letter-lg-reading .letter-lg-reading { position: relative; }
+.letter-lg-reading.letter-lg-poem { padding-left: 0; }
+.letter-l-reading { display: block; }
+.letter-lg-reading .letter-stanza-no { position: absolute; left: 0; }
+.letter-lg-reading .letter-poem-no { display: block; margin-left: -2.4em; margin-bottom: 0.3rem; font-weight: 600; }
 
 /* Page breaks in the letter text. Line view: a rule that starts with the page number.
    Reading view: a small marker in the running text. */

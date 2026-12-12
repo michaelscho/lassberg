@@ -267,14 +267,16 @@ def build_letter(doc: str, cd, body: str, missing: list[int]) -> str:
                 </respStmt>
             </titleStmt>
             <publicationStmt>
-                <p>Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
-                    Texterkennung mit gemini-4-argon, Lauf vom {RUN_DATE}). Der Text wurde nicht am
-                    Scan geprüft, nicht korrigiert und nicht annotiert.{missing_txt} Lizenz: </p>
+                <authority>Bridging the Gap: Die Laßberg-Korrespondenz</authority>
                 <availability>
-                    <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY
-                        4.0</licence>
+                    <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
                 </availability>
             </publicationStmt>
+            <notesStmt>
+                <note type="edition">Maschinelle Transkription der Handschrift (Zeilensegmentierung mit Kraken,
+                    Texterkennung mit gemini-4-argon, Lauf vom {RUN_DATE}). Der Text wurde nicht am
+                    Scan geprüft, nicht korrigiert und nicht annotiert.{missing_txt}</note>
+            </notesStmt>
             <sourceDesc>
                 <msDesc>
                     <msIdentifier>
@@ -371,8 +373,12 @@ def main() -> None:
             continue
         path = LETTERS_DIR / f"{doc}.xml"
         if path.exists():
-            if MARKER not in path.read_text(encoding="utf-8"):
+            existing = path.read_text(encoding="utf-8")
+            if MARKER not in existing:
                 counts["skipped: letter file exists (not machine-made)"] += 1
+                continue
+            if "<rs " in existing:  # annotated by hand since the import, also with --force
+                counts["skipped: machine transcription has been annotated"] += 1
                 continue
             if not args.force:
                 counts["skipped: already imported"] += 1

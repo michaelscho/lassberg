@@ -200,6 +200,9 @@
                         Show network graph
                     </a>
                 </p>
+                <xsl:for-each select="tei:note[@type = 'commentary']">
+                    <p class="small mt-2 mb-2" lang="de"><xsl:value-of select="normalize-space(.)"/></p>
+                </xsl:for-each>
                 <xsl:if test="@ana = 'needs-review'">
                     <div class="alert alert-warning py-2 px-3 small">This entry is still under review.
                         

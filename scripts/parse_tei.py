@@ -36,9 +36,17 @@ content (presence of <rs>), not solely by @type - but @type/@resp are still mean
 
 `<rs>` @type -> target register (docs/TEI.md "Zusammenfassung"-Tabelle):
   person -> lassberg-persons.xml | place -> lassberg-places.xml | bibl -> lassberg-literature.xml
-  | witness -> lassberg-manuscripts.xml | object/misc -> no register, key is always ""
+  | witness/manuscript -> lassberg-manuscripts.xml | object -> lassberg-objects.xml
+  | letter -> lassberg-letters.xml (another letter, mirrored into correspDesc/correspContext by
+    scripts/sync_corresp_context.py, not into note[type=mentioned])
 
-Registers actually parsed (lassberg-objects.xml is intentionally ignored, per CLAUDE.md/plan):
+Objects and letter references are kept apart from `mentions`, because the graph, the RDF export
+and the related-letters export read every bucket of `mentions` as a register entity:
+  record["mentioned_objects"]  ids from <ref type="cmif:mentionsObject"> in note[type=mentioned]
+  record["context"]            {"reply_to": [...], "replied_by": [...], "mentioned": [...]} from
+                               correspContext (letter ids)
+
+Registers actually parsed (lassberg-objects.xml is read only by the CMIF export):
   - lassberg-persons.xml:    <person> and <personGrp> (family/noble-house collectives);
                               @gender="CorporateBody" marks an institution, still filed as "person".
   - lassberg-places.xml:     <place><placeName ref="wikidata-url">, <geo ana="wgs84">lat,lon</geo>
@@ -320,7 +328,9 @@ def parse_manuscripts(path: Path, warnings: Warnings) -> dict:
         hsp_ids = alt_ids.get("hsp", [])
         item_title = el.find(tei("msContents") + "/" + tei("msItem") + "/" + tei("title"))
         provenance = el.find(tei("history") + "/" + tei("provenance"))
-        note = el.find(tei("note"))
+        # Only the public commentary note is exported (graph, RDF). Untyped notes and
+        # note[@type="review"] are working notes and stay in the register file.
+        note = el.find(tei("note") + "[@type='commentary']")
         label = ms_name or ", ".join(x for x in (settlement, repository, signature) if x) or xml_id
         witnesses[xml_id] = {
             "id": xml_id,
@@ -466,12 +476,15 @@ EXCLUDE_INLINE_TAGS = {tei("fw"), tei("add"), tei("corr")}
 # next line starts lower-case and not with und/oder ("Vor- <lb/> und Nachname" stays apart).
 # Same rule in src/build_search_index.py and scripts/parse_tei.py - change them together.
 LB_MARK = "\x00"
+NB_MARK = "\x01"
 _LINE_SPLIT_RX = re.compile(
     r"(?<=[^\W\d_])(?:[=¬]\s*\x00\s*[=¬-]?\s*(?=[^\W\d_])"
     r"|-\s*\x00\s*[=-]?\s*(?!(?:und|oder|u\.)\b)(?=[a-zäöüß]))")
 
 
 def join_line_splits(text: str) -> str:
+    # <lb break="no"/> stands inside a word: the blanks around it do not separate words
+    text = re.sub(r"\s*" + NB_MARK + r"\s*", "", text)
     return _LINE_SPLIT_RX.sub("", text).replace(LB_MARK, " ")
 
 
@@ -484,7 +497,7 @@ def extract_div_text(div: etree._Element) -> str:
         if el.tag in EXCLUDE_INLINE_TAGS:
             return
         if el.tag == tei("lb"):
-            parts.append(LB_MARK)
+            parts.append(NB_MARK if el.get("break") == "no" else LB_MARK)
         if el.text:
             parts.append(el.text)
         for child in el:
@@ -520,6 +533,32 @@ def parse_mentions(corresp_desc: etree._Element | None) -> dict:
     return mentions
 
 
+def parse_mentioned_objects(corresp_desc: etree._Element | None) -> list[str]:
+    out = []
+    if corresp_desc is None:
+        return out
+    for ref_el in corresp_desc.findall(f"{tei('note')}[@type='mentioned']/{tei('ref')}[@type='cmif:mentionsObject']"):
+        for target in bare_ids(ref_el.get("target")):
+            if target not in out:
+                out.append(target)
+    return out
+
+
+def parse_context(corresp_desc: etree._Element | None) -> dict:
+    """correspContext: the letter this one answers, the letters that answer it, and other letters
+    it names (docs/TEI.md "Verweise auf andere Briefe")."""
+    ctx = {"reply_to": [], "replied_by": [], "mentioned": []}
+    if corresp_desc is None:
+        return ctx
+    names = {"replyTo": "reply_to", "repliedBy": "replied_by", "mentioned": "mentioned"}
+    for ref_el in corresp_desc.findall(f"{tei('correspContext')}/{tei('ref')}"):
+        bucket = names.get(ref_el.get("type"))
+        for target in bare_ids(ref_el.get("target")):
+            if bucket and target not in ctx[bucket]:
+                ctx[bucket].append(target)
+    return ctx
+
+
 def letter_status(tree_root: etree._Element) -> str:
     """Latest revisionDesc change/@status: draft|done|reviewed|published (docs/TEI.md,
     "Letter status model"). Falls back to "draft" for files without a revisionDesc - those
@@ -539,6 +578,8 @@ def parse_letter_file(path: Path, warnings: Warnings) -> dict:
     sent = parse_corresp_action(sent_action)
     received = parse_corresp_action(recv_action)
     mentions = parse_mentions(corresp_desc)
+    mentioned_objects = parse_mentioned_objects(corresp_desc)
+    context = parse_context(corresp_desc)
 
     # rs-key sanity check against note[type=mentioned]: warn on divergence (docs/TEI.md, Phase 1
     # step 4) - only for the transcription div, which is the one carrying <rs>.
@@ -580,18 +621,30 @@ def parse_letter_file(path: Path, warnings: Warnings) -> dict:
     # not a data issue - checking anyway would flood warnings.log with non-actionable entries.
     if status in ("done", "reviewed", "published"):
         all_mentioned_ids = set(mentions["persons"]) | set(mentions["places"]) | set(mentions["works"]) | set(mentions["witnesses"])
-        # Objects (lassberg-objects.xml) have no cmif:mentions type and are not listed in the header.
-        stray_rs = {k for k in rs_keys - all_mentioned_ids if not k.startswith("lassberg-object-")}
+        # Objects are listed as cmif:mentionsObject, but older files mark objects without listing
+        # them. Letter references belong to correspContext and are checked against it.
+        stray_rs = {k for k in rs_keys - all_mentioned_ids
+                    if not k.startswith(("lassberg-object-", "lassberg-letter-"))}
         if stray_rs:
             warnings.add(
                 "rs-mentioned-mismatch",
                 f"{path.name}: <rs> keys not present in <note type='mentioned'>: {sorted(stray_rs)}",
+            )
+        in_context = set(context["reply_to"]) | set(context["replied_by"]) | set(context["mentioned"])
+        stray_letters = {k for k in rs_keys if k.startswith("lassberg-letter-")} - in_context
+        if stray_letters:
+            warnings.add(
+                "rs-letter-context-mismatch",
+                f"{path.name}: <rs type='letter'> keys not present in <correspContext> "
+                f"(run scripts/sync_corresp_context.py): {sorted(stray_letters)}",
             )
 
     return {
         "sent": sent,
         "received": received,
         "mentions": mentions,
+        "mentioned_objects": mentioned_objects,
+        "context": context,
         "text": text,
         "incipit": incipit,
         "status": status,
@@ -644,6 +697,8 @@ def build_letters_jsonl(repo_root: Path, entities: dict, warnings: Warnings) -> 
             record["sent"] = parsed["sent"] if parsed["sent"]["person"] or parsed["sent"]["date"] else reg_entry["sent"]
             record["received"] = parsed["received"] if parsed["received"]["person"] else reg_entry["received"]
             record["mentions"] = parsed["mentions"]
+            record["mentioned_objects"] = parsed["mentioned_objects"]
+            record["context"] = parsed["context"]
             record["text"] = parsed["text"]
             record["incipit"] = parsed["incipit"]
 
