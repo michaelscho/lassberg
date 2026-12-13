@@ -5,9 +5,9 @@ pages (html/letters.html, html/persons.html, html/places.html).
 Walks data/register/lassberg-letters.xml (the master letter register) plus, where available,
 the individual data/letters/*.xml files (for summary/transcription text and mentioned-entity
 names) and the three content registers (persons/places/literature) plus the manuscripts
-register, emitting one flat JSON array of records:
+and objects registers, emitting one flat JSON array of records:
 
-    {"kind": "letter"|"person"|"place"|"literature"|"manuscript",
+    {"kind": "letter"|"person"|"place"|"literature"|"manuscript"|"object",
      "id": "...", "title": "...", "date": "...", "text": "...", "url": "...", "external": "..."}
 
 `kind` and `id` let the frontend build a stable per-record key; `text` is the blob MiniSearch
@@ -20,8 +20,8 @@ places.html) live:
   pre-filters the table to
 - persons/places -> their own register page, deep-linked the same way
   (persons.html?q=<name> / places.html?q=<name>)
-- literature -> literature.html?q=<title>, manuscripts -> manuscripts.html?q=<title>
-  for them yet
+- literature -> literature.html?q=<title>, manuscripts -> manuscripts.html?q=<title>,
+  objects -> objects.html?q=<name>
 `external` is an optional GND/Wikidata/idno link shown as "more info" for register entries.
 
 Usage: python3 src/build_search_index.py [--out json/search_index.json]
@@ -261,6 +261,33 @@ def build_manuscript_records():
     return records
 
 
+def build_object_records():
+    path = REPO_ROOT / "data/register/lassberg-objects.xml"
+    if not path.exists():
+        return []
+    tree = etree.parse(str(path))
+    records = []
+    for obj in tree.findall(".//t:object", NS):
+        oid = obj.get("{http://www.w3.org/XML/1998/namespace}id")
+        ident = obj.find("t:objectIdentifier", NS)
+        name = text_of(ident.find("t:objectName", NS)) if ident is not None else ""
+        if not oid or not name:
+            continue
+        held = text_of(ident.find('t:idno[@type="inventory"]', NS))
+        wikidata = text_of(ident.find('t:idno[@type="wikidata"]', NS))
+        desc = re.sub(r"\s+", " ", text_of(obj.find("t:desc", NS)))
+        records.append({
+            "kind": "object",
+            "id": oid,
+            "title": f"{name} ({held})" if held else name,
+            "date": "",
+            "text": " ".join(filter(None, [name, held, desc])),
+            "url": f"objects.html?q={quote(name)}",
+            "external": wikidata if wikidata.startswith("http") else "",
+        })
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="json/search_index.json")
@@ -272,6 +299,7 @@ def main():
         + build_place_records()
         + build_literature_records()
         + build_manuscript_records()
+        + build_object_records()
     )
 
     out_path = REPO_ROOT / args.out

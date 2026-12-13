@@ -53,7 +53,7 @@
                 <main class="pb-4">
                     <div class="container">
                         <div class="site-search">
-                            <label for="global-search" class="form-label">Search across letters, persons, places and literature</label>
+                            <label for="global-search" class="form-label">Search across letters, persons, places, literature, manuscripts and objects</label>
                                 <input type="search" class="form-control" id="global-search" placeholder="e.g. a name, a place, a title, or a word from a letter..." autocomplete="off"/>
                                 <div id="letter-search-results" class="list-group mt-2 d-none"></div>
                         </div>
@@ -524,6 +524,36 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Objects (lassberg-objects.xml), shown only when the letter mentions one -->
+                <xsl:variable name="mentionedObjects" select="$letterDoc//tei:note[@type='mentioned']/tei:ref[@type='cmif:mentionsObject']"/>
+                <xsl:if test="$mentionedObjects">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="acc-{$key}-head-things">
+                            <button class="accordion-button collapsed" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#acc-{$key}-collapse-things"
+                                aria-expanded="false" aria-controls="acc-{$key}-collapse-things">
+                                Objects
+                            </button>
+                        </h2>
+                        <div id="acc-{$key}-collapse-things" class="accordion-collapse collapse"
+                            aria-labelledby="acc-{$key}-head-things" data-bs-parent="#acc-{$key}">
+                            <div class="accordion-body">
+                                <ul class="list-unstyled mb-0">
+                                    <xsl:for-each select="$mentionedObjects">
+                                        <xsl:variable name="obj" select="doc('../../../data/register/lassberg-objects.xml')//tei:object[@xml:id = substring-after(current()/@target, '#')]"/>
+                                        <xsl:variable name="objName" select="if ($obj) then normalize-space($obj/tei:objectIdentifier/tei:objectName) else normalize-space(tei:rs)"/>
+                                        <xsl:variable name="held" select="normalize-space($obj/tei:objectIdentifier/tei:idno[@type = 'inventory'])"/>
+                                        <li class="mb-2">
+                                            <a lang="de" href="objects.html?q={encode-for-uri($objName)}"><xsl:value-of select="$objName"/></a>
+                                            <xsl:if test="$held != ''"><span class="text-muted"> (<xsl:value-of select="$held"/>)</span></xsl:if>
+                                        </li>
+                                    </xsl:for-each>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </xsl:if>
 
                 <!-- Literatur (split into Historical Sources / Contemporary Literature) -->
                 <div class="accordion-item">

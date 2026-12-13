@@ -1054,8 +1054,14 @@ existiert seit 2026-07-14 ein minimales Register, `data/register/lassberg-object
 (TEI `<object>`-Elemente mit `<objectIdentifier>`/`<objectName>`/`<desc>`, `xml:id`-Muster
 `lassberg-object-NNNN`). `<objectIdentifier>` kann neben `<objectName>` ein
 `<idno type="inventory">` mit dem heutigen Standort und der Inventarnummer und ein
-`<idno type="wikidata">` tragen. Seit 2026-12-12 enthält das Register sieben Einträge, darunter die
-Grabkrone der Königin Anna, die Goldene Altartafel und den Basler Münsterschatz. Eine
+`<idno type="wikidata">` tragen. Seit 2026-12-13 enthält das Register 14 Einträge, darunter die
+Grabkrone der Königin Anna, die Goldene Altartafel und den Basler Münsterschatz. Aufgenommen wird
+ein Gegenstand, der sich als einzelnes Stück oder als bestimmter Bestand benennen lässt. `<desc>` ist
+die öffentliche Beschreibung auf der Registerseite `html/objects.html` (`objects.xsl`,
+`js/objects.js`) und enthält deshalb keine Register-IDs und keine Arbeitsnotizen, die in
+`<note type="review">` gehören. Die Registerseite listet zu jedem Objekt die Briefe, deren Kopf es
+nennt, und die Briefseite verlinkt die Objekte der Seitenspalte dorthin. Objekte sind in der
+Volltextsuche (`src/build_search_index.py`), aber noch nicht im Graphen und im RDF-Export. Eine
 Objekterwähnung mit Registereintrag steht als `<ref type="cmif:mentionsObject">` in
 `<note type="mentioned">`. `key=""` bleibt für Objekte ohne Eintrag zulässig, etwa für
 Sammelbezeichnungen wie „meine handschriften und bücher“.

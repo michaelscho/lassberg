@@ -347,9 +347,10 @@
                                             <xsl:variable name="held" select="normalize-space($obj/tei:objectIdentifier/tei:idno[@type = 'inventory'])"/>
                                             <xsl:variable name="wd" select="normalize-space($obj/tei:objectIdentifier/tei:idno[@type = 'wikidata'])"/>
                                             <li class="mb-1">
-                                                <span lang="de" title="{normalize-space($obj/tei:desc)}">
-                                                    <xsl:value-of select="if ($obj) then normalize-space($obj/tei:objectIdentifier/tei:objectName) else normalize-space(tei:rs)"/>
-                                                </span>
+                                                <xsl:variable name="objName" select="if ($obj) then normalize-space($obj/tei:objectIdentifier/tei:objectName) else normalize-space(tei:rs)"/>
+                                                <a lang="de" href="../objects.html?q={encode-for-uri($objName)}" title="{normalize-space($obj/tei:desc)}">
+                                                    <xsl:value-of select="$objName"/>
+                                                </a>
                                                 <xsl:if test="$held != ''"><span class="text-muted"> (<xsl:value-of select="$held"/>)</span></xsl:if>
                                                 <xsl:if test="$wd != ''">
                                                     <xsl:text> </xsl:text>

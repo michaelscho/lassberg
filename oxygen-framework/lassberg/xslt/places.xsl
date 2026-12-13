@@ -51,7 +51,7 @@
                         <div id="places-map" class="mb-4"></div>
 
                         <div class="site-search">
-                            <label for="global-search" class="form-label">Search across letters, persons, places and literature</label>
+                            <label for="global-search" class="form-label">Search across letters, persons, places, literature, manuscripts and objects</label>
                                 <input type="search" class="form-control" id="global-search" placeholder="e.g. a name, a place, a title, or a word from a letter..." autocomplete="off"/>
                                 <div id="letter-search-results" class="list-group mt-2 d-none"></div>
                         </div>
