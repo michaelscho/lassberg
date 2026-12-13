@@ -5,7 +5,7 @@
 
 const KIND_LABELS = {
     letter: 'Letter', person: 'Person', place: 'Place',
-    literature: 'Literature', manuscript: 'Manuscript'
+    literature: 'Literature', manuscript: 'Manuscript', object: 'Object'
 };
 
 function initGlobalSearch() {
