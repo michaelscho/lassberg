@@ -174,6 +174,7 @@ class Letter:
         self.notes, self.seen, self.mentions = [], set(), set()
         doc = etree.parse(ROOT / f"data/letters/{self.key}.xml").getroot()
         div = [d for d in doc.iter(T + "div") if d.get("type") in ("original", "print")][0]
+        self.machine = "#gemini" in (div.get("resp") or "") or div.get("resp") == "ocr"
         summ = [d for d in doc.iter(T + "div") if d.get("type") == "summary"]
         self.summary = ws("".join(summ[0].itertext())) if summ else ""
         self.body = self.blocks(div)
@@ -394,7 +395,8 @@ class Letter:
         src = [f"Überlieferung: {esc(self.source)}." if self.source else "",
                f"Harris 1991, Nr. {esc(self.harris)}." if self.harris else "",
                f"Druck: {esc(self.printed)}." if self.printed else "",
-               f"Edition Nr. {self.id}."]
+               f"Edition Nr. {self.id}.",
+               "Maschinelle Transkription, nicht am Original geprüft." if self.machine else ""]
         out = [f'<section class="letter" id="l{self.no}">',
                f'<h2><span class="no">{self.no}.</span> {esc(head)}</h2>',
                f'<p class="when">{dateline}</p>',
@@ -504,6 +506,15 @@ def build(correspondent, out):
         ps = "".join(f"<p>{esc(reg[i]['label'])} <b>{', '.join(str(x) for x in sorted(nos))}</b></p>" for i, nos in rows)
         return f"<h3>{title}</h3><div class=\"cols\">{ps}</div>"
 
+    n_machine = sum(1 for l in letters if l.machine)
+    machine_note = "" if not n_machine else (
+        f"<p>{'Alle' if n_machine == len(letters) else n_machine} Brieftexte dieser Ausgabe sind maschinelle "
+        "Transkriptionen der Handschriften (Zeilenerkennung mit Kraken, Texterkennung mit Gemini), die noch niemand "
+        "am Original geprüft hat. Sie können Fehllesungen, Auslassungen und fehlende Seiten enthalten. Die Zeile zur "
+        "Überlieferung jedes solchen Briefes vermerkt das. Die Briefe tragen noch keine Auszeichnung von Personen, "
+        "Orten und Werken, deshalb gibt es weder Erläuterungen noch Register.</p>" if n_machine == len(letters) else
+        f"<p>{n_machine} der Brieftexte sind maschinelle Transkriptionen (Kraken und Gemini), die noch niemand am "
+        "Original geprüft hat. Die Zeile zur Überlieferung dieser Briefe vermerkt das.</p>")
     today = date.today()
     toc = "".join(f"<p><a href=\"#l{l.no}\">{l.no}. {'Laßberg' if l.sender_id == LASSBERG else esc(other.split()[-1])}, "
                   f"{esc(l.place)}, {de_date(l.when)}</a></p>" for l in letters)
@@ -530,18 +541,19 @@ Unleserliche und verlorene Stellen stehen als […], Ergänzungen des Herausgebe
 unsichere Lesungen in ⟨ ⟩, Zusätze über der Zeile in ⌈ ⌉, und Vermerke des Empfängers
 sind in eckigen Klammern kursiv wiedergegeben. Stellen in anderer Sprache und fremdsprachige Zitate sind kursiv gesetzt.
 Verse stehen zeilenweise.</p>
-<p>Die Erläuterungen stehen als Fußnoten auf der Seite und sind je Brief gezählt, insgesamt sind es {notes_total}.
+{machine_note}{"" if not notes_total else f"""<p>Die Erläuterungen stehen als Fußnoten auf der Seite und sind je Brief gezählt, insgesamt sind es {notes_total}.
 Eine Erläuterung nennt die Person, den Ort, das Werk, die Handschrift, den Gegenstand oder den Brief, auf die sich die
 Stelle nach den Registern der Edition bezieht. Ein Brief dieser Ausgabe wird mit seiner Nummer genannt. {where} Die Register am Ende verweisen auf die Briefnummern. Mit „Wahrscheinlich“ beginnen Zuordnungen, die die Edition als unsicher
-auszeichnet. Die Regesten vor den Brieftexten und ein Teil der Erläuterungen sind maschinell erzeugt und redaktionell geprüft.</p>
+auszeichnet. Die Regesten vor den Brieftexten und ein Teil der Erläuterungen sind maschinell erzeugt und redaktionell geprüft.</p>"""}
 <h2 class="sec" style="margin-top:9mm">Verzeichnis der Briefe</h2>
 <div class="toc">{toc}</div>
 </section>"""
     body = front + '<div class="letters-start">' + "\n".join(l.html() for l in letters) + "</div>"
-    body += ('<section class="index"><h2 class="sec">Register</h2><p>Die Zahlen verweisen auf die Briefnummern.</p>'
-             + index("person", "Personen") + index("place", "Orte") + index("work", "Werke")
-             + index("ms", "Handschriften und Exemplare")
-             + (index("object", "Gegenstände") if idx["object"] else "") + "</section>")
+    if any(idx.values()):
+        body += ('<section class="index"><h2 class="sec">Register</h2><p>Die Zahlen verweisen auf die Briefnummern.</p>'
+                 + index("person", "Personen") + index("place", "Orte") + index("work", "Werke")
+                 + index("ms", "Handschriften und Exemplare")
+                 + (index("object", "Gegenstände") if idx["object"] else "") + "</section>")
     doc = (f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"/><title>Briefwechsel Laßberg – {esc(other)}'
            f"</title><style>{CSS}</style></head><body>{body}</body></html>")
     out = Path(out)

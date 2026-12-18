@@ -16,7 +16,10 @@ Title forms: `done_lassberg-letter-1248` (also `_dupl`, `_duplicated`), `done_K 
 
 The document list is kept in build/transkribus/done_documents.tsv (docId, title, pages, key);
 --offline rereads it instead of logging in. Notes are only added or updated, never removed: a
-letter that loses its `done_` prefix is reported. Without --write: dry run.
+letter that loses its `done_` prefix is reported. Letters whose file holds a machine transcription
+(resp="#kraken #gemini", scripts/htr/) are skipped: the website shows that text, so the register keeps
+ana="unchecked" although a Ground Truth document exists in Transkribus (decision 2026-12-18).
+Without --write: dry run.
 
 Usage:  python scripts/transkribus/sync_gt.py [--offline] [--write]
 """
@@ -91,7 +94,12 @@ def main():
         if d["key"]:
             by_key.setdefault(d["key"], []).append(str(d["docId"]))
     changed = 0
+    machine = []
     for key, ids in sorted(by_key.items()):
+        letter = REPO / "data" / "letters" / f"{key}.xml"
+        if letter.exists() and 'resp="#kraken #gemini"' in letter.read_text(encoding="utf-8"):
+            machine.append(key)  # website shows the machine text: keep ana="unchecked"
+            continue
         m = re.search(rf'<correspDesc key="{re.escape(key)}"[^>]*>.*?</correspDesc>', text, re.S)
         b = m.group(0)
         label = "Dokument" if len(ids) == 1 else "Dokumente"
@@ -115,9 +123,12 @@ def main():
             changed += 1
     stale = [k for k in re.findall(r'<correspDesc key="([^"]+)"(?:(?!</correspDesc>).)*?subtype="own" ana="gt"', text, re.S)
              if k not in by_key]
+    stale = [k for k in stale if k not in machine]
     unresolved = [d["title"] for d in docs if not d["key"]]
     print(f"{len(docs)} done_ documents -> {len(by_key)} register entries; "
           f"{changed} {'updated' if args.write else 'would change (dry run, --write to apply)'}")
+    if machine:
+        print(f"  skipped, letter file holds a machine transcription ({len(machine)}): {', '.join(machine)}")
     if unresolved:
         print(f"  unresolved ({len(unresolved)}): " + "; ".join(sorted(unresolved)))
     if stale:

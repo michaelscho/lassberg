@@ -623,6 +623,29 @@ und im Registervermerk (11 Briefe). Im Register schreibt das Skript
 üblichen Preview-Banners einen roten Hinweis „Machine transcription, not checked", das Register das
 Badge „Maschinell, ungeprüft". Das Skript überschreibt nur Dateien, die es selbst geschrieben hat
 (`--force`), und lässt Einträge mit einem `own`-Vermerk anderer Qualität unberührt.
+
+**Zweiter Maschinenlauf vom 2026-12-18** (`scripts/htr/gemini_rerun.py`, `scripts/htr/import_rerun.py`):
+Der Produktionslauf hatte Briefe mit Ground Truth oder einem älteren Gemini-Text in Transkribus
+übersprungen. Für die 31 betroffenen Briefe Laßbergs an Elisabeth zu Fürstenberg wurde der Text mit
+gemini-4-carbon über die Batch API neu erkannt. Das Modell erhielt neben dem Bild zwei Entwürfe als
+unzuverlässige Hilfe: die Lesung des Kraken-Modells `dh-unibe/kraken-german-xix-blb-v1` (lokal
+gelaufen, liefert auch die Zeilen) und den Transkribus-Text von German Genius. Die Dateien sind
+genauso aufgebaut wie die des Produktionslaufs (`resp="#kraken #gemini"`, `ana="unchecked"`,
+PageXML in `data/pagexml/<ID>/` mit dem Gemini-Text auf den Kraken-Zeilen), nur Modell, Entwürfe und
+Datum im Header unterscheiden sich. Eine Seite wird nur übernommen, wenn ihr Text mit einem der
+Entwürfe übereinstimmt (Ähnlichkeit ≥ 55) oder kürzer als 40 Zeichen ist, weil Gemini auf sehr
+blassen Seiten flüssigen Text erfindet. 0071, 0076 und 0077 haben ein `done_`-Dokument in
+Transkribus. Die Website zeigt für sie trotzdem den Gemini-Text, und `sync_gt.py` überspringt Briefe,
+deren Datei eine Maschinentranskription enthält. Eine Seite eines zweiten Exemplars
+(`Digitalisate_sortiert/<ID>/quelle.json` nennt eine andere Quelle als für Seite 1) wird nicht
+übernommen.
+
+**Lesereihenfolge**: Einige Briefe an Elisabeth wurden nicht in Lesereihenfolge gescannt, meist lag
+ein innerer Doppelbogen beim Scannen im äußeren (Scans 1, 2, 7, 8 = Bogen I). `scripts/htr/reorder_pages.py`
+stellt die Seitenblöcke in der Briefdatei in Lesereihenfolge (13 Briefe, jede Seitenfuge am Text
+geprüft) und zählt `pb/@n` in Lesereihenfolge. Welcher Scan zu einer Seite gehört, sagt
+`pb/@corresp` (`<ID>_NNN.xml`, NNN = Scannummer), so bleiben Bild und PageXML zugeordnet. Die PageXML
+wird nicht verändert. Die `lb/@xml:id` behalten die Scannummer, sie sind nur Bezeichner.
 `build/htr/import_report.tsv` nennt je Brief die QA-Flags des Laufs, fehlende Seiten und ob das
 Registerdatum im Text vorkommt (`date_in_text` = `none` ist ein Hinweis auf einen falschen oder
 unvollständigen Scan, aber kein Beweis, weil Jahreszahlen oft abgekürzt geschrieben sind). Wer einen
